@@ -158,7 +158,6 @@
 "?EffectItem_SaveGame@f4m_140d15990@@YAXPEAX0@Z": "?SaveGame@EffectItem@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
 "?EnchantmentItem_ctor@f4m_140d15a60@@YA_K_K@Z": "??0EnchantmentItem@@QEAA@XZ",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_140d13d30@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?Find_f@f4m_140d165f0@@YAIPEAUObject@1@PEAPEAXIP6A_NPEAUEntry@1@PEAX@Z@Z": "??$Find@UCreatedMagicItemData@BGSCreatedObjectManager@@$$A6A_NAEBU12@PEAVEnchantmentItem@@@ZVBSTArrayHeapAllocator@@PEAV3@@@YAIAEBV?$BSTArray@UCreatedMagicItemData@BGSCreatedObjectManager@@VBSTArrayHeapAllocator@@@@AEBQEAVEnchantmentItem@@IA6A_NAEBUCreatedMagicItemData@BGSCreatedObjectManager@@PEAV1@@Z@Z",
 "?FormatTextBuffer@f4m_140d15b00@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?FreeFunc_RunOn@f4m_140d13b00@@YAXPEAX0@Z": "??$RunOn@V?$BSTSet@PEAVMagicItem@@UBSTScatterTableDefaultHashPolicy@@@@@FreeFunc@?A0x9c5e52d0@@QEAAXAEAV?$BSTSet@PEAVMagicItem@@UBSTScatterTableDefaultHashPolicy@@@@@Z",
 "?FreeFunc_RunOn@f4m_140d14740@@YAXPEA_KPEAD@Z": "??$RunOn@V?$BSTSet@PEAVMagicItem@@UBSTScatterTableDefaultHashPolicy@@@@@FreeFunc@?A0x9c5e52d0@@QEAAXAEAV?$BSTSet@PEAVMagicItem@@UBSTScatterTableDefaultHashPolicy@@@@@Z",

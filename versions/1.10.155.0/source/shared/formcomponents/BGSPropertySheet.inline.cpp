@@ -2,5 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSPropertySheet;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/bgspropertysheet.h"
 

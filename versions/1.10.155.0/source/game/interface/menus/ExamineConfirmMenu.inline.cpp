@@ -4,6 +4,10 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::CopyTo<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &) const;

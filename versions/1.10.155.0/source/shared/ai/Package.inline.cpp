@@ -9,12 +9,21 @@ class __declspec(dllexport) PackageEventAction;
 class __declspec(dllexport) IProcedureTreeVisitor;
 #endif
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
 #include "shared/ai/packageeventaction.h"
 #include "shared/ai/packagelocation.h"
 #include "shared/ai/packageschedule.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #ifdef BETAVERSION
 #include "shared/ai/iproceduretreeitem.h"
 #endif
 
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(unsigned int);

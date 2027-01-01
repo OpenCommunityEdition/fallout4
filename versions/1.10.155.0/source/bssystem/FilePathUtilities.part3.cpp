@@ -61,57 +61,6 @@ bool FilePathUtilities::Join(const char* apDirPathStart, const char* apDirPathEn
 }
 }   // namespace f4m_141b456b0
 
-// @f4 0x141b457d0
-// FilePathUtilities::SplitPath   filepathutilities.cpp:85
-namespace f4m_141b457e0 {
-class FixedLengthMemoryManagementPol;
-
-template <class T, int N, class MemoryPolicy>
-class BSStringT
-{
-public:
-    bool Set(const T* aString, size_t aLength = 0);
-};
-
-template <int N>
-class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
-{
-};
-
-size_t FindLastSlash_f(const char* aPath);
-
-namespace FilePathUtilities
-{
-
-// src: PC_PDB_2019 0x141b457e0
-bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStaticStringT<260>& arsFileName)
-{
-    bool bResult = false;
-    size_t uiSlashPos = FindLastSlash_f(apFilePath);
-    if (uiSlashPos < static_cast<size_t>(-1))
-    {
-        arsDirName.Set(apFilePath, uiSlashPos);
-        if (uiSlashPos != strlen(apFilePath) - 1)
-        {
-            arsFileName.Set(apFilePath + uiSlashPos + 1, 0);
-        }
-        else
-        {
-            arsFileName.Set("", 0);
-        }
-        bResult = true;
-    }
-    else
-    {
-        arsFileName.Set(apFilePath, 0);
-        arsDirName.Set("", 0);
-    }
-    return bResult;
-}
-
-}
-}   // namespace f4m_141b457e0
-
 // @f4 0x141b45890
 // FilePathUtilities::SplitExt   filepathutilities.cpp:112
 namespace f4m_141b458a0 {

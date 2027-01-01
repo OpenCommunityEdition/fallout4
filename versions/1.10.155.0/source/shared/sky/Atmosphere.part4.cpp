@@ -3,121 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x140644740
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140644750 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140644750
-
-// @f4 0x140644760
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140644770 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140644770
-
-// @f4 0x1406447a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_1406447b0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1406447b0
-
-// @f4 0x1406447b0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406447c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406447c0
-
-// @f4 0x140644800
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140644810 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140644810
-
 // @f4 0x140644850
 // Atmosphere::Atmosphere   atmosphere.cpp:46
 namespace f4m_140644860 {
@@ -575,17 +460,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429da0a0
 
-// @f4 0x1429da0a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429da0b0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429da0b0
-
 // @f4 0x1429da0b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_1429da0c0 {
@@ -751,16 +625,6 @@ void DestroyNiPtrArray_142b707e0() {
     }
 }
 }   // namespace f4m_142b707e0
-
-// @f4 0x142b70830
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b70840 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b70840
 
 // @f4 0x142b70840
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

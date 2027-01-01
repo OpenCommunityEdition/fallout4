@@ -36,91 +36,6 @@ void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* a_dest, Ni
 }
 }   // namespace f4m_141c31ab0
 
-// @f4 0x141c31b70
-// NiBlendColorInterpolator::LinkObject   niblendcolorinterpolator.cpp:171
-namespace f4m_141c31b80 {
-// src: PC_PDB_2019 0x141c31b80
-class NiStream;
-
-// src: PC_PDB_2019 0x141c29d10
-class NiBlendInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream);
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream) override;
-};
-
-// src: PC_PDB_2019 0x141c31b80
-void NiBlendColorInterpolator::LinkObject(NiStream& kStream)
-{
-    NiBlendInterpolator::LinkObject(kStream);
-}
-}   // namespace f4m_141c31b80
-
-// @f4 0x141c31b80
-// NiBlendColorInterpolator::RegisterStreamables   niblendcolorinterpolator.cpp:176
-namespace f4m_141c31b90 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendColorInterpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c31b90
-
-// @f4 0x141c31b90
-// NiBlendColorInterpolator::SaveBinary   niblendcolorinterpolator.cpp:181
-namespace f4m_141c31ba0 {
-// Writes a blend color interpolator: its base class's data, then its color value.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiStream;
-
-// Layout after CommonLibF4 NiColor.h.
-class NiColorA
-{
-public:
-    void NiColorA_SaveBinary(NiStream& stream);   // writes the color
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-// src: RTTI (NiBlendInterpolator)
-class NiBlendInterpolator
-{
-public:
-    void NiBlendInterpolator_SaveBinary(NiStream& stream);   // NiBlendInterpolator::SaveBinary, the base class's own
-
-    unsigned char unknown000[0x48];
-};
-
-// src: RTTI (NiBlendColorInterpolator); the value field as the NIF format names it (NifTools nif.xml).
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    void NiBlendColorInterpolator_SaveBinary(NiStream& stream);
-
-    NiColorA value;
-};
-
-void NiBlendColorInterpolator::NiBlendColorInterpolator_SaveBinary(NiStream& stream)
-{
-    NiBlendInterpolator::NiBlendInterpolator_SaveBinary(stream);
-    value.NiColorA_SaveBinary(stream);
-}
-}   // namespace f4m_141c31ba0
-
 // @f4 0x141c31d20
 // NiBlendColorInterpolator::NiBlendColorInterpolator   niblendcolorinterpolator.cpp:28
 namespace f4m_141c31d30 {
@@ -153,54 +68,6 @@ extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor(NiB
     return self;
 }
 }   // namespace f4m_141c31d30
-
-// @f4 0x141c31d70
-// NiBlendColorInterpolator::Update   niblendcolorinterpolator.cpp:117
-namespace f4m_141c31d80 {
-class NiObjectNET;
-struct NiColorA;
-
-// src: RTTI (.?AVNiBlendColorInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendColorInterpolatorUpdateView {
-    void* vtable;
-    void* unk08;
-    float lastTime;          // 10
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t interpCount;     // 1A
-};
-
-bool NiBlendColorInterpolator_StoreSingleValue(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendColorInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendColorInterpolator_BlendValues(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value);  // BlendValues
-
-// src: modding community (NiInterpolator::Update, slot 41, overridden by NiBlendColorInterpolator) and RTTI. One interpolator
-// stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value)
-{
-    bool result = false;
-    if (interpolator->interpCount == 1) {
-        result = NiBlendColorInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
-        NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendColorInterpolator_BlendValues(interpolator, time, target, value);
-    }
-    interpolator->lastTime = time;
-    return result;
-}
-}   // namespace f4m_141c31d80
-
-// @f4 0x141c31df0
-// NiBlendColorInterpolator::IsColorAValueSupported   niblendcolorinterpolator.cpp:37
-namespace f4m_141c31e00 {
-class NiBlendColorInterpolator;
-
-bool NiBlendColorInterpolator_IsColorAValueSupported(const NiBlendColorInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c31e00
 
 // @f4 0x141c31e00
 // NiBlendColorInterpolator::NiBlendColorInterpolator   niblendcolorinterpolator.cpp:33
@@ -306,19 +173,6 @@ void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_
     a_object->Unk32();
 }
 }   // namespace f4m_141c31e60
-
-// @f4 0x141c32180
-// CreateNS_NiBlendColorInterpolator::Create   niblendcolorinterpolator.cpp:156
-namespace f4m_141c32190 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendColorInterpolator_CreateObject();
-
-void CreateNS_NiBlendColorInterpolator_Create(void)
-{
-    NiBlendColorInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c32190
 
 // @f4 0x141c32220
 // NiBlendColorInterpolator::`scalar deleting destructor'

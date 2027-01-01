@@ -155,29 +155,6 @@ void NiStepFloatKey_Equal(void)
 }
 }   // namespace f4m_141c51200
 
-// @f4 0x141c51200
-// NiStepFloatKey::FillDerivedVals   nistepfloatkey.cpp:40
-namespace f4m_141c51210 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiStepFloatKey_FillDerivedVals()
-{
-}
-}   // namespace f4m_141c51210
-
-// @f4 0x141c51220
-// NiStepFloatKeyautoloader::NiStepFloatKeyautoloader   nistepfloatkey.cpp:23
-namespace f4m_141c51230 {
-extern int NiStepFloatKeyautoloaderresult;
-int NiStepFloatKey_RegisterLoader(void*);
-
-void* NiStepFloatKeyautoloader_ctor(void* apArg1)
-{
-    NiStepFloatKeyautoloaderresult = NiStepFloatKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c51230
-
 // @f4 0x141c51250
 // NiStepFloatKey::`vector deleting destructor'
 namespace f4m_141c51260 {

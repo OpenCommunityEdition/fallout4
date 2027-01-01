@@ -90,31 +90,6 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(const NiPSysMeshU
 }
 }   // namespace f4m_141c65330
 
-// @f4 0x141c654b0
-// NiPSysMeshUpdateModifier::LoadBinary   nipsysmeshupdatemodifier.cpp:153
-namespace f4m_141c654c0 {
-// NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
-// modifier data, sets the update order, then reads the mesh link array.
-
-struct NiStream;
-
-struct NiPSysMeshUpdateModifier
-{
-	char pad00[0x18];
-	uint32_t order;  // +0x18
-};
-
-void NiPSysModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream);
-void NiStream_ReadMultipleLinkIDs(NiStream* stream);
-
-void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream)
-{
-	NiPSysModifier_LoadBinary(self, stream);
-	self->order = 0x1964;
-	NiStream_ReadMultipleLinkIDs(stream);
-}
-}   // namespace f4m_141c654c0
-
 // @f4 0x141c65630
 // NiPSysMeshUpdateModifier::RegisterStreamables   nipsysmeshupdatemodifier.cpp:176
 namespace f4m_141c65640 {
@@ -600,19 +575,6 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
     return self;
 }
 }   // namespace f4m_141c65de0
-
-// @f4 0x141c65e20
-// CreateNS_NiPSysMeshUpdateModifier::Create   nipsysmeshupdatemodifier.cpp:150
-namespace f4m_141c65e30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysMeshUpdateModifier_CreateObject();
-
-void CreateNS_NiPSysMeshUpdateModifier_Create(void)
-{
-    NiPSysMeshUpdateModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c65e30
 
 // @f4 0x141c65e30
 // NiPSysMeshUpdateModifier::`scalar deleting destructor'

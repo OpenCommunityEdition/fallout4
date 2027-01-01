@@ -7,6 +7,8 @@ class __declspec(dllexport) BSShaderProperty;
 
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"

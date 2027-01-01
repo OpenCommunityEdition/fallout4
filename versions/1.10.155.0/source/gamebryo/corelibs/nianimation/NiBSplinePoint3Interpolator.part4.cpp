@@ -87,30 +87,6 @@ void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, Spli
 }
 }   // namespace f4m_141c38d00
 
-// @f4 0x141c38d40
-// NiBSplinePoint3Interpolator::LinkObject   nibsplinepoint3interpolator.cpp:171
-namespace f4m_141c38d50 {
-void NiBSplineInterpolator_LinkObject();
-
-void NiBSplinePoint3Interpolator_LinkObject(void)
-{
-    NiBSplineInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c38d50
-
-// @f4 0x141c38d50
-// NiBSplinePoint3Interpolator::RegisterStreamables   nibsplinepoint3interpolator.cpp:176
-namespace f4m_141c38d60 {
-unsigned char NiBSplineInterpolator_RegisterStreamables();
-
-bool NiBSplinePoint3Interpolator_RegisterStreamables()
-{
-    unsigned char result = NiBSplineInterpolator_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c38d60
-
 // @f4 0x141c38d70
 // NiBSplinePoint3Interpolator::SaveBinary   nibsplinepoint3interpolator.cpp:185
 namespace f4m_141c38d80 {
@@ -408,55 +384,6 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpo
 }
 }   // namespace f4m_141c38f00
 
-// @f4 0x141c38f40
-// NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator   nibsplinepoint3interpolator.cpp:34
-namespace f4m_141c38f50 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-};
-
-extern void* DAT_142e21798[];
-void NiBSplineInterpolator_ctor(Object*, unsigned int, unsigned int);
-
-Object* NiBSplinePoint3Interpolator_ctor_2(Object* apThis, Arg1* apArg1)
-{
-	NiBSplineInterpolator_ctor(apThis, 0, 0);
-	apThis->pVtable = DAT_142e21798;
-	apThis->u30 = apArg1->u0;
-	apThis->u34 = apArg1->u4;
-	apThis->u38 = apArg1->u8;
-	apThis->u3c = 0xffff;
-	return apThis;
-}
-}   // namespace f4m_141c38f50
-
-// @f4 0x141c39070
-// NiBSplinePoint3Interpolator::IsPoint3ValueSupported   nibsplinepoint3interpolator.cpp:38
-namespace f4m_141c39080 {
-class NiBSplineCompPoint3Interpolator;
-
-bool NiBSplinePoint3Interpolator_IsPoint3ValueSupported(const NiBSplineCompPoint3Interpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c39080
-
 // @f4 0x141c39080
 // NiBSplinePoint3Interpolator::SetPoseValue   nibsplinepoint3interpolator.cpp:107
 namespace f4m_141c39090 {
@@ -496,17 +423,6 @@ void Holder_141c39090::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3_141c3
     }
 }
 }   // namespace f4m_141c39090
-
-// @f4 0x141c390d0
-// NiBSplinePoint3Interpolator::GetChannelCount   nibsplinepoint3interpolator.cpp:43
-namespace f4m_141c390e0 {
-class NiBSplineCompPoint3Interpolator;
-
-unsigned int NiBSplinePoint3Interpolator_GetChannelCount(const NiBSplineCompPoint3Interpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c390e0
 
 // @f4 0x141c390e0
 // NiBSplinePoint3Interpolator::GetDimension   nibsplinepoint3interpolator.cpp:90
@@ -615,95 +531,6 @@ bool NiBSplinePoint3Interpolator_GetChannelPosed(Object* object, uint16_t index)
     return false;
 }
 }   // namespace f4m_141c39130
-
-// @f4 0x141c39160
-// NiBSplinePoint3Interpolator::GetControlHandle   nibsplinepoint3interpolator.cpp:116
-namespace f4m_141c39170 {
-// The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplinePoint3Interpolator); Handle as nif.xml (NifTools) names it
-class NiBSplinePoint3Interpolator
-{
-public:
-    virtual ~NiBSplinePoint3Interpolator();
-    uint32_t NiBSplinePoint3Interpolator_GetControlHandle(uint16_t channel) const;
-
-    unsigned char unknown008[0x34];
-    uint32_t handle;    // 03C
-};
-
-uint32_t NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_GetControlHandle(uint16_t channel) const
-{
-    if (channel != 0)
-        return 0xFFFF;
-    return handle;
-}
-}   // namespace f4m_141c39170
-
-// @f4 0x141c39180
-// NiBSplinePoint3Interpolator::SetControlHandle   nibsplinepoint3interpolator.cpp:129
-namespace f4m_141c39190 {
-// Sets the data handle of a channel; only channel 0 has one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplinePoint3Interpolator); Handle as nif.xml (NifTools) names it
-class NiBSplinePoint3Interpolator
-{
-public:
-    virtual ~NiBSplinePoint3Interpolator();
-    void NiBSplinePoint3Interpolator_SetControlHandle(uint32_t newHandle, uint16_t channel);
-
-    unsigned char unknown008[0x34];
-    uint32_t handle;    // 03C
-};
-
-void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SetControlHandle(uint32_t newHandle, uint16_t channel)
-{
-    if (channel == 0)
-        handle = newHandle;
-}
-}   // namespace f4m_141c39190
-
-// @f4 0x141c391a0
-// CreateNS_NiBSplinePoint3Interpolator::Create   nibsplinepoint3interpolator.cpp:159
-namespace f4m_141c391b0 {
-void NiBSplinePoint3Interpolator_CreateObject();
-
-void CreateNS_NiBSplinePoint3Interpolator_Create(void)
-{
-    NiBSplinePoint3Interpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c391b0
-
-// @f4 0x141c391b0
-// NiBSplinePoint3Interpolator::`scalar deleting destructor'
-namespace f4m_141c391c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBSplineInterpolator_dtor(void*, int);
-
-void* NiBSplinePoint3Interpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBSplineInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c391c0
 
 // @f4 0x142af1710
 // `dynamic initializer for 'NiBSplinePoint3Interpolator::ms_RTTI''   nibsplinepoint3interpolator.cpp:20

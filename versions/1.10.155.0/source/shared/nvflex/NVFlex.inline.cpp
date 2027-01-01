@@ -5,16 +5,23 @@ class __declspec(dllexport) BSSemaphoreBase;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) BSTimer;
 namespace NVFlex { class __declspec(dllexport) Simulation; }
+#ifdef BETAVERSION
+class __declspec(dllexport) NiColorA;
+#endif
 
 #include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
-#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/nvflex/debrisinstancemanager.h"
 #include "shared/nvflex/debrisrenderer.h"

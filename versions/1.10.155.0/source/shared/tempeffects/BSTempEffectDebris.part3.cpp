@@ -3,59 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x14072f140
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14072f150 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14072f150
-
-// @f4 0x14072f190
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14072f1a0 {
-// Control word of a model database entry. // src: PDB 1.10.155
-struct ModelDBEntry
-{
-    char Reserved[0xC];
-    volatile uint32_t Ctrl;
-};
-
-extern unsigned __int64 DAT_1458cd0a0;
-
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry(void* aDatabase, ModelDBEntry* aEntry);
-
-// Force-loads the model entry when its control word is in the pending state.
-// src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char lambda_4b841932_op_call(void* aHandle, ModelDBEntry** aEntryPtr)
-{
-    (void)aHandle;
-    ModelDBEntry* entry = *aEntryPtr;
-    unsigned __int64 databasePtr = DAT_1458cd0a0;
-    uint32_t state = entry->Ctrl & 0x70000000u;
-    state += 0xF0000000u;
-    if ((state & 0xEFFFFFFFu) == 0)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry((void*)(databasePtr + 0x100), entry);
-        (void)entry->Ctrl;
-    }
-    return 1;
-}
-}   // namespace f4m_14072f1a0
-
 // @f4 0x14072f1e0
 // BSTempEffectDebris::BSTempEffectDebris   bstempeffectdebris.cpp:66
 namespace f4m_14072f1f0 {
@@ -785,20 +732,6 @@ void* BSTempEffectDebris_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140730140
 
-// @f4 0x142a63d10
-// `dynamic initializer for 'BSTempEffectDebris::DebrisLimitList''   bstempeffectdebris.cpp:62
-namespace f4m_142a63d20 {
-void destroy_DebrisLimitList();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object BSTempEffectDebris_DebrisLimitList is statically initialised with the BSList<BSTempEffectDebris*> vtable)
-// Registers the exit-time destructor of that BSList<BSTempEffectDebris*> object.
-int RegisterExitDestructor_BSList_BSTempEffectDebris()
-{
-    return atexit_f(destroy_DebrisLimitList);
-}
-}   // namespace f4m_142a63d20
-
 // @f4 0x142a63d20
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a63d30 {
@@ -912,31 +845,6 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSTempEffectDebris_ms_RTTI, "BSTempEffectDebris", &BSTempEffect_ms_RTTI);
 }
 }   // namespace f4m_142a63dc0
-
-// @f4 0x142a63dd0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a63de0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142a63de0
-
-// @f4 0x142a63df0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a63e00 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a63e00
 
 // @f4 0x142a63e10
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -1104,16 +1012,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bbd330
-
-// @f4 0x142bbd380
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbd390 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bbd390
 
 // @f4 0x142bbd390
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

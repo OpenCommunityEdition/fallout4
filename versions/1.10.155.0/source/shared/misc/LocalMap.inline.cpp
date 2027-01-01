@@ -1,44 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for LocalMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSInputEventUser;
-class __declspec(dllexport) NiColorA;
-class __declspec(dllexport) TESCameraState;
-class __declspec(dllexport) BSDistantObjectInstanceRenderer;
-class __declspec(dllexport) BSFadeNode;
-class __declspec(dllexport) NiMatrix3;
-class __declspec(dllexport) LocalMapRenderer;
-class __declspec(dllexport) BGSGrassManager;
-class __declspec(dllexport) LocalMapCamera;
-class __declspec(dllexport) BSScaleformManager;
-class __declspec(dllexport) TESCamera;
-class __declspec(dllexport) NiCullingProcess;
-class __declspec(dllexport) ImageSpaceEffect;
-class __declspec(dllexport) NiTexture;
-
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstpoint3.h"
 #include "bscore/bstpointbase.h"
 #include "bscore/bstsingleton.h"
-#include "bsdevices/bsinputevent.h"
 #include "bsmenu/bsscaleformmanager.h"
-#include "bsshader/bsdistantobjectinstancerenderer.h"
-#include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/imagespaceeffect.h"
 #include "bssystem/bstsmartpointer.h"
-#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
-#include "gamebryo/corelibs/nimain/nicolor.h"
-#include "gamebryo/corelibs/nimain/nicullingprocess.h"
-#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
-#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/camera/tescamera.h"
 #include "shared/camera/tescamerastate.h"
-#include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/localmap.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 

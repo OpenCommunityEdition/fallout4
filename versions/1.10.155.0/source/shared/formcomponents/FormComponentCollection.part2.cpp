@@ -3,28 +3,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x140147470
-// FormComponentCollection::FormComponentCollection   formcomponentcollection.cpp:63
-namespace f4m_140147480 {
-extern "C" {
-    void memset_f(void* dest, const void* src, size_t count);
-}
-
-void* FormComponentCollection_ctor(void* self) {
-    memset(self, 0, 0x170);
-    return self;
-}
-}   // namespace f4m_140147480
-
-// @f4 0x1401474a0
-// FormComponentCollection::~FormComponentCollection   formcomponentcollection.cpp:69
-namespace f4m_1401474b0 {
-// Does nothing (an empty override or callback).
-void FormComponentCollection_dtor()
-{
-}
-}   // namespace f4m_1401474b0
-
 // @f4 0x1401474b0
 // FormComponentCollection::InitFormComponentArray   formcomponentcollection.cpp:75
 namespace f4m_1401474c0 {

@@ -43,20 +43,6 @@ hkQTransform::hkQTransform(class hkFinishLoadedObjectFlag)
 }
 }   // namespace f4m_141de8bc0
 
-// @f4 0x141de8bc0
-// hkQTransformf::hkQTransformf   hkqtransformf.inl:31
-namespace f4m_141de8bd0 {
-struct Obj_141de8bd0
-{
-    void* hkQTransformf_ctor();
-};
-
-void* Obj_141de8bd0::hkQTransformf_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141de8bd0
-
 // @f4 0x142b00960
 // `dynamic initializer for 'hkQTransformClass''   hkqtransformreflection.cpp:53
 namespace f4m_142b00970 {

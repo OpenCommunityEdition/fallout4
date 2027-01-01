@@ -2,66 +2,6 @@
 #include "NiPoint3.h"
 #include <float.h>
 
-// @f4 0x141c77d00
-// NiPSysResetOnLoopCtlr::LoadBinary   nipsysresetonloopctlr.cpp:75
-namespace f4m_141c77d10 {
-void NiTimeController_LoadBinary();
-
-void NiPSysResetOnLoopCtlr_LoadBinary(void)
-{
-    NiTimeController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c77d10
-
-// @f4 0x141c77d10
-// NiPSysResetOnLoopCtlr::LinkObject   nipsysresetonloopctlr.cpp:80
-namespace f4m_141c77d20 {
-void NiTimeController_LinkObject();
-
-void NiPSysResetOnLoopCtlr_LinkObject(void)
-{
-    NiTimeController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c77d20
-
-// @f4 0x141c77d20
-// NiPSysResetOnLoopCtlr::RegisterStreamables   nipsysresetonloopctlr.cpp:85
-namespace f4m_141c77d30 {
-void NiTimeController_RegisterStreamables();
-
-void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
-{
-    NiTimeController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c77d30
-
-// @f4 0x141c77d30
-// NiPSysResetOnLoopCtlr::SaveBinary   nipsysresetonloopctlr.cpp:90
-namespace f4m_141c77d40 {
-void NiTimeController_SaveBinary();
-
-void NiPSysResetOnLoopCtlr_SaveBinary(void)
-{
-    NiTimeController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c77d40
-
-// @f4 0x141c77d40
-// NiPSysResetOnLoopCtlr::IsEqual   nipsysresetonloopctlr.cpp:95
-namespace f4m_141c77d50 {
-void NiTimeController_IsEqual();
-
-void NiPSysResetOnLoopCtlr_IsEqual(void)
-{
-    NiTimeController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c77d50
-
 // @f4 0x141c77d50
 // NiPSysResetOnLoopCtlr::CreateObject   nipsysresetonloopctlr.cpp:72
 namespace f4m_141c77d60 {
@@ -155,63 +95,6 @@ Object* NiPSysResetOnLoopCtlr_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c77e10
-
-// @f4 0x141c77ea0
-// NiPSysResetOnLoopCtlr::TargetIsRequiredType   nipsysresetonloopctlr.cpp:52
-namespace f4m_141c77eb0 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiParticleSystem_ms_RTTI;
-
-bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiParticleSystem_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_141c77eb0
-
-// @f4 0x141c77ef0
-// CreateNS_NiPSysResetOnLoopCtlr::Create   nipsysresetonloopctlr.cpp:72
-namespace f4m_141c77f00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysResetOnLoopCtlr_CreateObject();
-
-void CreateNS_NiPSysResetOnLoopCtlr_Create(void)
-{
-    NiPSysResetOnLoopCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c77f00
 
 // @f4 0x141c77f10
 // NiPSysResetOnLoopCtlr::`scalar deleting destructor'

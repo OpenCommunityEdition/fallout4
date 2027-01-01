@@ -4,41 +4,6 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c790a0
-// NiPSysSpawnModifier::IsEqual   nipsysspawnmodifier.cpp:311
-namespace f4m_141c790b0 {
-// NiPSysSpawnModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the spawn counts, ratios, speed and direction chaos values are the same.
-
-struct NiPSysSpawnModifier
-{
-	char pad00[0x30];
-	uint16_t field30;  // +0x30
-	char pad32[0x2];
-	float field34;  // +0x34
-	uint16_t field38;  // +0x38
-	uint16_t field3A;  // +0x3A
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
-};
-
-bool NiPSysModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other);
-
-bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other)
-{
-	return NiPSysModifier_IsEqual(self, other) && other->field30 == self->field30
-		&& other->field34 == self->field34
-		&& other->field38 == self->field38
-		&& other->field3A == self->field3A
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48;
-}
-}   // namespace f4m_141c790b0
-
 // @f4 0x141c792c0
 // NiPSysSpawnModifier::SpawnParticles   nipsysspawnmodifier.cpp:58
 namespace f4m_141c792d0 {

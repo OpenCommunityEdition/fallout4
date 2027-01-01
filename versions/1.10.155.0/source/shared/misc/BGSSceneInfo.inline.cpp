@@ -8,6 +8,9 @@ class __declspec(dllexport) NiPSysData;
 #ifdef BETAVERSION
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

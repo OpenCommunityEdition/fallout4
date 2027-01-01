@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Sun.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"

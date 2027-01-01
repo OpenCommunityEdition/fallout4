@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorResource.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorAcquireResource;
 class __declspec(dllexport) CombatBehaviorResource;
 
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 

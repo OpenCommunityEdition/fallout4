@@ -2,9 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProcedureDialogue;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgspackagedatatopic.h"
 #include "shared/ai/bgsproceduredialogue.h"
 #include "shared/ai/ipackagedata.h"

@@ -2,9 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/combat/combatmathutilities.h"
 
 template void BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<float, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<float, unsigned int> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSTTuple<float, unsigned int>, TupleUtils::FirstObjectSortingFunctor<float, unsigned int>, BSScrapArrayAllocator, BSTTuple<float, unsigned int>>(BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<float, unsigned int> const &, TupleUtils::FirstObjectSortingFunctor<float, unsigned int> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSTTuple<float, unsigned int>, TupleUtils::FirstObjectSortingFunctor<float, unsigned int>, BSScrapArrayAllocator, BSTTuple<float, unsigned int>>(BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<float, unsigned int> const &, TupleUtils::FirstObjectSortingFunctor<float, unsigned int> const &, bool &);
+template unsigned int SortedFind<unsigned int, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> const &, unsigned int const &);
+template unsigned int SortedInsert<unsigned int, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, unsigned int const &);
+template unsigned int SortedInsert<BSTTuple<float, unsigned int>, TupleUtils::FirstObjectSortingFunctor<float, unsigned int>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator> &, BSTTuple<float, unsigned int> const &, TupleUtils::FirstObjectSortingFunctor<float, unsigned int> const &);
 template BSScrapArray<BSTTuple<float, unsigned int>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTTuple<float, unsigned int>::BSTTuple(float const &, unsigned int const &);

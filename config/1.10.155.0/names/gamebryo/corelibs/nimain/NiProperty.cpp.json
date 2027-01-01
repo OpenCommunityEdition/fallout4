@@ -1,18 +1,8 @@
 {
 "2": {
 "?NiObjectNET_CopyMembers@f4m_141baaee0@@YAXXZ": "?CopyMembers@NiObjectNET@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiObjectNET_IsEqual@f4m_141baaf30@@YAXXZ": "?IsEqual@NiObjectNET@@UEAA_NPEAVNiObject@@@Z",
-"?NiObjectNET_LinkObject@f4m_141baaf00@@YAXXZ": "?LinkObject@NiObjectNET@@UEAAXAEAVNiStream@@@Z",
-"?NiObjectNET_LoadBinary@f4m_141baaef0@@YAXXZ": "?LoadBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z",
-"?NiObjectNET_RegisterStreamables@f4m_141baaf10@@YAXXZ": "?RegisterStreamables@NiObjectNET@@UEAA_NAEAVNiStream@@@Z",
-"?NiObjectNET_SaveBinary@f4m_141baaf20@@YAXXZ": "?SaveBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z",
 "?NiObjectNET_ms_RTTI@f4m_142aeefa0@@3UTypeInfo@1@A": "?ms_RTTI@NiObjectNET@@2VNiRTTI@@B",
 "?NiProperty_CopyMembers@f4m_141baaee0@@YAXXZ": "?CopyMembers@NiProperty@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiProperty_IsEqual@f4m_141baaf30@@YAXXZ": "?IsEqual@NiProperty@@UEAA_NPEAVNiObject@@@Z",
-"?NiProperty_LinkObject@f4m_141baaf00@@YAXXZ": "?LinkObject@NiProperty@@UEAAXAEAVNiStream@@@Z",
-"?NiProperty_LoadBinary@f4m_141baaef0@@YAXXZ": "?LoadBinary@NiProperty@@UEAAXAEAVNiStream@@@Z",
-"?NiProperty_RegisterStreamables@f4m_141baaf10@@YAXXZ": "?RegisterStreamables@NiProperty@@UEAA_NAEAVNiStream@@@Z",
-"?NiProperty_SaveBinary@f4m_141baaf20@@YAXXZ": "?SaveBinary@NiProperty@@UEAAXAEAVNiStream@@@Z",
 "?NiProperty_ms_RTTI@f4m_142aeefa0@@3UTypeRegistration@1@A": "?ms_RTTI@NiProperty@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aeefa0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142aeefa0@@YAXXZ": "`dynamic initializer for 'NiProperty::ms_RTTI''",

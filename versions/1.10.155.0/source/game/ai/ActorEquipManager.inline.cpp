@@ -1,25 +1,38 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorEquipManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSInventoryEquipSlots;
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) BGSEquipSlot;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actorequipmanager.h"
+#include "game/ai/actorequipmanager.local.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/pipboymanager.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/magic/scrollitem.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryequipslots.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template bool BGSObjectInstance::operator==<SpellItem>(SpellItem *) const;
 template bool BGSObjectInstance::operator!=<TESBoundObject>(TESBoundObject *) const;
 template BGSObjectInstance::operator ScrollItem *() const;
 template BGSObjectInstance::operator SpellItem *() const;
+template void TESObjectREFR::ForEachEquippedItem<UnequipFormTypeFunctor>(UnequipFormTypeFunctor &) const;
 template bool BGSLoadGameBuffer::LoadFormID<BGSEquipSlot const>(BGSEquipSlot const *&);
 template BGSObjectInstanceT<TESBoundObject>::BGSObjectInstanceT(TESBoundObject *, TBO_InstanceData *);
 template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::BSTArrayConstIterator(BSTEventSink<ActorEquipManagerEvent::Event> *const *);

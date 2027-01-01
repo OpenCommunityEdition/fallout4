@@ -1955,45 +1955,6 @@ void BSTSmallArray_dtor(void* apArg1)
 }
 }   // namespace f4m_142708810
 
-// @f4 0x142708890
-// BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,BSScript::TypeInfo &)>::~BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,BSScript::TypeInfo &)>   bstscrapfunction.h:95
-namespace f4m_1427088a0 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_1427088a0
-
 // @f4 0x142708d80
 // std::_Func_impl<std::_Callable_obj<<lambda_07eb95b259b64dbe637196df0095a500>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSFixedString const &,BSScript::TypeInfo &,std::_Nil,std::_Nil,std::_Nil,std::_Nil
 namespace f4m_142708d90 {

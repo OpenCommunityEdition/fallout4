@@ -3,30 +3,6 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c6e2e0
-// NiPSysDragFieldModifier::IsEqual   nipsysdragfieldmodifier.cpp:296
-namespace f4m_141c6e2f0 {
-// NiPSysDragFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the NiPSysDragFieldModifier fields are the same.
-
-struct NiPSysDragFieldModifier
-{
-	char pad00[0x50];
-	bool field50;  // +0x50
-	char pad51[0x3];
-	float field54;  // +0x54
-	float field58;  // +0x58
-	float field5C;  // +0x5C
-};
-
-bool NiPSysFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other);
-
-bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other)
-{
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field50 == self->field50 && other->field54 == self->field54 && other->field58 == self->field58 && other->field5C == self->field5C;
-}
-}   // namespace f4m_141c6e2f0
-
 // @f4 0x141c6eb70
 // NiPSysDragFieldModifier::UpdateNoAttenuationNoDir   nipsysdragfieldmodifier.cpp:168
 namespace f4m_141c6eb80 {

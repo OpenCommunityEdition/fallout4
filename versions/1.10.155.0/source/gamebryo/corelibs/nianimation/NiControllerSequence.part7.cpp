@@ -1013,60 +1013,6 @@ float Owner_FUN_141c14590::NiControllerSequence_GetKeyTimeAt_2(Matcher_FUN_141c1
 }
 }   // namespace f4m_141c14590
 
-// @f4 0x141c14660
-// NiControllerSequence::GetObjectNameAt   nicontrollersequence.cpp:346
-namespace f4m_141c14670 {
-char* BSFixedString_QString(void* entry);
-int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
-extern char DAT_142e1c988[];
-extern char DAT_142e1c990[];
-
-// One 32-byte record in the table that marks which entries are present.
-struct PresenceRecord {
-    uint64_t present;
-    char reserved[0x18];
-};
-
-// One 40-byte text entry: two string references followed by unused fields.
-struct TextEntry {
-    void* first;
-    void* second;
-    char reserved[0x18];
-};
-
-struct TextTable {
-    char reserved0[0x20];
-    PresenceRecord* presence;
-    TextEntry* entries;
-};
-
-// Builds the display text for the indexed entry into the caller's buffer.
-// src: Fallout 4 PC 1.10.163 executable, layout from the access pattern
-void NiControllerSequence_GetObjectNameAt(TextTable* self, uint32_t index, char* out)
-{
-    if (out == nullptr) {
-        return;
-    }
-
-    if (self->presence[index].present == 0) {
-        *out = 0;
-        return;
-    }
-
-    TextEntry* entry = &self->entries[index];
-    size_t size = strlen(BSFixedString_QString(&entry->first)) + 1;
-
-    if (BSFixedString_QString(&entry->second) != nullptr) {
-        size += (uint32_t)strlen(BSFixedString_QString(&entry->second)) + 6;
-        FormatTextBuffer(out, size, DAT_142e1c990,
-                         BSFixedString_QString(&entry->first), DAT_142e1c988,
-                         BSFixedString_QString(&entry->second));
-    } else {
-        strcpy_s(out, size, BSFixedString_QString(&entry->first));
-    }
-}
-}   // namespace f4m_141c14670
-
 // @f4 0x141c14830
 // NiControllerSequence::IDTag::RegisterStreamables   nicontrollersequence.cpp:2300
 namespace f4m_141c14840 {
@@ -1135,46 +1081,6 @@ uint64_t NiControllerSequence_IDTag_RegisterStreamables(uint64_t arg1, uint64_t 
     return reinterpret_cast<DispatchInterface141c14840_57*>(arg2)->Invoke(arg1 + 0x20);
 }
 }   // namespace f4m_141c14840
-
-// @f4 0x141c148a0
-// NiControllerSequence::IDTag::SaveBinary   nicontrollersequence.cpp:2310
-namespace f4m_141c148b0 {
-struct Fields_141c148b0
-{
-    uint64_t field00;           // 0x00
-    uint64_t field08;           // 0x08
-    uint64_t field10;           // 0x10
-    uint64_t field18;           // 0x18
-    uint64_t field20;           // 0x20
-};
-
-void NiStream_SaveFixedString(void* stream, uint64_t* value);
-
-// Streams the five 64-bit fields in order.
-void NiControllerSequence_IDTag_SaveBinary(Fields_141c148b0* fields, void* stream)
-{
-    NiStream_SaveFixedString(stream, &fields->field00);
-    NiStream_SaveFixedString(stream, &fields->field08);
-    NiStream_SaveFixedString(stream, &fields->field10);
-    NiStream_SaveFixedString(stream, &fields->field18);
-    NiStream_SaveFixedString(stream, &fields->field20);
-}
-}   // namespace f4m_141c148b0
-
-// @f4 0x141c14900
-// NiControllerSequence::IDTag::LoadBinary   nicontrollersequence.cpp:2320
-namespace f4m_141c14910 {
-uint64_t NiStream_LoadFixedString(uint64_t, uint64_t);
-
-uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiStream_LoadFixedString(arg2, arg1);
-    NiStream_LoadFixedString(arg2, arg1 + 0x8);
-    NiStream_LoadFixedString(arg2, arg1 + 0x10);
-    NiStream_LoadFixedString(arg2, arg1 + 0x18);
-    return NiStream_LoadFixedString(arg2, arg1 + 0x20);
-}
-}   // namespace f4m_141c14910
 
 // @f4 0x141c14960
 // NiControllerSequence::IDTag::HandleDeprecatedExtraData   nicontrollersequence.cpp:2335
@@ -3351,29 +3257,6 @@ void Holder_141c17ca0::NiControllerSequence_SetInterpsWeightAndTime(float a, flo
 }
 }   // namespace f4m_141c17ca0
 
-// @f4 0x141c17d20
-// NiControllerSequence::VerifyDependencies   nicontrollersequence.cpp:1865
-namespace f4m_141c17d30 {
-class Node
-{
-public:
-    uint8_t unknown000[0x80];
-    Node* parent;
-};
-
-bool NiControllerSequence_VerifyDependencies(Node* object, Node* node)
-{
-    Node* current = node->parent;
-    while (current != NULL)
-    {
-        if (current == object)
-            return false;
-        current = current->parent;
-    }
-    return true;
-}
-}   // namespace f4m_141c17d30
-
 // @f4 0x141c17d50
 // NiControllerSequence::VerifyMatchingMorphKeys   nicontrollersequence.cpp:1884
 namespace f4m_141c17d60 {
@@ -3488,19 +3371,6 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* pkTimeS
     return true;
 }
 }   // namespace f4m_141c17d60
-
-// @f4 0x141c189d0
-// CreateNS_NiControllerSequence::Create   nicontrollersequence.cpp:2488
-namespace f4m_141c189e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiControllerSequence_CreateObject();
-
-void CreateNS_NiControllerSequence_Create(void)
-{
-    NiControllerSequence_CreateObject();
-    return;
-}
-}   // namespace f4m_141c189e0
 
 // @f4 0x141c18c40
 // NiControllerSequence::IDTag::IDTag   nicontrollersequence.inl:66

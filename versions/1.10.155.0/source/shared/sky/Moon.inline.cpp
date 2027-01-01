@@ -8,6 +8,9 @@ class __declspec(dllexport) Stars;
 class __declspec(dllexport) Sun;
 class __declspec(dllexport) BSSkyShaderProperty;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"

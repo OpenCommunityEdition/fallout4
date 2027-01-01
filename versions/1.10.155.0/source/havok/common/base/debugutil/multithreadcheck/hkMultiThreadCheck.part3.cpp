@@ -505,19 +505,6 @@ void hkMultiThreadCheck::unmarkForWriteImpl()
 }
 }   // namespace f4m_14175b320
 
-// @f4 0x14175b490
-// hkCriticalSectionLock::hkCriticalSectionLock   hkcriticalsection.h:198
-namespace f4m_14175b4a0 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-
-uint64_t * hkCriticalSectionLock_ctor(uint64_t *argument1,uint64_t argument2)
-{
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
-}
-}   // namespace f4m_14175b4a0
-
 // @f4 0x14175b560
 // hkStackTracer::CallTree::`scalar deleting destructor'
 namespace f4m_14175b570 {

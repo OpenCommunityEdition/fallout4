@@ -4,118 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140f38be0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140f38bf0 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
-{
-    ptr->first = first;
-    ptr->second = second;
-    return ptr;
-}
-}   // namespace f4m_140f38bf0
-
-// @f4 0x140f38c00
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140f38c10 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140f38c10
-
-// @f4 0x140f38c40
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_140f38c50 {
-struct Pair140f38c50 { int value; };
-
-Pair140f38c50* lambda_3917b636_ctor(Pair140f38c50* self, Pair140f38c50* other)
-{
-    self->value = other->value;
-    return self;
-}
-}   // namespace f4m_140f38c50
-
-// @f4 0x140f38c50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f38c60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140f38c60
-
-// @f4 0x140f38ca0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f38cb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f38cb0
-
 // @f4 0x140f38cf0
 // MovementHandlerAgentPlayerControlsActionTrigger::MovementHandlerAgentPlayerControlsActionTrigger   movementhandleragentplayercontrolsactiontrigger.cpp:24
 namespace f4m_140f38d00 {
@@ -560,18 +448,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aaec90
 
-// @f4 0x142aaec90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aaeca0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aaeca0
-
 // @f4 0x142aaeca0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142aaecb0 {
@@ -595,31 +471,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142aaecc0
-
-// @f4 0x142aaecc0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142aaecd0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142aaecd0
-
-// @f4 0x142aaece0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142aaecf0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142aaecf0
 
 // @f4 0x142aaed00
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -744,16 +595,6 @@ void DestroyNiPtrArray_142be51a0() {
     }
 }
 }   // namespace f4m_142be51a0
-
-// @f4 0x142be51f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be5200 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be5200
 
 // @f4 0x142be5200
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

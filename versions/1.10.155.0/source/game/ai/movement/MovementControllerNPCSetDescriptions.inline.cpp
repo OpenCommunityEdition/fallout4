@@ -9,6 +9,7 @@ class __declspec(dllexport) BSPathingStreamWrite;
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentactorstate.h"
+#include "bspathfinding/movementagentpathfollowerstandard.h"
 #include "bspathfinding/movementcontrollerdescription.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
@@ -31,6 +32,7 @@ template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 2>>(BSTSm
 template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 3>>(BSTSmallArray<BSFixedString, 3> const &);
 template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 4>>(BSTSmallArray<BSFixedString, 4> const &);
 template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 5>>(BSTSmallArray<BSFixedString, 5> const &);
+template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerStandard::CANNED_TURN_STATE>(MovementAgentPathFollowerStandard::CANNED_TURN_STATE);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorState::FACE_TARGET_PRIORITY>(MovementAgentActorState::FACE_TARGET_PRIORITY);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE>(MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE);

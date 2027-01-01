@@ -6,13 +6,21 @@ class __declspec(dllexport) AIWorldLocationContext;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/fileio/tesfile.h"
+#ifdef BETAVERSION
+#include "shared/ai/bgspackagedataobjectlist.local.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#endif
 
 template bool CompareArrays<ObjectListItem, ArrayEqualFunctor<ObjectListItem, ObjectListItem>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<ObjectListItem, ObjectListItem> const &);
 template bool CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &);
@@ -52,5 +60,7 @@ template BSTArrayIterator<ObjectListItem> BSTArray<ObjectListItem, BSTArrayHeapA
 template BSTArrayConstIterator<ObjectListItem> BSTArray<ObjectListItem, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION
+template unsigned int Find<ObjectListItem, ObjectListValidTargetFunctor, BSTArrayHeapAllocator, TESObjectREFR>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, TESObjectREFR const &, unsigned int, ObjectListValidTargetFunctor const &);
+template bool IsInArray<ObjectListItem, ObjectListValidTargetFunctor, BSTArrayHeapAllocator, TESObjectREFR>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> const &, TESObjectREFR const &, ObjectListValidTargetFunctor const &);
 template unsigned int SortedInsert<ObjectListItem, BSTArrayHeapAllocator>(BSTArray<ObjectListItem, BSTArrayHeapAllocator> &, ObjectListItem const &);
 #endif

@@ -6,18 +6,6 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c49c00
-// BSTreadTransfInterpolator::LinkObject   bstreadtransfinterpolator.cpp:76
-namespace f4m_141c49c10 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void BSTreadTransfInterpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c49c10
-
 // @f4 0x141c49c10
 // BSTreadTransfInterpolator::RegisterStreamables   bstreadtransfinterpolator.cpp:86
 namespace f4m_141c49c20 {
@@ -217,18 +205,6 @@ void BSTreadTransfInterpolator::BSTreadTransfInterpolator_SaveBinary(Stream_141c
 }
 }   // namespace f4m_141c49cb0
 
-// @f4 0x141c49d70
-// BSTreadTransfInterpolator::IsEqual   bstreadtransfinterpolator.cpp:128
-namespace f4m_141c49d80 {
-void NiKeyBasedInterpolator_IsEqual();
-
-void BSTreadTransfInterpolator_IsEqual(void)
-{
-    NiKeyBasedInterpolator_IsEqual();
-    return;
-}
-}   // namespace f4m_141c49d80
-
 // @f4 0x141c4a160
 // BSTreadTransfInterpolator::BSTreadTransfInterpolator   bstreadtransfinterpolator.cpp:31
 namespace f4m_141c4a170 {
@@ -382,17 +358,6 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
 }
 }   // namespace f4m_141c4a220
 
-// @f4 0x141c4a2d0
-// BSTreadTransfInterpolator::GetKeyChannelCount   bstreadtransfinterpolator.cpp:213
-namespace f4m_141c4a2e0 {
-class BSTreadTransfInterpolator;
-
-unsigned int BSTreadTransfInterpolator_GetKeyChannelCount(const BSTreadTransfInterpolator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141c4a2e0
-
 // @f4 0x141c4a2e0
 // BSTreadTransfInterpolator::GetKeyCount   bstreadtransfinterpolator.cpp:223
 namespace f4m_141c4a2f0 {
@@ -462,28 +427,6 @@ uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyType(uint16_
     return 0;
 }
 }   // namespace f4m_141c4a310
-
-// @f4 0x141c4a320
-// BSTreadTransfInterpolator::GetKeyContent   bstreadtransfinterpolator.cpp:270
-namespace f4m_141c4a330 {
-// The kind of key content of a channel: 0 for channel 0, the only one; 6 for any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (BSTreadTransfInterpolator); its data field as the NIF format names it (src: nif.xml (NifTools), Data).
-class BSTreadTransfInterpolator : public NiObject
-{
-public:
-    uint32_t BSTreadTransfInterpolator_GetKeyContent(uint16_t channel) const;
-
-};
-
-uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyContent(uint16_t channel) const
-{
-    return channel == 0 ? 0 : 6;
-}
-}   // namespace f4m_141c4a330
 
 // @f4 0x141c4a330
 // BSTreadTransfInterpolator::GetKeyArray   bstreadtransfinterpolator.cpp:283
@@ -659,29 +602,6 @@ unsigned char BSTreadTransfInterpolator_GetChannelPosed(Object* apThis)
 	return 0;
 }
 }   // namespace f4m_141c4a380
-
-// @f4 0x141c4a450
-// BSTreadTransfInterpolator::IsTransformValueSupported   bstreadtransfinterpolator.cpp:348
-namespace f4m_141c4a460 {
-class BSTreadTransfInterpolator;
-
-bool BSTreadTransfInterpolator_IsTransformValueSupported(const BSTreadTransfInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c4a460
-
-// @f4 0x141c4a460
-// CreateNS_BSTreadTransfInterpolator::Create   bstreadtransfinterpolator.cpp:48
-namespace f4m_141c4a470 {
-void BSTreadTransfInterpolator_CreateObject();
-
-void CreateNS_BSTreadTransfInterpolator_Create(void)
-{
-    BSTreadTransfInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c4a470
 
 // @f4 0x141c4a480
 // BSTreadTransfInterpolator::LinkInfo::LinkInfo

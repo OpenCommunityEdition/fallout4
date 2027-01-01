@@ -4,8 +4,14 @@ class __declspec(dllexport) DialogueResponse;
 class __declspec(dllexport) MenuTopicManager;
 
 #include "bscore/bstsingleton.h"
+#include "bsdevices/bsinputenablemanager.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/dialogue/dialogueresponse.h"
 #include "game/dialogue/menutopic.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template BSTSingletonSDM<MenuTopicManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>::BSTSingletonSDMBase();

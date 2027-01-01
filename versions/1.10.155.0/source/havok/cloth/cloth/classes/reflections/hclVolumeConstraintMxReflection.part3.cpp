@@ -102,56 +102,6 @@ hclVolumeConstraintMx::hclVolumeConstraintMx()
 }
 }   // namespace f4m_141e05250
 
-// @f4 0x141e055d0
-// hclVolumeConstraintMx::`scalar deleting destructor'
-namespace f4m_141e055e0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-struct HavokAllocator
-{
-    virtual void* Allocate(int32_t size);
-    virtual void* AllocateAligned(int32_t size);
-    virtual void Free(void* memory, int32_t size);
-};
-
-struct HavokMemoryRouter
-{
-    struct AllocatorState { void* allocator; void* start; void* cursor; void* end; };
-    AllocatorState stack;
-    AllocatorState temporary;
-    HavokAllocator* debugAllocator;
-    HavokAllocator* solverAllocator;
-    HavokAllocator* timerAllocator;
-    HavokAllocator* heap;
-};
-
-struct hclVolumeConstraintMx
-{
-    void* dispatch;
-    uint16_t references;
-    uint16_t allocationSize;
-    hclVolumeConstraintMx* hclVolumeConstraintMx_scalar_deleting_destructor(uint32_t flags);
-};
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-void hclVolumeConstraintMx_dtor(hclVolumeConstraintMx* constraint);
-
-hclVolumeConstraintMx* hclVolumeConstraintMx::hclVolumeConstraintMx_scalar_deleting_destructor(uint32_t flags)
-{
-    hclVolumeConstraintMx_dtor(this);
-    if (flags & 1)
-    {
-        const uint16_t allocation = allocationSize;
-        int32_t size = 0x60;
-        if (allocation != 0xffff)
-            size = allocation;
-        HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(this, size);
-    }
-    return this;
-}
-}   // namespace f4m_141e055e0
-
 // @f4 0x142b10100
 // `dynamic initializer for 'hclVolumeConstraintMxApplyBatchDataClass''   hclvolumeconstraintmxreflection.cpp:156
 namespace f4m_142b10110 {

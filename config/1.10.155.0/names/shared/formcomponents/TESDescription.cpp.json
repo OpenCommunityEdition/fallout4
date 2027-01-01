@@ -54,7 +54,6 @@
 "?ReplaceTagsWithText_f@f4m_14014fb50@@YAX_J0@Z": "??$ReplaceTagsWithText@VDescriptionReplaceTagsFunc@?A0xda47f2b9@@@@YAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@AEAVDescriptionReplaceTagsFunc@?A0xda47f2b9@@@Z",
 "?ScrapHeap_Allocate@ScrapHeap@f4m_14014ff40@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "?ScrapHeap_Deallocate@ScrapHeap@f4m_14014ff40@@QEAAXPEAX@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
-"?TESDescription_ClearDataComponent@f4m_14014fa50@@YAXXZ": "?ClearDataComponent@TESDescription@@UEAAXXZ",
 "?TESDescription_GetDescriptionFormatted@f4m_14014fb50@@YAX_J0000@Z": "?GetDescriptionFormatted@TESDescription@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBD1PEBVTESForm@@@Z",
 "?TESDescription_InitializeDataComponent@f4m_14014fa40@@YAXPEAUSelf14014fa40@1@@Z": "?InitializeDataComponent@TESDescription@@UEAAXXZ",
 "?TESDescription_LoadDescriptionFromFile@f4m_14014faf0@@YAXPEAVTESDescription@1@PEAVBSString@1@PEAVTESForm@@@Z": "?LoadDescriptionFromFile@TESDescription@@IEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESForm@@@Z",

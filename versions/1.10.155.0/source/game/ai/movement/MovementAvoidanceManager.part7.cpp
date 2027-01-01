@@ -10,48 +10,6 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 
-// @f4 0x140f24c60
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f24c70 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f24c70
-
-// @f4 0x140f24cb0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f24cc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f24cc0
-
 // @f4 0x140f24d00
 // MovementAvoidanceManager::MovementAvoidanceManager   movementavoidancemanager.cpp:31
 namespace f4m_140f24d10 {
@@ -954,32 +912,6 @@ uint32_t BSTArray_Add(AvoidanceStorage* self, const AvoidanceRecord* record, flo
 }
 }   // namespace f4m_140f25920
 
-// @f4 0x140f25b80
-// ArrayQuickSortRecursive<BSTTuple<IMovementAvoidanceManager::AvoidanceData,float>,TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData,float>,BSScrapArrayAllocator>   bstarrayalg.inl:75
-namespace f4m_140f25b90 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(Sorter* sorter, void* data, uint32_t low, uint32_t high);
-
-// Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_t high)
-{
-    if (low < high) {
-        do {
-            uint32_t pivot = ArrayPartitionRecursive(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
-                break;
-            low = pivot + 1;
-        } while (low < high);
-    }
-}
-}   // namespace f4m_140f25b90
-
 // @f4 0x140f25c10
 // BSTArray<IMovementAvoidanceManager::AvoidanceData,BSTArrayHeapAllocator>::ConstructItems<IMovementAvoidanceManager::AvoidanceData const &>   bstarray.inl:1352
 namespace f4m_140f25c20 {
@@ -1241,43 +1173,6 @@ extern "C" void ProcessLists_ForHighProcessArray(Cls_140838e50* self, void* arg)
     }
 }
 }   // namespace f4m_140f26280
-
-// @f4 0x140f262d0
-// QuickSort<BSTTuple<IMovementAvoidanceManager::AvoidanceData,float>,TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData,float>,BSScrapArrayAllocator>   bstarrayalg.inl:99
-namespace f4m_140f262e0 {
-// The array whose elements are being sorted: the element buffer sits at +0x08 and
-// the element count at +0x18.  A partition/search context is threaded through the
-// helper calls in the second argument.
-struct SortableArray {
-    void*       reserved0;
-    void*       elements;
-    void*       reserved10;
-    uint32_t    count;
-};
-
-struct SortContext;
-
-uint32_t ArrayPartitionRecursive(SortableArray* array, SortContext* context, uint32_t begin, uint32_t end);
-void ArrayQuickSortRecursive_f(SortableArray* array, SortContext* context, uint32_t begin, uint32_t end);
-
-// Top level sort driver: partition the whole range, then sort the two sides.
-void QuickSort_f(SortableArray* array, SortContext* context)
-{
-    uint32_t n = array->count;
-    if (n <= 1)
-        return;
-
-    uint32_t last = n - 1;
-    if (last == 0)
-        return;
-
-    uint32_t pivot = ArrayPartitionRecursive(array, context, 0, last);
-    if (pivot != 0)
-        ArrayQuickSortRecursive_f(array, context, 0, pivot - 1);
-    if (pivot < array->count - 1)
-        ArrayQuickSortRecursive_f(array, context, pivot + 1, last);
-}
-}   // namespace f4m_140f262e0
 
 // @f4 0x140f266b0
 // BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData,float> >::~BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData,float> >
@@ -1791,18 +1686,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aae5f0
 
-// @f4 0x142aae5f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aae600 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aae600
-
 // @f4 0x142aae600
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142aae610 {
@@ -1949,16 +1832,6 @@ void DestroyNiPtrArray_142be4fc0() {
     }
 }
 }   // namespace f4m_142be4fc0
-
-// @f4 0x142be5010
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be5020 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be5020
 
 // @f4 0x142be5020
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

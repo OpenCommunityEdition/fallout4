@@ -22,6 +22,7 @@ namespace BSScript { class __declspec(dllexport) CompiledScriptLoader; }
 #include "bscore/bstscrapset.h"
 #include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptcompiledscriptloader.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptistore.h"
 #include "bsscript/bsscriptunlinkedtypes.h"

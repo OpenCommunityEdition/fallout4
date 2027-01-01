@@ -10,10 +10,21 @@ class __declspec(dllexport) ExtraDataList;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extrainitactions.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::GetAt<IBSTCreator<InitActionI> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<InitActionI> const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::KillTable<void (unsigned int const &, IBSTCreator<InitActionI> const *const &)>(void (&)(unsigned int const &, IBSTCreator<InitActionI> const *const &), bool);
@@ -61,6 +72,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCrea
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<InitActionI> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<InitActionI> const *>>>::GetAt(unsigned int const &, IBSTCreator<InitActionI> const *&) const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::GetAt(BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::GetAtImpl(unsigned int const &, IBSTCreator<InitActionI> const *&) const;
+template struct Emit<BSExtraData * (TESObjectREFR::*)(unsigned char) const, &TESObjectREFR::GetExtraData>;
 template IBSTCreator<InitActionI> const * BSTFactoryManager<unsigned int, IBSTCreator<InitActionI>, 16, ::BSTSingletonImplicit>::GetFactory(unsigned int const &);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<InitActionI> const *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>>, 16>>::HashToIndex(unsigned int) const;

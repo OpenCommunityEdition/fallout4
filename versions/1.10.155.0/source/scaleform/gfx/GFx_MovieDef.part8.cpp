@@ -4490,14 +4490,6 @@ bool ResourceData::CreateResource(ResourceBindData* pbindData, LoadStates* plp, 
 } // namespace Scaleform
 }   // namespace f4m_1421f8570
 
-// @f4 0x1421f85b0
-// Scaleform::ConstructorMov<Scaleform::GFx::FontResource *>::Destruct   sf_allocator.h:359
-namespace f4m_1421f85c0 {
-// Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Destruct() {
-}
-}   // namespace f4m_1421f85c0
-
 // @f4 0x1421f87c0
 // Scaleform::GFx::MovieDefImpl::DoesDirectlyImport   gfx_moviedef.cpp:2397
 namespace f4m_1421f87d0 {
@@ -5197,25 +5189,6 @@ uint64_t Scaleform_HashsetNodeEntry_GetCachedHash(UnkObject_1421f9580* obj, uint
     return ((uint64_t)value >> 8 ^ value) & mask;
 }
 }   // namespace f4m_1421f9580
-
-// @f4 0x1421f9590
-// Scaleform::ArrayDataBase<Scaleform::GFx::FontResource *,Scaleform::AllocatorGH<Scaleform::GFx::FontResource *,2>,Scaleform::ArrayDefaultPolicy>::GetCapacity   sf_array.h:100
-namespace f4m_1421f95a0 {
-// Scaleform_ArrayDataBase_GetCapacity: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t Scaleform_ArrayDataBase_GetCapacity(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_1421f95a0
 
 // @f4 0x1421f9bc0
 // Scaleform::GFx::MovieDefImpl::GetExportedResourceIdByName   gfx_moviedef.cpp:2415
@@ -8936,84 +8909,6 @@ void* DataAllocator::OverflowAlloc(UPInt bytes)
 } // namespace Scaleform
 }   // namespace f4m_1421fc420
 
-// @f4 0x1421fc650
-// Scaleform::ArrayData<Scaleform::GFx::FontResource *,Scaleform::AllocatorGH<Scaleform::GFx::FontResource *,2>,Scaleform::ArrayDefaultPolicy>::PushBack   sf_array.h:242
-namespace f4m_1421fc660 {
-namespace Scaleform
-{
-    typedef size_t UPInt;
-
-    class MemoryHeap;
-
-    namespace GFx { class FontResource; }
-
-    template<class T, int SID>
-    struct AllocatorGH
-    {
-        static void Construct(void* p, const T& source)
-        {
-            ::new (p) T(source);
-        }
-
-        static void ConstructArray(void* p, UPInt count)
-        {
-            T* pdata = static_cast<T*>(p);
-            for (UPInt i = 0; i < count; ++i)
-                ::new (pdata + i) T;
-        }
-    };
-
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
-
-    template<class T, class Allocator, class SizePolicy>
-    struct ArrayDataBase
-    {
-        void Reserve(const void* pheapAddr, UPInt newCapacity);
-
-        void ResizeNoConstruct(const void* pheapAddr, UPInt newSize)
-        {
-            UPInt oldSize = Size;
-            if (newSize < oldSize)
-            {
-                if (newSize < (Policy.GetCapacity() >> 1))
-                {
-                    Reserve(pheapAddr, newSize);
-                }
-            }
-            else if (newSize > Policy.GetCapacity())
-            {
-                Reserve(pheapAddr, newSize + (newSize >> 2));
-            }
-            Size = newSize;
-        }
-
-        T*         Data;
-        UPInt      Size;
-        SizePolicy Policy;
-    };
-
-    template<class T, class Allocator, class SizePolicy>
-    struct ArrayData : ArrayDataBase<T, Allocator, SizePolicy>
-    {
-        typedef ArrayDataBase<T, Allocator, SizePolicy> BaseType;
-
-        // src: PC_PDB_2019 0x1421fc660
-        void PushBack(const T& val)
-        {
-            BaseType::ResizeNoConstruct(this, this->Size + 1);
-            Allocator::Construct(this->Data + this->Size - 1, val);
-        }
-    };
-
-    template void ArrayData<GFx::FontResource*, AllocatorGH<GFx::FontResource*, 2>, ArrayDefaultPolicy>::PushBack(GFx::FontResource* const& val);
-}
-}   // namespace f4m_1421fc660
-
 // @f4 0x1421fcc90
 // Scaleform::GFx::GFxMovieDataDefFileKeyInterface::Release   gfx_moviedef.cpp:1111
 namespace f4m_1421fcca0 {
@@ -9130,114 +9025,6 @@ void LoadProcess::GFx_LoadProcess_ReportProgress(const String& fileURL, const Ta
 }
 }   // namespace f4m_1421fccc0
 
-// @f4 0x1421fcd90
-// Scaleform::ArrayDataBase<Scaleform::GFx::FontResource *,Scaleform::AllocatorGH<Scaleform::GFx::FontResource *,2>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_1421fcda0 {
-namespace Scaleform {
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo
-{
-    AllocInfo(unsigned statId) : StatId(statId) {}
-    unsigned StatId;
-};
-
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
-
-}
-
-// Scaleform::Memory::pGlobalHeap (no symbol in the shared map)
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, UPInt newCapacity);
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-}
-
-namespace Scaleform {
-template <class T, int SID>
-struct AllocatorGH
-{
-    static void* Alloc(const void*, UPInt size)
-    {
-        AllocInfo info(SID);
-        return Scaleform_Memory_pGlobalHeap->Alloc(size, &info);
-    }
-    static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-}
-
-namespace Scaleform {
-namespace GFx {
-class FontResource;
-}
-}
-
-namespace Scaleform {
-// src: PC_PDB_2019 0x1421fcda0
-template <>
-void ArrayDataBase<Scaleform::GFx::FontResource*, AllocatorGH<Scaleform::GFx::FontResource*, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity)
-{
-    typedef AllocatorGH<Scaleform::GFx::FontResource*, 2> Allocator;
-    if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-        return;
-    if (newCapacity == 0) {
-        if (Data) {
-            Allocator::Free(Data);
-            Data = 0;
-        }
-        Policy.SetCapacity(0);
-    } else {
-        UPInt gran = Policy.GetGranularity();
-        newCapacity = (newCapacity + gran - 1) / gran * gran;
-        if (Data) {
-            Data = (Scaleform::GFx::FontResource**)Allocator::Realloc(Data, sizeof(Scaleform::GFx::FontResource*) * newCapacity);
-        } else {
-            Data = (Scaleform::GFx::FontResource**)Allocator::Alloc(pheapAddr, sizeof(Scaleform::GFx::FontResource*) * newCapacity);
-        }
-        Policy.SetCapacity(newCapacity);
-    }
-}
-}
-}   // namespace f4m_1421fcda0
-
 // @f4 0x1421fd1f0
 // Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::GFx::MovieDataDef::SceneInfo,2,Scaleform::ArrayDefaultPolicy> >::Reset   sf_autoptr.h:74
 namespace f4m_1421fd200 {
@@ -9347,29 +9134,6 @@ void Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::Allocat
     }
 }
 }   // namespace f4m_1421fd2a0
-
-// @f4 0x1421fd320
-// Scaleform::ArrayDataBase<Scaleform::GFx::FontResource *,Scaleform::AllocatorGH<Scaleform::GFx::FontResource *,2>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176
-namespace f4m_1421fd330 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
-extern "C" void Scaleform_ArrayDataBase_Reserve(ArrData* self, void* heap, uint64_t newCap);
-
-void target_1421fd330(ArrData* self, void* heap, uint64_t newSize) {
-    if (newSize < self->size) {
-        if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve(self, heap, newSize);
-        }
-    } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve(self, heap, newSize + (newSize >> 2));
-    }
-    self->size = newSize;
-}
-}   // namespace f4m_1421fd330
 
 // @f4 0x1421fdde0
 // Scaleform::GFx::MovieDefImpl::BindTaskData::SetBindState   gfx_moviedef.cpp:1928

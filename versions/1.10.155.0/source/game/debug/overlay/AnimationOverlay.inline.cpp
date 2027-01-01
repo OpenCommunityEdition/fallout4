@@ -9,7 +9,10 @@ class __declspec(dllexport) hkbNode;
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
@@ -18,6 +21,9 @@ class __declspec(dllexport) hkbNode;
 #endif
 
 #ifdef BETAVERSION
+template unsigned int ArrayPartitionRecursive<BSFixedString, int (BSFixedString const &, BSFixedString const &), BSTArrayHeapAllocator>(BSTArray<BSFixedString, BSTArrayHeapAllocator> &, int (&)(BSFixedString const &, BSFixedString const &), unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<BSFixedString, int (BSFixedString const &, BSFixedString const &), BSTArrayHeapAllocator>(BSTArray<BSFixedString, BSTArrayHeapAllocator> &, int (&)(BSFixedString const &, BSFixedString const &), unsigned int, unsigned int);
+template void QuickSort<BSFixedString, int (BSFixedString const &, BSFixedString const &), BSTArrayHeapAllocator>(BSTArray<BSFixedString, BSTArrayHeapAllocator> &, int (&)(BSFixedString const &, BSFixedString const &));
 template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> & BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator=(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &);
 template BSTPoint2Base<unsigned int> & BSTPoint2Base<unsigned int>::operator=(BSTPoint2Base<unsigned int> const &);
 template hkbNodeInfo *const & hkArrayBase<hkbNodeInfo *>::operator[](int) const;

@@ -1,10 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCharacterProxy.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
-#include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/types/hkrefptr.h"
-#endif
+class __declspec(dllexport) hknpBSCharacterProxy;
 
-#ifdef BETAVERSION
-template hkReferencedObject * hkRefPtr<hkReferencedObject>::operator->() const;
-#endif
+#include "bshavok/bhkcharacterproxy.h"
+

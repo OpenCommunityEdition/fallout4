@@ -13,12 +13,16 @@ class __declspec(dllexport) HUDMeter;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmeterbase.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/menus/hudmenu.h"
 #include "game/interface/uimessagedata.h"
 
 template <class Function, Function pFunction>
@@ -168,12 +172,15 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<Showi
 template BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template PowerArmorGeometry & BSTSingletonSDM<PowerArmorGeometry, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>>>>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>>>>::QInstance();
 template BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>>>>::QInstance();
+template PowerArmorGeometry & BSTSingletonSDMBase<BSTSDMTraits<PowerArmorGeometry, BSTSingletonSDMOpStaticBuffer<PowerArmorGeometry>>>::QInstance();
 template BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>>>>::QInstancePtr();
+template PowerArmorGeometry *& BSTSingletonSDMBase<BSTSDMTraits<PowerArmorGeometry, BSTSingletonSDMOpStaticBuffer<PowerArmorGeometry>>>::QInstancePtr();
 template struct Emit<const BSTSmallArray<float, 16> & (HUDActionPointData::*)() const, &HUDActionPointData::QSegments>;
 template BSFixedStringCS & BSTOptional<BSFixedStringCS>::QValue();
 template void BSTEventSource<MeleeAttackJustReleasedEvent>::RegisterSink(BSTEventSink<MeleeAttackJustReleasedEvent> *);

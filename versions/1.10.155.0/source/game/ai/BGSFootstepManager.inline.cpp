@@ -3,8 +3,11 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/bgsfootstepmanager.h"
+#include "shared/fileio/tesdatahandler.h"
 
 template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTEventSource<BGSFootstepEvent>::BSTEventSource();

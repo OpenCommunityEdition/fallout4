@@ -13,7 +13,10 @@ class __declspec(dllexport) BGSStoryManagerEventNode;
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/radiant_story/bgsstorymanager.h"
@@ -22,6 +25,7 @@ class __declspec(dllexport) BGSStoryManagerEventNode;
 #include "shared/radiant_story/bgsstorymanagerquestnode.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
 #include "shared/radiant_story/bgsstorymanagertreevisitor.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 
 template unsigned int BSCRC32::CRC<BGSRegisteredStoryEvent const *>(BGSRegisteredStoryEvent const *const &, unsigned int);

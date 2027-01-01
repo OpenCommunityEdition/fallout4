@@ -403,18 +403,6 @@ void InitIdentityMatrix_142a81750()
 }
 }   // namespace f4m_142a81750
 
-// @f4 0x142a81790
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a817a0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a817a0
-
 // @f4 0x142a817a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a817b0 {
@@ -468,16 +456,6 @@ void DestroyNiPtrArray_142bcb0e0() {
     }
 }
 }   // namespace f4m_142bcb0e0
-
-// @f4 0x142bcb130
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bcb140 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bcb140
 
 // @f4 0x142bcb140
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

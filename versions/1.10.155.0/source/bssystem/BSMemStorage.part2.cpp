@@ -80,39 +80,6 @@ void* BSMemStorage_dtor(Object* apArg1)
 }
 }   // namespace f4m_141b58f10
 
-// @f4 0x141b58f70
-// BSMemStorage::GetSize   bsmemstorage.cpp:29
-namespace f4m_141b58f80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* BSMemStorage_GetSize(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_141b58f80
-
-// @f4 0x141b58f80
-// BSMemStorage::GetPosition   bsmemstorage.cpp:36
-namespace f4m_141b58f90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* BSMemStorage_GetPosition(UnkObject* self) {
-    return self->unk28;
-}
-}   // namespace f4m_141b58f90
-
 // @f4 0x141b58f90
 // BSMemStorage::Seek   bsmemstorage.cpp:45
 namespace f4m_141b58fa0 {
@@ -255,39 +222,6 @@ int BSMemStorage_Write(Object* apArg1, unsigned __int64 apArg2, const unsigned c
     return 0;
 }
 }   // namespace f4m_141b59080
-
-// @f4 0x141b590d0
-// BSCounterStorage::GetSize   bsmemstorage.cpp:113
-namespace f4m_141b590e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* BSCounterStorage_GetSize(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_141b590e0
-
-// @f4 0x141b590e0
-// BSCounterStorage::GetPosition   bsmemstorage.cpp:120
-namespace f4m_141b590f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* BSCounterStorage_GetPosition(UnkObject* self) {
-    return self->unk28;
-}
-}   // namespace f4m_141b590f0
 
 // @f4 0x141b590f0
 // BSCounterStorage::Seek   bsmemstorage.cpp:129

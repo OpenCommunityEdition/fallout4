@@ -19,12 +19,9 @@
 "?hkMath_quadFabs@f4m_141a6b790@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadFabs",
 "?hkMath_quadReciprocal@f4m_141a6b740@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
 "?hkMath_quadReciprocalSquareRoot@f4m_141a6b760@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadReciprocalSquareRoot",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a6bee0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbnpCharacterController_dtor@f4m_141a6b810@@YAPEAXPEAUObject@1@@Z": "??1hkbnpCharacterController@@UEAA@XZ",
-"?hkbnpCharacterController_op_delete@f4m_141a6bee0@@YAXPEAUGameObject@1@_K@Z": "??3hkbnpCharacterController@@SAXPEAX_K@Z",
 "?hkbnpCharacterController_setCollisionFilterInfo@f4m_141a6bcc0@@YAXPEA_JI@Z": "?setCollisionFilterInfo@hkbnpCharacterController@@UEAAXI@Z",
 "?hknpWorld_setBodyCollisionFilterInfo@f4m_141a6bcc0@@YAX_KII0@Z": "?setBodyCollisionFilterInfo@hknpWorld@@QEAAXUhknpBodyId@@IW4RebuildCachesMode@1@@Z",
-"?target_141a6bfc0@f4m_141a6bfc0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbnpCharacterController@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbnpCharacterController_dtor": "??1hkbnpCharacterController@@UEAA@XZ"

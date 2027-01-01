@@ -2,5 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActorValue;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/ai/actorvalue.h"
 

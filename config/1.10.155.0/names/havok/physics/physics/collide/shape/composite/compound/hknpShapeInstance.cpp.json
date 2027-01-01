@@ -8,9 +8,5 @@
 "?setShape@hknpShapeInstance@f4m_141659a30@@QEAAXPEBVhknpShape@2@@Z": "?setShape@hknpShapeInstance@@QEAAXPEBVhknpShape@@@Z",
 "?setTransform@hknpShapeInstance@f4m_141659af0@@QEAAXAEBVhkTransformf@@@Z": "?setTransform@hknpShapeInstance@@QEAAXAEBVhkTransformf@@@Z",
 "DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30"
-},
-"3": {
-"??4?$hkRefPtr@VObj_141659ea0@f4m_141659ea0@@@f4m_141659ea0@@QEAAXPEAVObj_141659ea0@1@@Z": "??4?$hkRefPtr@$$CBVhknpShape@@@@QEAAXPEBVhknpShape@@@Z",
-"DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30"
 }
 }

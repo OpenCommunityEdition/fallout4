@@ -39,11 +39,6 @@
 "?hkPackedVector8_3_roundingCorrectionCst_f@@3T__m128i@@B": "?hkPackedVector8_3_roundingCorrectionCst@@3QBIB"
 },
 "7": {
-"?hkIntVector_getU8@f4m_14175ad50@@YAEPEAUObj_14175ad50@1@@Z": "??$getU8@$02@hkIntVector@@QEBAEXZ",
-"?hkIntVector_getU8_2@Obj_14175ad60@f4m_14175ad60@@QEAAEXZ": "??$getU8@$06@hkIntVector@@QEBAEXZ",
-"?hkIntVector_getU8_3@Obj_14175ad70@f4m_14175ad70@@QEAAEXZ": "??$getU8@$0L@@hkIntVector@@QEBAEXZ",
-"?hkIntVector_loadAsFloat32BitRepresentation@f4m_14175afb0@@YAXPEAUUnk32@1@PEBU21@@Z": "?loadAsFloat32BitRepresentation@hkIntVector@@QEAAXAEBVhkVector4f@@@Z",
-"?hkVector4UtilImpl_convertVector@f4m_14175afa0@@YAXPEBUDoubleQuad_14175afa0@1@PEAT__m128@@@Z": "?convertVector@?$hkVector4UtilImpl@N@@SAXAEBVhkVector4d@@AEAVhkVector4f@@@Z",
-"?setSubU32@hkIntVector@f4m_14175afc0@@QEAAXAEBV12@0@Z": "?setSubU32@hkIntVector@@QEAAXAEBV1@0@Z"
+"?hkVector4UtilImpl_convertVector@f4m_14175afa0@@YAXPEBUDoubleQuad_14175afa0@1@PEAT__m128@@@Z": "?convertVector@?$hkVector4UtilImpl@N@@SAXAEBVhkVector4d@@AEAVhkVector4f@@@Z"
 }
 }

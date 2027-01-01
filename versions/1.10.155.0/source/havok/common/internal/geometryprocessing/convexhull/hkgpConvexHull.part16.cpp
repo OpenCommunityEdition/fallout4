@@ -12,39 +12,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x14181d210
-// hkMemoryAllocator::_bufAlloc<hkSphere>   hkmemoryallocator.h:187
-namespace f4m_14181d220 {
-// src: PC_PDB_2019 0x14181d220
-// The 2019 PDB name for this address is hkMemoryAllocator::_bufAlloc<hkSphere>.
-
-// The sphere the allocation is made for.
-struct hkSphere
-{
-    float m_values[4]; // 0x00
-};
-
-// The engine's allocator, whose vtable entry takes a size request.
-class hkMemoryAllocator
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void* Alloc(int* pBytes); // slot 3
-};
-
-// Allocates room for count spheres and corrects count to the number of
-// spheres the allocator actually granted.
-hkSphere* hkMemoryAllocator_bufAlloc_2(hkMemoryAllocator& alloc, int& count)
-{
-    int bytes = count * static_cast<int>(sizeof(hkSphere));
-    void* pBuffer = alloc.Alloc(&bytes);
-    count = bytes / static_cast<int>(sizeof(hkSphere));
-    return static_cast<hkSphere*>(pBuffer);
-}
-}   // namespace f4m_14181d220
-
 // @f4 0x141823e80
 // hkLocalBuffer<hkMxVector<4> >::hkLocalBuffer<hkMxVector<4> >   hklocalbuffer.h:69
 namespace f4m_141823e90 {

@@ -7,71 +7,6 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x140a231e0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a231f0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a231f0
-
-// @f4 0x140a23230
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a23240 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140a23240 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140a23240 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140a23240* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140a23240* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140a23240** item)
-{
-    EntryManager140a23240* manager = DAT_1458cd0a0;
-    Entry140a23240* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140a23240
-
 // @f4 0x140a233a0
 // HUDCriticalMeter::SetForceVisible   hudcriticalmeter.cpp:76
 namespace f4m_140a233b0 {
@@ -111,38 +46,6 @@ float HUDCriticalMeter_CalculatePercent()
 }
 }   // namespace f4m_140a233d0
 
-// @f4 0x140a23510
-// <lambda_6bb32b48a5ff54e2d2dbbe70f5ef6947>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a23520 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_6bb32b48_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a23520
-
 // @f4 0x140a23590
 // <lambda_cdab13826f0b47e1209e9ae2efe57b70>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140a235a0 {
@@ -174,67 +77,6 @@ bool lambda_cdab1382_op_call(const RegistryKey* key, RegistryItem* const& item)
     return false;
 }
 }   // namespace f4m_140a235a0
-
-// @f4 0x140a23620
-// <lambda_194182d8b652c93834fb0b9762c798f7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a23630 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140a23630 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140a23630 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140a23630* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140a23630* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_194182d8_op_call(void* context, Entry140a23630** item)
-{
-    EntryManager140a23630* manager = DAT_1438ccfd0;
-    Entry140a23630* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140a23630
-
-// @f4 0x140a23670
-// <lambda_194182d8b652c93834fb0b9762c798f7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a23680 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_194182d8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a23680
 
 // @f4 0x140a236f0
 // <lambda_2fb4387f02df86b28d087f3bfe9e67e5>::operator()   bsqueuedresourcecollection.h:251
@@ -355,18 +197,6 @@ void* HUDCriticalMeter_scalar_deleting_destructor(HUDCriticalMeterView* object, 
 }
 }   // namespace f4m_140a23830
 
-// @f4 0x142a79520
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a79530 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a79530
-
 // @f4 0x142a79530
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142a79540 {
@@ -379,42 +209,6 @@ float bhkConvert_init_fBS2HkScaleSC()
     return 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142a79540
-
-// @f4 0x142a79550
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a79560 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a79560
-
-// @f4 0x142a79570
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a79580 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a79580
-
-// @f4 0x142a79590
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a795a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a795a0
 
 // @f4 0x142a795b0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -447,33 +241,3 @@ void InitUniformPointGlobal()
     vHk2BSScaleSC_f.z = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a795f0
-
-// @f4 0x142bc85d0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc85e0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc85e0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc85e0

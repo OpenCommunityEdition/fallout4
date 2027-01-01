@@ -15,6 +15,7 @@ namespace BSResource { class __declspec(dllexport) Location; }
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcelocation.h"
 #include "bsresource/bsresourcesdirectory.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 

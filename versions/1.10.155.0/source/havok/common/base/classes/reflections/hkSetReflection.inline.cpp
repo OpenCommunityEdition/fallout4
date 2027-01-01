@@ -19,6 +19,9 @@ template hkArray<hkIntRealPair, hkContainerHeapAllocator>::hkArray(hkFinishLoade
 template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkIntRealPair>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<unsigned __int64>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int>>::hkSet(hkFinishLoadedObjectFlag);
+template hkSet<hkIntRealPair, hkContainerHeapAllocator, hkMapOperations<hkIntRealPair>>::hkSet(hkFinishLoadedObjectFlag);
+template hkSet<unsigned __int64, hkContainerHeapAllocator, hkMapOperations<unsigned __int64>>::hkSet(hkFinishLoadedObjectFlag);
 template hkArray<hkIntRealPair, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkIntRealPair>::~hkArrayBase();
 template hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int>>::~hkSet();

@@ -28,10 +28,5 @@
 "?hkpLinearParametricCurve_getEnd@f4m_141f74d60@@YAMPEAUCountHolder_141f74d60@1@@Z": "?getEnd@hkpLinearParametricCurve@@UEBAMXZ",
 "?hkpLinearParametricCurve_isClosedLoop@f4m_141f74f40@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isClosedLoop@hkpLinearParametricCurve@@UEBA?AVhkBool@@XZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"7": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141f753d0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f753d0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpLinearParametricCurve_op_new@f4m_141f753d0@@YAPEAX_K@Z": "??2hkpLinearParametricCurve@@SAPEAX_K@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

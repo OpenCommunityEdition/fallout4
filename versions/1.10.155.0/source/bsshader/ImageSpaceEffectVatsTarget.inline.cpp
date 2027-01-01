@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ImageSpaceEffect;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/imagespaceeffect.h"
 #include "bsshader/imagespaceeffectparam.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"

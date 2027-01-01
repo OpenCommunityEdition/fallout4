@@ -4,6 +4,9 @@ class __declspec(dllexport) ActorCause;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/ai/actorcause.h"
 
 template void BSTArray<ActorCause *, BSTArrayHeapAllocator>::ConstructItems<ActorCause *const &>(unsigned int, unsigned int, ActorCause *const &);

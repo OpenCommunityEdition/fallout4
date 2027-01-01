@@ -48,35 +48,6 @@ void* getVtablehkbVariableValueSet_f()
 }
 }   // namespace f4m_1419b4430
 
-// @f4 0x1419b4450
-// hkbVariableValueSet::hkbVariableValueSet   hkbvariablevalueset.h:107
-namespace f4m_1419b4460 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dc2f10[];
-
-Object* hkbVariableValueSet_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dc2f10;
-    return apArg1;
-}
-}   // namespace f4m_1419b4460
-
-// @f4 0x1419b4460
-// hkbVariableValueSet::operator new   hkbvariablevalueset.h:23
-namespace f4m_1419b4470 {
-// src: PC_PDB_2019 0x1419b4470  static void* hkbVariableValueSet::operator new(unsigned __int64, void* p)
-void* hkbVariableValueSet_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1419b4470
-
 // @f4 0x142ae51b0
 // `dynamic initializer for 'hkbVariableValueSetClass''   hkbvariablevaluesetreflection.cpp:62
 namespace f4m_142ae51c0 {

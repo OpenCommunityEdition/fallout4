@@ -5,7 +5,6 @@
 "?NiBoundingVolume_ConvertToSphereBV_Safe@f4m_141bf38f0@@YAXPEAUEvent_141bf38f0@1@@Z": "?ConvertToSphereBV_Safe@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
 "?NiBoundingVolume_CreateFromStream@NiStream@f4m_141bf3500@@QEAAPEAVNiObject@2@XZ": "?CreateFromStream@NiBoundingVolume@@SAPEAV1@AEAVNiStream@@@Z",
 "?NiBoundingVolume_FindIntersect@f4m_141bf3690@@YAXMPEAUOperand_141bf3690@1@PEAX0111E11@Z": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
-"?NiBoundingVolume_LoadBinary@f4m_141bf3570@@YAXPEAVNiBoundingVolume@1@@Z": "?LoadBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
 "?NiBoundingVolume_SaveBinary@NiBoundingVolume@f4m_141bf3580@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
 "?NiBoundingVolume_ms_apfnLoaders@f4m_141bf3500@@3PAP6APEAVNiObject@1@PEAVNiStream@1@@ZA": "?ms_apfnLoaders@NiBoundingVolume@@1PAP6APEAV1@AEAVNiStream@@@ZA",
 "?NiBoundingVolume_ms_pfnConvertToSphereBV_Fast@f4m_141bf38d0@@3P6AXMPEAUEvent_141bf38d0@1@@ZEA": "?ms_pfnConvertToSphereBV_Fast@NiBoundingVolume@@1P6APEAV1@MAEBVNiPoint3@@@ZEA",

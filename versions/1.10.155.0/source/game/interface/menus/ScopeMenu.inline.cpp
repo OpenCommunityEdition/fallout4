@@ -3,6 +3,9 @@
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) BSFadeNode;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/scopemenu.h"

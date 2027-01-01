@@ -9,54 +9,6 @@
 #include <string>
 #include <intrin.h>
 
-// @f4 0x1412bdab0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412bdac0 {
-extern "C" {
-void BSResource_Streamer_RescheduleEntry(void* a, void* b, uint32_t c);
-extern void* DAT_1458cd0a0;
-}
-
-// lambda_3917b636_op_call: forward a non-null pointer to the global dispatcher.
-bool lambda_3917b636_op_call(void* self, void** arg)
-{
-    void* value = *arg;
-    if (value) {
-        void* global = DAT_1458cd0a0;
-        BSResource_Streamer_RescheduleEntry((char*)global + 0x200, value, *(uint32_t*)self);
-    }
-    return false;
-}
-}   // namespace f4m_1412bdac0
-
-// @f4 0x1412bdb00
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412bdb10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412bdb10
-
 // @f4 0x1412bdb50
 // UISaveLoadStaticData::SaveGame   uisaveloadstaticdata.cpp:25
 namespace f4m_1412bdb60 {
@@ -223,54 +175,6 @@ void UISaveLoadStaticData_FinishLoadGame(void* apArg1)
 }
 }   // namespace f4m_1412bdca0
 
-// @f4 0x1412bdcd0
-// <lambda_f5313769fefc7482afb3f7bb9b1bce19>::operator()   bgsbasealias.h:166
-namespace f4m_1412bdce0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_f5313769_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412bdce0
-
-// @f4 0x1412bdd00
-// <lambda_f5313769fefc7482afb3f7bb9b1bce19>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1412bdd10 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_f5313769(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412bdd10
-
 // @f4 0x1412bdd40
 // <lambda_b064fc8d70680f4cd8690bcb8a20ea3f>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1412bdd50 {
@@ -406,34 +310,6 @@ bool lambda_a2aa8df5_op_call(void* context, Entry1412bdfc0** item)
     return true;
 }
 }   // namespace f4m_1412bdfc0
-
-// @f4 0x1412be000
-// <lambda_a2aa8df5f9dbef57922f1e8fd9f9965a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412be010 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a2aa8df5(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412be010
 
 // @f4 0x1412be060
 // <lambda_e6f52dd9aa42ed5ab778a50aed27ad1d>::operator()   bsqueuedresourcecollection.h:251
@@ -572,31 +448,6 @@ bool lambda_5c80f889(void* entry)
     return true;
 }
 }   // namespace f4m_1412be220
-
-// @f4 0x142ad1550
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142ad1560 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142ad1560
-
-// @f4 0x142ad1570
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142ad1580 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142ad1580
 
 // @f4 0x142ad1590
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

@@ -160,80 +160,6 @@ uint64_t getVtablehclSimClothData_f()
 }
 }   // namespace f4m_141e001a0
 
-// @f4 0x141e002f0
-// hclSimClothData::hclSimClothData   hclsimclothdata.h:384
-namespace f4m_141e00300 {
-struct Member30
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	Member30 k30;
-};
-extern void* DAT_142e8b898[];
-void hkStringPtr_ctor(void* apThis);
-
-Object* hclSimClothData_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e8b898;
-	hkStringPtr_ctor(&apThis->k30);
-	return apThis;
-}
-}   // namespace f4m_141e00300
-
-// @f4 0x141e004e0
-// hclSimClothData::CollidableTransformMap::~CollidableTransformMap
-namespace f4m_141e004f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hclSimClothData_CollidableTransformMap_dtor(Object* apArg1)
-{
-    int value = apArg1->m24;
-    apArg1->m20 = 0;
-    if (value >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value & 0x3fffffff) * 0x40);
-    }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
-    int value2 = (&apArg1->m14)[0];
-    apArg1->m10 = 0;
-    if (value2 >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m8, (value2 & 0x3fffffff) * 4);
-    }
-    (&apArg1->m14)[0] = 0x80000000;
-    apArg1->m8 = 0;
-}
-}   // namespace f4m_141e004f0
-
 // @f4 0x141e005d0
 // hclSimClothData::CollidableTransformMap::operator delete   hclsimclothdata.h:233
 namespace f4m_141e005e0 {
@@ -324,93 +250,6 @@ void hclSimClothData_CollidableTransformMap_op_delete(void* p)
 }
 }   // namespace f4m_141e005e0
 
-// @f4 0x141e00610
-// hclSimClothData::operator delete   hclsimclothdata.h:47
-namespace f4m_141e00620 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
-void hclSimClothData_op_delete(void* p, hk_size_t nbytes)
-{
-    hkReferencedObject::operator delete(p, nbytes);
-}
-}   // namespace f4m_141e00620
-
 // @f4 0x141e00660
 // hclSimClothData::CollidableTransformMap::`scalar deleting destructor'
 namespace f4m_141e00670 {
@@ -437,29 +276,6 @@ void* hclSimClothData_CollidableTransformMap_scalar_deleting_destructor(void* p,
     return p;
 }
 }   // namespace f4m_141e00670
-
-// @f4 0x141e006b0
-// hclSimClothData::`scalar deleting destructor'
-namespace f4m_141e006c0 {
-void hclSimClothData_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclSimClothData; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclSimClothData(void* object, uint32_t flags) {
-    hclSimClothData_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 384 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141e006c0
 
 // @f4 0x142b0dd70
 // `dynamic initializer for 'hclSimClothDataClass''   hclsimclothdatareflection.cpp:444

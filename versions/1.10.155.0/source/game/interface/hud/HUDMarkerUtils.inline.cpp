@@ -5,9 +5,14 @@ class __declspec(dllexport) TESQuestTarget;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudmarkerdata.h"
 #include "game/interface/hud/hudmarkerutils.h"
 #include "game/interface/questmenuutils.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquesttarget.h"
 
 template unsigned int ArrayPartitionRecursive<unsigned int, CompassLocationComparator, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, CompassLocationComparator const &, unsigned int, unsigned int);

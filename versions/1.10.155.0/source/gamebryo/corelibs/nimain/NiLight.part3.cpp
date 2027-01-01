@@ -148,30 +148,6 @@ void LoadBinary(NiLightStreamView* light, PairStream& stream)
 }
 }   // namespace f4m_141bb58b0
 
-// @f4 0x141bb5920
-// NiLight::LinkObject   nilight.cpp:91
-namespace f4m_141bb5930 {
-void NiAVObject_LinkObject();
-
-void NiLight_LinkObject(void)
-{
-    NiAVObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141bb5930
-
-// @f4 0x141bb5930
-// NiLight::RegisterStreamables   nilight.cpp:99
-namespace f4m_141bb5940 {
-void NiAVObject_RegisterStreamables();
-
-void NiLight_RegisterStreamables(void)
-{
-    NiAVObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bb5940
-
 // @f4 0x141bb5940
 // NiLight::SaveBinary   nilight.cpp:107
 namespace f4m_141bb5950 {
@@ -304,29 +280,6 @@ NiLight::NiLight()
 }
 }   // namespace f4m_141bb5ae0
 
-// @f4 0x141bb5c00
-// NiLight::~NiLight   nilight.cpp:55
-namespace f4m_141bb5c10 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_142e168e8;
-extern "C" void NiAVObject_dtor(Obj*);
-void NiLight_dtor(Obj* self) { self->m_value = &DAT_142e168e8; NiAVObject_dtor(self); }
-}   // namespace f4m_141bb5c10
-
-// @f4 0x141bb5e20
-// NiLight::IsLight   nilight.cpp:165
-namespace f4m_141bb5e30 {
-class NiPointLight;
-
-NiPointLight* NiLight_IsLight(NiPointLight* self)
-{
-    return self;
-}
-}   // namespace f4m_141bb5e30
-
 // @f4 0x141bb5e30
 // <lambda_fde513930c6eba31c5ed4e16af1270b1>::<lambda_fde513930c6eba31c5ed4e16af1270b1>   bsqueuedresourcecollection.h:216
 namespace f4m_141bb5e40 {
@@ -383,39 +336,6 @@ bool lambda_515eba8c(void* item)
     return true;
 }
 }   // namespace f4m_141bb5f00
-
-// @f4 0x141bb5f20
-// NiLight::`scalar deleting destructor'
-namespace f4m_141bb5f30 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e168e8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiAVObject_dtor(Object*, int);
-
-void* NiLight_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e168e8;
-    NiAVObject_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bb5f30
 
 // @f4 0x142aef230
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162

@@ -8,8 +8,5 @@
 "?hknpMotionCinfoClass_f@f4m_142ae8500@@3PAEA": "?hknpMotionCinfoClass@@3VhkClass@@B",
 "?hknpMotionCinfo_Default@f4m_142ae8500@@3PAEA": "hknpMotionCinfo_Default",
 "?init_hknpMotionCinfoClass@f4m_142ae8500@@YAXXZ": "`dynamic initializer for 'hknpMotionCinfoClass''"
-},
-"3": {
-"?hknpMotionCinfo_op_new@f4m_141a6a740@@YAPEAX_KPEAX@Z": "??2hknpMotionCinfo@@SAPEAX_KPEAX@Z"
 }
 }

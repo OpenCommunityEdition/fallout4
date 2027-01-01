@@ -272,18 +272,6 @@ void hknpThreadSafetyCheck::setEnabled(bool enabled)
 }
 }   // namespace f4m_1414b2a10
 
-// @f4 0x1414b2a10
-// hkCriticalSection::~hkCriticalSection   hkwin32criticalsection.inl:17
-namespace f4m_1414b2a20 {
-extern void (*imp_DeleteCriticalSection)(void);
-
-void hkCriticalSection_dtor(void)
-{
-    imp_DeleteCriticalSection();
-    return;
-}
-}   // namespace f4m_1414b2a20
-
 // @f4 0x1414b2a20
 // hknpThreadSafetyCheck::State::operator=   hknpthreadsafetycheck.h:91
 namespace f4m_1414b2a30 {
@@ -321,18 +309,6 @@ bool BSHavokErrorIsTrue()
 }
 }
 }   // namespace f4m_1414b2a40
-
-// @f4 0x1414b2a40
-// hkCriticalSection::enter   hkwin32criticalsection.inl:36
-namespace f4m_1414b2a50 {
-extern void (*imp_EnterCriticalSection)(void);
-
-void hkCriticalSection_enter(void)
-{
-    imp_EnterCriticalSection();
-    return;
-}
-}   // namespace f4m_1414b2a50
 
 // @f4 0x1414b2a50
 // hknpThreadSafetyCheck::getThreadId   hknpthreadsafetycheck.h:79

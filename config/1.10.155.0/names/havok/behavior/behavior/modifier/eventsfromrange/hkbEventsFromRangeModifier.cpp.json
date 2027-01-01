@@ -51,5 +51,8 @@
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbEventsFromRangeModifier_dtor": "??1hkbEventsFromRangeModifier@@UEAA@XZ"
+},
+"3": {
+"?hkArrayBase_copy@?$hkArrayBase@UhkbEventRangeData@@@@SAXPEAUhkbEventRangeData@@PEBU2@H@Z": "?copy@?$hkArrayBase@UhkbEventRangeData@@@@SAXPEAUhkbEventRangeData@@PEBU2@H@Z"
 }
 }

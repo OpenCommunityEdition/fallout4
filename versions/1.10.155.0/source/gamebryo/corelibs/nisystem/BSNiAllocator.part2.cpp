@@ -4,39 +4,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141b3f420
-// BSNiAllocator::BSNiAllocator   bsniallocator.cpp:21
-namespace f4m_141b3f430 {
-struct DispatchObject141b3f430 { const void* dispatch; };
-extern const char DAT_142e0f1b8[];
-
-DispatchObject141b3f430* BSNiAllocator_ctor(DispatchObject141b3f430* self)
-{
-    self->dispatch = DAT_142e0f1b8;
-    return self;
-}
-}   // namespace f4m_141b3f430
-
-// @f4 0x141b3f440
-// BSNiAllocator::~BSNiAllocator   bsniallocator.cpp:26
-namespace f4m_141b3f450 {
-// src: RTTI
-class NiAllocator
-{
-public:
-    NiAllocator() {}
-    virtual ~NiAllocator();
-
-    void BSNiAllocator_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void NiAllocator::BSNiAllocator_dtor()
-{
-    this->NiAllocator::NiAllocator();
-}
-}   // namespace f4m_141b3f450
-
 // @f4 0x141b3f460
 // BSNiAllocator::Allocate   bsniallocator.cpp:33
 namespace f4m_141b3f470 {
@@ -320,69 +287,3 @@ void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSize
     return GetMemoryManager().MemoryManager_Reallocate(pvMemory, stSizeInBytes, 0, false);
 }
 }   // namespace f4m_141b3f710
-
-// @f4 0x141b3f7a0
-// BSNiAllocator::Initialize   bsniallocator.cpp:170
-namespace f4m_141b3f7b0 {
-class BSNiAllocator;
-
-void BSNiAllocator_Initialize(BSNiAllocator*)
-{
-}
-}   // namespace f4m_141b3f7b0
-
-// @f4 0x141b3f7b0
-// BSNiAllocator::Shutdown   bsniallocator.cpp:176
-namespace f4m_141b3f7c0 {
-class BSNiAllocator;
-
-void BSNiAllocator_Shutdown(BSNiAllocator*)
-{
-}
-}   // namespace f4m_141b3f7c0
-
-// @f4 0x141b3f7c0
-// BSNiAllocator::VerifyAddress   bsniallocator.cpp:182
-namespace f4m_141b3f7d0 {
-class BSNiAllocator;
-
-bool BSNiAllocator_VerifyAddress(const BSNiAllocator*)
-{
-    return true;
-}
-}   // namespace f4m_141b3f7d0
-
-// @f4 0x141b3f7f0
-// BSNiAllocator::`scalar deleting destructor'
-namespace f4m_141b3f800 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVNiAllocator@@)
-class NiAllocator {
-public:
-    virtual ~NiAllocator() {}
-};
-
-// src: RTTI (.?AVBSNiAllocator@@)
-class BSNiAllocator : public NiAllocator {
-public:
-    virtual ~BSNiAllocator() {}
-};
-
-// src: RTTI (slot 0 of BSNiAllocator's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSNiAllocator* object, unsigned int flags)
-{
-    object->BSNiAllocator::~BSNiAllocator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b3f800

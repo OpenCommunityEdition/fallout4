@@ -7,45 +7,6 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141bb1f70
-// NiBound::ComputeMinimalBound   nibound.cpp:29
-namespace f4m_141bb1f80 {
-extern "C" void NiBound_Merge(void* self, void* item);
-
-struct Cls_141bb1f80 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
-struct Arg_141bb1f80 {
-    uint8_t unk00[8];
-    void** data;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-extern "C" void NiBound_ComputeMinimalBound(Cls_141bb1f80* self, Arg_141bb1f80* arg)
-{
-    void* r8 = *arg->data;
-    self->unk00 = *static_cast<uint32_t*>(r8);
-    self->unk04 = *(static_cast<uint32_t*>(r8) + 1);
-    self->unk08 = *(static_cast<uint32_t*>(r8) + 2);
-    self->unk0c = *(static_cast<uint32_t*>(r8) + 3);
-    uint32_t bx = 1;
-    if (bx < arg->unk12) {
-        do {
-            void* rdx = arg->data[bx];
-            NiBound_Merge(self, rdx);
-            uint32_t n = arg->unk12;
-            ++bx;
-            if (bx >= n) break;
-        } while (true);
-    }
-}
-}   // namespace f4m_141bb1f80
-
 // @f4 0x141bb2510
 // NiBound::LoadBinary   nibound.cpp:277
 namespace f4m_141bb2520 {

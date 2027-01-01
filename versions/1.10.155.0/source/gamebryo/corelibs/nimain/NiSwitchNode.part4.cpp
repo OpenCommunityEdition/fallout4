@@ -91,30 +91,6 @@ uint64_t NiSwitchNode_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141ba7350
 
-// @f4 0x141ba73d0
-// NiSwitchNode::LinkObject   niswitchnode.cpp:408
-namespace f4m_141ba73e0 {
-void NiNode_LinkObject();
-
-void NiSwitchNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141ba73e0
-
-// @f4 0x141ba73e0
-// NiSwitchNode::RegisterStreamables   niswitchnode.cpp:413
-namespace f4m_141ba73f0 {
-void NiNode_RegisterStreamables();
-
-void NiSwitchNode_RegisterStreamables(void)
-{
-    NiNode_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141ba73f0
-
 // @f4 0x141ba73f0
 // NiSwitchNode::SaveBinary   niswitchnode.cpp:418
 namespace f4m_141ba7400 {

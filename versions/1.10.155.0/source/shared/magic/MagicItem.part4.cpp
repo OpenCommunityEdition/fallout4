@@ -2626,17 +2626,6 @@ void MagicItem_LoadChunkDataPostProcess()
 }
 }   // namespace f4m_1400794e0
 
-// @f4 0x1400794f0
-// <lambda_28e68d2ade325a303bd5639860da1d8b>::<lambda_28e68d2ade325a303bd5639860da1d8b>   bsqueuedresourcecollection.h:216
-namespace f4m_1400794f0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1400794f0
-
 // @f4 0x140079500
 // <lambda_28e68d2ade325a303bd5639860da1d8b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140079500 {
@@ -2670,23 +2659,6 @@ bool lambda_71238204_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_140079580
-
-// @f4 0x140079600
-// <lambda_2a855fac451ace2941f73fb164c1c7e9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140079600 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2a855fac_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140079600
 
 // @f4 0x140079690
 // <lambda_e7398107e2562cc205a3439fee465c9b>::operator()   bsqueuedresourcecollection.h:251
@@ -2742,62 +2714,6 @@ bool lambda_0e5282bb_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1400796e0
-
-// @f4 0x1400797b0
-// <lambda_04c609c303223956486b4ffb88216df9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1400797b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_04c609c3_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1400797b0
-
-// @f4 0x140079800
-// <lambda_04c609c303223956486b4ffb88216df9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140079800 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_04c609c3(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140079800
 
 // @f4 0x1400799f0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::ProcessBusyHandles<<lambda_3917b636d00e7b1a4c4f23c1c804481b> >   bsqueuedresourcecollection.h:192
@@ -3164,60 +3080,6 @@ TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TES
 }
 }   // namespace f4m_14007a160
 
-// @f4 0x14007a1d0
-// BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::~BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>   bsqueuedresourcecollection.h:310
-namespace f4m_14007a1d0 {
-// src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
-namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
-typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
-extern void QueuedFile_QueueMe(void*);
-void BSAutoQueuedResourceCollection_dtor(Type* self)
-{
-    self->Type::BSAutoQueuedResourceCollection();
-    void* p = *(void**)((char*)self + 8);
-    if (p) QueuedFile_QueueMe(p);
-    p = *(void**)((char*)self + 8);
-    if (p && _InterlockedDecrement((long*)((char*)p + 0x30)) == 0) {
-        void** vt = *(void***)p;
-        ((void(*)(void*, int))vt[0])(p, 1);
-    }
-}
-}   // namespace f4m_14007a1d0
-
-// @f4 0x14007a4f0
-// BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_14007a4f0 {
-struct RefObject
-{
-    virtual void unknown000(uint32_t decrement) = 0;
-    uint8_t unknown008[0x28];
-    long refCount;
-};
-
-struct RefPointerSlot
-{
-    RefObject* pointer;
-};
-
-RefPointerSlot* BSTSmartPointer_op_assign_2(RefPointerSlot* self, RefObject* next)
-{
-    RefObject* previous = self->pointer;
-    if (next != previous)
-    {
-        if (next != NULL)
-            _InterlockedIncrement(&next->refCount);
-        self->pointer = next;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown000(1);
-        }
-    }
-    return self;
-}
-}   // namespace f4m_14007a4f0
-
 // @f4 0x14007a5e0
 // BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator->   bsqueuedresourcecollection.h:291
 namespace f4m_14007a5e0 {
@@ -3362,37 +3224,6 @@ uint32_t LongestDurationFunctor::operator()(const Effect* effect)
     return 1;
 }
 }   // namespace f4m_14007a740
-
-// @f4 0x14007a800
-// BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::`scalar deleting destructor'
-namespace f4m_14007a800 {
-// src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
-namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
-typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
-extern void QueuedFile_QueueMe(void*);
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void* BSAutoQueuedResourceCollection_scalar_deleting_destructor(Type* self, uint32_t flags)
-{
-    self->Type::BSAutoQueuedResourceCollection();
-    void* p = *(void**)((char*)self + 8);
-    if (p) QueuedFile_QueueMe(p);
-    p = *(void**)((char*)self + 8);
-    if (p && _InterlockedDecrement((long*)((char*)p + 0x30)) == 0) {
-        void** vt = *(void***)p;
-        ((void(*)(void*, int))vt[0])(p, 1);
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_14007a800
 
 // @f4 0x14007a920
 // EffectItem::`scalar deleting destructor'
@@ -3876,22 +3707,6 @@ struct Owner_14007b530 {
 int LongestDurationFunctor_QDuration(Owner_14007b530* p) { return p->value; }
 }   // namespace f4m_14007b530
 
-// @f4 0x14007b5b0
-// BSTSmartPointerGamebryoRefCount<AnimationSystemUtils::TESModelAndAnimationHandles>::Release   bstsmartpointer.h:468
-namespace f4m_14007b5b0 {
-struct B5Obj {
-    int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
-    int refcount;
-    virtual void release(int arg);
-};
-
-void BSTSmartPointerGamebryoRefCount_Release_2(B5Obj* self)
-{
-    if (self && _InterlockedDecrement((long*)&self->refcount) == 0)
-        self->release(1);
-}
-}   // namespace f4m_14007b5b0
-
 // @f4 0x14007b680
 // `anonymous namespace'::PreloadCountVisitor::VisitModel   magicitem.cpp:290
 namespace f4m_14007b680 {
@@ -4012,15 +3827,3 @@ uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *form) {
   return TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
 }
 }   // namespace f4m_14007b6f0
-
-// @f4 0x1429a43e0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a43f0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a43f0

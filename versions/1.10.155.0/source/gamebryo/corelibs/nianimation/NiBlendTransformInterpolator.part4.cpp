@@ -52,66 +52,6 @@ void* CreateGuardedProperty_141c24620(void* self, void* arg) {
 }
 }   // namespace f4m_141c24620
 
-// @f4 0x141c246f0
-// NiBlendTransformInterpolator::LoadBinary   niblendtransforminterpolator.cpp:310
-namespace f4m_141c24700 {
-void NiBlendInterpolator_LoadBinary();
-
-void NiBlendTransformInterpolator_LoadBinary(void)
-{
-    NiBlendInterpolator_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c24700
-
-// @f4 0x141c24700
-// NiBlendTransformInterpolator::LinkObject   niblendtransforminterpolator.cpp:315
-namespace f4m_141c24710 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendTransformInterpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c24710
-
-// @f4 0x141c24710
-// NiBlendTransformInterpolator::RegisterStreamables   niblendtransforminterpolator.cpp:320
-namespace f4m_141c24720 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendTransformInterpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c24720
-
-// @f4 0x141c24720
-// NiBlendTransformInterpolator::SaveBinary   niblendtransforminterpolator.cpp:325
-namespace f4m_141c24730 {
-void NiBlendInterpolator_SaveBinary();
-
-void NiBlendTransformInterpolator_SaveBinary(void)
-{
-    NiBlendInterpolator_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c24730
-
-// @f4 0x141c24730
-// NiBlendTransformInterpolator::IsEqual   niblendtransforminterpolator.cpp:330
-namespace f4m_141c24740 {
-unsigned char NiBlendInterpolator_IsEqual();
-
-bool NiBlendTransformInterpolator_IsEqual()
-{
-    unsigned char result = NiBlendInterpolator_IsEqual();
-    return result != 0;
-}
-}   // namespace f4m_141c24740
-
 // @f4 0x141c24750
 // NiBlendTransformInterpolator::CreateObject   niblendtransforminterpolator.cpp:307
 namespace f4m_141c24760 {
@@ -164,77 +104,6 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator_CreateObject()
 }
 }   // namespace f4m_141c24760
 
-// @f4 0x141c24800
-// NiBlendTransformInterpolator::NiBlendTransformInterpolator   niblendtransforminterpolator.cpp:31
-namespace f4m_141c24810 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void NiBlendInterpolator_ctor_2(ConstructedObject* object);
-
-extern const char DAT_142e1e178;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiBlendTransformInterpolator_ctor(ConstructedObject* object)
-{
-    NiBlendInterpolator_ctor_2(object);
-    object->vtable = &DAT_142e1e178;
-    return object;
-}
-}   // namespace f4m_141c24810
-
-// @f4 0x141c24830
-// NiBlendTransformInterpolator::Update   niblendtransforminterpolator.cpp:264
-namespace f4m_141c24840 {
-class NiObjectNET;
-struct NiQuatTransform;
-
-// src: RTTI (.?AVNiBlendTransformInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendTransformInterpolatorUpdateView {
-    void* vtable;
-    void* unk08;
-    float lastTime;          // 10
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t interpCount;     // 1A
-};
-
-bool NiBlendTransformInterpolator_StoreSingleValue(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendTransformInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendTransformInterpolator_BlendValues(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // BlendValues
-
-// src: modding community (NiInterpolator::Update, slot 40, overridden by NiBlendTransformInterpolator) and RTTI. One interpolator
-// stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
-{
-    bool result = false;
-    if (interpolator->interpCount == 1) {
-        result = NiBlendTransformInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
-        NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendTransformInterpolator_BlendValues(interpolator, time, target, value);
-    }
-    interpolator->lastTime = time;
-    return result;
-}
-}   // namespace f4m_141c24840
-
-// @f4 0x141c248b0
-// NiBlendTransformInterpolator::IsTransformValueSupported   niblendtransforminterpolator.cpp:39
-namespace f4m_141c248c0 {
-class NiBlendTransformInterpolator;
-
-bool NiBlendTransformInterpolator_IsTransformValueSupported(const NiBlendTransformInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c248c0
-
 // @f4 0x141c248c0
 // NiBlendTransformInterpolator::CreateCloneInPlace   niblendtransforminterpolator.cpp:291
 namespace f4m_141c248d0 {
@@ -246,29 +115,6 @@ void NiBlendTransformInterpolator_CreateCloneInPlace(void)
     return;
 }
 }   // namespace f4m_141c248d0
-
-// @f4 0x141c248d0
-// NiBlendTransformInterpolator::NiBlendTransformInterpolator   niblendtransforminterpolator.cpp:35
-namespace f4m_141c248e0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1e178[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiBlendTransformInterpolator_ctor_2();
-};
-// Base class constructor.
-void NiBlendInterpolator_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor_2()
-{
-    NiBlendInterpolator_ctor(this);
-    vftable = DAT_142e1e178;
-    return this;
-}
-}   // namespace f4m_141c248e0
 
 // @f4 0x141c24900
 // NiBlendTransformInterpolator::InterpolatorIsCorrectType   niblendtransforminterpolator.cpp:45
@@ -342,43 +188,6 @@ void Object_141c24910::NiBlendTransformInterpolator_InterpolatorIsCorrectType(In
     a_object->Unk33();
 }
 }   // namespace f4m_141c24910
-
-// @f4 0x141c24f50
-// CreateNS_NiBlendTransformInterpolator::Create   niblendtransforminterpolator.cpp:307
-namespace f4m_141c24f60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendTransformInterpolator_CreateObject();
-
-void CreateNS_NiBlendTransformInterpolator_Create(void)
-{
-    NiBlendTransformInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c24f60
-
-// @f4 0x141c24f60
-// NiBlendTransformInterpolator::`scalar deleting destructor'
-namespace f4m_141c24f70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBlendInterpolator_dtor(void*, int);
-
-void* NiBlendTransformInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBlendInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c24f70
 
 // @f4 0x142af0b90
 // `dynamic initializer for 'NiBlendTransformInterpolator::ms_RTTI''   niblendtransforminterpolator.cpp:20

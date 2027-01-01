@@ -4,6 +4,8 @@ class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSMultiIndexTriShape;
 class __declspec(dllexport) BSShadowLight;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"

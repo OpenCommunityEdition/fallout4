@@ -5,16 +5,25 @@ class __declspec(dllexport) CombatEventSource;
 class __declspec(dllexport) CombatPtr;
 class __declspec(dllexport) CombatArea;
 class __declspec(dllexport) AITimer;
+class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) CombatPathStateChangeEvent;
+class __declspec(dllexport) CombatCluster;
+class __declspec(dllexport) Projectile;
+class __declspec(dllexport) CombatViewController;
 namespace CombatMathUtilities { class __declspec(dllexport) Box; }
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatBehaviorTree;
 class __declspec(dllexport) CombatTargetSelector;
-class __declspec(dllexport) CombatViewController;
+#ifdef BETAVERSION
+class __declspec(dllexport) EquippedWeaponData;
+class __declspec(dllexport) CombatUnreachableTarget;
+class __declspec(dllexport) EquippedItem;
+class __declspec(dllexport) CombatBlackboard;
+#endif
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -25,11 +34,16 @@ class __declspec(dllexport) CombatViewController;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingnode.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatarea.h"
@@ -40,6 +54,7 @@ class __declspec(dllexport) CombatViewController;
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
@@ -48,14 +63,21 @@ class __declspec(dllexport) CombatViewController;
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattargetselector.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/ai/combat/combatviewcontroller.h"
+#include "game/ai/combat/projectile.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include "game/ai/actor.h"
 #include "game/ai/combat/combatblackboard.h"
+#include "shared/misc/bsclonepool.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -70,6 +92,7 @@ template unsigned int BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::Ad
 template unsigned int BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::Add<CombatObject *>(CombatObject *);
 template unsigned int ArrayPartitionRecursive<CombatTargetSelector *, int (*)(CombatTargetSelector const *, CombatTargetSelector const *), BSTArrayHeapAllocator>(BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator> &, int (*const &)(CombatTargetSelector const *, CombatTargetSelector const *), unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<CombatTargetSelector *, int (*)(CombatTargetSelector const *, CombatTargetSelector const *), BSTArrayHeapAllocator>(BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator> &, int (*const &)(CombatTargetSelector const *, CombatTargetSelector const *), unsigned int, unsigned int);
+template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckBoundDistance<TESObjectREFR, NiPoint3A>(TESObjectREFR const &, NiPoint3A const &);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>(BSContainer::HashMapDeleter<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>(BSContainer::HashMapDeleter<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *> &, bool);
 template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>> &, bool);
@@ -416,6 +439,7 @@ template BSTArrayIterator<BSPathingStart> BSTArray<BSPathingStart, BSScrapArrayA
 template BSTArrayConstIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::end() const;
 
 #ifdef BETAVERSION
+template float CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>, CombatHandlePtr<Actor>>(CombatHandlePtr<Actor> const &, CombatHandlePtr<Actor> const &);
 template bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::CopyTo<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>(BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>> &) const;
 template bool IsInArray<CombatAimController *, ArrayEqualFunctor<CombatAimController *, CombatAimController *>, BSTArrayHeapAllocator, CombatAimController *>(BSTArray<CombatAimController *, BSTArrayHeapAllocator> const &, CombatAimController *const &, ArrayEqualFunctor<CombatAimController *, CombatAimController *> const &);
 template bool IsInArray<CombatAimController *, BSTArrayHeapAllocator, CombatAimController *>(BSTArray<CombatAimController *, BSTArrayHeapAllocator> const &, CombatAimController *const &);

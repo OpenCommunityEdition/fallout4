@@ -4,8 +4,13 @@ class __declspec(dllexport) BSFaceGenAnimationData;
 namespace FaceEmotionalIdles { struct __declspec(dllexport) InstanceData; }
 class __declspec(dllexport) BSFaceGenManager;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/faceemotionalidles.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenmanager.h"

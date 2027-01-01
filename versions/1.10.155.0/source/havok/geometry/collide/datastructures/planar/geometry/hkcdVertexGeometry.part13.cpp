@@ -793,37 +793,6 @@ void hkcdVertexGeometry_VPolygonCollectionBase_dtor(IntBuffer1415d86a0* buffer)
 }
 }   // namespace f4m_141fe6ab0
 
-// @f4 0x141fe6b00
-// hkcdVertexGeometry::operator new   hkcdvertexgeometry.h:21
-namespace f4m_141fe6b10 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkcdVertexGeometry_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_141fe6b10
-
 // @f4 0x141fe6b30
 // hkcdVertexGeometry::VPolygonCollection::operator delete   hkcdvertexgeometry.h:191
 namespace f4m_141fe6b40 {
@@ -913,45 +882,6 @@ void hkcdVertexGeometry::VPolygonCollectionBase::operator delete(void* p, size_t
     hkMemoryRouter::getInstance().heap().blockFree(p, (b->m_memSizeAndFlags == 0xffff) ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);
 }
 }   // namespace f4m_141fe6b90
-
-// @f4 0x141fe6bd0
-// hkcdVertexGeometry::operator delete   hkcdvertexgeometry.h:21
-namespace f4m_141fe6be0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkcdVertexGeometry_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141fe6be0
 
 // @f4 0x141fe6d70
 // hkcdVertexGeometryImpl::VertexPlanePairLess::operator()   hkcdvertexgeometry.cpp:315

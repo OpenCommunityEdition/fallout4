@@ -10,7 +10,14 @@ class __declspec(dllexport) HUDDirectionalHitIndicatorDataArray;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 
@@ -18,6 +25,7 @@ template bool CompareArrays<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocato
 template void BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDModeEvent> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const &);
 template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<DirectionalHitIndicatorResultEvent> *const &>(unsigned int, unsigned int, BSTEventSink<DirectionalHitIndicatorResultEvent> *const &);
+template void BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const &>(unsigned int, unsigned int, BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const &);
 template void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructItems<HUDDirectionalHitIndicatorData const &>(unsigned int, unsigned int, HUDDirectionalHitIndicatorData const &);
 template BSTGlobalEvent::EventSource<HUDModeEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDModeEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -48,11 +56,14 @@ template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<DirectionalHit
 template BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::BSTArray(BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> const &);
 template BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::BSTArrayConstIterator(BSTEventSink<DirectionalHitIndicatorResultEvent> *const *);
+template BSTArrayConstIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::BSTArrayConstIterator(BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const *);
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData>::BSTArrayConstIterator(HUDDirectionalHitIndicatorData const *);
 template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::BSTArrayIterator(BSTEventSink<DirectionalHitIndicatorResultEvent> **);
+template BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::BSTArrayIterator(BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> *);
 template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::BSTEventSink();
 template BSTEventSource<HUDModeEvent>::BSTEventSource();
 template BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::BSTEventSource();
@@ -68,6 +79,8 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<Directiona
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDModeEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>>::BSTSingletonSDMOpStaticBuffer();
+template BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::BSTTuple(BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const &);
+template BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::BSTTuple(unsigned __int64 const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template BSTValueEvent<HUDDirectionalHitIndicatorDataArray>::BSTValueEvent(HUDDirectionalHitIndicatorDataArray const &);
 template BSTValueEvent<HUDDirectionalHitIndicatorDataArray>::BSTValueEvent();
 template BSTValueEventSource<DirectionalHitIndicatorResultEvent>::BSTValueEventSource();
@@ -77,10 +90,13 @@ template BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>::EventS
 template BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::~BSTArrayIterator();
 template BSTEventSink<HUDModeEvent>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::~BSTEventSink();
 template BSTEventSource<HUDModeEvent>::~BSTEventSource();
@@ -102,6 +118,7 @@ template BSTGlobalEvent::EventSource<HUDModeEvent>::~EventSource();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::~EventSource();
 template BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>::~EventSource();
 template bool BSTArrayConstIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> const &) const;
+template bool BSTArrayConstIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>> const &) const;
 template bool BSTArrayConstIterator<HUDDirectionalHitIndicatorData>::operator!=(BSTArrayConstIterator<HUDDirectionalHitIndicatorData> const &) const;
 template BSTEventSink<HUDModeEvent> *const & BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -115,15 +132,18 @@ template bool ArrayEqualFunctor<HUDDirectionalHitIndicatorData, HUDDirectionalHi
 template unsigned int BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDModeEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const &);
 template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DirectionalHitIndicatorResultEvent> *const &);
+template unsigned int BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::Add(BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> const &);
 template unsigned int BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::Add(HUDDirectionalHitIndicatorData const &);
 template unsigned int BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTValueEventSource<DirectionalHitIndicatorResultEvent>::BroadcastEvent();
 template void BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<HUDDirectionalHitIndicatorDataArray>::ClearValue();
 template void BSTValueEventSource<DirectionalHitIndicatorResultEvent>::ClearValue();
@@ -135,6 +155,7 @@ template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<Directio
 template void BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<HUDDirectionalHitIndicatorDataArray>::DestructValue();
 template bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
@@ -191,8 +212,10 @@ template bool BSTValueEventSource<DirectionalHitIndicatorResultEvent>::SetValueI
 template void BSTEventSource<HUDModeEvent>::UnregisterSink(BSTEventSink<HUDModeEvent> *);
 template void BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *);
 template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>> BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData> BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>> BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData> BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION

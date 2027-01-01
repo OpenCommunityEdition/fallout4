@@ -178,23 +178,6 @@ void NiSkinInstance::CopyMembers(NiSkinInstance* dest, NiCloningProcess& cloning
 }
 }   // namespace f4m_141bcdb60
 
-// @f4 0x141bcdbe0
-// NiSkinInstance::LoadBinary   niskininstance.cpp:176
-namespace f4m_141bcdbf0 {
-void NiObject_LoadBinary(void*, void*);
-void NiStream_ReadLinkID(void*);
-void NiStream_ReadMultipleLinkIDs(void*);
-
-void NiSkinInstance_LoadBinary(void* apArg1, void* apArg2)
-{
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadMultipleLinkIDs(apArg2);
-}
-}   // namespace f4m_141bcdbf0
-
 // @f4 0x141bcdc20
 // NiSkinInstance::LinkObject   niskininstance.cpp:188
 namespace f4m_141bcdc30 {
@@ -853,42 +836,6 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* node, BoneNode* end
     }
 }
 }   // namespace f4m_141bce670
-
-// @f4 0x141bce740
-// NiSkinInstance::GetLowestCommonAncestor   niskininstance.cpp:387
-namespace f4m_141bce750 {
-struct Node
-{
-    uint8_t unknown000[0x28];
-    Node* next;
-};
-
-Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* second)
-{
-    while (second != 0) {
-        Node* current = first;
-        if (first != 0) {
-            do {
-                if (current == second)
-                    return current;
-                current = current->next;
-            } while (current != 0);
-        }
-        second = second->next;
-    }
-    return 0;
-}
-}   // namespace f4m_141bce750
-
-// @f4 0x141bce770
-// NiSkinInstance::PostLinkObject   niskininstance.cpp:210
-namespace f4m_141bce780 {
-class NiSkinInstance;
-
-void NiSkinInstance_PostLinkObject(NiSkinInstance*)
-{
-}
-}   // namespace f4m_141bce780
 
 // @f4 0x141bce780
 // NiSkinInstance::NeedClone   niskininstance.cpp:148

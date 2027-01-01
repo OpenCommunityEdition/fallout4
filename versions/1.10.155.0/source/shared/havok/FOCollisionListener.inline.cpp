@@ -5,6 +5,11 @@ struct __declspec(dllexport) BGSCollisionSoundEvent;
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -13,6 +18,14 @@ struct __declspec(dllexport) BGSCollisionSoundEvent;
 #include "shared/ai/actorcause.h"
 #include "shared/havok/focollisionlistener.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<float (*)(float, float), &hkMath::max2<float, float>>;
 template BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData>::BSTArrayConstIterator(FOCollisionListener::ObjectDamageImpactData const *);
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData>::BSTArrayIterator(FOCollisionListener::ObjectDamageImpactData *);
@@ -28,5 +41,6 @@ template BSTSingletonSDMOpStaticBuffer<FOCollisionListener>::~BSTSingletonSDMOpS
 template NiPointer<bhkNPCollisionObject> & NiPointer<bhkNPCollisionObject>::operator=(bhkNPCollisionObject *);
 template hkBool hkEnum<hknpContactSolverType::Enum, unsigned char>::operator==(hknpContactSolverType::Enum) const;
 template bool BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData>::operator!=(BSTArrayConstIterator<FOCollisionListener::ObjectDamageImpactData> const &) const;
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActorCause::*)(), &ActorCause::QActor>;
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<FOCollisionListener::ObjectDamageImpactData> BSTArray<FOCollisionListener::ObjectDamageImpactData, BSTArrayHeapAllocator>::end();

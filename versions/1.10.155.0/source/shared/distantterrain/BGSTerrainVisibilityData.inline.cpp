@@ -4,6 +4,8 @@ class __declspec(dllexport) BSBitFieldHeapAllocator;
 class __declspec(dllexport) BGSTerrainNode;
 
 #include "bscore/bsbitfield.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 
 template BSBitField<BSBitFieldHeapAllocator>::BSBitField(BSBitField<BSBitFieldHeapAllocator> const &);

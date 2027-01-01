@@ -76,24 +76,6 @@ void SetCameraShakeData(float value, float value2)
 }
 }   // namespace f4m_14082e050
 
-// @f4 0x14082e060
-// <lambda_505546e75363e432d074653390f065d9>::<lambda_505546e75363e432d074653390f065d9>   bsqueuedresourcecollection.h:216
-namespace f4m_14082e070 {
-// src: reasoned name. A 32-bit handle or value wrapper.
-struct Handle32 {
-    Handle32& lambda_505546e7_ctor(const Handle32& other);
-
-    uint32_t value;  // 00
-};
-
-// Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::lambda_505546e7_ctor(const Handle32& other)
-{
-    value = other.value;
-    return *this;
-}
-}   // namespace f4m_14082e070
-
 // @f4 0x14082e070
 // <lambda_505546e75363e432d074653390f065d9>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14082e080 {
@@ -370,17 +352,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_142a6d090
 
-// @f4 0x142a6d090
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6d0a0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6d0a0
-
 // @f4 0x142a6d0a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a6d0b0 {
@@ -444,16 +415,6 @@ void DestroyNiPtrArray_142bc2de0() {
     }
 }
 }   // namespace f4m_142bc2de0
-
-// @f4 0x142bc2e30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc2e40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc2e40
 
 // @f4 0x142bc2e40
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

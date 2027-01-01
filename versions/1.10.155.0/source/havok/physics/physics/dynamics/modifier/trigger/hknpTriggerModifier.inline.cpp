@@ -1,0 +1,10 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpTriggerModifier.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/source/physics/physics/collide/narrowphase/hknpmanifold.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
+
+template void hkEnum<hknpManifoldBase::ManifoldType, unsigned char>::operator=(hknpManifoldBase::ManifoldType);
+template unsigned int hkFlags<hknpManifoldSolverInfo::FlagsEnum, unsigned char>::anyIsSet(unsigned char) const;
+template hknpSolverInfo const * hkPadSpu<hknpSolverInfo const *>::val() const;

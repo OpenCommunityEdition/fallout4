@@ -21,20 +21,6 @@ void cleanupLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData_f() {
 }
 }   // namespace f4m_141ddf550
 
-// @f4 0x141ddf550
-// hknpRagdollKeyFrameHierarchyUtility::ControlData::ControlData   hknpragdollkeyframehierarchyutility.h:147
-namespace f4m_141ddf560 {
-// src: PC_PDB_2019 0x141ddf560  
-struct hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor
-{
-    hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor();
-};
-
-hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor::hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor()
-{
-}
-}   // namespace f4m_141ddf560
-
 // @f4 0x142af9540
 // `dynamic initializer for 'hknpRagdollKeyFrameHierarchyUtilityControlDataClass''   hknpragdollkeyframehierarchyutilityreflection.cpp:258
 namespace f4m_142af9550 {

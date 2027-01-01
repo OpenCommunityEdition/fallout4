@@ -4,43 +4,6 @@
 #include "TESForm.h"
 #include <typeinfo>
 
-// @f4 0x140049d80
-// BGSForcedLocRefType::BGSForcedLocRefType   bgsforcedlocreftype.cpp:33
-namespace f4m_140049d80 {
-class BGSForcedLocRefType {
-public:
-    virtual ~BGSForcedLocRefType() {}
-    uint64_t unk08;
-    BGSForcedLocRefType();
-};
-
-BGSForcedLocRefType::BGSForcedLocRefType() : unk08(0) {}
-
-BGSForcedLocRefType* BGSForcedLocRefType_ctor(BGSForcedLocRefType* self)
-{
-    self->BGSForcedLocRefType::BGSForcedLocRefType();
-    return self;
-}
-}   // namespace f4m_140049d80
-
-// @f4 0x140049da0
-// BGSForcedLocRefType::InitializeDataComponent   bgsforcedlocreftype.cpp:40
-namespace f4m_140049da0 {
-void BGSForcedLocRefType_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140049da0
-
-// @f4 0x140049db0
-// BGSForcedLocRefType::ClearDataComponent   bgsforcedlocreftype.cpp:48
-namespace f4m_140049db0 {
-// Does nothing (an empty override or callback).
-void BGSForcedLocRefType_ClearDataComponent()
-{
-}
-}   // namespace f4m_140049db0
-
 // @f4 0x140049dc0
 // BGSForcedLocRefType::InitComponent   bgsforcedlocreftype.cpp:68
 namespace f4m_140049dc0 {

@@ -348,17 +348,6 @@ void MapMarkerData_SetMarkerType(Record_1400deae0* record, unsigned char value)
 }
 }   // namespace f4m_1400deae0
 
-// @f4 0x1400deaf0
-// <lambda_566d21368514db953fbe4de03458c704>::<lambda_566d21368514db953fbe4de03458c704>   bsqueuedresourcecollection.h:216
-namespace f4m_1400deaf0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_566d2136_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1400deaf0
-
 // @f4 0x1400deb00
 // <lambda_566d21368514db953fbe4de03458c704>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1400deb00 {
@@ -476,19 +465,6 @@ bool lambda_1ccec8d0(void** handle)
 }
 }   // namespace f4m_1400ded00
 
-// @f4 0x1429a76d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a76e0 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a76e0
-
 // @f4 0x1429a76e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429a76f0 {
@@ -513,16 +489,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429a7700
-
-// @f4 0x142b55180
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b55190 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b55190
 
 // @f4 0x142b55190
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

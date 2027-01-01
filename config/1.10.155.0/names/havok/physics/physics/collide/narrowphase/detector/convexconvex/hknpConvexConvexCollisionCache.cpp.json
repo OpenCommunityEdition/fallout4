@@ -21,8 +21,5 @@
 "?relocate@hknpContactPointSolverProperties@f4m_1418eb650@@QEAAXHH@Z": "?relocate@hknpContactPointSolverProperties@@QEAAXHH@Z",
 "?relocate@hknpContactPointSolverProperties@f4m_1418eb820@@QEAAXHH@Z": "?relocate@hknpContactPointSolverProperties@@QEAAXHH@Z",
 "?setFrictionAndRestitution@hknpManifoldCollisionCache@f4m_1418eb400@@QEAAXAEBVhknpMaterial@2@0@Z": "?setFrictionAndRestitution@hknpManifoldCollisionCache@@QEAAXAEBVhknpMaterial@@0@Z"
-},
-"3": {
-"?hkAddByteOffset_f@f4m_1418eb870@@YAPEADPEAD_K@Z": "??$hkAddByteOffset@UhknpContactPointSolverProperties@@@@YAPEAUhknpContactPointSolverProperties@@PEAU0@_J@Z"
 }
 }

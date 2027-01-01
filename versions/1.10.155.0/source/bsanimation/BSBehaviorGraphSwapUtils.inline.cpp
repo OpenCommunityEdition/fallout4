@@ -5,6 +5,8 @@ struct __declspec(dllexport) SubgraphHandle;
 
 #include "bsanimation/bshkbgraphinspection.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

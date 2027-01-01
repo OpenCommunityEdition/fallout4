@@ -942,16 +942,6 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSel
 }
 }   // namespace f4m_141c57de0
 
-// @f4 0x141c57e30
-// NiParticleSystem::UpdateWorldData   niparticlesystem.cpp:347
-namespace f4m_141c57e40 {
-class NiParticleSystem;
-
-void NiParticleSystem_UpdateWorldData(NiParticleSystem*)
-{
-}
-}   // namespace f4m_141c57e40
-
 // @f4 0x141c57e40
 // NiParticleSystem::ProcessClone   niparticlesystem.cpp:444
 namespace f4m_141c57e50 {
@@ -1266,18 +1256,6 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData& update)
     }
 }
 }   // namespace f4m_141c581b0
-
-// @f4 0x141c582e0
-// CreateNS_NiParticleSystem::Create   niparticlesystem.cpp:469
-namespace f4m_141c582f0 {
-void NiParticleSystem_CreateObject();
-
-void CreateNS_NiParticleSystem_Create(void)
-{
-    NiParticleSystem_CreateObject();
-    return;
-}
-}   // namespace f4m_141c582f0
 
 // @f4 0x141c58320
 // NiTPointerList<NiPointer<NiPSysModifier> >::NiTPointerList<NiPointer<NiPSysModifier> >

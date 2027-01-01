@@ -90,68 +90,6 @@ void NiPSysGravityFieldModifier_CopyMembers(Object* apThis, unsigned __int64 aui
 }
 }   // namespace f4m_141c72830
 
-// @f4 0x141c72860
-// NiPSysGravityFieldModifier::LoadBinary   nipsysgravityfieldmodifier.cpp:204
-namespace f4m_141c72870 {
-// NiPSysGravityFieldModifier::LoadBinary (vtable slot 27): loads the base
-// field-modifier data and the direction, then sets the direction.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
-};
-
-struct NiStream
-{
-	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
-	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
-};
-
-inline void StreamRead(NiStream* stream, void* value, size_t bytes)
-{
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
-}
-
-void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct NiPSysGravityFieldModifier
-{
-	char pad00[0x50];
-	NiPoint3 direction;  // +0x50
-};
-
-void NiPSysFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream* stream);
-void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const NiPoint3* direction);
-
-void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiStream* stream)
-{
-	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary(&self->direction, stream);
-	NiPSysGravityFieldModifier_SetDirection(self, &self->direction);
-}
-}   // namespace f4m_141c72870
-
-// @f4 0x141c728b0
-// NiPSysGravityFieldModifier::LinkObject   nipsysgravityfieldmodifier.cpp:215
-namespace f4m_141c728c0 {
-void NiPSysFieldModifier_LinkObject();
-
-void NiPSysGravityFieldModifier_LinkObject(void)
-{
-    NiPSysFieldModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c728c0
-
 // @f4 0x141c728c0
 // NiPSysGravityFieldModifier::RegisterStreamables   nipsysgravityfieldmodifier.cpp:220
 namespace f4m_141c728d0 {
@@ -163,52 +101,6 @@ void NiPSysGravityFieldModifier_RegisterStreamables(void)
     return;
 }
 }   // namespace f4m_141c728d0
-
-// @f4 0x141c728d0
-// NiPSysGravityFieldModifier::SaveBinary   nipsysgravityfieldmodifier.cpp:225
-namespace f4m_141c728e0 {
-// Writes a gravity field modifier: its base class's data, then its direction.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiStream;
-
-// Layout after CommonLibF4 NiPoint3.h.
-class NiPoint3
-{
-public:
-    void NiPoint3_SaveBinary(NiStream& stream);   // writes the point
-
-    float x;
-    float y;
-    float z;
-};
-
-// src: RTTI (NiPSysFieldModifier)
-class NiPSysFieldModifier
-{
-public:
-    void NiPSysFieldModifier_SaveBinary(NiStream& stream);   // NiPSysFieldModifier::SaveBinary, the base class's own
-
-    unsigned char unknown000[0x50];
-};
-
-// src: RTTI (NiPSysGravityFieldModifier); the field as the NIF format names it (NifTools nif.xml).
-class NiPSysGravityFieldModifier : public NiPSysFieldModifier
-{
-public:
-    void NiPSysGravityFieldModifier_SaveBinary(NiStream& stream);
-
-    NiPoint3 direction;
-};
-
-void NiPSysGravityFieldModifier::NiPSysGravityFieldModifier_SaveBinary(NiStream& stream)
-{
-    NiPSysFieldModifier::NiPSysFieldModifier_SaveBinary(stream);
-    direction.NiPoint3_SaveBinary(stream);
-}
-}   // namespace f4m_141c728e0
 
 // @f4 0x141c72a00
 // NiPSysGravityFieldModifier::NiPSysGravityFieldModifier   nipsysgravityfieldmodifier.cpp:29
@@ -303,43 +195,6 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
     }
 }
 }   // namespace f4m_141c72e60
-
-// @f4 0x141c733d0
-// CreateNS_NiPSysGravityFieldModifier::Create   nipsysgravityfieldmodifier.cpp:201
-namespace f4m_141c733e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysGravityFieldModifier_CreateObject();
-
-void CreateNS_NiPSysGravityFieldModifier_Create(void)
-{
-    NiPSysGravityFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c733e0
-
-// @f4 0x141c733f0
-// NiPSysGravityFieldModifier::`scalar deleting destructor'
-namespace f4m_141c73400 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysGravityFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c73400
 
 // @f4 0x142af3700
 // `dynamic initializer for 'NiPSysGravityFieldModifier::ms_RTTI''   nipsysgravityfieldmodifier.cpp:21

@@ -252,36 +252,3 @@ void NiQuaternion::FromRotation(const NiMatrix3& rot)
 
 
 }   // namespace f4m_141ba94c0
-
-// @f4 0x142aeee80
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142aeee90 {
-extern float DAT_142d055b0;
-extern float DAT_142d055b4;
-extern float ISQRT_ADDITIVE_CONSTANT_f;
-
-// Stores the factor globals' ratio, scaled by the square root of the first.
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float divisor = DAT_142d055b0;
-    float factor = DAT_142d055b4;
-    ISQRT_ADDITIVE_CONSTANT_f = factor / sqrtf(divisor);
-}
-}   // namespace f4m_142aeee90
-
-// @f4 0x142aeeea0
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142aeeeb0 {
-// Static initializer: ISQRT_FACTOR_f = -0.5 / (a * sqrt(a)) * b for the constants a (DAT_142d055b0) and b
-// (DAT_142d055b4).
-
-extern const float DAT_142d055b0;
-extern const float DAT_142d055b4;
-extern const float DAT_142c5d278;  // -0.5
-extern float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-	ISQRT_FACTOR_f = DAT_142c5d278 / (sqrtf(DAT_142d055b0) * DAT_142d055b0) * DAT_142d055b4;
-}
-}   // namespace f4m_142aeeeb0

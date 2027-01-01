@@ -158,29 +158,6 @@ void NiLinPosKey_DeleteArray(void* apArg1)
 }
 }   // namespace f4m_141c4f370
 
-// @f4 0x141c4f590
-// NiLinPosKey::ComputeMaxCurvature   nilinposkey.cpp:36
-namespace f4m_141c4f5a0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float NiLinPosKey_ComputeMaxCurvature()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141c4f5a0
-
-// @f4 0x141c4f680
-// NiLinPosKeyautoloader::NiLinPosKeyautoloader   nilinposkey.cpp:20
-namespace f4m_141c4f690 {
-extern int NiLinPosKeyautoloaderresult;
-int NiLinPosKey_RegisterLoader(void*);
-
-void* NiLinPosKeyautoloader_ctor(void* apArg1)
-{
-    NiLinPosKeyautoloaderresult = NiLinPosKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4f690
-
 // @f4 0x141c4f6b0
 // NiLinPosKey::`vector deleting destructor'
 namespace f4m_141c4f6c0 {

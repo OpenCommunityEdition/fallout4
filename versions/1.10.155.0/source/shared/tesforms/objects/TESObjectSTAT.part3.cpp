@@ -693,17 +693,6 @@ BaseFormComponent* __fastcall GetComponentsTESObjectSTAT_f(TESForm* apForm, unsi
 }
 }   // namespace f4m_140346970
 
-// @f4 0x1403469b0
-// <lambda_4865bca178a5ffcadf827cd4aaaae7e5>::<lambda_4865bca178a5ffcadf827cd4aaaae7e5>   bsqueuedresourcecollection.h:216
-namespace f4m_1403469c0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_4865bca1_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1403469c0
-
 // @f4 0x1403469c0
 // <lambda_4865bca178a5ffcadf827cd4aaaae7e5>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403469d0 {

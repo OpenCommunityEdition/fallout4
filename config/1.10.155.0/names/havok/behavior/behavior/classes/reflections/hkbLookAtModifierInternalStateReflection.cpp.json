@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142e58500@f4m_141de51c0@@3EA": "??_7hkbLookAtModifierInternalState@@6B@",
 "?DAT_142e58500@f4m_141de51f0@@3PAEA": "??_7hkbLookAtModifierInternalState@@6B@",
-"?DAT_142e58500@f4m_141de5200@@3PAEA": "??_7hkbLookAtModifierInternalState@@6B@",
 "?cleanupLoadedObjecthkbLookAtModifierInternalState_f@f4m_141de51e0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbLookAtModifierInternalState",
 "?cleanupLoadedObjecthkbLookAtModifierInternalState_f@f4m_142afd990@@YAXXZ": "cleanupLoadedObjecthkbLookAtModifierInternalState",
 "?finishLoadedObjecthkbLookAtModifierInternalState_f@f4m_141de51c0@@YAXPEAX@Z": "finishLoadedObjecthkbLookAtModifierInternalState",
@@ -14,19 +13,8 @@
 "?hkbLookAtModifierInternalStateClass_Members@f4m_142afd920@@3PAEA": "hkbLookAtModifierInternalStateClass_Members",
 "?hkbLookAtModifierInternalStateClass_f@f4m_142afd920@@3PAEA": "?hkbLookAtModifierInternalStateClass@@3VhkClass@@B",
 "?hkbLookAtModifierInternalStateTypeInfo_f@f4m_142afd990@@3UhkTypeInfo_142afd990@1@A": "?hkbLookAtModifierInternalStateTypeInfo@@3VhkTypeInfo@@B",
-"?hkbLookAtModifierInternalState_ctor@f4m_141de5200@@YAPEAUObject@1@PEAU21@@Z": "??0hkbLookAtModifierInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbLookAtModifierInternalStateClass@f4m_142afd920@@YAXXZ": "`dynamic initializer for 'hkbLookAtModifierInternalStateClass''",
 "?init_hkbLookAtModifierInternalStateTypeInfo@f4m_142afd990@@YAXXZ": "`dynamic initializer for 'hkbLookAtModifierInternalStateTypeInfo''",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"??2hkbLookAtModifierInternalState@f4m_141de5220@@SAPEAX_KPEAX@Z": "??2hkbLookAtModifierInternalState@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141de5210@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de5230@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbLookAtModifierInternalState_dtor@f4m_141de5210@@YAPEAXPEAUObject@1@@Z": "??1hkbLookAtModifierInternalState@@UEAA@XZ",
-"?hkbLookAtModifierInternalState_op_delete@f4m_141de5230@@YAXPEAUGameObject@1@_K@Z": "??3hkbLookAtModifierInternalState@@SAXPEAX_K@Z",
-"?target_141de5280@f4m_141de5280@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbLookAtModifierInternalState@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

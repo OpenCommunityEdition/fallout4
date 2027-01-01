@@ -25,9 +25,5 @@
 "?hknpCharacterRigidBodyCinfo_staticClass@f4m_1419c81f0@@YAPEAXXZ": "?staticClass@hknpCharacterRigidBodyCinfo@@SAAEBVhkClass@@XZ",
 "?init_hknpCharacterRigidBodyCinfoClass@f4m_142ae5e70@@YAXXZ": "`dynamic initializer for 'hknpCharacterRigidBodyCinfoClass''",
 "?init_hknpCharacterRigidBodyCinfoTypeInfo@f4m_142ae5ee0@@YAXXZ": "`dynamic initializer for 'hknpCharacterRigidBodyCinfoTypeInfo''"
-},
-"3": {
-"??0hkEnum_ctor@f4m_1419c8240@@QEAA@XZ": "??0?$hkEnum@W4AdditionMode@hknpWorld@@E@@QEAA@XZ",
-"?hknpCharacterRigidBodyCinfo_op_new@f4m_1419c8260@@YAPEAX_KPEAX@Z": "??2hknpCharacterRigidBodyCinfo@@SAPEAX_KPEAX@Z"
 }
 }

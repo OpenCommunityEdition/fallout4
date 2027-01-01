@@ -4,10 +4,13 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/scenedata/material/hkxmaterial.h"
 #include "havok/source/common/scenedata/mesh/hkxmesh.h"
 #endif
 
 #ifdef BETAVERSION
+template hkArray<hkRefPtr<hkxMaterial>, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkRefPtr<hkxMaterial>>::hkArrayBase();
 template hkArrayBase<hkRefPtr<hkxMesh>>::hkArrayBase();
 #endif

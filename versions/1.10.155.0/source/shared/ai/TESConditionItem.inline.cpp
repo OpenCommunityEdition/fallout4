@@ -4,8 +4,24 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 struct __declspec(dllexport) FUNCTION_DATA;
 class __declspec(dllexport) TESConditionItem;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/camera/dialoguecamerastate.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/iaitarget.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/tesconditionitem.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template IAITarget const * BSBetaDyncast<IAITarget const *, IPackageData const *>(IPackageData const *);
+template struct Emit<const NiPointer<TESObjectREFR> & (DialogueCameraState::*)() const, &DialogueCameraState::QEventCamRef>;

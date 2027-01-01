@@ -164,44 +164,6 @@ void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream*
 }
 }   // namespace f4m_141c6e1f0
 
-// @f4 0x141c6e250
-// NiPSysDragFieldModifier::LinkObject   nipsysdragfieldmodifier.cpp:274
-namespace f4m_141c6e260 {
-// src: PC_PDB_2019 0x141c6e260
-class NiStream;
-
-// src: PC_PDB_2019 0x141c80410
-class NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);
-};
-
-class NiPSysDragFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream) override;
-};
-
-// src: PC_PDB_2019 0x141c6e260
-void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
-{
-    NiPSysFieldModifier::LinkObject(kStream);
-}
-}   // namespace f4m_141c6e260
-
-// @f4 0x141c6e260
-// NiPSysDragFieldModifier::RegisterStreamables   nipsysdragfieldmodifier.cpp:279
-namespace f4m_141c6e270 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysDragFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6e270
-
 // @f4 0x141c6e270
 // NiPSysDragFieldModifier::SaveBinary   nipsysdragfieldmodifier.cpp:284
 namespace f4m_141c6e280 {
@@ -389,50 +351,6 @@ void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloni
 }
 }   // namespace f4m_141c6e960
 
-// @f4 0x141c6ea60
-// NiPSysDragFieldModifier::NiPSysDragFieldModifier   nipsysdragfieldmodifier.cpp:35
-namespace f4m_141c6ea70 {
-extern const void* const DAT_142e291a8[];
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct FieldModifier
-{
-    const void* dispatch;
-    uint8_t modifierState[0x28];
-    void* fieldName;
-    void* fieldObject;
-    bool useMaximumDistance;
-    float magnitude;
-    float attenuation;
-    float maximumDistance;
-};
-
-void NiPSysFieldModifier_ctor(FieldModifier* modifier);
-
-struct DragFieldModifier : FieldModifier
-{
-    bool useDirection;
-    float directionX;
-    float directionY;
-    float directionZ;
-
-    DragFieldModifier* NiPSysDragFieldModifier_ctor_2();
-};
-
-DragFieldModifier* DragFieldModifier::NiPSysDragFieldModifier_ctor_2()
-{
-    NiPSysFieldModifier_ctor(this);
-    useDirection = false;
-    dispatch = DAT_142e291a8;
-    directionX = NiPoint3_ZERO;
-    directionY = DAT_145c08da4;
-    directionZ = DAT_145c08da8;
-    return this;
-}
-}   // namespace f4m_141c6ea70
-
 // @f4 0x141c6eac0
 // NiPSysDragFieldModifier::UpdateNoAttenuationNoDirNoDist   nipsysdragfieldmodifier.cpp:141
 namespace f4m_141c6ead0 {
@@ -518,43 +436,6 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
     } while (i < array->count);
 }
 }   // namespace f4m_141c6ead0
-
-// @f4 0x141c6eeb0
-// CreateNS_NiPSysDragFieldModifier::Create   nipsysdragfieldmodifier.cpp:258
-namespace f4m_141c6eec0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysDragFieldModifier_CreateObject();
-
-void CreateNS_NiPSysDragFieldModifier_Create(void)
-{
-    NiPSysDragFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6eec0
-
-// @f4 0x141c6eed0
-// NiPSysDragFieldModifier::`scalar deleting destructor'
-namespace f4m_141c6eee0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysDragFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c6eee0
 
 // @f4 0x142af31a0
 // `dynamic initializer for 'NiPSysDragFieldModifier::ms_RTTI''   nipsysdragfieldmodifier.cpp:21

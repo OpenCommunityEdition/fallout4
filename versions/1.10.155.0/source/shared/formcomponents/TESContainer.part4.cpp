@@ -15,107 +15,6 @@
 #include <ctype.h>
 #include <string.h>
 
-// @f4 0x14014e190
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14014e1a0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14014e1a0
-
-// @f4 0x14014e1b0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14014e1c0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_14014e1c0
-
-// @f4 0x14014e1f0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_14014e200 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14014e200
-
-// @f4 0x14014e200
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14014e210 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14014e210
-
-// @f4 0x14014e250
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14014e260 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14014e260
-
 // @f4 0x14014e2a0
 // ContainerObject::~ContainerObject   tescontainer.cpp:59
 namespace f4m_14014e2b0 {
@@ -265,83 +164,6 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 	return 0;
 }
 }   // namespace f4m_14014e3b0
-
-// @f4 0x14014e510
-// TESContainer::TESContainer   tescontainer.cpp:758
-namespace f4m_14014e520 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
-extern void* DAT_142c58fc8[];
-
-Object* TESContainer_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c58fc8;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_14014e520
-
-// @f4 0x14014e530
-// TESContainer::~TESContainer   tescontainer.cpp:768
-namespace f4m_14014e540 {
-// TESContainer destructor: 40 bytes.
-// Class and base names are the game's own (src: RTTI): the destructor
-// installs this class's vtable, runs its cleanup call, and the base
-// destructor then installs BaseFormComponent's vtable. The shared
-// headers do not define either class yet, so only what this function
-// needs is declared here.
-
-struct TESContainer;
-
-void TESContainer_FreeObjectList(TESContainer* self) throw();
-
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-};
-
-struct TESContainer : BaseFormComponent
-{
-    ~TESContainer();
-};
-
-TESContainer::~TESContainer()
-{
-    TESContainer_FreeObjectList(this);
-}
-}   // namespace f4m_14014e540
-
-// @f4 0x14014e560
-// TESContainer::InitializeDataComponent   tescontainer.cpp:789
-namespace f4m_14014e570 {
-// Does nothing (an empty override or callback).
-void TESContainer_InitializeDataComponent()
-{
-}
-}   // namespace f4m_14014e570
-
-// @f4 0x14014e570
-// TESContainer::ClearDataComponent   tescontainer.cpp:796
-namespace f4m_14014e580 {
-// src: PC_PDB_2019 0x14014e580
-class TESContainer : public BaseFormComponent
-{
-public:
-    virtual void ClearDataComponent() override;
-    void FreeObjectList();
-};
-
-// src: PC_PDB_2019 0x14014e580
-void TESContainer::ClearDataComponent()
-{
-    FreeObjectList();
-}
-}   // namespace f4m_14014e580
 
 // @f4 0x14014e580
 // TESContainer::CopyComponent   tescontainer.cpp:1036
@@ -1016,22 +838,6 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* form)
 }
 }   // namespace f4m_14014f2a0
 
-// @f4 0x14014f310
-// TESContainer::IsGold   tescontainer.cpp:1153
-namespace f4m_14014f320 {
-// An object with its kind at +0x14.  src: reasoned name
-struct Object {
-    char unknown000[0x14];
-    uint32_t kind;
-};
-
-// True for an object of kind 15.
-bool TESContainer_IsGold(const Object* object)
-{
-    return object && object->kind == 15;
-}
-}   // namespace f4m_14014f320
-
 // @f4 0x14014f330
 // TESContainer::GetFilteredObjects   tescontainer.cpp:2925
 namespace f4m_14014f340 {
@@ -1371,40 +1177,6 @@ Object* ContainerObject_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_14014f810
 
-// @f4 0x14014f8a0
-// TESContainer::`scalar deleting destructor'
-namespace f4m_14014f8b0 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142c58fc8[];
-    extern char DAT_142c4bf38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void TESContainer_FreeObjectList(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct TESContainer_scalar_deleting_destructor {
-    void* vptr;
-
-    TESContainer_scalar_deleting_destructor(int flag);
-};
-
-TESContainer_scalar_deleting_destructor::TESContainer_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142c58fc8;
-    TESContainer_FreeObjectList(this);
-    vptr = DAT_142c4bf38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_14014f8b0
-
 // @f4 0x1429abbe0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429abbf0 {
@@ -1436,17 +1208,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429abc20
-
-// @f4 0x1429abc20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429abc30 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429abc30
 
 // @f4 0x1429abc30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -1618,16 +1379,6 @@ void ReleaseObjectHandleTable_142b57ab0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b57ab0
-
-// @f4 0x142b57b00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57b10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b57b10
 
 // @f4 0x142b57b10
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

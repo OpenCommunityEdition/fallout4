@@ -6,56 +6,6 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 
-// @f4 0x140138de0
-// BGSBlockBashData::BGSBlockBashData   bgsblockbashdata.cpp:34
-namespace f4m_140138df0 {
-// Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
-// src: original RTTI ??_7BGSBlockBashData@@6B@. Explicit ABI storage view.
-extern const unsigned char DAT_142c57df8[];
-struct Fields {void* first;void* second;};
-struct BGSBlockBashData {const void* vtable;Fields fields;BGSBlockBashData* BGSBlockBashData_ctor();};
-BGSBlockBashData* BGSBlockBashData::BGSBlockBashData_ctor(){vtable=DAT_142c57df8;memset(&fields,0,sizeof(fields));return this;}
-}   // namespace f4m_140138df0
-
-// @f4 0x140138e00
-// BGSBlockBashData::InitializeDataComponent   bgsblockbashdata.cpp:41
-namespace f4m_140138e10 {
-// Sets a block-bash component's data to its defaults: no impact data set, no alternate block material.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h.
-class BGSImpactDataSet;
-class BGSMaterialType;
-
-// src: RTTI (BGSBlockBashData)
-class BGSBlockBashData
-{
-public:
-    virtual ~BGSBlockBashData();
-
-    void BGSBlockBashData_InitializeDataComponent();
-
-    BGSImpactDataSet* blockBashImpactDataSet;
-    BGSMaterialType* altBlockMaterialType;
-};
-
-void BGSBlockBashData::BGSBlockBashData_InitializeDataComponent()
-{
-    blockBashImpactDataSet = 0;
-    altBlockMaterialType = 0;
-}
-}   // namespace f4m_140138e10
-
-// @f4 0x140138e20
-// BGSBlockBashData::ClearDataComponent   bgsblockbashdata.cpp:50
-namespace f4m_140138e30 {
-// Does nothing (an empty override or callback).
-void BGSBlockBashData_ClearDataComponent()
-{
-}
-}   // namespace f4m_140138e30
-
 // @f4 0x140138e30
 // BGSBlockBashData::InitComponent   bgsblockbashdata.cpp:74
 namespace f4m_140138e40 {

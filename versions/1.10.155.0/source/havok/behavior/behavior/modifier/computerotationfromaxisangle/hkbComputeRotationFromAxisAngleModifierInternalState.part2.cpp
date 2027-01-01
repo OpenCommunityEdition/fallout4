@@ -86,24 +86,3 @@ void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target_141fcaaf0* 
     target->value = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 }   // namespace f4m_141fcaaf0
-
-// @f4 0x141fcaaf0
-// hkbComputeRotationFromAxisAngleModifierInternalState::hkbComputeRotationFromAxisAngleModifierInternalState   hkbcomputerotationfromaxisanglemodifierinternalstate.h:26
-namespace f4m_141fcab00 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e4d308[];
-
-Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e4d308;
-    return apArg1;
-}
-}   // namespace f4m_141fcab00

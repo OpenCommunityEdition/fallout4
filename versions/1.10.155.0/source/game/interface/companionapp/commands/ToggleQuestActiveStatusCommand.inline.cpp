@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESQuest;
 
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 

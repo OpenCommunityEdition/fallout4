@@ -3,43 +3,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x1401471c0
-// BGSSkinForm::BGSSkinForm   bgsskinform.cpp:25
-namespace f4m_1401471d0 {
-extern void* DAT_142c587c8[];
-
-void** BGSSkinForm_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142c587c8;
-	return apThis;
-}
-}   // namespace f4m_1401471d0
-
-// @f4 0x1401471e0
-// BGSSkinForm::InitializeDataComponent   bgsskinform.cpp:32
-namespace f4m_1401471f0 {
-struct Self1401471f0 {
-    long long unk00;
-    long long field08;
-};
-
-// src: reasoned — clear a qword field at offset 8
-void BGSSkinForm_InitializeDataComponent(Self1401471f0* self)
-{
-    self->field08 = 0;
-}
-}   // namespace f4m_1401471f0
-
-// @f4 0x1401471f0
-// BGSSkinForm::ClearDataComponent   bgsskinform.cpp:44
-namespace f4m_140147200 {
-// Does nothing (an empty override or callback).
-void BGSSkinForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_140147200
-
 // @f4 0x140147200
 // BGSSkinForm::CopyComponent   bgsskinform.cpp:73
 namespace f4m_140147210 {
@@ -121,34 +84,3 @@ extern "C" void* BGSSkinForm_GetFormSkinEditorID(void* self)
     return &DAT_142c4bb83;
 }
 }   // namespace f4m_140147360
-
-// @f4 0x1401473b0
-// BGSSkinForm::`scalar deleting destructor'
-#pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-namespace f4m_1401473c0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BaseFormComponent_DESTRUCTOR_DECLARED
-#define BaseFormComponent_DESTRUCTOR_DECLARED
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-#endif
-
-BaseFormComponent* BGSSkinForm_scalar_deleting_destructor(BaseFormComponent* object, unsigned int flags)
-{
-    object->BaseFormComponent::~BaseFormComponent();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1401473c0
-#pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")

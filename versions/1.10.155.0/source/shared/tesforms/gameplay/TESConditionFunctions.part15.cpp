@@ -25488,54 +25488,6 @@ int lambda_c8ef73ce_op_call(void* self, void* other)
 }
 }   // namespace f4m_1404da620
 
-// @f4 0x1404da690
-// <lambda_2fbf3144b2490048c0bf8b96e7f7e80f>::operator()   bgsbasealias.h:166
-namespace f4m_1404da6a0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_2fbf3144_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1404da6a0
-
-// @f4 0x1404da6c0
-// <lambda_2fbf3144b2490048c0bf8b96e7f7e80f>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1404da6d0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_2fbf3144(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1404da6d0
-
 // @f4 0x1404da750
 // `anonymous namespace'::ScriptIsOrExtends   tesconditionfunctions.cpp:170
 namespace f4m_1404da760 {
@@ -25752,57 +25704,6 @@ bool lambda_090969b7_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_1404db240
 
-// @f4 0x1404db2b0
-// <lambda_cef0939b8a857df80ef468accbaf2cd1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404db2c0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_cef0939b_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404db2c0
-
-// @f4 0x1404db330
-// <lambda_2f551e8ffe54d52c7b788eaae6662ff6>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404db340 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2f551e8f_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404db340
-
-// @f4 0x1404db430
-// <lambda_2fbe083cbadf048329e1628c8bfdfe8f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404db440 {
-extern void* DAT_1458cf070;
-
-void BSResource_Streamer_RescheduleEntry_5(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2fbe083c_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_5(static_cast<char*>(DAT_1458cf070) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404db440
-
 // @f4 0x1404db4c0
 // <lambda_569aee972844d64ba6806f60ffe7110c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1404db4d0 {
@@ -25831,110 +25732,6 @@ bool lambda_569aee97(void* const& item)
 }
 }   // namespace f4m_1404db4f0
 
-// @f4 0x1404db530
-// <lambda_97e0830fd80338a208d29c12e9848615>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404db540 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_97e0830f_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1404db540
-
-// @f4 0x1404db580
-// <lambda_97e0830fd80338a208d29c12e9848615>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404db590 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_97e0830f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1404db590
-
-// @f4 0x1404db640
-// <lambda_e6c5c329653bb5a1722a8534faf186bb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404db650 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_e6c5c329_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1404db650
-
 // @f4 0x1404db6f0
 // <lambda_15608b031da7b78bacdb39845fc94771>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1404db700 {
@@ -25961,33 +25758,6 @@ bool lambda_15608b03(void* object) {
     return true;
 }
 }   // namespace f4m_1404db720
-
-// @f4 0x1404db740
-// <lambda_705c8d2ca96bcc29a32cd4a4ffa06a68>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404db750 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_705c8d2c_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_1404db750
-
-// @f4 0x1404db760
-// <lambda_705c8d2ca96bcc29a32cd4a4ffa06a68>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404db770 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_705c8d2c(void* object) {
-    BSResource_EntryDB_Force_3(DAT_1458cf070, object);
-    return true;
-}
-}   // namespace f4m_1404db770
 
 // @f4 0x1404db880
 // <lambda_e89c6a3b542751cd6d13f168c3db80b0>::operator()   tesobjectrefr.h:1015
@@ -26156,50 +25926,6 @@ int BSTArray_ForEach(PointerList* list, MatchContext* context) {
     return result;
 }
 }   // namespace f4m_1404dbf20
-
-// @f4 0x1404dc030
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_a3bf751a669d25dee9251dbab0511f34> >   bstarray.h:712
-namespace f4m_1404dc040 {
-struct Record
-{
-    uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
-};
-
-struct Element
-{
-    Record* record;
-    uint8_t unknown008[0x20];
-};
-
-struct ElementArray
-{
-    Element* begin() const { return count == 0 ? 0 : data; }
-    Element* end() const { return count == 0 ? 0 : data + count; }
-
-    Element* data;
-    uint8_t unknown008[8];
-    uint32_t count;
-};
-
-struct Context
-{
-    const uint8_t* key;
-    void** receiver;
-};
-
-void BSTArray_Add(void* receiver, Element& element);
-
-int BSTArray_ForEach_2(ElementArray* array, Context* context)
-{
-    for (Element& element : *array)
-    {
-        if (element.record->unknown01a == *context->key)
-            BSTArray_Add(*context->receiver, element);
-    }
-    return 1;
-}
-}   // namespace f4m_1404dc040
 
 // @f4 0x1404dc280
 // BGSInventoryList::ForEach<<lambda_d6a1dcb58466aaf5712ce3199162261b> >   bgsinventorylist.h:151
@@ -26503,66 +26229,6 @@ int Items_1404dc4a0::TESContainer_ForEachContainerObject(Context_1404dc4a0* cont
 }
 }   // namespace f4m_1404dc4a0
 
-// @f4 0x1404dc660
-// AIProcess::ForEachEquippedItem<<lambda_8238643125b5eadcbcd4fd30a35226ef> >   aiprocess.h:1438
-namespace f4m_1404dc670 {
-struct EntryTarget {
-    char field_00[0x1a];
-    uint8_t kind;
-};
-
-struct ListEntry {
-    EntryTarget* target;
-    char field_08[0x20];
-};
-
-// A BSTArray<ListEntry> laid out as the engine's arrays are.
-struct EntryArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ListEntry* begin() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data);
-    }
-    ListEntry* end() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data) + base.size;
-    }
-};
-
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* container);
-EntryArray* AIProcess_GetEquippedItemArray(void* container);
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_Add(void* target, ListEntry* entry);
-
-int AIProcess_ForEachEquippedItem_2(void* container, uint8_t kind, void* const* context)
-{
-    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(container);
-    if (lock) {
-        BSSpinLock_Lock(lock, NULL);
-    }
-    EntryArray* entries = AIProcess_GetEquippedItemArray(container);
-    if (entries) {
-        for (ListEntry& entry : *entries) {
-            if (entry.target->kind == kind) {
-                BSTArray_Add(*context, &entry);
-            }
-        }
-    }
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        uint32_t newCount = lockCount - 1;
-        if (newCount == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-            return newCount + 1;
-        }
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-    return 1;
-}
-}   // namespace f4m_1404dc670
-
 // @f4 0x1404dc740
 // TESObjectREFR::ForEachEquippedItem<<lambda_b0a38f995e00b6bcbab3d8c9c1b0226b> >   tesobjectrefr.h:1068
 namespace f4m_1404dc750 {
@@ -26690,20 +26356,6 @@ int32_t AIProcess_ForEachEquippedItem_3(EntryOwner* owner, uint8_t formType, Con
     return result;
 }
 }   // namespace f4m_1404dc7a0
-
-// @f4 0x1404dc840
-// AIProcess::ForEachEquippedWeapon<<lambda_092a8db510159b14e776572a1670311a> >   aiprocess.h:1452
-namespace f4m_1404dc850 {
-// Walks the equipped weapons of the process, calling back for the given list.
-int AIProcess_ForEachEquippedItem(void* process, uint8_t listId, const void** callbackSlot);
-
-// Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_2(void* process, const void* callback)
-{
-    const void* slot = callback;
-    return AIProcess_ForEachEquippedItem(process, 0x2b, &slot);
-}
-}   // namespace f4m_1404dc850
 
 // @f4 0x1404dc860
 // AIProcess::ForEachEquippedWeapon<<lambda_4e813d3cf513dae215977d42de2383cf> >   aiprocess.h:1452
@@ -27119,35 +26771,6 @@ Object* FindAliasWithScript_ctor(Object* apArg1, void* apArg2, Object2* apArg3, 
 }
 }   // namespace f4m_1404dd010
 
-// @f4 0x1404dd070
-// MiscStatManager::FindStatByCRC::FindStatByCRC   miscstats.h:68
-namespace f4m_1404dd080 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8_Object k8;
-	unsigned int u10;
-};
-
-extern void* DAT_142c93830[];
-void BSFixedString_ctor(void*);
-
-Object* MiscStatManager_FindStatByCRC_ctor(Object* apThis, unsigned int auiArg1)
-{
-	apThis->pVtable = DAT_142c93830;
-	BSFixedString_ctor(&apThis->k8);
-	apThis->u10 = (unsigned int)auiArg1;
-	return apThis;
-}
-}   // namespace f4m_1404dd080
-
 // @f4 0x1404dd0b0
 // `anonymous namespace'::GetItemCountFunctor::GetItemCountFunctor   tesconditionfunctions.cpp:1430
 namespace f4m_1404dd0c0 {
@@ -27253,45 +26876,6 @@ FormArray1404dd0c0* FormArray1404dd0c0::GetItemCountFunctor_ctor(Form1404dd0c0* 
     return this;
 }
 }   // namespace f4m_1404dd0c0
-
-// @f4 0x1404dd2f0
-// BSTThreadScrapFunction<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>::~BSTThreadScrapFunction<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>   bstscrapfunction.h:95
-namespace f4m_1404dd300 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_1404dd300
 
 // @f4 0x1404dd400
 // `anonymous namespace'::FindAliasWithScript::~FindAliasWithScript
@@ -27729,105 +27313,6 @@ void* FindAliasWithScript_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_1404ddaf0
 
-// @f4 0x1404ddb80
-// IVisitProcedures::`scalar deleting destructor'
-namespace f4m_1404ddb90 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c93808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* IVisitProcedures_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c93808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1404ddb90
-
-// @f4 0x1404ddc40
-// BSScript::Variable::AsBool   bsscriptvariable.h:171
-namespace f4m_1404ddc50 {
-struct SomeObject_1404ddc50 {
-    void* unk00;   
-    uint64_t target;  
-};
-
-int BSScript_TypeInfo_GetRawType(SomeObject_1404ddc50* object);
-
-bool BSScript_Variable_AsBool(SomeObject_1404ddc50* object)
-{
-    bool result = false;
-    if (BSScript_TypeInfo_GetRawType(object) == 5)
-        result = object->target != 0;
-    return result;
-}
-}   // namespace f4m_1404ddc50
-
-// @f4 0x1404ddc70
-// BSScript::Variable::AsFloat   bsscriptvariable.h:132
-namespace f4m_1404ddc80 {
-extern "C" {
-    int32_t BSScript_TypeInfo_GetRawType(void* self);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    float unk_field_8;
-};
-
-float BSScript_Variable_AsFloat(TargetObject* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 4) {
-        return self->unk_field_8;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_1404ddc80
-
-// @f4 0x1404ddca0
-// BSScript::Variable::AsInt   bsscriptvariable.h:93
-namespace f4m_1404ddcb0 {
-extern "C" {
-    int32_t BSScript_TypeInfo_GetRawType(void* self);
-}
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint32_t unk_field_2;
-    uint32_t unk_field_3;
-    uint32_t unk_field_4;
-    uint32_t unk_field_5;
-    uint32_t unk_field_6;
-    uint32_t unk_field_7;
-    uint32_t unk_field_8;
-};
-
-int32_t BSScript_Variable_AsInt(TargetObject* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 3) {
-        return (int32_t)self->unk_field_2;
-    }
-    return 0;
-}
-}   // namespace f4m_1404ddcb0
-
 // @f4 0x1404ddde0
 // BSScript::TypeTraits<int>::ExtractFromVariable   bsscripttypetraitsint.inl:31
 namespace f4m_1404dddf0 {
@@ -27927,21 +27412,6 @@ bool TypeTraits<bool>::ExtractFromVariable(Variable& var, IVirtualMachine& vm)
 }
 }   // namespace f4m_1404dde50
 
-// @f4 0x1404ddf50
-// AIProcess::GetEquippedItems   aiprocess.h:1379
-namespace f4m_1404ddf60 {
-uint64_t AIProcess_ForEachEquippedItem_2(uint64_t, uint64_t, uint64_t);
-
-uint32_t AIProcess_GetEquippedItems(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    uint64_t outputValue1;
-    outputValue1 = arg3;
-    AIProcess_ForEachEquippedItem_2(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg3 + 0x18);
-    return value3;
-}
-}   // namespace f4m_1404ddf60
-
 // @f4 0x1404ddf80
 // ActorState::GetFlyState   actorstate.h:44
 namespace f4m_1404ddf90 {
@@ -27981,99 +27451,6 @@ extern "C" bool ActorState_GetFlying(TargetStruct* self)
     return false;
 }
 }   // namespace f4m_1404ddfa0
-
-// @f4 0x1404de190
-// BSScript::TypeInfo::GetRawType   bsscripttypeinfo.h:227
-namespace f4m_1404de1a0 {
-struct vc0 {
-    virtual void s0();
-    virtual int s1(__int64, int);
-};
-
-static __forceinline bool Cond_1(unsigned int v1003)
-{
-    return v1003 > (unsigned int)6u;
-}
-
-static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, unsigned int& v1014)
-{
-    v1023 = (unsigned char)(-(unsigned char)(v1008));
-    v1025 = (unsigned int)(v1014);
-}
-
-static __forceinline void Help_2(unsigned int& v1026, int v1008, unsigned int& v1027, unsigned int& v1028, int v1025)
-{
-    v1026 = (unsigned int)(((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1027 = (unsigned int)(v1026 & (int)10);
-    v1028 = (int)(v1027 + v1025);
-}
-
-static __forceinline bool Cond_2(unsigned int v1007)
-{
-    return v1007 > (unsigned int)6u;
-}
-
-unsigned int BSScript_TypeInfo_GetRawType(__int64 a0)
-{
-    unsigned int v1003;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    int v1008;
-    __int64 v1009;
-    unsigned int v1007;
-    unsigned int v1014;
-    unsigned char v1023;
-    unsigned int v1026;
-    int v1025;
-    unsigned int v1028;
-    unsigned char t6;
-    unsigned int v1029;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(a0))));
-    unsigned char t3;
-    if (v1002 >= (unsigned int)18) {
-        unsigned int v1027;
-        v1003 = (unsigned int)(v1002 + (int)(-11));
-        if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-            t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
-            if (t3 == (unsigned char)0) {
-                v1005 = (__int64)(v1004);
-                goto L1404de1d2;
-            }
-        }
-        v1004 = (*(__int64*)((char*)((__int64)(a0))));
-        v1006 = (__int64)(v1004);
-        v1005 = (__int64)(v1006 & (__int64)(-2));
-        L1404de1d2:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(a0))) + (int)(-11));
-        if (Cond_2(v1007)) {
-            t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
-            if (t6 == (unsigned char)0) {
-                v1008 = (unsigned int)((unsigned int)0);
-                goto L1404de1e9;
-            }
-        }
-        v1008 = (unsigned int)((int)1);
-        L1404de1e9:;
-        v1009 = (__int64)(*(__int64*)((char*)(v1005)));
-        v1014 = (int)((vc0*)(v1005))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
-        {
-            unsigned char& v1023_in1 = v1023;
-            int& v1008_in1 = v1008;
-            int& v1025_in1 = v1025;
-            unsigned int& v1014_in1 = v1014;
-            v1023_in1 = (unsigned char)(-(unsigned char)(v1008_in1));
-            v1025_in1 = (unsigned int)(v1014_in1);
-            Help_2(v1026, v1008, v1027, v1028, v1025);
-        }
-        return ((int)(v1028));
-    } else {
-        v1029 = (unsigned int)(v1002);
-        return (int)((int)(v1029));
-    }
-}
-}   // namespace f4m_1404de1a0
 
 // @f4 0x1404de260
 // PlayerCharacter::GetTotalPlayingTime   playercharacter.h:964
@@ -28145,24 +27522,6 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
     return ret_p2;
 }
 }   // namespace f4m_1404de2c0
-
-// @f4 0x1404de4a0
-// TESObjectREFR::IsInWater   tesobjectrefr.h:2054
-namespace f4m_1404de4b0 {
-extern "C" {
-    float TESObjectREFR_GetRelevantWaterHeight(void* self);
-}
-
-struct TargetObject {
-    uint8_t unk00[0xd8];
-    float threshold;
-};
-
-bool TESObjectREFR_IsInWater(void* self) {
-    float val = TESObjectREFR_GetRelevantWaterHeight(self);
-    return val > ((TargetObject*)self)->threshold;
-}
-}   // namespace f4m_1404de4b0
 
 // @f4 0x1404de5c0
 // ActorState::IsRecoiling   actorstate.h:77
@@ -28279,35 +27638,6 @@ bool TESObjectWEAP_IsTwoHandedWeapon_2(int32_t value)
 }
 }   // namespace f4m_1404de720
 
-// @f4 0x1404de730
-// BSScript::TypeInfo::MakeNone   bsscripttypeinfo.h:116
-namespace f4m_1404de740 {
-// 8-byte zero-initializer: two stores of the same zero to the same offset,
-// one 64-bit wide and one 32-bit wide.
-void BSScript_TypeInfo_MakeNone(uint64_t* p)
-{
-    *p = 0;
-    *(uint32_t*)p = 0;
-}
-}   // namespace f4m_1404de740
-
-// @f4 0x1404de770
-// ActionInput::QActionData   bgsactiondata.h:78
-namespace f4m_1404de780 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-};
-
-void* ActionInput_QActionData(UnkObject* self) {
-    return &self->unk24;
-}
-}   // namespace f4m_1404de780
-
 // @f4 0x1404de780
 // BGSRelationship::QAssociationType   bgsrelationship.h:91
 namespace f4m_1404de790 {
@@ -28325,25 +27655,6 @@ void* BGSRelationship_QAssociationType(UnkObject* self) {
     return self->unk30;
 }
 }   // namespace f4m_1404de790
-
-// @f4 0x1404de790
-// BGSAttackData::QAttackType   bgsattackdata.h:74
-namespace f4m_1404de7a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* BGSAttackData_QAttackType(UnkObject* self) {
-    return self->unk38;
-}
-}   // namespace f4m_1404de7a0
 
 // @f4 0x1404de7a0
 // FixedStrings::QBip01Spine   globalfunc.h:523
@@ -28748,54 +28059,6 @@ Handle_1404de7f0 Object_1404de7f0::PlayerCharacter_QCommandWaitMarker()
 }
 }   // namespace f4m_1404de7f0
 
-// @f4 0x1404de7f0
-// BSScript::TypeInfo::QComplexTypePtr   bsscripttypeinfo.h:198
-namespace f4m_1404de800 {
-// BSScript::TypeInfo::QComplexTypePtr  // src: PDB 1.10.155
-
-namespace BSScript
-{
-	class IComplexType;
-
-	// Array type codes; ARRAY_TYPE_MAX is the first code that stores a complex type pointer.  // src: PDB 1.10.155
-	enum
-	{
-		ARRAY_TYPE_FIRST = 11,
-		ARRAY_TYPE_LAST = 17,
-		ARRAY_TYPE_MAX = 18,
-	};
-
-	// A type code below ARRAY_TYPE_MAX names a plain value type, which has no complex type behind it.
-	class TypeInfo
-	{
-	public:
-		union TypeData
-		{
-			uint32_t eRawType;
-			uintptr_t pComplexTypeInfo;
-		};
-
-		IComplexType* QComplexTypePtr();  // src: PDB 1.10.155
-
-		TypeData uData;
-	};
-
-	IComplexType* TypeInfo::QComplexTypePtr()
-	{
-		if (uData.eRawType >= ARRAY_TYPE_MAX)
-		{
-			// An array code, or a pointer whose low bit marks it as a value type to be cleared.
-			if (uData.eRawType - ARRAY_TYPE_FIRST <= ARRAY_TYPE_LAST - ARRAY_TYPE_FIRST ||
-			    (uData.pComplexTypeInfo & 1) != 0)
-				return (IComplexType*)(uData.pComplexTypeInfo & ~(uintptr_t)1);
-
-			return (IComplexType*)uData.pComplexTypeInfo;
-		}
-		return nullptr;
-	}
-}
-}   // namespace f4m_1404de800
-
 // @f4 0x1404de820
 // `anonymous namespace'::GetItemCountFunctor::QCount   tesconditionfunctions.cpp:1459
 namespace f4m_1404de830 {
@@ -28823,17 +28086,6 @@ void* TESIdleManager_QCurrentActionData()
 }
 }   // namespace f4m_1404de840
 
-// @f4 0x1404de850
-// PlayerCharacter::QCurrentAlchemyEffect   playercharacter.h:637
-namespace f4m_1404de860 {
-struct Obj {
-    char m_pad_0x0[0xd18];
-    void* m_value;
-};
-
-void* PlayerCharacter_QCurrentAlchemyEffect(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404de860
-
 // @f4 0x1404de860
 // PlayerCharacter::QCurrentAlchemyIsPoison   playercharacter.h:634
 namespace f4m_1404de870 {
@@ -28849,17 +28101,6 @@ bool PlayerCharacter_QCurrentAlchemyIsPoison(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_1404de870
-
-// @f4 0x1404de870
-// HitData::QDamageLimb   hitdata.h:111
-namespace f4m_1404de880 {
-struct Obj {
-    char m_pad[0xd0];
-    int m_value;
-};
-
-int HitData_QDamageLimb(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404de880
 
 // @f4 0x1404de880
 // ActorState::QGunSighted   actorstate.h:139
@@ -28898,165 +28139,6 @@ uint32_t Flags::ActorState_QGunState() const
     return (bits >> 14) & 15;
 }
 }   // namespace f4m_1404de8b0
-
-// @f4 0x1404de8b0
-// TESObjectWEAP::QHoldInputToPower   tesobjectweap.h:1014
-namespace f4m_1404de8c0 {
-struct FUN_1404de8c0_Other
-{
-    bool IsSet() const { return flag ? true : false; }
-    uint8_t  unk00[0x110];
-    uint32_t unkLow : 11;
-    uint32_t flag   : 1;
-    uint32_t unkHigh : 20;
-};
-
-// Reasoned: the flag of the given object (bit 11 at 0x110), or this object's own (bit 11 at 0x2a8).
-struct FUN_1404de8c0_Object
-{
-    bool TESObjectWEAP_QHoldInputToPower(const FUN_1404de8c0_Other* other) const;
-    bool IsSet() const { return flag ? true : false; }
-
-    uint8_t  unk00[0x2a8];
-    uint32_t unkLow : 11;
-    uint32_t flag   : 1;
-    uint32_t unkHigh : 20;
-};
-
-bool FUN_1404de8c0_Object::TESObjectWEAP_QHoldInputToPower(const FUN_1404de8c0_Other* other) const
-{
-    if (other)
-        return other->IsSet();
-    return IsSet();
-}
-}   // namespace f4m_1404de8c0
-
-// @f4 0x1404de8d0
-// TESCameraState::QID   tescamerastate.h:47
-namespace f4m_1404de8e0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404de8e0 {
-    uint8_t unknown0[32];
-    int value;
-};
-
-// Reads the value through argument 1.
-int TESCameraState_QID(Owner_1404de8e0* p) { return p->value; }
-}   // namespace f4m_1404de8e0
-
-// @f4 0x1404de8f0
-// BSTSingletonSDM<PipboyManager,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_1404de900 {
-extern void* DAT_1459d9dd0;
-
-void* BSTSingletonSDM_QInstance_2()
-{
-    return DAT_1459d9dd0;
-}
-}   // namespace f4m_1404de900
-
-// @f4 0x1404de910
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyManager,BSTSingletonSDMOpStaticBuffer<PipboyManager> > >::QInstance   bstsingleton.h:138
-namespace f4m_1404de920 {
-extern void* DAT_1459d9dd0;
-
-void* BSTSingletonSDMBase_QInstance_2()
-{
-    return DAT_1459d9dd0;
-}
-}   // namespace f4m_1404de920
-
-// @f4 0x1404de930
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyManager,BSTSingletonSDMOpStaticBuffer<PipboyManager> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_1404de940 {
-// src: reasoned name
-
-extern unsigned char DAT_1459d9dd0[];
-
-void* BSTSingletonSDMBase_QInstancePtr_2()
-{
-    return DAT_1459d9dd0;
-}
-}   // namespace f4m_1404de940
-
-// @f4 0x1404de940
-// BSScript::TypeInfo::QIsArrayType   bsscripttypeinfo.h:130
-namespace f4m_1404de950 {
-// Reasoned: whether a kind is 11-17, or an odd kind from 18 on.
-struct FUN_1404de950_Object
-{
-    bool BSScript_TypeInfo_QIsArrayType() const;
-    uint32_t kind; // 0x00
-};
-
-bool FUN_1404de950_Object::BSScript_TypeInfo_QIsArrayType() const
-{
-    uint32_t k = kind;
-    if (k - 11 <= 6 || (k >= 18 && (k & 1)))
-        return true;
-    return false;
-}
-}   // namespace f4m_1404de950
-
-// @f4 0x1404de960
-// BSScript::TypeInfo::QIsTypePtr   bsscripttypeinfo.h:191
-namespace f4m_1404de970 {
-bool BSScript_TypeInfo_QIsTypePtr(const unsigned int* value)
-{
-    return *value >= 0x12u;
-}
-}   // namespace f4m_1404de970
-
-// @f4 0x1404de970
-// BGSMod::Template::Item::QKeywordCount   bgsmod_template.h:255
-namespace f4m_1404de980 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
-};
-
-unsigned int Template_Item_QKeywordCount(UnkObject* self) {
-    return self->unk34;
-}
-}   // namespace f4m_1404de980
-
-// @f4 0x1404de980
-// BGSLocation::QLoaded   bgslocation.h:304
-namespace f4m_1404de990 {
-// Reasoned: whether the count at 0x108 is positive.
-struct FUN_1404de990_Object
-{
-    bool BGSLocation_QLoaded() const;
-
-    uint8_t          unk000[0x108];
-    volatile int32_t count; // 0x108, updated by other threads
-};
-
-bool FUN_1404de990_Object::BGSLocation_QLoaded() const
-{
-    return count > 0;
-}
-}   // namespace f4m_1404de990
-
-// @f4 0x1404de990
-// BSScript::ObjectTypeInfo::QName   bsscriptobjecttypeinfo.h:105
-namespace f4m_1404de9a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSScript_ObjectTypeInfo_QName(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_1404de9a0
 
 // @f4 0x1404de9a0
 // Actor::QNoBleedoutRecovery   actor.h:738
@@ -29208,89 +28290,6 @@ unsigned char Actor_QNoBleedoutRecovery(const Record_1404de9b0* record)
 }
 }   // namespace f4m_1404de9b0
 
-// @f4 0x1404de9b0
-// BSScript::Object::QObjectType   bsscriptobject.h:83
-namespace f4m_1404de9c0 {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  long refCount;
-};
-struct CapturedNiPointer {
-  uint64_t unknown00;
-  NiRefObject *value;
-};
-// src: reasoned assignment of a captured intrusive reference.
-void AssignCapturedNiPointer(const CapturedNiPointer *capture,
-                             NiRefObject **destination) {
-  NiRefObject *value = capture->value;
-  NiRefObject *previous = *destination;
-  if (value != previous) {
-    if (value)
-      _InterlockedIncrement(&value->refCount);
-    *destination = value;
-    if (previous && !_InterlockedDecrement(&previous->refCount))
-      delete previous;
-  }
-}
-}   // namespace f4m_1404de9c0
-
-// @f4 0x1404de9e0
-// bhkCharacterController::QOutVelocity   bhkcharactercontroller.h:592
-namespace f4m_1404de9f0 {
-void* bhkCharacterController_QOutVelocity(void* a)
-{
-    return (uint8_t*)a + 0x160;
-}
-}   // namespace f4m_1404de9f0
-
-// @f4 0x1404de9f0
-// BSScript::ObjectTypeInfo::QParent   bsscriptobjecttypeinfo.h:109
-namespace f4m_1404dea00 {
-struct RefObject {
-    virtual void* Destroy(unsigned int flags);
-    
-    volatile long refCount;
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            Destroy(1);
-    }
-};
-
-struct Source {
-    char pad[0x18];
-    RefObject* target;
-};
-
-void BSScript_ObjectTypeInfo_QParent(Source* self, RefObject** slot) {
-    RefObject* incoming = self->target;
-    RefObject* old = *slot;
-    if (incoming != old) {
-        if (incoming)
-            incoming->IncRef();
-        *slot = incoming;
-        if (old)
-            old->DecRef();
-    }
-}
-
-float GetValue(Source* self) {
-    return *(float*)((char*)self + 0xc0);
-}
-}   // namespace f4m_1404dea00
-
-// @f4 0x1404dea20
-// VATS::QPlaybackTimer   vats.h:137
-namespace f4m_1404dea30 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    float m_value;
-};
-
-float VATS_QPlaybackTimer(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404dea30
-
 // @f4 0x1404dea30
 // Actor::QProtected   actor.h:1831
 namespace f4m_1404dea40 {
@@ -29441,52 +28440,6 @@ unsigned char Actor_QProtected(const Record_1404dea40* record)
 }
 }   // namespace f4m_1404dea40
 
-// @f4 0x1404dea40
-// PipboyManager::QRadioController   pipboymanager.h:84
-namespace f4m_1404dea50 {
-struct Obj { char m_pad[1]; };
-Obj* PipboyManager_QRadioController(Obj* self) { return (Obj*)((char*)self + 0x1ac); }
-}   // namespace f4m_1404dea50
-
-// @f4 0x1404dea50
-// PipboyRadioController::QRadioTargetFreq   pipboyradiocontroller.h:26
-namespace f4m_1404dea60 {
-struct UnkObject {
-    float unk00;
-};
-
-float PipboyRadioController_QRadioTargetFreq(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_1404dea60
-
-// @f4 0x1404dea60
-// BGSVisitProceduresCheckGuardWarnTarget::QResult   bgsprocesscontext.h:143
-namespace f4m_1404dea70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int BGSVisitProceduresCheckGuardWarnTarget_QResult(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_1404dea70
-
-// @f4 0x1404dea70
-// MiscStatManager::FindStatByCRC::QResult   miscstats.h:70
-namespace f4m_1404dea80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* MiscStatManager_FindStatByCRC_QResult(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1404dea80
-
 // @f4 0x1404dea80
 // Actor::QRunningScenePackage   actor.h:734
 namespace f4m_1404dea90 {
@@ -29504,19 +28457,6 @@ bool Object_1404dea90::Actor_QRunningScenePackage() const
     return flag;
 }
 }   // namespace f4m_1404dea90
-
-// @f4 0x1404dea90
-// DetectionLevels::QSoundDetectionLevel   detectiondefs.h:83
-namespace f4m_1404deaa0 {
-struct UnkObject {
-    uint16_t unk00;
-    int16_t unk02;
-};
-
-int DetectionLevels_QSoundDetectionLevel(UnkObject* self) {
-    return self->unk02;
-}
-}   // namespace f4m_1404deaa0
 
 // @f4 0x1404deaa0
 // DetectionState::QSoundDetectionLevel   detectionstate.h:36
@@ -29540,31 +28480,6 @@ int DetectionState_QSoundDetectionLevel(UnkObject* self) {
     return self->unk4E;
 }
 }   // namespace f4m_1404deab0
-
-// @f4 0x1404deab0
-// TESCustomPackageData::QTemplateParent   packagedatacustom.h:76
-namespace f4m_1404deac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* TESCustomPackageData_QTemplateParent(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_1404deac0
-
-// @f4 0x1404deac0
-// BSScript::Variable::QType   bsscriptvariable.h:88
-namespace f4m_1404dead0 {
-// Returns the object itself.
-void* BSScript_Variable_QType(void* self) { return self; }
-}   // namespace f4m_1404dead0
 
 // @f4 0x1404dead0
 // Actor::QUnderWater   actor.h:1183
@@ -29731,21 +28646,6 @@ unsigned char TESActorBaseData_QUnique(const Record_1404deaf0* record)
 }
 }   // namespace f4m_1404deaf0
 
-// @f4 0x1404deaf0
-// DetectionLevels::QVisualDetectionLevel   detectiondefs.h:82
-namespace f4m_1404deb00 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1404deb00 {
-    int16_t value;
-};
-
-// Reads the object's signed 16-bit field.
-int DetectionLevels_QVisualDetectionLevel(Owner_1404deb00* p)
-{
-    return p->value;
-}
-}   // namespace f4m_1404deb00
-
 // @f4 0x1404deb00
 // DetectionState::QVisualDetectionLevel   detectionstate.h:35
 namespace f4m_1404deb10 {
@@ -29767,148 +28667,6 @@ int DetectionState_QVisualDetectionLevel(UnkObject* self) {
     return self->unk4C;
 }
 }   // namespace f4m_1404deb10
-
-// @f4 0x1404deb10
-// Actor::QVoiceTimer   actor.h:938
-namespace f4m_1404deb20 {
-float Actor_QVoiceTimer(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x38c);
-}
-}   // namespace f4m_1404deb20
-
-// @f4 0x1404deb20
-// ActorValue::QWORKSHOP_PLAYER_OWNED   actorvalue.h:308
-namespace f4m_1404deb30 {
-// ActorValue_QWORKSHOP_PLAYER_OWNED: the pointer at +0x3A0 of the object BSTSingletonImplicit_QInstance returns.
-// src: reasoned (name unknown)
-struct Inner_1404deb30 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    void*    value;  // 3A0
-};
-
-Inner_1404deb30* BSTSingletonImplicit_QInstance();
-
-void* ActorValue_QWORKSHOP_PLAYER_OWNED()
-{
-    return BSTSingletonImplicit_QInstance()->value;
-}
-}   // namespace f4m_1404deb30
 
 // @f4 0x1404debe0
 // PlayerCharacter::ResetLastPlayingTimeUpdate   playercharacter.h:950
@@ -30160,19 +28918,6 @@ ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Move(const ScriptArrayCal
 }
 }   // namespace f4m_1404dedc0
 
-// @f4 0x1404dee60
-// std::_Func_impl<std::_Callable_obj<<lambda_f95be250e8271d8ad375030edbfb2dd7>,0>,BSTThreadScrapSTLAllocator<void>,enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_   functional:239
-namespace f4m_1404dee70 {
-// src: reasoned name
-
-extern unsigned char DAT_1436f07a0[];
-
-void* std_Func_impl_Target_type()
-{
-    return DAT_1436f07a0;
-}
-}   // namespace f4m_1404dee70
-
 // @f4 0x1404deeb0
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_f95be250e8271d8ad375030edbfb2dd7>,0>,BSTThreadScrapSTLAllocator<void>,enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil   bstscrapstlallocator.h:105
 namespace f4m_1404deec0 {
@@ -30218,39 +28963,6 @@ void FreeScrapRecords(void*, void* allocation)
 }
 }   // namespace f4m_1404def10
 
-// @f4 0x1429d0dc0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429d0dd0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429d0dd0
-
-// @f4 0x1429d0df0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429d0e00 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429d0e00
-
 // @f4 0x1429d0e00
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_1429d0e10 {
@@ -30267,36 +28979,6 @@ void InitIdentityMatrix_1429d0e10()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429d0e10
-
-// @f4 0x1429d0e70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d0e80 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d0e80
-
-// @f4 0x1429d0e80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_1429d0e90 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429d0e90
 
 // @f4 0x1429d0e90
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -30373,18 +29055,6 @@ void BSAttachTechniques_init_AttachTechniqueM()
 }
 }   // namespace f4m_1429d0ee0
 
-// @f4 0x1429d0fc0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d0fd0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d0fd0
-
 // @f4 0x1429d1030
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_1429d1040 {
@@ -30398,18 +29068,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429d1040
 
-// @f4 0x1429d1050
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d1060 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d1060
-
 // @f4 0x1429d1070
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429d1080 {
@@ -30421,30 +29079,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429d1080
-
-// @f4 0x1429d1090
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d10a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d10a0
-
-// @f4 0x1429d10b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d10c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d10c0
 
 // @f4 0x1429d11c0
 // ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
@@ -30498,62 +29132,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1459d9d98 = v;
 }
 }   // namespace f4m_1429d1230
-
-// @f4 0x142b6c1b0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b6c1c0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b6c1c0
-
-// @f4 0x142b6c230
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6c240 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b6c240
-
-// @f4 0x142b6c240
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142b6c250 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b6c250
 
 // @f4 0x142b6c250
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

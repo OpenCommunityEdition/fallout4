@@ -6,6 +6,8 @@ class __declspec(dllexport) BGSChangeFlags;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/bgssaveloadchangesmap.h"
 #include "game/savegame/bgssaveloadchangesmap.local.h"

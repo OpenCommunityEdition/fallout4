@@ -157,25 +157,6 @@ void NiPSysColorModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModif
 }
 }   // namespace f4m_141c6d9f0
 
-// @f4 0x141c6da70
-// NiPSysColorModifier::LoadBinary   nipsyscolormodifier.cpp:116
-namespace f4m_141c6da80 {
-// NiPSysColorModifier::LoadBinary (vtable slot 27): loads the base modifier data, then reads
-// the link id of the color data.
-
-struct NiPSysColorModifier;
-struct NiStream;
-
-void NiPSysModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream);
-void NiStream_ReadLinkID(NiStream* stream);
-
-void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream)
-{
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-}
-}   // namespace f4m_141c6da80
-
 // @f4 0x141c6daa0
 // NiPSysColorModifier::LinkObject   nipsyscolormodifier.cpp:123
 namespace f4m_141c6dab0 {
@@ -447,43 +428,6 @@ void NiPSysColorModifier::NiPSysColorModifier_SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_141c6db90
 
-// @f4 0x141c6dbc0
-// NiPSysColorModifier::IsEqual   nipsyscolormodifier.cpp:152
-namespace f4m_141c6dbd0 {
-// NiPSysColorModifier::IsEqual (vtable slot 31): equal when the base modifier
-// data matches and the color data objects are equal.
-
-struct NiColorData
-{
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v30();
-	virtual bool IsEqual(NiColorData* other);  // slot 31
-};
-
-struct NiPSysColorModifier
-{
-	char pad00[0x30];
-	NiColorData* colorData;  // +0x30
-};
-
-bool NiPSysModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier* other);
-
-bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier* other)
-{
-	if (!NiPSysModifier_IsEqual(self, other))
-		return false;
-	if (!self->colorData->IsEqual(other->colorData))
-		return false;
-	return true;
-}
-}   // namespace f4m_141c6dbd0
-
 // @f4 0x141c6dcc0
 // NiPSysColorModifier::NiPSysColorModifier   nipsyscolormodifier.cpp:26
 namespace f4m_141c6dcd0 {
@@ -753,19 +697,6 @@ Object* NiPSysColorModifier_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c6df20
-
-// @f4 0x141c6df50
-// CreateNS_NiPSysColorModifier::Create   nipsyscolormodifier.cpp:113
-namespace f4m_141c6df60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysColorModifier_CreateObject();
-
-void CreateNS_NiPSysColorModifier_Create(void)
-{
-    NiPSysColorModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6df60
 
 // @f4 0x141c6dfa0
 // NiPSysColorModifier::`scalar deleting destructor'

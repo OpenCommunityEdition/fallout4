@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiColor;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 

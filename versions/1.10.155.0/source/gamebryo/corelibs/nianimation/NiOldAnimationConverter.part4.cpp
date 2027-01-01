@@ -4,16 +4,6 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 
-// @f4 0x141c30180
-// NiOldAnimationConverter::Convert   nioldanimationconverter.cpp:32
-namespace f4m_141c30190 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiOldAnimationConverter_Convert()
-{
-}
-}   // namespace f4m_141c30190
-
 // @f4 0x141c30190
 // NiOldAnimationConverter::RecurseScene   nioldanimationconverter.cpp:39
 namespace f4m_141c301a0 {

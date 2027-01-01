@@ -5,30 +5,6 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 
-// @f4 0x14014d280
-// TESAttackDamageForm::InitializeDataComponent   tesattackdamageform.cpp:35
-namespace f4m_14014d290 {
-struct Self14014d290 {
-    void* f000;
-    unsigned short value;
-};
-
-// src: reasoned - clears the word at 0x8
-void TESAttackDamageForm_InitializeDataComponent(Self14014d290* self)
-{
-    self->value = 0;
-}
-}   // namespace f4m_14014d290
-
-// @f4 0x14014d290
-// TESAttackDamageForm::ClearDataComponent   tesattackdamageform.cpp:43
-namespace f4m_14014d2a0 {
-// Does nothing (an empty override or callback).
-void TESAttackDamageForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_14014d2a0
-
 // @f4 0x14014d2a0
 // TESAttackDamageForm::CopyComponent   tesattackdamageform.cpp:50
 namespace f4m_14014d2b0 {

@@ -6,43 +6,6 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x14013f3a0
-// BGSEquipType::BGSEquipType   bgsequiptype.cpp:36
-namespace f4m_14013f3b0 {
-extern void* DAT_142c58068[];
-
-void** BGSEquipType_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142c58068;
-	return apThis;
-}
-}   // namespace f4m_14013f3b0
-
-// @f4 0x14013f3c0
-// BGSEquipType::InitializeDataComponent   bgsequiptype.cpp:43
-namespace f4m_14013f3d0 {
-struct Self14013f3d0 {
-    long long unk00;
-    long long field08;
-};
-
-// src: reasoned — clear a qword field at offset 8
-void BGSEquipType_InitializeDataComponent(Self14013f3d0* self)
-{
-    self->field08 = 0;
-}
-}   // namespace f4m_14013f3d0
-
-// @f4 0x14013f3d0
-// BGSEquipType::ClearDataComponent   bgsequiptype.cpp:51
-namespace f4m_14013f3e0 {
-// Does nothing (an empty override or callback).
-void BGSEquipType_ClearDataComponent()
-{
-}
-}   // namespace f4m_14013f3e0
-
 // @f4 0x14013f3e0
 // BGSEquipType::InitComponent   bgsequiptype.cpp:71
 namespace f4m_14013f3f0 {

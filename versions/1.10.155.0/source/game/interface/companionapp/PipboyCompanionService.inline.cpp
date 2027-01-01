@@ -11,20 +11,26 @@ class __declspec(dllexport) PipboyCommandResult;
 #include <xstring>
 #include "bscompanion/bsbytebuffer.h"
 #include "bscompanion/bscompanionconnection.h"
+#include "bscompanion/bscompanionservice.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/companionapp/commands/pipboycommandresult.h"
 #include "game/interface/companionapp/pipboycompanionservice.h"
 #include "game/interface/menus/pipboymapmenu.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyvalue.h"
 #include "sdk/jsoncpp/include/json/json.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::assign<std::_String_iterator<std::_String_val<std::_Simple_types<char>>>>(std::_String_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::forward<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);
 template BSTSingletonSDM<PipboyCompanionService, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::BSTSingletonSDMOpStaticBuffer();
+template BSCompanionService<PipboyCompanionService>::~BSCompanionService();
 template BSTEventSink<LocalMapPostRendered::Event>::~BSTEventSink();
 template BSTEventSink<LocalMapRendered::Event>::~BSTEventSink();
 template BSTEventSink<OnCompanionDisconnected::Event>::~BSTEventSink();
@@ -39,8 +45,12 @@ template PipboyCompanionService * BSTSingletonSDMOpStaticBuffer<PipboyCompanionS
 template void BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::Destroy(PipboyCompanionService *);
 template void BSTSingletonSDM<PipboyCompanionService, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::InitSDM();
+template bool BSCompanionService<PipboyCompanionService>::IsConnected() const;
 template void BSTSingletonSDM<PipboyCompanionService, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::KillSDM();
+template void BSCompanionService<PipboyCompanionService>::OnClientStarted();
+template void BSCompanionService<PipboyCompanionService>::OnConnected();
+template void BSCompanionService<PipboyCompanionService>::OnDisconnected();
 template void * BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::QBuffer();
 template bool BSTSingletonSDMBase<BSTSDMTraits<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>>>::QInitialized();
 template PipboyCompanionService & BSTSingletonSDM<PipboyCompanionService, ::BSTSingletonSDMOpStaticBuffer>::QInstance();

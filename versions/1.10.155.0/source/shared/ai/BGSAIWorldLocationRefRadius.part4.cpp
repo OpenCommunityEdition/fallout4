@@ -8,51 +8,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14000b220
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14000b220 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14000b220
-
-// @f4 0x14000b240
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14000b240 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_14000b240
-
 // @f4 0x14000b280
 // BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius   bgsaiworldlocationrefradius.cpp:46
 namespace f4m_14000b280 {
@@ -1590,19 +1545,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_14299ffb0
 
-// @f4 0x14299ffb0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_14299ffc0 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_14299ffc0
-
 // @f4 0x14299ffc0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_14299ffd0 {
@@ -1661,16 +1603,6 @@ void destroy_HandleEntries() {
     }
 }
 }   // namespace f4m_142b51730
-
-// @f4 0x142b51780
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b51790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b51790
 
 // @f4 0x142b51790
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -84,30 +84,6 @@ void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* str
 }
 }   // namespace f4m_141c622b0
 
-// @f4 0x141c62310
-// NiPSysCylinderEmitter::LinkObject   nipsyscylinderemitter.cpp:100
-namespace f4m_141c62320 {
-void NiPSysVolumeEmitter_LinkObject();
-
-void NiPSysCylinderEmitter_LinkObject(void)
-{
-    NiPSysVolumeEmitter_LinkObject();
-    return;
-}
-}   // namespace f4m_141c62320
-
-// @f4 0x141c62320
-// NiPSysCylinderEmitter::RegisterStreamables   nipsyscylinderemitter.cpp:105
-namespace f4m_141c62330 {
-void NiPSysVolumeEmitter_RegisterStreamables();
-
-void NiPSysCylinderEmitter_RegisterStreamables(void)
-{
-    NiPSysVolumeEmitter_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c62330
-
 // @f4 0x141c62330
 // NiPSysCylinderEmitter::SaveBinary   nipsyscylinderemitter.cpp:110
 namespace f4m_141c62340 {
@@ -229,90 +205,6 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
     m_fEmitterHeight = fEmitterHeight;
 }
 }   // namespace f4m_141c624b0
-
-// @f4 0x141c625a0
-// NiPSysCylinderEmitter::ProcessClone   nipsyscylinderemitter.cpp:80
-namespace f4m_141c625b0 {
-void NiPSysVolumeEmitter_ProcessClone();
-
-void NiPSysCylinderEmitter_ProcessClone(void)
-{
-    NiPSysVolumeEmitter_ProcessClone();
-    return;
-}
-}   // namespace f4m_141c625b0
-
-// @f4 0x141c625b0
-// NiPSysCylinderEmitter::NiPSysCylinderEmitter   nipsyscylinderemitter.cpp:39
-namespace f4m_141c625c0 {
-// The base class constructor.  src: traced callee
-extern "C" void NiPSysVolumeEmitter_ctor_2(void* self);
-
-// The derived class vtable.  src: RTTI (??_7NiPSysCylinderEmitter@@6B@)
-extern "C" char DAT_142e26f38[];
-
-// The emitter's two radius/height values.  src: reasoned name
-struct CylinderShape {
-    float m_fRadius;   // +0x00
-    float m_fHeight;   // +0x04
-};
-
-// A cylinder particle-system emitter.  src: RTTI (NiPSysCylinderEmitter)
-struct NiPSysCylinderEmitter {
-    void* m_pVtable;          // +0x00
-    uint8_t m_pad08[0x70];
-    CylinderShape m_kShape78; // +0x78
-};
-
-// Constructs the cylinder emitter.  src: RTTI (NiPSysCylinderEmitter)
-NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
-{
-    NiPSysVolumeEmitter_ctor_2(self);
-
-    self->m_pVtable = DAT_142e26f38;
-    self->m_kShape78.m_fRadius = 0.0f;
-    self->m_kShape78.m_fHeight = 0.0f;
-
-    return self;
-}
-}   // namespace f4m_141c625c0
-
-// @f4 0x141c627e0
-// CreateNS_NiPSysCylinderEmitter::Create   nipsyscylinderemitter.cpp:89
-namespace f4m_141c627f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysCylinderEmitter_CreateObject();
-
-void CreateNS_NiPSysCylinderEmitter_Create(void)
-{
-    NiPSysCylinderEmitter_CreateObject();
-    return;
-}
-}   // namespace f4m_141c627f0
-
-// @f4 0x141c62810
-// NiPSysCylinderEmitter::`scalar deleting destructor'
-namespace f4m_141c62820 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysCylinderEmitter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c62820
 
 // @f4 0x142af2710
 // `dynamic initializer for 'NiPSysCylinderEmitter::ms_RTTI''   nipsyscylinderemitter.cpp:21

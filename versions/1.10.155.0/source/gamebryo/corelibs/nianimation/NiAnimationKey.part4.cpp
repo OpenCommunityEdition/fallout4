@@ -3,15 +3,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141c2bf70
-// NiAnimationKey::CreateFromStream   nianimationkey.cpp:65
-namespace f4m_141c2bf80 {
-int NiAnimationKey_CreateFromStream()
-{
-    return 0;
-}
-}   // namespace f4m_141c2bf80
-
 // @f4 0x141c2bf80
 // NiAnimationKey::LoadBinary   nianimationkey.cpp:72
 namespace f4m_141c2bf90 {
@@ -64,56 +55,6 @@ void NiAnimationKey_SaveBinary(Object* object, void* context)
     vo->total += value;
 }
 }   // namespace f4m_141c2bfd0
-
-// @f4 0x141c2c050
-// NiAnimationKey::FillDerivedVals   nianimationkey.cpp:122
-namespace f4m_141c2c060 {
-// Does nothing (an empty override or callback).
-void NiAnimationKey_FillDerivedVals()
-{
-}
-}   // namespace f4m_141c2c060
-
-// @f4 0x141c2c600
-// NiAnimationKey::OkayToInsert   nianimationkey.cpp:129
-namespace f4m_141c2c610 {
-// Base of every animation keyframe: keys of one type are stored back to back,
-// each ucSize bytes long, starting with the key time.
-class NiAnimationKey
-{
-public:
-    float GetTime() const { return m_fTime; }
-
-    NiAnimationKey* GetKeyAt(unsigned int uiIndex, unsigned char ucKeySize) const
-    {
-        return (NiAnimationKey*)((char*)this + uiIndex * ucKeySize);
-    }
-
-    static bool OkayToInsert(float fTime, NiAnimationKey const* pkKeys,
-        unsigned int uiNumKeys, unsigned int& uiInsertAt, unsigned char ucSize);
-
-    float m_fTime;
-};
-
-// Finds where a key at fTime would go in the sorted key array; refuses a
-// time that is already present.
-// src: PC_PDB_2019 0x141c2c610
-bool NiAnimationKey::OkayToInsert(float fTime, NiAnimationKey const* pkKeys,
-    unsigned int uiNumKeys, unsigned int& uiInsertAt, unsigned char ucSize)
-{
-    bool bOkay = true;
-    for (uiInsertAt = 0; uiInsertAt < uiNumKeys; uiInsertAt++)
-    {
-        NiAnimationKey* pkKey = pkKeys->GetKeyAt(uiInsertAt, ucSize);
-        if (fTime > pkKey->GetTime())
-            continue;
-        if (fTime >= pkKey->GetTime())
-            bOkay = false;
-        break;
-    }
-    return bOkay;
-}
-}   // namespace f4m_141c2c610
 
 // @f4 0x141c2c660
 // NiEulerRotKey::NiEulerRotKey   nieulerrotkey.inl:17

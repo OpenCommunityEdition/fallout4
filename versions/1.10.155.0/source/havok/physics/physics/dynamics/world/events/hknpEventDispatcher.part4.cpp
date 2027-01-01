@@ -715,62 +715,6 @@ void hknpEventDispatcher::freeEntry(hknpBodyId id, Entry& entry)
 }
 }   // namespace f4m_1417739d0
 
-// @f4 0x141773c10
-// hknpEventDispatcher::~hknpEventDispatcher
-namespace f4m_141773c20 {
-class hkSignal
-{
-public:
-    ~hkSignal() { destroy(); }
-    void destroy();
-
-private:
-    struct Slot;
-    Slot* m_slots;
-};
-
-extern const void* const DAT_142c4a7c0[];
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-class hknpWorld;
-class hknpSolverData;
-class hknpSimulationThreadContext;
-class CommandStreamWriter;
-
-class hknpEventDispatcher
-{
-public:
-    void hknpEventDispatcher_dtor();
-
-private:
-    struct Entry
-    {
-        uint16_t m_nextEntry;
-        uint16_t m_eventType;
-        uint32_t m_bodyId;
-        hkSignal m_signal;
-    };
-
-    const void* const* m_dispatchOperations;
-    uint64_t m_commandTypeMask;
-    hknpWorld* m_world;
-    hknpSolverData* m_solverData;
-    CommandStreamWriter* m_commandWriter;
-    hknpSimulationThreadContext* m_simulationThreadContext;
-    uint16_t m_firstFreeElement;
-    hkArrayBase<Entry> m_entryPool;
-    hkArrayBase<uint16_t> m_bodyToEntryMap;
-};
-
-// src: PC_PDB_2019 0x141773c20
-void hknpEventDispatcher::hknpEventDispatcher_dtor()
-{
-    m_bodyToEntryMap._clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-    m_entryPool._clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-    m_dispatchOperations = DAT_142c4a7c0;
-}
-}   // namespace f4m_141773c20
-
 // @f4 0x141773df0
 // hknpEventDispatcher::`scalar deleting destructor'
 namespace f4m_141773e00 {

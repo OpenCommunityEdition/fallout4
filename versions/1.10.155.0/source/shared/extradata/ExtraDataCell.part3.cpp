@@ -613,54 +613,6 @@ bool ExtraCellGodRays::ExtraCellGodRays_CompareImpl(const BSExtraData& other) co
 }
 }   // namespace f4m_14007f4f0
 
-// @f4 0x14007f530
-// NiPointer<bhkWorld>::NiPointer<bhkWorld>   nismartpointer.h:106
-namespace f4m_14007f530 {
-struct RefObj {
-    char pad08[8];
-    long ref;
-};
-
-struct RefPtr {
-    RefObj* ptr;
-};
-
-RefPtr* NiPointer_ctor_3(RefPtr* self, RefObj* p)
-{
-    self->ptr = p;
-    if (p)
-        _InterlockedIncrement(&p->ref);
-    return self;
-}
-}   // namespace f4m_14007f530
-
-// @f4 0x14007f550
-// NiPointer<bhkWorld>::NiPointer<bhkWorld>   nismartpointer.h:36
-namespace f4m_14007f550 {
-void* NiPointer_ctor_4(void** self) { *self = NULL; return self; }
-}   // namespace f4m_14007f550
-
-// @f4 0x14007f580
-// NiPointer<bhkWorld>::~NiPointer<bhkWorld>   nismartpointer.h:119
-namespace f4m_14007f580 {
-struct RefObj {
-    virtual void slot0();
-    virtual void destroy();
-    long ref;
-};
-
-struct RefPtr {
-    RefObj* ptr;
-};
-
-void NiPointer_dtor_2(RefPtr* self)
-{
-    RefObj* p = self->ptr;
-    if (p && _InterlockedDecrement(&p->ref) == 0)
-        p->destroy();
-}
-}   // namespace f4m_14007f580
-
 // @f4 0x14007f5a0
 // ExtraCellAcousticSpace::~ExtraCellAcousticSpace
 namespace f4m_14007f5a0 {
@@ -840,44 +792,6 @@ void ConstructBSExtraData_14007f630(BSExtraData* object)
     object->vtable = DAT_142c4bdf0;
 }
 }   // namespace f4m_14007f630
-
-// @f4 0x14007f680
-// NiPointer<bhkWorld>::operator=   nismartpointer.h:155
-namespace f4m_14007f680 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_14007f680
 
 // @f4 0x14007f6c0
 // ExtraCell3D::`scalar deleting destructor'

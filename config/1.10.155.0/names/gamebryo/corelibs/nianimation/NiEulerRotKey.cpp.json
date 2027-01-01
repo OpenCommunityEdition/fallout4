@@ -12,15 +12,6 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "NiQuaternion_ctor": "??0NiQuaternion@@QEAA@MMMM@Z"
 },
-"3": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af1ff0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af2010@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "4": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?Copy@NiEulerRotKey@f4m_141c4da20@@SAXPEAUNiAnimationKey@2@PEBU32@@Z": "?Copy@NiEulerRotKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
@@ -56,11 +47,8 @@
 "?NiEulerRotKey_Insert@f4m_141c4dc80@@YA_NMPEAPEAUNiFloatKey@1@PEAI@Z": "?Insert@NiEulerRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
 "?NiEulerRotKey_Interpolate@f4m_141c4d590@@YAXXZ": "?Interpolate@NiEulerRotKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
 "?NiEulerRotKey_LoadBinary@f4m_141c4d750@@YAXPEAUValue_141c4d750@1@PEAVStream_141c4d750@1@@Z": "?LoadBinary@NiEulerRotKey@@IEAAXAEAVNiStream@@@Z",
-"?NiEulerRotKey_RegisterLoader@f4m_141c4e310@@YAHPEAX@Z": "?RegisterLoader@NiEulerRotKey@@SAHXZ",
 "?NiEulerRotKey_RegisterLoader@f4m_142af2040@@YAIXZ": "?RegisterLoader@NiEulerRotKey@@SAHXZ",
 "?NiEulerRotKey_RegisterSupportedFunctions@f4m_141c4d590@@YAXHH@Z": "?RegisterSupportedFunctions@NiEulerRotKey@@SAXW4KeyContent@NiAnimationKey@@W4KeyType@3@@Z",
-"?NiEulerRotKeyautoloader_ctor@f4m_141c4e310@@YAPEAXPEAX@Z": "??0NiEulerRotKeyautoloader@@QEAA@XZ",
-"?NiEulerRotKeyautoloaderresult@f4m_141c4e310@@3HA": "?NiEulerRotKeyautoloaderresult@@3HA",
 "?NiEulerRotKeyautoloaderresult@f4m_142af2040@@3IA": "?NiEulerRotKeyautoloaderresult@@3HA",
 "?NiQuaternion_ctor@f4m_141c4dc80@@YAXPEAUNiQuaternion@1@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
 "?ReplaceKeys@NiEulerRotKey@f4m_141c4e200@@QEAAXEIPEAUNiFloatKey@2@@Z": "?ReplaceKeys@NiEulerRotKey@@QEAAXEIPEAVNiFloatKey@@@Z",

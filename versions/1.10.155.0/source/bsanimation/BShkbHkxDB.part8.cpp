@@ -7,67 +7,6 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x1414ae0a0
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::   bstintrusiverbtree.h:349
-namespace f4m_1414ae0b0 {
-struct TreeKey {
-    uint64_t high;
-    uint64_t low;
-};
-
-inline bool operator<(const TreeKey& x, const TreeKey& y)
-{
-    bool sameHigh = x.high == y.high;
-    bool lowLess = x.low < y.low;
-    bool highLess = x.high < y.high;
-    return sameHigh & lowLess | highLess;
-}
-
-inline bool operator>(const TreeKey& x, const TreeKey& y)
-{
-    bool sameHigh = x.high == y.high;
-    bool lowMore = x.low > y.low;
-    bool highMore = x.high > y.high;
-    return sameHigh & lowMore | highMore;
-}
-
-struct TreeNode {
-    TreeKey key;      // +0x00
-    TreeNode* left;   // +0x10
-    TreeNode* right;  // +0x18
-};
-
-extern TreeKey BSResource_StreamerTraits_MaxKeyValue;
-
-struct KeyRef {
-    KeyRef(const TreeKey* key) : key(key) {}
-    const TreeKey* key;
-};
-
-TreeNode* BSTIntrusiveRBTree_Search(TreeNode* node, const TreeKey* const& keyRef)
-{
-    TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue);
-    while (node) {
-        const TreeKey& key = *keyRef;
-        bool sameHigh = best.key->high == key.high;
-        bool sameLow = best.key->low == key.low;
-        if (sameHigh & sameLow)
-            break;
-        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue);
-        if (!(*ref.key < key) && *ref.key < *best.key) {
-            result = node;
-            best = ref;
-        }
-        if (key < *ref.key)
-            node = node->left;
-        else if (key > *ref.key)
-            node = node->right;
-    }
-    return result;
-}
-}   // namespace f4m_1414ae0b0
-
 // @f4 0x1414ae1d0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Search   bsresourceentrycache.h:814
 namespace f4m_1414ae1e0 {
@@ -123,65 +62,6 @@ HashKey_1414ae1e0** BSResource_REntryCache_Search(HashTable* table, const HashKe
     return result;
 }
 }   // namespace f4m_1414ae1e0
-
-// @f4 0x1414ae4f0
-// BSResource::REntryCache<BSResource::EntryCacheTraits<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs,BSResource::DAP,64> >::TryAcq   bsresourceentrycache.h:156
-namespace f4m_1414ae500 {
-// addr: 0x1414ae500
-// src: reasoned
-
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct BSSafeSleep_1414ae500
-{
-    uint32_t retryCount;
-};
-
-struct CtrlValue_1414ae500
-{
-    volatile long raw;
-};
-
-struct REntryCache_1414ae500
-{
-    CtrlValue_1414ae500 ctrl;
-};
-
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl(REntryCache_1414ae500* cache, BSSafeSleep_1414ae500& sleep)
-{
-    CtrlValue_1414ae500 writeCtrl = { LONG_MIN };
-    CtrlValue_1414ae500 soleReaderCtrl = { 1 };
-    const bool acquired =
-        _InterlockedCompareExchange(&cache->ctrl.raw, writeCtrl.raw, soleReaderCtrl.raw) == 1;
-    if (!acquired)
-    {
-        _InterlockedDecrement(&cache->ctrl.raw);
-        if (sleep.retryCount < 10000)
-        {
-            ++sleep.retryCount;
-            Sleep(0);
-        }
-        else
-        {
-            Sleep(1);
-        }
-    }
-    else
-    {
-        _mm_mfence();
-    }
-    return acquired;
-}
-}   // namespace f4m_1414ae500
-
-// @f4 0x1414ae5b0
-// BSResource::EntryDB<BShkbHkxDB::DBTraits>::UserFlush   bsresourceentrydb.h:1377
-namespace f4m_1414ae5c0 {
-int BSResource_EntryDB_UserFlush()
-{
-    return 0;
-}
-}   // namespace f4m_1414ae5c0
 
 // @f4 0x1414ae6f0
 // BShkbHkxDB::StreamAdaptor::isOk   bshkbhkxdb.cpp:179

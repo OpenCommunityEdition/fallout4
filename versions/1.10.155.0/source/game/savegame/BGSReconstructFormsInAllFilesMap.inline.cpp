@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) ConstructFormData;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "shared/misc/bgsconstructformsinallfilesmap.h"
 

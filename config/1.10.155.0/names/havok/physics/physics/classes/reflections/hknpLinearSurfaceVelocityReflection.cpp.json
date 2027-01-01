@@ -25,8 +25,5 @@
 "?init_hknpLinearSurfaceVelocityClass@f4m_142b10ed0@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityClass''",
 "?init_hknpLinearSurfaceVelocityClass_Members@f4m_142b10f40@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityClass_Members''",
 "?init_hknpLinearSurfaceVelocityTypeInfo@f4m_142b10f60@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityTypeInfo''"
-},
-"3": {
-"??2hknpLinearSurfaceVelocity@f4m_141e06410@@SAPEAX_KPEAX@Z": "??2hknpLinearSurfaceVelocity@@SAPEAX_KPEAX@Z"
 }
 }

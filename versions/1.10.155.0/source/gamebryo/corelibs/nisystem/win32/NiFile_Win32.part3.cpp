@@ -5,35 +5,6 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// @f4 0x141b3e8e0
-// NiFile::~NiFile   nifile_win32.cpp:143
-namespace f4m_141b3e8f0 {
-extern "C" void* DAT_142e0f0c8;
-extern "C" void NiFile_Flush(void* self);
-extern "C" void NiFree(void* self);
-extern "C" void BSSystemFile_dtor(void* self);
-extern "C" void NiBinaryStream_dtor(void* self);
-
-struct NiFile_141b3e8f0 {
-    void* vtable;
-    uint8_t unk08[0x28];
-    void* ptr30;
-    uint8_t unk38[0x14];
-    uint8_t flag4c;
-};
-
-extern "C" void NiFile_dtor(NiFile_141b3e8f0* self)
-{
-    self->vtable = &DAT_142e0f0c8;
-    if (self->flag4c != 0) {
-        NiFile_Flush(self);
-    }
-    NiFree(self->ptr30);
-    BSSystemFile_dtor(&self->unk38);
-    NiBinaryStream_dtor(self);
-}
-}   // namespace f4m_141b3e8f0
-
 // @f4 0x141b3e930
 // NiFile::Seek   nifile_win32.cpp:160
 namespace f4m_141b3e940 {
@@ -380,13 +351,6 @@ uint64_t NiFile_DiskWrite(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_141b3ed80
 
-// @f4 0x141b3edb0
-// NiFile::DefaultCreateDirectoryFunc   nifile_win32.cpp:389
-namespace f4m_141b3edc0 {
-extern "C" int BSSystemDir_MakeDir();
-bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == 0; }
-}   // namespace f4m_141b3edc0
-
 // @f4 0x141b3edd0
 // NiFile::DefaultDirectoryExistsFunc   nifile_win32.cpp:422
 namespace f4m_141b3ede0 {
@@ -410,50 +374,3 @@ bool NiFile_DefaultDirectoryExistsFunc(void* path)
     return error == 0;
 }
 }   // namespace f4m_141b3ede0
-
-// @f4 0x141b3ee10
-// NiFile::`scalar deleting destructor'
-namespace f4m_141b3ee20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    void* m30; // +0x30
-    unsigned char m38; // +0x38
-    uint8_t pad39[0x13];
-    unsigned char m4c; // +0x4c
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e0f0c8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree(void*);
-void* NiFile_Flush(Object*, int);
-void* NiBinaryStream_dtor(Object*);
-void* BSSystemFile_dtor(void*);
-
-Object* NiFile_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e0f0c8;
-    if (apArg1->m4c != 0)
-    {
-        NiFile_Flush(apArg1, apArg2);
-    }
-    NiFree(apArg1->m30);
-    BSSystemFile_dtor(&apArg1->m38);
-    NiBinaryStream_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b3ee20

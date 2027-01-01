@@ -801,14 +801,3 @@ void hknpMotion::_getPointVelocity(hkVector4f const& position, hkVector4f& velOu
 }
 }   // namespace f4m_14174f880
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14174f920
-// hkMatrix3f::_invertSymmetric   hkmatrix3f.inl:236
-namespace f4m_14174f930 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkMatrix3f::*force_emit)() = &hkMatrix3f::_invertSymmetric;
-}   // namespace f4m_14174f930

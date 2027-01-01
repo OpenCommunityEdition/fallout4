@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for LoadingMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) TESLoadScreen;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/interface3drenderer.h"
 #include "shared/tesforms/gameplay/tesloadscreen.h"
 

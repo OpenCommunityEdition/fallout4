@@ -4,28 +4,6 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c795d0
-// NiPSysSphereEmitter::IsEqual   nipsyssphereemitter.cpp:118
-namespace f4m_141c795e0 {
-extern "C" bool NiPSysVolumeEmitter_IsEqual(void* a, void* b);
-
-struct Obj_141c795e0 {
-    uint8_t unk00[0x78];
-    float value78;
-};
-
-extern "C" bool NiPSysSphereEmitter_IsEqual(Obj_141c795e0* self, Obj_141c795e0* other)
-{
-    if (!NiPSysVolumeEmitter_IsEqual(self, other)) {
-        return false;
-    }
-    if (self->value78 != other->value78) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c795e0
-
 // @f4 0x141c79800
 // NiPSysSphereEmitter::ComputeVolumeInitialPositionAndVelocity   nipsyssphereemitter.cpp:43
 namespace f4m_141c79810 {

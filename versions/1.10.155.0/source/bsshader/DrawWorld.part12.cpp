@@ -17,44 +17,6 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// @f4 0x14284d110
-// <lambda_466e87fd4261223589a6a57988b0a9a1>::<lambda_466e87fd4261223589a6a57988b0a9a1>   bsmodeldb.h:365
-namespace f4m_14284d120 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_466e87fd_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14284d120
-
-// @f4 0x14284d130
-// <lambda_466e87fd4261223589a6a57988b0a9a1>::operator()   bsmodeldb.h:365
-namespace f4m_14284d140 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-extern "C" bool lambda_466e87fd_op_call(void** self, void** node)
-{
-    void* a = *self;
-    void* fn = reinterpret_cast<void*>(&BSTSmartPointerPrivate_IfHelperDummy);
-    void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*node == nullptr) ? nullptr : fn;
-    if (r9 == r8) {
-        void** slot = reinterpret_cast<void**>(self[1]);
-        *slot = node;
-    }
-    void** slot2 = reinterpret_cast<void**>(self[1]);
-    return *slot2 == nullptr;
-}
-}   // namespace f4m_14284d140
-
 // @f4 0x14284d170
 // NVHBAO::QEnabled   drawworld.cpp:86
 namespace f4m_14284d180 {
@@ -3616,20 +3578,6 @@ void DrawWorld_SetAnyActorsVisible(char v)
 }
 }   // namespace f4m_142857c40
 
-// @f4 0x142857cd0
-// <lambda_e293999b4f865c40f61b27ebc0ab624d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142857ce0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e293999b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_142857ce0
-
 // @f4 0x142857d60
 // <lambda_dfbd2151f6126094c5d77d44321a5299>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_142857d70 {
@@ -3656,67 +3604,6 @@ bool lambda_dfbd2151(void* apArg)
 	return true;
 }
 }   // namespace f4m_142857d90
-
-// @f4 0x142857dd0
-// <lambda_7404c88be16f21bab3585c75ce667020>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_142857de0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry142857de0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager142857de0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager142857de0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry142857de0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_7404c88b_op_call(void* context, Entry142857de0** item)
-{
-    EntryManager142857de0* manager = DAT_1458cd0a0;
-    Entry142857de0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_142857de0
-
-// @f4 0x142857e20
-// <lambda_7404c88be16f21bab3585c75ce667020>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_142857e30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7404c88b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_142857e30
 
 // @f4 0x142857f60
 // BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::ForEach<<lambda_013b46da927b473b7e31c8b1de839da0> >   bstarray.h:700
@@ -5269,18 +5156,6 @@ void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext
 }
 }   // namespace f4m_142859b60
 
-// @f4 0x142b4bfd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4bfe0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142b4bfe0
-
 // @f4 0x142b4bfe0
 // DrawWorld::`dynamic initializer for 'Additional1stPersonGeom''   drawworld.cpp:322
 namespace f4m_142b4bff0 {
@@ -5953,16 +5828,6 @@ void DrawWorld_init_spUnitBox()
     atexit_f(DrawWorld_destroy_spUnitBox);
 }
 }   // namespace f4m_142b4ca00
-
-// @f4 0x142c095a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c095b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142c095b0
 
 // @f4 0x142c095b0
 // DrawWorld::`dynamic atexit destructor for 'Additional1stPersonGeom''

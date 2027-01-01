@@ -603,22 +603,6 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
 }
 }   // namespace f4m_141ba1860
 
-// @f4 0x141ba1bb0
-// BSFlattenedBoneTree::GetOrCreateBoneNode   bsflattenedbonetree.cpp:443
-namespace f4m_141ba1bc0 {
-extern "C" int BSFlattenedBoneTree_GetBoneIndex(void* self);
-extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode(void* self, uint32_t index, void* out);
-
-extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_2(void* self, void* out, void* out2)
-{
-    int index = BSFlattenedBoneTree_GetBoneIndex(self);
-    if (index >= 0) {
-        return BSFlattenedBoneTree_GetOrCreateBoneNode(self, static_cast<uint32_t>(index), out2);
-    }
-    return nullptr;
-}
-}   // namespace f4m_141ba1bc0
-
 // @f4 0x141ba1c00
 // BSFlattenedBoneTree::GetBoneNode   bsflattenedbonetree.cpp:530
 namespace f4m_141ba1c10 {
@@ -652,109 +636,6 @@ NiNode* BSFlattenedBoneTree::GetBoneNode(int aiBone) const
 	return pkNode;
 }
 }   // namespace f4m_141ba1c10
-
-// @f4 0x141ba1c40
-// BSFlattenedBoneTree::GetBoneNode   bsflattenedbonetree.cpp:457
-namespace f4m_141ba1c50 {
-struct Slot_141ba1c50
-{
-    char pad00[0x88];
-    void* object;               // 0x88
-    char pad90[0xa0 - 0x90];
-};
-
-class Owner_141ba1c50
-{
-public:
-    void* BSFlattenedBoneTree_GetBoneNode();
-    int BSFlattenedBoneTree_GetBoneIndex();
-
-    char pad00[0x148];
-    Slot_141ba1c50* slots;      // 0x148
-};
-
-void* Owner_141ba1c50::BSFlattenedBoneTree_GetBoneNode()
-{
-    void* result = 0;
-    int index = BSFlattenedBoneTree_GetBoneIndex();
-    if (index >= 0)
-    {
-        Slot_141ba1c50* slot = (Slot_141ba1c50*)((char*)slots + (int64_t)index * sizeof(Slot_141ba1c50));
-        if (slot->object)
-            result = slot->object;
-    }
-    return result;
-}
-}   // namespace f4m_141ba1c50
-
-// @f4 0x141ba1d00
-// BSFlattenedBoneTree::UpdateDownwardPass   bsflattenedbonetree.cpp:391
-namespace f4m_141ba1d10 {
-void NiNode_UpdateDownwardPass(void*, void*, int);
-void BSFlattenedBoneTree_UpdateBoneArray(void*);
-void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
-
-void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* apArg2, int apArg3)
-{
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2, apArg3);
-    NiNode_UpdateDownwardPass(apArg1, apArg2, apArg3);
-    BSFlattenedBoneTree_UpdateBoneArray(apArg1);
-}
-}   // namespace f4m_141ba1d10
-
-// @f4 0x141ba1d50
-// BSFlattenedBoneTree::UpdateSelectedDownwardPass   bsflattenedbonetree.cpp:399
-namespace f4m_141ba1d60 {
-struct Arg1;
-
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned int u10;
-};
-
-void BSFlattenedBoneTree_AttachDeferredNodes();
-void NiNode_UpdateSelectedDownwardPass(unsigned __int64, Arg1*, unsigned int);
-void BSFlattenedBoneTree_UpdateBoneArray(unsigned __int64);
-
-void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
-{
-	if (!((unsigned char)(apArg1->u10 >> 1) & 1))
-	{
-	BSFlattenedBoneTree_AttachDeferredNodes();
-	}
-	NiNode_UpdateSelectedDownwardPass(auiArg0, apArg1, (unsigned int)auiArg2);
-	BSFlattenedBoneTree_UpdateBoneArray(auiArg0);
-}
-}   // namespace f4m_141ba1d60
-
-// @f4 0x141ba1db0
-// BSFlattenedBoneTree::UpdateRigidDownwardPass   bsflattenedbonetree.cpp:409
-namespace f4m_141ba1dc0 {
-void NiNode_UpdateRigidDownwardPass(void*, void*, int);
-void BSFlattenedBoneTree_UpdateBoneArray(void*);
-void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
-
-void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* apArg2, int apArg3)
-{
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2, apArg3);
-    NiNode_UpdateRigidDownwardPass(apArg1, apArg2, apArg3);
-    BSFlattenedBoneTree_UpdateBoneArray(apArg1);
-}
-}   // namespace f4m_141ba1dc0
-
-// @f4 0x141ba1e00
-// BSFlattenedBoneTree::UpdateTransformAndBounds   bsflattenedbonetree.cpp:418
-namespace f4m_141ba1e10 {
-void NiNode_UpdateTransformAndBounds(void*, void*);
-void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*);
-
-void BSFlattenedBoneTree_UpdateTransformAndBounds(void* apArg1, void* apArg2)
-{
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2);
-    NiNode_UpdateTransformAndBounds(apArg1, apArg2);
-}
-}   // namespace f4m_141ba1e10
 
 // @f4 0x141ba1e30
 // BSFlattenedBoneTree::GetObjectByName   bsflattenedbonetree.cpp:599

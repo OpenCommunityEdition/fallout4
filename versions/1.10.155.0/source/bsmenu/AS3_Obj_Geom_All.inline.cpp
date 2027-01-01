@@ -45,6 +45,10 @@ template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Inst
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> const &);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> const &);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> const &);
+template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_geom::Point>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Point> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *&, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection *, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection *&, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::ConvertUnsafe<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>>(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform> const &);
@@ -265,6 +269,10 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Colo
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Matrix *>::~UnboxArgV1();

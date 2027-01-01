@@ -4,6 +4,9 @@ class __declspec(dllexport) BGSAssociationType;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

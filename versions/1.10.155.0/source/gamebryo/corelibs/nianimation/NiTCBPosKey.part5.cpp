@@ -508,19 +508,6 @@ void NiTCBPosKey_CalculateDVals(TCBPositionKey* key, const CurveVector& previous
 }
 }   // namespace f4m_141c53cb0
 
-// @f4 0x141c53ef0
-// NiTCBPosKeyautoloader::NiTCBPosKeyautoloader   nitcbposkey.cpp:20
-namespace f4m_141c53f00 {
-extern int NiTCBPosKeyautoloaderresult;
-int NiTCBPosKey_RegisterLoader(void*);
-
-void* NiTCBPosKeyautoloader_ctor(void* apArg1)
-{
-    NiTCBPosKeyautoloaderresult = NiTCBPosKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c53f00
-
 // @f4 0x141c53f20
 // NiTCBPosKey::`vector deleting destructor'
 namespace f4m_141c53f30 {

@@ -6434,205 +6434,6 @@ uint32_t VisitReferenceIfOwnerMatches(const uintptr_t* context, void* reference)
 }
 }   // namespace f4m_140107750
 
-// @f4 0x14010c940
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::C   bstintrusiverbtree.h:204
-namespace f4m_14010c950 {
-struct TaggedRBNode_14010c950 {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode_14010c950* left;
-    TaggedRBNode_14010c950* right;
-    TaggedRBNode_14010c950** rootPtr;
-    uintptr_t parentAndColor;
-
-    TaggedRBNode_14010c950* GetParent() const {
-        return reinterpret_cast<TaggedRBNode_14010c950*>(parentAndColor & ~static_cast<uintptr_t>(1));
-    }
-    void SetParent(TaggedRBNode_14010c950* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
-    }
-    bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
-    }
-    bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
-    }
-    void SetBlack(bool b) {
-        if (b) {
-            parentAndColor |= 1;
-        } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
-        }
-    }
-    void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
-        if (b) {
-            v |= 1;
-        } else {
-            v &= ~static_cast<uintptr_t>(1);
-        }
-        parentAndColor = v;
-    }
-};
-
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove(TaggedRBNode_14010c950** rootPtr, TaggedRBNode_14010c950*& x, TaggedRBNode_14010c950*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_2(TaggedRBNode_14010c950** rootPtr, TaggedRBNode_14010c950*& x, TaggedRBNode_14010c950*& xParent);
-
-// src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode_14010c950(TaggedRBNode_14010c950* node) {
-    bool isBlack = node->IsBlack();
-    TaggedRBNode_14010c950** rootPtr = node->rootPtr;
-    TaggedRBNode_14010c950* x;
-    TaggedRBNode_14010c950* xParent;
-    TaggedRBNode_14010c950* y = node;
-    TaggedRBNode_14010c950* cx;
-    TaggedRBNode_14010c950* cp;
-
-    TaggedRBNode_14010c950* left = node->left;
-    TaggedRBNode_14010c950* right = 0;
-    if (left == 0) {
-        cx = node->right;
-        x = cx;
-    } else {
-        right = node->right;
-        if (right == 0) {
-            cx = left;
-            x = cx;
-        } else {
-            y = right;
-            while (y->left != 0) {
-                y = y->left;
-            }
-            cx = y->right;
-            x = cx;
-        }
-    }
-
-    if (y == node) {
-        cp = node->GetParent();
-        xParent = cp;
-        if (cx != 0) {
-            cx->SetParent(cp);
-        }
-        if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
-            } else {
-                cp->right = cx;
-            }
-        } else {
-            *rootPtr = cx;
-        }
-    } else {
-        left->SetParent(y);
-        y->left = left;
-        if (right == y) {
-            cp = y;
-            xParent = cp;
-        } else {
-            cp = y->GetParent();
-            xParent = cp;
-            if (cx != 0) {
-                cx->SetParent(cp);
-            }
-            cp->left = cx;
-            y->right = right;
-            right->SetParent(y);
-        }
-        TaggedRBNode_14010c950* nodeParent = node->GetParent();
-        if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
-            } else {
-                nodeParent->right = y;
-            }
-        } else {
-            *rootPtr = y;
-        }
-        y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
-        y->SetBlack(isBlack);
-        isBlack = yBlack;
-    }
-
-    if (isBlack) {
-        bool done = false;
-        while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove(rootPtr, x, xParent);
-            } else {
-                done = BSTIntrusiveRBTree_RebalanceAfterRemove_2(rootPtr, x, xParent);
-            }
-            if (!done) {
-                cx = x;
-                cp = xParent;
-            } else {
-                cx = x;
-            }
-        }
-        if (cx != 0) {
-            cx->SetBlack(true);
-        }
-    }
-}
-}   // namespace f4m_14010c950
-
-// @f4 0x14010d560
-// bhkWorld::SetMaxPickTimeNormal   bhkworld.h:478
-namespace f4m_14010d570 {
-extern float bhkWorld_fMaxPickTime;
-
-void bhkWorld_SetMaxPickTimeNormal(float value)
-{
-    bhkWorld_fMaxPickTime = value;
-}
-}   // namespace f4m_14010d570
-
-// @f4 0x14010d570
-// bhkWorld::SetMaxPickTimeVATS   bhkworld.h:483
-namespace f4m_14010d580 {
-extern float bhkWorld_fMaxPickTimeVATS;
-
-void bhkWorld_SetMaxPickTimeVATS(float value)
-{
-    bhkWorld_fMaxPickTimeVATS = value;
-}
-}   // namespace f4m_14010d580
-
-// @f4 0x14010d580
-// bhkCharacterController::SetMinHurtfulMass   bhkcharactercontroller.h:893
-namespace f4m_14010d590 {
-extern float bhkCharacterController_fMinHurtfulMass;
-
-void bhkCharacterController_SetMinHurtfulMass(float value)
-{
-    bhkCharacterController_fMinHurtfulMass = value;
-}
-}   // namespace f4m_14010d590
-
-// @f4 0x14010d590
-// bhkCharacterController::SetMoveLimitMass   bhkcharactercontroller.h:878
-namespace f4m_14010d5a0 {
-extern float bhkCharacterController_fMoveLimitMass;
-
-void bhkCharacterController_SetMoveLimitMass(float value)
-{
-    bhkCharacterController_fMoveLimitMass = value;
-}
-}   // namespace f4m_14010d5a0
-
-// @f4 0x14010d5a0
-// bhkCharacterController::SetMultipleStepSpeed   bhkcharactercontroller.inl:46
-namespace f4m_14010d5b0 {
-extern float bhkCharacterController_fMultipleStepSpeedSquared;
-
-void bhkCharacterController_SetMultipleStepSpeed(float value)
-{
-    bhkCharacterController_fMultipleStepSpeedSquared = value;
-}
-}   // namespace f4m_14010d5b0
-
 // @f4 0x14010d660
 // bhkWorld::SetRecFunction   bhkworld.h:432
 namespace f4m_14010d670 {
@@ -6696,38 +6497,6 @@ struct Obj {
 void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->m_value = v; }
 }   // namespace f4m_14010d800
 
-// @f4 0x1429a7bd0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429a7be0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429a7be0
-
-// @f4 0x1429a7c00
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429a7c10 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429a7c10
-
 // @f4 0x1429a7c10
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_1429a7c20 {
@@ -6744,17 +6513,6 @@ void InitIdentityMatrix_1429a7c20()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429a7c20
-
-// @f4 0x1429a7cc0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_1429a7cd0 {
-extern uint8_t destroy_MaxKeyValue_7;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_7(void) {
-    return atexit_f(&destroy_MaxKeyValue_7);
-}
-}   // namespace f4m_1429a7cd0
 
 // @f4 0x1429a7cd0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSResourc   bsresourcestreamer.h:162
@@ -6843,18 +6601,6 @@ void* init_MaxKeyValue_15(void) {
     return atexit_f(&destroy_MaxKeyValue_15);
 }
 }   // namespace f4m_1429a7d50
-
-// @f4 0x1429a7df0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a7e00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a7e00
 
 // @f4 0x1429a7e00
 // `anonymous namespace'::`dynamic initializer for 'LoadedQueuedRefArray''   tes.cpp:8170
@@ -7074,18 +6820,6 @@ namespace f4m_1429a88d0 {
 SettingT<INISettingCollection> fHavokMoveLimitMass("fMoveLimitMass:HAVOK", 95.0f);
 }   // namespace f4m_1429a88d0
 
-// @f4 0x1429a8af0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a8b00 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a8b00
-
 // @f4 0x1429a8b10
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429a8b20 {
@@ -7129,30 +6863,6 @@ namespace f4m_1429a8c90 {
 // destructor 0x142b55fb0.
 SettingT<INISettingCollection> fMaxPickTimeVATS("fMaxPickTimeVATS:HAVOK", 0.03f);
 }   // namespace f4m_1429a8c90
-
-// @f4 0x1429a8d60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a8d70 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a8d70
-
-// @f4 0x1429a8d80
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a8d90 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a8d90
 
 // @f4 0x1429a8da0
 // `dynamic initializer for 'iEntityBatchRemoveRate''   tes.cpp:282

@@ -871,27 +871,6 @@ int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1
 }
 }   // namespace f4m_140b12070
 
-// @f4 0x140b12770
-// <lambda_b31106ee9b2c3575f62a2ce3040c6c60>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b12780 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b31106ee_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b12780
-
 // @f4 0x140b12970
 // <lambda_11b999de3cca1d25f13a9abe725fb42f>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b12980 {
@@ -912,67 +891,6 @@ bool lambda_11b999de_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140b12980
-
-// @f4 0x140b12a00
-// <lambda_86aa905d483fdb9ea21a82a00ca87703>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b12a10 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140b12a10 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140b12a10 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140b12a10* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140b12a10* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_86aa905d_op_call(void* context, Entry140b12a10** item)
-{
-    EntryManager140b12a10* manager = DAT_1438ccfd0;
-    Entry140b12a10* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140b12a10
-
-// @f4 0x140b12a50
-// <lambda_86aa905d483fdb9ea21a82a00ca87703>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b12a60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_86aa905d(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b12a60
 
 // @f4 0x140b12b60
 // <lambda_ada9743e775a46a91442baa12ee59fdd>::operator()   bsqueuedresourcecollection.h:251
@@ -1710,57 +1628,6 @@ void *ObjectStub::CookingMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140b13f30
 
-// @f4 0x140b144b0
-// ExamineMenu::HandleEvent   examinemenu.h:128
-namespace f4m_140b144c0 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x100];
-    Base m_base;
-};
-
-void ExamineMenu_HandleEvent(Obj* self) { self->m_base.target(); }
-}   // namespace f4m_140b144c0
-
-// @f4 0x140b14810
-// ExamineMenu::QIgnoreRank   examinemenu.h:267
-namespace f4m_140b14820 {
-class CookingMenu;
-
-bool ExamineMenu_QIgnoreRank(const CookingMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140b14820
-
-// @f4 0x140b14830
-// ExamineMenu::QueueItemHighlight   examinemenu.h:242
-namespace f4m_140b14840 {
-// src: REASONED sets the field to the observed constant.
-void SetByteAt558To1(uint8_t* fields) {
-    fields[1368] = 0x1;
-}
-}   // namespace f4m_140b14840
-
-// @f4 0x140b148d0
-// ExamineMenu::ShouldInitToFirstMod   examinemenu.h:269
-namespace f4m_140b148e0 {
-class CookingMenu;
-
-bool ExamineMenu_ShouldInitToFirstMod(const CookingMenu*)
-{
-    return true;
-}
-}   // namespace f4m_140b148e0
-
 // @f4 0x142a83350
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a83360 {
@@ -1811,18 +1678,6 @@ void InitIdentityMatrix_142a833a0()
 }
 }   // namespace f4m_142a833a0
 
-// @f4 0x142a83410
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a83420 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a83420
-
 // @f4 0x142a83420
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a83430 {
@@ -1834,18 +1689,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a83430
-
-// @f4 0x142a83470
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a83480 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a83480
 
 // @f4 0x142a83480
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -1979,16 +1822,6 @@ void DestroyNiPtrArray_142bcbe60() {
     }
 }
 }   // namespace f4m_142bcbe60
-
-// @f4 0x142bcbee0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bcbef0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bcbef0
 
 // @f4 0x142bcbef0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

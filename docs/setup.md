@@ -28,3 +28,11 @@ Everything it makes is in `build/`, about 4 GB.
 
 About a thousand functions of libpng, PCRE, expat, nvapi and DirectX were built with Visual C++ 2005, 2008 and 2010. Their source is there, but
 `bootstrap.py` does not get these compilers, so it is not built: `config.json` names the compiler of such files. f4_decomp has scripts for them.
+
+## Large classes on Linux
+
+wibo 1.3.0 ends without a message when a class has more than about 1,000 methods, as `Actor` does. The compiler reserves a buffer and makes more of it usable in an exception
+handler, and wibo does not deliver such faults. [`tools/wibo/commit-on-fault.patch`](../tools/wibo/commit-on-fault.patch) solves this in wibo's `src/heap.cpp`. Apply it to the
+source of version 1.3.0, build it as its README says (`docker build --platform linux/386 --target export --output out .`), and set `WIBO` to the
+full path of `out/wibo` before you run `bootstrap.py`.
+The compiled code is the same as on Windows, where none of this is needed.

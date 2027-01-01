@@ -4,15 +4,22 @@ class __declspec(dllexport) PassengerInteraction;
 class __declspec(dllexport) RefrInteraction;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/passengerinteraction.h"
 #include "game/ai/refrinteraction.h"
+#include "shared/extradata/extradataobjects.h"
 
 template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PassengerInteraction *);
 template BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PassengerInteraction *);

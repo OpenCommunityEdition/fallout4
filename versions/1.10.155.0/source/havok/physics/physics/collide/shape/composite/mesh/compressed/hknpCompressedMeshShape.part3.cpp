@@ -73,31 +73,3 @@ hkObj* target_141e13fb0(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141e13fb0
-
-// @f4 0x141e14000
-// hknpCompressedMeshShape::getType   hknpcompressedmeshshape.h:87
-namespace f4m_141e14010 {
-// src: PC_PDB_2019 0x141e14010
-// hknpCompressedMeshShape, virtual function slot 4: the shape reports its
-// type to the collision system.
-
-class hknpShapeType
-{
-public:
-    enum Enum
-    {
-        eCompressedMesh = 5,
-    };
-};
-
-class hknpCompressedMeshShape
-{
-public:
-    virtual hknpShapeType::Enum getType() const;
-};
-
-hknpShapeType::Enum hknpCompressedMeshShape::getType() const
-{
-    return hknpShapeType::eCompressedMesh;
-}
-}   // namespace f4m_141e14010

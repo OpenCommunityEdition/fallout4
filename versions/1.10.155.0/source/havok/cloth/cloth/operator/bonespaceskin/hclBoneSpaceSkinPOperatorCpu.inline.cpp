@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hclBoneSpaceSkinPOperatorCpu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkMatrix4f;
+
+#include "havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformer.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template hkArray<hclBoneSpaceDeformer::LocalBlockP, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclBoneSpaceDeformer::LocalBlockUnpackedP, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclBoneSpaceDeformer::LocalBlockP>::hkArrayBase();
+template hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedP>::hkArrayBase();
+template hclBoneSpaceDeformer::FourBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::FourBlendEntryBlock>::begin() const;
+template hclBoneSpaceDeformer::LocalBlockP const * hkArrayBase<hclBoneSpaceDeformer::LocalBlockP>::begin() const;
+template hclBoneSpaceDeformer::LocalBlockUnpackedP const * hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedP>::begin() const;
+template hclBoneSpaceDeformer::OneBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::OneBlendEntryBlock>::begin() const;
+template hclBoneSpaceDeformer::ThreeBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::ThreeBlendEntryBlock>::begin() const;
+template hclBoneSpaceDeformer::TwoBlendEntryBlock const * hkArrayBase<hclBoneSpaceDeformer::TwoBlendEntryBlock>::begin() const;
+template int hkArrayBase<hclBoneSpaceDeformer::LocalBlockP>::getSize() const;

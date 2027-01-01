@@ -63,30 +63,6 @@ void Record::NiFloatsExtraDataController_LoadBinary(File* file)
 }
 }   // namespace f4m_141c3a3a0
 
-// @f4 0x141c3a3e0
-// NiFloatsExtraDataController::LinkObject   nifloatsextradatacontroller.cpp:161
-namespace f4m_141c3a3f0 {
-void NiExtraDataController_LinkObject();
-
-void NiFloatsExtraDataController_LinkObject(void)
-{
-    NiExtraDataController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3a3f0
-
-// @f4 0x141c3a3f0
-// NiFloatsExtraDataController::RegisterStreamables   nifloatsextradatacontroller.cpp:166
-namespace f4m_141c3a400 {
-void NiExtraDataController_RegisterStreamables();
-
-void NiFloatsExtraDataController_RegisterStreamables(void)
-{
-    NiExtraDataController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c3a400
-
 // @f4 0x141c3a400
 // NiFloatsExtraDataController::SaveBinary   nifloatsextradatacontroller.cpp:171
 namespace f4m_141c3a410 {
@@ -546,18 +522,6 @@ void Object_141c3a920::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inn
     a_object->Unk2F();
 }
 }   // namespace f4m_141c3a920
-
-// @f4 0x141c3a930
-// CreateNS_NiFloatsExtraDataController::Create   nifloatsextradatacontroller.cpp:151
-namespace f4m_141c3a940 {
-void NiFloatsExtraDataController_CreateObject();
-
-void CreateNS_NiFloatsExtraDataController_Create(void)
-{
-    NiFloatsExtraDataController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3a940
 
 // @f4 0x141c3a940
 // NiFloatsExtraDataController::`scalar deleting destructor'

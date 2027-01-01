@@ -103,30 +103,6 @@ void LoadBinary(NiCollisionDataView* data, CollisionStream& stream)
 }
 }   // namespace f4m_141be0000
 
-// @f4 0x141be00a0
-// NiCollisionData::LinkObject   nicollisiondata.cpp:772
-namespace f4m_141be00b0 {
-void NiCollisionObject_LinkObject();
-
-void NiCollisionData_LinkObject(void)
-{
-    NiCollisionObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141be00b0
-
-// @f4 0x141be00b0
-// NiCollisionData::RegisterStreamables   nicollisiondata.cpp:777
-namespace f4m_141be00c0 {
-unsigned char NiCollisionObject_RegisterStreamables();
-
-bool NiCollisionData_RegisterStreamables()
-{
-    unsigned char result = NiCollisionObject_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141be00c0
-
 // @f4 0x141be00d0
 // NiCollisionData::SaveBinary   nicollisiondata.cpp:785
 namespace f4m_141be00e0 {
@@ -353,36 +329,6 @@ struct CollisionView{const void* vptr;void* field8;void* field10;void* field18;v
 void CollisionView::NiCollisionData_dtor(){void* buffer=buffer60;vptr=DAT_142e1bd98;FreeBuffer(buffer);FreeBuffer(buffer68);if(first)first->Delete(1);if(second)second->Delete(1);if(third)third->Delete(1);third=0;NiCollisionObject_dtor();}
 }   // namespace f4m_141be03c0
 
-// @f4 0x141be0490
-// NiCollisionData::SetSceneGraphObject   nicollisiondata.cpp:101
-namespace f4m_141be04a0 {
-void NiCollisionObject_SetSceneGraphObject();
-
-void NiCollisionData_SetSceneGraphObject(void)
-{
-    NiCollisionObject_SetSceneGraphObject();
-    return;
-}
-}   // namespace f4m_141be04a0
-
-// @f4 0x141be04a0
-// NiCollisionData::CreateWorldVertices   nicollisiondata.cpp:452
-namespace f4m_141be04b0 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_CreateWorldVertices()
-{
-}
-}   // namespace f4m_141be04b0
-
-// @f4 0x141be04b0
-// NiCollisionData::UpdateWorldVertices   nicollisiondata.cpp:457
-namespace f4m_141be04c0 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_UpdateWorldVertices()
-{
-}
-}   // namespace f4m_141be04c0
-
 // @f4 0x141be04c0
 // NiCollisionData::DestroyWorldVertices   nicollisiondata.cpp:462
 namespace f4m_141be04d0 {
@@ -409,24 +355,6 @@ extern "C" void NiCollisionData_DestroyWorldVertices(Cls_141be04d0* self)
     self->b70 = 0;
 }
 }   // namespace f4m_141be04d0
-
-// @f4 0x141be0520
-// NiCollisionData::CreateWorldNormals   nicollisiondata.cpp:469
-namespace f4m_141be0530 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_CreateWorldNormals()
-{
-}
-}   // namespace f4m_141be0530
-
-// @f4 0x141be0530
-// NiCollisionData::UpdateWorldNormals   nicollisiondata.cpp:474
-namespace f4m_141be0540 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_UpdateWorldNormals()
-{
-}
-}   // namespace f4m_141be0540
 
 // @f4 0x141be0540
 // NiCollisionData::DestroyWorldNormals   nicollisiondata.cpp:479
@@ -553,59 +481,6 @@ void NiCollisionData::NiCollisionData_Convert(uint32_t version)
     }
 }
 }   // namespace f4m_141be0600
-
-// @f4 0x141be0680
-// NiCollisionData::SetModelSpaceABV   nicollisiondata.cpp:219
-namespace f4m_141be0690 {
-struct NiBoundingVolume
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2(int);
-    virtual void v3();
-    virtual void v4();
-    virtual void v5(NiBoundingVolume*, void*);
-    virtual NiBoundingVolume* v6();
-};
-
-struct CollisionTarget
-{
-    uintptr_t unk00, unk08, unk10, unk18;
-    uintptr_t unk20, unk28, unk30, unk38;
-    uintptr_t unk40, unk48, unk50, unk58;
-    uintptr_t unk60, unk68, unk70;
-};
-
-struct NiCollisionData
-{
-    uintptr_t unk00, unk08;
-    CollisionTarget* target;
-    uintptr_t unk18, unk20, unk28, unk30;
-    NiBoundingVolume* modelVolume;
-    NiBoundingVolume* worldVolume;
-    void SetBoundingVolume(NiBoundingVolume* volume);
-};
-
-// src: Fallout New Vegas NiCollisionData::SetBoundingVolume twin.
-void NiCollisionData::SetBoundingVolume(NiBoundingVolume* volume)
-{
-    if (modelVolume)
-        modelVolume->v2(1);
-    if (worldVolume)
-        worldVolume->v2(1);
-    modelVolume = volume;
-    if (volume)
-    {
-        worldVolume = volume->v6();
-        if (target)
-            worldVolume->v5(modelVolume, &target->unk70);
-    }
-    else
-    {
-        worldVolume = 0;
-    }
-}
-}   // namespace f4m_141be0690
 
 // @f4 0x141be0710
 // NiCollisionData::FindCollisionProcessing   nicollisiondata.cpp:338
@@ -739,21 +614,6 @@ int Handler::NiCollisionData_FindCollisionProcessing(Pair* pair, uint32_t a, uin
 }
 }   // namespace f4m_141be0720
 
-// @f4 0x141be0920
-// NiCollisionData::TestCollisionProcessing   nicollisiondata.cpp:282
-namespace f4m_141be0930 {
-struct Object_141be0930 {
-    char unk00[0x76];
-    bool forced;  // 76
-};
-
-// src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
-int NiCollisionData_TestCollisionProcessing(const Object_141be0930* object, unsigned int width, unsigned int height)
-{
-    return object->forced || (width > 1 && height > 1);
-}
-}   // namespace f4m_141be0930
-
 // @f4 0x141be0940
 // NiCollisionData::UpdateWorldData   nicollisiondata.cpp:126
 namespace f4m_141be0950 {
@@ -773,15 +633,6 @@ void Collision::NiCollisionData_UpdateWorldData(Object*){
  flag71=flag70=true;
 }
 }   // namespace f4m_141be0950
-
-// @f4 0x141be0b40
-// NiCollisionData::CreateOBB   nicollisiondata.cpp:174
-namespace f4m_141be0b50 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_CreateOBB()
-{
-}
-}   // namespace f4m_141be0b50
 
 // @f4 0x141be0b50
 // NiCollisionData::DestroyOBB   nicollisiondata.cpp:179
@@ -908,16 +759,6 @@ void NiCollisionData_FindOBBCollisions(Collidable* first, float radius, Collidab
     reinterpret_cast<Collector*>(first->shape)->Collide(second->shape, c, d, e, body, g, h, i);
 }
 }   // namespace f4m_141be0c50
-
-// @f4 0x141be0d30
-// NiCollisionData::GetWorldTriangle   nicollisiondata.cpp:563
-namespace f4m_141be0d40 {
-// Always false (a trivial override).
-bool NiCollisionData_GetWorldTriangle()
-{
-    return false;
-}
-}   // namespace f4m_141be0d40
 
 // @f4 0x141be0d40
 // NiCollisionData::GetCollisionTestType   nicollisiondata.cpp:570
@@ -1062,52 +903,6 @@ NiCollisionData* NiCollisionData_ctor_2(NiCollisionData* pThis)
     return pThis;
 }
 }   // namespace f4m_141be0e50
-
-// @f4 0x141be0ef0
-// NiCollisionData::FindAncestorWithCollisionData   nicollisiondata.cpp:108
-namespace f4m_141be0f00 {
-struct Node
-{
-    uint8_t unknown000[0x28];
-    Node* unknown028;
-    uint8_t unknown030[0xd0];
-    void* unknown100;
-};
-
-Node* NiCollisionData_FindAncestorWithCollisionData(void* context, Node* object)
-{
-    if (object == nullptr)
-        return nullptr;
-    do
-    {
-        object = object->unknown028;
-        if (object == nullptr)
-            return nullptr;
-    } while (object->unknown100 == nullptr);
-    return object;
-}
-}   // namespace f4m_141be0f00
-
-// @f4 0x141be0f20
-// NiCollisionData::SetPrecacheAttributes   nicollisiondata.cpp:835
-namespace f4m_141be0f30 {
-// Does nothing (an empty override or callback).
-void NiCollisionData_SetPrecacheAttributes()
-{
-}
-}   // namespace f4m_141be0f30
-
-// @f4 0x141be0f30
-// CreateNS_NiCollisionData::Create   nicollisiondata.cpp:747
-namespace f4m_141be0f40 {
-void NiCollisionData_CreateObject();
-
-void CreateNS_NiCollisionData_Create(void)
-{
-    NiCollisionData_CreateObject();
-    return;
-}
-}   // namespace f4m_141be0f40
 
 // @f4 0x141be10f0
 // NiCollisionData::`scalar deleting destructor'

@@ -5,6 +5,9 @@ class __declspec(dllexport) BGSBaseAlias;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsquestinstancetext.h"

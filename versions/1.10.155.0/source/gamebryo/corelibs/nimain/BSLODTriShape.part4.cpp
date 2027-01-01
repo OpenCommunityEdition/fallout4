@@ -525,40 +525,6 @@ CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor_2()
 }
 }   // namespace f4m_141bd8b10
 
-// @f4 0x141bd8b30
-// BSLODTriShape::GetStartIndex   bslodtrishape.cpp:117
-namespace f4m_141bd8b40 {
-struct ValueTable
-{
-    uint8_t m_auGap00[0x150];
-    uint32_t m_auValues[1];  // 0x150
-};
-
-int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
-{
-    int sum = 0;
-    if ((flags & 0x80) > 0)
-    {
-        uint32_t count = flags & ~0x80u;
-        for (uint32_t i = 0; i < count; ++i)
-            sum += table->m_auValues[i];
-    }
-    return sum * 3;
-}
-}   // namespace f4m_141bd8b40
-
-// @f4 0x141bd8bc0
-// BSLODTriShape::GetRenderableTris   bslodtrishape.cpp:168
-namespace f4m_141bd8bd0 {
-void BSLODTriShape_GetNumPrimitivesAtLodMode();
-
-void BSLODTriShape_GetRenderableTris(void)
-{
-    BSLODTriShape_GetNumPrimitivesAtLodMode();
-    return;
-}
-}   // namespace f4m_141bd8bd0
-
 // @f4 0x141bd8bd0
 // BSLODTriShape::GetRenderable   bslodtrishape.cpp:179
 namespace f4m_141bd8be0 {
@@ -617,29 +583,6 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
     return renderable;
 }
 }   // namespace f4m_141bd8be0
-
-// @f4 0x141bd8cb0
-// BSLODTriShape::GetNumPrimitivesAtLodMode   bslodtrishape.cpp:139
-namespace f4m_141bd8cc0 {
-class BSLODTriShape {
-public:
-    unsigned int GetNumPrimitivesAtLodMode(unsigned int mode) const;
-    char geometry[0x150];
-    unsigned int lodSizes[3];
-};
-
-// src: PC_PDB_2019 0x141bd8cc0
-unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int mode) const {
-    unsigned int count = 0;
-    if ((mode & 0x80u) > 0u) {
-        count = lodSizes[mode & ~0x80u];
-    } else {
-        for (unsigned int i = 0; i < mode; ++i)
-            count += lodSizes[i];
-    }
-    return count;
-}
-}   // namespace f4m_141bd8cc0
 
 // @f4 0x141bd8d60
 // BSLODTriShape::`scalar deleting destructor'

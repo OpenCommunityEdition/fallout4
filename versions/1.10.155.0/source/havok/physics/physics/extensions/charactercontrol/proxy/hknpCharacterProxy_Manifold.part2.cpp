@@ -487,31 +487,3 @@ float hknpCharacterProxyInternals::compareContacts(const Contact& contactA, cons
 }
 }   // namespace f4m_141a8b550
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x141a8b9e0
-// hkLocalArray<hknpCharacterProxy::Contact>::hkLocalArray<hknpCharacterProxy::Contact>   hklocalarray.h:35
-namespace f4m_141a8b9f0 {
-// class key unknown (no RTTI)
-struct hknpCharacterProxyContact {
-    unsigned char data[0x40];
-};
-
-template <class T>
-class hkLocalArray : public hkArray<T> {
-public:
-    hkLocalArray(int capacity);
-
-    T* m_localMemory;
-    int m_initialCapacity;
-};
-
-// src: PC_PDB_2019 0x141a8b9f0
-template <>
-hkLocalArray<hknpCharacterProxyContact>::hkLocalArray(int capacity)
-{
-    m_initialCapacity = capacity;
-    m_data = capacity ? hkAllocateStack<hknpCharacterProxyContact>(capacity) : 0;
-    m_localMemory = m_data;
-    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
-}
-}   // namespace f4m_141a8b9f0

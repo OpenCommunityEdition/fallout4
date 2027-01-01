@@ -8,6 +8,8 @@ class __declspec(dllexport) BSShadowLight;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderpropertylightdata.h"
 #include "bsshader/bsshadowlight.h"

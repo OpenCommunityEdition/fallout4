@@ -10298,3 +10298,327 @@ template class UnboxArgV3<long, BitmapDataPtr, RectanglePtr, PointPtr>;
 
 }}}
 }   // namespace f4m_142245a70
+
+// @f4 0x142248aa0
+// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::ByteArray> >::~UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::ByteAr   as3_marshalling.h:2156
+namespace f4m_142248ab0 {
+namespace Scaleform { namespace GFx { namespace AS3 {
+template <int Stat>
+class RefCountBaseGC {
+public:
+    void AddRef() { RefCount = (RefCount + 1) & 0x8fbfffff; }
+    void Release() {
+        if ((RefCount & 0x3fffff) == 0)
+            return;
+        --RefCount;
+        ReleaseInternal();
+    }
+private:
+    void ReleaseInternal() const;
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+public:
+    uint32_t RefCount;   // 20
+};
+class Object : public RefCountBaseGC<328> {
+};
+template <class T>
+class SPtr {
+public:
+    SPtr(const SPtr& o) : pObject(o.pObject) { if (pObject) pObject->AddRef(); }
+    ~SPtr() {
+        if (pObject) {
+            if (reinterpret_cast<uintptr_t>(pObject) & 1)
+                pObject = reinterpret_cast<T*>(reinterpret_cast<char*>(pObject) - 1);
+            else
+                pObject->Release();
+        }
+    }
+    T* GetPtr() const { return pObject; }
+    T* pObject;
+};
+class Value {
+public:
+    void AS3_Value_AssignUnsafe(Object* v);   // AssignUnsafe
+    template <class U> void Assign(SPtr<U> v) { AS3_Value_AssignUnsafe(v.GetPtr()); }
+};
+class VM {
+public:
+    bool IsException() const { return HandleException; }
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    bool HandleException;   // a8
+};
+namespace Instances { namespace fl_utils { class ByteArray : public Object {}; } }
+
+template <class T>
+class UnboxArgV0 {
+public:
+    ~UnboxArgV0();
+    template <class U> void Assign(SPtr<U> v) { result.AS3_Value_AssignUnsafe(v.GetPtr()); }
+    VM& vm;          // 00
+    Value& result;   // 08
+    T r;             // 10
+};
+}}}
+
+using namespace Scaleform::GFx::AS3;
+typedef UnboxArgV0<SPtr<Instances::fl_utils::ByteArray> > UnboxBA;
+
+// src: PC_PDB_2019 0x142248ab0
+template <>
+UnboxBA::~UnboxArgV0() {
+    if (!vm.IsException()) {
+        Value& rResult = result;
+        rResult.Assign(r);
+    }
+}
+}   // namespace f4m_142248ab0
+
+// @f4 0x142248fa0
+// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle> >::~UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Rectangl   as3_marshalling.h:2156
+namespace f4m_142248fb0 {
+namespace Scaleform
+{
+	namespace GFx
+	{
+		namespace AS3
+		{
+			template <int Stat>
+			class RefCountBaseGC
+			{
+			public:
+				void AddRef() { RefCount = (RefCount + 1) & 0x8FBFFFFF; }
+				void Release()
+				{
+					if ((RefCount & 0x3FFFFF) != 0) {
+						--RefCount;
+						ReleaseInternal();
+					}
+				}
+				uint8_t unk00[0x20];
+				uint32_t RefCount;  // 20
+
+			private:
+				void ReleaseInternal() const;
+			};
+
+			namespace Instances
+			{
+				namespace fl { class Object : public RefCountBaseGC<328> {}; }
+				namespace fl_geom { class Rectangle : public fl::Object {}; }
+			}
+
+			template <class T>
+			class SPtr
+			{
+			public:
+				SPtr(const SPtr& other) : pObject(other.pObject)
+				{
+					if (pObject)
+						pObject->AddRef();
+				}
+				~SPtr()
+				{
+					if (pObject) {
+						if (reinterpret_cast<uintptr_t>(pObject) & 1)
+							pObject = reinterpret_cast<T*>(reinterpret_cast<uintptr_t>(pObject) - 1);
+						else
+							pObject->Release();
+					}
+				}
+				T* GetPtr() const { return pObject; }
+				T* pObject;
+			};
+
+			class Value
+			{
+			public:
+				void AS3_Value_AssignUnsafe(Instances::fl::Object* obj);  // AssignUnsafe
+			};
+
+			class VM
+			{
+			public:
+				bool IsException() const { return HandleException; }
+				uint8_t unk00[0xA8];
+				bool HandleException;  // A8
+			};
+
+			template <class R>
+			class UnboxArgV0
+			{
+			public:
+				~UnboxArgV0();
+
+				VM& vm;          // 00
+				Value& result;   // 08
+				R r;             // 10
+			};
+
+			// src: PC_PDB_2019 0x142248fb0
+			template <>
+			UnboxArgV0<SPtr<Instances::fl_geom::Rectangle> >::~UnboxArgV0()
+			{
+				if (!vm.IsException()) {
+					Value& res = result;
+					SPtr<Instances::fl_geom::Rectangle> tmp(r);
+					res.AS3_Value_AssignUnsafe(tmp.GetPtr());
+				}
+			}
+		}
+	}
+}
+}   // namespace f4m_142248fb0
+
+// @f4 0x1422490e0
+// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> >::~UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::S   as3_marshalling.h:2156
+namespace f4m_1422490f0 {
+// src: PC_PDB_2019 0x1422490f0
+// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<
+//     Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> >::~UnboxArgV0()
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
+class Value;
+class VM;
+
+void AS3_Value_AssignUnsafe(Value* result, void* p);
+
+namespace Instances { namespace fl_media {
+
+// Stand-in for the AS3 SoundTransform instance. Only the GC reference count at
+// offset 0x20 is touched here.
+class SoundTransform
+{
+public:
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    mutable unsigned RefCount;   // 0x20: low 22 bits are the strong count
+
+    void AddRef() const
+    {
+        RefCount = (RefCount + 1) & 0x8FBFFFFFu;
+    }
+};
+
+} }
+
+// ReleaseInternal of the GC reference counter.
+void AS3_RefCountBaseGC_ReleaseInternal(const Instances::fl_media::SoundTransform* p);
+
+// Smart pointer to an AS3 heap object. A tagged pointer (bit 0 set) carries no
+// strong reference and is only untagged when it goes away.
+template<class T>
+class SPtr
+{
+public:
+    T* pObject;
+
+    SPtr() : pObject(0) {}
+    SPtr(const SPtr& src) : pObject(src.pObject) { if (pObject) pObject->AddRef(); }
+    ~SPtr() { Release(); }
+
+    T* GetPtr() const { return pObject; }
+
+    void Release()
+    {
+        T* p = pObject;
+        if (p)
+        {
+            if ((uintptr_t)p & 1)
+                pObject = (T*)((uintptr_t)p - 1);
+            else if (p->RefCount & 0x3FFFFFu)
+            {
+                --p->RefCount;
+                AS3_RefCountBaseGC_ReleaseInternal(p);
+            }
+        }
+    }
+};
+
+class Value
+{
+public:
+    void AssignUnsafe(void* p) { AS3_Value_AssignUnsafe(this, p); }
+};
+
+class VM
+{
+public:
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unkA0;
+    bool  ShuttingDown;     // 0xA8: set once the VM is torn down
+};
+
+// Holds one unboxed argument and writes it back into the result value when it
+// goes out of scope, keeping the argument alive across the assignment.
+template<class T>
+class UnboxArgV0
+{
+public:
+    VM&    Vm;      // 0x00
+    Value& Result;  // 0x08
+    T      r;       // 0x10
+
+    ~UnboxArgV0();
+};
+
+template<class T>
+UnboxArgV0<T>::~UnboxArgV0()
+{
+    if (!Vm.ShuttingDown)
+    {
+        Value* result = &Result;
+        T arg(r);
+        result->AssignUnsafe(arg.GetPtr());
+    }
+}
+
+template class UnboxArgV0<SPtr<Instances::fl_media::SoundTransform> >;
+
+} }
+}
+}   // namespace f4m_1422490f0

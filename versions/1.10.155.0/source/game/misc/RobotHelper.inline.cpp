@@ -5,9 +5,13 @@
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspatheventmanager.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #endif
 
 #ifdef BETAVERSION

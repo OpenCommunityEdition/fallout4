@@ -21,6 +21,8 @@ class __declspec(dllexport) BGSAttackDataMap;
 
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/animationstancedata.h"
+#include "bsanimation/bsanimationdbdata.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -32,6 +34,8 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -209,6 +213,7 @@ template ConcreteFormFactory<TESRace, 17>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESRace, 17, 50, 5>::ConcreteObjectFormFactory(char const *);
 template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>::FirstObjectComparisonFunctor();
 template NiPointer<BGSAttackData>::NiPointer();
+template BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::RHandleType();
 template BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::~BSTArray();

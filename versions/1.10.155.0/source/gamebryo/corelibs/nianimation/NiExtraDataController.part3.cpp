@@ -46,44 +46,6 @@ void NiExtraDataController_CopyMembers(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141c54f00
 
-// @f4 0x141c54f30
-// NiExtraDataController::LoadBinary   niextradatacontroller.cpp:121
-namespace f4m_141c54f40 {
-// Links an extra-data controller after loading: its base class's links, then the name of its extra data.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-class NiStream
-{
-public:
-    void NiStream_LoadFixedString(BSFixedString& string);   // the string of the stream being loaded
-};
-
-// src: RTTI (NiSingleInterpController)
-class NiSingleInterpController
-{
-public:
-    void NiSingleInterpController_LoadBinary(NiStream& stream);   // NiSingleInterpController::LinkObject, the base class's own
-
-    unsigned char unknown000[0x50];
-};
-
-// src: RTTI (NiExtraDataController); the field as the NIF format names it (NifTools nif.xml).
-class NiExtraDataController : public NiSingleInterpController
-{
-public:
-    void NiExtraDataController_LoadBinary(NiStream& stream);
-
-    BSFixedString extraDataName;
-};
-
-void NiExtraDataController::NiExtraDataController_LoadBinary(NiStream& stream)
-{
-    NiSingleInterpController::NiSingleInterpController_LoadBinary(stream);
-    stream.NiStream_LoadFixedString(extraDataName);
-}
-}   // namespace f4m_141c54f40
-
 // @f4 0x141c54f70
 // NiExtraDataController::LinkObject   niextradatacontroller.cpp:127
 namespace f4m_141c54f80 {
@@ -602,25 +564,6 @@ void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNE
     }
 }
 }   // namespace f4m_141c552e0
-
-// @f4 0x141c55330
-// NiExtraDataController::GetCtlrID   niextradatacontroller.cpp:80
-namespace f4m_141c55340 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
-};
-
-void* BSFixedString_QString(void*);
-
-void NiExtraDataController_GetCtlrID(Object* apArg1)
-{
-    BSFixedString_QString(&apArg1->m50);
-}
-}   // namespace f4m_141c55340
 
 // @f4 0x141c55340
 // NiExtraDataController::NiExtraDataController   niextradatacontroller.cpp:26

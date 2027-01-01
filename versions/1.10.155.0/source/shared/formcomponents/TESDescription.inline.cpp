@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESDescription;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesdescription.h"
 

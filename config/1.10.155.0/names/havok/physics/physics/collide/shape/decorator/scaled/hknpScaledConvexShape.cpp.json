@@ -80,25 +80,5 @@
 "hknpQueryAabbNmpUtil_checkOverlapWithNmp": "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@@SAIAEBVhkAabb@@0PEAV2@@Z",
 "hknpScaledConvexShape_dtor": "??1hknpScaledConvexShape@@UEAA@XZ",
 "hknpShape_dtor": "??1hknpShape@@UEAA@XZ"
-},
-"7": {
-"??0?$hkLocalBuffer@UhkcdVertex@f4m_1416e2d90@@@f4m_1416e2d90@@QEAA@HPEBD@Z": "??0?$hkLocalBuffer@VhkcdVertex@@@@QEAA@HPEBD@Z",
-"??1?$hkLocalBuffer@VhkcdVertex@f4m_1416e2ed0@@@f4m_1416e2ed0@@QEAA@XZ": "??1?$hkLocalBuffer@VhkcdVertex@@@@QEAA@XZ",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_1416e2d90@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?createShapeKeyMask@hknpScaledConvexShapeBase@f4m_1416e33b0@@UEBAPEAUhknpShapeKeyMask@2@XZ": "?createShapeKeyMask@hknpScaledConvexShapeBase@@UEBAPEAUhknpShapeKeyMask@@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_1416e2ed0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1416e2f50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1416e2fa0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@hkMemoryRouter@f4m_1416e2d90@@2KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpScaledConvexShapeBase_getType@Obj_1416e33e0@f4m_1416e33e0@@QEAAHXZ": "?getType@hknpScaledConvexShapeBase@@UEBA?AW4Enum@hknpShapeType@@XZ",
-"?hknpScaledConvexShapeBase_op_delete@f4m_1416e2fa0@@YAXPEAUGameObject@1@_K@Z": "??3hknpScaledConvexShapeBase@@SAXPEAX_K@Z",
-"?hknpScaledConvexShape_op_delete@f4m_1416e2f50@@YAXPEAUGameObject@1@_K@Z": "??3hknpScaledConvexShape@@SAXPEAX_K@Z",
-"?slowBlockFree@hkLifoAllocator@f4m_1416e2ed0@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?target_1416e3060@f4m_1416e3060@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpScaledConvexShape@@UEAAPEAXI@Z",
-"?target_1416e30c0@f4m_1416e30c0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpScaledConvexShapeBase@@UEAAPEAXI@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpQueryAabbNmpUtil_checkOverlapWithNmp": "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@@SAIAEBVhkAabb@@0PEAV2@@Z",
-"hknpScaledConvexShape_dtor": "??1hknpScaledConvexShape@@UEAA@XZ",
-"hknpShape_dtor": "??1hknpShape@@UEAA@XZ"
 }
 }

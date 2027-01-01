@@ -1,10 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkPackedNiTriStripsShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkVector4f;
+#endif
+
+#ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
 template <class Function, Function pFunction>

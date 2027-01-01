@@ -65,16 +65,11 @@
 "?CreateNS_NiPSysUpdateCtlr_Create@f4m_141c61a90@@YAPEAVNiObject@1@XZ": "?Create@CreateNS_NiPSysUpdateCtlr@@YAPEAVNiObject@@XZ",
 "?CreateNS_NiPSysVortexFieldModifier_Create@f4m_141c61a90@@YAPEAVNiObject@1@XZ": "?Create@CreateNS_NiPSysVortexFieldModifier@@YAPEAVNiObject@@XZ",
 "?CreateNS_NiParticleSystem_Create@f4m_141c61a90@@YAPEAVNiObject@1@XZ": "?Create@CreateNS_NiParticleSystem@@YAPEAVNiObject@@XZ",
-"?NiParticleSDM_Init@f4m_141c61a50@@YAXXZ": "?Init@NiParticleSDM@@SAXXZ",
 "?NiParticleSDM_Init@f4m_141c61a90@@YAXXZ": "?Init@NiParticleSDM@@SAXXZ",
-"?NiParticleSDM_Shutdown@f4m_141c61a50@@YAXXZ": "?Shutdown@NiParticleSDM@@SAXXZ",
-"?NiParticleSDM_ctor@SubsystemUser@f4m_141c61a50@@QEAAPEAU12@XZ": "??0NiParticleSDM@@QEAA@XZ",
 "?NiParticleSDM_ms_bInitialized@f4m_141c61a90@@3_NA": "?ms_bInitialized@NiParticleSDM@@1_NA",
 "?NiParticleSDM_ms_bInitialized@f4m_141c61ee0@@3_NA": "?ms_bInitialized@NiParticleSDM@@1_NA",
-"?NiStaticDataManager_AddLibrary@f4m_141c61a50@@YAXP6AXXZ0@Z": "?AddLibrary@NiStaticDataManager@@SAXP6AXXZ0@Z",
 "?NiStream_RegisterLoader@f4m_141c61a90@@YAXPEBDP6APEAVNiObject@1@XZ@Z": "?RegisterLoader@NiStream@@SAHPEBDP6APEAVNiObject@@XZ@Z",
 "?NiStream_UnregisterLoader@f4m_141c61ee0@@YAXPEBD@Z": "?UnregisterLoader@NiStream@@SAXPEBD@Z",
-"?UnregisterParticleTypes@f4m_141c61ee0@@YAXXZ": "?Shutdown@NiParticleSDM@@SAXXZ",
-"?siCounter@f4m_141c61a50@@3HA": "siCounter"
+"?UnregisterParticleTypes@f4m_141c61ee0@@YAXXZ": "?Shutdown@NiParticleSDM@@SAXXZ"
 }
 }

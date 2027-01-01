@@ -4,66 +4,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x141c46220
-// NiSequenceStreamHelper::LoadBinary   nisequencestreamhelper.cpp:28
-namespace f4m_141c46230 {
-void NiObjectNET_LoadBinary();
-
-void NiSequenceStreamHelper_LoadBinary(void)
-{
-    NiObjectNET_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c46230
-
-// @f4 0x141c46230
-// NiSequenceStreamHelper::LinkObject   nisequencestreamhelper.cpp:33
-namespace f4m_141c46240 {
-void NiObjectNET_LinkObject();
-
-void NiSequenceStreamHelper_LinkObject(void)
-{
-    NiObjectNET_LinkObject();
-    return;
-}
-}   // namespace f4m_141c46240
-
-// @f4 0x141c46240
-// NiSequenceStreamHelper::RegisterStreamables   nisequencestreamhelper.cpp:38
-namespace f4m_141c46250 {
-void NiObjectNET_RegisterStreamables();
-
-void NiSequenceStreamHelper_RegisterStreamables(void)
-{
-    NiObjectNET_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c46250
-
-// @f4 0x141c46250
-// NiSequenceStreamHelper::SaveBinary   nisequencestreamhelper.cpp:43
-namespace f4m_141c46260 {
-void NiObjectNET_SaveBinary();
-
-void NiSequenceStreamHelper_SaveBinary(void)
-{
-    NiObjectNET_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c46260
-
-// @f4 0x141c46260
-// NiSequenceStreamHelper::IsEqual   nisequencestreamhelper.cpp:48
-namespace f4m_141c46270 {
-void NiObjectNET_IsEqual();
-
-void NiSequenceStreamHelper_IsEqual(void)
-{
-    NiObjectNET_IsEqual();
-    return;
-}
-}   // namespace f4m_141c46270
-
 // @f4 0x141c46270
 // NiSequenceStreamHelper::CreateObject   nisequencestreamhelper.cpp:25
 namespace f4m_141c46280 {
@@ -111,19 +51,6 @@ void* Create_NiSequenceStreamHelper_141c46280()
     return 0;
 }
 }   // namespace f4m_141c46280
-
-// @f4 0x141c46320
-// CreateNS_NiSequenceStreamHelper::Create   nisequencestreamhelper.cpp:25
-namespace f4m_141c46330 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiSequenceStreamHelper_CreateObject();
-
-void CreateNS_NiSequenceStreamHelper_Create(void)
-{
-    NiSequenceStreamHelper_CreateObject();
-    return;
-}
-}   // namespace f4m_141c46330
 
 // @f4 0x141c46330
 // NiSequenceStreamHelper::NiSequenceStreamHelper   nisequencestreamhelper.h:30

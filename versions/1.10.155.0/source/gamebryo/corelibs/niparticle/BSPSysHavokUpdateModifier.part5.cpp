@@ -86,19 +86,6 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t arg1, uint64_t arg2, uin
 }
 }   // namespace f4m_141c605d0
 
-// @f4 0x141c60630
-// BSPSysHavokUpdateModifier::LoadBinary   bspsyshavokupdatemodifier.cpp:176
-namespace f4m_141c60640 {
-void NiStream_ReadLinkID(void*);
-void NiPSysMeshUpdateModifier_LoadBinary(void*, void*);
-
-void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* apArg2)
-{
-    NiPSysMeshUpdateModifier_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
-}
-}   // namespace f4m_141c60640
-
 // @f4 0x141c60660
 // BSPSysHavokUpdateModifier::LinkObject   bspsyshavokupdatemodifier.cpp:185
 namespace f4m_141c60670 {
@@ -178,66 +165,6 @@ void LoadedObject_141c60670::BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_
 	m_object = NiStream_GetObjectFromLinkID(a_source);
 }
 }   // namespace f4m_141c60670
-
-// @f4 0x141c606c0
-// BSPSysHavokUpdateModifier::RegisterStreamables   bspsyshavokupdatemodifier.cpp:195
-namespace f4m_141c606d0 {
-struct Event_141c606d0;
-
-struct Listener_141c606d0
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
-    virtual void unk0D();
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-    virtual void unk14();
-    virtual void unk15();
-    virtual void unk16();
-    virtual void unk17();
-    virtual void unk18();
-    virtual void unk19();
-    virtual void unk1A();
-    virtual void unk1B();
-    virtual void unk1C();
-    virtual void Handle(Event_141c606d0* event); // slot 29
-};
-
-struct Object_141c606d0
-{
-    bool BSPSysHavokUpdateModifier_RegisterStreamables(Event_141c606d0* event);
-    bool NiPSysMeshUpdateModifier_RegisterStreamables(Event_141c606d0* event); // the base class handler
-
-    uint8_t             unk00[0x50];
-    Listener_141c606d0* listener; // 0x50
-};
-
-// Runs the base handler and, when it accepts, passes the event to the listener.
-bool Object_141c606d0::BSPSysHavokUpdateModifier_RegisterStreamables(Event_141c606d0* event)
-{
-    bool handled = NiPSysMeshUpdateModifier_RegisterStreamables(event);
-    if (handled && listener)
-    {
-        listener->Handle(event);
-    }
-    return handled;
-}
-}   // namespace f4m_141c606d0
 
 // @f4 0x141c60710
 // BSPSysHavokUpdateModifier::SaveBinary   bspsyshavokupdatemodifier.cpp:207
@@ -506,28 +433,6 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t arg1)
 }
 }   // namespace f4m_141c60910
 
-// @f4 0x141c60970
-// BSPSysHavokUpdateModifier::SetCollisionObjectHandler   bspsyshavokupdatemodifier.cpp:57
-namespace f4m_141c60980 {
-class DispatchInterface141c60980_26 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (!(value131 == arg2)) {
-        if (!(value131 == 0)) {
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c60980_26*>(value131)->Invoke(1);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg2;
-    }
-}
-}   // namespace f4m_141c60980
-
 // @f4 0x141c609f0
 // BSPSysHavokUpdateModifier::Update   bspsyshavokupdatemodifier.cpp:110
 namespace f4m_141c60a00 {
@@ -698,49 +603,6 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float time, ParticleData* data)
     return true;
 }
 }   // namespace f4m_141c60a00
-
-// @f4 0x141c60ca0
-// BSPSysHavokUpdateModifier::PostLinkObject   bspsyshavokupdatemodifier.cpp:235
-namespace f4m_141c60cb0 {
-struct Target_141c60cb0;
-
-struct Listener_141c60cb0
-{
-    virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
-    virtual void unk04(); virtual void unk05(); virtual void unk06(); virtual void unk07();
-    virtual void unk08(); virtual void unk09(); virtual void unk0A(); virtual void unk0B();
-    virtual void unk0C(); virtual void unk0D(); virtual void unk0E(); virtual void unk0F();
-    virtual void unk10(); virtual void unk11(); virtual void unk12(); virtual void unk13();
-    virtual void unk14(); virtual void unk15(); virtual void unk16(); virtual void unk17();
-    virtual void unk18(); virtual void unk19(); virtual void unk1A(); virtual void unk1B();
-    virtual void unk1C(); virtual void unk1D(); virtual void unk1E(); virtual void unk1F();
-    virtual void unk20(); virtual void unk21(); virtual void unk22(); virtual void unk23();
-    virtual void unk24(); virtual void unk25(); virtual void unk26(); virtual void unk27();
-    virtual void unk28(); virtual void unk29(); virtual void unk2A(); virtual void unk2B();
-    virtual void Notify(Target_141c60cb0* target); // slot 44
-};
-
-struct Object_141c60cb0
-{
-    void BSPSysHavokUpdateModifier_PostLinkObject();
-    void NiPSysMeshUpdateModifier_PostLinkObject(); // the base class update
-
-    uint8_t             unk00[0x20];
-    Target_141c60cb0*   target;   // 0x20
-    uint8_t             unk28[0x28];
-    Listener_141c60cb0* listener; // 0x50
-};
-
-// Runs the base update, then notifies the listener about the target.
-void Object_141c60cb0::BSPSysHavokUpdateModifier_PostLinkObject()
-{
-    NiPSysMeshUpdateModifier_PostLinkObject();
-    if (listener)
-    {
-        listener->Notify(target);
-    }
-}
-}   // namespace f4m_141c60cb0
 
 // @f4 0x141c60ce0
 // BSPSysHavokUpdateModifier::ProcessClone   bspsyshavokupdatemodifier.cpp:161
@@ -932,19 +794,6 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
     return;
 }
 }   // namespace f4m_141c60d30
-
-// @f4 0x141c60e50
-// CreateNS_BSPSysHavokUpdateModifier::Create   bspsyshavokupdatemodifier.cpp:171
-namespace f4m_141c60e60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysHavokUpdateModifier_CreateObject();
-
-void CreateNS_BSPSysHavokUpdateModifier_Create(void)
-{
-    BSPSysHavokUpdateModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c60e60
 
 // @f4 0x141c60e90
 // NiPSysMeshUpdateModifier::~NiPSysMeshUpdateModifier

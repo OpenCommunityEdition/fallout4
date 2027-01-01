@@ -1,15 +1,39 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Simulation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) FlexExtSmoothTimeStepper;
+class __declspec(dllexport) NiPoint4;
+namespace NVFlex { class __declspec(dllexport) PinnedArrayAllocator; }
+namespace NVFlex { struct __declspec(dllexport) Quaternion; }
+class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) CFilter;
+class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkIntVector;
+
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
-#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "bshavok/bhkcollisionfilter.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
+#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "sdk/nvidia/include/flex.h"
 #include "sdk/nvidia/include/flexext.h"
 #include "shared/nvflex/collisiongeometrycache.h"
@@ -29,6 +53,9 @@ template void BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>::Co
 template void BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::ConstructItems<FlexExtForceField const &>(unsigned int, unsigned int, FlexExtForceField const &);
 template void BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>::ConstructItems<NVFlex::Simulation::Instance const &>(unsigned int, unsigned int, NVFlex::Simulation::Instance const &);
 template void BSTArray<hknpBodyId, BSTArrayHeapAllocator>::ConstructItems<hknpBodyId const &>(unsigned int, unsigned int, hknpBodyId const &);
+template void hkIntVector::load<4>(unsigned int const *);
+template void hkIntVector::store<2>(unsigned int *) const;
+template void hkIntVector::store<4>(unsigned int *) const;
 template BSTArray<int, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<int, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<int, NVFlex::PinnedArrayAllocator>::BSTArray();

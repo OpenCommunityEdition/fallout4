@@ -70,30 +70,6 @@ void NiRotData_LoadBinary(Value_141c44600* self, Stream_141c44600* stream)
 }
 }   // namespace f4m_141c44600
 
-// @f4 0x141c446c0
-// NiRotData::LinkObject   nirotdata.cpp:137
-namespace f4m_141c446d0 {
-void NiObject_LinkObject();
-
-void NiRotData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c446d0
-
-// @f4 0x141c446d0
-// NiRotData::RegisterStreamables   nirotdata.cpp:142
-namespace f4m_141c446e0 {
-void NiObject_RegisterStreamables();
-
-void NiRotData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c446e0
-
 // @f4 0x141c446e0
 // NiRotData::SaveBinary   nirotdata.cpp:147
 namespace f4m_141c446f0 {
@@ -212,34 +188,6 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
 }
 }   // namespace f4m_141c447a0
 
-// @f4 0x141c448f0
-// NiRotData::NiRotData   nirotdata.cpp:25
-namespace f4m_141c44900 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
-};
-extern void* DAT_142e23a98[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiRotData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e23a98;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c44900
-
 // @f4 0x141c44930
 // NiRotData::~NiRotData   nirotdata.cpp:29
 namespace f4m_141c44940 {
@@ -312,43 +260,6 @@ void TypedValue::assign(void* a_data, int a_count, int a_type) {
     }
 }
 }   // namespace f4m_141c44990
-
-// @f4 0x141c44a50
-// NiRotData::GuaranteeKeysAtStartAndEnd   nirotdata.cpp:74
-namespace f4m_141c44a60 {
-class NiAnimationKey;
-class NiRotKey;
-
-// src: reasoned names for the key category and interpolation type.
-enum class KeyContent : uint32_t {
-    Rotation = 1
-};
-
-enum class KeyType : uint32_t;
-
-void NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent content, KeyType type, NiAnimationKey*& keys, uint32_t& keyCount,
-                  float startTime, float endTime);
-
-// src: RTTI for NiRotData. The fields reflect the rotation key count, storage and interpolation type.
-class NiRotData : public NiObject {
-public:
-    void GuaranteeKeysAtStartAndEnd(float startTime, float endTime);
-
-private:
-    uint32_t keyCount;
-    NiRotKey* keys;
-    KeyType keyType;
-};
-
-// src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
-void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
-    if (keyCount > 0) {
-        NiAnimationKey* adjustedKeys = reinterpret_cast<NiAnimationKey*>(keys);
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, adjustedKeys, keyCount, startTime, endTime);
-        keys = reinterpret_cast<NiRotKey*>(adjustedKeys);
-    }
-}
-}   // namespace f4m_141c44a60
 
 // @f4 0x141c44aa0
 // NiRotData::GetSequenceData   nirotdata.cpp:85
@@ -456,19 +367,6 @@ void NiRotData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
     }
 }
 }   // namespace f4m_141c44ab0
-
-// @f4 0x141c44bd0
-// CreateNS_NiRotData::Create   nirotdata.cpp:108
-namespace f4m_141c44be0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiRotData_CreateObject();
-
-void CreateNS_NiRotData_Create(void)
-{
-    NiRotData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c44be0
 
 // @f4 0x141c44be0
 // NiRotData::`scalar deleting destructor'

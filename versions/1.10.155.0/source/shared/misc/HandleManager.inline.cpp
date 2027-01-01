@@ -1,6 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HandleManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bshandlerefobject.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+template TESObjectREFR * BSBetaDyncast<TESObjectREFR *, BSHandleRefObject *>(BSHandleRefObject *);
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::KillSDM();

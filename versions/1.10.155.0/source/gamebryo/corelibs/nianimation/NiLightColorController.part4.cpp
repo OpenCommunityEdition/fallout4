@@ -363,23 +363,6 @@ uint64_t NiLightColorController_GetCtlrID(uint64_t arg1)
 }
 }   // namespace f4m_141c3c610
 
-// @f4 0x141c3c620
-// NiLightColorController::InterpTargetIsCorrectType   nilightcolorcontroller.cpp:38
-namespace f4m_141c3c630 {
-struct TypeInfo { const char* name; TypeInfo* parent; };
-extern TypeInfo NiLight_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool NiLightColorController_InterpTargetIsCorrectType(Object* object) const; };
-// Checks the object's runtime type and its ancestors.
-bool Controller::NiLightColorController_InterpTargetIsCorrectType(Object* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
-  if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
- }
- return false;
-}
-}   // namespace f4m_141c3c630
-
 // @f4 0x141c3c670
 // NiLightColorController::GetTargetPoint3Value   nilightcolorcontroller.cpp:99
 namespace f4m_141c3c680 {
@@ -428,18 +411,6 @@ void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
     }
 }
 }   // namespace f4m_141c3c680
-
-// @f4 0x141c3c6e0
-// CreateNS_NiLightColorController::Create   nilightcolorcontroller.cpp:145
-namespace f4m_141c3c6f0 {
-void NiLightColorController_CreateObject();
-
-void CreateNS_NiLightColorController_Create(void)
-{
-    NiLightColorController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3c6f0
 
 // @f4 0x141c3c7a0
 // NiPoint3InterpController::~NiPoint3InterpController

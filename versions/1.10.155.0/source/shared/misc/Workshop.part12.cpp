@@ -1531,28 +1531,3 @@ Workshop_MainStatusHandler_scalar_deleting_destructor::Workshop_MainStatusHandle
     }
 }
 }   // namespace f4m_14023df80
-
-// @f4 0x14023dfe0
-// PowerUtils::PowerGrid::`scalar deleting destructor'
-namespace f4m_14023dff0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void PowerUtils_PowerGrid_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* PowerUtils_PowerGrid_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    PowerUtils_PowerGrid_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14023dff0

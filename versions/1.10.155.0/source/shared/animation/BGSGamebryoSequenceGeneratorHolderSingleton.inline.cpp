@@ -1,15 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGamebryoSequenceGeneratorHolderSingleton.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
-class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 class __declspec(dllexport) hkbEventProperty;
+class __declspec(dllexport) BShkbAnimationGraph;
+class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkbNode;
 #endif
 
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"

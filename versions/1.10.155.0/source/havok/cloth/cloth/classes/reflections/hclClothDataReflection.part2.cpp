@@ -78,43 +78,6 @@ uint64_t getVtablehclClothData_f()
 }
 }   // namespace f4m_141df8f00
 
-// @f4 0x141df9040
-// hclClothData::hclClothData   hclclothdata.h:224
-namespace f4m_141df9050 {
-extern void* DAT_142e86fe8[];
-void hkStringPtr_ctor(void* apThis);
-
-void** hclClothData_ctor(void** apThis)
-{
-	*apThis = DAT_142e86fe8;
-	hkStringPtr_ctor(apThis + 2);
-	return apThis;
-}
-}   // namespace f4m_141df9050
-
-// @f4 0x141df9300
-// hclClothData::`scalar deleting destructor'
-namespace f4m_141df9310 {
-void hclClothData_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclClothData; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclClothData(void* object, uint32_t flags) {
-    hclClothData_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 128 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141df9310
-
 // @f4 0x142b0bcc0
 // `dynamic initializer for 'hclClothDataClass''   hclclothdatareflection.cpp:101
 namespace f4m_142b0bcd0 {

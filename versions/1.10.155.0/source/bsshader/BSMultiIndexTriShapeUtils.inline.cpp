@@ -4,6 +4,8 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4; }
 class __declspec(dllexport) BSMultiIndexTriShape;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

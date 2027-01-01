@@ -6,7 +6,10 @@ class __declspec(dllexport) ShowingDialogueSpeechChallengeAnim;
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/uimessagedata.h"
 

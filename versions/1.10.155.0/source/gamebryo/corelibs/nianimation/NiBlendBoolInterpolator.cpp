@@ -1,0 +1,33 @@
+#include "gamebryo/corelibs/nianimation/niblendboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+NiBlendBoolInterpolator::NiBlendBoolInterpolator(bool bManagerControlled, float fWeightThreshold,
+    unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
+    m_bBoolValue = INVALID_BOOL;
+}
+
+NiBlendBoolInterpolator::NiBlendBoolInterpolator() {
+    m_bBoolValue = INVALID_BOOL;
+}
+
+bool NiBlendBoolInterpolator::IsBoolValueSupported() const {
+    return true;
+}
+
+namespace CreateNS_NiBlendBoolInterpolator {
+
+NiObject * Create() {
+    return NiBlendBoolInterpolator::CreateObject();
+}
+
+}  // namespace CreateNS_NiBlendBoolInterpolator
+
+void NiBlendBoolInterpolator::LinkObject(NiStream &kStream) {
+    NiBlendInterpolator::LinkObject(kStream);
+}
+
+bool NiBlendBoolInterpolator::RegisterStreamables(NiStream &kStream) {
+    return NiBlendInterpolator::RegisterStreamables(kStream);
+}

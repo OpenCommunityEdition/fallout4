@@ -100,62 +100,6 @@ bool NiMatrix3::ToEulerAnglesXYZ(float& rfXAngle, float& rfYAngle, float& rfZAng
 }
 }   // namespace f4m_141b906a0
 
-// @f4 0x141b907a0
-// NiMatrix3::ToEulerAnglesXZY   nimatrix3.cpp:859
-namespace f4m_141b907b0 {
-// src: PC_PDB_2019 0x141b907b0
-
-extern const float NI_HALF_PI_f;
-
-float NiFastATan2(float fA, float fB);
-
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-
-    bool ToEulerAnglesXZY(float& rfXAngle, float& rfZAngle,
-        float& rfYAngle) const;
-};
-
-bool NiMatrix3::ToEulerAnglesXZY(float& rfXAngle, float& rfZAngle,
-    float& rfYAngle) const
-{
-    float fHalfPi = NI_HALF_PI_f;
-
-    float fSinZ = m_pEntry[1][0];
-    float fZ;
-    if (fSinZ > -1.0f) {
-        if (fSinZ < 1.0f) {
-            fZ = asinf(fSinZ);
-        } else {
-            fZ = fHalfPi;
-        }
-    } else {
-        fZ = -fHalfPi;
-    }
-
-    rfZAngle = fZ;
-    float fX;
-    if (fZ < fHalfPi) {
-        if (fZ > -fHalfPi) {
-            rfXAngle = -NiFastATan2(m_pEntry[1][2], m_pEntry[1][1]);
-            rfYAngle = -NiFastATan2(m_pEntry[2][0], m_pEntry[0][0]);
-            return true;
-        }
-        float fB = m_pEntry[2][2];
-        float fA = -m_pEntry[0][2];
-        fX = NiFastATan2(fA, fB);
-    } else {
-        float fB = m_pEntry[2][2];
-        float fA = -m_pEntry[0][2];
-        fX = -NiFastATan2(fA, fB);
-    }
-    rfYAngle = 0.0f;
-    rfXAngle = fX;
-    return false;
-}
-}   // namespace f4m_141b907b0
-
 // @f4 0x141b908a0
 // NiMatrix3::ToEulerAnglesYXZ   nimatrix3.cpp:890
 namespace f4m_141b908b0 {
@@ -270,58 +214,6 @@ bool NiMatrix3_ToEulerAnglesYZX(const Mat3_141b909b0* m, float* a, float* b, flo
 	return false;
 }
 }   // namespace f4m_141b909b0
-
-// @f4 0x141b90ab0
-// NiMatrix3::ToEulerAnglesZYX   nimatrix3.cpp:992
-namespace f4m_141b90ac0 {
-extern float NI_HALF_PI_f;
-float NiFastATan2(float y, float x);
-
-struct NiPoint4
-{
-    float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZYX(float& rfZAngle, float& rfYAngle, float& rfXAngle) const;
-
-    NiPoint4 m_pEntry[3];
-};
-
-// src: PC_PDB_2019 0x141b90ac0
-bool NiMatrix3::ToEulerAnglesZYX(float& rfZAngle, float& rfYAngle, float& rfXAngle) const
-{
-    const float halfPi = NI_HALF_PI_f;
-    float s = m_pEntry[0].z;
-    float y;
-    if (s > -1.0f) {
-        if (s < 1.0f)
-            y = asinf(s);
-        else
-            y = halfPi;
-    } else {
-        y = -halfPi;
-    }
-    rfYAngle = y;
-
-    float z;
-    if (y < halfPi) {
-        if (y > -halfPi) {
-            rfZAngle = -NiFastATan2(m_pEntry[0].y, m_pEntry[0].x);
-            rfXAngle = -NiFastATan2(m_pEntry[1].z, m_pEntry[2].z);
-            return true;
-        }
-        z = NiFastATan2(-m_pEntry[1].x, m_pEntry[2].x);
-    } else {
-        z = -NiFastATan2(-m_pEntry[1].x, m_pEntry[2].x);
-    }
-    rfXAngle = 0.0f;
-    rfZAngle = z;
-    return false;
-}
-}   // namespace f4m_141b90ac0
 
 // @f4 0x141b90ca0
 // NiMatrix3::SlowToEulerAngleZXY   nimatrix3.cpp:1212

@@ -10,11 +10,15 @@ class __declspec(dllexport) BGSProcessParams;
 #endif
 
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsaiopsmeter.h"
 #include "shared/ai/bgspackagedata.h"
 #include "shared/ai/bgsproceduredialogueactivate.h"

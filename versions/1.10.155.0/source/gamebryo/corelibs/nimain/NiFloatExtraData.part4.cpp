@@ -119,30 +119,6 @@ void NiFloatExtraData::NiFloatExtraData_LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141bd1380
 
-// @f4 0x141bd13c0
-// NiFloatExtraData::LinkObject   nifloatextradata.cpp:48
-namespace f4m_141bd13d0 {
-void NiExtraData_LinkObject();
-
-void NiFloatExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd13d0
-
-// @f4 0x141bd13d0
-// NiFloatExtraData::RegisterStreamables   nifloatextradata.cpp:53
-namespace f4m_141bd13e0 {
-void NiExtraData_RegisterStreamables();
-
-void NiFloatExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd13e0
-
 // @f4 0x141bd13e0
 // NiFloatExtraData::SaveBinary   nifloatextradata.cpp:58
 namespace f4m_141bd13f0 {

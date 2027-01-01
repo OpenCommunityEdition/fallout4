@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 
 template void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::CopyTo<BSTObjectArenaHeapAlloc, 32>(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32> &) const;
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::BSTObjectArena();

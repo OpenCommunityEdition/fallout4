@@ -4,6 +4,7 @@ namespace BGSMod { namespace Filter { class __declspec(dllexport) Value; } }
 
 #include "bscore/bsstring.h"
 #include "bscore/bststaticprimitivearray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "shared/formcomponents/bgsmod_filter.h"
 
 template BSTStaticPrimitiveArray<char>::BSTStaticPrimitiveArray(unsigned int);

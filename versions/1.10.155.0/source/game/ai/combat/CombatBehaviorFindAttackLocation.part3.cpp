@@ -477,25 +477,6 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 }
 }   // namespace f4m_141109620
 
-// @f4 0x14110a860
-// CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>,NiPoint3>   combatutilities.h:139
-namespace f4m_14110a870 {
-extern "C" {
-    float CombatUtilities_CalculateDistanceSquared(void* param);
-}
-
-extern "C" float CombatUtilities_CalculateDistance(void* param_rcx)
-{
-    struct UnkStruct_14110a870 {
-        uint64_t unk00;
-        void* unk08;
-    };
-
-    UnkStruct_14110a870* self = (UnkStruct_14110a870*)param_rcx;
-    return sqrtf(CombatUtilities_CalculateDistanceSquared(self->unk08));
-}
-}   // namespace f4m_14110a870
-
 // @f4 0x141110570
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddNode   combatpathbuilder.inl:242
 namespace f4m_141110580 {

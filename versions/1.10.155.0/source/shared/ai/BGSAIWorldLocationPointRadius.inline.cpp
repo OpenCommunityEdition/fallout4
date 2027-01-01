@@ -8,7 +8,10 @@ class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -16,13 +19,21 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationpointradius.h"
 #include "shared/ai/bgstypeditem.h"
-#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BGSLoadGameBuffer::LoadFormID<TESWorldSpace>(TESWorldSpace *&);
 template void BGSSaveGameBuffer::SaveSimpleData<float>(float);
 template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::BGSTypedItem();
 template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::~BGSTypedItem();
+template struct Emit<const NiPoint3A & (TESObjectREFR::*)() const, &TESObjectREFR::GetLocationOnReference>;
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::QType() const;

@@ -1,13 +1,9 @@
 {
 "2": {
 "??0Entry_141b473a0@f4m_141b473a0@@QEAA@XZ": "??0BSSystemFile@@QEAA@XZ",
-"?BSSystemFileAsyncFunctor_ExecuteUserCB@f4m_141b47d90@@YAXPEAVObject_141b47d90@1@@Z": "?ExecuteUserCB@BSSystemFileAsyncFunctor@@QEAAXW4ErrorCode@BSSystemFile@@_K@Z",
-"?BSSystemFileAsyncFunctor_Test@Functor_141b47ea0@f4m_141b47ea0@@QEAA_NXZ": "?Test@BSSystemFileAsyncFunctor@@QEAA_NXZ",
 "?BSSystemFileIOCompletionRoutine_f@f4m_141b47b80@@YAXKKPEAUOverlappedOperation@1@@Z": "?BSSystemFileIOCompletionRoutine@?A0xa3ff8455@@YAXKKPEAU_OVERLAPPED@@@Z",
 "?BSSystemFile_CopyFileA@f4m_141b474f0@@YAHPEBD0_N@Z": "?CopyFileA@BSSystemFile@@SA?AW4ErrorCode@1@PEBD0_N@Z",
 "?BSSystemFile_DeleteFileA@f4m_141b474c0@@YAHPEBD@Z": "?DeleteFileA@BSSystemFile@@SA?AW4ErrorCode@1@PEBD@Z",
-"?BSSystemFile_DoClose@f4m_141b47d60@@YAHPEBUFile_141b47d60@1@@Z": "?DoClose@BSSystemFile@@AEAAXXZ",
-"?BSSystemFile_DoFlush@f4m_141b47b50@@YAHPEBUFile_141b47b50@1@@Z": "?DoFlush@BSSystemFile@@AEBA?AW4ErrorCode@1@XZ",
 "?BSSystemFile_DoRead@f4m_141b477e0@@YAHPEAUFile_141b477e0@1@PEAXIPEA_K@Z": "?DoRead@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_KAEA_K@Z",
 "?BSSystemFile_DoReadAsync@AsyncFile@f4m_141b47b80@@QEAAHPEAX_K1PEAUAsyncRead@2@@Z": "?DoReadAsync@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_K1AEAVBSSystemFileAsyncFunctor@@@Z",
 "?BSSystemFile_DoSeek@f4m_141b47a60@@YAHPEAUFileStream@1@_JKPEA_J@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
@@ -15,8 +11,6 @@
 "?BSSystemFile_DoWriteAsync@f4m_141b47c40@@YAHPEAUBSSystemFile@1@PEBX_K2PEAUBSSystemFileAsyncFunctor@1@@Z": "?DoWriteAsync@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_K1AEAVBSSystemFileAsyncFunctor@@@Z",
 "?BSSystemFile_RenameFile@f4m_141b47520@@YAH_J0E@Z": "?RenameFile@BSSystemFile@@SA?AW4ErrorCode@1@PEBD0_N@Z",
 "?BSSystemFile_SetTime@f4m_141b475d0@@YAIPEBDPEBUFileTime@1@11@Z": "?SetTime@BSSystemFile@@SA?AW4ErrorCode@1@PEBDPEBU_FILETIME@@11@Z",
-"?BSSystemFile_ctor@f4m_141b473c0@@YAPEAUTargetData@1@PEAU21@PEAUSourceData@1@@Z": "??0BSSystemFile@@QEAA@AEAV0@@Z",
-"?BSSystemFile_ctor_2@f4m_141b473f0@@YAPEAUTargetData@1@PEAU21@PEAUSourceData@1@@Z": "??0BSSystemFile@@QEAA@$$QEAV0@@Z",
 "?BSSystemFile_ctor_3@f4m_141b475d0@@YAXPEAUOpenedFile@1@PEBDHH_NPEAX2@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
 "?BSSystemFile_dtor@f4m_141b475d0@@YAXPEAUOpenedFile@1@@Z": "??1BSSystemFile@@QEAA@XZ",
 "?BSSystemFile_op_assign_2@FUN_141b47470_Handle@f4m_141b47470@@QEAAPEAU12@PEAU12@@Z": "??4BSSystemFile@@QEAAAEAV0@$$QEAV0@@Z",

@@ -3,6 +3,7 @@
 class __declspec(dllexport) DecalData;
 class __declspec(dllexport) BGSImpactData;
 
+#include "bsmain/setting.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"

@@ -619,14 +619,6 @@ class hkBlockStreamBase { public: class Block { public: volatile long elementCou
 void hkBlockStreamBase::Block::atomicDecreaseElementCount(int numElementsToFree) { _InterlockedExchangeAdd(&elementCount, -numElementsToFree); }
 }   // namespace f4m_14175ea10
 
-// @f4 0x14175ea10
-// hkCriticalSection::atomicExchangeAdd   hkwin32criticalsection.inl:59
-namespace f4m_14175ea20 {
-class hkCriticalSection { public: static unsigned int atomicExchangeAdd(unsigned int* var, int increment); };
-// src: PC_PDB_2019 0x14175ea20
-unsigned int hkCriticalSection::atomicExchangeAdd(unsigned int* var, int increment) { return _InterlockedExchangeAdd(reinterpret_cast<long*>(var), increment); }
-}   // namespace f4m_14175ea20
-
 // @f4 0x14175ea20
 // hkBlockStreamBase::Block::begin   hkblockstreambaseblock.inl:42
 namespace f4m_14175ea30 {

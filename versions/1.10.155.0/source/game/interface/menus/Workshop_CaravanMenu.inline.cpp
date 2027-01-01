@@ -5,16 +5,22 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 
 #include <memory>
 #include <xmemory0>
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/workshop_caravanmenu.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(nsWS_Caravan::MessageData *, std::default_delete<nsWS_Caravan::MessageData>);
 template std::default_delete<BSGFxShaderFXTarget>::default_delete(std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> const &, void **);

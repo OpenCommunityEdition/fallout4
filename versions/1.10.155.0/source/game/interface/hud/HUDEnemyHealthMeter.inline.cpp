@@ -7,6 +7,9 @@
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudevents.h"
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>> *const &);

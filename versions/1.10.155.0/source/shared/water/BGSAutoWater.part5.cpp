@@ -5,50 +5,6 @@
 #include <stdint.h>
 #include <cfloat>
 
-// @f4 0x1407d1010
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1407d1020 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1407d1020
-
-// @f4 0x1407d1030
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1407d1040 {
-extern char BSTSmartPointerPrivate_IfHelperDummy;
-typedef char* BoolType;
-
-struct Handle_FUN_1407d1040
-{
-    void* ptr;
-    operator BoolType() const { return ptr == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy; }
-};
-
-struct Finder_FUN_1407d1040
-{
-    Handle_FUN_1407d1040* target;
-    Handle_FUN_1407d1040** found;
-};
-
-bool lambda_3763db3e_op_call(Finder_FUN_1407d1040* f, Handle_FUN_1407d1040* h)
-{
-    if ((BoolType)*h == (BoolType)*f->target)
-        *f->found = h;
-    return *f->found == 0;
-}
-}   // namespace f4m_1407d1040
-
 // @f4 0x1407d1240
 // BGSAutoWater::~BGSAutoWater   bgsautowater.cpp:215
 namespace f4m_1407d1250 {
@@ -943,17 +899,6 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt_1407d2fd0(BSTArrayIterator<
 template BSTArrayIterator<FACTION_RANK> BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::RemoveAt_1407d2fd0(BSTArrayIterator<FACTION_RANK>);
 }   // namespace f4m_1407d2fd0
 
-// @f4 0x142a67e30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a67e40 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a67e40
-
 // @f4 0x142a67e40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a67e50 {
@@ -1024,16 +969,6 @@ void init_fVertSpanC()
 	fVertSpanC_f = DAT_142d02434 * CELL_WIDTH_FLOAT;
 }
 }   // namespace f4m_142a67eb0
-
-// @f4 0x142bbf290
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbf2a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bbf2a0
 
 // @f4 0x142bbf2a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

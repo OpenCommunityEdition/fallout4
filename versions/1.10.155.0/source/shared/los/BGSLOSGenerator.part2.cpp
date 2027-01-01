@@ -5,60 +5,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x1407fe090
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407fe0a0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407fe0a0
-
-// @f4 0x1407fe0e0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407fe0f0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1407fe0f0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1407fe0f0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1407fe0f0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1407fe0f0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1407fe0f0** item)
-{
-    EntryManager1407fe0f0* manager = DAT_1458cd0a0;
-    Entry1407fe0f0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1407fe0f0
-
 // @f4 0x1407fe140
 // <lambda_368e9aa6a08cc8f7d34e2ffcdf954a61>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1407fe150 {
@@ -222,17 +168,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_142a6b690
 
-// @f4 0x142a6b690
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6b6a0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6b6a0
-
 // @f4 0x142a6b6a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a6b6b0 {
@@ -276,31 +211,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a6b6e0
-
-// @f4 0x142a6b6e0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a6b6f0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142a6b6f0
-
-// @f4 0x142a6b700
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a6b710 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a6b710
 
 // @f4 0x142a6b720
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -426,16 +336,6 @@ void DestroyNiPtrArray_142bc2250() {
     }
 }
 }   // namespace f4m_142bc2250
-
-// @f4 0x142bc22a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc22b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc22b0
 
 // @f4 0x142bc22b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

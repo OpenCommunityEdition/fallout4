@@ -5,20 +5,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x141b69ad0
-// ArchiveManager::TrimFileName   archive_win32.cpp:18
-namespace f4m_141b69ae0 {
-const char* ArchiveManager_TrimFileName(const char* path)
-{
-    if (*path == '\\')
-        ++path;
-
-    return strncmp(path, "Data\\", 5) == 0 || strncmp(path, "data\\", 5) == 0
-        ? path + 5
-        : path;
-}
-}   // namespace f4m_141b69ae0
-
 // @f4 0x141b69b30
 // Archive::InvalidateOlderFilesByPath   archive_win32.cpp:52
 namespace f4m_141b69b40 {

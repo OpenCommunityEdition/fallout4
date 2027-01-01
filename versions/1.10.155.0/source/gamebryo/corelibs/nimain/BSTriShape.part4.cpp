@@ -51,30 +51,6 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reas
 }
 }   // namespace f4m_141bb6090
 
-// @f4 0x141bb6330
-// BSTriShape::LinkObject   bstrishape.cpp:123
-namespace f4m_141bb6340 {
-void BSGeometry_LinkObject();
-
-void BSTriShape_LinkObject(void)
-{
-    BSGeometry_LinkObject();
-    return;
-}
-}   // namespace f4m_141bb6340
-
-// @f4 0x141bb6340
-// BSTriShape::RegisterStreamables   bstrishape.cpp:128
-namespace f4m_141bb6350 {
-void BSGeometry_RegisterStreamables();
-
-void BSTriShape_RegisterStreamables(void)
-{
-    BSGeometry_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bb6350
-
 // @f4 0x141bb6350
 // BSTriShape::SaveBinary   bstrishape.cpp:133
 namespace f4m_141bb6360 {
@@ -209,100 +185,6 @@ void BSTriShape::SaveBinary(NiStream& kStream)
     }
 }
 }   // namespace f4m_141bb6360
-
-// @f4 0x141bb6500
-// BSTriShape::IsEqual   bstrishape.cpp:169
-namespace f4m_141bb6510 {
-class BSTriShape;
-
-bool BSTriShape_IsEqual(const BSTriShape*)
-{
-    return false;
-}
-}   // namespace f4m_141bb6510
-
-// @f4 0x141bb65e0
-// BSTriShape::BSTriShape   bstrishape.cpp:35
-namespace f4m_141bb65f0 {
-class BSShaderProperty;
-class NiAlphaProperty;
-class NiSkinInstance;
-
-class __declspec(align(16)) NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-private:
-    unsigned char sceneObjectState[0x118];
-};
-
-class BSGeometry : public NiAVObject {
-protected:
-    enum GeometryType : uint8_t { kTriShape = 3 };
-    BSGeometry(void* rendererData, uint64_t vertexDesc);
-    ~BSGeometry() override;
-
-private:
-    float modelBound[4];
-    BSShaderProperty* shaderProperty;
-    NiAlphaProperty* alphaProperty;
-    NiSkinInstance* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-
-protected:
-    GeometryType geometryType;
-
-private:
-    uint8_t geometryFlags;
-};
-
-class BSTriShape : public BSGeometry {
-public:
-    BSTriShape(void* rendererData, uint64_t vertexDesc, unsigned int vertexCount, unsigned int triangleCount);
-    ~BSTriShape() override;
-
-private:
-    uint32_t numTriangles;
-    uint16_t numVertices;
-};
-
-static_assert(sizeof(NiAVObject) == 0x120, "Scene object layout");
-static_assert(sizeof(BSGeometry) == 0x160, "Geometry layout");
-
-// src: PC_PDB_2019 0x141bb65f0
-BSTriShape::BSTriShape(void* rendererData, uint64_t vertexDesc, unsigned int vertexCount, unsigned int triangleCount)
-    : BSGeometry(rendererData, vertexDesc), numTriangles(triangleCount), numVertices(static_cast<uint16_t>(vertexCount))
-{
-    geometryType = kTriShape;
-}
-}   // namespace f4m_141bb65f0
-
-// @f4 0x141bb6630
-// BSTriShape::BSTriShape   bstrishape.cpp:42
-namespace f4m_141bb6640 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x150];
-	unsigned char u158;
-	char pad159[0x7];
-	unsigned int u160;
-	unsigned short u164;
-};
-extern void* DAT_142e16ae8[];
-void BSGeometry_ctor(Object* apThis);
-
-Object* BSTriShape_ctor(Object* apThis)
-{
-	BSGeometry_ctor(apThis);
-	apThis->pVtable = DAT_142e16ae8;
-	apThis->u158 = 3;
-	apThis->u160 = 0;
-	apThis->u164 = 0;
-	return apThis;
-}
-}   // namespace f4m_141bb6640
 
 // @f4 0x141bb6670
 // BSTriShape::~BSTriShape   bstrishape.cpp:47

@@ -78,30 +78,6 @@ void NiPSysSphereEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream* stream)
 }
 }   // namespace f4m_141c79520
 
-// @f4 0x141c79560
-// NiPSysSphereEmitter::LinkObject   nipsyssphereemitter.cpp:101
-namespace f4m_141c79570 {
-void NiPSysVolumeEmitter_LinkObject();
-
-void NiPSysSphereEmitter_LinkObject(void)
-{
-    NiPSysVolumeEmitter_LinkObject();
-    return;
-}
-}   // namespace f4m_141c79570
-
-// @f4 0x141c79570
-// NiPSysSphereEmitter::RegisterStreamables   nipsyssphereemitter.cpp:106
-namespace f4m_141c79580 {
-void NiPSysVolumeEmitter_RegisterStreamables();
-
-void NiPSysSphereEmitter_RegisterStreamables(void)
-{
-    NiPSysVolumeEmitter_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c79580
-
 // @f4 0x141c79580
 // NiPSysSphereEmitter::SaveBinary   nipsyssphereemitter.cpp:111
 namespace f4m_141c79590 {
@@ -183,100 +159,6 @@ NiPSysSphereEmitter::NiPSysSphereEmitter(const char* pcName, NiAVObject* pkEmitt
 {
 }
 }   // namespace f4m_141c796e0
-
-// @f4 0x141c797c0
-// NiPSysSphereEmitter::ProcessClone   nipsyssphereemitter.cpp:82
-namespace f4m_141c797d0 {
-void NiPSysVolumeEmitter_ProcessClone();
-
-void NiPSysSphereEmitter_ProcessClone(void)
-{
-    NiPSysVolumeEmitter_ProcessClone();
-    return;
-}
-}   // namespace f4m_141c797d0
-
-// @f4 0x141c797d0
-// NiPSysSphereEmitter::NiPSysSphereEmitter   nipsyssphereemitter.cpp:38
-namespace f4m_141c797e0 {
-// The constructor of NiPSysSphereEmitter: builds the base part, sets its own vtable and clears the 32-bit value at +0x78.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141c7f930, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_141c797e0 {
-public:
-    Base_141c797e0() { NiPSysVolumeEmitter_ctor(); }
-    virtual ~Base_141c797e0();
-
-    void NiPSysVolumeEmitter_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-};
-
-// src: RTTI
-class NiPSysSphereEmitter : public Base_141c797e0 {
-public:
-    NiPSysSphereEmitter();
-    virtual ~NiPSysSphereEmitter();
-
-    uint32_t value;  // 78
-};
-
-NiPSysSphereEmitter::NiPSysSphereEmitter() : value(0)
-{
-}
-}   // namespace f4m_141c797e0
-
-// @f4 0x141c79a30
-// CreateNS_NiPSysSphereEmitter::Create   nipsyssphereemitter.cpp:91
-namespace f4m_141c79a40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysSphereEmitter_CreateObject();
-
-void CreateNS_NiPSysSphereEmitter_Create(void)
-{
-    NiPSysSphereEmitter_CreateObject();
-    return;
-}
-}   // namespace f4m_141c79a40
-
-// @f4 0x141c79a50
-// NiPSysSphereEmitter::`scalar deleting destructor'
-namespace f4m_141c79a60 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysSphereEmitter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c79a60
 
 // @f4 0x142af3d20
 // `dynamic initializer for 'NiPSysSphereEmitter::ms_RTTI''   nipsyssphereemitter.cpp:21

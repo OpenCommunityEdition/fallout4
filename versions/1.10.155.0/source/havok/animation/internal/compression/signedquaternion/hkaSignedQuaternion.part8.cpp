@@ -657,23 +657,6 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128()
 }
 }   // namespace f4m_141fbff30
 
-// @f4 0x141fbff60
-// hkVector4f::getConstant<9>   hkvector4f.inl:528
-namespace f4m_141fbff70 {
-extern char DAT_1438284e0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* hkVector4f_getConstant() const;
-};
-
-const void* BGSProcedureRangeExecState::hkVector4f_getConstant() const
-{
-    return &DAT_1438284e0;
-}
-}   // namespace f4m_141fbff70
-
 // @f4 0x141fbff70
 // hkVector4f::getIndexOfMaxAbsComponent<4>   hkvector4f.inl:339
 namespace f4m_141fbff80 {

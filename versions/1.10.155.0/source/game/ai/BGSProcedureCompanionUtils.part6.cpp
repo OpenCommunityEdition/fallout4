@@ -7,71 +7,6 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 
-// @f4 0x140837470
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140837480 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140837480
-
-// @f4 0x1408374c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1408374d0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1408374d0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1408374d0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1408374d0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1408374d0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1408374d0** item)
-{
-    EntryManager1408374d0* manager = DAT_1458cd0a0;
-    Entry1408374d0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1408374d0
-
 // @f4 0x140837510
 // CompanionWarpUtil::CompanionWarpUtil   bgsprocedurecompanionutils.cpp:101
 namespace f4m_140837520 {
@@ -681,35 +616,6 @@ bool lambda_7c8174b0(ManagedObject* const& object)
 }
 }   // namespace f4m_140838db0
 
-// @f4 0x140838e40
-// ProcessLists::ForHighProcessArray<Pathing::AddAvoidNodesForActorFunctor>   processlists.h:413
-namespace f4m_140838e50 {
-extern "C" bool Pathing_AddAvoidNodesForActorFunctor_op_call(void* self, uint32_t* value);
-
-struct Cls_140838e50 {
-    uint8_t unk00[0x40];
-    uint32_t* data;
-    uint8_t unk48[0x8];
-    uint32_t count;
-};
-
-extern "C" void ProcessLists_ForHighProcessArray(Cls_140838e50* self, void* arg)
-{
-    uint32_t i = 0;
-    bool ok = true;
-    if (self->count > 0) {
-        do {
-            if (!ok) {
-                break;
-            }
-            uint32_t value = self->data[i];
-            ok = Pathing_AddAvoidNodesForActorFunctor_op_call(arg, &value);
-            ++i;
-        } while (i < self->count);
-    }
-}
-}   // namespace f4m_140838e50
-
 // @f4 0x142a6e680
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a6e690 {
@@ -742,19 +648,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a6e6c0
-
-// @f4 0x142a6e6c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6e6d0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6e6d0
 
 // @f4 0x142a6e6d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -938,16 +831,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bc3750
-
-// @f4 0x142bc37a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc37b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bc37b0
 
 // @f4 0x142bc37b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

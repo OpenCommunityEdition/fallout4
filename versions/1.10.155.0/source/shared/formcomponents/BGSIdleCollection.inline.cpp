@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/character/tesidleform.h"
 
 template void BSTArray<TESIdleForm *, BSScrapArrayAllocator>::ConstructItems<TESIdleForm *const &>(unsigned int, unsigned int, TESIdleForm *const &);

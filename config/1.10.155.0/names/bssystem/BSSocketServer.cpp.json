@@ -1,13 +1,9 @@
 {
 "2": {
-"?BSSocketServer_Accept@FUN_142971b30_Server@f4m_142971b30@@QEAAXXZ": "?Accept@BSSocketServer@@AEAAXXZ",
 "?BSSocketServer_Bind@Listener@f4m_142971a60@@QEAAXH@Z": "?Bind@BSSocketServer@@AEAAXI@Z",
 "?BSSocketServer_Connect@f4m_1429718d0@@YAXPEAEI@Z": "?Connect@BSSocketServer@@QEAAXI@Z",
-"?BSSocketServer_Create@FUN_142971a20_Connection@f4m_142971a20@@QEAAXXZ": "?Create@BSSocketServer@@AEAAXXZ",
-"?BSSocketServer_DoDisconnect@f4m_1429719d0@@YAXPEAUConnection_1429719d0@1@@Z": "?DoDisconnect@BSSocketServer@@EEAAXXZ",
 "?BSSocketServer_ctor@f4m_1429718a0@@YAPEAUObject@1@PEAU21@@Z": "??0BSSocketServer@@QEAA@XZ",
 "?BSSocket_ctor@f4m_1429718a0@@YAXPEAUObject@1@@Z": "??0BSSocket@@IEAA@XZ",
-"?CloseSocket@BSSocketServer@f4m_1429719f0@@UEAAXXZ": "?DoClose@BSSocketServer@@EEAAXXZ",
 "?DAT_1430a2e88@f4m_1429718a0@@3PAPEAXA": "??_7BSSocketServer@@6B@"
 }
 }

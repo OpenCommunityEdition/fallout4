@@ -141,11 +141,11 @@ def flags_name(config, library, source):
 
 
 def command(config, build, flags):
-    """The compiler and its flags, without the source file."""
+    """The compiler and its flags, without the source file. WIBO in the environment is another build of wibo: see docs/setup.md."""
     folder = ROOT / COMPILERS[config["compiler"]]
     native = lambda p: str(p) if WINDOWS else "Z:" + str(p).replace("/", "\\")
     include = [ROOT / "versions" / build / "source", ROOT / "versions" / build / "include", folder / "include", folder / "sdk/shared", folder / "sdk/um"]
-    return [*([] if WINDOWS else [str(ROOT / TOOLS_DIR / "wibo")]), str(folder / "bin/cl.exe"), "/nologo", "/c", "/Gy", *flags,
+    return [*([] if WINDOWS else [os.environ.get("WIBO") or str(ROOT / TOOLS_DIR / "wibo")]), str(folder / "bin/cl.exe"), "/nologo", "/c", "/Gy", *flags,
             *("/I" + native(p) for p in include)]
 
 

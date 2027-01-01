@@ -1,7 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDNotificationEvents.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstoptional.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/xpchangedata.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template BSTOptional<XPChangeData>::BSTOptional(XPChangeData const &);
 template BSTOptional<XPChangeData>::BSTOptional();

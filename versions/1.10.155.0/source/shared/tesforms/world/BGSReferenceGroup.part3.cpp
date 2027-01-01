@@ -5,51 +5,6 @@
 #include <atomic>
 #include "BSTArray.h"
 
-// @f4 0x14038e030
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14038e040 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14038e040
-
-// @f4 0x14038e050
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14038e060 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_14038e060
-
 // @f4 0x14038e090
 // BGSReferenceGroup::BGSReferenceGroup   bgsreferencegroup.cpp:33
 namespace f4m_14038e0a0 {
@@ -301,17 +256,6 @@ int BGSReferenceGroup::BGSReferenceGroup_InitItemImpl() {
     return TESForm_SetInitialized(true);
 }
 }   // namespace f4m_14038e2b0
-
-// @f4 0x14038e2c0
-// <lambda_88395aeeade9663d2242edb58a63dae0>::<lambda_88395aeeade9663d2242edb58a63dae0>   bsqueuedresourcecollection.h:216
-namespace f4m_14038e2d0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_88395aee_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14038e2d0
 
 // @f4 0x14038e2d0
 // <lambda_88395aeeade9663d2242edb58a63dae0>::operator()   bsqueuedresourcecollection.h:216

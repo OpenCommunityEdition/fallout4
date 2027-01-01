@@ -6,7 +6,12 @@ struct __declspec(dllexport) SubtitleInfo;
 #include "bscore/bstarray.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/interface/subtitlemanager.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesnpc.h"
 

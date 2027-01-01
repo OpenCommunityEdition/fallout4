@@ -3,6 +3,9 @@
 class __declspec(dllexport) TESRegionPointList;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/regions/tesregionpoint.h"
 #include "shared/regions/tesregionpointlist.h"
 

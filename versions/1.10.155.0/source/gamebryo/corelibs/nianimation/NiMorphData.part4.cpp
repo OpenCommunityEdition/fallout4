@@ -9,18 +9,6 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 
-// @f4 0x141c3f7f0
-// NiMorphData::LinkObject   nimorphdata.cpp:189
-namespace f4m_141c3f800 {
-void NiObject_LinkObject();
-
-void NiMorphData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3f800
-
 // @f4 0x141c3f800
 // NiMorphData::RegisterStreamables   nimorphdata.cpp:194
 namespace f4m_141c3f810 {
@@ -578,19 +566,6 @@ extern "C" void NiMorphData_ReplaceTargets(Cls_141c3fec0* self, void* ptr, uint3
     self->field14 = b;
 }
 }   // namespace f4m_141c3fec0
-
-// @f4 0x141c40050
-// CreateNS_NiMorphData::Create   nimorphdata.cpp:166
-namespace f4m_141c40060 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiMorphData_CreateObject();
-
-void CreateNS_NiMorphData_Create(void)
-{
-    NiMorphData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c40060
 
 // @f4 0x141c40060
 // NiMorphData::MorphTarget::`vector deleting destructor'

@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShadowFrustumLight;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bsshadowfrustumlight.h"
 

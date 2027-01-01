@@ -3455,20 +3455,6 @@ bool lambda_ece5f08e_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_141290030
 
-// @f4 0x1412900a0
-// <lambda_3fbd210b0816bb0d726e05a1ef23147e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412900b0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3fbd210b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412900b0
-
 // @f4 0x1412901c0
 // <lambda_31a88824dbca5bd1f9dbf1cf2f76ea0c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1412901d0 {
@@ -3522,62 +3508,6 @@ bool lambda_6f19b897(void* entry)
     return true;
 }
 }   // namespace f4m_1412902b0
-
-// @f4 0x1412902f0
-// <lambda_c0b9a22489f288d9472bb0b904afbc43>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141290300 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c0b9a224_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141290300
-
-// @f4 0x141290340
-// <lambda_c0b9a22489f288d9472bb0b904afbc43>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141290350 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c0b9a224(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141290350
 
 // @f4 0x141290510
 // <lambda_4a3d82799bb36c0ce28a813d5a64d09f>::operator()   bgsobjectinstanceextra.h:164
@@ -3696,47 +3626,6 @@ int32_t EntryVisitor_1403546d0::lambda_1eff7c84_op_call(const Entry_1403546d0* e
     return result;
 }
 }   // namespace f4m_1412905a0
-
-// @f4 0x141290600
-// GetCurrentRotationPositionFunctor<RotationPositionInfo>::operator()<RotationPositionInfo>   bstinterpolator.h:139
-namespace f4m_141290610 {
-// src: PC_PDB_2019 0x141290610
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
-
-class NiQuaternion
-{
-public:
-    float w, x, y, z;
-    void Slerp(float t, const NiQuaternion& p, const NiQuaternion& q);
-};
-
-struct RotationPositionInfo
-{
-    NiPoint3 kPosition;
-    NiQuaternion kRotation;
-};
-
-template <class T> class GetCurrentRotationPositionFunctor
-{
-public:
-    template <class U> void operator()(U& afCurrent, U afStart, U afFinish, float afPercent) const
-    {
-        afCurrent.kRotation.Slerp(afPercent, afStart.kRotation, afFinish.kRotation);
-        afCurrent.kPosition = afStart.kPosition + (afFinish.kPosition - afStart.kPosition) * afPercent;
-    }
-};
-
-template void GetCurrentRotationPositionFunctor<RotationPositionInfo>::operator()<RotationPositionInfo>(RotationPositionInfo&, RotationPositionInfo, RotationPositionInfo, float) const;
-}   // namespace f4m_141290610
 
 // @f4 0x141290fe0
 // Find<LoadedInventoryModel,`anonymous namespace'::ModelSearchFunctor,BSTArrayHeapAllocator,TESBoundObject *>   bstarrayalg.h:197
@@ -5260,103 +5149,6 @@ uint32_t BSQueuedResourceCollection_1412921e0::ProcessBusyHandles(const Reschedu
 }
 }   // namespace f4m_1412921e0
 
-// @f4 0x141292330
-// BSTScatterTableKernel<BSTScatterTableTraits<Inventory3DManager *,Inventory3DManager *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<Inventory3DManager *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:438
-namespace f4m_141292340 {
-struct ScatterEntry_141292340 {
-    uint64_t key;
-    ScatterEntry_141292340* next;
-
-    ScatterEntry_141292340(const uint64_t& newKey, ScatterEntry_141292340* nextEntry)
-        : key(newKey), next(nextEntry) {}
-};
-
-struct ScatterTable_141292340;
-extern ScatterEntry_141292340* BSTScatterTableKernel_GetNewEntry(ScatterTable_141292340* table, ScatterEntry_141292340* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable_141292340 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_141292340* sentinel;
-
-    // src: reasoned name (insert 8-byte key into scatter set without growing)
-    bool InsertEntry(ScatterEntry_141292340* entries, uint32_t hash, const uint64_t* key);
-};
-
-bool ScatterTable_141292340::InsertEntry(ScatterEntry_141292340* entries, uint32_t hash, const uint64_t* key) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_141292340* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_141292340(*key, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_141292340* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterEntry_141292340* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key, 0);
-                    ScatterEntry_141292340* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_141292340(*key, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_141292340), entry, sizeof(ScatterEntry_141292340));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_141292340(*key, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141292340
-
-// @f4 0x141292600
-// BSTScatterTableBase<BSTScatterTableTraits<Inventory3DManager *,Inventory3DManager *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<Inventory3DManager *>,BSTScatterTableHeapAllocator<BSTScatterT   bstscattertable.h:1058
-namespace f4m_141292610 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash_2(ScatterTable* table);
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_2(table);
-    }
-}
-}   // namespace f4m_141292610
-
 // @f4 0x141292720
 // BSVisit::TraverseScenegraphAVObjects<<lambda_c6c95ac01bfcc639813a859319cf0d92> >   bsnodevisitation.h:431
 namespace f4m_141292730 {
@@ -5664,29 +5456,6 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_op_call(void* self, void** 
 }
 }   // namespace f4m_141293c70
 
-// @f4 0x141293d80
-// EaseInEaseOutInterpolator::operator()   bstinterpolator.h:67
-namespace f4m_141293d90 {
-float sinf_f(float);
-
-float EaseInEaseOutInterpolator_op_call(uint8_t *self,float a1)
-{
-    float v1;
-    float v2;
-
-    v1 = sinf_f(a1 * 3.1415927f + 1.5707964f);
-    v1 = (1.0f - v1) * 0.5f;
-    if (v1 > 1.0f) {
-        return 1.0f;
-    }
-    v2 = 0.0f;
-    if (v1 >= 0.0f) {
-        v2 = v1;
-    }
-    return v2;
-}
-}   // namespace f4m_141293d90
-
 // @f4 0x141294c40
 // BSTArray<LoadedInventoryModel,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_141294c50 {
@@ -5838,77 +5607,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_2(BSQueuedResourceC
 }
 }   // namespace f4m_141295090
 
-// @f4 0x1412953d0
-// BSTInterpolator<RotationPositionInfo,EaseInEaseOutInterpolator,GetCurrentRotationPositionFunctor>::GetInterpolationValue   bstinterpolator.inl:81
-namespace f4m_1412953e0 {
-extern uint64_t DAT_145b5b6d8;
-
-struct RotationPositionInfo {
-    float rotation[4];
-    NiPoint3 position;
-};
-class GetCurrentRotationPositionFunctor {};
-class EaseInEaseOutInterpolator {
-public:
-    float operator()(float fraction) const {
-        const float pi = 3.14159265358979323846f;
-        return (1.0f - sinf(fraction * pi + pi / 2)) * 0.5f;
-    }
-};
-
-template<class T, class Ease, class ReadCurrent>
-class BSTInterpolator {
-protected:
-    float GetInterpolationValue();
-    Ease Interpolate;
-    ReadCurrent GetCurr;
-    T Start, Finish;
-    float fDuration, fStartTime;
-    bool bFinished;
-};
-
-// src: PC_PDB_2019 0x1412953e0
-template<>
-float BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor>::GetInterpolationValue()
-{
-    if (bFinished)
-        return 1.0f;
-    float fraction = 1.0f;
-    float current = static_cast<float>(DAT_145b5b6d8);
-    float end = fStartTime + fDuration;
-    if (!(current >= end))
-        fraction = (current - fStartTime) / (end - fStartTime);
-    bFinished = current >= end;
-    float value = Interpolate(fraction);
-    if (value > 1.0f)
-        value = 1.0f;
-    else if (!(value >= 0.0f))
-        value = 0.0f;
-    return value;
-}
-}   // namespace f4m_1412953e0
-
-// @f4 0x1412957e0
-// BSTInterpolator<RotationPositionInfo,EaseInEaseOutInterpolator,GetCurrentRotationPositionFunctor>::QFinished   bstinterpolator.h:40
-namespace f4m_1412957f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint8_t unk44;
-};
-
-unsigned int BSTInterpolator_QFinished(UnkObject* self) {
-    return self->unk44;
-}
-}   // namespace f4m_1412957f0
-
 // @f4 0x141295840
 // nsInventory3DManager::NewInventoryMenuItemLoadTask::QModelHandles   inventory3dmanager.h:268
 namespace f4m_141295850 {
@@ -5938,76 +5636,6 @@ void DestroyAndEraseRangeOfItemSizeA0(uint8_t* fields, uint32_t first, uint32_t 
     entries->size -= count;
 }
 }   // namespace f4m_141295b30
-
-// @f4 0x141295d40
-// BSTScatterTableKernel<BSTScatterTableTraits<Inventory3DManager *,Inventory3DManager *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<Inventory3DManager *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:370
-namespace f4m_141295d50 {
-struct SetEntry
-{
-    uint64_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_3(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_141295d50
 
 // @f4 0x141296280
 // BSTInterpolator<RotationPositionInfo,EaseInEaseOutInterpolator,GetCurrentRotationPositionFunctor>::StartInterpolation   bstinterpolator.inl:39
@@ -6146,18 +5774,6 @@ void InitIdentityMatrix_142ac9e40()
 }
 }   // namespace f4m_142ac9e40
 
-// @f4 0x142ac9f20
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ac9f30 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ac9f30
-
 // @f4 0x142ac9f90
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142ac9fa0 {
@@ -6268,16 +5884,6 @@ void DestroyNiPtrArray_142bf2590() {
     }
 }
 }   // namespace f4m_142bf2590
-
-// @f4 0x142bf2610
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bf2620 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bf2620
 
 // @f4 0x142bf2620
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

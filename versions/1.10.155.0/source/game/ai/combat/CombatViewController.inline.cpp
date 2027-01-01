@@ -7,6 +7,9 @@ class __declspec(dllexport) CombatViewControllerStandard;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) AITimer;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/aitimer.h"

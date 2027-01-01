@@ -7,13 +7,18 @@ namespace GameScript { namespace Internal { class __declspec(dllexport) LatentAn
 
 #include <functional>
 #include <xtr1common>
+#include "bsanimation/bsanimationgraphevent.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
@@ -49,6 +54,8 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartP
 template BSStorageDefs::ErrorCode BSStorage::Write<unsigned __int64>(unsigned __int64);
 template void BSStorageDefs::StreamBuffer::Write<unsigned __int64>(unsigned __int64);
 template std::function<bool (BSScrapArray<BSScript::Variable> &)> && std::forward<std::function<bool (BSScrapArray<BSScript::Variable> &)>>(std::function<bool (BSScrapArray<BSScript::Variable> &)> &);
+template BSScrapArray<BSTEventSource<BSAnimationGraphEvent> *>::BSScrapArray();
+template BSTArray<BSTEventSource<BSAnimationGraphEvent> *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<GameScript::AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount> const *);
@@ -309,7 +316,9 @@ template void BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::Int
 template void BSTScatterTableEntry<BSScript::Object *, BSTSmartPointer<GameScript::Internal::AnimationEventCallback, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTSmartPointer<GameScript::Internal::AnimationEventCallback, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTScatterTableEntry<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTSmartPointer<GameScript::Internal::CallbackList, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
+template BSTArrayConstIterator<BSTEventSource<BSAnimationGraphEvent> *> BSTArray<BSTEventSource<BSAnimationGraphEvent> *, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<BSTEventSource<BSAnimationGraphEvent> *> BSTArray<BSTEventSource<BSAnimationGraphEvent> *, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION

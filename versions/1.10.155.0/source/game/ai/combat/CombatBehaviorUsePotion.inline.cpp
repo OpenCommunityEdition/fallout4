@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorUsePotion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
-#include "game/ai/combat/combataimcontroller.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
@@ -11,7 +14,6 @@
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatbehaviorusepotion.h"
 #include "game/ai/combat/combatinventoryitem.h"
-#include "game/ai/combat/combatmagiccaster.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

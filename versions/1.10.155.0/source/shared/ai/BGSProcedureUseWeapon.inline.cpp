@@ -6,8 +6,14 @@ class __declspec(dllexport) BGSEquipIndex;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -18,9 +24,13 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinteractionutils.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::Add<NiPointer<BGSAttackData>, float>(NiPointer<BGSAttackData>, float);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::ConstructItems<NiPointer<BGSAttackData>, float>(unsigned int, unsigned int, NiPointer<BGSAttackData>, float);

@@ -1,11 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTESFormBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 
 template unsigned int BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Add<BGSKeyword *>(BGSKeyword *);
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[32]>(char const (&)[32], unsigned int, BSScript::ErrorLogger::Severity) const;

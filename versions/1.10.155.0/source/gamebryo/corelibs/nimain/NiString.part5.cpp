@@ -509,35 +509,6 @@ bool NiString::Contains(const char* text) const
 }
 }   // namespace f4m_142972a40
 
-// @f4 0x142972a90
-// NiString::ContainsNoCase   nistring.cpp:440
-namespace f4m_142972aa0 {
-// src: PC_PDB_2019 0x142972aa0
-class NiString
-{
-public:
-    unsigned int Length() const;
-    bool ContainsNoCase(const char* pcStr) const;
-    char* m_kHandle;
-};
-
-bool NiString::ContainsNoCase(const char* pcStr) const
-{
-    const char* pcHandle = m_kHandle;
-    if (pcHandle == pcStr && pcStr != NULL)
-        return true;
-    if (pcStr == NULL || pcHandle == NULL)
-        return false;
-    size_t stLen = strlen(pcStr);
-    for (unsigned int ui = 0; ui < Length(); ui++)
-    {
-        if (_strnicmp(&pcHandle[ui], pcStr, stLen) == 0)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_142972aa0
-
 // @f4 0x142972b60
 // NiString::FindReverse   nistring.cpp:531
 namespace f4m_142972b70 {
@@ -1995,24 +1966,6 @@ NiString NiString::FromRGBA(NiColorA& kColor)
 }
 }   // namespace f4m_142974810
 
-// @f4 0x1429748f0
-// NiString::operator=   nistring.cpp:1085
-namespace f4m_142974900 {
-struct Holder_142974900 {
-    void* value;
-};
-void NiString_SetBuffer(Holder_142974900* holder, Holder_142974900* other);
-
-// Assigns from the other holder unless both already hold the same value.
-Holder_142974900* NiString_op_assign(Holder_142974900* holder, Holder_142974900* other)
-{
-    if (other->value != holder->value) {
-        NiString_SetBuffer(holder, other);
-    }
-    return holder;
-}
-}   // namespace f4m_142974900
-
 // @f4 0x142974920
 // NiString::operator=   nistring.cpp:1115
 namespace f4m_142974930 {
@@ -2257,68 +2210,6 @@ NiString& NiString::operator=(char ch)
     return *this;
 }
 }   // namespace f4m_142974b80
-
-// @f4 0x142974c20
-// NiString::operator+=   nistring.cpp:1140
-namespace f4m_142974c30 {
-void NiString_Concatenate(void* result, void* value);
-
-// Builds the result from the value the second argument points to.
-void* NiString_op_add(void* result, void** source)
-{
-    NiString_Concatenate(result, *source);
-    return result;
-}
-}   // namespace f4m_142974c30
-
-// @f4 0x142974c40
-// NiString::operator+=   nistring.cpp:1134
-namespace f4m_142974c50 {
-void NiString_Concatenate_2(void* apThis);
-
-void* NiString_op_add_2(void* apThis)
-{
-	NiString_Concatenate_2(apThis);
-	return apThis;
-}
-}   // namespace f4m_142974c50
-
-// @f4 0x142974c60
-// NiString::operator+=   nistring.cpp:1146
-namespace f4m_142974c70 {
-void NiString_Concatenate(void* apThis);
-
-void* NiString_op_add_3(void* apThis)
-{
-	NiString_Concatenate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142974c70
-
-// @f4 0x142974c80
-// NiString::operator+=   nistring.cpp:1152
-namespace f4m_142974c90 {
-void NiString_Concatenate(void* apThis);
-
-void* NiString_op_add_4(void* apThis)
-{
-	NiString_Concatenate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142974c90
-
-// @f4 0x142974ca0
-// NiString::operator+=   nistring.cpp:1158
-namespace f4m_142974cb0 {
-void* BSFixedString_QString(void*);
-void NiString_Concatenate(void*, void*);
-
-void* NiString_op_add_5(void* object, void* object2)
-{
-    NiString_Concatenate(object, BSFixedString_QString(object2));
-    return object;
-}
-}   // namespace f4m_142974cb0
 
 // @f4 0x142974cd0
 // operator+   nistring.cpp:1328
@@ -2649,24 +2540,6 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t arg1)
     return callResult1 + 0x18;
 }
 }   // namespace f4m_142975070
-
-// @f4 0x1429750d0
-// NiString::Deallocate   nistring.cpp:80
-namespace f4m_1429750e0 {
-struct Holder_1429750e0 {
-    char* data;
-};
-void NiFree_f(void* block);
-
-// Frees the held block (it starts 0x18 bytes before the data), if any, and clears the holder.
-void NiString_Deallocate(Holder_1429750e0* holder)
-{
-    if (holder->data) {
-        NiFree_f(holder->data - 0x18);
-        holder->data = 0;
-    }
-}
-}   // namespace f4m_1429750e0
 
 // @f4 0x142975120
 // NiString::DecRefCount   nistring.cpp:110

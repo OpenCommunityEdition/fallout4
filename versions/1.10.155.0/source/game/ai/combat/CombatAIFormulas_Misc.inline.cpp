@@ -3,6 +3,10 @@
 class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) CombatInventory;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventory.h"
+#include "game/ai/combat/combatmathutilities.h"
 

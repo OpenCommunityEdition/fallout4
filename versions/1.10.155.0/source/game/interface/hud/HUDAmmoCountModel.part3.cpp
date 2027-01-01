@@ -8,71 +8,6 @@
 #include <string.h>
 #include <atomic>
 
-// @f4 0x140a19b40
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a19b50 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a19b50
-
-// @f4 0x140a19b90
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a19ba0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140a19ba0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140a19ba0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140a19ba0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140a19ba0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140a19ba0** item)
-{
-    EntryManager140a19ba0* manager = DAT_1458cd0a0;
-    Entry140a19ba0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140a19ba0
-
 // @f4 0x140a19be0
 // HUDAmmoCountModel::UpdateHUDModel   hudammocountmodel.cpp:29
 namespace f4m_140a19bf0 {
@@ -84,36 +19,6 @@ void HUDAmmoCountModel_UpdateHUDModel(void)
     return;
 }
 }   // namespace f4m_140a19bf0
-
-// @f4 0x140a19ed0
-// <lambda_8b77dad9c99424cd88eada898c566afd>::operator()   aiprocess.h:1380
-namespace f4m_140a19ee0 {
-class VisitedItem;
-
-void BSTArray_Add(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_8b77dad9_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add(item);
-    return 1;
-}
-}   // namespace f4m_140a19ee0
-
-// @f4 0x140a19f00
-// <lambda_ad5103b6dfaf8fb351d42e7c59494353>::operator()   aiprocess.h:1395
-namespace f4m_140a19f10 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_ad5103b6_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add_2(item);
-    return 1;
-}
-}   // namespace f4m_140a19f10
 
 // @f4 0x140a19fd0
 // <lambda_5630a0e003a115f3593b5e2c05ec8a33>::operator()   hudammocountmodel.cpp:105
@@ -264,38 +169,6 @@ BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedIte
 }
 }   // namespace f4m_140a19fe0
 
-// @f4 0x140a1a0d0
-// <lambda_261d0ee4d0c555bd67f1793c71046782>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a1a0e0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_261d0ee4_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a1a0e0
-
 // @f4 0x140a1a150
 // <lambda_3256bca79cc8f415a13f4565d468d5c8>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140a1a160 {
@@ -328,62 +201,6 @@ bool lambda_3256bca7_op_call(const RegistryKey* key, RegistryItem* const& item)
 }
 }   // namespace f4m_140a1a160
 
-// @f4 0x140a1a1e0
-// <lambda_0e1b2de953f7323e08fd33cc71203346>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a1a1f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1b2de9_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a1a1f0
-
-// @f4 0x140a1a230
-// <lambda_0e1b2de953f7323e08fd33cc71203346>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140a1a240 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e1b2de9(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140a1a240
-
 // @f4 0x140a1a2b0
 // <lambda_c2ccc60a177dd36dff61c6e54d3eba03>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140a1a2c0 {
@@ -410,50 +227,6 @@ bool lambda_c2ccc60a(void* object) {
     return true;
 }
 }   // namespace f4m_140a1a2e0
-
-// @f4 0x140a1a340
-// <lambda_9a39de8e66b4e854eec151cc5a35d8f6>::operator()   aiprocess.h:1441
-namespace f4m_140a1a350 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_9a39de8e_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140a1a350
-
-// @f4 0x140a1a380
-// <lambda_3ea96881f1ec7977c2a1a1a8856937aa>::operator()   aiprocess.h:1453
-namespace f4m_140a1a390 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
-// asks for the next.
-uint32_t lambda_3ea96881_op_call(VisitedItem* const* const& holder)
-{
-    BSTArray_Add_2(*holder);
-    return 1;
-}
-}   // namespace f4m_140a1a390
 
 // @f4 0x140a1a3b0
 // <lambda_b44a3bb17fd51019e1c77fa998c60040>::operator()   aiprocess.h:1453
@@ -566,34 +339,6 @@ BSContainer::ForEachResult lambda_a69386e269afbc3f7e6d92f89a32be26::operator()(c
     return BSContainer::kContinue;
 }
 }   // namespace f4m_140a1a440
-
-// @f4 0x140a1a4b0
-// <lambda_e7c9e8fe6e1c9b740b261d51f5195bb7>::operator()   aiprocess.h:1441
-namespace f4m_140a1a4c0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_e7c9e8fe_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140a1a4c0
 
 // @f4 0x140a1a510
 // <lambda_2c0bdafe68678cb3d8bdd5788888d4ce>::operator()   aiprocess.h:1441
@@ -1077,18 +822,6 @@ int AIProcess_ForEachEquippedWeapon(Rel140a1a970* self, void* p2)
     return res;
 }
 }   // namespace f4m_140a1a970
-
-// @f4 0x142a786c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a786d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a786d0
 
 // @f4 0x142a786d0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

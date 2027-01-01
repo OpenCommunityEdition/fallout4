@@ -1,7 +1,6 @@
 {
 "2": {
 "??0BSSteamSystemUtility@f4m_1414816b0@@QEAA@XZ": "??0BSSteamSystemUtility@@QEAA@XZ",
-"??_7?$CCallback@VBSSteamSystemUtility@f4m_141481db0@@UGameOverlayActivated_t@2@$0A@@f4m_141481db0@@6B@": "??_7?$CCallback@VBSSteamSystemUtility@@UGameOverlayActivated_t@@$0A@@@6B@",
 "?BSGameDataSystemUtility_GetDLCMasterFile@f4m_141481cb0@@YAPEBDI@Z": "?GetDLCMasterFile@BSGameDataSystemUtility@@SAPEBDI@Z",
 "?BSSteamSystemUtility_DoAuthenticateUser@BSSteamSystemUtility@f4m_141481900@@QEAAXXZ": "?DoAuthenticateUser@BSSteamSystemUtility@@EEAAXXZ",
 "?BSSteamSystemUtility_DoDestroy@f4m_1414818d0@@YAXPEAVBSSteamSystemUtility@1@@Z": "?DoDestroy@BSSteamSystemUtility@@EEAAXXZ",
@@ -18,9 +17,6 @@
 "?BSSystemUtility_DoDisplaySelectUserDialogAsync@f4m_141481eb0@@YAXPEAUOnceView_141481eb0@1@P6AX_N@Z@Z": "?DoDisplaySelectUserDialogAsync@BSSystemUtility@@EEAAXP6AX_N@Z@Z",
 "?BSSystemUtility_DoGetUserName@f4m_141481ef0@@YAXPEAXPEA_N0@Z": "?DoGetUserName@BSSystemUtility@@EEBAXPEAD_K@Z",
 "?BSsprintf@f4m_141481cb0@@YAHPEADIPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?CCallResult_Set@f4m_141482010@@YAXPEAUObject@1@PEAX11@Z": "?Set@?$CCallResult@VBSSteamSystemUtility@@UEncryptedAppTicketResponse_t@@@@QEAAX_KPEAVBSSteamSystemUtility@@P82@EAAXPEAUEncryptedAppTicketResponse_t@@_N@Z@Z",
-"?CCallback_Register_2@f4m_141481fb0@@YAXPEAUCallbackNode@1@PEAX1@Z": "?Register@?$CCallback@VBSSteamSystemUtility@@UGameOverlayActivated_t@@$0A@@@QEAAXPEAVBSSteamSystemUtility@@P82@EAAXPEAUGameOverlayActivated_t@@@Z@Z",
-"?CCallback_ctor_2@f4m_141481db0@@YAPEAV?$CCallback@VBSSteamSystemUtility@f4m_141481db0@@UGameOverlayActivated_t@2@$0A@@1@PEAV21@PEAVBSSteamSystemUtility@1@P831@EAAXPEAUGameOverlayActivated_t@1@@Z@Z": "??0?$CCallback@VBSSteamSystemUtility@@UGameOverlayActivated_t@@$0A@@@QEAA@PEAVBSSteamSystemUtility@@P81@EAAXPEAUGameOverlayActivated_t@@@Z@Z",
 "?DAT_1438cc980@f4m_141481e20@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141481e20@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145adf980@f4m_1414817f0@@3PAEA": "?_UserAuthID@?A0x92622953@@3PADA",

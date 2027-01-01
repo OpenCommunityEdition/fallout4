@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #endif
 

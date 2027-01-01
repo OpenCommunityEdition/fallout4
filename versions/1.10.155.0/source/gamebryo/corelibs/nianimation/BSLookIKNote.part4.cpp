@@ -64,30 +64,6 @@ void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
 }
 }   // namespace f4m_141c48c00
 
-// @f4 0x141c48c60
-// BSLookIKNote::LinkObject   bslookiknote.cpp:99
-namespace f4m_141c48c70 {
-void BSAnimNote_LinkObject();
-
-void BSLookIKNote_LinkObject(void)
-{
-    BSAnimNote_LinkObject();
-    return;
-}
-}   // namespace f4m_141c48c70
-
-// @f4 0x141c48c70
-// BSLookIKNote::RegisterStreamables   bslookiknote.cpp:111
-namespace f4m_141c48c80 {
-unsigned char BSAnimNote_RegisterStreamables();
-
-bool BSLookIKNote_RegisterStreamables()
-{
-    unsigned char result = BSAnimNote_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c48c80
-
 // @f4 0x141c48c90
 // BSLookIKNote::SaveBinary   bslookiknote.cpp:125
 namespace f4m_141c48ca0 {
@@ -302,44 +278,6 @@ Object* BSLookIKNote_ctor(Object* apThis, float afArg1, float afArg2, unsigned i
 }
 }   // namespace f4m_141c48f10
 
-// @f4 0x141c48f70
-// BSLookIKNote::BSLookIKNote   bslookiknote.cpp:41
-namespace f4m_141c48f80 {
-// The engine object base: a vftable pointer, a reference count, then padding.
-// Its constructor is external; the decorated name binds to the game's base ctor.
-class NiObject {
-public:
-    virtual void LinkObject(void* stream);
-    virtual bool IsEqual(const NiObject* other);
-
-protected:
-    NiObject();
-
-    unsigned int m_uiRefCount;
-};
-
-// src: RTTI (vftable ??_7BSLookIKNote@@6B@ and the constructor's own decorated name).
-// A look-at animation note; the enum selects the note type, the float its duration.
-class BSLookIKNote : public NiObject {
-public:
-    BSLookIKNote(float duration);
-
-    virtual bool ParseTextKey(const void* textKey);
-    virtual void LinkObject(void* stream);
-    virtual bool IsEqual(const NiObject* other);
-
-    unsigned int m_noteType;
-    float m_duration;
-    unsigned int m_targetIndex;
-    unsigned int m_flags;
-};
-
-BSLookIKNote::BSLookIKNote(float duration)
-    : m_noteType(2), m_duration(duration), m_targetIndex(0), m_flags(0)
-{
-}
-}   // namespace f4m_141c48f80
-
 // @f4 0x141c48fc0
 // BSLookIKNote::BSLookIKNote   bslookiknote.cpp:46
 namespace f4m_141c48fd0 {
@@ -381,43 +319,6 @@ BSLookIKNote::BSLookIKNote() : BSAnimNote(ANT_LOOKIK), fGain(0.0f), eState(LOOKI
 {
 }
 }   // namespace f4m_141c48fd0
-
-// @f4 0x141c49140
-// CreateNS_BSLookIKNote::Create   bslookiknote.cpp:51
-namespace f4m_141c49150 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSLookIKNote_CreateObject();
-
-void CreateNS_BSLookIKNote_Create(void)
-{
-    BSLookIKNote_CreateObject();
-    return;
-}
-}   // namespace f4m_141c49150
-
-// @f4 0x141c49210
-// BSLookIKNote::`scalar deleting destructor'
-namespace f4m_141c49220 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSAnimNote_dtor(void*, int);
-
-void* BSLookIKNote_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSAnimNote_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c49220
 
 // @f4 0x142af1da0
 // `dynamic initializer for 'BSLookIKNote::ms_RTTI''   bslookiknote.cpp:29

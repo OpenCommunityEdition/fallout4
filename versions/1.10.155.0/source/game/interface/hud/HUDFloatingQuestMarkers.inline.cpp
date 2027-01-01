@@ -3,7 +3,10 @@
 #include <memory>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudfloatingquestmarkers.h"
 #include "game/interface/hud/hudmarkerdata.h"
 

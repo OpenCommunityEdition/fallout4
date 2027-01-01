@@ -6,8 +6,13 @@ class __declspec(dllexport) MenuTopicManager;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/dialogue/menutopic.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgssceneactiondialogue.h"
 
 template bool TESFile::GetChunkDataStruct<FOVDATA>(FOVDATA &);

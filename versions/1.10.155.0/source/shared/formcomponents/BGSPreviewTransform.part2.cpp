@@ -6,43 +6,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x1400549e0
-// BGSPreviewTransform::BGSPreviewTransform   bgspreviewtransform.cpp:35
-namespace f4m_1400549e0 {
-class BGSPreviewTransform;
-
-class BGSPreviewTransform {
-public:
-    BGSPreviewTransform();
-    virtual ~BGSPreviewTransform();
-    void* transformData;
-};
-
-// src: RTTI for BGSPreviewTransform; initializes the component state.
-BGSPreviewTransform::BGSPreviewTransform()
-{
-    transformData = 0;
-}
-}   // namespace f4m_1400549e0
-
-// @f4 0x140054a00
-// BGSPreviewTransform::InitializeDataComponent   bgspreviewtransform.cpp:42
-namespace f4m_140054a00 {
-void BGSPreviewTransform_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140054a00
-
-// @f4 0x140054a10
-// BGSPreviewTransform::ClearDataComponent   bgspreviewtransform.cpp:50
-namespace f4m_140054a10 {
-// Does nothing (an empty override or callback).
-void BGSPreviewTransform_ClearDataComponent()
-{
-}
-}   // namespace f4m_140054a10
-
 // @f4 0x140054a20
 // BGSPreviewTransform::Load   bgspreviewtransform.cpp:70
 namespace f4m_140054a20 {
@@ -112,70 +75,6 @@ void PreviewTransform::BGSPreviewTransform_CopyComponent(const FormComponent* so
     }
 }
 }   // namespace f4m_140054ae0
-
-// @f4 0x140054b40
-// BGSPreviewTransform::GetPreviewTransform   bgspreviewtransform.cpp:112
-namespace f4m_140054b40 {
-extern "C" extern void* DAT_1458cf0b0;
-
-struct VT { char pad[0x228]; void* (*fn)(void* self); };
-struct Obj { VT* vt; };
-
-void* BGSPreviewTransform_GetPreviewTransform(Obj* self)
-{
-    if (self) {
-        void* r = self->vt->fn(self);
-        if (r) {
-            void* p = *(void**)((char*)r + 8);
-            if (p)
-                return p;
-        }
-    }
-    return DAT_1458cf0b0;
-}
-}   // namespace f4m_140054b40
-
-// @f4 0x140054b80
-// BGSPreviewTransform::ApplyPreviewTransform   bgspreviewtransform.cpp:133
-namespace f4m_140054b80 {
-struct Listener;
-struct Event;
-struct EventSource;
-
-typedef EventSource* (*GetEventSource)(void* owner);
-
-struct EventOwner
-{
-    const GetEventSource* vtable;
-};
-
-struct EventSource
-{
-    void* vtable;
-    Listener* listener;
-};
-
-extern Listener* DAT_1458cf0b0;
-
-void BGSTransform_ApplyTo3D(Listener* listener, Event* event);
-
-void BGSPreviewTransform_ApplyPreviewTransform(EventOwner* owner, Event* event)
-{
-    if (owner && event)
-    {
-        EventSource* source = owner->vtable[69](owner);
-        Listener* listener = source ? source->listener : 0;
-        if (!listener)
-        {
-            listener = DAT_1458cf0b0;
-        }
-        if (listener)
-        {
-            BGSTransform_ApplyTo3D(listener, event);
-        }
-    }
-}
-}   // namespace f4m_140054b80
 
 // @f4 0x1429a29f0
 // `dynamic initializer for 'DefaultPreviewTransform''   bgspreviewtransform.cpp:28

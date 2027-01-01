@@ -11,58 +11,6 @@
 #include <atomic>
 #include <windows.h>
 
-// @f4 0x140f1ebc0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f1ebd0 {
-struct FUN_140f1ebd0_Target;
-
-struct FUN_140f1ebd0_Registry {
-    uint8_t base[0x200];
-    uint8_t table[1];
-};
-
-void BSResource_Streamer_RescheduleEntry(void* table, FUN_140f1ebd0_Target* target, uint32_t id);
-
-extern FUN_140f1ebd0_Registry* DAT_1458cd0a0;
-
-// Registers the target under the given id when one is supplied; always reports false.
-bool lambda_3917b636_op_call(const uint32_t* id, FUN_140f1ebd0_Target** target)
-{
-    if (*target) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, *target, *id);
-    }
-    return false;
-}
-}   // namespace f4m_140f1ebd0
-
-// @f4 0x140f1ec10
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f1ec20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f1ec20
-
 // @f4 0x140f1ed20
 // ActorMover::ActorMover   actormover.cpp:80
 namespace f4m_140f1ed30 {
@@ -1503,31 +1451,6 @@ void ActorMover_BuildRequest_2(unsigned __int64 auiArg0, unsigned __int64 auiArg
 }
 }   // namespace f4m_140f21920
 
-// @f4 0x140f22c60
-// <lambda_f44117b8b2a3616d8b04b29714e68a7d>::operator()   aiprocess.h:1380
-namespace f4m_140f22c70 {
-void BSTArray_Add(void *object);
-
-int lambda_f44117b8_op_call(void *object) {
-  BSTArray_Add(*reinterpret_cast<void **>(object));
-  return 1;
-}
-}   // namespace f4m_140f22c70
-
-// @f4 0x140f22c90
-// <lambda_406d4f93741f09f59de74a1e0c6f3840>::operator()   aiprocess.h:1395
-namespace f4m_140f22ca0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_406d4f93_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140f22ca0
-
 // @f4 0x140f22cc0
 // <lambda_d42345d7a2560e1ac9b7fa1f3e973b8f>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f22cd0 {
@@ -1679,75 +1602,6 @@ bool lambda_d7ad0377(ManagedObject* const& object)
 }
 }   // namespace f4m_140f22ea0
 
-// @f4 0x140f22f30
-// <lambda_a9ee9c3b6211d81163bec56205c93682>::operator()   aiprocess.h:1441
-namespace f4m_140f22f40 {
-struct EntryFilter140f22f40 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_a9ee9c3b_op_call(const EntryFilter140f22f40* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140f22f40
-
-// @f4 0x140f22f70
-// <lambda_c46ea8251b4eda552ce3e890e840ca8e>::operator()   aiprocess.h:1453
-namespace f4m_140f22f80 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_c46ea825_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140f22f80
-
-// @f4 0x140f22fb0
-// <lambda_d5ae83816531bd440b66a94e03479342>::operator()   aiprocess.h:1441
-namespace f4m_140f22fc0 {
-struct Form_140f22fc0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140f22fc0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140f22fc0** form);
-
-struct Functor_140f22fc0
-{
-    const uint8_t* formType;
-    Collector_140f22fc0** collector;
-
-    uint32_t operator()(Form_140f22fc0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_d5ae8381_op_call(Functor_140f22fc0* self, Form_140f22fc0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140f22fc0
-
 // @f4 0x140f23ca0
 // ActorMover::`scalar deleting destructor'
 namespace f4m_140f23cb0 {
@@ -1897,30 +1751,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142aae020
-
-// @f4 0x142aae020
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aae030 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aae030
-
-// @f4 0x142aae030
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aae040 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aae040
 
 // @f4 0x142aae040
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -2122,26 +1952,6 @@ void DestroyNiPtrArray_142be4d60() {
     }
 }
 }   // namespace f4m_142be4d60
-
-// @f4 0x142be4db0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be4dc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be4dc0
-
-// @f4 0x142be4dc0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be4dd0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be4dd0
 
 // @f4 0x142be4dd0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

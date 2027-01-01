@@ -6,6 +6,8 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"

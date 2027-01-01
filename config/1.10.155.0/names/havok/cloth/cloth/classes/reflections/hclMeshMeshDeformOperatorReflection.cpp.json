@@ -25,7 +25,6 @@
 "?DAT_146571fe8@f4m_142b0cc70@@3P6AXXZEA": "?hclMeshMeshDeformOperatorTypeInfo@@3VhkTypeInfo@@B+0x18",
 "?DAT_146571ff0@f4m_142b0cc70@@3PEAXEA": "?hclMeshMeshDeformOperatorTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_146571ff8@f4m_142b0cc70@@3_KA": "?hclMeshMeshDeformOperatorTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?DeletehclMeshMeshDeformOperator@f4m_141dfc9b0@@YAPEAXPEAXI@Z": "??_EhclMeshMeshDeformOperator@@UEAAPEAXI@Z",
 "?cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair_f@f4m_141dfc6e0@@YAXXZ": "cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair",
 "?cleanupLoadedObjecthclMeshMeshDeformOperator_f@f4m_141dfc730@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthclMeshMeshDeformOperator",
 "?cleanupLoadedObjecthclMeshMeshDeformOperator_f@f4m_142b0cc70@@YAXXZ": "cleanupLoadedObjecthclMeshMeshDeformOperator",
@@ -40,26 +39,15 @@
 "?hclMeshMeshDeformOperatorTypeInfo_f@f4m_142b0cc70@@3PEBXEB": "?hclMeshMeshDeformOperatorTypeInfo@@3VhkTypeInfo@@B",
 "?hclMeshMeshDeformOperator_Default@f4m_142b0cb70@@3PAEA": "hclMeshMeshDeformOperator_Default",
 "?hclMeshMeshDeformOperator_TriangleVertexPairClass_Members@f4m_142b0cc00@@3PAEA": "hclMeshMeshDeformOperator_TriangleVertexPairClass_Members",
-"?hclMeshMeshDeformOperator_dtor@f4m_141dfc9b0@@YAXPEAX@Z": "??1hclMeshMeshDeformOperator@@UEAA@XZ",
 "?hclOperatorClass@f4m_142b0cb70@@3PAEA": "?hclOperatorClass@@3VhkClass@@B",
 "?hkClass_ctor@f4m_142b0cb70@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b0cc00@@YAXPEAUhkClassRecord@1@PEBDPEBU21@HPEBXH3H3H33IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141dfc860@@3UhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dfc9b0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@NameString_141dfc7b0@f4m_141dfc7b0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_dtor@f4m_141dfc860@@YAXPEAUhkStringPtr@1@@Z": "??1hkStringPtr@@QEAA@XZ",
 "?init_hclMeshMeshDeformOperatorClass@f4m_142b0cb70@@YAXXZ": "`dynamic initializer for 'hclMeshMeshDeformOperatorClass''",
 "?init_hclMeshMeshDeformOperatorClass_Members@f4m_142b0cbf0@@YAXXZ": "`dynamic initializer for 'hclMeshMeshDeformOperatorClass_Members''",
 "?init_hclMeshMeshDeformOperatorTriangleVertexPairClass@f4m_142b0cc00@@YAXXZ": "`dynamic initializer for 'hclMeshMeshDeformOperatorTriangleVertexPairClass''",
 "?init_hclMeshMeshDeformOperatorTypeInfo@f4m_142b0cc70@@YAXXZ": "`dynamic initializer for 'hclMeshMeshDeformOperatorTypeInfo''"
-},
-"4": {
-"?hclMeshMeshDeformOperator_op_delete@f4m_141dfc960@@YAXPEAX_K@Z": "??3hclMeshMeshDeformOperator@@SAXPEAX_K@Z",
-"?hkArrayBase_clearAndDeallocate@f4m_141dfca10@@YAXPEAUHavokBuffer@1@PEAUHavokAllocator@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@UTriangleVertexPair@hclMeshMeshDeformOperator@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkArray_clearAndDeallocate@f4m_141dfca70@@YAXPEAUPhysicsBuffer@1@@Z": "?clearAndDeallocate@?$hkArray@UTriangleVertexPair@hclMeshMeshDeformOperator@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArray_dtor@Array_141dfc7f0@f4m_141dfc7f0@@QEAAXXZ": "??1?$hkArray@UTriangleVertexPair@hclMeshMeshDeformOperator@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dfc7f0@@3UContainerAllocator_141dfc7f0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dfca70@@3UPhysicsAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dfc960@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141dfc960@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

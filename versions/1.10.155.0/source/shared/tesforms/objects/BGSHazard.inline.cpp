@@ -3,11 +3,17 @@
 struct __declspec(dllexport) BGSHazardData;
 class __declspec(dllexport) BGSHazard;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgshazard.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template bool TESFile::GetChunkDataStructStream<BGSHazardData>(BGSHazardData &);
 template ConcreteFormFactory<BGSHazard, 52>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();

@@ -5,6 +5,8 @@ class __declspec(dllexport) Main;
 #endif
 
 #ifdef BETAVERSION
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/misc/main.h"
 #endif
 

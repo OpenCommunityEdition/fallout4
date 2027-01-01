@@ -6,7 +6,11 @@ class __declspec(dllexport) BGSProcedureBase;
 class __declspec(dllexport) BGSProcedureFollowTo;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsprocedurefollow.h"

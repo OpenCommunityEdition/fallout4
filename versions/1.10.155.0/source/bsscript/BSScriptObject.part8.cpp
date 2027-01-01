@@ -1490,35 +1490,6 @@ void ThreadScrapFunction_c4dfd8b8_ResetAlloc_1426ee200(ScriptArrayCallbackFuncti
 }
 }   // namespace f4m_1426ee200
 
-// @f4 0x1426ee460
-// BSTThreadScrapFunction<bool __cdecl(BSScript::Object const &)>::~BSTThreadScrapFunction<bool __cdecl(BSScript::Object const &)>   bstscrapfunction.h:95
-namespace f4m_1426ee470 {
-struct F4Child {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Detach(bool notOwner);
-};
-
-struct F4Owner {
-    uint8_t pad00[0x18];
-    F4Child* child;         // +0x18
-};
-
-void BSTThreadScrapFunction_dtor(F4Owner* self)
-{
-    if (self->child != nullptr) {
-        self->child->Detach(self->child != reinterpret_cast<F4Child*>(self));
-        self->child = nullptr;
-    }
-    if (self->child != nullptr) {
-        self->child->Detach(self->child != reinterpret_cast<F4Child*>(self));
-        self->child = nullptr;
-    }
-}
-}   // namespace f4m_1426ee470
-
 // @f4 0x1426ee610
 // std::_Func_impl<std::_Callable_obj<<lambda_aa508c0490b5d03f84e8df305b079f1d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScript::Object const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
 namespace f4m_1426ee620 {

@@ -21,12 +21,5 @@
 "?hkcdDynamicTree_BalanceMetric_staticClass@f4m_141a975d0@@YAPEAXXZ": "?staticClass@BalanceMetric@hkcdDynamicTree@@SAAEBVhkClass@@XZ",
 "?hkcdDynamicTree_CentroidMetric_staticClass@f4m_141a975c0@@YAPEAXXZ": "?staticClass@CentroidMetric@hkcdDynamicTree@@SAAEBVhkClass@@XZ",
 "?init_hkcdDynamicTreeBalanceMetricClass@f4m_142ae9830@@YAXXZ": "`dynamic initializer for 'hkcdDynamicTreeBalanceMetricClass''"
-},
-"3": {
-"??0hkcdDynamicTree_BalanceMetric_ctor@f4m_141a97650@@QEAA@XZ": "??0BalanceMetric@hkcdDynamicTree@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkcdDynamicTree_CentroidMetric_ctor@f4m_141a97660@@QEAA@XZ": "??0CentroidMetric@hkcdDynamicTree@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkcdDynamicTree_AnisotropicMetric_op_new@f4m_141a97670@@YAPEAX_KPEAX@Z": "??2AnisotropicMetric@hkcdDynamicTree@@SAPEAX_KPEAX@Z",
-"?hkcdDynamicTree_BalanceMetric_op_new@f4m_141a97680@@YAPEAX_KPEAX@Z": "??2BalanceMetric@hkcdDynamicTree@@SAPEAX_KPEAX@Z",
-"?hkcdDynamicTree_CentroidMetric_op_new@f4m_141a97690@@YAPEAX_KPEAX@Z": "??2CentroidMetric@hkcdDynamicTree@@SAPEAX_KPEAX@Z"
 }
 }

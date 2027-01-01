@@ -1,74 +1,32 @@
+// @f4 0x1406fc1f0
+// BSTPriorityQueue<BSTTuple<unsigned int,float>,TupleUtils::SecondObjectGreaterThanOperator<unsigned int,float>,BSTDefaultBinaryHeap>::BSTPriorityQueue<BSTTuple<unsigned int,float>,TupleUtils::SecondObj   bstpriorityqueue.h:91
 #include "f4_common.h"
-#include "TESForm.h"
-#include <intrin.h>
-#include "NiRefObject.h"
-#include "NiPoint3.h"
-#include "BSSpinLock.h"
 #include "BSTArray.h"
-#include <string.h>
-#include "BSPathingLocation.h"
-#include <new>
-#include <xmmintrin.h>
-#include "MemoryManager.h"
-#include "Setting.h"
+struct BSTArrayBase;
 
-// @f4 0x1406fcef0
-// BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::Create   bstcreatefactory.h:110
-namespace f4m_1406fcf00 {
-extern int32_t DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray_1406fcf00
+// One element of the pointer array: a single word.  src: reasoned name
+struct PointerEntry_1406fc200
 {
-    UnkArray_1406fcf00()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+    void* value;
 };
 
-struct UnkList_1406fcf00
+// BSTArray<PointerEntry_1406fc200, BSTArrayHeapAllocator>
+struct PointerEntryArray_1406fc200 : BSTArrayHeapAllocator
 {
-    UnkList_1406fcf00() { unk18 = false; }
-
-    UnkArray_1406fcf00 unk00;
-    bool unk18;
+    BSTArrayBase count;
 };
 
-class BGSProcedureBase
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase*);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
+                   uint32_t capacity, uint32_t elementSize);
+
+// Builds an empty array of pointers with room for capacity elements.
+PointerEntryArray_1406fc200* BSTPriorityQueue_ctor(PointerEntryArray_1406fc200* array, uint32_t capacity)
 {
-public:
-    void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : unk28(0), unk30(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList_1406fcf00 unk08;
-    uint32_t unk28;
-    uint64_t unk30;
-};
-
-class BGSProcedureSandbox : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureSandbox();
-};
-
-BGSProcedureBase* BSTDerivedCreator_Create()
-{
-    return new BGSProcedureSandbox();
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor(&array->count);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
+    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry_1406fc200));
+    return array;
 }
-}   // namespace f4m_1406fcf00

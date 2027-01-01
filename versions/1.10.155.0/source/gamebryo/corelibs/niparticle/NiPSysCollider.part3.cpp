@@ -184,41 +184,6 @@ uint64_t NiPSysCollider_LinkObject(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c80d90
 
-// @f4 0x141c80df0
-// NiPSysCollider::RegisterStreamables   nipsyscollider.cpp:174
-namespace f4m_141c80e00 {
-extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
-
-struct FUN_141c80e00_Sub {
-    void* vtable;
-};
-
-struct FUN_141c80e00_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    FUN_141c80e00_Sub* unk38;
-};
-
-extern "C" bool NiPSysCollider_RegisterStreamables(FUN_141c80e00_Struct* self, void* arg)
-{
-    if (!NiObject_RegisterStreamables(self, arg)) {
-        return false;
-    }
-    FUN_141c80e00_Sub* sub = self->unk38;
-    if (sub != nullptr) {
-        typedef void (*VFunc)(FUN_141c80e00_Sub*, void*);
-        VFunc func = *reinterpret_cast<VFunc*>(reinterpret_cast<uint8_t*>(sub->vtable) + 0xE8);
-        func(sub, arg);
-    }
-    return true;
-}
-}   // namespace f4m_141c80e00
-
 // @f4 0x141c80e40
 // NiPSysCollider::SaveBinary   nipsyscollider.cpp:189
 namespace f4m_141c80e50 {

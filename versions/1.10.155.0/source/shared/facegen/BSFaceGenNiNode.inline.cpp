@@ -4,10 +4,14 @@ class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) BSFaceGenManager;
 
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegenanimationdata.h"

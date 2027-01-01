@@ -201,32 +201,6 @@ void NiPSysEmitterCtlr::NiPSysEmitterCtlr_SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_141c5d350
 
-// @f4 0x141c5d380
-// NiPSysEmitterCtlr::IsEqual   nipsysemitterctlr.cpp:991
-namespace f4m_141c5d390 {
-// NiPSysEmitterCtlr::IsEqual (vtable slot 31): equal when the base
-// modifier-controller data matches and both visibility interpolators are
-// equal (or both missing).
-struct NiPSysEmitterCtlr
-{
-	char pad00[0x60];
-	NiObject* visibilityInterp;  // +0x60
-};
-
-bool NiPSysModifierCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* other);
-
-bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* other)
-{
-	if (!NiPSysModifierCtlr_IsEqual(self, other))
-		return false;
-	if (!other->visibilityInterp && self->visibilityInterp || other->visibilityInterp && !self->visibilityInterp)
-		return false;
-	if (other->visibilityInterp && !other->visibilityInterp->IsEqual(self->visibilityInterp))
-		return false;
-	return true;
-}
-}   // namespace f4m_141c5d390
-
 // @f4 0x141c5d3f0
 // NiPSysEmitterCtlr::CreateObject   nipsysemitterctlr.cpp:911
 namespace f4m_141c5d400 {
@@ -489,17 +463,6 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 }
 }   // namespace f4m_141c5df00
 
-// @f4 0x141c5df70
-// NiPSysEmitterCtlr::GetInterpolatorCount   nipsysemitterctlr.cpp:760
-namespace f4m_141c5df80 {
-class NiPSysEmitterCtlr;
-
-unsigned int NiPSysEmitterCtlr_GetInterpolatorCount(const NiPSysEmitterCtlr*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_141c5df80
-
 // @f4 0x141c5df80
 // NiPSysEmitterCtlr::GetInterpolatorID   nipsysemitterctlr.cpp:765
 namespace f4m_141c5df90 {
@@ -650,16 +613,6 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	return 0;
 }
 }   // namespace f4m_141c5e0a0
-
-// @f4 0x141c5e140
-// NiPSysEmitterCtlr::SynchronizePoseInterpolator   nipsysemitterctlr.cpp:843
-namespace f4m_141c5e150 {
-class NiPSysEmitterCtlr;
-
-void NiPSysEmitterCtlr_SynchronizePoseInterpolator(NiPSysEmitterCtlr*)
-{
-}
-}   // namespace f4m_141c5e150
 
 // @f4 0x141c5e150
 // NiPSysEmitterCtlr::CreateBlendInterpolator   nipsysemitterctlr.cpp:851
@@ -1068,28 +1021,6 @@ bool NiPSysEmitterCtlr::TargetIsRequiredType() const
     return pkModifier->IsKindOf(&NiPSysEmitter_ms_RTTI);
 }
 }   // namespace f4m_141c5e420
-
-// @f4 0x141c5e790
-// NiPSysEmitterCtlr::SetTargetData   nipsysemitterctlr.cpp:867
-namespace f4m_141c5e7a0 {
-class NiPSysEmitterCtlr;
-
-void NiPSysEmitterCtlr_SetTargetData(NiPSysEmitterCtlr*)
-{
-}
-}   // namespace f4m_141c5e7a0
-
-// @f4 0x141c5e7a0
-// CreateNS_NiPSysEmitterCtlr::Create   nipsysemitterctlr.cpp:911
-namespace f4m_141c5e7b0 {
-void NiPSysEmitterCtlr_CreateObject();
-
-void CreateNS_NiPSysEmitterCtlr_Create(void)
-{
-    NiPSysEmitterCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c5e7b0
 
 // @f4 0x141c5e840
 // NiPSysEmitterCtlr::`scalar deleting destructor'

@@ -7,6 +7,7 @@ struct __declspec(dllexport) FffTriStatMorphS;
 struct __declspec(dllexport) FffTriMorphS;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "facegen/trifileio.hpp"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "shared/facegen/bsfacegenmorphdata.h"

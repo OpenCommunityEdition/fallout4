@@ -46,30 +46,6 @@ void Record::NiBSplineBasisData_LoadBinary(File* file)
 }
 }   // namespace f4m_141c34d30
 
-// @f4 0x141c34d70
-// NiBSplineBasisData::LinkObject   nibsplinebasisdata.cpp:70
-namespace f4m_141c34d80 {
-void NiObject_LinkObject();
-
-void NiBSplineBasisData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c34d80
-
-// @f4 0x141c34d80
-// NiBSplineBasisData::RegisterStreamables   nibsplinebasisdata.cpp:75
-namespace f4m_141c34d90 {
-void NiObject_RegisterStreamables();
-
-void NiBSplineBasisData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c34d90
-
 // @f4 0x141c34d90
 // NiBSplineBasisData::SaveBinary   nibsplinebasisdata.cpp:80
 namespace f4m_141c34da0 {
@@ -370,29 +346,6 @@ Object* NiBSplineBasisData_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c35070
-
-// @f4 0x141c35100
-// NiBSplineBasisData::GetDegree3Basis   nibsplinebasisdata.cpp:41
-namespace f4m_141c35110 {
-// lea rax, [rcx + 0x10]. // src: reasoned name
-
-void* NiBSplineBasisData_GetDegree3Basis(void* self)
-{
-    return (char*)self + 0x10;
-}
-}   // namespace f4m_141c35110
-
-// @f4 0x141c35110
-// CreateNS_NiBSplineBasisData::Create   nibsplinebasisdata.cpp:60
-namespace f4m_141c35120 {
-void NiBSplineBasisData_CreateObject();
-
-void CreateNS_NiBSplineBasisData_Create(void)
-{
-    NiBSplineBasisData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c35120
 
 // @f4 0x141c35120
 // NiBSplineBasis<float,3>::NiBSplineBasis<float,3>   nibsplinebasis.inl:29

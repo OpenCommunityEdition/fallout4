@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpMxJacobianSorter;
+struct __declspec(dllexport) hknpAddContactConstraintRangeCommand;
 class __declspec(dllexport) hknpSingleThreadedSolverData;
 class __declspec(dllexport) hknpSolverData;
 
@@ -11,8 +12,13 @@ class __declspec(dllexport) hknpSolverData;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
@@ -25,6 +31,9 @@ template hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpSolverData::ThreadData>::hkArrayBase();
 template hkArrayBase<hknpCsAtomJacRange>::hkArrayBase();
 template hkArrayBase<hknpCsContactJacRange>::hkArrayBase();
+template hkEnum<hkpConstraintData::ConstraintType, unsigned char>::hkEnum();
+template hkFlags<hknpConstraint::FlagsEnum, unsigned char>::hkFlags();
+template hkRefPtr<hkpConstraintData>::hkRefPtr();
 template hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpSolverData::ThreadData>::~hkArrayBase();

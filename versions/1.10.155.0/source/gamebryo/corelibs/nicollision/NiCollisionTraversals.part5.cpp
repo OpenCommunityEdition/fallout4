@@ -24,24 +24,6 @@ void** NiCollisionTraversals_IFindIntersections_ctor(void** apThis)
 }
 }   // namespace f4m_141bdc230
 
-// @f4 0x141bdc240
-// NiCollisionTraversals::IFindIntersections::~IFindIntersections   nicollisiontraversals.cpp:106
-namespace f4m_141bdc250 {
-// The destructor of NiCollisionTraversals::IFindIntersections: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace NiCollisionTraversals {
-// src: RTTI
-class IFindIntersections {
-public:
-    virtual ~IFindIntersections();
-};
-}
-
-NiCollisionTraversals::IFindIntersections::~IFindIntersections()
-{
-}
-}   // namespace f4m_141bdc250
-
 // @f4 0x141bdc260
 // NiCollisionTraversals::InstallSpecializedIntersection   nicollisiontraversals.cpp:111
 namespace f4m_141bdc270 {
@@ -112,15 +94,6 @@ void RemoveRegisteredReference(void *const *reference) {
   }
 }
 }   // namespace f4m_141bdc2d0
-
-// @f4 0x141bdc320
-// NiCollisionTraversals::CreateCollisionData   nicollisiontraversals.cpp:172
-namespace f4m_141bdc330 {
-// Does nothing (an empty override or callback).
-void NiCollisionTraversals_CreateCollisionData()
-{
-}
-}   // namespace f4m_141bdc330
 
 // @f4 0x141bdc330
 // NiCollisionTraversals::CheckForCollisionData   nicollisiontraversals.cpp:137
@@ -2890,14 +2863,6 @@ void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, Arg1* apArg1, Arg2* apArg
 }
 }   // namespace f4m_141bde650
 
-// @f4 0x141bde6e0
-// NiCollisionTraversals::Test_TRIvsABV   nicollisiontraversals.cpp:1791
-namespace f4m_141bde6f0 {
-uint8_t NiCollisionUtils_TriToBndVolTestIntersect();
-
-int NiCollisionTraversals_Test_TRIvsABV() { return NiCollisionUtils_TriToBndVolTestIntersect(); }
-}   // namespace f4m_141bde6f0
-
 // @f4 0x141bde700
 // NiCollisionTraversals::Test_ABVvsABV   nicollisiontraversals.cpp:1798
 namespace f4m_141bde710 {
@@ -3443,43 +3408,6 @@ uint32_t CandidateSearch::InstalledIntersectionTests_FindApplicableTest_op_call(
     return 1;
 }
 }   // namespace f4m_141bdf0d0
-
-// @f4 0x141bdf1a0
-// NiCollisionTraversals::IFindIntersections::`scalar deleting destructor'
-namespace f4m_141bdf1b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
-// src: RTTI (.?AVIFindIntersections@NiCollisionTraversals@@)
-namespace NiCollisionTraversals {
-    class IFindIntersections : public BSIntrusiveRefCounted {
-    public:
-        virtual ~IFindIntersections() {}
-    };
-}
-
-// src: RTTI (slot 0 of NiCollisionTraversals::IFindIntersections's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object, unsigned int flags)
-{
-    object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bdf1b0
 
 // @f4 0x141bdf2d0
 // NiCollisionTraversals::`anonymous namespace'::InstalledIntersectionTests::AddIntersectionTest   nicollisiontraversals.cpp:78

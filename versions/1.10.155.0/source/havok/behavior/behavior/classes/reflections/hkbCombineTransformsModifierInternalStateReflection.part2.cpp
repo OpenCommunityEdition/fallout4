@@ -48,25 +48,6 @@ void* getVtablehkbCombineTransformsModifierInternalState_f()
 }
 }   // namespace f4m_141de0d80
 
-// @f4 0x141de0d80
-// hkbCombineTransformsModifierInternalState::hkbCombineTransformsModifierInternalState   hkbcombinetransformsmodifierinternalstate.h:29
-namespace f4m_141de0d90 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e4ba18[];
-
-Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e4ba18;
-    return apArg1;
-}
-}   // namespace f4m_141de0d90
-
 // @f4 0x142afa6a0
 // `dynamic initializer for 'hkbCombineTransformsModifierInternalStateClass''   hkbcombinetransformsmodifierinternalstatereflection.cpp:57
 namespace f4m_142afa6b0 {

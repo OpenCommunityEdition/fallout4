@@ -5,6 +5,9 @@
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudevents.h"
 

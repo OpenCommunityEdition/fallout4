@@ -1,14 +1,6 @@
 {
-"2": {
-"??1hkbEventRangeDataArray@f4m_141de2d10@@UEAA@XZ": "??1hkbEventRangeDataArray@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141de2d10@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de2d10@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "3": {
-"??$destruct@UhkbEventRangeData@f4m_141de2ae0@@@hkArrayUtil@f4m_141de2ae0@@SAXPEAUhkbEventRangeData@1@HU?$TraitBool@$0A@@hkTrait@1@@Z": "??$destruct@UhkbEventRangeData@@@hkArrayUtil@@SAXPEAUhkbEventRangeData@@HU?$TraitBool@$0A@@hkTrait@@@Z",
 "??0hkbEventsFromRangeModifier@f4m_141de2ac0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbEventsFromRangeModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??1?$hkArray@UElem_141de2bc0@f4m_141de2bc0@@VhkContainerHeapAllocator@2@@f4m_141de2bc0@@QEAA@XZ": "??1?$hkArray@UhkbEventRangeData@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"??1?$hkArray@UElem_141de3140@f4m_141de3140@@VhkContainerHeapAllocator@2@@f4m_141de3140@@QEAA@XZ": "?clearAndDeallocate@?$hkArray@UhkbEventRangeData@@UhkContainerHeapAllocator@@@@QEAAXXZ",
 "?DAT_142e50ab0@f4m_141de2a50@@3EA": "??_7hkbEventRangeDataArray@@6B@",
 "?DAT_142e50ab0@f4m_141de2a80@@3PAEA": "??_7hkbEventRangeDataArray@@6B@",
 "?DAT_1438576f0@f4m_142afbe80@@3_KA": "hkbEventRangeDataClass_Members+0x60",
@@ -17,12 +9,10 @@
 "?DAT_1465670a8@f4m_142afbf00@@3PEAXEA": "?hkbEventsFromRangeModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
 "?DAT_1465670b0@f4m_142afbf00@@3PEAXEA": "?hkbEventsFromRangeModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_1465670b8@f4m_142afbf00@@3_KA": "?hkbEventsFromRangeModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?_clearAndDeallocate@?$hkArrayBase@UhkbEventRangeData@f4m_141de2fb0@@@f4m_141de2fb0@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@UhkbEventRangeData@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?cleanupLoadedObjecthkbEventRangeDataArray_f@f4m_141de2a70@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbEventRangeDataArray",
 "?cleanupLoadedObjecthkbEventRangeDataArray_f@f4m_142afbdb0@@YAXPEAX@Z": "cleanupLoadedObjecthkbEventRangeDataArray",
 "?cleanupLoadedObjecthkbEventsFromRangeModifier_f@f4m_141de2ab0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbEventsFromRangeModifier",
 "?cleanupLoadedObjecthkbEventsFromRangeModifier_f@f4m_142afbf00@@YAXPEAX@Z": "cleanupLoadedObjecthkbEventsFromRangeModifier",
-"?clear@?$hkArrayBase@UhkbEventRangeData@f4m_141de3090@@@f4m_141de3090@@QEAAXXZ": "?clear@?$hkArrayBase@UhkbEventRangeData@@@@QEAAXXZ",
 "?finishLoadedObjecthkbEventRangeDataArray_f@f4m_141de2a50@@YAXPEAX@Z": "finishLoadedObjecthkbEventRangeDataArray",
 "?finishLoadedObjecthkbEventRangeDataArray_f@f4m_142afbdb0@@YAXPEAX@Z": "finishLoadedObjecthkbEventRangeDataArray",
 "?finishLoadedObjecthkbEventRangeData_f@f4m_141de29d0@@YAXXZ": "finishLoadedObjecthkbEventRangeData",
@@ -35,22 +25,15 @@
 "?hkClass_ctor@f4m_142afbd40@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142afbe10@@YAXPEAXPEBDHI_JH0I0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142afbe90@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de2bc0@@3VhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141de3140@@3VhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de2eb0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de2f50@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141de2f50@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142afbd40@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbEventRangeDataArrayClass_Members@f4m_142afbd40@@3PAEA": "hkbEventRangeDataArrayClass_Members",
 "?hkbEventRangeDataArrayClass_f@f4m_142afbd40@@3PAEA": "?hkbEventRangeDataArrayClass@@3VhkClass@@B",
 "?hkbEventRangeDataArrayTypeInfo_f@f4m_142afbdb0@@3UTypeInfo_142afbdb0@1@A": "?hkbEventRangeDataArrayTypeInfo@@3VhkTypeInfo@@B",
-"?hkbEventRangeDataArray_dtor@f4m_141de2f50@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbEventRangeDataArray@@UEAA@XZ",
-"?hkbEventRangeDataArray_scalar_deleting_destructor@f4m_141de2f50@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkbEventRangeDataArray@@UEAAPEAXI@Z",
 "?hkbEventRangeDataClass_Members_f@f4m_142afbe10@@3PAEA": "hkbEventRangeDataClass_Members",
 "?hkbEventRangeDataClass_f@f4m_142afbe10@@3PAEA": "?hkbEventRangeDataClass@@3VhkClass@@B",
 "?hkbEventRangeDataEnums@f4m_142afbe10@@3PAEA": "hkbEventRangeDataEnums",
 "?hkbEventRangeDataEventRangeModeEnum@f4m_142afbe80@@3_KA": "?hkbEventRangeDataEventRangeModeEnum@@3PEBVhkClassEnum@@EB",
 "?hkbEventRangeData_Default@f4m_142afbe10@@3PAEA": "hkbEventRangeData_Default",
-"?hkbEventRangeData_scalar_deleting_destructor@f4m_141de2eb0@@YAPEAXPEAUhkbEventRangeData@1@I@Z": "??_GhkbEventRangeData@@QEAAPEAXI@Z",
 "?hkbEventsFromRangeModifierClass_f@f4m_142afbe90@@3PAEA": "?hkbEventsFromRangeModifierClass@@3VhkClass@@B",
 "?hkbEventsFromRangeModifierTypeInfo_f@f4m_142afbf00@@3PEBDEB": "?hkbEventsFromRangeModifierTypeInfo@@3VhkTypeInfo@@B",
 "?hkbEventsFromRangeModifier_Members@f4m_142afbe90@@3PAEA": "?Members@hkbEventsFromRangeModifier@@2QBUhkInternalClassMember@@B",
@@ -62,7 +45,6 @@
 "?init_hkbEventRangeDataClass_Members@f4m_142afbe80@@YAXXZ": "`dynamic initializer for 'hkbEventRangeDataClass_Members''",
 "?init_hkbEventsFromRangeModifierClass@f4m_142afbe90@@YAXXZ": "`dynamic initializer for 'hkbEventsFromRangeModifierClass''",
 "?init_hkbEventsFromRangeModifierTypeInfo@f4m_142afbf00@@YAXXZ": "`dynamic initializer for 'hkbEventsFromRangeModifierTypeInfo''",
-"?target_141de29e0@f4m_141de29e0@@YAXPEAUhkbClipTrigger_141de29e0@1@@Z": "cleanupLoadedObjecthkbEventRangeData",
-"?target_141de2ca0@f4m_141de2ca0@@YAXPEAUhkbClipTrigger_141de2ca0@1@@Z": "??1hkbEventRangeData@@QEAA@XZ"
+"?target_141de29e0@f4m_141de29e0@@YAXPEAUhkbClipTrigger_141de29e0@1@@Z": "cleanupLoadedObjecthkbEventRangeData"
 }
 }

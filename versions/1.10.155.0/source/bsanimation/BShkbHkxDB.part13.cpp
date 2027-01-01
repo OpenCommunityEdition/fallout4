@@ -2,16 +2,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x142bfbed0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bfbee0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfbee0
-
 // @f4 0x142bfbee0
 // `anonymous namespace'::`dynamic atexit destructor for 'HktExtensionSC''
 namespace f4m_142bfbef0 {

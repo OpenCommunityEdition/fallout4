@@ -1,0 +1,10 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpWheelConstraintData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hkpLinConstraintAtom;
+struct __declspec(dllexport) hkpLinLimitConstraintAtom;
+struct __declspec(dllexport) hkpLinSoftConstraintAtom;
+class __declspec(dllexport) hkpWheelConstraintData;
+
+#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/source/physics/constraint/data/wheel/hkpwheelconstraintdata.h"
+

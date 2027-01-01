@@ -13,6 +13,7 @@
 #include <xutility>
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsmodsmanager.h"
 #include "bsplatform/bsplatformenums.h"
@@ -1224,6 +1225,15 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcContent>, bnet:
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet::HttpResponseInfo>, BSPlatform::BSModsManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcListCategoriesResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcListCategoriesResult>, bnet::HttpResponseInfo>, BSPlatform::BSModsManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcPagedContentListResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcPagedContentListResult>, bnet::HttpResponseInfo>, BSPlatform::BSModsManager>::MakePtr();
+template bnet_std::void_t && bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>> const> && bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>> const>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::UgcContent, 25, 1, bnet::_impl::StdAllocator<bnet::UgcContent>>> && bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::UgcContent, 25, 1, bnet::_impl::StdAllocator<bnet::UgcContent>>>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::FileChunk> && bnet::Callback<bnet::UniquePtr<bnet::FileChunk>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::UgcChunkUploadResult> && bnet::Callback<bnet::UniquePtr<bnet::UgcChunkUploadResult>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::UgcContent> && bnet::Callback<bnet::UniquePtr<bnet::UgcContent>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::UgcCreationResult> && bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::UgcListCategoriesResult> && bnet::Callback<bnet::UniquePtr<bnet::UgcListCategoriesResult>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::UgcPagedContentListResult> && bnet::Callback<bnet::UniquePtr<bnet::UgcPagedContentListResult>, bnet::HttpResponseInfo>::MoveData();
 template void bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError>::OnObserverDestruction();
 template void bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError>>::Release();
 template bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>> * bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>>::StaticBuffer(unsigned __int64);

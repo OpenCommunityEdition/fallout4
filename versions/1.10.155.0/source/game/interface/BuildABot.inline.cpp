@@ -13,7 +13,9 @@ class __declspec(dllexport) IDEvent;
 class __declspec(dllexport) ControlMap;
 class __declspec(dllexport) BGSLoadFormData;
 
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationupdatedata.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -27,16 +29,28 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "bsdevices/bsinputevent.h"
 #include "bsdevices/controlmap.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
 #include "game/interface/buildabot.h"
+#include "game/interface/buildabot.local.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/animation/animationsystemutils_visitor.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesleveledlist.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
 #ifdef BETAVERSION
@@ -75,6 +89,8 @@ template unsigned int Find<BSTTuple<BGSMod::Attachment::Mod const *, unsigned ch
 template unsigned int Find<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, 32>(BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32> const &, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template unsigned int Find<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTArrayHeapAllocator, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>>(BSTArray<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTArrayHeapAllocator> const &, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template BSContainer::ForEachResult BSTArray<BuildABot::ModTreeNode *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BuildABot::ModTreeNode>>(BSContainer::ArrayElementDeleter<BuildABot::ModTreeNode> &);
+template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>>(AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta> &);
+template void IAnimationGraphManagerHolder::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>>(AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned char, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned char>(BSTScatterTableEntry<unsigned int, unsigned char, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, unsigned char &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy>>, 8>>::GetAt<BGSMod::Attachment::Mod const *>(BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy> const *, unsigned int, BGSMod::Attachment::Mod const *const &, BGSMod::Attachment::Mod const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned char, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, unsigned char const &)>(void (&)(unsigned int const &, unsigned char const &), bool);
@@ -146,6 +162,7 @@ template BSTTuple<unsigned int, unsigned int>::BSTTuple(BSTTuple<unsigned int, u
 template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple(BGSMod::Attachment::Mod const *const &, unsigned char const &);
 template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple();
+template AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>::VisithkbGraphFunctor(BuildABot::ChangeRegistrationForTransformDelta &);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<BSGeometry>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy> const *);
@@ -234,6 +251,7 @@ template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const & BSTArr
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BuildABot::ModTreeNode>::operator()(BuildABot::ModTreeNode *);
 template bool ArrayEqualFunctor<BSConnectPoint::ChildOrigin const *, BSConnectPoint::ChildOrigin const *>::operator()(BSConnectPoint::ChildOrigin const *const &, BSConnectPoint::ChildOrigin const *const &) const;
 template bool ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>>::operator()(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &) const;
+template BSContainer::ForEachResult AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>::operator()(BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::Add(BuildABot::ModTreeNode *&&);
 template unsigned int BSTArray<BuildABot::ModTreeNode *, BSTArrayHeapAllocator>::Add(BuildABot::ModTreeNode *const &);
 template unsigned int BSTArray<TESBoundObject *, BSScrapArrayAllocator>::Add(TESBoundObject *const &);

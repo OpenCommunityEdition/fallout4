@@ -48,25 +48,6 @@ void* getVtablehkbLookAtModifierInternalState_f()
 }
 }   // namespace f4m_141de51f0
 
-// @f4 0x141de51f0
-// hkbLookAtModifierInternalState::hkbLookAtModifierInternalState   hkblookatmodifierinternalstate.h:29
-namespace f4m_141de5200 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e58500[];
-
-Object* hkbLookAtModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e58500;
-    return apArg1;
-}
-}   // namespace f4m_141de5200
-
 // @f4 0x142afd910
 // `dynamic initializer for 'hkbLookAtModifierInternalStateClass''   hkblookatmodifierinternalstatereflection.cpp:58
 namespace f4m_142afd920 {

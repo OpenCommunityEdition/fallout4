@@ -115,42 +115,6 @@ void* hkpCogWheelConstraintData_ctor(Object* apArg1)
 }
 }   // namespace f4m_141df1ce0
 
-// @f4 0x141df1d80
-// hkpCogWheelConstraintData::`scalar deleting destructor'
-namespace f4m_141df1d90 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141df1d90(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xc0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141df1d90
-
 // @f4 0x142b07ec0
 // `dynamic initializer for 'hkpCogWheelConstraintDataAtomsClass''   hkpcogwheelconstraintdatareflection.cpp:61
 namespace f4m_142b07ed0 {

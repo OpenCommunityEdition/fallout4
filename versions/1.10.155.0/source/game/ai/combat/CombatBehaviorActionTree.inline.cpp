@@ -1,6 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorActionTree.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorEquipContext;
+class __declspec(dllexport) CombatBehaviorSpawnParallel;
+
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
@@ -37,11 +43,14 @@ template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<COMBAT
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<CombatInventoryItem::TYPE>(char const *, CombatInventoryItem::TYPE const &, CombatBehaviorTreeNode *);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorChildSelector<ValueChildSelector>>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorDynamicConditionalNode>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEquipContext>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEquipContext, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, unsigned int (CombatBehaviorThread::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, unsigned int (CombatBehaviorThread::*)() const>> const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEquipObject>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEquipRangedWeapon>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEquipSpell>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorPause>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSpawnParallel>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSpawnParallel, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory, unsigned int (CombatInventory::*)() const>>, CombatBehaviorParallel::FLAGS>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory, unsigned int (CombatInventory::*)() const>> const &, CombatBehaviorParallel::FLAGS const &);
 template bool OpNot::Apply<unsigned int>(unsigned int const &);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, bool (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, bool (CombatBehaviorEquipContext::*)() const>> const &, bool);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateContext<CombatBehaviorEquipContext, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, unsigned int (CombatBehaviorThread::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, unsigned int (CombatBehaviorThread::*)() const>> const &);
@@ -175,6 +184,8 @@ template void CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, Com
 template void CombatBehaviorChildSelector<ValueChildSelector>::Enter();
 template void CombatBehaviorContext<CombatBehaviorEquipContext>::Enter();
 template void CombatBehaviorTreeCreateContextNode1<CombatBehaviorEquipContext, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, unsigned int (CombatBehaviorThread::*)() const>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject2<CombatBehaviorSpawnParallel, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory, unsigned int (CombatInventory::*)() const>>, CombatBehaviorParallel::FLAGS>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorDynamicConditionalNode>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorEquipObject>::Enter(CombatBehaviorThread *) const;
@@ -215,11 +226,13 @@ template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorPa
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::GetType() const;
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, COMBAT_WEAPON_TYPE>::GetValue() const;
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatInventoryItem::TYPE>::GetValue() const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicConditionalNode>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipObject>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipRangedWeapon>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipSpell>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPause>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>> & BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::QInstance();
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::QMember(unsigned int) const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::QMemberCount() const;

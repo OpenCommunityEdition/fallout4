@@ -5,6 +5,10 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgsloadgamesubbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"

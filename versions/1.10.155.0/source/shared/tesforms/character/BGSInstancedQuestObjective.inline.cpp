@@ -3,6 +3,7 @@
 class __declspec(dllexport) BGSQuestObjective;
 class __declspec(dllexport) BGSInstancedQuestObjective;
 
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsinstancedquestobjective.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 

@@ -282,18 +282,6 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* dest, NiCloni
 }
 }   // namespace f4m_141c1fd40
 
-// @f4 0x141c1fe80
-// NiTransformInterpolator::LinkObject   nitransforminterpolator.cpp:558
-namespace f4m_141c1fe90 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void NiTransformInterpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1fe90
-
 // @f4 0x141c1fe90
 // NiTransformInterpolator::RegisterStreamables   nitransforminterpolator.cpp:563
 namespace f4m_141c1fea0 {
@@ -766,88 +754,6 @@ Object* NiTransformInterpolator_ctor(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141c20190
 
-// @f4 0x141c20460
-// NiTransformInterpolator::IsTransformValueSupported   nitransforminterpolator.cpp:49
-namespace f4m_141c20470 {
-class NiTransformInterpolator;
-
-bool NiTransformInterpolator_IsTransformValueSupported(const NiTransformInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c20470
-
-// @f4 0x141c20470
-// NiTransformInterpolator::GetKeyChannelCount   nitransforminterpolator.cpp:54
-namespace f4m_141c20480 {
-class NiTransformInterpolator;
-
-unsigned int NiTransformInterpolator_GetKeyChannelCount(const NiTransformInterpolator*)
-{
-    return 3u;
-}
-}   // namespace f4m_141c20480
-
-// @f4 0x141c20480
-// NiTransformInterpolator::GetKeyCount   nitransforminterpolator.cpp:60
-namespace f4m_141c20490 {
-// The number of keys of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; 0
-// without data or on any other channel.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
-// nif.xml: number of keys, key type, keys), with the size in bytes of one key.
-// src: RTTI (NiTransformData)
-class NiTransformData : public NiObject
-{
-public:
-    uint16_t numRotationKeys;
-    uint16_t numTranslationKeys;
-    uint16_t numScaleKeys;
-    unsigned char unknown016[0x2];
-    uint32_t rotationType;
-    uint32_t translationType;
-    uint32_t scaleType;
-    uint8_t rotationKeySize;
-    uint8_t translationKeySize;
-    uint8_t scaleKeySize;
-    unsigned char unknown027[0x1];
-    void* rotationKeys;
-    void* translationKeys;
-    void* scaleKeys;
-};
-
-// src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
-class NiTransformInterpolator : public NiObject
-{
-public:
-    uint32_t NiTransformInterpolator_GetKeyCount(uint16_t channel) const;
-
-    unsigned char unknown010[0x28];
-    NiTransformData* data;
-};
-
-uint32_t NiTransformInterpolator::NiTransformInterpolator_GetKeyCount(uint16_t channel) const
-{
-    if (channel == 0)
-    {
-        if (data)
-            return data->numTranslationKeys;
-    }
-    else if (channel == 1)
-    {
-        if (data)
-            return data->numRotationKeys;
-    }
-    else if (channel == 2 && data)
-    {
-        return data->numScaleKeys;
-    }
-    return 0;
-}
-}   // namespace f4m_141c20490
-
 // @f4 0x141c204d0
 // NiTransformInterpolator::GetKeyType   nitransforminterpolator.cpp:91
 namespace f4m_141c204e0 {
@@ -907,31 +813,6 @@ uint32_t NiTransformInterpolator::NiTransformInterpolator_GetKeyType(uint16_t ch
     return 0;
 }
 }   // namespace f4m_141c204e0
-
-// @f4 0x141c20520
-// NiTransformInterpolator::GetKeyContent   nitransforminterpolator.cpp:135
-namespace f4m_141c20530 {
-// The kind of key content of a channel: 1 for channel 0, 2 for channel 1, 0 for channel 2 and 6 for any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiTransformInterpolator)
-class NiTransformInterpolator : public NiObject
-{
-public:
-    uint32_t NiTransformInterpolator_GetKeyContent(uint16_t channel) const;
-};
-
-uint32_t NiTransformInterpolator::NiTransformInterpolator_GetKeyContent(uint16_t channel) const
-{
-    if (channel == 0)
-        return 1;
-    if (channel == 1)
-        return 2;
-    return channel == 2 ? 0 : 6;
-}
-}   // namespace f4m_141c20530
 
 // @f4 0x141c20550
 // NiTransformInterpolator::GetKeyArray   nitransforminterpolator.cpp:149
@@ -1052,52 +933,6 @@ uint8_t NiTransformInterpolator::NiTransformInterpolator_GetKeyStride(uint16_t c
     return 0;
 }
 }   // namespace f4m_141c205b0
-
-// @f4 0x141c20b00
-// NiTransformInterpolator::GuaranteeTimeRange   nitransforminterpolator.cpp:238
-namespace f4m_141c20b10 {
-// Makes the interpolator's data cover a time range, when it has data.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiTransformData)
-class NiTransformData : public NiObject
-{
-};
-
-// Makes a transform data's keys cover a time range.
-void NiTransformData_GuaranteeKeysAtStartAndEnd(NiTransformData* data, float start, float end);
-
-// src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (src: nif.xml (NifTools), Data).
-class NiTransformInterpolator : public NiObject
-{
-public:
-    void NiTransformInterpolator_GuaranteeTimeRange(float start, float end);
-
-    unsigned char unknown010[0x28];
-    NiTransformData* data;   // 038
-};
-
-void NiTransformInterpolator::NiTransformInterpolator_GuaranteeTimeRange(float start, float end)
-{
-    if (data)
-        NiTransformData_GuaranteeKeysAtStartAndEnd(data, start, end);
-}
-}   // namespace f4m_141c20b10
-
-// @f4 0x141c20bf0
-// CreateNS_NiTransformInterpolator::Create   nitransforminterpolator.cpp:542
-namespace f4m_141c20c00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiTransformInterpolator_CreateObject();
-
-void CreateNS_NiTransformInterpolator_Create(void)
-{
-    NiTransformInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c20c00
 
 // @f4 0x141c20df0
 // NiTransformInterpolator::`scalar deleting destructor'

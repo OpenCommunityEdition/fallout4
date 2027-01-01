@@ -1,15 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorTreeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorParallel;
+
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorParallel>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorParallel>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorParallel>();
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatBehaviorTree *>(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, CombatBehaviorTree *&) const;
@@ -42,6 +49,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehavior
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>::End() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorParallel>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::Exit(CombatBehaviorThread *) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>::GetAt(BSFixedString const &, CombatBehaviorTree *&) const;
 template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
@@ -56,6 +64,7 @@ template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterT
 template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage> *);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>::SetAt(BSFixedString const &, CombatBehaviorTree *const &);

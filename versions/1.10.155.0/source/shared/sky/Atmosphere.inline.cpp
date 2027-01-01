@@ -3,6 +3,9 @@
 class __declspec(dllexport) BSFogProperty;
 class __declspec(dllexport) NiFogProperty;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfogproperty.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nifogproperty.h"

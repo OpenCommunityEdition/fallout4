@@ -9,6 +9,7 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/scenedata/material/hkxmaterial.h"
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexanimation.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
@@ -23,7 +24,9 @@ template hkArrayBase<hkMeshBoneIndexMapping>::hkArrayBase();
 template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::hkArrayBase();
 template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::hkArrayBase();
 template hkRefPtr<hkxIndexBuffer>::hkRefPtr(hkRefPtr<hkxIndexBuffer> const &);
+template hkRefPtr<hkxMaterial>::hkRefPtr();
 template hkRefPtr<hkxVertexBuffer>::hkRefPtr();
+template void hkRefPtr<hkxMaterial>::operator=(hkRefPtr<hkxMaterial> const &);
 template void hkRefPtr<hkxVertexBuffer>::operator=(hkRefPtr<hkxVertexBuffer> const &);
 template hkBool hkEnum<hkxVertexDescription::DataUsage, unsigned short>::operator==(hkxVertexDescription::DataUsage) const;
 template hkxVertexDescription::ElementDecl & hkArrayBase<hkxVertexDescription::ElementDecl>::operator[](int);

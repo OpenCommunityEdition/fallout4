@@ -1,16 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bsanimation/bsanimationdbdata.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/bsguiwidget.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
 #endif
 
 #ifdef BETAVERSION
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::ConstructItems<BSGUIWidget *const &>(unsigned int, unsigned int, BSGUIWidget *const &);
 template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::~BSTArray();
+template BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>> const & BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::Add(BSGUIWidget *const &);
 template unsigned int BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::GetItem() const;
+template BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> * BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::GetNext() const;
+template unsigned int BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::ItemsInList() const;
 #endif

@@ -1,9 +1,89 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/matrix/hkmatrix6f.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
+#include "havok/physics/constraintsolver/constraint/chain/hkpchainconstraintinfo.h"
+#include "havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
+template void hkArrayUtil::construct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
+template hkpConstraintChainMatrix6Triple * hkAddByteOffset<hkpConstraintChainMatrix6Triple>(hkpConstraintChainMatrix6Triple *, __int64);
+template hkpConstraintChainMatrixTriple * hkAddByteOffset<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, __int64);
+template hkp1Lin2AngJacobian * hkAddByteOffset<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, __int64);
+template hkp2AngJacobian * hkAddByteOffset<hkp2AngJacobian>(hkp2AngJacobian *, __int64);
 template hkpJacobianSchema const * hkAddByteOffsetConst<hkpJacobianSchema>(hkpJacobianSchema const *, __int64);
+template hkpConstraintChainMatrixTriple * hkAllocateStack<hkpConstraintChainMatrixTriple>(int, char const *);
+template hkp1Lin2AngJacobian * hkAllocateStack<hkp1Lin2AngJacobian>(int, char const *);
+template void hkDeallocateStack<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int);
+template void hkDeallocateStack<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int);
+template struct Emit<void (hkVector4f::*)(const hkVector4f &), &hkVector4f::setNeg<2>>;
+template hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkpConstraintChainMatrixTriple>::hkArrayBase();
+template hkArrayBase<hkp1Lin2AngJacobian>::hkArrayBase();
+template hkLocalArray<hkpConstraintChainMatrixTriple>::hkLocalArray(int);
+template hkLocalArray<hkp1Lin2AngJacobian>::hkLocalArray(int);
+template hkPadSpu<hkp3dAngularMotorSolverInfo *>::hkPadSpu();
+template hkPadSpu<hkpConstraintChainMatrix6Triple *>::hkPadSpu();
+template hkPadSpu<hkVector8f *>::hkPadSpu();
+template hkPadSpu<hkp1Lin2AngJacobian *>::hkPadSpu();
+template hkPadSpu<hkp2AngJacobian *>::hkPadSpu();
+template hkPadSpu<hkpVelocityAccumulator *>::hkPadSpu();
+template hkPadSpu<hkpVelocityAccumulatorOffset *>::hkPadSpu();
+template hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkpConstraintChainMatrixTriple>::~hkArrayBase();
+template hkArrayBase<hkp1Lin2AngJacobian>::~hkArrayBase();
+template hkLocalArray<hkpConstraintChainMatrixTriple>::~hkLocalArray();
+template hkLocalArray<hkp1Lin2AngJacobian>::~hkLocalArray();
+template void hkPadSpu<hkp3dAngularMotorSolverInfo *>::operator=(hkp3dAngularMotorSolverInfo *);
+template void hkPadSpu<hkpConstraintChainMatrix6Triple *>::operator=(hkpConstraintChainMatrix6Triple *);
+template void hkPadSpu<hkVector8f *>::operator=(hkVector8f *);
+template void hkPadSpu<hkp1Lin2AngJacobian *>::operator=(hkp1Lin2AngJacobian *);
+template void hkPadSpu<hkp2AngJacobian *>::operator=(hkp2AngJacobian *);
+template void hkPadSpu<hkpVelocityAccumulator *>::operator=(hkpVelocityAccumulator *);
+template void hkPadSpu<hkpVelocityAccumulatorOffset *>::operator=(hkpVelocityAccumulatorOffset *);
+template hkBool hkEnum<hkpVelocityAccumulator::hkpAccumulatorType, unsigned char>::operator==(hkpVelocityAccumulator::hkpAccumulatorType) const;
+template void hkArrayBase<hkpConstraintChainMatrixTriple>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkp1Lin2AngJacobian>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkResult hkArrayBase<hkpConstraintChainMatrixTriple>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hkp1Lin2AngJacobian>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkpConstraintChainMatrixTriple>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkp1Lin2AngJacobian>::_setSize(hkMemoryAllocator &, int);
+template hkpConstraintChainMatrixTriple * hkArrayBase<hkpConstraintChainMatrixTriple>::begin();
+template hkp1Lin2AngJacobian * hkArrayBase<hkp1Lin2AngJacobian>::begin();
+template void hkArrayBase<hkpConstraintChainMatrixTriple>::clear();
+template void hkArrayBase<hkp1Lin2AngJacobian>::clear();
+template void hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkpConstraintChainMatrixTriple>::getCapacity() const;
+template int hkArrayBase<hkp1Lin2AngJacobian>::getCapacity() const;
+template void hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::setSize(int);
+template hkBool hkLocalArray<hkpConstraintChainMatrixTriple>::wasReallocated() const;
+template hkBool hkLocalArray<hkp1Lin2AngJacobian>::wasReallocated() const;
 #endif

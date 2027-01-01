@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSEquipSlot;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsequipslot.h"

@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "bsanimation/bsanimationgraphvariablecache.local.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 
+template unsigned int Find<AnimVariableCacheInfo, bool (AnimVariableCacheInfo const &, char const *), BSTArrayHeapAllocator, char const *>(BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> const &, char const *const &, unsigned int, bool (&)(AnimVariableCacheInfo const &, char const *));
 template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::~BSTArray();

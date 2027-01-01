@@ -4,48 +4,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140b99490
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b994a0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140b994a0
-
-// @f4 0x140b994e0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b994f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b994f0
-
 // @f4 0x140b99530
 // PipboyQuestMenu::PipboyQuestMenu   pipboyquestmenu.cpp:38
 namespace f4m_140b99540 {
@@ -352,51 +310,6 @@ void PipboyQuestMenu::ToggleQuestActiveStatus(Scaleform::GFx::Value& arSelectedQ
     }
 }
 }   // namespace f4m_140b99880
-
-// @f4 0x140b99980
-// <lambda_cbe13d4c2193b7f3497c4705c32db0f9>::operator()   bgsbasealias.h:166
-namespace f4m_140b99990 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_cbe13d4c_op_call: notify the optional object, then report success.
-int lambda_cbe13d4c_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140b99990
-
-// @f4 0x140b999b0
-// <lambda_cbe13d4c2193b7f3497c4705c32db0f9>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140b999c0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_cbe13d4c(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140b999c0
 
 // @f4 0x140b9a890
 // <lambda_1e7382698b39d6b5758f009b92ddce6f>::operator()   bsqueuedresourcecollection.h:216
@@ -808,16 +721,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bcf450
-
-// @f4 0x142bcf4a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bcf4b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bcf4b0
 
 // @f4 0x142bcf4b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

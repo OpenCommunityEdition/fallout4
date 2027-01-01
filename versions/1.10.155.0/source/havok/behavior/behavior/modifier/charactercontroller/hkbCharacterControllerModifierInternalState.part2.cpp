@@ -124,24 +124,3 @@ void TargetState::CopyFrom(SourceState const& src)
     m_flagB = src.m_flagB;
 }
 }   // namespace f4m_141fc9e80
-
-// @f4 0x141fc9e90
-// hkbCharacterControllerModifierInternalState::hkbCharacterControllerModifierInternalState   hkbcharactercontrollermodifierinternalstate.h:26
-namespace f4m_141fc9ea0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e4ae20[];
-
-Object* hkbCharacterControllerModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e4ae20;
-    return apArg1;
-}
-}   // namespace f4m_141fc9ea0

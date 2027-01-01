@@ -121,54 +121,6 @@ void NiBezRotKey_DeleteArray_2(void* apArg1)
 }
 }   // namespace f4m_141c4c9b0
 
-// @f4 0x141c4cc40
-// NiBezRotKey::Interpolate   nibezrotkey.cpp:71
-namespace f4m_141c4cc50 {
-struct Arg2;
-struct Arg1;
-
-struct Member4_Arg2
-{
-	char data[0x10];
-};
-
-struct Member14_Arg2
-{
-	char data[0x8];
-};
-
-struct Arg2
-{
-	char pad00[0x4];
-	Member4_Arg2 k4;
-	Member14_Arg2 k14;
-};
-
-struct Member4_Arg1
-{
-	char data[0x10];
-};
-
-struct Member14_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x4];
-	Member4_Arg1 k4;
-	Member14_Arg1 k14;
-};
-
-void NiQuaternion_Squad(unsigned __int64, float, void*, void*, void*, void*);
-
-void NiBezRotKey_Interpolate_2(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	NiQuaternion_Squad(auiArg3, afArg0, &apArg1->k4, &apArg1->k14, &apArg2->k14, &apArg2->k4);
-}
-}   // namespace f4m_141c4cc50
-
 // @f4 0x141c4cd00
 // NiBezRotKey::FillDerivedVals   nibezrotkey.cpp:80
 namespace f4m_141c4cd10 {
@@ -248,25 +200,6 @@ Object* NiBezRotKey_ctor(Object* object)
     return object;
 }
 }   // namespace f4m_141c4ce40
-
-// @f4 0x141c4ce60
-// NiBezRotKeyautoloader::NiBezRotKeyautoloader   nibezrotkey.cpp:20
-namespace f4m_141c4ce70 {
-extern uint32_t NiBezRotKeyautoloaderresult;
-
-struct Object_141c4ce70
-{
-    Object_141c4ce70* NiBezRotKeyautoloader_ctor();
-    uint32_t          NiBezRotKey_RegisterLoader(); // registers the object
-};
-
-// Constructor: registers the object and records its id.
-Object_141c4ce70* Object_141c4ce70::NiBezRotKeyautoloader_ctor()
-{
-    NiBezRotKeyautoloaderresult = NiBezRotKey_RegisterLoader();
-    return this;
-}
-}   // namespace f4m_141c4ce70
 
 // @f4 0x141c4ce90
 // NiBezRotKey::`vector deleting destructor'

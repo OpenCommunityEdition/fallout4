@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Sprite.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) FontResource; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Sprite; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Bool3W; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayObjectBase; } }
@@ -11,6 +12,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayList; }
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/gfx/gfx_drawingcontext.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
+#include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_sprite.h"
@@ -22,7 +24,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayList; }
 #include "scaleform/kernel/sf_listalloc.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_font.h"
 #include "scaleform/render/text/text_fontmanager.h"
 
 template int const Scaleform::Alg::Clamp<int>(int, int, int);

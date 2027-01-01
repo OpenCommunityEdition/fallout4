@@ -146,30 +146,6 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_LoadBinary(NiStream&
 }
 }   // namespace f4m_141c36460
 
-// @f4 0x141c364a0
-// NiBSplineColorInterpolator::LinkObject   nibsplinecolorinterpolator.cpp:170
-namespace f4m_141c364b0 {
-void NiBSplineInterpolator_LinkObject();
-
-void NiBSplineColorInterpolator_LinkObject(void)
-{
-    NiBSplineInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c364b0
-
-// @f4 0x141c364b0
-// NiBSplineColorInterpolator::RegisterStreamables   nibsplinecolorinterpolator.cpp:175
-namespace f4m_141c364c0 {
-unsigned char NiBSplineInterpolator_RegisterStreamables();
-
-bool NiBSplineColorInterpolator_RegisterStreamables()
-{
-    unsigned char result = NiBSplineInterpolator_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c364c0
-
 // @f4 0x141c364d0
 // NiBSplineColorInterpolator::SaveBinary   nibsplinecolorinterpolator.cpp:184
 namespace f4m_141c364e0 {
@@ -340,17 +316,6 @@ NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& a_default
 }
 }   // namespace f4m_141c366b0
 
-// @f4 0x141c367f0
-// NiBSplineColorInterpolator::IsColorAValueSupported   nibsplinecolorinterpolator.cpp:38
-namespace f4m_141c36800 {
-class NiBSplineColorInterpolator;
-
-bool NiBSplineColorInterpolator_IsColorAValueSupported(const NiBSplineColorInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c36800
-
 // @f4 0x141c36800
 // NiBSplineColorInterpolator::SetPoseValue   nibsplinecolorinterpolator.cpp:108
 namespace f4m_141c36810 {
@@ -400,17 +365,6 @@ void Stand141c36810::NiBSplineColorInterpolator_SetPoseValue(const Rect141c36810
     }
 }
 }   // namespace f4m_141c36810
-
-// @f4 0x141c36850
-// NiBSplineColorInterpolator::GetChannelCount   nibsplinecolorinterpolator.cpp:43
-namespace f4m_141c36860 {
-class NiBSplineColorInterpolator;
-
-unsigned int NiBSplineColorInterpolator_GetChannelCount(const NiBSplineColorInterpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c36860
 
 // @f4 0x141c36860
 // NiBSplineColorInterpolator::GetDimension   nibsplinecolorinterpolator.cpp:91
@@ -484,73 +438,6 @@ bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
     return false;
 }
 }   // namespace f4m_141c368b0
-
-// @f4 0x141c368e0
-// NiBSplineColorInterpolator::GetControlHandle   nibsplinecolorinterpolator.cpp:117
-namespace f4m_141c368f0 {
-// The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplineColorInterpolator); the handle is named in our own words, as nif.xml names the same field of the float and point3 B-spline
-// interpolators
-class NiBSplineColorInterpolator
-{
-public:
-    virtual ~NiBSplineColorInterpolator();
-    uint32_t NiBSplineColorInterpolator_GetControlHandle(uint16_t channel) const;
-
-    unsigned char unknown008[0x38];
-    uint32_t handle;    // 040
-};
-
-uint32_t NiBSplineColorInterpolator::NiBSplineColorInterpolator_GetControlHandle(uint16_t channel) const
-{
-    if (channel != 0)
-        return 0xFFFF;
-    return handle;
-}
-}   // namespace f4m_141c368f0
-
-// @f4 0x141c36900
-// NiBSplineColorInterpolator::SetControlHandle   nibsplinecolorinterpolator.cpp:129
-namespace f4m_141c36910 {
-// Sets the data handle of a channel; only channel 0 has one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplineColorInterpolator); the handle is named in our own words, as nif.xml names the same field of the float and point3 B-spline
-// interpolators
-class NiBSplineColorInterpolator
-{
-public:
-    virtual ~NiBSplineColorInterpolator();
-    void NiBSplineColorInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel);
-
-    unsigned char unknown008[0x38];
-    uint32_t handle;    // 040
-};
-
-void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel)
-{
-    if (channel == 0)
-        handle = newHandle;
-}
-}   // namespace f4m_141c36910
-
-// @f4 0x141c36920
-// CreateNS_NiBSplineColorInterpolator::Create   nibsplinecolorinterpolator.cpp:158
-namespace f4m_141c36930 {
-void NiBSplineColorInterpolator_CreateObject();
-
-void CreateNS_NiBSplineColorInterpolator_Create(void)
-{
-    NiBSplineColorInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c36930
 
 // @f4 0x141c369b0
 // NiBSplineColorInterpolator::`scalar deleting destructor'

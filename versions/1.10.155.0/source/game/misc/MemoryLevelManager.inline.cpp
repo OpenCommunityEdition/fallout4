@@ -5,6 +5,7 @@ class __declspec(dllexport) ModelLoader;
 
 #include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) ModelLoader;
 #include "bssystem/bstsmartpointer.h"
 #include "game/misc/memorylevelmanager.h"
 #include "shared/fileio/modelloader.h"
+#include "shared/fileio/tesdatahandler.h"
 
 template BSTSingletonImplicit<MemoryLevelManager>::BSTSingletonImplicit();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>>::FlushReleaseQueue();

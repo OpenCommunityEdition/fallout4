@@ -123,19 +123,6 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream* stream)
 }
 }   // namespace f4m_141c64e40
 
-// @f4 0x141c64ed0
-// NiPSysModifier::LinkObject   nipsysmodifier.cpp:112
-namespace f4m_141c64ee0 {
-void NiObject_LinkObject(void*, void*);
-void NiStream_GetObjectFromLinkID(void*);
-
-void NiPSysModifier_LinkObject(void* apArg1, void* apArg2)
-{
-    NiObject_LinkObject(apArg1, apArg2);
-    NiStream_GetObjectFromLinkID(apArg2);
-}
-}   // namespace f4m_141c64ee0
-
 // @f4 0x141c64f00
 // NiPSysModifier::RegisterStreamables   nipsysmodifier.cpp:119
 namespace f4m_141c64f10 {
@@ -365,43 +352,6 @@ bool NiPSysModifier_IsEqual(NiPSysModifier* self, NiPSysModifier* other)
 }
 }   // namespace f4m_141c64ff0
 
-// @f4 0x141c65040
-// NiPSysModifier::Initialize   nipsysmodifier.cpp:45
-namespace f4m_141c65050 {
-class NiPSysMeshEmitter;
-
-void NiPSysModifier_Initialize(NiPSysMeshEmitter*)
-{
-}
-}   // namespace f4m_141c65050
-
-// @f4 0x141c65050
-// NiPSysModifier::HandleReset   nipsysmodifier.cpp:50
-namespace f4m_141c65060 {
-class NiPSysMeshEmitter;
-
-void NiPSysModifier_HandleReset(NiPSysMeshEmitter*)
-{
-}
-}   // namespace f4m_141c65060
-
-// @f4 0x141c65060
-// NiPSysModifier::SetSystemPointer   nipsysmodifier.cpp:55
-namespace f4m_141c65070 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    void* unk20;
-};
-
-void NiPSysModifier_SetSystemPointer(C* self, void* value)
-{
-    self->unk20 = value;
-}
-}   // namespace f4m_141c65070
-
 // @f4 0x141c65070
 // NiPSysModifier::ProcessClone   nipsysmodifier.cpp:74
 namespace f4m_141c65080 {
@@ -530,82 +480,6 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess_141c65080* clonin
     destination->SetEmitterObject(clone);
 }
 }   // namespace f4m_141c65080
-
-// @f4 0x141c65170
-// NiPSysModifier::NiPSysModifier   nipsysmodifier.cpp:36
-namespace f4m_141c65180 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned char u28;
-};
-void NiObject_ctor(Object* apThis);
-extern void* DAT_142e27918[];
-void BSFixedString_ctor(void* apThis);
-
-Object* NiPSysModifier_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e27918;
-	BSFixedString_ctor(&apThis->k10);
-	apThis->u18 = 0xbb8;
-	apThis->u20 = 0;
-	apThis->u28 = 1;
-	return apThis;
-}
-}   // namespace f4m_141c65180
-
-// @f4 0x141c651c0
-// NiPSysModifier::NiPSysModifier   nipsysmodifier.cpp:30
-namespace f4m_141c651d0 {
-// vftable of NiPSysModifier.  src: RTTI
-extern const void* const DAT_142e27918[];
-
-struct FixedString141c651d0 {
-    const char* data;
-};
-// BSFixedString constructor and assignment from a C string.
-void BSFixedString_ctor(FixedString141c651d0* string);
-void BSFixedString_op_assign(FixedString141c651d0* string, const char* text);
-
-// Stand-in for NiPSysModifier.
-struct ParticleModifier141c651d0 {
-    const void* const* vftable;  // 00
-    char pad08[8];
-    FixedString141c651d0 name;   // 10
-    uint32_t order;              // 18
-    char pad1c[4];
-    void* target;                // 20
-    bool active;                 // 28
-
-    ParticleModifier141c651d0* NiPSysModifier_ctor_2(const char* name, uint32_t order);
-};
-// NiObject constructor.
-void NiObject_ctor(ParticleModifier141c651d0* object);
-
-// src: RTTI - NiPSysModifier constructor (name, order).
-ParticleModifier141c651d0* ParticleModifier141c651d0::NiPSysModifier_ctor_2(const char* modifierName, uint32_t modifierOrder)
-{
-    NiObject_ctor(this);
-    vftable = DAT_142e27918;
-    BSFixedString_ctor(&name);
-    order = modifierOrder;
-    target = NULL;
-    active = true;
-    BSFixedString_op_assign(&name, modifierName);
-    return this;
-}
-}   // namespace f4m_141c651d0
 
 // @f4 0x141c65240
 // NiPSysModifier::~NiPSysModifier   nipsysmodifier.cpp:40

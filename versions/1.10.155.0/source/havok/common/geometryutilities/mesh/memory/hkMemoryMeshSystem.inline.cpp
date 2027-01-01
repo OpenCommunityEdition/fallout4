@@ -1,12 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkMemoryMeshBody;
+class __declspec(dllexport) hkMemoryMeshShape;
+class __declspec(dllexport) hkMemoryMeshTexture;
+class __declspec(dllexport) hkMeshSystem;
+#endif
+
+#ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshbody.h"
+#include "havok/common/geometryutilities/mesh/hkmeshsystem.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
+#include "havok/common/geometryutilities/mesh/memory/hkmemorymeshbody.h"
+#include "havok/common/geometryutilities/mesh/memory/hkmemorymeshshape.h"
+#include "havok/common/geometryutilities/mesh/memory/hkmemorymeshtexture.h"
+#include "havok/common/geometryutilities/mesh/skin/hkskinnedmeshshape.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #endif
 
 #ifdef BETAVERSION
@@ -28,4 +41,5 @@ template unsigned int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>:
 template hkBool hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkResult hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::remove(hkMeshBody *);
 template void hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
+template hkMeshMaterialRegistry * hkRefPtr<hkMeshMaterialRegistry>::val() const;
 #endif

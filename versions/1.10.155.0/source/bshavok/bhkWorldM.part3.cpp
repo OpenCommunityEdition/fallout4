@@ -102,24 +102,6 @@ void* bhkWorldM_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_141db52c0
 
-// @f4 0x141db5310
-// bhkWorldM::GetRTTI   bhkworldm.h:32
-namespace f4m_141db5320 {
-struct NiRTTI;
-extern const NiRTTI bhkWorldM_ms_RTTI;
-
-class bhkWorldM {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* bhkWorldM::GetRTTI() const
-{
-    return &bhkWorldM_ms_RTTI;
-}
-}   // namespace f4m_141db5320
-
 // @f4 0x142af83c0
 // `dynamic initializer for 'bhkWorldM::ms_RTTI''   bhkworldm.cpp:12
 namespace f4m_142af83d0 {

@@ -50,30 +50,6 @@ void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStr
 }
 }   // namespace f4m_141c771a0
 
-// @f4 0x141c771e0
-// NiPSysRadialFieldModifier::LinkObject   nipsysradialfieldmodifier.cpp:257
-namespace f4m_141c771f0 {
-void NiPSysFieldModifier_LinkObject();
-
-void NiPSysRadialFieldModifier_LinkObject(void)
-{
-    NiPSysFieldModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c771f0
-
-// @f4 0x141c771f0
-// NiPSysRadialFieldModifier::RegisterStreamables   nipsysradialfieldmodifier.cpp:262
-namespace f4m_141c77200 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysRadialFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c77200
-
 // @f4 0x141c77200
 // NiPSysRadialFieldModifier::SaveBinary   nipsysradialfieldmodifier.cpp:267
 namespace f4m_141c77210 {
@@ -113,24 +89,6 @@ void Record::NiPSysRadialFieldModifier_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_141c77210
-
-// @f4 0x141c77250
-// NiPSysRadialFieldModifier::IsEqual   nipsysradialfieldmodifier.cpp:274
-namespace f4m_141c77260 {
-// NiPSysRadialFieldModifier::IsEqual (vtable slot 31): equal when the base
-// field-modifier data matches.
-
-struct NiPSysRadialFieldModifier;
-
-bool NiPSysFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRadialFieldModifier* other);
-
-bool NiPSysRadialFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRadialFieldModifier* other)
-{
-	if (!NiPSysFieldModifier_IsEqual(self, other))
-		return false;
-	return true;
-}
-}   // namespace f4m_141c77260
 
 // @f4 0x141c77750
 // NiPSysRadialFieldModifier::ProcessClone   nipsysradialfieldmodifier.cpp:220
@@ -205,83 +163,6 @@ void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiC
     }
 }
 }   // namespace f4m_141c77760
-
-// @f4 0x141c77860
-// NiPSysRadialFieldModifier::NiPSysRadialFieldModifier   nipsysradialfieldmodifier.cpp:35
-namespace f4m_141c77870 {
-// The constructor of NiPSysRadialFieldModifier: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
-// src: RTTI (the vtable it stores)
-
-// The base part. Its out-of-line constructor (0x141c80760, which also sets the base's vtable) has no bound name yet, so
-// this stand-in only forwards to it.
-class __declspec(novtable) Base_141c77870 {
-public:
-    Base_141c77870() { NiPSysFieldModifier_ctor(); }
-    virtual ~Base_141c77870();
-
-    void NiPSysFieldModifier_ctor();  // the base part's constructor body
-
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-};
-
-// src: RTTI
-class NiPSysRadialFieldModifier : public Base_141c77870 {
-public:
-    NiPSysRadialFieldModifier();
-    virtual ~NiPSysRadialFieldModifier();
-
-    uint32_t value;  // 50
-};
-
-NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
-{
-}
-}   // namespace f4m_141c77870
-
-// @f4 0x141c77b60
-// CreateNS_NiPSysRadialFieldModifier::Create   nipsysradialfieldmodifier.cpp:247
-namespace f4m_141c77b70 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysRadialFieldModifier_CreateObject();
-
-void CreateNS_NiPSysRadialFieldModifier_Create(void)
-{
-    NiPSysRadialFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c77b70
-
-// @f4 0x141c77b80
-// NiPSysRadialFieldModifier::`scalar deleting destructor'
-namespace f4m_141c77b90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysRadialFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c77b90
 
 // @f4 0x141c77bf0
 // NiPSysRadialFieldModifier::SetRadialType   nipsysradialfieldmodifier.inl:21

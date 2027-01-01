@@ -53,35 +53,6 @@ void cleanupLoadedObjecthkaSkeletonMapperData_f(void)
 }
 }   // namespace f4m_1419b3ee0
 
-// @f4 0x1419b3ee0
-// hkaSkeletonMapperData::operator new   hkaskeletonmapperdata.h:27
-namespace f4m_1419b3ef0 {
-// src: PC_PDB_2019 0x1419b3ef0  static void* hkaSkeletonMapperData::operator new(unsigned __int64, void* p)
-void* hkaSkeletonMapperData_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1419b3ef0
-
-// @f4 0x1419b3ef0
-// hkaSkeletonMapperData::operator delete   hkaskeletonmapperdata.h:27
-namespace f4m_1419b3f00 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkaSkeletonMapperData_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xb0));
-  }
-  return;
-}
-}   // namespace f4m_1419b3f00
-
 // @f4 0x1419b3f30
 // hkaSkeletonMapperData::`scalar deleting destructor'
 namespace f4m_1419b3f40 {

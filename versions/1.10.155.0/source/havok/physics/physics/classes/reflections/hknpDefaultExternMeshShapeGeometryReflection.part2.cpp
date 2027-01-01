@@ -81,61 +81,6 @@ DispatchObject141e05b30* hknpExternMeshShapeGeometry_ctor(DispatchObject141e05b3
 }
 }   // namespace f4m_141e05b30
 
-// @f4 0x141e05b90
-// hknpDefaultExternMeshShapeGeometry::~hknpDefaultExternMeshShapeGeometry
-namespace f4m_141e05ba0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-
-extern unsigned char DAT_142c4a7c0[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void* hknpDefaultExternMeshShapeGeometry_dtor(Object* apArg1)
-{
-    if (apArg1->m10 != 0)
-    {
-        HkRemoveReference(apArg1->m10);
-    }
-    apArg1->m10 = 0;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141e05ba0
-
 // @f4 0x141e05cc0
 // hknpDefaultExternMeshShapeGeometry::`scalar deleting destructor'
 namespace f4m_141e05cd0 {
@@ -207,57 +152,6 @@ void* call_141e05cd0(Wrapper_141e05cd0* w, uint32_t flags) {
     return w->hknpDefaultExternMeshShapeGeometry_scalar_deleting_destructor(flags);
 }
 }   // namespace f4m_141e05cd0
-
-// @f4 0x141e05d70
-// hknpExternMeshShapeGeometry::`scalar deleting destructor'
-namespace f4m_141e05d80 {
-// hknpExternMeshShapeGeometry::`scalar deleting destructor'  // src: PC_PDB_2019 0x141e05d80
-
-extern unsigned hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter.m_slotID
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
-
-extern const unsigned char DAT_142c4a7c0[];  // base class vftable
-
-// Allocator vtable (Havok memory allocator interface)
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
-
-// Allocator object (vtable pointer + implementation data)
-struct Allocator
-{
-    AllocatorVtable* vtable;
-};
-
-// hknpExternMeshShapeGeometry base layout  // src: PDB 1.10.155
-struct hknpExternMeshShapeGeometry
-{
-    const unsigned char* vftable;           // +0x00
-    char pad[2];                            // +0x08
-    unsigned short m_memSizeAndFlags;       // +0x0a (high word of the dword at 0x8)
-};
-
-// Destroys the object and, when the flags ask for it, returns its storage to the thread's heap.
-hknpExternMeshShapeGeometry* hknpExternMeshShapeGeometry_scalar_deleting_destructor(hknpExternMeshShapeGeometry* self, unsigned int flags)
-{
-    self->vftable = DAT_142c4a7c0;
-    if ((flags & 1) != 0)
-    {
-        unsigned int size = 0x10;
-        if (self->m_memSizeAndFlags != (unsigned short)0xffff)
-            size = self->m_memSizeAndFlags;
-
-        Allocator** router = (Allocator**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = router[11];
-        allocator->vtable->deallocate(allocator, self, size);
-    }
-    return self;
-}
-}   // namespace f4m_141e05d80
 
 // @f4 0x141e05dd0
 // hknpDefaultExternMeshShapeGeometry::getNumTriangles   hknpdefaultexternmeshshapegeometry.h:42

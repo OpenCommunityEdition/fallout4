@@ -1,0 +1,63 @@
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "shared/ai/package.h"
+#include "shared/ai/packagelist.h"
+#include "shared/formcomponents/tesaiform.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/xgamesetting.h"
+
+extern SettingT<INISettingCollection> bFixAIPackagesOnLoad;
+extern SettingT<GameSettingCollection> * pConfidenceLevelsA[5];
+
+SettingT<INISettingCollection> bFixAIPackagesOnLoad("bFixAIPackagesOnLoad:General", false);
+
+TESAIForm::~TESAIForm() {
+    AIPackList.FreePackageList();
+}
+
+void TESAIForm::ClearDataComponent() {
+    AIPackList.FreePackageList();
+}
+
+unsigned int TESAIForm::GetAggroRadius(unsigned int auiType) const {
+    return AIData.uiAggroRadius[auiType];
+}
+
+float TESAIForm::GetConfidenceLevel(unsigned char acConfidence) {
+    if (acConfidence >= 5)
+        return 0.0f;
+    return pConfidenceLevelsA[acConfidence]->uValue.f;
+}
+
+PackageList * TESAIForm::GetPackageList() {
+    return &AIPackList;
+}
+
+void TESAIForm::CopyAIPackageList(TESAIForm *apAIForm) {
+    AIPackList.Copy(&apAIForm->AIPackList);
+}
+
+void TESAIForm::InitComponent(TESForm *apOwner) {
+    if (!bFixAIPackagesOnLoad.uValue.b)
+        AIPackList.InitItem(apOwner);
+}
+
+bool TESAIForm::HasPackage(TESPackage *apPack) {
+    return AIPackList.HasPackage(apPack);
+}
+
+void TESAIForm::AddPackage(TESPackage *apPack) {
+    AIPackList.AddPackage(apPack);
+}
+
+bool TESAIForm::MovePackage(TESPackage *apPack, bool abDown) {
+    return AIPackList.MovePackage(apPack, abDown);
+}
+
+void TESAIForm::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt, bool abAfter) {
+    AIPackList.InsertPackageAt(apPack, apInsertAt, abAfter);
+}
+
+void TESAIForm::DeletePackage(TESPackage *apPack) {
+    AIPackList.RemovePackage(apPack);
+}

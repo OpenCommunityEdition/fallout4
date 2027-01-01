@@ -25,16 +25,6 @@
 "?hkaParameterizedAnimationReferenceFrame_ctor@f4m_141e13790@@YAPEAUObject@1@PEAU21@@Z": "??0hkaParameterizedAnimationReferenceFrame@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkaParameterizedAnimationReferenceFrameClass@f4m_142b142c0@@YAXXZ": "`dynamic initializer for 'hkaParameterizedAnimationReferenceFrameClass''",
 "?init_hkaParameterizedAnimationReferenceFrameTypeInfo@f4m_142b14330@@YAXXZ": "`dynamic initializer for 'hkaParameterizedAnimationReferenceFrameTypeInfo''",
-"?target_141e138e0@f4m_141e138e0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaParameterizedAnimationReferenceFrame@@UEAAPEAXI@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkaParameterizedAnimationReferenceFrame_dtor": "??1hkaParameterizedAnimationReferenceFrame@@UEAA@XZ"
-},
-"3": {
-"?DAT_142c4a7c0@f4m_141e137b0@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e137b0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e13890@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaParameterizedAnimationReferenceFrame_dtor@f4m_141e137b0@@YAPEAXPEAUObject@1@@Z": "??1hkaParameterizedAnimationReferenceFrame@@UEAA@XZ",
-"?hkaParameterizedAnimationReferenceFrame_op_delete@f4m_141e13890@@YAXPEAUGameObject@1@_K@Z": "??3hkaParameterizedAnimationReferenceFrame@@SAXPEAX_K@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaParameterizedAnimationReferenceFrame_dtor": "??1hkaParameterizedAnimationReferenceFrame@@UEAA@XZ"
 }

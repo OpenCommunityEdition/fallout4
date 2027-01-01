@@ -6,6 +6,9 @@ class __declspec(dllexport) TESContainer;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 

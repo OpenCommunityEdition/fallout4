@@ -3,20 +3,8 @@
 "?NiIntersector_Find@CollisionSolver@f4m_141bfbcc0@@QEAAXAEBUPoint3@2@0@Z": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z"
 },
 "3": {
-"??1NiIntersector@f4m_141bfbc90@@UEAA@XZ": "??1NiIntersector@@UEAA@XZ",
-"??_7NiIntersector@f4m_141bfbc90@@6B@": "??_7NiIntersector@@6B@",
-"??_7NiIntersector@f4m_141bfbf50@@6B@": "??_7NiIntersector@@6B@",
 "?DAT_142e1c1b8@f4m_141bfbc10@@3PAEA": "??_7NiIntersector@@6B@",
-"?DAT_1438cc980@f4m_141bfbf50@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bfbf50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141bfbf50@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiIntersector_GetContactNormal@f4m_141bfbf40@@YAPEAXPEAUUnkObject@1@@Z": "?GetContactNormal@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"?NiIntersector_GetContactPoint@f4m_141bfbf30@@YAPEAXPEAUUnkObject@1@@Z": "?GetContactPoint@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"?NiIntersector_GetContactTime@f4m_141bfbf20@@YAMPEAUSelf141bfbf20@1@@Z": "?GetContactTime@NiIntersector@@QEBAMXZ",
-"?NiIntersector_GetIntersectionType@f4m_141bfbf10@@YAIPEBUObject_141bfbf10@1@@Z": "?GetIntersectionType@NiIntersector@@QEBA?AW4IntersectionType@1@XZ",
-"?NiIntersector_Test@f4m_141bfbcb0@@YAX_J@Z": "?Test@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z",
-"?NiIntersector_ctor@f4m_141bfbc10@@YAPEAUObject@1@PEAU21@MMMH@Z": "??0NiIntersector@@QEAA@MMMH@Z",
-"?ScalarDeletingDestructor@f4m_141bfbf50@@YAPEAXPEAVNiIntersector@1@I@Z": "??_ENiIntersector@@UEAAPEAXI@Z"
+"?NiIntersector_ctor@f4m_141bfbc10@@YAPEAUObject@1@PEAU21@MMMH@Z": "??0NiIntersector@@QEAA@MMMH@Z"
 }
 }

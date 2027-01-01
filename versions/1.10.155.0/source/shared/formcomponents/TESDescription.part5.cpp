@@ -52,15 +52,6 @@ void TESDescription_InitializeDataComponent(Self14014fa40* self)
 }
 }   // namespace f4m_14014fa40
 
-// @f4 0x14014fa40
-// TESDescription::ClearDataComponent   tesdescription.cpp:89
-namespace f4m_14014fa50 {
-// Does nothing (an empty override or callback).
-void TESDescription_ClearDataComponent()
-{
-}
-}   // namespace f4m_14014fa50
-
 // @f4 0x14014fae0
 // TESDescription::GetDescription   tesdescription.cpp:164
 namespace f4m_14014faf0 {

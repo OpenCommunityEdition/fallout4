@@ -1931,18 +1931,6 @@ Pickable<ClassTraits::fl_ui::ContextMenuClipboardItems> ClassTraits::fl_ui::Cont
 }
 }   // namespace f4m_142403350
 
-// @f4 0x142403490
-// Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>   as3_vm.h:2400
-namespace f4m_1424034a0 {
-void AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
-
-unsigned __int64 AS3_VM_ConstructBuiltinObject(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
-{
-	AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
-	return auiArg1;
-}
-}   // namespace f4m_1424034a0
-
 // @f4 0x1424038b0
 // Scaleform::GFx::AS3::ClassTraits::fl_ui::ContextMenu::ContextMenu   as3_obj_ui_contextmenu.cpp:170
 namespace f4m_1424038c0 {
@@ -2717,74 +2705,6 @@ extern "C" void* fl_ui_MultitouchInputMode_ctor_2(void* self)
     return self;
 }
 }   // namespace f4m_142404890
-
-// @f4 0x142404900
-// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> >::~UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui   as3_marshalling.h:2156
-namespace f4m_142404910 {
-struct Context
-{
-    char field_00[0xa8];
-    uint8_t skip;
-};
-
-struct Object
-{
-    char field_00[0x20];
-    uint32_t refs;
-};
-
-struct Holder
-{
-    Context* context;
-    void* target;
-    Object* object;
-};
-
-extern void AS3_Value_AssignUnsafe(void* target, Object* object);
-extern void AS3_RefCountBaseGC_ReleaseInternal(Object* object);
-
-inline bool IsTagged(Object* object)
-{
-    return (reinterpret_cast<uintptr_t>(object) & 1) != 0;
-}
-
-inline void Release(Object* object)
-{
-    if (object && !IsTagged(object)) {
-        uint32_t refs = object->refs;
-        if ((refs & 0x3fffff) != 0) {
-            object->refs = refs - 1;
-            AS3_RefCountBaseGC_ReleaseInternal(object);
-        }
-    }
-}
-
-// Passes the held object to a handler, then releases the holder's reference.
-void AS3_UnboxArgV0_dtor(Holder* holder)
-{
-    if (!holder->context->skip) {
-        void* target = holder->target;
-        Object* object = holder->object;
-        if (object) {
-            object->refs = (object->refs + 1) & 0x8fbfffff;
-        }
-        AS3_Value_AssignUnsafe(target, object);
-        Release(object);
-    }
-    Object* held = holder->object;
-    if (held) {
-        if (IsTagged(held)) {
-            holder->object = reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(held) - 1);
-            return;
-        }
-        uint32_t refs = held->refs;
-        if ((refs & 0x3fffff) != 0) {
-            held->refs = refs - 1;
-            AS3_RefCountBaseGC_ReleaseInternal(held);
-        }
-    }
-}
-}   // namespace f4m_142404910
 
 // @f4 0x1424049b0
 // Scaleform::GFx::AS3::ClassTraits::fl_ui::ContextMenu::~ContextMenu

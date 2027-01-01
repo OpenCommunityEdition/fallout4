@@ -174,27 +174,6 @@ void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream* stream)
 }
 }   // namespace f4m_141c58a50
 
-// @f4 0x141c58bc0
-// NiPSysMeshEmitter::RegisterStreamables   nipsysmeshemitter.cpp:679
-namespace f4m_141c58bd0 {
-// src: PC_PDB_2019 0x141c58bd0
-class NiStream;
-
-class NiPSysMeshEmitter
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);
-};
-
-extern bool NiPSysEmitter_RegisterStreamables(NiPSysMeshEmitter* emitter, NiStream& kStream);
-
-// src: PC_PDB_2019 0x141c58bd0
-bool NiPSysMeshEmitter::RegisterStreamables(NiStream& kStream)
-{
-    return NiPSysEmitter_RegisterStreamables(this, kStream);
-}
-}   // namespace f4m_141c58bd0
-
 // @f4 0x141c58bd0
 // NiPSysMeshEmitter::SaveBinary   nipsysmeshemitter.cpp:684
 namespace f4m_141c58be0 {
@@ -364,65 +343,6 @@ void NiPSysMeshEmitter_AddNiGeometryEmitter(OwnerObject_141c59110* owner, RefObj
     }
 }
 }   // namespace f4m_141c59110
-
-// @f4 0x141c593d0
-// NiPSysMeshEmitter::QEmitRateMultiplier   nipsysmeshemitter.cpp:198
-namespace f4m_141c593e0 {
-struct Emitter_141c593e0 {
-    char pad[0xa0];
-    bool dirty;
-    float value;
-    bool enabled;
-};
-
-void NiPSysMeshEmitter_RecomputeCDFs(Emitter_141c593e0* self);
-
-float NiPSysMeshEmitter_QEmitRateMultiplier(Emitter_141c593e0* self)
-{
-    if (self->enabled) {
-        if (self->dirty) {
-            NiPSysMeshEmitter_RecomputeCDFs(self);
-            self->dirty = false;
-        }
-        return powf(self->value * 0.00004f, 0.33333f);
-    }
-    return 1.0f;
-}
-}   // namespace f4m_141c593e0
-
-// @f4 0x141c59430
-// NiPSysMeshEmitter::QRadiusMultiplier   nipsysmeshemitter.cpp:212
-namespace f4m_141c59440 {
-extern "C" float powf(float, float);
-
-class NiPSysMeshEmitter
-{
-    char pad0[0x98];
-protected:
-    bool bGeomListChanged;            // 0xA0
-    float fSurfaceArea;               // 0xA4
-    bool bUseEmitterSizeAdjustments;  // 0xA8
-    void RecomputeCDFs();
-    virtual float QRadiusMultiplier();
-};
-
-// src: PC_PDB_2019 0x141c59440
-float NiPSysMeshEmitter::QRadiusMultiplier()
-{
-    if (bUseEmitterSizeAdjustments)
-    {
-        if (bGeomListChanged)
-        {
-            RecomputeCDFs();
-            bGeomListChanged = false;
-        }
-
-        return powf(fSurfaceArea * 4e-5f, 0.33333f);
-    }
-
-    return 1.0f;
-}
-}   // namespace f4m_141c59440
 
 // @f4 0x141c59490
 // NiPSysMeshEmitter::ComputeInitialPositionAndVelocity   nipsysmeshemitter.cpp:227
@@ -774,57 +694,6 @@ void NiPSysMeshEmitter::RecomputeCDFs()
 }
 }   // namespace f4m_141c5a0e0
 
-// @f4 0x141c5ab60
-// `anonymous namespace'::WeightedRandom_BinarySearch   nipsysmeshemitter.cpp:82
-namespace f4m_141c5ab70 {
-extern "C" float BSRandom_Float0To1();
-
-// Locates a generated value within a sorted array of floats, returning the
-// index of a match or the position at which the value belongs.
-int WeightedRandom_BinarySearch_f(float* values, int count)
-{
-    if (count == 1)
-        return 0;
-
-    float value = BSRandom_Float0To1();
-    int low = 0;
-    int high = count - 1;
-    if (high < 0)
-        return 0;
-
-    while (low <= high)
-    {
-        int mid = low + (high - low) / 2;
-        float x = values[mid];
-
-        // A gap immediately before this element fixes the insertion point.
-        if (x > value && (mid == 0 || value > values[mid - 1]))
-            return mid;
-
-        if (!(x >= value))
-            low = mid + 1;
-        else if (x > value)
-            high = mid - 1;
-        else
-            return mid;
-    }
-    return 0;
-}
-}   // namespace f4m_141c5ab70
-
-// @f4 0x141c5aea0
-// CreateNS_NiPSysMeshEmitter::Create   nipsysmeshemitter.cpp:637
-namespace f4m_141c5aeb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysMeshEmitter_CreateObject();
-
-void CreateNS_NiPSysMeshEmitter_Create(void)
-{
-    NiPSysMeshEmitter_CreateObject();
-    return;
-}
-}   // namespace f4m_141c5aeb0
-
 // @f4 0x141c5b830
 // NiPSysMeshEmitter::`scalar deleting destructor'
 namespace f4m_141c5b840 {
@@ -848,26 +717,6 @@ void* NiPSysMeshEmitter_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_141c5b840
-
-// @f4 0x141c5bd70
-// `anonymous namespace'::ConvertHALFToNiPoint3   nipsysmeshemitter.cpp:73
-namespace f4m_141c5bd80 {
-float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
-
-float ConvertHALFToNiPoint3_f(uint64_t arg1, uint64_t arg2)
-{
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg2);
-    const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
-    *reinterpret_cast<float*>(arg1) = callResult1;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg2 + 0x2);
-    const float callResult2 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value4));
-    *reinterpret_cast<float*>(arg1 + 0x4) = callResult2;
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arg2 + 0x4);
-    const float callResult3 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value7));
-    *reinterpret_cast<float*>(arg1 + 0x8) = callResult3;
-    return callResult3;
-}
-}   // namespace f4m_141c5bd80
 
 // @f4 0x141c5bfc0
 // NiSymmetricRandom   nimath.inl:200

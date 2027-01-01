@@ -1867,60 +1867,6 @@ void hknpClosestPointFuncs_compoundVsCompound(void* object, DispatchSource* sour
 }
 }   // namespace f4m_141582450
 
-// @f4 0x1415830f0
-// hkMemoryAllocator::_bufAlloc<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::RootToSectionData>   hkmemoryallocator.h:187
-namespace f4m_141583100 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkcdStaticMeshTreeCommonConfig;
-struct hknpCompressedMeshShapeTreeDataRun;
-
-struct hkcdStaticMeshTree
-{
-    uint8_t unknown000[0x30];
-};
-
-struct RootToSectionData
-{
-    uint8_t unknown000[0x18];
-};
-
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
-};
-
-RootToSectionData* hkMemoryAllocator_bufAlloc_2(hkMemoryAllocator* object, uint32_t& value)
-{
-    int bytes = (int)(value * 0x830);
-    void* memory = object->unknown018(bytes);
-    value = bytes / 0x830;
-    return static_cast<RootToSectionData*>(memory);
-}
-}   // namespace f4m_141583100
-
-// @f4 0x141583140
-// hkMemoryAllocator::_bufAlloc<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::VertexMap>   hkmemoryallocator.h:187
-namespace f4m_141583150 {
-struct Object_141583150 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(uint32_t* size);
-};
-
-void* hkMemoryAllocator_bufAlloc_3(Object_141583150* allocator, uint32_t* size)
-{
-    uint32_t bytes = *size << 3;
-    void* result = allocator->unk18(&bytes);
-    *size = (int)bytes / 8;
-    return result;
-}
-}   // namespace f4m_141583150
-
 // @f4 0x1415853e0
 // hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::aabbCastExternal<hknpCompressedMeshShapeTree,hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled>   hkcdtreequeries.inl:409
 namespace f4m_1415853f0 {

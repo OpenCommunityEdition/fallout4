@@ -4,6 +4,8 @@ class __declspec(dllexport) BSPathingActorAttributes;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
@@ -11,6 +13,7 @@ class __declspec(dllexport) BSPathingActorAttributes;
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementmessage.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"

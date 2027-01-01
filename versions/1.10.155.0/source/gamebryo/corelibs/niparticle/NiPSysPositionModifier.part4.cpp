@@ -55,66 +55,6 @@ NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiClo
 }
 }   // namespace f4m_141c76d00
 
-// @f4 0x141c76dd0
-// NiPSysPositionModifier::LoadBinary   nipsyspositionmodifier.cpp:84
-namespace f4m_141c76de0 {
-void NiPSysModifier_LoadBinary();
-
-void NiPSysPositionModifier_LoadBinary(void)
-{
-    NiPSysModifier_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c76de0
-
-// @f4 0x141c76de0
-// NiPSysPositionModifier::LinkObject   nipsyspositionmodifier.cpp:89
-namespace f4m_141c76df0 {
-void NiPSysModifier_LinkObject();
-
-void NiPSysPositionModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c76df0
-
-// @f4 0x141c76df0
-// NiPSysPositionModifier::RegisterStreamables   nipsyspositionmodifier.cpp:94
-namespace f4m_141c76e00 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysPositionModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c76e00
-
-// @f4 0x141c76e00
-// NiPSysPositionModifier::SaveBinary   nipsyspositionmodifier.cpp:99
-namespace f4m_141c76e10 {
-void NiPSysModifier_SaveBinary();
-
-void NiPSysPositionModifier_SaveBinary(void)
-{
-    NiPSysModifier_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c76e10
-
-// @f4 0x141c76e10
-// NiPSysPositionModifier::IsEqual   nipsyspositionmodifier.cpp:104
-namespace f4m_141c76e20 {
-void NiPSysModifier_IsEqual();
-
-void NiPSysPositionModifier_IsEqual(void)
-{
-    NiPSysModifier_IsEqual();
-    return;
-}
-}   // namespace f4m_141c76e20
-
 // @f4 0x141c76e20
 // NiPSysPositionModifier::CreateObject   nipsyspositionmodifier.cpp:81
 namespace f4m_141c76e30 {
@@ -234,58 +174,6 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
     return true;
 }
 }   // namespace f4m_141c76f30
-
-// @f4 0x141c76ff0
-// NiPSysPositionModifier::NiPSysPositionModifier   nipsyspositionmodifier.cpp:29
-namespace f4m_141c77000 {
-struct DispatchObject141c77000 { const void* dispatch; };
-extern const char DAT_142e2bee8[];
-void NiPSysModifier_ctor(DispatchObject141c77000* self);
-
-DispatchObject141c77000* NiPSysPositionModifier_ctor(DispatchObject141c77000* self)
-{
-    NiPSysModifier_ctor(self);
-    self->dispatch = DAT_142e2bee8;
-    return self;
-}
-}   // namespace f4m_141c77000
-
-// @f4 0x141c77020
-// CreateNS_NiPSysPositionModifier::Create   nipsyspositionmodifier.cpp:81
-namespace f4m_141c77030 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysPositionModifier_CreateObject();
-
-void CreateNS_NiPSysPositionModifier_Create(void)
-{
-    NiPSysPositionModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c77030
-
-// @f4 0x141c77040
-// NiPSysPositionModifier::`scalar deleting destructor'
-namespace f4m_141c77050 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysPositionModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c77050
 
 // @f4 0x142af3af0
 // `dynamic initializer for 'NiPSysPositionModifier::ms_RTTI''   nipsyspositionmodifier.cpp:20

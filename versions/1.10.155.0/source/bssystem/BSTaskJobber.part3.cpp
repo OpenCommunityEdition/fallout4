@@ -12,55 +12,6 @@
 #include "NiObject.h"
 #include <memory>
 
-// @f4 0x141b60b00
-// BSTaskJobber::Task::Task   bstaskjobber.cpp:26
-namespace f4m_141b60b10 {
-// Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
-// src: original RTTI ??_7Task@BSTaskJobber@@6B@. Explicit ABI storage view.
-extern const unsigned char DAT_142e10460[];
-struct Fields {void* first;void* second;};
-namespace BSTaskJobber {
-struct Task {const void* vtable;Fields fields;Task* BSTaskJobber_Task_ctor();};
-Task* Task::BSTaskJobber_Task_ctor(){vtable=DAT_142e10460;memset(&fields,0,sizeof(fields));return this;}
-}
-}   // namespace f4m_141b60b10
-
-// @f4 0x141b60b20
-// BSTaskJobber::Task::~Task   bstaskjobber.cpp:30
-namespace f4m_141b60b30 {
-// The destructor of BSTaskJobber::Task: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-namespace BSTaskJobber {
-// src: RTTI
-class Task {
-public:
-    virtual ~Task();
-};
-}
-
-BSTaskJobber::Task::~Task()
-{
-}
-}   // namespace f4m_141b60b30
-
-// @f4 0x141b60b40
-// BSTaskJobber::Task::TaskYield   bstaskjobber.cpp:34
-namespace f4m_141b60b50 {
-void* BSTaskJobber_YieldTask(void* owner, void* task);
-
-struct Task_141b60b50 {
-    void* unk00;   // 00
-    void* unk08;   // 08
-    void* owner;   // 10
-};
-
-// src: reasoned; BSTaskJobber_YieldTask on the task owner with the task. Name unknown.
-void* BSTaskJobber_Task_TaskYield(Task_141b60b50* task)
-{
-    return BSTaskJobber_YieldTask(task->owner, task);
-}
-}   // namespace f4m_141b60b50
-
 // @f4 0x141b60b60
 // BSTaskJobber::BSTaskJobber   bstaskjobber.cpp:55
 namespace f4m_141b60b70 {
@@ -651,38 +602,6 @@ Object* BSTaskJobber_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_141b613e0
 
-// @f4 0x141b61470
-// BSTaskJobber::Task::`scalar deleting destructor'
-namespace f4m_141b61480 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVTask@BSTaskJobber@@)
-class BSTaskJobber {
-public:
-    class Task {
-    public:
-        virtual ~Task() {}
-    };
-};
-
-// src: RTTI (slot 0 of BSTaskJobber::Task's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTaskJobber::Task* object, unsigned int flags)
-{
-    object->BSTaskJobber::Task::~Task();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b61480
-
 // @f4 0x141b614c0
 // BSTaskJobber::AddTaskJob   bstaskjobber.cpp:178
 #pragma push_macro("_VARIADIC_MAX")
@@ -808,24 +727,3 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(Cls_141b615c0* self)
     return true;
 }
 }   // namespace f4m_141b615c0
-
-// @f4 0x141b61680
-// BSTaskJobber::SubmitCurrentJobListAndSwap   bstaskjobber.cpp:164
-namespace f4m_141b61690 {
-uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
-
-void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3c);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(value1) * 4) + 0x40);
-    if (value2 == 0) {
-        return;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + (static_cast<uint64_t>(value1) * 8) + 0x8);
-    BSJobs_JobList_Submit(value3, 0, 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x3c) ^ 1);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3c);
-    *reinterpret_cast<uint32_t*>(arg1 + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
-    return;
-}
-}   // namespace f4m_141b61690

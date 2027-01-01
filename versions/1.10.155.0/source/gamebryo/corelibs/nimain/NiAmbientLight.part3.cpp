@@ -61,66 +61,6 @@ NiAmbientLight* NiAmbientLight_CreateClone(ObjectStream* stream, void* arg)
 }
 }   // namespace f4m_141bcfae0
 
-// @f4 0x141bcfbb0
-// NiAmbientLight::LoadBinary   niambientlight.cpp:44
-namespace f4m_141bcfbc0 {
-void NiLight_LoadBinary();
-
-void NiAmbientLight_LoadBinary(void)
-{
-    NiLight_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bcfbc0
-
-// @f4 0x141bcfbc0
-// NiAmbientLight::LinkObject   niambientlight.cpp:49
-namespace f4m_141bcfbd0 {
-void NiLight_LinkObject();
-
-void NiAmbientLight_LinkObject(void)
-{
-    NiLight_LinkObject();
-    return;
-}
-}   // namespace f4m_141bcfbd0
-
-// @f4 0x141bcfbd0
-// NiAmbientLight::RegisterStreamables   niambientlight.cpp:57
-namespace f4m_141bcfbe0 {
-void NiLight_RegisterStreamables();
-
-void NiAmbientLight_RegisterStreamables(void)
-{
-    NiLight_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bcfbe0
-
-// @f4 0x141bcfbe0
-// NiAmbientLight::SaveBinary   niambientlight.cpp:65
-namespace f4m_141bcfbf0 {
-void NiLight_SaveBinary();
-
-void NiAmbientLight_SaveBinary(void)
-{
-    NiLight_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bcfbf0
-
-// @f4 0x141bcfbf0
-// NiAmbientLight::IsEqual   niambientlight.cpp:70
-namespace f4m_141bcfc00 {
-void NiLight_IsEqual();
-
-void NiAmbientLight_IsEqual(void)
-{
-    NiLight_IsEqual();
-    return;
-}
-}   // namespace f4m_141bcfc00
-
 // @f4 0x141bcfc00
 // NiAmbientLight::CreateObject   niambientlight.cpp:41
 namespace f4m_141bcfc10 {
@@ -172,53 +112,6 @@ NiAmbientLight* NiAmbientLight_CreateObject()
     return nullptr;
 }
 }   // namespace f4m_141bcfc10
-
-// @f4 0x141bcfcb0
-// NiAmbientLight::NiAmbientLight   niambientlight.cpp:23
-namespace f4m_141bcfcc0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e19628[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiAmbientLight_ctor();
-};
-// Base class constructor.
-void NiLight_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAmbientLight_ctor()
-{
-    NiLight_ctor(this);
-    vftable = DAT_142e19628;
-    return this;
-}
-}   // namespace f4m_141bcfcc0
-
-// @f4 0x141bcfd00
-// NiAmbientLight::`scalar deleting destructor'
-namespace f4m_141bcfd10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiLight_dtor(void*, int);
-
-void* NiAmbientLight_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiLight_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bcfd10
 
 // @f4 0x142aefdb0
 // `dynamic initializer for 'NiAmbientLight::ms_RTTI''   niambientlight.cpp:19

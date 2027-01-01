@@ -52,66 +52,6 @@ void* CreateGuardedProperty_141c257b0(void* self, void* arg) {
 }
 }   // namespace f4m_141c257b0
 
-// @f4 0x141c25880
-// NiFloatExtraDataController::LoadBinary   nifloatextradatacontroller.cpp:125
-namespace f4m_141c25890 {
-void NiExtraDataController_LoadBinary();
-
-void NiFloatExtraDataController_LoadBinary(void)
-{
-    NiExtraDataController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c25890
-
-// @f4 0x141c25890
-// NiFloatExtraDataController::LinkObject   nifloatextradatacontroller.cpp:130
-namespace f4m_141c258a0 {
-void NiExtraDataController_LinkObject();
-
-void NiFloatExtraDataController_LinkObject(void)
-{
-    NiExtraDataController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c258a0
-
-// @f4 0x141c258a0
-// NiFloatExtraDataController::RegisterStreamables   nifloatextradatacontroller.cpp:135
-namespace f4m_141c258b0 {
-void NiExtraDataController_RegisterStreamables();
-
-void NiFloatExtraDataController_RegisterStreamables(void)
-{
-    NiExtraDataController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c258b0
-
-// @f4 0x141c258b0
-// NiFloatExtraDataController::SaveBinary   nifloatextradatacontroller.cpp:140
-namespace f4m_141c258c0 {
-void NiExtraDataController_SaveBinary();
-
-void NiFloatExtraDataController_SaveBinary(void)
-{
-    NiExtraDataController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c258c0
-
-// @f4 0x141c258c0
-// NiFloatExtraDataController::IsEqual   nifloatextradatacontroller.cpp:145
-namespace f4m_141c258d0 {
-void NiExtraDataController_IsEqual();
-
-void NiFloatExtraDataController_IsEqual(void)
-{
-    NiExtraDataController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c258d0
-
 // @f4 0x141c258d0
 // NiFloatExtraDataController::CreateObject   nifloatextradatacontroller.cpp:122
 namespace f4m_141c258e0 {
@@ -159,29 +99,6 @@ void* Create_NiFloatExtraDataController_141c258e0()
     return 0;
 }
 }   // namespace f4m_141c258e0
-
-// @f4 0x141c25980
-// NiFloatExtraDataController::NiFloatExtraDataController   nifloatextradatacontroller.cpp:30
-namespace f4m_141c25990 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1e598[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiFloatExtraDataController_ctor();
-};
-// Base class constructor.
-void NiExtraDataController_ctor_2(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
-{
-    NiExtraDataController_ctor_2(this);
-    vftable = DAT_142e1e598;
-    return this;
-}
-}   // namespace f4m_141c25990
 
 // @f4 0x141c259b0
 // NiFloatExtraDataController::Update   nifloatextradatacontroller.cpp:72
@@ -411,29 +328,6 @@ void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t i
 }
 }   // namespace f4m_141c25b30
 
-// @f4 0x141c25b90
-// NiFloatExtraDataController::NiFloatExtraDataController   nifloatextradatacontroller.cpp:34
-namespace f4m_141c25ba0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1e598[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiFloatExtraDataController_ctor_2();
-};
-// Base class constructor.
-void NiExtraDataController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_2()
-{
-    NiExtraDataController_ctor(this);
-    vftable = DAT_142e1e598;
-    return this;
-}
-}   // namespace f4m_141c25ba0
-
 // @f4 0x141c25bc0
 // NiFloatExtraDataController::InterpolatorIsCorrectType   nifloatextradatacontroller.cpp:100
 namespace f4m_141c25bd0 {
@@ -502,42 +396,6 @@ void Object_141c25bd0::NiFloatExtraDataController_InterpolatorIsCorrectType(Inne
     a_object->Unk2F();
 }
 }   // namespace f4m_141c25bd0
-
-// @f4 0x141c25be0
-// CreateNS_NiFloatExtraDataController::Create   nifloatextradatacontroller.cpp:122
-namespace f4m_141c25bf0 {
-void NiFloatExtraDataController_CreateObject();
-
-void CreateNS_NiFloatExtraDataController_Create(void)
-{
-    NiFloatExtraDataController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c25bf0
-
-// @f4 0x141c25c00
-// NiFloatExtraDataController::`scalar deleting destructor'
-namespace f4m_141c25c10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraDataController_dtor(void*, int);
-
-void* NiFloatExtraDataController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiExtraDataController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c25c10
 
 // @f4 0x142af0c20
 // `dynamic initializer for 'NiFloatExtraDataController::ms_RTTI''   nifloatextradatacontroller.cpp:24

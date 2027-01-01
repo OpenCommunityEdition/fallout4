@@ -46,42 +46,6 @@ uint64_t NiKeyframeManager_LinkObject(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c3b3b0
 
-// @f4 0x141c3b410
-// NiKeyframeManager::RegisterStreamables   nikeyframemanager.cpp:140
-namespace f4m_141c3b420 {
-void NiTimeController_RegisterStreamables();
-
-void NiKeyframeManager_RegisterStreamables(void)
-{
-    NiTimeController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c3b420
-
-// @f4 0x141c3b420
-// NiKeyframeManager::SaveBinary   nikeyframemanager.cpp:146
-namespace f4m_141c3b430 {
-void NiTimeController_SaveBinary();
-
-void NiKeyframeManager_SaveBinary(void)
-{
-    NiTimeController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c3b430
-
-// @f4 0x141c3b430
-// NiKeyframeManager::IsEqual   nikeyframemanager.cpp:152
-namespace f4m_141c3b440 {
-void NiTimeController_IsEqual();
-
-void NiKeyframeManager_IsEqual(void)
-{
-    NiTimeController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c3b440
-
 // @f4 0x141c3b4d0
 // NiKeyframeManager::NiKeyframeManager   nikeyframemanager.cpp:29
 namespace f4m_141c3b4e0 {
@@ -109,50 +73,6 @@ uint64_t NiKeyframeManager_ctor(uint64_t arg1)
     return arg1;
 }
 }   // namespace f4m_141c3b4e0
-
-// @f4 0x141c3b540
-// NiKeyframeManager::TargetIsRequiredType   nikeyframemanager.cpp:33
-namespace f4m_141c3b550 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiAVObject_ms_RTTI;
-
-bool NiKeyframeManager_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiAVObject_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_141c3b550
 
 // @f4 0x141c3b630
 // NiKeyframeManager::Add   nikeyframemanager.cpp:57
@@ -185,19 +105,6 @@ bool NiKeyframeManager_Add(Self* self, RefObject* object)
     return true;
 }
 }   // namespace f4m_141c3b640
-
-// @f4 0x141c3b660
-// CreateNS_NiKeyframeManager::Create   nikeyframemanager.cpp:67
-namespace f4m_141c3b670 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiKeyframeManager_CreateObject();
-
-void CreateNS_NiKeyframeManager_Create(void)
-{
-    NiKeyframeManager_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3b670
 
 // @f4 0x141c3bbf0
 // NiKeyframeManager::`scalar deleting destructor'

@@ -3,8 +3,8 @@
 class __declspec(dllexport) hkbBindable;
 class __declspec(dllexport) hkbEvent;
 class __declspec(dllexport) hkbEventBase;
-class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) hkbEventProperty;
+class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) IStateMachineCallbackSingleton;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkbGeneratorSyncInfo;
@@ -55,11 +55,13 @@ template void hkArrayUtil::construct<hkbStateMachine::TransitionInfoReference>(h
 template void hkArrayUtil::constructWithCopy<hkbStateMachine::StateInfo *>(hkbStateMachine::StateInfo **, int, hkbStateMachine::StateInfo *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo *, int, hkbStateMachine::ProspectiveTransitionInfo const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo *, int, hkbStateMachine::TransitionInfo const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty *, int, hkbEventProperty const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::StateInfo *>(hkbStateMachine::StateInfo **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbBindable *>(hkbBindable **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbStateMachine::DelayedTransitionInfo>(hkbStateMachine::DelayedTransitionInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::TransitionInfoReference>(hkbStateMachine::TransitionInfoReference *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkbEventProperty>(hkbEventProperty *, int, hkTrait::TraitBool<0>);
 template hkbStateMachine::ProspectiveTransitionInfo const * hkAddByteOffsetConst<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo const *, __int64);
 template hkbStateMachine::TransitionInfo const * hkAddByteOffsetConst<hkbStateMachine::TransitionInfo>(hkbStateMachine::TransitionInfo const *, __int64);
 template hkbEventProperty const * hkAddByteOffsetConst<hkbEventProperty>(hkbEventProperty const *, __int64);
@@ -102,6 +104,7 @@ template hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator
 template hkArray<hkbStateMachine::DelayedTransitionInfo, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkbEventProperty, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkbStateMachine::StateInfo *>::~hkArrayBase();
 template hkArrayBase<hkbBindable *>::~hkArrayBase();
 template hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::~hkArrayBase();
@@ -136,6 +139,7 @@ template void hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::_clearAndDeall
 template void hkArrayBase<hkbStateMachine::DelayedTransitionInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbStateMachine::TransitionInfoReference>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbStateMachine::TransitionInfo>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkbEventProperty>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkbStateMachine::ProspectiveTransitionInfo & hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::_expandOne(hkMemoryAllocator &);
 template hkbStateMachine::TransitionInfoReference & hkArrayBase<hkbStateMachine::TransitionInfoReference>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hkbStateMachine::StateInfo *>::_pushBack(hkMemoryAllocator &, hkbStateMachine::StateInfo *const &);
@@ -157,12 +161,14 @@ template void hkArrayBase<hkbBindable *>::clear();
 template void hkArrayBase<hkbStateMachine::DelayedTransitionInfo>::clear();
 template void hkArrayBase<hkbStateMachine::TransitionInfoReference>::clear();
 template void hkArrayBase<hkbStateMachine::TransitionInfo>::clear();
+template void hkArrayBase<hkbEventProperty>::clear();
 template void hkArray<hkbStateMachine::StateInfo *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbBindable *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbStateMachine::DelayedTransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkbEventProperty, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArrayBase<hkbStateListener *>::copy(hkbStateListener **, hkbStateListener *const *, int);
 template hkArrayBase<hkbStateListener *> & hkArrayBase<hkbStateListener *>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbStateListener *> const &, hkTrait::TraitBool<1>);
 template hkbStateMachine::ProspectiveTransitionInfo & hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>::expandOne();

@@ -162,30 +162,6 @@ void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* s
 }
 }   // namespace f4m_141c68340
 
-// @f4 0x141c68460
-// NiPSysAirFieldModifier::LinkObject   nipsysairfieldmodifier.cpp:378
-namespace f4m_141c68470 {
-void NiPSysFieldModifier_LinkObject();
-
-void NiPSysAirFieldModifier_LinkObject(void)
-{
-    NiPSysFieldModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c68470
-
-// @f4 0x141c68470
-// NiPSysAirFieldModifier::RegisterStreamables   nipsysairfieldmodifier.cpp:383
-namespace f4m_141c68480 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysAirFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c68480
-
 // @f4 0x141c68480
 // NiPSysAirFieldModifier::SaveBinary   nipsysairfieldmodifier.cpp:388
 namespace f4m_141c68490 {
@@ -381,19 +357,6 @@ void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloning
     }
 }
 }   // namespace f4m_141c68f80
-
-// @f4 0x141c69990
-// CreateNS_NiPSysAirFieldModifier::Create   nipsysairfieldmodifier.cpp:348
-namespace f4m_141c699a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysAirFieldModifier_CreateObject();
-
-void CreateNS_NiPSysAirFieldModifier_Create(void)
-{
-    NiPSysAirFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c699a0
 
 // @f4 0x141c699c0
 // NiPSysAirFieldModifier::`scalar deleting destructor'

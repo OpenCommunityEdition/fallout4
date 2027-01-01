@@ -9,22 +9,40 @@ class __declspec(dllexport) IOManager;
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanager.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscriptarraywrapper.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
+#include "game/script/bgsgamescriptinventoryobj.h"
 #include "game/script/eventhandlers/bgsgamescriptanimcallbackmgr.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/gridcell.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/bgslocationreftype.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -33,6 +51,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSScript::ArrayWrapper<TESObjectREFR *>::ArrayWrapper(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, BSScript::IVirtualMachine &);
 template unsigned int BSTArray<BGSComponent const *, BSScrapArrayAllocator>::Add<BGSComponent *>(BGSComponent *);
 template unsigned int BSTArray<TESForm *, BSScrapArrayAllocator>::Add<TESBoundObject *>(TESBoundObject *);
 template unsigned int BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::Add<TESForm *, BGSTypedFormValuePair::SharedVal>(TESForm *, BGSTypedFormValuePair::SharedVal);
@@ -51,6 +70,9 @@ template void BSScript::IVirtualMachine::PostErrorToLogger<char const[89]>(char 
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[97]>(char const (&)[97], unsigned int, BSScript::ErrorLogger::Severity) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[100]>(char const (&)[100], unsigned int, BSScript::ErrorLogger::Severity) const;
 template BSStorageDefs::ErrorCode BSStorage::Read<float>(float &) const;
+template void BSScript::ArrayWrapper<BGSLocationRefType *>::ReplaceArray<BSScrapArrayAllocator>(BSTArray<BGSLocationRefType *, BSScrapArrayAllocator> const &, BSScript::IVirtualMachine &);
+template void BSScript::ArrayWrapper<TESObjectREFR *>::ReplaceArray<BSScrapArrayAllocator>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, BSScript::IVirtualMachine &);
+template void BSScript::ArrayWrapper<BGSLocationRefType *>::ReplaceArray<BSTArrayHeapAllocator>(BSTArray<BGSLocationRefType *, BSTArrayHeapAllocator> const &, BSScript::IVirtualMachine &);
 template BSStorageDefs::ErrorCode BSStorage::Write<float>(float);
 template void BSStorageDefs::StreamBuffer::Write<float>(float);
 template BSStorageDefs::ErrorCode BSStorage::Write<bool>(bool);
@@ -58,6 +80,12 @@ template void BSStorageDefs::StreamBuffer::Write<bool>(bool);
 template ExtraDataList & std::forward<ExtraDataList &>(ExtraDataList &);
 template std::function<void (ExtraDataList &)> && std::forward<std::function<void (ExtraDataList &)>>(std::function<void (ExtraDataList &)> &);
 template GameScript::AnimCallbackMgr::AnimEvent && std::move<GameScript::AnimCallbackMgr::AnimEvent &>(GameScript::AnimCallbackMgr::AnimEvent &);
+template BSScript::ArrayWrapper<float>::ArrayWrapper(BSScript::IVirtualMachine &);
+template BSScript::ArrayWrapper<float>::ArrayWrapper(BSScript::ArrayWrapper<float> const &);
+template BSScript::ArrayWrapper<BGSLocationRefType *>::ArrayWrapper(BSScript::IVirtualMachine &);
+template BSScript::ArrayWrapper<BGSLocationRefType *>::ArrayWrapper(BSScript::ArrayWrapper<BGSLocationRefType *> const &);
+template BSScript::ArrayWrapper<TESObjectREFR *>::ArrayWrapper(BSScript::IVirtualMachine &);
+template BSScript::ArrayWrapper<TESObjectREFR *>::ArrayWrapper(BSScript::ArrayWrapper<TESObjectREFR *> const &);
 template BSScrapArray<BGSLocationRefType *>::BSScrapArray(unsigned int);
 template BSScrapArray<BGSComponent const *>::BSScrapArray();
 template BSTArray<BGSLocationRefType *, BSScrapArrayAllocator>::BSTArray(unsigned int);
@@ -90,6 +118,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPoint
 template BSTSingletonSDM<GameScript::AnimCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::AnimCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::AnimCallbackMgr>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::AnimCallbackMgr>::~BSTSingletonSDMOpStaticBuffer();
+template BSTThreadScrapFunction<void (ExtraDataList &)>::~BSTThreadScrapFunction();
 template std::_Func_base<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<void (ExtraDataList &)>::~function();
@@ -112,6 +141,8 @@ template unsigned int BSTArray<TESForm *, BSScrapArrayAllocator>::GetIndex(BSTAr
 template void BSTSingletonSDM<GameScript::AnimCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameScript::AnimCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::AnimCallbackMgr>>>::InitSDM();
 template bool BSTArray<BGSLocationRefType *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template struct Emit<bool (*)(GameScript::RefrOrInventoryObj &), &BSScript::SelfTraits<GameScript::RefrOrInventoryObj>::IsValid>;
+template bool BSScript::SelfTraits<TESObjectREFR>::IsValid(TESObjectREFR *&);
 template void BSTSingletonSDM<GameScript::AnimCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameScript::AnimCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::AnimCallbackMgr>>>::KillSDM();
 template void BSTArray<TESForm *, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -119,10 +150,17 @@ template void * BSTSingletonSDMOpStaticBuffer<GameScript::AnimCallbackMgr>::QBuf
 template struct Emit<bool (BGSInventoryItem::ModifyModDataFunctor::*)() const, &BGSInventoryItem::ModifyModDataFunctor::QEquipLocked>;
 template struct Emit<TESBoundObject * (BGSInventoryItem::ModifyModDataFunctor::*)() const, &BGSInventoryItem::ModifyModDataFunctor::QFoundObject>;
 template BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template BSScript::TypeInfo BSScript::ArrayWrapper<float>::QTypeInfo(BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::ArrayWrapper<BGSLocationRefType *>::QTypeInfo(BSScript::IVirtualMachine &);
+template BSScript::TypeInfo BSScript::ArrayWrapper<TESObjectREFR *>::QTypeInfo(BSScript::IVirtualMachine &);
 template BSScript::Variable BSScript::ArrayWrapper<float>::QVariable() const;
 template BSScript::Variable BSScript::ArrayWrapper<BGSLocationRefType *>::QVariable() const;
+template BSScript::Variable BSScript::ArrayWrapper<TESObjectREFR *>::QVariable() const;
 template void BSTArray<TESForm *, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<TESForm *> BSTArray<TESForm *, BSScrapArrayAllocator>::RemoveAt(BSTArrayIterator<TESForm *>);
+template struct Emit<void (TESObjectREFR::*)(bool), &TESObjectREFR::SetNoFavorAllowed>;
+template struct Emit<GameScript::RefrOrInventoryObj * (*)(GameScript::RefrOrInventoryObj &), &BSScript::SelfTraits<GameScript::RefrOrInventoryObj>::TypeToPointer>;
+template TESObjectREFR * BSScript::SelfTraits<TESObjectREFR>::TypeToPointer(TESObjectREFR *&);
 template bool std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template void std::_Func_class<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<void, ExtraDataList &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);

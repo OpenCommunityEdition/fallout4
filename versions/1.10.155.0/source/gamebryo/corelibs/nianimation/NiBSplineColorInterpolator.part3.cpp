@@ -2,51 +2,6 @@
 #include "NiObject.h"
 #include <stdint.h>
 
-// @f4 0x141c36520
-// NiBSplineColorInterpolator::IsEqual   nibsplinecolorinterpolator.cpp:192
-namespace f4m_141c36530 {
-// src: modding community (NiColorA)
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-// src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
-class NiBSplineColorInterpolator {
-public:
-    virtual ~NiBSplineColorInterpolator();
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    NiColorA color;          // 30
-    uint32_t colorHandle;    // 40
-};
-
-bool NiBSplineInterpolator_IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolator* other);  // NiBSplineInterpolator::IsEqual
-
-// src: modding community (NiObject::IsEqual, overridden by NiBSplineColorInterpolator) and RTTI. Equal when the
-// B-spline base is equal, the constant colour matches and both use the same control-point handle.
-bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolator* other)
-{
-    if (!NiBSplineInterpolator_IsEqual(interpolator, other)) {
-        return false;
-    }
-    if (interpolator->color.r != other->color.r || interpolator->color.g != other->color.g ||
-        interpolator->color.b != other->color.b || interpolator->color.a != other->color.a) {
-        return false;
-    }
-    if (other->colorHandle != interpolator->colorHandle) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c36530
-
 // @f4 0x141c36700
 // NiBSplineColorInterpolator::Update   nibsplinecolorinterpolator.cpp:49
 namespace f4m_141c36710 {

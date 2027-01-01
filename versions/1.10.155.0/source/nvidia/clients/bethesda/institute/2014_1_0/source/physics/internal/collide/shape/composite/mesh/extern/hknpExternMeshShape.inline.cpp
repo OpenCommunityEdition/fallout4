@@ -1,45 +1,37 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpExternMeshShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkVector4fComparison;
-
-#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/math/vector/hkvector4fcomparison.h"
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/system/hardware/hkhardwareinfo.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
+#include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
+#include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
+#include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/object/hksingleton.h"
 
 template void hkMemoryAllocator::_bufFree<unsigned int>(void *, int);
+template void hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::append<hkcdSimdTree::Node>(hkArrayBase<hkcdSimdTree::Node> const &);
+template void hkArrayUtil::construct<hkcdDynamicTree::CodecRawUint>(hkcdDynamicTree::CodecRawUint *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<unsigned int>(unsigned int *, int, unsigned int const *, hkTrait::TraitBool<1>);
-template void hkMemUtil::memCpyOneAligned<4, 4>(void *, void const *);
-template void hkVector4fComparison::set<1>();
-template void hkVector4fComparison::set<3>();
-template void hkVector4fComparison::set<8>();
-template void hkVector4fComparison::set<9>();
-template void hkVector4fComparison::set<10>();
-template void hkVector4fComparison::set<11>();
-template void hkVector4fComparison::set<12>();
-template void hkVector4fComparison::set<13>();
-template void hkVector4fComparison::set<14>();
-template hkArray<unsigned int, hkContainerHeapAllocator>::hkArray(unsigned int *, int, int);
-template hkArrayBase<unsigned int>::hkArrayBase(unsigned int *, int, int);
-template hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>::~hkInplaceArray();
-template hkArray<unsigned int, hkContainerHeapAllocator> & hkArray<unsigned int, hkContainerHeapAllocator>::operator=(hkArray<unsigned int, hkContainerHeapAllocator> const &);
-template void hkArrayBase<unsigned int>::_append(hkMemoryAllocator &, unsigned int const *, int);
-template void hkArray<unsigned int, hkContainerHeapAllocator>::append(unsigned int const *, int);
-template unsigned int & hkArrayBase<unsigned int>::back();
-template void hkArrayBase<unsigned int>::copy(unsigned int *, unsigned int const *, int);
-template hkArrayBase<unsigned int> & hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllocator &, hkArrayBase<unsigned int> const &, hkTrait::TraitBool<1>);
-template hkHardwareInfo & hkSingleton<hkHardwareInfo>::getInstance();
-template void hkArrayBase<unsigned int>::popBack(int);
-template void hkArrayBase<unsigned int>::pushBackUnchecked(unsigned int const &);
-template void hkArrayBase<unsigned int>::removeAt(int);
-template void hkArray<unsigned int, hkContainerHeapAllocator>::swap(hkArray<unsigned int, hkContainerHeapAllocator> &);
+template void hkArrayUtil::constructWithArray<hkcdSimdTree::Node>(hkcdSimdTree::Node *, int, hkcdSimdTree::Node const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithCopy<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext *, int, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &, hkTrait::TraitBool<1>);
+template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::copyTo<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> &) const;
+template void hkArrayUtil::destruct<hkcdDynamicTree::CodecRawUint>(hkcdDynamicTree::CodecRawUint *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask *, int, hkTrait::TraitBool<0>);
+template int hkIntVector::getComponent<1>() const;
+template int hkIntVector::getComponent<3>() const;
+template hkVector4f const & hkVector4f::getConstant<46>();
+template unsigned int hkIntVector::getU32<1>() const;
+template unsigned int hkIntVector::getU32<2>() const;
 
 #ifdef BETAVERSION
-template void hkVector4fComparison::set<7>();
+template unsigned int hkIntVector::getU32<3>() const;
+template unsigned int hkIntVector::getU32<0>() const;
 #endif

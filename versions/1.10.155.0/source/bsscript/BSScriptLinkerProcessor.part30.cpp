@@ -5667,15 +5667,6 @@ void** Internal_CachedErrorMessageImpl_ctor_27(void** apThis, void* apValue)
 }
 }   // namespace f4m_1427a5cb0
 
-// @f4 0x1427a6bc0
-// BSTThreadScrapFunction<BSFixedString __cdecl(void)>::~BSTThreadScrapFunction<BSFixedString __cdecl(void)>   bstscrapfunction.h:95
-namespace f4m_1427a6bd0 {
-void BSTThreadScrapFunction_dtor(std::function<void()>* callback)
-{
-    callback->~function();
-}
-}   // namespace f4m_1427a6bd0
-
 // @f4 0x1427a6c40
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >::~CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >
 namespace f4m_1427a6c50 {

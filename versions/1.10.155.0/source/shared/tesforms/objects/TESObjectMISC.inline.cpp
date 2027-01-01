@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsmod_object.h"

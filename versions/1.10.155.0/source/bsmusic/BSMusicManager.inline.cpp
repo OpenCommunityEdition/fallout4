@@ -5,6 +5,7 @@ class __declspec(dllexport) BSIMusicType;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstpriorityqueue.h"
 #include "bsmusic/bsimusictype.h"
 #include "bsmusic/bsmusicevent.h"
 #ifdef BETAVERSION

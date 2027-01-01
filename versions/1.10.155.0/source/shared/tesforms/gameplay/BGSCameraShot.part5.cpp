@@ -1270,46 +1270,6 @@ int lambda_4fa4cba8_op_call(TypeMatcher* matcher, Form** slot)
 }
 }   // namespace f4m_1404a5980
 
-// @f4 0x1404a5a90
-// IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::GetRagdollPoseAABBFunctor>   ianimationgraphmanagerholder.h:98
-namespace f4m_1404a5aa0 {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph, then drops the reference (deleting the result at zero).
-// src: reasoned (the shape of a smart pointer local; name unknown)
-
-class Result_1404a5aa0 {
-public:
-    virtual ~Result_1404a5aa0();
-
-    volatile long refCount;  // 08
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph(Result_1404a5aa0* a_result, void* a_arg);
-
-class Object_1404a5aa0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result_1404a5aa0** a_result);  // 20
-
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph(void* a_arg);
-};
-
-void Object_1404a5aa0::IAnimationGraphManagerHolder_ForEachAnimationGraph(void* a_arg)
-{
-    Result_1404a5aa0* result = 0;
-    if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph(result, a_arg);
-    }
-    Result_1404a5aa0* held = result;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
-        delete held;
-    }
-}
-}   // namespace f4m_1404a5aa0
-
 // @f4 0x1404a5bc0
 // BGSCameraShotContext::BGSCameraShotContext   bgscamerashot.cpp:75
 namespace f4m_1404a5bd0 {

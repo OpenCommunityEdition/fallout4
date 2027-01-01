@@ -1,24 +1,62 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatAimController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatTargetPtr;
+class __declspec(dllexport) CombatAimController;
+class __declspec(dllexport) CombatDisableAimController;
+class __declspec(dllexport) CombatMatchTargetAimController;
+class __declspec(dllexport) CombatMeleeAimController;
+class __declspec(dllexport) CombatProjectileAimController;
+class __declspec(dllexport) CombatTrackTargetAimController;
+class __declspec(dllexport) BGSLoadGameBuffer;
+class __declspec(dllexport) CombatInventory;
+class __declspec(dllexport) CombatState;
+class __declspec(dllexport) BGSSaveGameBuffer;
+#ifdef BETAVERSION
+class __declspec(dllexport) AITimeStamp;
+class __declspec(dllexport) AITimer;
+#endif
+
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combataimcontroller.h"
+#include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatinventory.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatstate.h"
+#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/magic/magicitem.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bsmain/bspointerhandle.h"
+#include "game/ai/aitimer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handletypes.h"
 #endif
 
 template BGSObjectInstance::operator MagicItem *() const;
+template float CombatUtilities::CalculateDistance<TESObjectREFR *, NiPoint3>(TESObjectREFR *const &, NiPoint3 const &);
 template float CombatUtilities::CalculateXYDistance<NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &);
+template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<TESObjectREFR *, NiPoint3>(TESObjectREFR *const &, NiPoint3 const &);
+template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<CombatHandlePtr<Actor>, CombatTargetPtr>(CombatHandlePtr<Actor> const &, CombatTargetPtr const &);
 template bool CombatUtilities::CheckDistanceBetween<NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &, float, float);
 template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckXYDistance<NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &);
 template void BGSSaveGameBuffer::SaveSimpleData<NiPoint2>(NiPoint2);
@@ -91,6 +129,7 @@ template bool BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>
 template CombatProjectileDebugData::ProjectileData *& BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatProjectileDebugData::ProjectileData *const & BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<NiPoint3, NiPoint3> & BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template CombatHandlePtr<TESObjectREFR>::operator TESObjectREFR *() const;
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
@@ -112,17 +151,56 @@ template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::Add<float, NiPointer<CombatProjectileDebugData>>(float, NiPointer<CombatProjectileDebugData>);
 template unsigned int BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::Add<NiPoint3, NiPoint3>(NiPoint3, NiPoint3);
 template void ClearArray<CombatProjectileDebugData::ProjectileData, BSTArrayHeapAllocator>(BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator> &, bool);
+template void BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::ConstructItems<NiPointer<CombatProjectileDebugData> const &>(unsigned int, unsigned int, NiPointer<CombatProjectileDebugData> const &);
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::ConstructItems<float, NiPointer<CombatProjectileDebugData>>(unsigned int, unsigned int, float, NiPointer<CombatProjectileDebugData>);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems<NiPoint3, NiPoint3>(unsigned int, unsigned int, NiPoint3, NiPoint3);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template CombatProjectileDebugData::ProjectileData *&& std::move<CombatProjectileDebugData::ProjectileData *&>(CombatProjectileDebugData::ProjectileData *&);
+template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::AsKeyStorage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template BSScrapArray<NiPointer<CombatProjectileDebugData>>::BSScrapArray();
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::BSTArray();
+template BSTScatterTableDefaultKVStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::BSTScatterTableDefaultKVStorage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatProjectileDebugData> const &);
 template BSTTuple<NiPoint3, NiPoint3>::BSTTuple(NiPoint3 const &, NiPoint3 const &);
+template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::~AsKeyStorage();
+template BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::~BSTArray();
+template BSTScatterTableDefaultKVStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::~BSTScatterTableDefaultKVStorage();
+template BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>::~BSTTuple();
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>::operator()(CombatProjectileDebugData::ProjectileData *);
 template unsigned int BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::Add(CombatProjectileDebugData::ProjectileData *&&);
+template unsigned int BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::Add(NiPointer<CombatProjectileDebugData> const &);
 template unsigned int BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::AddUninitialized();
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *) const;
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<NiPointer<CombatProjectileDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template CombatProjectileDebugData::ProjectileData *& BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::GetFirst();
 template BSTTuple<NiPoint3, NiPoint3> & BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::GetFirst();
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template bool BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>>>::SetAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::SetValue(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
+template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);
 template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::end() const;
 #endif

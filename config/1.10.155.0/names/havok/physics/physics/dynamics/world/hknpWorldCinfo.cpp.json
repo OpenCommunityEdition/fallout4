@@ -15,13 +15,5 @@
 "?setBroadPhaseSize@hknpWorldCinfo@f4m_1416a44e0@@QEAAXM@Z": "?setBroadPhaseSize@hknpWorldCinfo@@QEAAXM@Z",
 "?setSolverType@hknpWorldCinfo@f4m_1416a3c70@@QEAAXW4SolverType@12@@Z": "?setSolverType@hknpWorldCinfo@@QEAAXW4SolverType@1@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"3": {
-"?ResetHavokReferenceSlot_1416a4760@f4m_1416a4760@@YAXAEAPEAVhkReferencedObject1416a4760@1@@Z": "??1?$hkRefPtr@VhknpCollisionFilter@@@@QEAA@XZ",
-"?hkRefPtr_ctor_4@f4m_1416a46b0@@YAPEAXPEAX@Z": "??0?$hkRefPtr@VhknpCollisionFilter@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkRefPtr_ctor_5@f4m_1416a46c0@@YAPEAUPointer@1@PEAU21@@Z": "??0?$hkRefPtr@VhknpCollisionFilter@@@@QEAA@XZ",
-"?hkRefPtr_ctor_8@f4m_1416a46f0@@YAPEAXPEAX@Z": "??0?$hkRefPtr@VhknpShapeTagCodec@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkRefPtr_op_assign_4@PackedRefPointer@f4m_1416a49a0@@QEAAXAEBU12@@Z": "??4?$hkRefPtr@VhknpCollisionFilter@@@@QEAAXAEBV0@@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

@@ -132,18 +132,6 @@ void NiLinRotKey_DeleteArray(void* apArg1)
 }
 }   // namespace f4m_141c4fb20
 
-// @f4 0x141c4fdb0
-// NiLinRotKey::Interpolate   nilinrotkey.cpp:64
-namespace f4m_141c4fdc0 {
-class NiQuaternion { public: float w,x,y,z; void Slerp(float, const NiQuaternion&, const NiQuaternion&); };
-struct RotationKey { float time; NiQuaternion value; };
-
-void NiLinRotKey_Interpolate(float weight, const RotationKey* left, const RotationKey* right, NiQuaternion* result)
-{
-    result->Slerp(weight, left->value, right->value);
-}
-}   // namespace f4m_141c4fdc0
-
 // @f4 0x141c4fdd0
 // NiLinRotKey::FillDerivedVals   nilinrotkey.cpp:37
 namespace f4m_141c4fde0 {
@@ -175,19 +163,6 @@ Object* NiLinRotKey_ctor(Object* object)
     return object;
 }
 }   // namespace f4m_141c4fdf0
-
-// @f4 0x141c4fe10
-// NiLinRotKeyautoloader::NiLinRotKeyautoloader   nilinrotkey.cpp:20
-namespace f4m_141c4fe20 {
-extern int NiLinRotKeyautoloaderresult;
-int NiLinRotKey_RegisterLoader(void*);
-
-void* NiLinRotKeyautoloader_ctor(void* apArg1)
-{
-    NiLinRotKeyautoloaderresult = NiLinRotKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4fe20
 
 // @f4 0x141c4fe40
 // NiLinRotKey::`vector deleting destructor'

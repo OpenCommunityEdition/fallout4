@@ -1,8 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedurePursue.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedurepursue.h"
 #include "shared/ai/iprocedure.h"
 

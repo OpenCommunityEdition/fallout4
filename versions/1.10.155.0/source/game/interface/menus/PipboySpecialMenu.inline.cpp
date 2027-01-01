@@ -3,9 +3,13 @@
 class __declspec(dllexport) PipboyDataManager;
 
 #include "bscore/bsstring.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
+#include "game/interface/pipboyspecialdata.h"
 
 template PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>> * PipboyObject::GetPrimitiveMember<BSStringT<char, -1, ::DynamicMemoryManagementPol>>(BSFixedString const &);

@@ -59,15 +59,6 @@ void TESEnchantableForm::TESEnchantableForm_InitializeDataComponent()
 }
 }   // namespace f4m_140150450
 
-// @f4 0x140150460
-// TESEnchantableForm::ClearDataComponent   tesenchantableform.cpp:45
-namespace f4m_140150470 {
-// Does nothing (an empty override or callback).
-void TESEnchantableForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_140150470
-
 // @f4 0x140150470
 // TESEnchantableForm::InitComponent   tesenchantableform.cpp:126
 namespace f4m_140150480 {

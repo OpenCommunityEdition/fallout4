@@ -50,24 +50,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_1401380a0
 
-// @f4 0x1401380e0
-// BGSAttackDataForm::BGSAttackDataForm   bgsattackdataform.cpp:19
-namespace f4m_1401380f0 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned __int64 u8;
-};
-extern void* DAT_142c57c48[];
-
-Object* BGSAttackDataForm_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c57c48;
-	apThis->u8 = 0;
-	return apThis;
-}
-}   // namespace f4m_1401380f0
-
 // @f4 0x140138100
 // BGSAttackDataForm::~BGSAttackDataForm   bgsattackdataform.cpp:24
 namespace f4m_140138110 {
@@ -97,15 +79,6 @@ void BGSAttackDataForm_dtor(Object* apThis)
 	apThis->pVtable = DAT_142c4bf38;
 }
 }   // namespace f4m_140138110
-
-// @f4 0x140138140
-// BGSAttackDataForm::InitializeDataComponent   bgsattackdataform.cpp:29
-namespace f4m_140138150 {
-// Does nothing (an empty override or callback).
-void BGSAttackDataForm_InitializeDataComponent()
-{
-}
-}   // namespace f4m_140138150
 
 // @f4 0x140138150
 // BGSAttackDataForm::ClearDataComponent   bgsattackdataform.cpp:34
@@ -224,22 +197,6 @@ void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* comp
     }
 }
 }   // namespace f4m_140138190
-
-// @f4 0x140138200
-// BGSAttackDataForm::Load   bgsattackdataform.cpp:64
-namespace f4m_140138210 {
-extern "C" void BGSAttackDataForm_AllocateData(void* self);
-extern "C" void BGSAttackDataMap_Load(void* self, void* a, void* b);
-
-extern "C" void BGSAttackDataForm_Load(void* self, void* a, void* b)
-{
-    if (b == nullptr) {
-        return;
-    }
-    BGSAttackDataForm_AllocateData(self);
-    BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), a, b);
-}
-}   // namespace f4m_140138210
 
 // @f4 0x140138370
 // BGSAttackDataForm::AllocateData   bgsattackdataform.cpp:105
@@ -545,31 +502,6 @@ void* init_MaxKeyValue_3(void) {
     return atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_1429aa700
-
-// @f4 0x1429aa700
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_1429aa710 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_1429aa710
-
-// @f4 0x1429aa720
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_1429aa730 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_1429aa730
 
 // @f4 0x1429aa740
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

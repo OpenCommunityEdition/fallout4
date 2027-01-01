@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSMultiIndexTriShape;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

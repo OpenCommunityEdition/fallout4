@@ -20,7 +20,6 @@
 "?DAT_146571318@f4m_142b0b860@@3P6AXXZEA": "?hclBoneSpaceSkinPNTBOperatorTypeInfo@@3VhkTypeInfo@@B+0x18",
 "?DAT_146571320@f4m_142b0b860@@3PEAXEA": "?hclBoneSpaceSkinPNTBOperatorTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_146571328@f4m_142b0b860@@3_KA": "?hclBoneSpaceSkinPNTBOperatorTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?DeletehclBoneSpaceSkinPNTBOperator@f4m_141df7c00@@YAPEAXPEAXI@Z": "??_EhclBoneSpaceSkinPNTBOperator@@UEAAPEAXI@Z",
 "?cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator_f@f4m_141df7b20@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator",
 "?cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator_f@f4m_142b0b860@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator",
 "?finishLoadedObjecthclBoneSpaceSkinPNTBOperator@f4m_142b0b860@@YAXXZ": "finishLoadedObjecthclBoneSpaceSkinPNTBOperator",
@@ -29,15 +28,9 @@
 "?hclBoneSpaceSkinPNTBOperatorClass_Members@f4m_142b0b7f0@@3PAEA": "hclBoneSpaceSkinPNTBOperatorClass_Members",
 "?hclBoneSpaceSkinPNTBOperatorClass_f@f4m_142b0b7f0@@3PAEA": "?hclBoneSpaceSkinPNTBOperatorClass@@3VhkClass@@B",
 "?hclBoneSpaceSkinPNTBOperatorTypeInfo_f@f4m_142b0b860@@3PEBXEB": "?hclBoneSpaceSkinPNTBOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hclBoneSpaceSkinPNTBOperator_dtor@f4m_141df7c00@@YAXPEAX@Z": "??1hclBoneSpaceSkinPNTBOperator@@UEAA@XZ",
 "?hkClass_ctor@f4m_142b0b7f0@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df7c00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@NameString_141df7b60@f4m_141df7b60@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hclBoneSpaceSkinPNTBOperatorClass@f4m_142b0b7f0@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTBOperatorClass''",
 "?init_hclBoneSpaceSkinPNTBOperatorTypeInfo@f4m_142b0b860@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTBOperatorTypeInfo''"
-},
-"4": {
-"?hclBoneSpaceSkinPNTBOperator_op_delete@f4m_141df7bb0@@YAXPEAX_K@Z": "??3hclBoneSpaceSkinPNTBOperator@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df7bb0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141df7bb0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

@@ -3,9 +3,12 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bsnavmeshedgeextrainfo.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 
 template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);

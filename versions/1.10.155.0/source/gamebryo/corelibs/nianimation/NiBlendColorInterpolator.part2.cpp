@@ -66,55 +66,6 @@ void LoadBinary(BlendColorInterpolatorView* interpolator, NiStream& stream)
 }
 }   // namespace f4m_141c31b00
 
-// @f4 0x141c31bd0
-// NiBlendColorInterpolator::IsEqual   niblendcolorinterpolator.cpp:188
-namespace f4m_141c31be0 {
-// src: RTTI (.?AVNiBlendColorInterpolator@@); compared fields from this function
-class NiBlendColorInterpolator {
-public:
-    virtual ~NiBlendColorInterpolator();
-
-    uint32_t unk8;
-    uint32_t unkC;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t unk40;
-    uint32_t unk44;
-    float value48;  // 48
-    float value4C;  // 4C
-    float value50;  // 50
-    float value54;  // 54
-};
-
-bool NiBlendInterpolator_IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* other);  // the base class's IsEqual
-
-// src: modding community (NiObject::IsEqual, slot 31, overridden by NiBlendColorInterpolator) and RTTI. Equal when the base class part is
-// equal and each of the class's own compared fields match.
-bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* other)
-{
-    if (!NiBlendInterpolator_IsEqual(object, other)) {
-        return false;
-    }
-    if (object->value48 != other->value48 ||
-        object->value4C != other->value4C ||
-        object->value50 != other->value50 ||
-        object->value54 != other->value54) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c31be0
-
 // @f4 0x141c31e70
 // NiBlendColorInterpolator::StoreSingleValue   niblendcolorinterpolator.cpp:49
 namespace f4m_141c31e80 {

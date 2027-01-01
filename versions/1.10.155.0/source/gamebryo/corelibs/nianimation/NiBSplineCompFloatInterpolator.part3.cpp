@@ -68,35 +68,3 @@ bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiOb
     return true;
 }
 }   // namespace f4m_141c372d0
-
-// @f4 0x141c37460
-// NiBSplineCompFloatInterpolator::Update   nibsplinecompfloatinterpolator.cpp:46
-namespace f4m_141c37470 {
-struct Spline {
-    void NiBSplineData_GetCompactedValueDegree3(float time,float* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
-};
-struct Interpolator {
-    virtual void slot0();
-    void* field08;
-    float lastTime;
-    int field14;
-    float startTime,endTime;
-    Spline* spline;
-    void* controlData;
-    float cached;
-    unsigned int startIndex;
-    
-    float bias,multiplier;
-    bool NiBSplineCompFloatInterpolator_Update(float time,void* object,float* output);
-};
-bool Interpolator::NiBSplineCompFloatInterpolator_Update(float time,void*,float* output)
-{
-    if(lastTime==time){*output=cached;return true;}
-    if(startIndex!=0xffff) {
-        spline->NiBSplineData_GetCompactedValueDegree3((time-startTime)/(endTime-startTime),&cached,1,controlData,startIndex,bias,multiplier);
-    }
-    *output=cached;
-    lastTime=time;
-    return true;
-}
-}   // namespace f4m_141c37470

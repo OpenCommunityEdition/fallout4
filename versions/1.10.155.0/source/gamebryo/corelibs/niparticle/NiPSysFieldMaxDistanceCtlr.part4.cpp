@@ -55,96 +55,6 @@ NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* sel
 }
 }   // namespace f4m_141c723a0
 
-// @f4 0x141c72470
-// NiPSysFieldMaxDistanceCtlr::LoadBinary   nipsysfieldmaxdistancectlr.cpp:76
-namespace f4m_141c72480 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c72480
-
-// @f4 0x141c72480
-// NiPSysFieldMaxDistanceCtlr::LinkObject   nipsysfieldmaxdistancectlr.cpp:81
-namespace f4m_141c72490 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c72490
-
-// @f4 0x141c72490
-// NiPSysFieldMaxDistanceCtlr::RegisterStreamables   nipsysfieldmaxdistancectlr.cpp:86
-namespace f4m_141c724a0 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c724a0
-
-// @f4 0x141c724a0
-// NiPSysFieldMaxDistanceCtlr::SaveBinary   nipsysfieldmaxdistancectlr.cpp:91
-namespace f4m_141c724b0 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c724b0
-
-// @f4 0x141c724b0
-// NiPSysFieldMaxDistanceCtlr::IsEqual   nipsysfieldmaxdistancectlr.cpp:96
-namespace f4m_141c724c0 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c724c0
-
-// @f4 0x141c72570
-// NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr   nipsysfieldmaxdistancectlr.cpp:25
-namespace f4m_141c72580 {
-struct DispatchObject141c72580 { const void* dispatch; };
-extern const char DAT_142e2aa68[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c72580* self);
-
-DispatchObject141c72580* NiPSysFieldMaxDistanceCtlr_ctor(DispatchObject141c72580* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e2aa68;
-    return self;
-}
-}   // namespace f4m_141c72580
-
-// @f4 0x141c725a0
-// NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr   nipsysfieldmaxdistancectlr.cpp:29
-namespace f4m_141c725b0 {
-struct DispatchObject141c725b0 { const void* dispatch; };
-extern const char DAT_142e2aa68[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c725b0* self);
-
-DispatchObject141c725b0* NiPSysFieldMaxDistanceCtlr_ctor_2(DispatchObject141c725b0* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e2aa68;
-    return self;
-}
-}   // namespace f4m_141c725b0
-
 // @f4 0x141c725d0
 // NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType   nipsysfieldmaxdistancectlr.cpp:34
 namespace f4m_141c725e0 {
@@ -275,42 +185,6 @@ void NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue(
     field->maxDistanceSquared = value * value;
 }
 }   // namespace f4m_141c72690
-
-// @f4 0x141c726a0
-// CreateNS_NiPSysFieldMaxDistanceCtlr::Create   nipsysfieldmaxdistancectlr.cpp:73
-namespace f4m_141c726b0 {
-void NiPSysFieldMaxDistanceCtlr_CreateObject();
-
-void CreateNS_NiPSysFieldMaxDistanceCtlr_Create(void)
-{
-    NiPSysFieldMaxDistanceCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c726b0
-
-// @f4 0x141c726c0
-// NiPSysFieldMaxDistanceCtlr::`scalar deleting destructor'
-namespace f4m_141c726d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysFieldMaxDistanceCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c726d0
 
 // @f4 0x141c72740
 // NiPSysFieldModifier::SetMaxDistance   nipsysfieldmodifier.inl:61

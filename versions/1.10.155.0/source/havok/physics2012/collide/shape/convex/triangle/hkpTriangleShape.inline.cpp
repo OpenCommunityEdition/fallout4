@@ -6,8 +6,10 @@ class __declspec(dllexport) hkSimdFloat32;
 
 #ifdef BETAVERSION
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
 #ifdef BETAVERSION
 template hkSimdFloat32 const hkSimdFloat32::getConstant<19>();
+template hkVector4f const * hkAddByteOffsetConst<hkVector4f>(hkVector4f const *, __int64);
 #endif

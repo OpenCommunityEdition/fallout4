@@ -5,6 +5,9 @@ class __declspec(dllexport) BGSSaveLoadFileEntry;
 
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadmanager.h"
 #include "shared/formcomponents/tesform.h"

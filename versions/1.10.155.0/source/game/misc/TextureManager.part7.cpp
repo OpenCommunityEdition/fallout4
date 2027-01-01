@@ -16,48 +16,6 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 
-// @f4 0x140d69760
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d69770 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d69770
-
-// @f4 0x140d697b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d697c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d697c0
-
 // @f4 0x140d69800
 // ProcessObjectsCheck::ProcessObjectsCheck   texturemanager.cpp:1555
 namespace f4m_140d69810 {
@@ -1279,46 +1237,6 @@ bool lambda_ee346209(ManagedObject* const& object)
 }
 }   // namespace f4m_140d6a9a0
 
-// @f4 0x140d6aa60
-// Find<BSTEventSink<BSResource::CacheEvent> *,ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *,BSTEventSink<BSResource::CacheEvent> *>,BSTArrayHeapAllocator,BSTEventSink<BSResource::CacheEvent>    bstarrayalg.h:197
-namespace f4m_140d6aa70 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_f(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140d6aa70
-
-// @f4 0x140d6aab0
-// Find<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator,BSTEventSink<BSResource::CacheEvent> *>   bstarrayalg.h:220
-namespace f4m_140d6aac0 {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
-    uint32_t field_c;
-    uint32_t size;
-};
-int32_t Find_2(PointerArray* array, void* const& item)
-{
-    int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140d6aac0
-
 // @f4 0x140d6ab00
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ForEach<`ProcessObjectsDecals::Run'::`2'::DoDecal>   bstarray.h:712
 namespace f4m_140d6ab10 {
@@ -1579,57 +1497,6 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_4<UpdateChildA5847fce>(Up
     return result;
 }
 }   // namespace f4m_140d6acd0
-
-// @f4 0x140d6ad40
-// IsInArray<BSTEventSink<BSResource::CacheEvent> *,ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *,BSTEventSink<BSResource::CacheEvent> *>,BSTArrayHeapAllocator,BSTEventSink<BSResource::CacheEv   bstarrayalg.h:305
-namespace f4m_140d6ad50 {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent>*, BSTEventSink<BSResource::CacheEvent>*>: tells whether two items are the same.
-struct BSTEventSinkBSResource_CacheEventEqualFunctor {
-    bool operator()(const BSTEventSinkBSResource_CacheEvent* a, const BSTEventSinkBSResource_CacheEvent* b) const { return a == b; }
-};
-
-// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSResource_CacheEvent*& key, BSTEventSinkBSResource_CacheEventEqualFunctor& equal)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkBSResource_CacheEvent**>(array.data)[i], key)) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140d6ad50
-
-// @f4 0x140d6ada0
-// IsInArray<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator,BSTEventSink<BSResource::CacheEvent> *>   bstarrayalg.h:310
-namespace f4m_140d6adb0 {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether any item equals key.
-bool IsInArray(BSTEventSinkBSResource_CacheEventPtrArray& array, BSTEventSinkBSResource_CacheEvent*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkBSResource_CacheEvent**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140d6adb0
 
 // @f4 0x140d6ae80
 // `anonymous namespace'::ArchiveCacheEvent::ArchiveCacheEvent   texturemanager.cpp:1280
@@ -2022,42 +1889,6 @@ int ProcessObjectsLocal::ProcessObjectsLocal_op_call(NiTexture* apTexture) {
     return 1;
 }
 }   // namespace f4m_140d6b590
-
-// @f4 0x140d6b700
-// BSTEventSink<BSResource::CacheEvent>::`scalar deleting destructor'
-namespace f4m_140d6b710 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BSResource {
-    class CacheEvent;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@VCacheEvent@BSResource@@@@)
-template <>
-class BSTEventSink<BSResource::CacheEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BSResource::CacheEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BSResource::CacheEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<BSResource::CacheEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d6b710
 
 // @f4 0x140d6b750
 // `anonymous namespace'::ArchiveCacheEvent::`scalar deleting destructor'
@@ -2509,49 +2340,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 }
 }   // namespace f4m_140d6bbe0
 
-// @f4 0x140d6bc40
-// BSTArray<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140d6bc50 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140d6bc50
-
-// @f4 0x140d6bcb0
-// BSTArray<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140d6bcc0 {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_CacheEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_CacheEvent*));
-}
-}   // namespace f4m_140d6bcc0
-
 // @f4 0x140d6bd40
 // TextureUpdateStage::CheckStop   texturemanager.cpp:309
 namespace f4m_140d6bd50 {
@@ -2794,23 +2582,6 @@ void Anonymous_namespace_ArchiveCacheEventSDMBase::KillSDM()
 }
 }   // namespace f4m_140d6c000
 
-// @f4 0x140d6c020
-// BSTArray<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140d6c030 {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSResource_CacheEvent*));
-}
-}   // namespace f4m_140d6c030
-
 // @f4 0x140d6c060
 // `anonymous namespace'::ArchiveCacheEvent::ProcessEvent   texturemanager.cpp:1288
 namespace f4m_140d6c070 {
@@ -2930,105 +2701,6 @@ int CellDetachWatcher140d6c100::ProcessEvent(const CellDetachEvent140d6c100& eve
     return 0;
 }
 }   // namespace f4m_140d6c100
-
-// @f4 0x140d6c280
-// BSTEventSource<BSResource::CacheEvent>::RegisterSink   bstevent.h:131
-namespace f4m_140d6c290 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
-{
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink(EventSinkLists* source, void* sink)
-{
-    if (!sink)
-        return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = sink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = sink;
-            }
-        }
-    }
-    uint32_t index = source->pendingUnregisters.Find(sink);
-    if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
-}
-}   // namespace f4m_140d6c290
-
-// @f4 0x140d6c430
-// BSTArray<BSTEventSink<BSResource::CacheEvent> *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140d6c440 {
-void BSTArray_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
-}   // namespace f4m_140d6c440
 
 // @f4 0x140d6c490
 // TextureUpdateStage::ResetBatch   texturemanager.cpp:268
@@ -3734,109 +3406,6 @@ void TextureUpdateStage_TryAddToBatch(void* object, uint32_t value)
 }
 }   // namespace f4m_140d6d110
 
-// @f4 0x140d6d130
-// BSTEventSource<BSResource::CacheEvent>::UnregisterSink   bstevent.h:166
-namespace f4m_140d6d140 {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void BSTEventSource_UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
-        return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
-        }
-    } else {
-        uint32_t sinkIdx = sinks.Find(sink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast(&sinks, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pendingRegisters.Find(sink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace f4m_140d6d140
-
 // @f4 0x140d6d2d0
 // ProcessObjects::Update   texturemanager.cpp:490
 namespace f4m_140d6d2e0 {
@@ -4124,18 +3693,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142aa4550
-
-// @f4 0x142aa4550
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa4560 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*cleanup)());
-
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa4560
 
 // @f4 0x142aa4560
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -4520,16 +4077,6 @@ void DestroyNiPtrArray_142bdcb20() {
     }
 }
 }   // namespace f4m_142bdcb20
-
-// @f4 0x142bdcb70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdcb80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bdcb80
 
 // @f4 0x142bdcb80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

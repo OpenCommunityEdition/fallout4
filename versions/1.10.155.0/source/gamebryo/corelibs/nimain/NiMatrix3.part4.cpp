@@ -8,64 +8,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b90bb0
-// NiMatrix3::SlowToEulerAngleXYZ   nimatrix3.cpp:1176
-namespace f4m_141b90bc0 {
-class NiPoint4
-{
-public:
-    float x, y, z, w;
-};
-extern const float NI_HALF_PI;
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-    bool SlowToEulerAngleXYZ(NiPoint3& aOutAngle) const;
-};
-
-
-
-
-// src: PC_PDB_2019 0x141b90bc0
-bool NiMatrix3::SlowToEulerAngleXYZ(NiPoint3& aOutAngle) const
-{
-    const float halfPi = NI_HALF_PI;
-    float angle;
-    if (m_pEntry[2].x > -1.0f)
-    {
-        if (!(m_pEntry[2].x >= 1.0f))
-            angle = asinf(m_pEntry[2].x);
-        else
-            angle = halfPi;
-    }
-    else
-        angle = -halfPi;
-    aOutAngle.y = -angle;
-    if (!(aOutAngle.y > halfPi))
-    {
-        if (aOutAngle.y >= -halfPi)
-        {
-            aOutAngle.x = -atan2f(-m_pEntry[2].y, m_pEntry[2].z);
-            aOutAngle.z = -atan2f(-m_pEntry[1].x, m_pEntry[0].x);
-            return true;
-        }
-        const float y = m_pEntry[1].y;
-        const float x = m_pEntry[0].y;
-        aOutAngle.z = 0.0f;
-        aOutAngle.x = atan2f(x, y);
-    }
-    else
-    {
-        const float y = m_pEntry[1].y;
-        const float x = m_pEntry[0].y;
-        aOutAngle.z = 0.0f;
-        aOutAngle.x = -atan2f(x, y);
-    }
-    return false;
-}
-}   // namespace f4m_141b90bc0
-
 // @f4 0x141b90d90
 // NiMatrix3::FromEulerAnglesXYZ   nimatrix3.cpp:1023
 namespace f4m_141b90da0 {
@@ -701,29 +643,6 @@ PackedBasis* NiMatrix3_TransposeTimes(const PackedBasis* left, PackedBasis* resu
 }
 }   // namespace f4m_141b91df0
 
-// @f4 0x141b92020
-// NiMatrix3::TransformVertices   nimatrix3.cpp:345
-namespace f4m_141b92030 {
-struct NiMatrix3 {
-  __m128 rows[3];
-};
-
-void NiMatrix3_TransformVertices(const NiMatrix3 &basis, const NiPoint3 &offset,
-                   unsigned count, const NiPoint3 *input, NiPoint3 *output) {
-  for (unsigned i = 0; i < count; ++i) {
-    output[i].x = offset.x + basis.rows[0].m128_f32[0] * input[i].x +
-                  basis.rows[1].m128_f32[0] * input[i].y +
-                  basis.rows[2].m128_f32[0] * input[i].z;
-    output[i].y = offset.y + basis.rows[0].m128_f32[1] * input[i].x +
-                  basis.rows[1].m128_f32[1] * input[i].y +
-                  basis.rows[2].m128_f32[1] * input[i].z;
-    output[i].z = offset.z + basis.rows[0].m128_f32[2] * input[i].x +
-                  basis.rows[1].m128_f32[2] * input[i].y +
-                  basis.rows[2].m128_f32[2] * input[i].z;
-  }
-}
-}   // namespace f4m_141b92030
-
 // @f4 0x141b923d0
 // NiMatrix3::TransformNormals   nimatrix3.cpp:367
 namespace f4m_141b923e0 {
@@ -900,19 +819,6 @@ void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& kMat, const NiPoint
     }
 }
 }   // namespace f4m_141b924c0
-
-// @f4 0x141b925f0
-// NiMatrix3::TransformVectors   nimatrix3.cpp:489
-namespace f4m_141b92600 {
-// Rotates an array of 3-component vectors by the three rows of a matrix.
-void NiMatrix3_TransformNormals(const float* rows, unsigned int count, const float* src, float* dst);
-
-// 16-bit count variant; widens the count and forwards to the full version.
-void NiMatrix3_TransformVectors(const float* rows, unsigned short count, const float* src, float* dst)
-{
-    NiMatrix3_TransformNormals(rows, count, src, dst);
-}
-}   // namespace f4m_141b92600
 
 // @f4 0x141b92600
 // NiMatrix3::EigenSolveSymmetric   nimatrix3.cpp:516

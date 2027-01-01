@@ -5,11 +5,15 @@ class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 class __declspec(dllexport) PathingRequestFlyAction;
 class __declspec(dllexport) PathingRequestFly;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedureflightgrab.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/bgstypeditem.h"

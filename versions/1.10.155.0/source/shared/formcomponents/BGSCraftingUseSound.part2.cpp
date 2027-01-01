@@ -4,61 +4,6 @@
 #include "TESForm.h"
 #include <typeinfo>
 
-// @f4 0x140049920
-// BGSCraftingUseSound::BGSCraftingUseSound   bgscraftingusesound.cpp:27
-namespace f4m_140049920 {
-class BGSCraftingUseSound {
-public:
-    virtual ~BGSCraftingUseSound() {}
-    uint64_t unk08;
-    BGSCraftingUseSound();
-};
-
-BGSCraftingUseSound::BGSCraftingUseSound() : unk08(0) {}
-
-BGSCraftingUseSound* BGSCraftingUseSound_ctor(BGSCraftingUseSound* self)
-{
-    self->BGSCraftingUseSound::BGSCraftingUseSound();
-    return self;
-}
-}   // namespace f4m_140049920
-
-// @f4 0x140049940
-// BGSCraftingUseSound::~BGSCraftingUseSound   bgscraftingusesound.cpp:33
-namespace f4m_140049940 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_140049940(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140049940
-
-// @f4 0x140049960
-// BGSCraftingUseSound::InitializeDataComponent   bgscraftingusesound.cpp:39
-namespace f4m_140049960 {
-void BGSCraftingUseSound_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140049960
-
-// @f4 0x140049970
-// BGSCraftingUseSound::ClearDataComponent   bgscraftingusesound.cpp:45
-namespace f4m_140049970 {
-// Does nothing (an empty override or callback).
-void BGSCraftingUseSound_ClearDataComponent()
-{
-}
-}   // namespace f4m_140049970
-
 // @f4 0x140049980
 // BGSCraftingUseSound::CopyComponent   bgscraftingusesound.cpp:52
 namespace f4m_140049980 {

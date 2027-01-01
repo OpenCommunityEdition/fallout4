@@ -5,6 +5,9 @@ class __declspec(dllexport) BSInputDeviceManager;
 
 #include "bscore/bstoptional.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/menus/startmenu_settings.local.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesdatahandler.h"

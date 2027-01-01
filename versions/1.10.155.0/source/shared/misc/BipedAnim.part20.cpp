@@ -2390,34 +2390,6 @@ void BipedAnim::AdjustSkinComplexion(NiAVObject* apObj, BIPED_OBJECT aeBipedObje
 }
 }   // namespace f4m_1401c4110
 
-// @f4 0x1401c46e0
-// <lambda_2b709dc2a330a3aa1b8a20bb89111f19>::operator()   aiprocess.h:1380
-namespace f4m_1401c46f0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_2b709dc2_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_1401c46f0
-
-// @f4 0x1401c4710
-// <lambda_b43830f05775d6e59225313d20e1345e>::operator()   aiprocess.h:1395
-namespace f4m_1401c4720 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b43830f0_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1401c4720
-
 // @f4 0x1401c4730
 // `anonymous namespace'::StripFaceBonesName   bipedanim.cpp:134
 namespace f4m_1401c4740 {
@@ -3043,23 +3015,6 @@ uint32_t lambda_1de7ca08_op_call(Record1401c5700* record, Stream1401c5700* strea
 }
 }   // namespace f4m_1401c5700
 
-// @f4 0x1401c5750
-// <lambda_a63eeb20e103bb1716a6bd86cc761209>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401c5760 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a63eeb20_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401c5760
-
 // @f4 0x1401c57d0
 // <lambda_9ebca2b19158103edeb1ba7a0dd5eea6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1401c57e0 {
@@ -3121,62 +3076,6 @@ bool lambda_64070ba2_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1401c58e0
-
-// @f4 0x1401c5960
-// <lambda_c223a6b84e953777dba2bb43ab7b267e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401c5970 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c223a6b8_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401c5970
-
-// @f4 0x1401c59b0
-// <lambda_c223a6b84e953777dba2bb43ab7b267e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401c59c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c223a6b8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401c59c0
 
 // @f4 0x1401c5a50
 // <lambda_f7787319766fa6308afeebc3ed898815>::operator()   bsqueuedresourcecollection.h:251
@@ -3290,48 +3189,6 @@ bool lambda_39cb396c_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_1401c5ba0
 
-// @f4 0x1401c5ca0
-// <lambda_660359ddce2937705e7577c1bade6710>::operator()   aiprocess.h:1441
-namespace f4m_1401c5cb0 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry1401c5cb0 {
-    TESForm* form;
-};
-
-struct FormTypeCollector1401c5cb0 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry1401c5cb0* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1401c5cb0(FormTypeCollector1401c5cb0* collector, const FormEntry1401c5cb0& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_1401c5cb0
-
-// @f4 0x1401c5ce0
-// <lambda_90c6c7417e8feb3a9a7c562057f4cf17>::operator()   aiprocess.h:1453
-namespace f4m_1401c5cf0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_90c6c741_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_1401c5cf0
-
 // @f4 0x1401c5d20
 // <lambda_e8e6ca5966f092b0f919d9da797bb8b6>::operator()   bgsobjectinstanceextra.h:177
 namespace f4m_1401c5d30 {
@@ -3394,34 +3251,6 @@ int lambda_e8e6ca59_op_call(Outer_1401c5d30* a0, Item_1401c5d30* a1, Stack_1401c
     return 1;
 }
 }   // namespace f4m_1401c5d30
-
-// @f4 0x1401c5db0
-// <lambda_2aef960eda00e421c07d088a0df43411>::operator()   aiprocess.h:1441
-namespace f4m_1401c5dc0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_2aef960e_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_1401c5dc0
 
 // @f4 0x1401c5e00
 // <lambda_a72887d3b1be46a31c4749e4bd96227b>::operator()   bgsobjectinstanceextra.h:164
@@ -5017,74 +4846,6 @@ unsigned __int64 BGSObjectInstanceT_ctor_2(unsigned __int64 auiArg0, Arg1* apArg
 }
 }   // namespace f4m_1401c7250
 
-// @f4 0x1401c7570
-// OwnedController::OwnedController   referenceeffectcontrollers.h:210
-namespace f4m_1401c7580 {
-class TESForm;
-class TESObjectREFR;
-class BGSArtObject;
-class NiAVObject;
-class TESEffectShader;
-class OwnedController;
-
-struct RefCountedNiObject {
-    char pad00[8];
-    volatile long refCount;
-};
-
-struct BSPointerHandleTESObjectREFR {
-    uint64_t value;
-};
-
-extern "C" uint32_t BSPointerHandleManagerInterface_CreateHandle(BSPointerHandleTESObjectREFR* result, TESObjectREFR* target);
-extern "C" void OwnedController_SetTargetReference(OwnedController* controller, TESObjectREFR* target);
-extern "C" void OwnedController_UpdateAttachRootOverride(OwnedController* controller);
-
-extern uint32_t BSUntypedPointerHandle_hNull;
-extern void* DAT_142c5d9b8;
-
-class ReferenceEffectController {
-public:
-    void* vtable;
-};
-
-class OwnedController : public ReferenceEffectController {
-public:
-    OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, TESObjectREFR* apFacingTarget, NiAVObject* apAttachRootOverride);
-
-    TESEffectShader* pShader;
-    BGSArtObject* pArt;
-    NiAVObject* spAttachRootOverride;
-    BSPointerHandleTESObjectREFR hTarget;
-    BSPointerHandleTESObjectREFR hFacingTarget;
-};
-
-// src: PC_PDB_2019 0x1401c7580
-OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, TESObjectREFR* apFacingTarget, NiAVObject* apAttachRootOverride)
-{
-    ReferenceEffectController::vtable = &DAT_142c5d9b8;
-    pShader = nullptr;
-    pArt = apArt;
-    spAttachRootOverride = apAttachRootOverride;
-    if (apAttachRootOverride) {
-        _InterlockedIncrement(&((RefCountedNiObject*)apAttachRootOverride)->refCount);
-    }
-    hTarget.value = 0;
-    uint32_t handleValue;
-    if (apFacingTarget && (*(uint32_t*)((uint8_t*)apFacingTarget + 0x28) & 0x3ff) == 0) {
-        handleValue = BSUntypedPointerHandle_hNull;
-    }
-    else {
-        BSPointerHandleTESObjectREFR result;
-        BSPointerHandleManagerInterface_CreateHandle(&result, apFacingTarget);
-        handleValue = (uint32_t)result.value;
-    }
-    *(uint32_t*)((uint8_t*)this + 0x24) = handleValue;
-    OwnedController_SetTargetReference(this, apTarget);
-    OwnedController_UpdateAttachRootOverride(this);
-}
-}   // namespace f4m_1401c7580
-
 // @f4 0x1401c7770
 // BSCloningProcess::~BSCloningProcess
 namespace f4m_1401c7780 {
@@ -5098,165 +4859,6 @@ void BSCloningProcess_dtor(void* param) {
     BSTScatterTableBase_dtor_2((uint8_t*)param + 8);
 }
 }   // namespace f4m_1401c7780
-
-// @f4 0x1401c7800
-// OwnedController::~OwnedController
-namespace f4m_1401c7810 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-struct Object
-{
-	char pad00[0x18];
-	NiRefObject* p18;
-};
-void ReferenceEffectController_dtor(Object* apThis);
-
-void OwnedController_dtor(Object* apThis)
-{
-	if (NiRefObject* p18 = apThis->p18)
-	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
-			p18->DeleteThis();
-	}
-	ReferenceEffectController_dtor(apThis);
-}
-}   // namespace f4m_1401c7810
-
-// @f4 0x1401c7830
-// BSTSmartPointer<WeaponAnimationGraphManagerHolder,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_1401c7840 {
-struct RefObject
-{
-    virtual void unknown000(uint32_t decrement) = 0;
-    uint8_t unknown008[0x8];
-    long refCount;
-};
-
-struct RefPointerSlot
-{
-    RefObject* pointer;
-};
-
-RefPointerSlot* BSTSmartPointer_op_assign(RefPointerSlot* target, RefPointerSlot* source)
-{
-    RefObject* newPointer = source->pointer;
-    RefObject* oldPointer = target->pointer;
-    if (newPointer != oldPointer)
-    {
-        if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->refCount);
-        target->pointer = newPointer;
-        if (oldPointer != NULL)
-        {
-            if (_InterlockedDecrement(&oldPointer->refCount) == 0)
-                oldPointer->unknown000(1);
-        }
-    }
-    return target;
-}
-}   // namespace f4m_1401c7840
-
-// @f4 0x1401c7870
-// BSTSmartPointer<WeaponAnimationGraphManagerHolder,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_1401c7880 {
-// A reference-counted object with a virtual destructor; the count lives at +0x10.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x8];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign_2(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign_2(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_1401c7880
-
-// @f4 0x1401c78b0
-// NiPointer<ModelReferenceEffect>::operator=   nismartpointer.h:143
-namespace f4m_1401c78c0 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign_2(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_1401c78c0
-
-// @f4 0x1401c78f0
-// NiPointer<ModelReferenceEffect>::operator=   nismartpointer.h:155
-namespace f4m_1401c7900 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_3(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_1401c7900
 
 // @f4 0x1401c7bb0
 // BuildObjectArrayFunctor::operator()   bipedanim.cpp:3221
@@ -5348,63 +4950,6 @@ extern "C" void Unculler_op_call(List_1401c7e50* self, Node_1401c7e50* node)
     } while (node != nullptr);
 }
 }   // namespace f4m_1401c7e50
-
-// @f4 0x1401c7f30
-// OwnedController::`scalar deleting destructor'
-namespace f4m_1401c7f40 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void ReferenceEffectController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* OwnedController_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[3]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    ReferenceEffectController_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1401c7f40
-
-// @f4 0x1401c7fa0
-// ReferenceEffectController::`scalar deleting destructor'
-namespace f4m_1401c7fb0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void ReferenceEffectController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* ReferenceEffectController_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    ReferenceEffectController_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1401c7fb0
 
 // @f4 0x1401c8240
 // BSConnectPoint::Parents::Add   bsconnectpoint.h:246
@@ -5630,16 +5175,6 @@ void FUN_1401c8f10_Owner::TESRace_UseBipedObjectFor1stPerson()
 }
 }   // namespace f4m_1401c8f10
 
-// @f4 0x1401c8f60
-// hkRefPtr<hclBSWorld>::val   hkrefptr.inl:127
-namespace f4m_1401c8f70 {
-// Returns the pointer stored in the given slot.
-void* hkRefPtr_val(void* const* slot)
-{
-    return *slot;
-}
-}   // namespace f4m_1401c8f70
-
 // @f4 0x1429af5b0
 // `dynamic initializer for 'AmmoWornKeyword''   bipedanim.cpp:968
 namespace f4m_1429af5c0 {
@@ -5654,29 +5189,6 @@ void init_AmmoWornKeyword()
     atexit_f(destroy_AmmoWornKeyword);
 }
 }   // namespace f4m_1429af5c0
-
-// @f4 0x1429af5f0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_1429af600 {
-extern uint8_t BSAttachTechniques_destroy_AttachTechniqueM;
-void* atexit_f(void*);
-
-void* BSAttachTechniques_init_AttachTechniqueM(void) {
-    return atexit_f(&BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_1429af600
-
-// @f4 0x1429af640
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429af650 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429af650
 
 // @f4 0x1429af650
 // `dynamic initializer for 'SkipSegmentChecksKeyword''   bipedanim.cpp:1862
@@ -5770,40 +5282,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 }
 }   // namespace f4m_1429af8b0
 
-// @f4 0x142b59980
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b59990 {
-class BSHandleRefObject142b59990 {
-public:
-    virtual ~BSHandleRefObject142b59990();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b59990 {
-    BSHandleRefObject142b59990* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b59990 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b59990()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b59990* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b59990* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b59990
-
 // @f4 0x142b59a60
 // `dynamic atexit destructor for 'AmmoWornKeyword''
 namespace f4m_142b59a70 {
@@ -5814,17 +5292,6 @@ void BGSDefaultObject_dtor(void *object);
 
 void destroy_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword_f); }
 }   // namespace f4m_142b59a70
-
-// @f4 0x142b59a70
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142b59a80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1436d98b0;
-void BSTScatterTableBase_dtor_3(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM_2() { BSTScatterTableBase_dtor_3(&DAT_1436d98b0); }
-}   // namespace f4m_142b59a80
 
 // @f4 0x142b59a80
 // `dynamic atexit destructor for 'SkipSegmentChecksKeyword''

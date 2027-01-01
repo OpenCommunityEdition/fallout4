@@ -182,18 +182,6 @@ uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c43550
 
-// @f4 0x141c435b0
-// NiQuaternionInterpolator::LinkObject   niquaternioninterpolator.cpp:261
-namespace f4m_141c435c0 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void NiQuaternionInterpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c435c0
-
 // @f4 0x141c435c0
 // NiQuaternionInterpolator::RegisterStreamables   niquaternioninterpolator.cpp:266
 namespace f4m_141c435d0 {
@@ -506,17 +494,6 @@ Object* NiQuaternionInterpolator_ctor_2(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141c43850
 
-// @f4 0x141c43a00
-// NiQuaternionInterpolator::IsQuaternionValueSupported   niquaternioninterpolator.cpp:37
-namespace f4m_141c43a10 {
-class NiQuaternionInterpolator;
-
-bool NiQuaternionInterpolator_IsQuaternionValueSupported(const NiQuaternionInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c43a10
-
 // @f4 0x141c43a10
 // NiQuaternionInterpolator::SetPoseValue   niquaternioninterpolator.cpp:163
 namespace f4m_141c43a20 {
@@ -553,31 +530,6 @@ uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c43a20
 
-// @f4 0x141c43a70
-// NiQuaternionInterpolator::GetKeyChannelCount   niquaternioninterpolator.cpp:42
-namespace f4m_141c43a80 {
-class NiQuaternionInterpolator;
-
-unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInterpolator*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141c43a80
-
-// @f4 0x141c43a80
-// NiQuaternionInterpolator::GetKeyCount   niquaternioninterpolator.cpp:48
-namespace f4m_141c43a90 {
-uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (!(value1 != 0)) {
-        return value1;
-    }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-    return static_cast<uint64_t>(value2);
-}
-}   // namespace f4m_141c43a90
-
 // @f4 0x141c43aa0
 // NiQuaternionInterpolator::GetKeyType   niquaternioninterpolator.cpp:58
 namespace f4m_141c43ab0 {
@@ -591,17 +543,6 @@ uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t arg1)
     return static_cast<uint64_t>(value2);
 }
 }   // namespace f4m_141c43ab0
-
-// @f4 0x141c43ac0
-// NiQuaternionInterpolator::GetKeyContent   niquaternioninterpolator.cpp:72
-namespace f4m_141c43ad0 {
-class NiQuaternionInterpolator;
-
-unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolator*)
-{
-    return 2u;
-}
-}   // namespace f4m_141c43ad0
 
 // @f4 0x141c43ad0
 // NiQuaternionInterpolator::GetKeyArray   niquaternioninterpolator.cpp:79
@@ -630,37 +571,6 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t arg1)
     return static_cast<uint64_t>(static_cast<uint32_t>(value2));
 }
 }   // namespace f4m_141c43b00
-
-// @f4 0x141c43cc0
-// NiQuaternionInterpolator::GuaranteeTimeRange   niquaternioninterpolator.cpp:170
-namespace f4m_141c43cd0 {
-struct Record_141c43cd0
-{
-    unsigned __int64 field00, field08, field10, field18, field20;
-    void* data;
-};
-extern void NiRotData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
-
-// src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData_141c43cd0(Record_141c43cd0* record, float first, float second)
-{
-    if (record->data)
-        NiRotData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
-}
-}   // namespace f4m_141c43cd0
-
-// @f4 0x141c43da0
-// CreateNS_NiQuaternionInterpolator::Create   niquaternioninterpolator.cpp:250
-namespace f4m_141c43db0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiQuaternionInterpolator_CreateObject();
-
-void CreateNS_NiQuaternionInterpolator_Create(void)
-{
-    NiQuaternionInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c43db0
 
 // @f4 0x141c43df0
 // NiQuaternionInterpolator::~NiQuaternionInterpolator

@@ -4,9 +4,13 @@ class __declspec(dllexport) BGSProcedureForceGreet;
 class __declspec(dllexport) BGSPackageDataTopic;
 class __declspec(dllexport) MenuTopicManager;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "game/dialogue/menutopic.h"
 #include "shared/ai/bgspackagedatatopic.h"
 #include "shared/ai/bgsprocedureforcegreet.h"

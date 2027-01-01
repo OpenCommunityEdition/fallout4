@@ -13,6 +13,9 @@ namespace NVFlex { struct __declspec(dllexport) ExplosionTemplate; }
 #include <xstring>
 #include <xutility>
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/nvflex/debris.h"

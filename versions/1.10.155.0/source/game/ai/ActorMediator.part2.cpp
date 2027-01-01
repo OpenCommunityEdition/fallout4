@@ -8,68 +8,6 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 
-// @f4 0x140e20e90
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e20ea0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140e20ea0
-
-// @f4 0x140e20ee0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e20ef0 {
-// Model database singleton pointer.
-extern unsigned __int64 DAT_1458cd0a0;
-
-// Force-loads a resource entry through the model database.  // src: PDB 1.10.155
-extern void BSResource_EntryDBBase_ForceLoadEntry(void* database, void* entry);
-
-struct ResourceEntryControl {
-    volatile unsigned int Value;
-};
-
-struct ModelResourceEntry {
-    char nameId[0xc];
-    ResourceEntryControl Ctrl;
-};
-
-// Lambda closure that force-loads eligible model entries (ActorMediator).  // src: PDB 1.10.155
-char lambda_4b841932_op_call(void* aHandle, ModelResourceEntry** aEntry)
-{
-    ModelResourceEntry* entry = *aEntry;
-    unsigned __int64 instance = DAT_1458cd0a0;
-    unsigned int state = entry->Ctrl.Value & 0x70000000u;
-    state += 0xF0000000u;
-    if ((state & 0xEFFFFFFFu) == 0) {
-        BSResource_EntryDBBase_ForceLoadEntry((void*)(instance + 0x100), entry);
-        (void)entry->Ctrl.Value;
-    }
-    return 1;
-}
-}   // namespace f4m_140e20ef0
-
 // @f4 0x140e20f30
 // ActorMediator::ActorMediator   actormediator.cpp:29
 namespace f4m_140e20f40 {
@@ -331,20 +269,6 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
 }
 }   // namespace f4m_140e211a0
 
-// @f4 0x140e21270
-// <lambda_1e4f6a86ac8d962ed6268c07ed88a015>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e21280 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1e4f6a86_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e21280
-
 // @f4 0x140e212f0
 // <lambda_a2de5a3f92caa758256585020b34113d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140e21300 {
@@ -358,62 +282,6 @@ bool lambda_a2de5a3f_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140e21300
-
-// @f4 0x140e21380
-// <lambda_e38a322b5a1b99b2f144219a797f0868>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e21390 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e38a322b_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e21390
-
-// @f4 0x140e213d0
-// <lambda_e38a322b5a1b99b2f144219a797f0868>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e213e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e38a322b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e213e0
 
 // @f4 0x140e21450
 // <lambda_7b8d9b5c5f245566582ac632cddf9efa>::operator()   bsqueuedresourcecollection.h:251
@@ -494,32 +362,6 @@ void* ActorMediator::ActorMediator_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_140e21550
 
-// @f4 0x142aa7660
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa7670 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa7670
-
-// @f4 0x142aa7670
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aa7680 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aa7680
-
 // @f4 0x142aa7680
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142aa7690 {
@@ -532,38 +374,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142aa7690
-
-// @f4 0x142aa7690
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142aa76a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142aa76a0
-
-// @f4 0x142bdf0f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdf100 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdf100
-
-// @f4 0x142bdf100
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bdf110 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bdf110
 
 // @f4 0x142bdf110
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

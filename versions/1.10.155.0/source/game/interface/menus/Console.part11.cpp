@@ -15,48 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14125a670
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14125a680 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14125a680
-
-// @f4 0x14125a6c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14125a6d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14125a6d0
-
 // @f4 0x14125b360
 // Console::MapCodeObjectFunctions   console.cpp:744
 namespace f4m_14125b370 {
@@ -398,34 +356,6 @@ void* Console_GetVMBridge()
     return Console_pVMBridge;
 }
 }   // namespace f4m_14125bfb0
-
-// @f4 0x14125d6b0
-// <lambda_60711d3ddaca04554e79b2a71cf97846>::operator()   aiprocess.h:1380
-namespace f4m_14125d6c0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_60711d3d_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_14125d6c0
-
-// @f4 0x14125d6e0
-// <lambda_0b2bd252714c9911be9bb14e82019b7a>::operator()   aiprocess.h:1395
-namespace f4m_14125d6f0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_0b2bd252_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_14125d6f0
 
 // @f4 0x14125d700
 // `anonymous namespace'::GetNextWord   console.cpp:111
@@ -1141,20 +1071,6 @@ unsigned char lambda_8a87c8c0(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_14125f780
 
-// @f4 0x14125f800
-// <lambda_3a4036d559b6646fe34877bcd8edbd18>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14125f810 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3a4036d5_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14125f810
-
 // @f4 0x14125f880
 // <lambda_ae3901e2b8407a4348f17c4a56b9d346>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14125f890 {
@@ -1168,62 +1084,6 @@ bool lambda_ae3901e2_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_14125f890
-
-// @f4 0x14125f910
-// <lambda_89f8948f8b22da0e5f302e57c9d88f9b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14125f920 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_89f8948f_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14125f920
-
-// @f4 0x14125f960
-// <lambda_89f8948f8b22da0e5f302e57c9d88f9b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14125f970 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_89f8948f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14125f970
 
 // @f4 0x14125f9e0
 // <lambda_f21365fe47fdce42af7d4bf4812ea203>::operator()   bsqueuedresourcecollection.h:251
@@ -1251,75 +1111,6 @@ bool lambda_f21365fe(void* entry)
     return true;
 }
 }   // namespace f4m_14125fa10
-
-// @f4 0x14125fab0
-// <lambda_94d05c44d1019182c8a4610739eb014b>::operator()   aiprocess.h:1441
-namespace f4m_14125fac0 {
-struct EntryFilter14125fac0 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_94d05c44_op_call(const EntryFilter14125fac0* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_14125fac0
-
-// @f4 0x14125faf0
-// <lambda_31c0e77e7b9d9583d1a4c3d93d46431b>::operator()   aiprocess.h:1453
-namespace f4m_14125fb00 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_31c0e77e_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_14125fb00
-
-// @f4 0x14125fb30
-// <lambda_be43f16e067ecf300ea724ee283f1caa>::operator()   aiprocess.h:1441
-namespace f4m_14125fb40 {
-struct Form_14125fb40
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_14125fb40
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_14125fb40** form);
-
-struct Functor_14125fb40
-{
-    const uint8_t* formType;
-    Collector_14125fb40** collector;
-
-    uint32_t operator()(Form_14125fb40** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_be43f16e_op_call(Functor_14125fb40* self, Form_14125fb40** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_14125fb40
 
 // @f4 0x14125fb70
 // ArrayPartitionRecursive<`anonymous namespace'::ConsoleHotkey,<lambda_18d7ce68704a0c0c67912ab68e3b5c97>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
@@ -1897,148 +1688,6 @@ unsigned int Find_4(const BSTArray<ConsoleMacro>& arArray, const char* const& ar
 }
 }   // namespace f4m_1412603d0
 
-// @f4 0x141260520
-// FindFirstGreaterEqualSorted<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator,BSPo   bstarrayalg.inl:262
-namespace f4m_141260530 {
-class TESObjectREFR;
-
-template <uint32_t Bits, uint32_t Index>
-struct BSUntypedPointerHandle {
-    uint32_t handle;
-};
-
-template <class T, class Base>
-struct BSPointerHandle : public Base {
-    bool operator>(const BSPointerHandle& o) const { return this->handle > o.handle; }
-};
-
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-
-template <class T, class Allocator>
-class BSTArray;
-
-template <>
-class BSTArray<RefHandle, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Orders two items for a sort or a sorted search: 1 when a comes after b, -1 when before, else 0.
-// src: modding community (Buffout 4 PDB)
-template <class T>
-struct ArrayQuickSortFunctor {
-    int32_t operator()(const T& a, const T& b) const
-    {
-        if (a > b) {
-            return 1;
-        }
-        if (b > a) {
-            return -1;
-        }
-        return 0;
-    }
-};
-
-// src: PC_PDB_2019 0x141260530
-template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const Key& arValue, const Functor& arFunctor);
-
-template <>
-uint32_t FindFirstGreaterEqualSorted<RefHandle, ArrayQuickSortFunctor<RefHandle>, BSTArrayHeapAllocator, RefHandle>(const BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue, const ArrayQuickSortFunctor<RefHandle>& arFunctor)
-{
-    int32_t found = -1;
-    int32_t low = 0;
-    if (arArray.size) {
-        int32_t high = arArray.size - 1;
-        while (low <= high && found == -1) {
-            uint32_t mid = low + ((high - low) >> 1);
-            const RefHandle& item = static_cast<const RefHandle*>(arArray.data)[mid];
-            int32_t order = arFunctor(arValue, item);
-            if (order < 0) {
-                high = mid - 1;
-            } else if (order > 0) {
-                low = mid + 1;
-            } else {
-                found = mid;
-            }
-        }
-    }
-    if (found == -1) {
-        found = low;
-    }
-    return found;
-}
-}   // namespace f4m_141260530
-
-// @f4 0x1412605a0
-// FindFirstGreaterEqualSorted<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator,BSPo   bstarrayalg.inl:210
-namespace f4m_1412605b0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
-
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
-// The search itself; the caller has already cleared the exact-match flag.
-template <class T, class Functor, class Allocator, class Value>
-__forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
-                                                           bool& arbFoundExact)
-{
-    int iFound = -1;
-    int iLow = 0;
-    if (arArray.QEmpty()) {
-        return iLow;
-    }
-    int iHigh = arArray.QSize() - 1;
-    while (iLow <= iHigh && iFound == -1) {
-        const int iMid = iLow + ((iHigh - iLow) >> 1);
-        if (!arFunctor(arArray[iMid], arValue)) {
-            if (arFunctor(arValue, arArray[iMid])) {
-                iHigh = iMid - 1;
-            } else {
-                iFound = iMid;
-                arbFoundExact = true;
-            }
-        } else {
-            iLow = iMid + 1;
-        }
-    }
-    if (iFound != -1) {
-        return iFound;
-    }
-    return iLow;
-}
-
-// Finds the place of a value in a sorted array: the index of an equal item when there is one, otherwise the index
-// of the first greater item.
-// src: PC_PDB_2019 0x1412605b0
-template <class T, class Functor, class Allocator, class Value>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor, bool& arbFoundExact)
-{
-    arbFoundExact = false;
-    return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
-}
-
-
-struct TESObjectREFR;
-template <int IndexBits, int GenerationBits>
-struct BSUntypedPointerHandle {
-    uint32_t handle;
-};
-template <class T, class Handle>
-struct BSPointerHandle : Handle {
-    bool operator>(const BSPointerHandle& other) const { return handle > other.handle; }
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SearchKey;
-typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
-template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
-    const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
-}   // namespace f4m_1412605b0
-
 // @f4 0x141260640
 // BSTArray<TESForm *,BSTArrayHeapAllocator>::ForEach<<lambda_02321fea5e61fad44176552d20df7f82> >   bstarray.h:700
 namespace f4m_141260650 {
@@ -2599,206 +2248,6 @@ void QuickSort_4(CountedList* list, void* key) {
     }
 }
 }   // namespace f4m_141260b90
-
-// @f4 0x141260d50
-// SortedFind<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator,BSPointerHandle<TESOb   bstarrayalg.inl:372
-namespace f4m_141260d60 {
-struct RefHandle
-{
-    uint32_t handle;
-};
-
-struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
-};
-
-static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
-{
-    if (a.handle > b.handle)
-        return 1;
-    if (b.handle > a.handle)
-        return -1;
-    return 0;
-}
-
-// src: PC_PDB_2019 0x141260d60
-unsigned int SortedFind_f(const RefArray& arArray, const RefHandle& arValue)
-{
-    int high = (int)arArray.size;
-    unsigned int foundIndex = 0xFFFFFFFFu;
-    bool found = false;
-    int low = 0;
-
-    if (high == 0)
-    {
-        foundIndex = (unsigned int)low;
-    }
-    else
-    {
-        --high;
-        while (low <= high && foundIndex == 0xFFFFFFFFu)
-        {
-            int mid = low + ((high - low) >> 1);
-            int cmp = CompareHandle(arValue, arArray[(unsigned int)mid]);
-            if (cmp < 0)
-            {
-                high = mid - 1;
-            }
-            else if (cmp > 0)
-            {
-                low = mid + 1;
-            }
-            else
-            {
-                foundIndex = (unsigned int)mid;
-                found = true;
-            }
-        }
-        if (foundIndex == 0xFFFFFFFFu)
-        {
-            foundIndex = (unsigned int)low;
-        }
-    }
-
-    return found ? foundIndex : 0xFFFFFFFFu;
-}
-}   // namespace f4m_141260d60
-
-// @f4 0x141260de0
-// SortedFind<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarrayalg.inl:381
-namespace f4m_141260df0 {
-struct RefHandle
-{
-    uint32_t handle;
-};
-
-struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
-};
-
-static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
-{
-    if (a.handle > b.handle)
-        return 1;
-    if (b.handle > a.handle)
-        return -1;
-    return 0;
-}
-
-// src: PC_PDB_2019 0x141260df0
-unsigned int SortedFind_2(const RefArray& arArray, const RefHandle& arValue)
-{
-    int high = (int)arArray.size;
-    unsigned int foundIndex = 0xFFFFFFFFu;
-    bool found = false;
-    int low = 0;
-
-    if (high == 0)
-    {
-        foundIndex = (unsigned int)low;
-    }
-    else
-    {
-        --high;
-        while (low <= high && foundIndex == 0xFFFFFFFFu)
-        {
-            int mid = low + ((high - low) >> 1);
-            int cmp = CompareHandle(arValue, arArray[(unsigned int)mid]);
-            if (cmp < 0)
-            {
-                high = mid - 1;
-            }
-            else if (cmp > 0)
-            {
-                low = mid + 1;
-            }
-            else
-            {
-                foundIndex = (unsigned int)mid;
-                found = true;
-            }
-        }
-        if (foundIndex == 0xFFFFFFFFu)
-        {
-            foundIndex = (unsigned int)low;
-        }
-    }
-
-    return found ? foundIndex : 0xFFFFFFFFu;
-}
-}   // namespace f4m_141260df0
-
-// @f4 0x141260e70
-// SortedInsert<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>   bstarrayalg.inl:336
-namespace f4m_141260e80 {
-class SortedPointerArray;
-class ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
-
-extern int32_t FindFirstGreaterEqualSorted_f(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
-extern void BSTArray_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
-
-int32_t SortedInsert_f(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
-{
-    const int32_t index = FindFirstGreaterEqualSorted_f(entries, entry, compare);
-    if (index != -1)
-        BSTArray_Insert(entries, index, entry);
-    return index;
-}
-}   // namespace f4m_141260e80
-
-// @f4 0x141260eb0
-// SortedInsert<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarrayalg.inl:346
-namespace f4m_141260ec0 {
-class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
-template<class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    bool operator>(const BSPointerHandle& other) const { return this->value > other.value; }
-};
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-    void BSTArray_Insert(unsigned index, const T& value);
-};
-
-template<class T, class Allocator>
-// src: PC_PDB_2019 0x141260ec0
-unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
-{
-    unsigned index = ~0u;
-    int low = 0;
-    if (arArray.size == 0) {
-        index = 0;
-    } else {
-        int high = static_cast<int>(arArray.size) - 1;
-        while (low <= high && index == ~0u) {
-            int middle = low + ((high - low) >> 1);
-            const T& element = arArray[static_cast<unsigned>(middle)];
-            if (!(arValue > element)) {
-                if (element > arValue)
-                    high = middle - 1;
-                else
-                    index = middle;
-            } else {
-                low = middle + 1;
-            }
-        }
-        if (index == ~0u)
-            index = low;
-    }
-    if (index != ~0u)
-        arArray.BSTArray_Insert(index, arValue);
-    return index;
-}
-
-template unsigned SortedInsert(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >, BSTArrayHeapAllocator>&, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >&);
-}   // namespace f4m_141260ec0
 
 // @f4 0x141261220
 // BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>   bstarray.inl:43
@@ -3682,34 +3131,6 @@ void BSTSingletonSDMBase_InitSDM()
 }
 }   // namespace f4m_1412625e0
 
-// @f4 0x141262610
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::Insert   bstarray.inl:745
-namespace f4m_141262620 {
-// Inserts one 4-byte element into a heap-allocated BSTArray at the given index.
-
-// Opens a gap of one element at index, growing the block through the functor if needed.
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity,
-                   uint32_t index, uint32_t itemSize);
-
-// A heap-allocated array of 4-byte elements.
-struct BSTArrayInt_141262620 {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    int* Items() { return static_cast<int*>(heap.data); }
-};
-
-bool BSTArray_Insert(BSTArrayInt_141262620* array, uint32_t index, const int* value)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, index, sizeof(int));
-    if (inserted) {
-        new (&array->Items()[index]) int(*value);
-    }
-    return inserted;
-}
-}   // namespace f4m_141262620
-
 // @f4 0x141262700
 // BSTArray<`anonymous namespace'::ConsoleHotkey,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_141262710 {
@@ -4058,18 +3479,6 @@ void init_ConsoleMacroArray()
 }
 }   // namespace f4m_142ac7110
 
-// @f4 0x142ac7170
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ac7180 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ac7180
-
 // @f4 0x142ac71e0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142ac71f0 {
@@ -4210,42 +3619,6 @@ void destroy_ConsolePickRefs()
     BSTArrayHeapAllocator_dtor(&Console_ConsolePickRefs.heap);
 }
 }   // namespace f4m_142bf0950
-
-// @f4 0x142bf09a0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf09b0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf09b0
 
 // @f4 0x142bf0a60
 // `dynamic atexit destructor for 'Console::QueuedCommandArray''

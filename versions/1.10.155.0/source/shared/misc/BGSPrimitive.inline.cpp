@@ -16,6 +16,8 @@ class __declspec(dllexport) NiColorA;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsprimitive.h"
 #ifdef BETAVERSION
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"

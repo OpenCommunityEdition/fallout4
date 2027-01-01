@@ -41,7 +41,6 @@
 "?NiStandardAllocator_ReallocateExternal@f4m_141b40e10@@YA_KPEAX_KPEAUArg2@1@PEAUArg3@1@I@Z": "?ReallocateExternal@NiStandardAllocator@@UEAAPEAXPEAXAEA_K1W4NiMemEventType@@_N_KPEBDH5@Z",
 "?NiStandardAllocator_SetSizeToAddress@f4m_141b41010@@YAXPEAUByte8_141b41010@1@_K@Z": "?SetSizeToAddress@NiStandardAllocator@@KAXPEAX_K@Z",
 "?NiStandardAllocator_Shutdown@f4m_141b40f10@@YAXPEAVNiStandardAllocator@1@@Z": "?Shutdown@NiStandardAllocator@@UEAAXXZ",
-"?NiStandardAllocator_VerifyAddress@f4m_141b40fa0@@YA_NPEBVNiStandardAllocator@1@@Z": "?VerifyAddress@NiStandardAllocator@@UEAA_NPEBX@Z",
 "?NiStandardAllocator_ms_pkSmallAlloc@f4m_141b40950@@3PEAVNiSmallObjectAllocator@1@EA": "?ms_pkSmallAlloc@NiStandardAllocator@@1PEAVNiSmallObjectAllocator@@EA",
 "?NiStandardAllocator_ms_pkSmallAlloc@f4m_141b40a30@@3PEAXEA": "?ms_pkSmallAlloc@NiStandardAllocator@@1PEAVNiSmallObjectAllocator@@EA",
 "?NiStandardAllocator_ms_pkSmallAlloc@f4m_141b40ea0@@3PEAXEA": "?ms_pkSmallAlloc@NiStandardAllocator@@1PEAVNiSmallObjectAllocator@@EA",

@@ -5,28 +5,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c7bcd0
-// NiPSysVortexFieldModifier::IsEqual   nipsysvortexfieldmodifier.cpp:267
-namespace f4m_141c7bce0 {
-// NiPSysVortexFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the NiPSysVortexFieldModifier fields are the same.
-
-struct NiPSysVortexFieldModifier
-{
-	char pad00[0x50];
-	float field50;  // +0x50
-	float field54;  // +0x54
-	float field58;  // +0x58
-};
-
-bool NiPSysFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other);
-
-bool NiPSysVortexFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other)
-{
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field50 == self->field50 && other->field54 == self->field54 && other->field58 == self->field58;
-}
-}   // namespace f4m_141c7bce0
-
 // @f4 0x141c7cf70
 // NiPSysVortexFieldModifier::VortexDirection   nipsysvortexfieldmodifier.inl:27
 namespace f4m_141c7cf80 {

@@ -31,93 +31,6 @@ void TESObjectCELLPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_140106130
 
-// @f4 0x140106350
-// BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::~BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140106360 {
-struct TESObjectREFR;  // TESObjectREFR
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>
-struct TESObjectREFRPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_6();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESObjectREFRPtrArray::BSTArray_dtor_6()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140106360
-
-// @f4 0x1401063d0
-// BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::~BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1401063e0 {
-struct HandleReference
-{
-    virtual ~HandleReference();
-    virtual void DeleteThis();
-
-    long referenceState;
-
-    void Release()
-    {
-        const long remaining = _InterlockedDecrement(&referenceState);
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-struct ObjectReference
-{
-    HandleReference& Handle()
-    {
-        return *reinterpret_cast<HandleReference*>(reinterpret_cast<uint8_t*>(this) + 0x20);
-    }
-};
-
-struct ReferenceArray
-{
-    void* allocator;
-    ObjectReference** entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-void BSTArrayBase_dtor(uint32_t* count);
-void BSScrapArrayAllocator_Deallocate(ReferenceArray* array);
-
-void BSTArray_dtor_8(ReferenceArray* array)
-{
-    ObjectReference** entry = array->entries;
-    if (entry)
-    {
-        const uint32_t count = array->count;
-        if (count)
-        {
-            for (size_t remaining = count; remaining; --remaining, ++entry)
-            {
-                ObjectReference* reference = *entry;
-                if (reference)
-                    reference->Handle().Release();
-            }
-        }
-        BSScrapArrayAllocator_Deallocate(array);
-        array->count = 0;
-    }
-
-    BSTArrayBase_dtor(&array->count);
-}
-}   // namespace f4m_1401063e0
-
 // @f4 0x1401065b0
 // BSTEventSource<LoadingStatusChanged::Event>::~BSTEventSource<LoadingStatusChanged::Event>
 namespace f4m_1401065c0 {
@@ -178,12 +91,6 @@ void LoadingStatusChanged_EventSource::BSTEventSource_dtor_2()
     sinks.Destroy();
 }
 }   // namespace f4m_1401065c0
-
-// @f4 0x1401066f0
-// NiPointer<LoadedAreaBound>::~NiPointer<LoadedAreaBound>   nismartpointer.h:119
-namespace f4m_140106700 {
-struct Ref { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { Ref* object;void NiPointer_dtor(); };void Handle::NiPointer_dtor(){ Ref* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
-}   // namespace f4m_140106700
 
 // @f4 0x1401067d0
 // `anonymous namespace'::GatherQueuedRefFunctor::~GatherQueuedRefFunctor
@@ -317,61 +224,6 @@ TES::ParticleObjectCache::~ParticleObjectCache() throw()
     }
 }
 }   // namespace f4m_140106830
-
-// @f4 0x140106930
-// LoadedAreaBound::operator new   loadedareabound.h:55
-namespace f4m_140106940 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* LoadedAreaBound_op_new(uint64_t size)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    return MemoryManager_Allocate(DAT_1438cc980, size, 16, true);
-}
-}   // namespace f4m_140106940
-
-// @f4 0x140106a50
-// NiPointer<LoadedAreaBound>::operator=   nismartpointer.h:155
-namespace f4m_140106a60 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_3(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140106a60
 
 // @f4 0x140106da0
 // BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::operator->   bsqueuedresourcecollection.h:291

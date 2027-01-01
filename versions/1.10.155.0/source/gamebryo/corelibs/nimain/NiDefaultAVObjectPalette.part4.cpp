@@ -183,18 +183,6 @@ void RecurseAndRemoveObjectsFromPalette_f(NiAVObject* object, NameVisitor* visit
 }
 }   // namespace f4m_141bbfa70
 
-// @f4 0x141bc02b0
-// NiDefaultAVObjectPalette::RegisterStreamables   nidefaultavobjectpalette.cpp:152
-namespace f4m_141bc02c0 {
-void NiAVObjectPalette_RegisterStreamables();
-
-void NiDefaultAVObjectPalette_RegisterStreamables(void)
-{
-    NiAVObjectPalette_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc02c0
-
 // @f4 0x141bc0510
 // NiDefaultAVObjectPalette::CreateObject   nidefaultavobjectpalette.cpp:81
 namespace f4m_141bc0520 {
@@ -422,18 +410,6 @@ struct Obj {
 };
 int NiDefaultAVObjectPalette_GetObjectCount(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace f4m_141bc0930
-
-// @f4 0x141bc0930
-// CreateNS_NiDefaultAVObjectPalette::Create   nidefaultavobjectpalette.cpp:81
-namespace f4m_141bc0940 {
-void NiDefaultAVObjectPalette_CreateObject();
-
-void CreateNS_NiDefaultAVObjectPalette_Create(void)
-{
-    NiDefaultAVObjectPalette_CreateObject();
-    return;
-}
-}   // namespace f4m_141bc0940
 
 // @f4 0x141bc13d0
 // NiAVObjectPalette::NiAVObjectPalette   niavobjectpalette.h:31

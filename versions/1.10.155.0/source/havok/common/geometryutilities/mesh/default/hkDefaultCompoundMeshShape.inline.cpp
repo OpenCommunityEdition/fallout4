@@ -4,6 +4,7 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -33,15 +34,18 @@ template hkPadSpu<hkMeshSectionCinfo const **>::hkPadSpu();
 template hkArray<hkMeshBody *, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkMeshBody *>::~hkArrayBase();
 template hkLocalArray<hkMeshShape const *>::~hkLocalArray();
+template hkLocalArray<hkMeshSectionCinfo>::~hkLocalArray();
 template hkLocalBuffer<hkMeshSectionCinfo const *>::~hkLocalBuffer();
 template void hkPadSpu<hkMeshSectionCinfo const **>::operator=(hkMeshSectionCinfo const **);
 template hkMeshBody *& hkArrayBase<hkMeshBody *>::operator[](int);
 template hkMeshSectionCinfo const *& hkFixedArray<hkMeshSectionCinfo const *>::operator[](int);
 template hkPadSpu<hkMeshSectionCinfo const **>::operator hkMeshSectionCinfo const **() const;
 template void hkArrayBase<hkMeshBody *>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkMatrix4f>::_insertAt(hkMemoryAllocator &, int, hkMatrix4f const *, int);
 template hkResult hkArrayBase<hkMeshBody *>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkMeshSectionCinfo>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMeshBody *>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkMatrix4f>::_spliceInto(hkMemoryAllocator &, int, int, hkMatrix4f const *, int);
 template hkMeshShape const ** hkArrayBase<hkMeshShape const *>::begin();
 template hkMeshSectionCinfo * hkArrayBase<hkMeshSectionCinfo>::begin();
 template hkMeshSectionCinfo const ** hkFixedArray<hkMeshSectionCinfo const *>::begin();
@@ -50,6 +54,9 @@ template void hkArray<hkMeshBody *, hkContainerHeapAllocator>::clearAndDeallocat
 template int hkArrayBase<hkMeshBody *>::getCapacity() const;
 template int hkArrayBase<hkMeshBody *>::getSize() const;
 template int hkArrayBase<hkMeshShape const *>::getSize() const;
+template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::insertAt(int, hkMatrix4f const *, int);
+template hkBool hkArrayBase<hkMatrix4f>::isEmpty() const;
+template hkResult hkArray<hkMatrix4f, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<hkMeshBody *, hkContainerHeapAllocator>::setSize(int);
 template hkMeshSectionCinfo const ** hkPadSpu<hkMeshSectionCinfo const **>::val() const;
 template hkBool hkLocalArray<hkMeshShape const *>::wasReallocated() const;

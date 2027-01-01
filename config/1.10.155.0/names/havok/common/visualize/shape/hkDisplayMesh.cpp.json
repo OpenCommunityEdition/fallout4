@@ -37,19 +37,5 @@
 "DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "hkDisplayMesh_dtor": "??1hkDisplayMesh@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"4": {
-"??1hkDisplayGeometry@f4m_141aab070@@UEAA@XZ": "??1hkDisplayGeometry@@UEAA@XZ",
-"??1hkDisplayMesh@f4m_141aab070@@UEAA@XZ": "??1hkDisplayMesh@@UEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_141aab070@@3UAllocator_14382a4d0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
-"5": {
-"??3hkDisplayMesh@f4m_141aab110@@SAXPEAX_K@Z": "??3hkDisplayMesh@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141aab110@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
-"hkDisplayMesh_dtor": "??1hkDisplayMesh@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

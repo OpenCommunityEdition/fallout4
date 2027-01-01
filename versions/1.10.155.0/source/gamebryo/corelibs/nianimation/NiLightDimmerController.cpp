@@ -1,0 +1,54 @@
+#include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/nilightdimmercontroller.h"
+#include "gamebryo/corelibs/nimain/nilight.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+NiLightDimmerController::NiLightDimmerController() {
+}
+
+bool NiLightDimmerController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
+    if (pkTarget) {
+        const NiRTTI * pkTmp = pkTarget->GetRTTI();
+        if (pkTmp) {
+            do {
+                if (pkTmp == &NiLight::ms_RTTI)
+                    return true;
+                pkTmp = pkTmp->GetBaseRTTI();
+            } while (pkTmp);
+        }
+    }
+    return false;
+}
+
+namespace CreateNS_NiLightDimmerController {
+
+NiObject * Create() {
+    return NiLightDimmerController::CreateObject();
+}
+
+}  // namespace CreateNS_NiLightDimmerController
+
+void NiLightDimmerController::LoadBinary(NiStream &kStream) {
+    NiFloatInterpController::LoadBinary(kStream);
+}
+
+void NiLightDimmerController::LinkObject(NiStream &kStream) {
+    NiFloatInterpController::LinkObject(kStream);
+}
+
+bool NiLightDimmerController::RegisterStreamables(NiStream &kStream) {
+    bool bResult = NiFloatInterpController::RegisterStreamables(kStream);
+    return bResult != false;
+}
+
+void NiLightDimmerController::SaveBinary(NiStream &kStream) {
+    NiFloatInterpController::SaveBinary(kStream);
+}
+
+bool NiLightDimmerController::IsEqual(NiObject *pkObject) {
+    bool bResult = NiFloatInterpController::IsEqual(pkObject);
+    return bResult != false;
+}

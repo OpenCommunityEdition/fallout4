@@ -890,54 +890,6 @@ void UpdateFlagAcrossFourEntries(unsigned char* self, void* context, void* argum
 }
 }   // namespace f4m_140100cc0
 
-// @f4 0x140100d30
-// <lambda_e4dbd311a9306af456c125a62f76235b>::operator()   bgsbasealias.h:166
-namespace f4m_140100d40 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_e4dbd311_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140100d40
-
-// @f4 0x140100d60
-// <lambda_e4dbd311a9306af456c125a62f76235b>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140100d70 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_e4dbd311(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140100d70
-
 // @f4 0x140100d90
 // CellAttachDetachEventSource::RegisterSink   tes.cpp:398
 namespace f4m_140100da0 {
@@ -982,34 +934,6 @@ void CellAttachDetachEventSource_NotifyCellAttachDetach(Object* object)
     BSTEventSource_Notify(BSTSingletonImplicit_QInstance(object), object);
 }
 }   // namespace f4m_140100e00
-
-// @f4 0x140100e30
-// <lambda_8e888b0d3086893926c990b70a4b4c04>::operator()   aiprocess.h:1380
-namespace f4m_140100e40 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_8e888b0d_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140100e40
-
-// @f4 0x140100e60
-// <lambda_4537b2bde5a6d54bfee902619429f32b>::operator()   aiprocess.h:1395
-namespace f4m_140100e70 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_4537b2bd_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140100e70
 
 // @f4 0x140100e80
 // LoadingStatusChanged::QEventSource   tes.cpp:481

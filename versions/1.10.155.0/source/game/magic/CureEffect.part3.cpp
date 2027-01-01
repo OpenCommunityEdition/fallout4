@@ -4,51 +4,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x140c58f50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c58f60 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c58f60
-
-// @f4 0x140c58fa0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c58fb0 {
-struct FormTrackingRecord {
-    void* dispatch;
-    uint32_t unknown08;
-    volatile uint32_t flags;
-};
-
-class FormTrackingRegistry;
-class TrackedFormSet;
-
-extern FormTrackingRegistry* DAT_1458cd0a0;
-void BSResource_EntryDBBase_ForceLoadEntry(TrackedFormSet* set, FormTrackingRecord* record);
-
-// src: reasoned name from filtering two form flag categories before adding the record.
-bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& source)
-{
-    FormTrackingRecord* record = source;
-    FormTrackingRegistry* registry = DAT_1458cd0a0;
-    const uint32_t category = record->flags & 0x70000000u;
-    if (((category - 0x10000000u) & 0xefffffffu) == 0) {
-        TrackedFormSet* tracked = reinterpret_cast<TrackedFormSet*>(
-            reinterpret_cast<unsigned char*>(registry) + 0x100);
-        BSResource_EntryDBBase_ForceLoadEntry(tracked, record);
-        (void)record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c58fb0
-
 // @f4 0x140c58ff0
 // CureEffect::CureEffect   cureeffect.cpp:40
 namespace f4m_140c59000 {
@@ -405,19 +360,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a94ec0
 
-// @f4 0x142a94ec0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a94ed0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a94ed0
-
 // @f4 0x142a94ed0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a94ee0 {
@@ -443,31 +385,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a94ef0
-
-// @f4 0x142a94ef0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a94f00 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142a94f00
-
-// @f4 0x142a94f10
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a94f20 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a94f20
 
 // @f4 0x142a94f30
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -651,16 +568,6 @@ void DestroyNiPtrArray_142bd4c00() {
     }
 }
 }   // namespace f4m_142bd4c00
-
-// @f4 0x142bd4c50
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd4c60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd4c60
 
 // @f4 0x142bd4c60
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

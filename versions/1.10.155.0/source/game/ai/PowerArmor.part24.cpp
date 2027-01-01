@@ -6278,38 +6278,6 @@ bool lambda_4e3d5fb0_op_call(const RegistryKey* key, RegistryItem* const& item)
 }
 }   // namespace f4m_1409d6080
 
-// @f4 0x1409d60f0
-// <lambda_b3d464ed4d7f98236d770fe2a91eca08>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409d6100 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_b3d464ed_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409d6100
-
 // @f4 0x1409d6170
 // <lambda_74592beae2826dd855a2ad141d2bac55>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1409d6180 {
@@ -6368,62 +6336,6 @@ bool lambda_2f6b4ae0(void* object) {
     return true;
 }
 }   // namespace f4m_1409d6250
-
-// @f4 0x1409d6290
-// <lambda_564212a72decfb7e3add930dafec787b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409d62a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_564212a7_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409d62a0
-
-// @f4 0x1409d62e0
-// <lambda_564212a72decfb7e3add930dafec787b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409d62f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_564212a7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409d62f0
 
 // @f4 0x1409d6340
 // <lambda_79fd7b9c7c7de2a1bf0f78f7b1d3ad8c>::operator()   bsqueuedresourcecollection.h:251
@@ -12437,113 +12349,6 @@ bool SetAddonTextureDegradeFunctor_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_1409dc7a0
 
-// @f4 0x1409dc810
-// BSTEventSink<TESTriggerEnterEvent>::`scalar deleting destructor'
-namespace f4m_1409dc820 {
-// The event sink's virtual table.
-extern const void* const DAT_142d11210[];
-
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-struct TriggerEnterEventSink
-{
-    const void* const* vtable; // 0x00
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
-
-void* BSTEventSink_scalar_deleting_destructor(TriggerEnterEventSink* sink, uint32_t flags)
-{
-    sink->vtable = DAT_142d11210;
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, sink, 0);
-    }
-    return sink;
-}
-}   // namespace f4m_1409dc820
-
-// @f4 0x1409dc860
-// BSTEventSink<TESTriggerLeaveEvent>::`scalar deleting destructor'
-namespace f4m_1409dc870 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESTriggerLeaveEvent;
-
-// src: RTTI (BSTEventSink<TESTriggerLeaveEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_2(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_scalar_deleting_destructor_2(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_1409dc870
-
-// @f4 0x1409dc8b0
-// BSTEventSink<TESHitEvent>::`scalar deleting destructor'
-namespace f4m_1409dc8c0 {
-struct MemoryManager;
-class TESHitEvent;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment);
-
-inline void FreeMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-}
-
-// Receiver interface for an event type.
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// Scalar deleting destructor: resets the vtable and frees the object when bit 0 of flags is set.
-BSTEventSink<TESHitEvent>* BSTEventSink_scalar_deleting_destructor_3(BSTEventSink<TESHitEvent>* sink, uint8_t flags)
-{
-    sink->BSTEventSink<TESHitEvent>::~BSTEventSink();
-    if (flags & 1)
-    {
-        FreeMemory(sink);
-    }
-    return sink;
-}
-}   // namespace f4m_1409dc8c0
-
 // @f4 0x1409dc900
 // PowerArmor::EventHandler::`scalar deleting destructor'
 namespace f4m_1409dc910 {
@@ -12971,18 +12776,6 @@ void InitIdentityMatrix_142a74280()
 }
 }   // namespace f4m_142a74280
 
-// @f4 0x142a742d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a742e0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue_2;
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a742e0
-
 // @f4 0x142a742e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a742f0 {
@@ -13030,18 +12823,6 @@ void init_MaxKeyValue_6()
     atexit_f(&destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a74320
-
-// @f4 0x142a74360
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a74370 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a74370
 
 // @f4 0x142a74370
 // PowerArmor::`dynamic initializer for 'EventHandlerInstance''   powerarmor.cpp:1046
@@ -13202,16 +12983,6 @@ void destroy_HandleEntries()
     } while (--index >= 0);
 }
 }   // namespace f4m_142bc63c0
-
-// @f4 0x142bc6420
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bc6430 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bc6430
 
 // @f4 0x142bc6430
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

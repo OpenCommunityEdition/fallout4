@@ -117,30 +117,6 @@ void NiUVData::LoadBinary(NiStream& kStream) {
 }
 }   // namespace f4m_141c47000
 
-// @f4 0x141c47270
-// NiUVData::LinkObject   niuvdata.cpp:366
-namespace f4m_141c47280 {
-void NiObject_LinkObject();
-
-void NiUVData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c47280
-
-// @f4 0x141c47280
-// NiUVData::RegisterStreamables   niuvdata.cpp:371
-namespace f4m_141c47290 {
-void NiObject_RegisterStreamables();
-
-void NiUVData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c47290
-
 // @f4 0x141c47290
 // NiUVData::SaveBinary   niuvdata.cpp:376
 namespace f4m_141c472a0 {
@@ -849,19 +825,6 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float arg2, fl
     }
 }
 }   // namespace f4m_141c47af0
-
-// @f4 0x141c47bf0
-// CreateNS_NiUVData::Create   niuvdata.cpp:260
-namespace f4m_141c47c00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiUVData_CreateObject();
-
-void CreateNS_NiUVData_Create(void)
-{
-    NiUVData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c47c00
 
 // @f4 0x141c47c00
 // NiUVData::`scalar deleting destructor'

@@ -1349,27 +1349,6 @@ bool lambda_c3cf1505_op_call(uint32_t* key, uint64_t* value) {
 }
 }   // namespace f4m_140b0cf00
 
-// @f4 0x140b0cf70
-// <lambda_a34cd73c05b1844869f1830a02a30ee1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b0cf80 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a34cd73c_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b0cf80
-
 // @f4 0x140b0d180
 // <lambda_c0ded55a5cd259ed694164fd5c0e53c4>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140b0d190 {
@@ -1400,62 +1379,6 @@ bool lambda_c0ded55a(EventSink* sink)
     return true;
 }
 }   // namespace f4m_140b0d1b0
-
-// @f4 0x140b0d1f0
-// <lambda_78ce9aba84b8c17cf08c350825a9b651>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b0d200 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_78ce9aba_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b0d200
-
-// @f4 0x140b0d240
-// <lambda_78ce9aba84b8c17cf08c350825a9b651>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b0d250 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_78ce9aba(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b0d250
 
 // @f4 0x140b0d350
 // <lambda_750f171f98c891b3b0cf23ccb089619a>::operator()   bsqueuedresourcecollection.h:251
@@ -1845,28 +1768,6 @@ VisitControl CollectInventoryStacks::operator()(Stack &arStack) const {
   return Continue;
 }
 }   // namespace f4m_140b0dff0
-
-// @f4 0x140b0e570
-// BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator>::Add<ContainerMenuBase::FXQuantityMenu *>   bstarray.inl:629
-namespace f4m_140b0e580 {
-// An array of pointers grown on demand: the element count lives in its base.
-class PointerArray_140b0e580 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_3(PointerArray_140b0e580* array, void* value)
-{
-    const uint32_t available = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
-    return index;
-}
-}   // namespace f4m_140b0e580
 
 // @f4 0x140b0ec00
 // BGSInventoryList::ForEach<<lambda_18b0deeb6dce24ae103725028c6d8b7c> >   bgsinventorylist.h:151
@@ -3002,41 +2903,6 @@ void BSGFxObject_make_unique_ptr_6(Object** slot, char* source, void* argument)
 }
 }   // namespace f4m_140b0fff0
 
-// @f4 0x140b10170
-// BSGFxObject::make_unique_ptr<ContainerMenuBase::FXQuantityMenu,BSGFxShaderFXTarget,char const [24]>   bsgfxobject.h:91
-namespace f4m_140b10180 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-struct BSGFxShaderFXTarget;
-
-// src: PDB 1.10.155 (ContainerMenuBase::FXQuantityMenu)
-struct FXQuantityMenu
-{
-    virtual ~FXQuantityMenu() {}
-};
-
-extern "C"
-{
-    void MemoryManager_UpdateInitState(unsigned char* aBuffer, unsigned* aState);
-    FXQuantityMenu* MemoryManager_Allocate(unsigned char* aBuffer, unsigned aSize, int aAlign, int aClear);
-    FXQuantityMenu* ContainerMenuBase_FXQuantityMenu_ctor(FXQuantityMenu* aSelf, BSGFxShaderFXTarget* aTarget, const char (*aName)[24]);
-}
-
-// BSGFxObject::make_unique_ptr<ContainerMenuBase::FXQuantityMenu,BSGFxShaderFXTarget,char const [24]>  // src: PDB 1.10.155
-void BSGFxObject_make_unique_ptr_8(std::unique_ptr<FXQuantityMenu>* arPointer, BSGFxShaderFXTarget* arParam1, const char (*arParam2)[24])
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-
-    FXQuantityMenu* allocated = MemoryManager_Allocate(DAT_1438cc980, 0x2C0, 0, 0);
-    FXQuantityMenu* created = allocated ? ContainerMenuBase_FXQuantityMenu_ctor(allocated, arParam1, arParam2) : nullptr;
-
-    std::unique_ptr<FXQuantityMenu> local(created);
-    *arPointer = std::move(local);
-}
-}   // namespace f4m_140b10180
-
 // @f4 0x140b10310
 // ContainerMenuBase::FXQuantityMenu::~FXQuantityMenu
 namespace f4m_140b10320 {
@@ -3052,70 +2918,6 @@ void ContainerMenuBase_FXQuantityMenu_dtor(char* self) {
     BSGFxShaderFXTarget_dtor(self);
 }
 }   // namespace f4m_140b10320
-
-// @f4 0x140b10350
-// std::unique_ptr<ContainerMenuBase::FXQuantityMenu,std::default_delete<ContainerMenuBase::FXQuantityMenu> >::operator=   memory:1381
-namespace f4m_140b10360 {
-struct _140b10360_Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
-};
-
-struct _140b10360_Ptr {
-    _140b10360_Base* p;
-
-    // src: reasoned name
-    _140b10360_Ptr* __fastcall MoveAssign(_140b10360_Ptr* rhs);
-};
-
-_140b10360_Ptr* __fastcall _140b10360_Ptr::MoveAssign(_140b10360_Ptr* rhs) {
-    if (this != rhs) {
-        _140b10360_Base* np = rhs->p;
-        rhs->p = 0;
-        _140b10360_Base* cur = p;
-        if (np != cur) {
-            if (cur) {
-                cur->ScalarDtor(1);
-            }
-            p = np;
-        }
-    }
-    return this;
-}
-}   // namespace f4m_140b10360
-
-// @f4 0x140b10410
-// BSTEventSink<InvInterfaceStateChangeEvent>::`scalar deleting destructor'
-namespace f4m_140b10420 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct InvInterfaceStateChangeEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UInvInterfaceStateChangeEvent@@@@)
-template <>
-class BSTEventSink<InvInterfaceStateChangeEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<InvInterfaceStateChangeEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<InvInterfaceStateChangeEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<InvInterfaceStateChangeEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b10420
 
 // @f4 0x140b10460
 // ContainerMenuBase::`scalar deleting destructor'
@@ -3226,77 +3028,6 @@ void* UserEvents_QRightStick()
 }
 }   // namespace f4m_140b10620
 
-// @f4 0x140b10670
-// BSTEventSource<InvInterfaceStateChangeEvent>::RegisterSink   bstevent.h:131
-namespace f4m_140b10680 {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct RegistrationLists
-{
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink(RegistrationLists* lists, void* item)
-{
-	if (!item)
-		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
-	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
-	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
-}
-}   // namespace f4m_140b10680
-
 // @f4 0x140b10820
 // Scaleform::GFx::Value::SetBoolean   gfx_player.h:946
 namespace f4m_140b10830 {
@@ -3400,140 +3131,6 @@ void Scaleform::GFx::Value::GFx_Value_SetUInt(uint32_t v)
     mValue.UIValue = v;
 }
 }   // namespace f4m_140b108c0
-
-// @f4 0x140b10910
-// BSTEventSource<InvInterfaceStateChangeEvent>::UnregisterSink   bstevent.h:166
-namespace f4m_140b10920 {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void BSTEventSource_UnregisterSink_2(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UnregisterSink_2(BSTEventSink* sink) {
-    if (!sink) {
-        return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
-        }
-    } else {
-        uint32_t sinkIdx = sinks.Find(sink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast(&sinks, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pendingRegisters.Find(sink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace f4m_140b10920
-
-// @f4 0x140b10b10
-// std::unique_ptr<ContainerMenuBase::FXQuantityMenu,std::default_delete<ContainerMenuBase::FXQuantityMenu> >::reset   memory:1432
-namespace f4m_140b10b20 {
-struct Deletable
-{
-	virtual void* Dtor(unsigned int auiFlags);
-};
-
-void std_unique_ptr_reset(Deletable** apThis, Deletable* apObject)
-{
-	if (apObject != *apThis)
-	{
-		if (*apThis)
-			(*apThis)->Dtor(1);
-		*apThis = apObject;
-	}
-}
-}   // namespace f4m_140b10b20
-
-// @f4 0x142a82d60
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a82d70 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a82d70
 
 // @f4 0x142a82d70
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

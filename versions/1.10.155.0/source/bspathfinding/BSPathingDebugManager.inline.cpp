@@ -5,9 +5,11 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingdebugmanager.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/imovementformidmanager.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #endif

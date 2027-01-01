@@ -18,12 +18,5 @@
 "?target_141e0a500@f4m_141e0a500@@YAPEAXPEAXI@Z": "??_GhknpWorldCinfo@@QEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpWorldCinfo_dtor": "??1hknpWorldCinfo@@QEAA@XZ"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141e0a4c0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpWorldCinfo_op_delete@f4m_141e0a4c0@@YAXPEAX@Z": "??3hknpWorldCinfo@@SAXPEAX_K@Z",
-"?imp_TlsGetValue@f4m_141e0a4c0@@3PEAXEA": "__imp_TlsGetValue",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpWorldCinfo_dtor": "??1hknpWorldCinfo@@QEAA@XZ"
 }
 }

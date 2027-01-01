@@ -1,17 +1,7 @@
 {
 "3": {
-"??1BSSystemFileAsyncFunctor@f4m_141b47090@@UEAA@XZ": "??1BSSystemFileAsyncFunctor@@UEAA@XZ",
-"??_7BSSystemFileAsyncFunctor@f4m_141b47090@@6B@": "??_7BSSystemFileAsyncFunctor@@6B@",
 "??_7BSSystemFileAsyncFunctor@f4m_141b472f0@@6B@": "??_7BSSystemFileAsyncFunctor@@6B@",
-"?BSSystemFileAsyncFunctor_op_call@f4m_141b470b0@@YAXPEAVBSSystemFileAsyncFunctor@1@@Z": "??RBSSystemFileAsyncFunctor@@EEAAXW4ErrorCode@BSSystemFile@@_K@Z",
-"?BSSystemFile_DoClose@f4m_141b46fa0@@YAXXZ": "?DoClose@BSSystemFile@@AEAAXXZ",
-"?BSSystemFile_DoOpen@f4m_141b46f50@@YAIPEAUPacked_141b46f50@1@PEAXII1@Z": "?DoOpen@BSSystemFile@@AEAA?AW4ErrorCode@1@PEBDW4AccessMode@1@W4OpenMode@1@_K@Z",
-"?BSSystemFile_DoTruncate@f4m_141b47030@@YAHPEAX_J@Z": "?DoTruncate@BSSystemFile@@AEBA?AW4ErrorCode@1@_K@Z",
-"?BSSystemFile_Invalidate@f4m_141b47070@@YAXPEAUObject@1@@Z": "?Invalidate@BSSystemFile@@AEAAXXZ",
-"?BSSystemFile_InvalidateFile@f4m_141b47070@@YAXPEAUObject@1@@Z": "?InvalidateFile@BSSystemFile@@AEAAXXZ",
 "?BSSystemFile_SetErrorCallback@f4m_141b46fb0@@YAXPEAX@Z": "?SetErrorCallback@BSSystemFile@@SAXP6A_NPEBDW4FileOperation@1@H@Z@Z",
-"?BSSystemFile_ctor@Packed_141b46f50@f4m_141b46f50@@QEAAPEAU12@PEAXIIE0E@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
-"?BSSystemFile_dtor@f4m_141b46fa0@@YAXXZ": "??1BSSystemFile@@QEAA@XZ",
 "?BSSystemFile_spErrorCallback@f4m_141b46fb0@@3PEAXEA": "?spErrorCallback@BSSystemFile@@0P6A_NPEBDW4FileOperation@1@H@ZEA",
 "?DAT_1438cc980@f4m_141b472f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141b472f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

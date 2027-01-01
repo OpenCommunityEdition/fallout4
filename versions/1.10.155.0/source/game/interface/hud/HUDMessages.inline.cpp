@@ -11,7 +11,10 @@ class __declspec(dllexport) HasHUDMessagesEvent;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudevents.h"
 

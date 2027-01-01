@@ -6,48 +6,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140c772a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c772b0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c772b0
-
-// @f4 0x140c772f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c77300 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c77300
-
 // @f4 0x140c77340
 // NonActorMagicCaster::~NonActorMagicCaster   nonactormagiccaster.cpp:160
 namespace f4m_140c77350 {
@@ -892,20 +850,6 @@ extern "C" bool SpellRequiresUpdate_f(Obj_140c77b10* self)
 }
 }   // namespace f4m_140c77b10
 
-// @f4 0x140c77d40
-// <lambda_05b114fbaf0c669da46edb772a6a6e18>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c77d50 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_05b114fb_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c77d50
-
 // @f4 0x140c77dc0
 // <lambda_1bd1d248e7be51aa97963e13327b9cf2>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c77dd0 {
@@ -933,62 +877,6 @@ bool lambda_b587ea4e_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c77e50
-
-// @f4 0x140c77ed0
-// <lambda_b54090087bfe57da9d9fdead77c87cae>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c77ee0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b5409008_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c77ee0
-
-// @f4 0x140c77f20
-// <lambda_b54090087bfe57da9d9fdead77c87cae>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c77f30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b5409008(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c77f30
 
 // @f4 0x140c77fa0
 // <lambda_93dd8150293adef5ab809e6a766d6218>::operator()   bsqueuedresourcecollection.h:251
@@ -1049,34 +937,6 @@ bool lambda_792b6fa5_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140c78020
 
-// @f4 0x140c78060
-// <lambda_792b6fa5e2a741f7a29e9e833a76d1fc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c78070 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_792b6fa5(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c78070
-
 // @f4 0x140c78140
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_ada1221760370fee7fc2d726353515a2> >   bstarray.h:614
 namespace f4m_140c78150 {
@@ -1114,43 +974,6 @@ void VisitArrayElements(FormIDArray* items, void* context)
     }
 }
 }   // namespace f4m_140c78150
-
-// @f4 0x142a97440
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a97450 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142a97450
-
-// @f4 0x142a97460
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a97470 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a97470
-
-// @f4 0x142a97480
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a97490 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a97490
 
 // @f4 0x142a97490
 // `anonymous namespace'::`dynamic initializer for 'ListDataLock''   nonactormagiccaster.cpp:66
@@ -1244,39 +1067,3 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145a6ab48 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a97560
-
-// @f4 0x142bd5940
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd5950 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd5950

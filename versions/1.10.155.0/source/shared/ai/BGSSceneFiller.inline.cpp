@@ -4,6 +4,9 @@ class __declspec(dllexport) BGSSceneFillerData;
 class __declspec(dllexport) AITimeStamp;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/bgsscenefiller.h"
 

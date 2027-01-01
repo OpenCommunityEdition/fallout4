@@ -16,6 +16,7 @@ template void hkDeallocateStack<hkStringPtr>(hkStringPtr *, int);
 template void hkAlgorithm::insertionSort<short>(short *, int);
 template void hkAlgorithm::insertionSort<short, hkAlgorithm::less<short>>(short *, int, hkAlgorithm::less<short>);
 template hkLocalArray<hkStringPtr>::hkLocalArray(int);
+template hkLocalArray<hkStringPtr>::~hkLocalArray();
 template unsigned int hkAlgorithm::less<short>::operator()(short const &, short const &);
 template void hkArrayBase<hkStringPtr>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<hkStringPtr, hkContainerHeapAllocator>::setSize(int);

@@ -6,26 +6,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc4a30
-// NiCullingProcess::~NiCullingProcess   nicullingprocess.cpp:49
-namespace f4m_141bc4a40 {
-// src: RTTI
-class NiCullingProcess
-{
-public:
-    NiCullingProcess() {}
-    virtual ~NiCullingProcess();
-
-    void NiCullingProcess_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void NiCullingProcess::NiCullingProcess_dtor()
-{
-    this->NiCullingProcess::NiCullingProcess();
-}
-}   // namespace f4m_141bc4a40
-
 // @f4 0x141bc4a50
 // NiCullingProcess::NiCullingProcess   nicullingprocess.cpp:31
 namespace f4m_141bc4a60 {
@@ -69,16 +49,6 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet)
       m_bCameraRelatedUpdates(true), bUpdateAccumulateFlag(false), bIgnorePreprocess(false), bCustomCullPlanes(false)
 {}
 }   // namespace f4m_141bc4a60
-
-// @f4 0x141bc4b50
-// NiCullingProcess::Process   nicullingprocess.cpp:54
-namespace f4m_141bc4b60 {
-class NiCullingProcess;
-
-void NiCullingProcess_Process(NiCullingProcess*)
-{
-}
-}   // namespace f4m_141bc4b60
 
 // @f4 0x141bc4b60
 // NiCullingProcess::SetFrustum   nicullingprocess.cpp:97
@@ -302,43 +272,6 @@ void NiCullingProcess_Process_2(NiCullingProcess* cullingProcess, NiAVObject* ob
     object->VirtualSlot57(cullingProcess);
 }
 }   // namespace f4m_141bc4e00
-
-// @f4 0x141bc4e50
-// NiCullingProcess::`scalar deleting destructor'
-namespace f4m_141bc4e60 {
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-// Scene-graph culling pass.
-class NiCullingProcess
-{
-public:
-    virtual ~NiCullingProcess() {}
-
-    NiCullingProcess* NiCullingProcess_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Deleting destructor: destroys the process and frees it when asked to.
-NiCullingProcess* NiCullingProcess::NiCullingProcess_scalar_deleting_destructor(uint32_t flags)
-{
-    this->NiCullingProcess::~NiCullingProcess();
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace f4m_141bc4e60
 
 // @f4 0x141bc4ea0
 // NiFrustumPlanes::DisablePlane   nifrustumplanes.inl:88

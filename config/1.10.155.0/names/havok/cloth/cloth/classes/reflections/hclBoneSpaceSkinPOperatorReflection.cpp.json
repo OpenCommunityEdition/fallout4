@@ -13,7 +13,6 @@
 "??0hclBoneSpaceSkinPOperator@f4m_141df7e80@@QEAA@XZ": "??0hclBoneSpaceSkinPOperator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hclBoneSpaceSkinPOperator@f4m_141df7e80@@6B@": "??_7hclBoneSpaceSkinPOperator@@6B@",
 "??_7hclOperator@f4m_141df7e80@@6B@": "??_7hclOperator@@6B@",
-"?DeletehclBoneSpaceSkinPOperator@f4m_141df7f20@@YAPEAXPEAXI@Z": "??_EhclBoneSpaceSkinPOperator@@UEAAPEAXI@Z",
 "?cleanupLoadedObjecthclBoneSpaceSkinPOperator_2@f4m_142b0ba00@@YAXPEAX@Z": "cleanupLoadedObjecthclBoneSpaceSkinPOperator",
 "?cleanupLoadedObjecthclBoneSpaceSkinPOperator_f@f4m_141df7e40@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthclBoneSpaceSkinPOperator",
 "?finishLoadedObjecthclBoneSpaceSkinPOperator@f4m_142b0ba00@@YAXPEAXH@Z": "finishLoadedObjecthclBoneSpaceSkinPOperator",
@@ -22,15 +21,9 @@
 "?hclBoneSpaceSkinPOperatorClass_Members@f4m_142b0b990@@3PAEA": "hclBoneSpaceSkinPOperatorClass_Members",
 "?hclBoneSpaceSkinPOperatorClass_f@f4m_142b0b990@@3PAEA": "?hclBoneSpaceSkinPOperatorClass@@3VhkClass@@B",
 "?hclBoneSpaceSkinPOperatorTypeInfo_f@f4m_142b0ba00@@3UClothTypeInfo@1@A": "?hclBoneSpaceSkinPOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hclBoneSpaceSkinPOperator_dtor@f4m_141df7f20@@YAXPEAX@Z": "??1hclBoneSpaceSkinPOperator@@UEAA@XZ",
 "?hkClass_ctor@f4m_142b0b990@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df7f20@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@NameString_141df7e80@f4m_141df7e80@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hclBoneSpaceSkinPOperatorClass@f4m_142b0b990@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPOperatorClass''",
 "?init_hclBoneSpaceSkinPOperatorTypeInfo@f4m_142b0ba00@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPOperatorTypeInfo''"
-},
-"4": {
-"?hclBoneSpaceSkinPOperator_op_delete@f4m_141df7ed0@@YAXPEAUClothOperator@1@_K@Z": "??3hclBoneSpaceSkinPOperator@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141df7ed0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

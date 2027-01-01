@@ -8,11 +8,22 @@ class __declspec(dllexport) HUDExplosiveIndicatorDataArray;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstoptional.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/combat/projectile.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
+#include "shared/misc/handlemanager.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.h"
 
 template unsigned int BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Add<ExplosiveIndicatorType, float, float>(ExplosiveIndicatorType, float, float);
 template bool CompareArrays<HUDExplosiveIndicatorData, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &);
@@ -43,7 +54,9 @@ template BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::BSTArray(BS
 template BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::BSTArrayConstIterator(BSTEventSink<ExplosiveIndicatorResultEvent> *const *);
 template BSTArrayConstIterator<HUDExplosiveIndicatorData>::BSTArrayConstIterator(HUDExplosiveIndicatorData const *);
+template BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::BSTArrayConstIterator(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> const *);
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::BSTArrayIterator(BSTEventSink<ExplosiveIndicatorResultEvent> **);
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::BSTArrayIterator(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> *);
 template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::BSTEventSink();
 template BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::BSTEventSource();
 template BSTEventSource<ExplosiveIndicatorResultEvent>::BSTEventSource();
@@ -65,7 +78,9 @@ template BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAll
 template BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<HUDExplosiveIndicatorData>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::~BSTArrayIterator();
 template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::~BSTEventSink();
 template BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::~BSTEventSource();
 template BSTEventSource<ExplosiveIndicatorResultEvent>::~BSTEventSource();
@@ -82,6 +97,7 @@ template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResu
 template BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>::~EventSource();
 template bool BSTArrayConstIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> const &) const;
 template bool BSTArrayConstIterator<HUDExplosiveIndicatorData>::operator!=(BSTArrayConstIterator<HUDExplosiveIndicatorData> const &) const;
+template bool BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>>::operator!=(BSTArrayConstIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> const &) const;
 template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ExplosiveIndicatorResultEvent> *const & BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template HUDExplosiveIndicatorData & BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -152,8 +168,10 @@ template void BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::Swap(u
 template void BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *);
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<HUDExplosiveIndicatorData> BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<HUDExplosiveIndicatorData> BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::end() const;
+template BSTArrayIterator<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>> BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
 template bool CompareArrays<HUDExplosiveIndicatorData, ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData> const &);

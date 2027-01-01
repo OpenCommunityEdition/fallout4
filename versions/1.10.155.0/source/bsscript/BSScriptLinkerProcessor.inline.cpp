@@ -16,9 +16,12 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstscrapset.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptlinkerprocessor.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
@@ -160,6 +163,7 @@ template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScr
 template BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *>::~BSTScrapHashMap();
 template BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>>::~BSTScrapHashMap();
 template BSTScrapHashMap<BSFixedString, BSScript::TypeInfo>::~BSTScrapHashMap();
+template BSTThreadScrapFunction<BSFixedString ()>::~BSTThreadScrapFunction();
 template std::_Func_base<BSFixedString, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<BSFixedString, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<BSFixedString ()>::~function();

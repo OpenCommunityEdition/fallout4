@@ -845,44 +845,6 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
 }
 }   // namespace f4m_141ba6c40
 
-// @f4 0x141ba6d00
-// NiTimeController::ItemsInList   nitimecontroller.cpp:53
-namespace f4m_141ba6d10 {
-struct Node {
-    uint32_t NiTimeController_ItemsInList();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    Node* next;
-};
-
-// Counts the nodes of the chain that starts at this node.
-uint32_t Node::NiTimeController_ItemsInList()
-{
-    uint32_t count = 0;
-    for (Node* node = this; node; node = node->next) {
-        ++count;
-    }
-    return count;
-}
-}   // namespace f4m_141ba6d10
-
-// @f4 0x141ba6f50
-// NiTimeController::OnPreDisplay   nitimecontroller.cpp:418
-namespace f4m_141ba6f60 {
-class BSAttachRefController;
-
-void NiTimeController_OnPreDisplay(BSAttachRefController*)
-{
-}
-}   // namespace f4m_141ba6f60
-
 // @f4 0x141ba6f60
 // NiTimeController::ProcessClone   nitimecontroller.cpp:456
 namespace f4m_141ba6f70 {

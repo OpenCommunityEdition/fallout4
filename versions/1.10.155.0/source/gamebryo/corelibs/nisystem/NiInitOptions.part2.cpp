@@ -50,59 +50,6 @@ NiInitOptions::NiInitOptions()
 }
 }   // namespace f4m_141b3f8c0
 
-// @f4 0x141b3f920
-// NiInitOptions::NiInitOptions   niinitoptions.cpp:30
-namespace f4m_141b3f930 {
-// src: reasoned; a pointer with an ownership flag
-struct Owner_141b3f930 {
-    void* object;  // 00
-    bool owns;     // 08
-};
-
-// src: reasoned; holds the object without owning it and returns the holder. Name unknown.
-Owner_141b3f930* NiInitOptions_ctor(Owner_141b3f930* holder, void* object)
-{
-    holder->object = object;
-    holder->owns = false;
-    return holder;
-}
-}   // namespace f4m_141b3f930
-
-// @f4 0x141b3f940
-// NiInitOptions::~NiInitOptions   niinitoptions.cpp:35
-namespace f4m_141b3f950 {
-class Object_141b3f950 {
-public:
-    virtual void DeletingDestructor(unsigned int flags);
-};
-
-// src: reasoned; a pointer with an ownership flag
-struct Owner_141b3f950 {
-    Object_141b3f950* object;  // 00
-    bool owns;                 // 08
-};
-
-// src: reasoned; deletes the held object when the holder owns it. Name unknown.
-void NiInitOptions_dtor(const Owner_141b3f950* holder)
-{
-    if (holder->owns) {
-        Object_141b3f950* object = holder->object;
-        if (object) {
-            object->DeletingDestructor(1);
-        }
-    }
-}
-}   // namespace f4m_141b3f950
-
-// @f4 0x141b3f970
-// NiInitOptions::GetAllocator   niinitoptions.cpp:41
-namespace f4m_141b3f980 {
-__int64 NiInitOptions_GetAllocator(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_141b3f980
-
 // @f4 0x141b3f980
 // NiStandardAllocator::NiStandardAllocator
 namespace f4m_141b3f990 {

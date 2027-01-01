@@ -58,8 +58,6 @@
 "?lambda_3697b6e7_op_call@f4m_1406b2840@@YA_NPEAIPEA_K@Z": "<lambda_3697b6e7dbcfea36c60b547723801f28>::operator()",
 "?lambda_36f35599@f4m_1406b2920@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_36f35599c4fe4307df9c44b1c62f6519>::<helper_func_cdecl>",
 "?lambda_36f35599_op_call@f4m_1406b28d0@@YA_NPEAXPEAPEAURecord@1@@Z": "<lambda_36f35599c4fe4307df9c44b1c62f6519>::operator()",
-"?lambda_3763db3e_ctor@f4m_1406b2350@@YAPEAUPairB220@1@PEAU21@PEAX1@Z": "<lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>",
-"?lambda_3763db3e_op_call@HolderStub@f4m_1406b2370@@QEAA_NPEAPEAX@Z": "<lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()",
 "BGSPackageDataTopic_Copy": "?Copy@BGSPackageDataTopic@@UEAAXPEBVIPackageData@@@Z",
 "BGSPackageDataTopic_Type": "?Type@BGSPackageDataTopic@@1VBSFixedString@@A",
 "BGSPackageDataTopic_dtor": "??1BGSPackageDataTopic@@UEAA@XZ",

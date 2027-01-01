@@ -1,0 +1,137 @@
+#include <string.h>
+#include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+void _NiFree(void * pvMem);
+void * _NiMalloc(unsigned __int64 stSizeInBytes);
+
+void NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray(unsigned int *pauiDataArray, unsigned int &uiIndex,
+    unsigned int uiArraySize) {
+    switch (m_uiType) {
+    case 4:
+        pauiDataArray[uiIndex++] = 4;
+    case 3:
+        pauiDataArray[uiIndex++] = 4;
+    case 2:
+        pauiDataArray[uiIndex++] = 4;
+    case 1:
+        pauiDataArray[uiIndex++] = 4;
+        break;
+    case 8:
+        pauiDataArray[uiIndex++] = 4;
+    case 7:
+        pauiDataArray[uiIndex++] = 4;
+    case 6:
+        pauiDataArray[uiIndex++] = 4;
+    case 5:
+        pauiDataArray[uiIndex++] = 4;
+        break;
+    case 12:
+        pauiDataArray[uiIndex++] = 4;
+    case 11:
+        pauiDataArray[uiIndex++] = 4;
+    case 10:
+        pauiDataArray[uiIndex++] = 4;
+    case 9:
+        pauiDataArray[uiIndex++] = 4;
+        break;
+    case 16:
+        pauiDataArray[uiIndex++] = 2;
+    case 15:
+        pauiDataArray[uiIndex++] = 2;
+    case 14:
+        pauiDataArray[uiIndex++] = 2;
+    case 13:
+        pauiDataArray[uiIndex++] = 2;
+        break;
+    case 20:
+        pauiDataArray[uiIndex++] = 2;
+    case 19:
+        pauiDataArray[uiIndex++] = 2;
+    case 18:
+        pauiDataArray[uiIndex++] = 2;
+    case 17:
+        pauiDataArray[uiIndex++] = 2;
+        break;
+    case 24:
+        pauiDataArray[uiIndex++] = 1;
+    case 23:
+        pauiDataArray[uiIndex++] = 1;
+    case 22:
+        pauiDataArray[uiIndex++] = 1;
+    case 21:
+        pauiDataArray[uiIndex++] = 1;
+        break;
+    case 28:
+        pauiDataArray[uiIndex++] = 1;
+    case 27:
+        pauiDataArray[uiIndex++] = 1;
+    case 26:
+        pauiDataArray[uiIndex++] = 1;
+    case 25:
+        pauiDataArray[uiIndex++] = 1;
+        break;
+    case 32:
+        pauiDataArray[uiIndex++] = 1;
+    case 31:
+        pauiDataArray[uiIndex++] = 1;
+    case 30:
+        pauiDataArray[uiIndex++] = 1;
+    case 29:
+        pauiDataArray[uiIndex++] = 1;
+        break;
+    default:
+        break;
+    }
+}
+
+bool NiAdditionalGeometryData::NiAGDDataBlock::IsEqual(const NiAdditionalGeometryData::NiAGDDataBlock *pkOther) {
+    if (m_uiDataBlockSize != pkOther->m_uiDataBlockSize)
+        return false;
+    return memcmp(m_pucDataBlock, pkOther->m_pucDataBlock, m_uiDataBlockSize) == 0;
+}
+
+void NiAdditionalGeometryData::NiAGDDataBlock::FreeBuffer() {
+    unsigned char * ptr = m_pucDataBlock;
+    if (ptr &&m_bOwnData)
+        _NiFree(ptr);
+    m_pucDataBlock = 0;
+    m_uiDataBlockSize = 0;
+    m_bBSHeap = false;
+    m_bIsTempData = false;
+    m_bOwnData = false;
+}
+
+bool NiAdditionalGeometryData::SetDataBlock(unsigned char *pucData, unsigned int uiTotalSize, bool bCopyData) {
+    if (DataBlock.m_uiDataBlockSize != uiTotalSize) {
+        if (DataBlock.m_pucDataBlock && DataBlock.m_bOwnData)
+            _NiFree(DataBlock.m_pucDataBlock);
+        DataBlock.m_pucDataBlock = 0;
+        DataBlock.m_uiDataBlockSize = 0;
+        DataBlock.m_bBSHeap = false;
+        DataBlock.m_bIsTempData = false;
+        DataBlock.m_bOwnData = false;
+    }
+    if (!DataBlock.m_pucDataBlock) {
+        if (bCopyData) {
+            DataBlock.m_bBSHeap = false;
+            unsigned char * pucCopyData = static_cast<unsigned char *>(_NiMalloc(uiTotalSize));
+            if (pucData)
+                memcpy(pucCopyData, pucData, uiTotalSize);
+            pucData = pucCopyData;
+        }
+        DataBlock.m_uiDataBlockSize = uiTotalSize;
+        DataBlock.m_pucDataBlock = pucData;
+    }
+    DataBlock.m_bOwnData = bCopyData;
+    return true;
+}
+
+void NiAdditionalGeometryData::LinkObject(NiStream &kStream) {
+    NiObject::LinkObject(kStream);
+}
+
+bool NiAdditionalGeometryData::RegisterStreamables(NiStream &kStream) {
+    return NiObject::RegisterStreamables(kStream);
+}

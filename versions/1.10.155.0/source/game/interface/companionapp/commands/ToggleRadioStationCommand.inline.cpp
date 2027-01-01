@@ -5,6 +5,9 @@ class __declspec(dllexport) PipboyRadioController;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyobject.h"

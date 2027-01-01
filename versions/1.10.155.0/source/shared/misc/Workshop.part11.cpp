@@ -335,26 +335,6 @@ uint32_t PowerUtils_PowerGridPtrArray::AddUninitialized()
 }
 }   // namespace f4m_14023f810
 
-// @f4 0x14023f840
-// BSTArray<TESObjectREFR *,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f850 {
-struct TESObjectREFR;  // TESObjectREFR
-class ScrapHeap;
-
-// BSTArray<TESObjectREFR*, BSScrapArrayAllocator>
-struct TESObjectREFRPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectREFRPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectREFR*));
-}
-}   // namespace f4m_14023f850
-
 // @f4 0x14023f880
 // BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_14023f890 {
@@ -392,25 +372,6 @@ uint32_t BhkNPCollisionObjectPtrArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 }   // namespace f4m_14023f8d0
-
-// @f4 0x14023f900
-// BSTArray<BSTTuple3<TESObjectREFR *,float,unsigned int>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14023f910 {
-struct BSTTuple3TESObjectREFRFloatUint;  // BSTTuple3<TESObjectREFR*,float,uint>
-
-// BSTArray<BSTTuple3<TESObjectREFR*,float,uint>, BSTArrayHeapAllocator>
-struct BSTTuple3TESObjectREFRFloatUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTuple3TESObjectREFRFloatUintArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSTTuple3<TESObjectREFR*,float,uint>) */);
-}
-}   // namespace f4m_14023f910
 
 // @f4 0x14023fa00
 // BSTArray<PowerUtils::GridConnection,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -593,56 +554,6 @@ void* BSTScatterTableHeapAllocator_Allocate_3(void*, uint32_t count)
     return MemoryManager_Allocate(DAT_1438cc980, static_cast<uint64_t>(count) * 16, 0, false);
 }
 }   // namespace f4m_14023fbb0
-
-// @f4 0x14023fe30
-// BSTObjectArena<TESObjectREFR *,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_14023fe40 {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->field_28;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin(Container* container, Cursor* result)
-{
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace f4m_14023fe40
 
 // @f4 0x14023fea0
 // BSTObjectArena<bhkNPCollisionObject *,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554

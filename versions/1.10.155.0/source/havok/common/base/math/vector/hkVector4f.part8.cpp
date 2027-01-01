@@ -95,17 +95,6 @@ void setTransformedPosWithScale(hkVector4f& output, const hkQsTransformf& transf
 }
 }   // namespace f4m_1416542e0
 
-// @f4 0x141654510
-// hkVector4f::_setTransformedInversePos   hkvector4f.inl:710
-namespace f4m_141654520 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkVector4f::*force_emit)(const hkQTransformf&, hkVector4fParameter) = &hkVector4f::_setTransformedInversePos;
-}   // namespace f4m_141654520
-
 // @f4 0x141654590
 // hkVector4f::_setTransformedInversePos   hkvector4f.inl:693
 namespace f4m_1416545a0 {

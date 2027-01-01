@@ -1,19 +1,32 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGameScriptCombatEventHandler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace GameScript { class __declspec(dllexport) SortBySaveIDFunctor; }
+class __declspec(dllexport) TESHitEvent;
 
 #include <functional>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptcombateventhandler.h"
 #include "game/script/eventhandlers/bgsgamescriptcombateventhandler.local.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template unsigned int BSCRC32::CRC<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, BSIntToType<8>);
@@ -98,6 +111,8 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmartPoi
 template BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
+template BSTEventSink<BGSRadiationDamageEvent>::~BSTEventSink();
+template BSTEventSink<TESMagicEffectApplyEvent>::~BSTEventSink();
 template BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
@@ -131,6 +146,12 @@ template BSTSingletonSDM<GameScript::CombatEventHandler, ::BSTSingletonSDMOpStat
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::CombatEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::CombatEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::CombatEventHandler>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTThreadScrapFunction<void (BSTSmartPointer<GameScript::Internal::HitRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction();
+template BSTThreadScrapFunction<void (BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction();
+template BSTThreadScrapFunction<void (BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction();
+template GameScript::DispatchAndClean<GameScript::Internal::HitRegistrationList>::~DispatchAndClean();
+template GameScript::DispatchAndClean<GameScript::Internal::MagicEffectApplyRegistrationList>::~DispatchAndClean();
+template GameScript::DispatchAndClean<GameScript::Internal::RadiationDamageRegistrationList>::~DispatchAndClean();
 template std::_Func_base<void, BSTSmartPointer<GameScript::Internal::HitRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, ::BSTSmartPointerIntrusiveRefCount> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();

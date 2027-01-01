@@ -31,10 +31,5 @@
 "?hknpShape_ctor@f4m_141897710@@YAXPEAUConstructedObject@1@@Z": "??0hknpShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?queryAabbImpl@hknpDecoratorShape@f4m_141897980@@UEBAXPEAVhknpCollisionQueryContext@2@AEBVhknpAabbQuery@2@AEBVhknpShapeQueryInfo@2@AEBVhknpQueryFilterData@2@2PEAV?$hkArray@IVhkContainerHeapAllocator@f4m_141897980@@@2@PEAVhkAabb@2@@Z": "?queryPointImpl@hknpDecoratorShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpPointQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
 "hknpDecoratorShape_getShapeKeys": "?getShapeKeys@hknpDecoratorShape@@UEBAHPEAIHIAEBUGetShapeKeysConfig@hknpShape@@@Z"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141897a20@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpDecoratorShape_op_delete@f4m_141897a20@@YAXPEAUGameObject@1@_K@Z": "??3hknpDecoratorShape@@SAXPEAX_K@Z",
-"hknpDecoratorShape_getShapeKeys": "?getShapeKeys@hknpDecoratorShape@@UEBAHPEAIHIAEBUGetShapeKeysConfig@hknpShape@@@Z"
 }
 }

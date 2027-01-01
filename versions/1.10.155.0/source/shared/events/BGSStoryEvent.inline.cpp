@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSRegisteredStoryEvent;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/events/bgsstoryeventmember.h"
 

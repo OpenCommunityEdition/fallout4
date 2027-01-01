@@ -16,6 +16,7 @@ namespace BSScript { class __declspec(dllexport) StackFrame; }
 #include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptobject.h"
@@ -40,6 +41,9 @@ template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSS
 template BSAutoLockDefaultPolicy<BSScript::Struct>::BSAutoLockDefaultPolicy();
 template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSScript::Struct>::~BSAutoLockDefaultPolicy();
+template BSTThreadScrapFunction<BSScript::Variable * (BSScript::Variable &)>::~BSTThreadScrapFunction();
+template BSTThreadScrapFunction<void (BSScript::Variable &)>::~BSTThreadScrapFunction();
+template BSTThreadScrapFunction<bool (BSScript::Variable const &)>::~BSTThreadScrapFunction();
 template std::_Func_base<BSScript::Variable *, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<bool, BSScript::Variable const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();

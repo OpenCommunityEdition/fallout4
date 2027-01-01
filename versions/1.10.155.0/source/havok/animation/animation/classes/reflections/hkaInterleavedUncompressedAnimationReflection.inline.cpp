@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkaInterleavedUncompressedAnimationReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkaInterleavedUncompressedAnimation;
 #ifdef BETAVERSION
 class __declspec(dllexport) hkaAnimation;
 #endif
 
+#include "havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.h"
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"

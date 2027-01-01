@@ -1,11 +1,51 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSpaceSplitter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/source/common/base/container/array/hkarray.h"
+class __declspec(dllexport) hknpSpaceSplitter;
+class __declspec(dllexport) hknpDynamicSpaceSplitter;
+class __declspec(dllexport) hknpGridSpaceSplitter;
+class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template void hkArrayUtil::constructWithCopy<hknpSpaceSplitter::Link>(hknpSpaceSplitter::Link *, int, hknpSpaceSplitter::Link const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hknpSpaceSplitter::Link>(hknpSpaceSplitter::Link *, int, hkTrait::TraitBool<0>);
+template hkIntVector const & hkIntVector::getConstant<4>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<13>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<14>();
+template hkVector4f const & hkVector4f::getConstant<15>();
+template hknpSpaceSplitter::Link const * hkAddByteOffsetConst<hknpSpaceSplitter::Link>(hknpSpaceSplitter::Link const *, __int64);
+template void hkIntVector::store<1>(int *) const;
+template hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpSpaceSplitter::Link>::hkArrayBase();
+template hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hknpSpaceSplitter::Link>::~hkArrayBase();
+template hknpSpaceSplitter::Link & hkArrayBase<hknpSpaceSplitter::Link>::operator[](int);
+template void hkArrayBase<hknpSpaceSplitter::Link>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator &, unsigned char const &);
+template void hkArrayBase<hknpSpaceSplitter::Link>::_pushBack(hkMemoryAllocator &, hknpSpaceSplitter::Link const &);
+template hkResult hkArrayBase<hknpSpaceSplitter::Link>::_reserve(hkMemoryAllocator &, int);
+template hknpSpaceSplitter::Link * hkArrayBase<hknpSpaceSplitter::Link>::begin();
+template void hkArrayBase<hknpSpaceSplitter::Link>::clear();
+template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hknpSpaceSplitter::Link>::getCapacity() const;
+template int hkArrayBase<hknpSpaceSplitter::Link>::getSize() const;
 template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigned char const &);
+template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::pushBack(hknpSpaceSplitter::Link const &);
+template struct Emit<void (hknpSpaceSplitterData::Int64Vector4::*)(), &hknpSpaceSplitterData::Int64Vector4::setZero>;

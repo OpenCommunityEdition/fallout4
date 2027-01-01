@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkVisualDebugger.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpAllShapeViewer;
+
+#include "bshavok/hknpallshapeviewer.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
@@ -20,13 +23,17 @@
 #include "havok/common/visualize/hkprocesscontext.h"
 #include "havok/common/visualize/hkvisualdebugger.h"
 #include "havok/physics/physics/extensions/viewers/hknpprocesscontext.h"
+#include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/hkbbehaviorcontext.h"
+#include "havok/source/behavior/utilities/visualdebugger/hkbvdbcommands.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/hclclothcontext.h"
 #include "havok/source/cloth/cloth/world/hclworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/monitor/hkmonitorstream.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #endif
 
@@ -73,10 +80,12 @@ template hkArray<char const *, hkContainerHeapAllocator>::hkArray(char const **,
 template hkArrayBase<hclClothContextWorldListener *>::hkArrayBase();
 template hkArrayBase<hclWorld *>::hkArrayBase();
 template hkArrayBase<char const *>::hkArrayBase(char const **, int, int);
+template hkEnum<hkbCharacterControlCommand::CharacterControlCommand, unsigned char>::hkEnum();
 template hkInplaceArray<char const *, 6, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkRefPtr<hclClothContext>::hkRefPtr();
 template hkRefPtr<hkVisualDebugger>::hkRefPtr();
 template hkRefPtr<hkbBehaviorContext>::hkRefPtr();
+template hkRefPtr<hkbWorld>::hkRefPtr();
 template hkRefPtr<hknpProcessContext>::hkRefPtr();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(NiPointer<NiNode> *);
 template BSTScatterTableBase<BSTScatterTableTraits<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkMonitorStream *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy> const *, unsigned int);
@@ -107,11 +116,14 @@ template hkLocalArray<hkProcessContext *>::~hkLocalArray();
 template hkRefPtr<hclClothContext>::~hkRefPtr();
 template hkRefPtr<hkVisualDebugger>::~hkRefPtr();
 template hkRefPtr<hkbBehaviorContext>::~hkRefPtr();
+template hkRefPtr<hkbWorld>::~hkRefPtr();
 template hkRefPtr<hknpProcessContext>::~hkRefPtr();
 template BSTScatterTableBase<BSTScatterTableTraits<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkMonitorStream *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
+template void hkEnum<hkbCharacterControlCommand::CharacterControlCommand, unsigned char>::operator=(hkbCharacterControlCommand::CharacterControlCommand);
 template void hkRefPtr<hclClothContext>::operator=(hclClothContext *);
 template void hkRefPtr<hkVisualDebugger>::operator=(hkVisualDebugger *);
 template void hkRefPtr<hkbBehaviorContext>::operator=(hkbBehaviorContext *);
+template void hkRefPtr<hkbWorld>::operator=(hkbWorld *);
 template void hkRefPtr<hknpProcessContext>::operator=(hknpProcessContext *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkMonitorStream *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkMonitorStream *, hkMonitorStream *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(hkMonitorStream *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(NiPointer<NiNode> const &);
@@ -177,11 +189,13 @@ template void BSTScatterTableEntry<unsigned __int64, NiPointer<NiNode>, ::BSTSca
 template void BSTSetKeyValuePolicy<hkMonitorStream *, hkMonitorStream *>::SetValue(hkMonitorStream *const &);
 template void hkArrayBase<hclClothContextWorldListener *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclWorld *>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkDisplayGeometry *const * hkArrayBase<hkDisplayGeometry *>::begin() const;
 template hkProcess ** hkArrayBase<hkProcess *>::begin();
 template void hkArrayBase<hclClothContextWorldListener *>::clear();
 template void hkArrayBase<hclWorld *>::clear();
 template void hkArray<hclClothContextWorldListener *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hclWorld *, hkContainerHeapAllocator>::clearAndDeallocate();
+template hkDisplayGeometry *const * hkArrayBase<hkDisplayGeometry *>::end() const;
 template hkProcess ** hkArrayBase<hkProcess *>::end();
 template int hkArrayBase<hclClothContextWorldListener *>::getCapacity() const;
 template int hkArrayBase<hclWorld *>::getCapacity() const;
@@ -191,10 +205,12 @@ template int hkArrayBase<char const *>::indexOf(char const *const &, int, int) c
 template void hkRefPtr<hclClothContext>::setAndDontIncrementRefCount(hclClothContext *);
 template void hkRefPtr<hkVisualDebugger>::setAndDontIncrementRefCount(hkVisualDebugger *);
 template void hkRefPtr<hkbBehaviorContext>::setAndDontIncrementRefCount(hkbBehaviorContext *);
+template void hkRefPtr<hkbWorld>::setAndDontIncrementRefCount(hkbWorld *);
 template void hkRefPtr<hknpProcessContext>::setAndDontIncrementRefCount(hknpProcessContext *);
 template hclClothContext * hkRefPtr<hclClothContext>::val() const;
 template hkVisualDebugger * hkRefPtr<hkVisualDebugger>::val() const;
 template hkbBehaviorContext * hkRefPtr<hkbBehaviorContext>::val() const;
+template hkbWorld * hkRefPtr<hkbWorld>::val() const;
 template hknpProcessContext * hkRefPtr<hknpProcessContext>::val() const;
 template hkBool hkLocalArray<hkProcessContext *>::wasReallocated() const;
 #endif

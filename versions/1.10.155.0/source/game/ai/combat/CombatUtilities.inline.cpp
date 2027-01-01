@@ -5,6 +5,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) Plane; }
 class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) BGSAttackData;
+class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) BGSEncounterZone;
 struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) CombatInventory;
@@ -12,17 +13,27 @@ class __declspec(dllexport) TESObjectWEAP;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkworld.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathfind.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/detection/detectionstate.h"
+#include "game/ai/movement/staticavoidnodemanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"

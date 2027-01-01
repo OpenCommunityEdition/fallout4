@@ -8,6 +8,8 @@ class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSShadowLight;
 #endif
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #ifdef BETAVERSION

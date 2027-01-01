@@ -7,6 +7,9 @@ class __declspec(dllexport) NiParticleSystem;
 #endif
 
 #ifdef BETAVERSION
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"

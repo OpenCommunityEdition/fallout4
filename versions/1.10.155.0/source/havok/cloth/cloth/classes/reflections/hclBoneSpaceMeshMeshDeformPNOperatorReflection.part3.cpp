@@ -100,58 +100,6 @@ hclBoneSpaceMeshMeshDeformPNOperator::hclBoneSpaceMeshMeshDeformPNOperator()
 }
 }   // namespace f4m_141df6040
 
-// @f4 0x141df6310
-// hclBoneSpaceDeformer::~hclBoneSpaceDeformer
-namespace f4m_141df6320 {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* DAT_142c4a7c0[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Part{void* data;void hkStringPtr_dtor();};struct Object{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void Object::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
-}   // namespace f4m_141df6320
-
-// @f4 0x141df64f0
-// hclBoneSpaceMeshMeshDeformOperator::`scalar deleting destructor'
-namespace f4m_141df6500 {
-void hclBoneSpaceMeshMeshDeformOperator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclBoneSpaceMeshMeshDeformOperator; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclBoneSpaceMeshMeshDeformOperator(void* object, uint32_t flags) {
-    hclBoneSpaceMeshMeshDeformOperator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 152 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141df6500
-
-// @f4 0x141df6550
-// hclBoneSpaceMeshMeshDeformPNOperator::`scalar deleting destructor'
-namespace f4m_141df6560 {
-void hclBoneSpaceMeshMeshDeformPNOperator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclBoneSpaceMeshMeshDeformPNOperator; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclBoneSpaceMeshMeshDeformPNOperator(void* object, uint32_t flags) {
-    hclBoneSpaceMeshMeshDeformPNOperator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 184 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141df6560
-
 // @f4 0x142b0b3d0
 // `dynamic initializer for 'hclBoneSpaceMeshMeshDeformPNOperatorClass''   hclbonespacemeshmeshdeformpnoperatorreflection.cpp:62
 namespace f4m_142b0b3e0 {

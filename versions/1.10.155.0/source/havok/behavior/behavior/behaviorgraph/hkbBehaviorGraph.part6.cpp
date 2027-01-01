@@ -37,20 +37,3 @@ Result_141744900* hkDisableError_ctor(Result_141744900* result, unsigned int id)
     return result;
 }
 }   // namespace f4m_141744900
-
-// @f4 0x1417449b0
-// hkbNodeInternalStateInfo::hkbNodeInternalStateInfo   hkbbehaviorgraphinternalstate.h:27
-namespace f4m_1417449c0 {
-extern uint8_t DAT_142dc3030[];
-extern void hkStringPtr_ctor(uint64_t);
-
-uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *argument1)
-{
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dc3030);
-  argument1[2] = 0;
-  hkStringPtr_ctor((uint64_t)(argument1 + 3));
-  argument1[4] = 0;
-  return argument1;
-}
-}   // namespace f4m_1417449c0

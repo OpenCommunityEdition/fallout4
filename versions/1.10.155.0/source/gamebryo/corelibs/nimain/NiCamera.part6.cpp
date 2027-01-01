@@ -277,18 +277,6 @@ void NiCamera_LinkObject(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_141babf50
 
-// @f4 0x141bac010
-// NiCamera::RegisterStreamables   nicamera.cpp:956
-namespace f4m_141bac020 {
-void NiAVObject_RegisterStreamables();
-
-void NiCamera_RegisterStreamables(void)
-{
-    NiAVObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bac020
-
 // @f4 0x141bac020
 // NiCamera::SaveBinary   nicamera.cpp:961
 namespace f4m_141bac030 {
@@ -467,20 +455,6 @@ NiCamera::NiCamera()
 }
 }   // namespace f4m_141bac3f0
 
-// @f4 0x141bac4f0
-// NiCamera::~NiCamera   nicamera.cpp:51
-namespace f4m_141bac500 {
-struct DispatchObject141bac500 { const void* dispatch; };
-extern const char DAT_142e15e38[];
-void NiAVObject_dtor(DispatchObject141bac500* self);
-
-void NiCamera_dtor(DispatchObject141bac500* self)
-{
-    self->dispatch = DAT_142e15e38;
-    NiAVObject_dtor(self);
-}
-}   // namespace f4m_141bac500
-
 // @f4 0x141bac510
 // NiCamera::SetViewFrustum   nicamera.cpp:55
 namespace f4m_141bac520 {
@@ -513,37 +487,6 @@ uint32_t NiCamera_SetViewFrustum(uint64_t arg1, uint64_t arg2)
     return static_cast<uint32_t>(value1081);
 }
 }   // namespace f4m_141bac520
-
-// @f4 0x141bac590
-// NiCamera::AdjustAspectRatio   nicamera.cpp:75
-namespace f4m_141bac5a0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x160];
-	float f160;
-	float f164;
-	float f168;
-	float f16c;
-};
-
-
-
-void NiCamera_AdjustAspectRatio(Object* apThis, float afArg1, unsigned char auiArg2)
-{
-	if ((unsigned char)auiArg2)
-	{
-	float v0 = ((apThis->f168 + apThis->f16c) * 0.5f) + (((apThis->f164 - apThis->f160) / afArg1) * 0.5f);
-	apThis->f16c = ((apThis->f168 + apThis->f16c) * 0.5f) - (((apThis->f164 - apThis->f160) / afArg1) * 0.5f);
-	apThis->f168 = v0;
-	return;
-	}
-	float v1 = ((apThis->f160 + apThis->f164) * 0.5f) + (((apThis->f168 - apThis->f16c) * afArg1) * 0.5f);
-	apThis->f160 = ((apThis->f160 + apThis->f164) * 0.5f) - (((apThis->f168 - apThis->f16c) * afArg1) * 0.5f);
-	apThis->f164 = v1;
-}
-}   // namespace f4m_141bac5a0
 
 // @f4 0x141bac640
 // NiCamera::FitNearAndFarToBound   nicamera.cpp:115
@@ -1327,19 +1270,6 @@ void NiCamera::WorldToCameraMatrix()
 }
 }   // namespace f4m_141badc90
 
-// @f4 0x141bae110
-// NiCamera::UpdateWorldData   nicamera.cpp:750
-namespace f4m_141bae120 {
-void NiAVObject_UpdateWorldData(void*);
-void NiCamera_WorldToCameraMatrix(void*);
-
-void NiCamera_UpdateWorldData(void* apArg1)
-{
-    NiAVObject_UpdateWorldData(apArg1);
-    NiCamera_WorldToCameraMatrix(apArg1);
-}
-}   // namespace f4m_141bae120
-
 // @f4 0x141bae140
 // NiCamera::UpdateWorldBound   nicamera.cpp:756
 namespace f4m_141bae150 {
@@ -1390,42 +1320,6 @@ void NiCamera::NiCamera_UpdateWorldBound()
     worldBound.center = world.translate;
 }
 }   // namespace f4m_141bae150
-
-// @f4 0x141bae170
-// CreateNS_NiCamera::Create   nicamera.cpp:880
-namespace f4m_141bae180 {
-void NiCamera_CreateObject();
-
-void CreateNS_NiCamera_Create(void)
-{
-    NiCamera_CreateObject();
-    return;
-}
-}   // namespace f4m_141bae180
-
-// @f4 0x141bae180
-// NiCamera::`scalar deleting destructor'
-namespace f4m_141bae190 {
-extern const void* const DAT_142e15e38[];
-void NiAVObject_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI NiCamera; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteNiCamera(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142e15e38;
-    NiAVObject_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141bae190
 
 // @f4 0x142aef030
 // `dynamic initializer for 'NiCamera::ms_RTTI''   nicamera.cpp:21

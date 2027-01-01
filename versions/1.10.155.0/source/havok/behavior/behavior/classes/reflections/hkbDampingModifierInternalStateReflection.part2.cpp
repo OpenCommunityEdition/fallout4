@@ -46,25 +46,6 @@ void* getVtablehkbDampingModifierInternalState_f()
 }
 }   // namespace f4m_141de1750
 
-// @f4 0x141de1750
-// hkbDampingModifierInternalState::hkbDampingModifierInternalState   hkbdampingmodifierinternalstate.h:29
-namespace f4m_141de1760 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e4e478[];
-
-Object* hkbDampingModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e4e478;
-    return apArg1;
-}
-}   // namespace f4m_141de1760
-
 // @f4 0x142afb0a0
 // `dynamic initializer for 'hkbDampingModifierInternalStateClass''   hkbdampingmodifierinternalstatereflection.cpp:61
 namespace f4m_142afb0b0 {

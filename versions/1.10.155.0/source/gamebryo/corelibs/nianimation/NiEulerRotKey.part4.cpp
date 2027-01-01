@@ -929,19 +929,6 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource_141c4e270* source, float* min
 }
 }   // namespace f4m_141c4e270
 
-// @f4 0x141c4e300
-// NiEulerRotKeyautoloader::NiEulerRotKeyautoloader   nieulerrotkey.cpp:22
-namespace f4m_141c4e310 {
-extern int NiEulerRotKeyautoloaderresult;
-int NiEulerRotKey_RegisterLoader(void*);
-
-void* NiEulerRotKeyautoloader_ctor(void* apArg1)
-{
-    NiEulerRotKeyautoloaderresult = NiEulerRotKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4e310
-
 // @f4 0x142af2030
 // `dynamic initializer for 'theNiEulerRotKeyautoloader''   nieulerrotkey.cpp:22
 namespace f4m_142af2040 {

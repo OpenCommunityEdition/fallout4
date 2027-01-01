@@ -153,22 +153,6 @@ Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
 }
 }   // namespace f4m_141f77060
 
-// @f4 0x141f77070
-// hkpRackAndPinionConstraintAtom::hkpRackAndPinionConstraintAtom   hkpconstraintatom.h:1261
-namespace f4m_141f77080 {
-struct Object
-{
-	unsigned short u0;
-};
-
-
-Object* hkpRackAndPinionConstraintAtom_ctor(Object* apThis)
-{
-	apThis->u0 = 0x15;
-	return apThis;
-}
-}   // namespace f4m_141f77080
-
 // @f4 0x141f77080
 // hkpRackAndPinionConstraintData::Atoms::getAtoms   hkprackandpinionconstraintdata.h:74
 namespace f4m_141f77090 {
@@ -177,13 +161,3 @@ void* hkpRackAndPinionConstraintData_Atoms_getAtoms(void* value)
     return value;
 }
 }   // namespace f4m_141f77090
-
-// @f4 0x141f77090
-// hkpRackAndPinionConstraintData::Atoms::getSizeOfAllAtoms   hkprackandpinionconstraintdata.h:77
-namespace f4m_141f770a0 {
-// src: reasoned - constant getter
-int hkpRackAndPinionConstraintData_Atoms_getSizeOfAllAtoms()
-{
-    return 0xa0;
-}
-}   // namespace f4m_141f770a0

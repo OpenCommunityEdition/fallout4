@@ -4,33 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14015ac30
-// TESHealthForm::InitializeDataComponent   teshealthform.cpp:41
-namespace f4m_14015ac40 {
-struct Object_14015ac40
-{
-    void TESHealthForm_InitializeDataComponent();
-
-    uint8_t unk00[0x8];
-    uint32_t value; // 0x08
-};
-
-// Sets the field at 0x8 to 0x64.
-void Object_14015ac40::TESHealthForm_InitializeDataComponent()
-{
-    value = 0x64;
-}
-}   // namespace f4m_14015ac40
-
-// @f4 0x14015ac40
-// TESHealthForm::ClearDataComponent   teshealthform.cpp:49
-namespace f4m_14015ac50 {
-// Does nothing (an empty override or callback).
-void TESHealthForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_14015ac50
-
 // @f4 0x14015ac50
 // TESHealthForm::CopyComponent   teshealthform.cpp:56
 namespace f4m_14015ac60 {

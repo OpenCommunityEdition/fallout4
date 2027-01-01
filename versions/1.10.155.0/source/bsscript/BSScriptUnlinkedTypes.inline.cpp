@@ -18,6 +18,7 @@ namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Instr
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bsscript/bsscriptbytecode.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalscriptfunction.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"

@@ -562,76 +562,6 @@ int MinBoundingSphereFinder::SimplexBoundingSphere::GetFirstExternalVert(const h
 }
 }   // namespace f4m_1416a1b50
 
-// @f4 0x1416a1e40
-// hkInplaceArray<hkVector4f,4,hkContainerHeapAllocator>::hkInplaceArray<hkVector4f,4,hkContainerHeapAllocator>   hkarray.inl:618
-namespace f4m_1416a1e50 {
-// Reference: saved FNV Havok typed array allocation/copy helper; target initializes an inline four-element buffer before copying.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct SmallArray_FUN_1416a1e50 {__m128* data;int count,capacity;__m128 inlineData[4];SmallArray_FUN_1416a1e50(const SmallArray_FUN_1416a1e50&);};
-SmallArray_FUN_1416a1e50::SmallArray_FUN_1416a1e50(const SmallArray_FUN_1416a1e50& other):data(inlineData),count(0),capacity(0x80000004){if(other.count>4){int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];}
-}   // namespace f4m_1416a1e50
-
-// @f4 0x1416a1f00
-// hkLocalArray<hkVector4f>::hkLocalArray<hkVector4f>   hklocalarray.h:35
-namespace f4m_1416a1f10 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct StackAllocator
-{
-    void* vtable;
-    void* slabState;
-    int32_t slabSize;
-    char* cursor;
-    char* end;
-};
-
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* allocator, int32_t bytes);
-
-struct ScratchEntry
-{
-    uint64_t first;
-    uint64_t second;
-};
-
-inline void* AllocateStackEntries(int32_t count)
-{
-    StackAllocator* allocator = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    const int32_t bytes = (count * static_cast<int32_t>(sizeof(ScratchEntry)) + 127) & ~127;
-    char* start = allocator->cursor;
-    char* end = start + bytes;
-    if (bytes > allocator->slabSize || end > allocator->end)
-        return hkLifoAllocator_allocateFromNewSlab(allocator, bytes);
-    allocator->cursor = end;
-    return start;
-}
-
-struct ScratchArray
-{
-    ScratchEntry* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
-    ScratchEntry* localStorage;
-    int32_t localCapacity;
-
-    ScratchArray* hkLocalArray_ctor(int32_t capacity);
-};
-
-ScratchArray* ScratchArray::hkLocalArray_ctor(int32_t capacity)
-{
-    const int32_t kExternalStorage = INT_MIN;
-    capacityAndFlags = kExternalStorage;
-    localCapacity = capacity;
-    entries = 0;
-    count = 0;
-    ScratchEntry* storage = capacity ? static_cast<ScratchEntry*>(AllocateStackEntries(capacity)) : 0;
-    entries = storage;
-    localStorage = storage;
-    capacityAndFlags = capacity | kExternalStorage;
-    return this;
-}
-}   // namespace f4m_1416a1f10
-
 // @f4 0x1416a21f0
 // `anonymous namespace'::MinBoundingSphereFinder::~MinBoundingSphereFinder
 namespace f4m_1416a2200 {
@@ -660,92 +590,11 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 struct Object{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;ArrayStorage first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;ArrayStorage second;void MinBoundingSphereFinder_SimplexBoundingSphere_dtor();};void Object::MinBoundingSphereFinder_SimplexBoundingSphere_dtor(){second.release(16);first.release(16);}
 }   // namespace f4m_1416a2240
 
-// @f4 0x1416a22d0
-// hkArray<hkVector4f,hkContainerHeapAllocator>::operator=   hkarray.inl:583
-namespace f4m_1416a22e0 {
-// Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Array {__m128* data;int count,capacity;Array& hkArray_op_assign(const Array&);};
-Array& Array::hkArray_op_assign(const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
-}   // namespace f4m_1416a22e0
-
-// @f4 0x1416a2380
-// hkInplaceArray<hkVector4f,2,hkContainerHeapAllocator>::operator=   hkarray.inl:648
-namespace f4m_1416a2390 {
-// Family reference: local matched task-0842. This target was independently reviewed; all four allocator RIP bindings resolve to 0x14382a4d0.
-// Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Array {__m128* data;int count,capacity;Array& hkInplaceArray_op_assign(const Array&);};
-Array& Array::hkInplaceArray_op_assign(const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=other.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=other.count;count=n;__m128* d=data;const __m128* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
-}   // namespace f4m_1416a2390
-
-// @f4 0x1416a2430
-// hkInplaceArray<hkVector4f,4,hkContainerHeapAllocator>::operator=   hkarray.inl:648
-namespace f4m_1416a2440 {
-struct HavokAllocator
-{
-    virtual void* BlockAlloc(int bytes);
-    virtual void BlockFree(void* memory, int bytes);
-    virtual void* BufRealloc(void* memory, int oldBytes, int& bytes);
-    virtual void* BufAlloc(int& bytes);
-    virtual void BufFree(void* memory, int bytes);
-};
-
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
-
-struct VectorArray
-{
-    __m128* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-
-    VectorArray& hkInplaceArray_op_assign_2(const VectorArray& source);
-};
-
-VectorArray& VectorArray::hkInplaceArray_op_assign_2(const VectorArray& source)
-{
-    HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    const int32_t capacity = capacityAndFlags & 0x3fffffff;
-    if (capacity < source.size)
-    {
-        if (capacityAndFlags >= 0)
-            allocator->BufFree(data, capacity * static_cast<int>(sizeof(*data)));
-
-        int bytes = source.size * static_cast<int>(sizeof(*data));
-        data = static_cast<__m128*>(allocator->BufAlloc(bytes));
-        capacityAndFlags = bytes / static_cast<int>(sizeof(*data));
-    }
-
-    const int32_t count = source.size;
-    __m128* destination = data;
-    size = count;
-    const __m128* origin = source.data;
-    for (int32_t i = 0; i < count; ++i)
-        destination[i] = origin[i];
-    return *this;
-}
-}   // namespace f4m_1416a2440
-
 // @f4 0x1416a24e0
 // `anonymous namespace'::MinBoundingSphereFinder::SimplexBoundingSphere::operator=
 namespace f4m_1416a24f0 {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*,int*);void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void* Allocate(int* n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;struct Array{__m128* data;int count,capacity;Array& operator=(const Array& rhs){if((capacity&0x3fffffff)<rhs.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*16);int bytes=rhs.count*16;data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);capacity=bytes/16;}count=rhs.count;for(int i=0;i<count;++i)data[i]=rhs.data[i];return *this;}};static void Copy(__m128* dest,const __m128* src,int n){for(int i=0;i<n;++i)dest[i]=src[i];}struct Prefix{__m128 a,b,c;Prefix& operator=(const Prefix& other){a=other.a;b=other.b;c=other.c;return *this;}};struct Object{Prefix prefix;Array first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;Array second;Object& MinBoundingSphereFinder_SimplexBoundingSphere_op_assign(const Object&);};Object& Object::MinBoundingSphereFinder_SimplexBoundingSphere_op_assign(const Object& rhs){prefix=rhs.prefix;if((first.capacity&0x3fffffff)<rhs.first.count){if(first.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(first.data,(first.capacity&0x3fffffff)*16);int bytes=rhs.first.count*16;first.data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);first.capacity=bytes/16;}first.count=rhs.first.count;Copy(first.data,rhs.first.data,first.count);if((second.capacity&0x3fffffff)<rhs.second.count){if(second.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(second.data,(second.capacity&0x3fffffff)*16);int bytes=rhs.second.count*16;second.data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);second.capacity=bytes/16;}second.count=rhs.second.count;Copy(second.data,rhs.second.data,second.count);return *this;}
 }   // namespace f4m_1416a24f0
-
-// @f4 0x1416a27b0
-// hkArrayBase<hkVector4f>::copyFromArray   hkarray.inl:119
-namespace f4m_1416a27c0 {
-struct Allocator;struct Vtable {void* slots[3];void* (*Allocate)(Allocator*,int&);void (*Free)(Allocator*,void*,int);};struct Allocator{Vtable* vtable;void* Allocate(int& n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};
-struct Array{__m128* data;int count,capacity;Array& hkArrayBase_copyFromArray(Allocator&,const Array&);};
-Array& Array::hkArrayBase_copyFromArray(Allocator& allocator,const Array& other){
- int cap=capacity&0x3fffffff;
- if(cap<other.count){if(capacity>=0)allocator.Free(data,cap*16);int bytes=other.count*16;data=(__m128*)allocator.Allocate(bytes);capacity=bytes/16;}
- int n=other.count;count=n;
- __m128* destination=data;const __m128* source=other.data;
- for(int i=0;i<n;++i)destination[i]=source[i];
- return *this;
-}
-}   // namespace f4m_1416a27c0
 
 // @f4 0x142ae0970
 // `anonymous namespace'::`dynamic initializer for 'epsilon''   hkgeometryutility.cpp:1083

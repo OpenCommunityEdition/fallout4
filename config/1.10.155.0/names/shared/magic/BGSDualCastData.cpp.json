@@ -33,7 +33,6 @@
 "?MemoryManager_AutoScrapBuffer_dtor@ScrapBuffer@f4m_14006b6a0@@QEAAXXZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?NextChunk@TESFile@f4m_14006b6a0@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
 "?TESBoundObject_ctor@f4m_14006b620@@YAXPEAUObject@1@@Z": "??0TESBoundObject@@QEAA@XZ",
-"?TESFile_GetChunkDataStructStream@f4m_14006bb60@@YAEPEAX0@Z": "??$GetChunkDataStructStream@UBGSDualCastDataDEF@@@TESFile@@QEAA_NAEAUBGSDualCastDataDEF@@@Z",
 "?TESFile_GetChunkData_2@TESFile@f4m_14006b6a0@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
 "?TESFile_GetTESChunk@TESFile@f4m_14006b6a0@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESForm_AddCompileIndex@f4m_14006b870@@YAXAEAIPEAUTESFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",

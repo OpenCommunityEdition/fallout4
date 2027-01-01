@@ -174,30 +174,6 @@ void NiFogProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source)
 }
 }   // namespace f4m_141bd1de0
 
-// @f4 0x141bd1e50
-// NiFogProperty::LinkObject   nifogproperty.cpp:78
-namespace f4m_141bd1e60 {
-void NiProperty_LinkObject();
-
-void NiFogProperty_LinkObject(void)
-{
-    NiProperty_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd1e60
-
-// @f4 0x141bd1e60
-// NiFogProperty::RegisterStreamables   nifogproperty.cpp:83
-namespace f4m_141bd1e70 {
-void NiProperty_RegisterStreamables();
-
-void NiFogProperty_RegisterStreamables(void)
-{
-    NiProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd1e70
-
 // @f4 0x141bd1e70
 // NiFogProperty::SaveBinary   nifogproperty.cpp:88
 namespace f4m_141bd1e80 {
@@ -311,18 +287,6 @@ void NiFogProperty_SDMShutdown()
 	}
 }
 }   // namespace f4m_141bd20b0
-
-// @f4 0x141bd20d0
-// CreateNS_NiFogProperty::Create   nifogproperty.cpp:64
-namespace f4m_141bd20e0 {
-void NiFogProperty_CreateObject();
-
-void CreateNS_NiFogProperty_Create(void)
-{
-    NiFogProperty_CreateObject();
-    return;
-}
-}   // namespace f4m_141bd20e0
 
 // @f4 0x141bd21a0
 // NiFogProperty::NiFogProperty   nifogproperty.inl:19

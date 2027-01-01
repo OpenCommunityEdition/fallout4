@@ -491,42 +491,6 @@ void BSTArray_ConstructItems(Owner_141721a30* owner, uint32_t index, uint32_t co
 }
 }   // namespace f4m_141721a30
 
-// @f4 0x141721a90
-// Find<AnimVariableCacheInfo,bool __cdecl(AnimVariableCacheInfo const &,char const *),BSTArrayHeapAllocator,char const *>   bstarrayalg.h:197
-namespace f4m_141721aa0 {
-struct hkbVariableValue;
-
-struct AnimVariableCacheInfo {
-    BSFixedString VariableName;   // src: PDB 1.10.155
-    hkbVariableValue* pVariable;  // src: PDB 1.10.155
-};
-
-template <class T, class Alloc>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
-    const T& operator[](unsigned int index) const {
-        return ((const T*)data)[index];
-    }
-};
-
-unsigned int Find_f(
-    const BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>& arArray,
-    const char* const& arValue,
-    unsigned int aiStartIndex,
-    bool (&arFunctor)(const AnimVariableCacheInfo&, const char*))
-{
-    unsigned int iSize = arArray.size;
-    unsigned int found = 0xFFFFFFFF;
-    for (unsigned int i = aiStartIndex; i < iSize; ++i)
-    {
-        if (found != 0xFFFFFFFF)
-            break;
-        if (arFunctor(arArray[i], arValue))
-            found = i;
-    }
-    return found;
-}
-}   // namespace f4m_141721aa0
-
 // @f4 0x141722150
 // AnimVariableCacheInfo::AnimVariableCacheInfo   bsanimationgraphvariablecache.cpp:43
 namespace f4m_141722160 {

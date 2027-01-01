@@ -7,6 +7,10 @@ struct __declspec(dllexport) BGSAppPausedEvent;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/interface/menus/sleepwaitmenu.h"
 #include "shared/events/bgsapppausedevent.h"
 

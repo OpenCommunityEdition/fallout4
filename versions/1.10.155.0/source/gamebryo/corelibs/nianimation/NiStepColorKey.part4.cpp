@@ -169,19 +169,6 @@ void NiStepColorKey_DeleteArray(void* apArg1)
 }
 }   // namespace f4m_141c50900
 
-// @f4 0x141c50ba0
-// NiStepColorKeyautoloader::NiStepColorKeyautoloader   nistepcolorkey.cpp:20
-namespace f4m_141c50bb0 {
-extern int NiStepColorKeyautoloaderresult;
-int NiStepColorKey_RegisterLoader(void*);
-
-void* NiStepColorKeyautoloader_ctor(void* apArg1)
-{
-    NiStepColorKeyautoloaderresult = NiStepColorKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c50bb0
-
 // @f4 0x141c50bd0
 // NiStepColorKey::`vector deleting destructor'
 namespace f4m_141c50be0 {

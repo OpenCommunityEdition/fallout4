@@ -939,67 +939,6 @@ void* hkMemoryAllocator_bufAlloc(Object* object, int& value)
 }
 }   // namespace f4m_141f133d0
 
-// @f4 0x141f134e0
-// hkMath::countLeadingZeros<unsigned __int64>   hkmathfuncs.h:1117
-namespace f4m_141f134f0 {
-typedef uint32_t hkUint32;
-typedef uint64_t hkUint64;
-
-// 0x55 / 0x33 / 0x0f in every byte (hkMath's popcount masks)
-extern __declspec(align(16)) const hkUint32 DAT_142dbc110[4];
-extern __declspec(align(16)) const hkUint32 DAT_142dbc100[4];
-extern __declspec(align(16)) const hkUint32 DAT_142dbc0f0[4];
-
-namespace hkMath
-{
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline int countBitsSet(hkUint32 x)
-    {
-        const __m128i m1 = *reinterpret_cast<const __m128i*>(DAT_142dbc110);
-        const __m128i m2 = *reinterpret_cast<const __m128i*>(DAT_142dbc100);
-        __m128i x0 = _mm_cvtsi32_si128(int(x));
-        __m128i y = _mm_srli_epi16(x0, 1);
-        x0 = _mm_and_si128(x0, m1);
-        y = _mm_and_si128(y, m1);
-        x0 = _mm_add_epi8(y, x0);
-        y = _mm_srli_epi16(x0, 2);
-        x0 = _mm_and_si128(x0, m2);
-        y = _mm_and_si128(y, m2);
-        x0 = _mm_add_epi8(y, x0);
-        y = _mm_srli_epi16(x0, 4);
-        x0 = _mm_add_epi8(y, x0);
-        x0 = _mm_and_si128(x0, *reinterpret_cast<const __m128i*>(DAT_142dbc0f0));
-        x0 = _mm_sad_epu8(x0, _mm_setzero_si128());
-        __m128i v = _mm_add_epi32(_mm_shuffle_epi32(x0, 0x4e), x0);
-        return _mm_cvtsi128_si32(v);
-    }
-
-    template<typename T>
-    int countLeadingZeros(T x);
-
-    template<>
-    __forceinline int countLeadingZeros<hkUint32>(hkUint32 x)
-    {
-        x |= x >> 1;
-        x |= x >> 2;
-        x |= x >> 4;
-        x |= x >> 8;
-        x |= x >> 16;
-        return 32 - countBitsSet(x);
-    }
-
-    // Number of leading zero bits of a 64-bit value (64 for zero).
-    // src: PC_PDB_2019 0x141f134f0
-    template<>
-    int countLeadingZeros<hkUint64>(hkUint64 x)
-    {
-        const int lo = countLeadingZeros<hkUint32>(hkUint32(x));
-        const int hi = countLeadingZeros<hkUint32>(hkUint32(x >> 32));
-        return (hi < 32) ? hi : 32 + lo;
-    }
-}
-}   // namespace f4m_141f134f0
-
 // @f4 0x141f13660
 // hkcdMathErrorBoundsCalculator::Vector::dot<3>   hkcdmatherrorboundscalculator.inl:263
 namespace f4m_141f13670 {

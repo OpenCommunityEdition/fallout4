@@ -7,6 +7,7 @@ struct __declspec(dllexport) HUDPerkVaultBoyData;
 class __declspec(dllexport) PlayerSetWeaponStateEvent;
 class __declspec(dllexport) PlayerWeaponReloadEvent;
 class __declspec(dllexport) HUDModeType;
+class __declspec(dllexport) PlayerCharacter;
 
 #include <memory>
 #include <xmemory0>
@@ -15,11 +16,15 @@ class __declspec(dllexport) HUDModeType;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/hud/hudnotificationevents.h"
@@ -27,6 +32,7 @@ class __declspec(dllexport) HUDModeType;
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nirect.h"
 #include "shared/misc/enums.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template <class Function, Function pFunction>
 struct Emit {

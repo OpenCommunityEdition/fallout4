@@ -311,18 +311,6 @@ QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t flags, uint32_t mask, 
 }
 }   // namespace f4m_140cd77d0
 
-// @f4 0x140cd77f0
-// <lambda_bc4bdd05df3b08801c324f75762af1ea>::<lambda_bc4bdd05df3b08801c324f75762af1ea>   bsqueuedresourcecollection.h:216
-namespace f4m_140cd7800 {
-// mov eax, dword ptr [rdx]. // src: reasoned name
-
-void* lambda_bc4bdd05_ctor(void* self, void* a2, void* a3, void* a4)
-{
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
-    return self;
-}
-}   // namespace f4m_140cd7800
-
 // @f4 0x140cd7800
 // <lambda_bc4bdd05df3b08801c324f75762af1ea>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140cd7810 {
@@ -454,19 +442,6 @@ bool lambda_4af20bfe(ManagedObject* const& object)
 }
 }   // namespace f4m_140cd79e0
 
-// @f4 0x142a9c110
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9c120 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9c120
-
 // @f4 0x142a9c120
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a9c130 {
@@ -491,16 +466,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_142a9c140
-
-// @f4 0x142bd7de0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd7df0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd7df0
 
 // @f4 0x142bd7df0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

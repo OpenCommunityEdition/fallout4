@@ -2,11 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hclBufferDefinition;
+class __declspec(dllexport) hclSceneDataBuffer;
 #endif
 
 #ifdef BETAVERSION
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
+#include "havok/source/cloth/cloth/buffer/scenedata/hclscenedatabuffer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 #endif

@@ -6,15 +6,25 @@
 #include <xtr1common>
 #include <xutility>
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptvariable.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/misc/radiomanager.h"
 #include "game/script/bgsgamescriptargumenthelpers.h"
 #include "game/script/eventhandlers/bgsgamescriptbasiceventhandler.h"
+#include "shared/misc/workshop.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0> &, BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::_Callable_base<GameScript::SingleSimpleArgument<bool>, 0>::_Callable_base(GameScript::SingleSimpleArgument<bool> &);
@@ -43,7 +53,53 @@ template GameScript::SingleSimpleArgument<bool>::SingleSimpleArgument(GameScript
 template GameScript::SingleSimpleArgument<bool>::SingleSimpleArgument(bool, BSScript::IVirtualMachine &);
 template std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>::_Callable_obj(std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0> &&);
 template std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>::_Callable_obj(std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0> &);
+template BSTEventSink<BGSLocationLoadedEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerCompanionDismiss>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerCreateRobotEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerEnterVertibirdEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerFallLongDistances>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerFireWeaponEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerHealTeammateEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerModArmorWeaponEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerModRobotEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerSwimmingEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnPlayerUseWorkBenchEvent>::~BSTEventSink();
+template BSTEventSink<BGSOnSpeechChallengeAvailable>::~BSTEventSink();
+template BSTEventSink<Workshop::ItemGrabbedEvent>::~BSTEventSink();
+template BSTEventSink<Workshop::ItemMovedEvent>::~BSTEventSink();
+template BSTEventSink<Workshop::ItemRepairedEvent>::~BSTEventSink();
 template BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>::~BSTEventSink();
+template BSTEventSink<Workshop::PowerOffEvent>::~BSTEventSink();
+template BSTEventSink<Workshop::PowerOnEvent>::~BSTEventSink();
+template BSTEventSink<TESActivateEvent>::~BSTEventSink();
+template BSTEventSink<TESActiveEffectApplyRemoveEvent>::~BSTEventSink();
+template BSTEventSink<TESActorLocationChangeEvent>::~BSTEventSink();
+template BSTEventSink<TESBookReadEvent>::~BSTEventSink();
+template BSTEventSink<TESCellAttachDetachEvent>::~BSTEventSink();
+template BSTEventSink<TESCellFullyLoadedEvent>::~BSTEventSink();
+template BSTEventSink<TESCombatEvent>::~BSTEventSink();
+template BSTEventSink<TESCommandModeCompleteCommandEvent>::~BSTEventSink();
+template BSTEventSink<TESCommandModeGiveCommandEvent>::~BSTEventSink();
+template BSTEventSink<TESConsciousnessEvent>::~BSTEventSink();
+template BSTEventSink<TESDeferredKillEvent>::~BSTEventSink();
+template BSTEventSink<TESEnterBleedoutEvent>::~BSTEventSink();
+template BSTEventSink<TESEnterSneakingEvent>::~BSTEventSink();
+template BSTEventSink<TESEscortWaitStartEvent>::~BSTEventSink();
+template BSTEventSink<TESEscortWaitStopEvent>::~BSTEventSink();
+template BSTEventSink<TESExitFurnitureEvent>::~BSTEventSink();
+template BSTEventSink<TESGrabReleaseEvent>::~BSTEventSink();
+template BSTEventSink<TESLimbCrippleEvent>::~BSTEventSink();
+template BSTEventSink<TESLockChangedEvent>::~BSTEventSink();
+template BSTEventSink<TESObjectLoadedEvent>::~BSTEventSink();
+template BSTEventSink<TESObjectREFRTranslationEvent>::~BSTEventSink();
+template BSTEventSink<TESOnPCDialogueTargetEvent>::~BSTEventSink();
+template BSTEventSink<TESPickpocketFailedEvent>::~BSTEventSink();
+template BSTEventSink<TESQuestInitEvent>::~BSTEventSink();
+template BSTEventSink<TESResetEvent>::~BSTEventSink();
+template BSTEventSink<TESSellEvent>::~BSTEventSink();
+template BSTEventSink<TESSwitchRaceCompleteEvent>::~BSTEventSink();
+template BSTEventSink<TESTrapHitEvent>::~BSTEventSink();
+template BSTEventSink<WorkshopNPCTransferEvent>::~BSTEventSink();
 template BSTSingletonSDM<GameScript::BasicEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::BasicEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::BasicEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::BasicEventHandler>::~BSTSingletonSDMOpStaticBuffer();

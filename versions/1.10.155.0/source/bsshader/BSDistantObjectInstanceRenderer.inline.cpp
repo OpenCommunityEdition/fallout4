@@ -4,6 +4,8 @@ class __declspec(dllexport) BSDistantObjectInstanceDataBlock;
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsdistantobjectinstancedatablock.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsdistantobjectinstancerenderer.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 

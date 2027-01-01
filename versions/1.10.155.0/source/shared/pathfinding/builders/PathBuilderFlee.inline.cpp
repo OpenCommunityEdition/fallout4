@@ -11,6 +11,7 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementmessage.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 

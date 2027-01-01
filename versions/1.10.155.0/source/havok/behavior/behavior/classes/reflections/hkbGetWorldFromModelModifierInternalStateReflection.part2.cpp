@@ -50,25 +50,6 @@ void* getVtablehkbGetWorldFromModelModifierInternalState_f()
 }
 }   // namespace f4m_141de4460
 
-// @f4 0x141de4460
-// hkbGetWorldFromModelModifierInternalState::hkbGetWorldFromModelModifierInternalState   hkbgetworldfrommodelmodifierinternalstate.h:29
-namespace f4m_141de4470 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e54968[];
-
-Object* hkbGetWorldFromModelModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e54968;
-    return apArg1;
-}
-}   // namespace f4m_141de4470
-
 // @f4 0x142afcd30
 // `dynamic initializer for 'hkbGetWorldFromModelModifierInternalStateClass''   hkbgetworldfrommodelmodifierinternalstatereflection.cpp:57
 namespace f4m_142afcd40 {

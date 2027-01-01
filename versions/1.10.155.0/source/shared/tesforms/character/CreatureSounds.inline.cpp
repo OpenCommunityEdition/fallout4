@@ -3,6 +3,8 @@
 struct __declspec(dllexport) CREATURE_SOUND;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/character/creaturesounds.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"

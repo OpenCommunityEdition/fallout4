@@ -2,30 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c61a40
-// NiParticleSDM::NiParticleSDM   niparticlesdm.cpp:20
-namespace f4m_141c61a50 {
-extern int siCounter;
-
-void NiParticleSDM_Init();
-void NiParticleSDM_Shutdown();
-void NiStaticDataManager_AddLibrary(void (*initialize)(), void (*shutdown)());
-
-// One of the objects that share a reference count over a subsystem's start-up and shut-down routines.
-struct SubsystemUser
-{
-    SubsystemUser* NiParticleSDM_ctor();
-};
-
-// Registers the subsystem's routines for the first user only.
-SubsystemUser* SubsystemUser::NiParticleSDM_ctor()
-{
-    if (siCounter++ == 0)
-        NiStaticDataManager_AddLibrary(NiParticleSDM_Init, NiParticleSDM_Shutdown);
-    return this;
-}
-}   // namespace f4m_141c61a50
-
 // @f4 0x141c61a80
 // NiParticleSDM::Init   niparticlesdm.cpp:89
 namespace f4m_141c61a90 {

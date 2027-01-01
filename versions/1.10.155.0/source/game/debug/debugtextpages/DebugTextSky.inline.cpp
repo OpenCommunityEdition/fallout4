@@ -5,6 +5,9 @@ class __declspec(dllexport) Precipitation;
 #endif
 
 #ifdef BETAVERSION
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"

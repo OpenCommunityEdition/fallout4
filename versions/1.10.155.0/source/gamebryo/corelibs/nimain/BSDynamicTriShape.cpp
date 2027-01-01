@@ -1,0 +1,43 @@
+#include "bscore/bsspinlock.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
+#include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
+void * _NiMalloc(unsigned __int64 stSizeInBytes);
+void _NiFree(void * pvMem);
+
+void * BSDynamicTriShape::LockDynamicData() {
+    DynamicDataAccessSpinLock.Lock(0);
+    return pDynamicData;
+}
+
+const void * BSDynamicTriShape::LockDynamicDataForRead() {
+    DynamicDataAccessSpinLock.Lock(0);
+    return pDynamicData;
+}
+
+void BSDynamicTriShape::SetDynamicDataSize(unsigned int auiDynamicDataSize) {
+    if (auiDynamicDataSize == uiDynamicDataSize)
+        return;
+    _NiFree(pDynamicData);
+    void * mem = _NiMalloc(auiDynamicDataSize);
+    pDynamicData = mem;
+    uiDynamicDataSize = auiDynamicDataSize;
+    BSGraphics::gRenderer.CleanupDynamicTriShapeData(DynamicData);
+    BSGraphics::gRenderer.BuildDynamicTriShapeData(DynamicData, uiDynamicDataSize);
+}
+
+void BSDynamicTriShape::LinkObject(NiStream &kStream) {
+    BSTriShape::LinkObject(kStream);
+}
+
+bool BSDynamicTriShape::RegisterStreamables(NiStream &kStream) {
+    return BSTriShape::RegisterStreamables(kStream);
+}
+
+bool BSDynamicTriShape::IsEqual(NiObject *pkObject) {
+    return false;
+}

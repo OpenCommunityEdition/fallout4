@@ -77,16 +77,6 @@ void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiA
 }
 }   // namespace f4m_141c2dcb0
 
-// @f4 0x141c2dd10
-// NiRotKey::CreateFromStream   nirotkey.cpp:196
-namespace f4m_141c2dd20 {
-// Reports that no special handling is requested.
-int NiRotKey_CreateFromStream()
-{
-    return 0;
-}
-}   // namespace f4m_141c2dd20
-
 // @f4 0x141c2dd20
 // NiRotKey::LoadBinary   nirotkey.cpp:203
 namespace f4m_141c2dd30 {
@@ -106,16 +96,6 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
     NiQuaternion_LoadBinary((char*)state + 4, argument);
 }
 }   // namespace f4m_141c2dd30
-
-// @f4 0x141c2dd60
-// NiRotKey::SaveToStream   nirotkey.cpp:211
-namespace f4m_141c2dd70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiRotKey_SaveToStream()
-{
-}
-}   // namespace f4m_141c2dd70
 
 // @f4 0x141c2dd70
 // NiRotKey::SaveBinary   nirotkey.cpp:219
@@ -255,19 +235,6 @@ NiQuaternion NiRotKey::GenInterpDefault(float fTime, NiRotKey* pkKeys, KeyType e
     return NiRotKey_ms_kDefault;
 }
 }   // namespace f4m_141c2e340
-
-// @f4 0x141c2e410
-// NiRotKeyautoloader::NiRotKeyautoloader   nirotkey.cpp:21
-namespace f4m_141c2e420 {
-extern int NiRotKeyautoloaderresult;
-int NiRotKey_RegisterLoader(void*);
-
-void* NiRotKeyautoloader_ctor(void* apArg1)
-{
-    NiRotKeyautoloaderresult = NiRotKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c2e420
 
 // @f4 0x142af1280
 // `dynamic initializer for 'NiRotKey::ms_kDefault''   nirotkey.cpp:22

@@ -29,18 +29,5 @@
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpFirstPersonGun_dtor": "??1hknpFirstPersonGun@@UEAA@XZ"
-},
-"4": {
-"?clearAndDeallocate@?$hkArray_141f8c160@UElem_141f8c160@f4m_141f8c160@@@f4m_141f8c160@@QEAAXXZ": "??1?$hkArray@PEAVhknpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?clearAndDeallocate@?$hkArray_141f8c2f0@UElem_141f8c2f0@f4m_141f8c2f0@@@f4m_141f8c2f0@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@PEAVhknpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArrayBase_clearAndDeallocate@f4m_141f8c280@@YAXPEAUValueBuffer_141505ed0@1@PEAVAllocator_141505ed0@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@PEAVhknpFirstPersonGunBulletListener@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkArrayBase_getCapacity@f4m_141f8c360@@YAHPEAUObject@1@@Z": "?getCapacity@?$hkArrayBase@PEAVhknpFirstPersonGunBulletListener@@@@QEBAHXZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f8c1d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpFirstPersonGun_fireGun@f4m_141f8c350@@YAXXZ": "?fireGun@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@AEBVhkTransformf@@@Z",
-"?hknpFirstPersonGun_op_delete@f4m_141f8c1d0@@YAXPEAUGameObject@1@_K@Z": "??3hknpFirstPersonGun@@SAXPEAX_K@Z",
-"?hknpFirstPersonGun_reset@f4m_141f8c370@@YAXXZ": "?reset@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpFirstPersonGun_dtor": "??1hknpFirstPersonGun@@UEAA@XZ"
 }
 }

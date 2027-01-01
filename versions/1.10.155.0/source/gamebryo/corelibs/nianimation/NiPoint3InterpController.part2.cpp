@@ -17,66 +17,6 @@ void NiPoint3InterpController_CopyMembers(void)
 }
 }   // namespace f4m_141c56140
 
-// @f4 0x141c56140
-// NiPoint3InterpController::LoadBinary   nipoint3interpcontroller.cpp:89
-namespace f4m_141c56150 {
-void NiSingleInterpController_LoadBinary();
-
-void NiPoint3InterpController_LoadBinary(void)
-{
-    NiSingleInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c56150
-
-// @f4 0x141c56150
-// NiPoint3InterpController::LinkObject   nipoint3interpcontroller.cpp:94
-namespace f4m_141c56160 {
-void NiSingleInterpController_LinkObject();
-
-void NiPoint3InterpController_LinkObject(void)
-{
-    NiSingleInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c56160
-
-// @f4 0x141c56160
-// NiPoint3InterpController::RegisterStreamables   nipoint3interpcontroller.cpp:99
-namespace f4m_141c56170 {
-void NiSingleInterpController_RegisterStreamables();
-
-void NiPoint3InterpController_RegisterStreamables(void)
-{
-    NiSingleInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c56170
-
-// @f4 0x141c56170
-// NiPoint3InterpController::SaveBinary   nipoint3interpcontroller.cpp:104
-namespace f4m_141c56180 {
-void NiSingleInterpController_SaveBinary();
-
-void NiPoint3InterpController_SaveBinary(void)
-{
-    NiSingleInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c56180
-
-// @f4 0x141c56180
-// NiPoint3InterpController::IsEqual   nipoint3interpcontroller.cpp:109
-namespace f4m_141c56190 {
-void NiSingleInterpController_IsEqual();
-
-void NiPoint3InterpController_IsEqual(void)
-{
-    NiSingleInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c56190
-
 // @f4 0x141c56190
 // NiPoint3InterpController::CreatePoseInterpolator   nipoint3interpcontroller.cpp:32
 namespace f4m_141c561a0 {
@@ -389,29 +329,6 @@ Controller_141c3af90* NiPoint3InterpController_CreateBlendInterpolator(void* sel
 }
 }   // namespace f4m_141c562e0
 
-// @f4 0x141c56340
-// NiPoint3InterpController::NiPoint3InterpController   nipoint3interpcontroller.cpp:27
-namespace f4m_141c56350 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e25668[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiPoint3InterpController_ctor();
-};
-// Base class constructor.
-void NiSingleInterpController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
-{
-    NiSingleInterpController_ctor(this);
-    vftable = DAT_142e25668;
-    return this;
-}
-}   // namespace f4m_141c56350
-
 // @f4 0x141c56370
 // NiPoint3InterpController::InterpolatorIsCorrectType   nipoint3interpcontroller.cpp:68
 namespace f4m_141c56380 {
@@ -482,60 +399,6 @@ void Object_141c56380::NiPoint3InterpController_InterpolatorIsCorrectType(Inner_
     a_object->Unk31();
 }
 }   // namespace f4m_141c56380
-
-// @f4 0x141c56380
-// NiPoint3InterpController::`scalar deleting destructor'
-namespace f4m_141c56390 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiInterpController;
-
-void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
-
-// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiPoint3InterpControllerMemberRef {
-public:
-    virtual ~NiPoint3InterpControllerMemberRef();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
-// src: RTTI (.?AVNiPoint3InterpController@@); the reference it holds at +0x48
-struct NiPoint3InterpControllerDtorView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    NiPoint3InterpControllerMemberRef* member;  // 48
-};
-
-// src: RTTI (slot 0 of NiPoint3InterpController's vtable: its scalar deleting destructor, written out). Releases the reference at
-// +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiPoint3InterpControllerDtorView* object, unsigned int flags)
-{
-    NiPoint3InterpControllerMemberRef* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
-        member->DeleteThis();
-    }
-    NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141c56390
 
 // @f4 0x141c563f0
 // NiPoint3InterpController::GetRTTI   nipoint3interpcontroller.h:24

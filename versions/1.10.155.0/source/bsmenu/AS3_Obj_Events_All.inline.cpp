@@ -313,6 +313,8 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Ke
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::MouseEvent>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::NetStatusEvent>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::StatusEvent>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_events::Event *>::~UnboxArgV1();
 template void * Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener, 2>, Scaleform::ArrayDefaultPolicy>>::operator new(unsigned __int64, Scaleform::MemoryHeap *);

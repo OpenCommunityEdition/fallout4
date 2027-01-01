@@ -13,36 +13,6 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141b974a0
-// NiObjectNET::LoadBinary   niobjectnet.cpp:347
-namespace f4m_141b974b0 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-void NiObject_LoadBinary();
-void NiStream_LoadFixedString(unsigned __int64, void*);
-void NiStream_ReadMultipleLinkIDs(unsigned __int64);
-void NiStream_ReadLinkID(unsigned __int64);
-
-void NiObjectNET_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiObject_LoadBinary();
-	NiStream_LoadFixedString(auiArg1, &apThis->k10);
-	NiStream_ReadMultipleLinkIDs(auiArg1);
-	NiStream_ReadLinkID(auiArg1);
-}
-}   // namespace f4m_141b974b0
-
 // @f4 0x141b974f0
 // NiObjectNET::LinkObject   niobjectnet.cpp:360
 namespace f4m_141b97500 {
@@ -423,25 +393,6 @@ void NiObjectNET_dtor(NiObjectNET* self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_141b977b0
-
-// @f4 0x141b97800
-// NiObjectNET::SetName   niobjectnet.cpp:105
-namespace f4m_141b97810 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void BSFixedString_op_assign(void*);
-
-void NiObjectNET_SetName(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m10);
-}
-}   // namespace f4m_141b97810
 
 // @f4 0x141b97810
 // NiObjectNET::SetName   niobjectnet.cpp:109
@@ -864,69 +815,6 @@ unsigned char NiObjectNET_InsertExtraData(Object* apThis, unsigned __int64 auiAr
 }
 }   // namespace f4m_141b97d50
 
-// @f4 0x141b97df0
-// NiObjectNET::GetController   niobjectnet.cpp:329
-namespace f4m_141b97e00 {
-// Walks the chain of objects starting at +0x18 (linked through +0x40) and returns the first one whose RTTI chain
-// contains a_type, or null.
-
-struct NiRTTI
-{
-	const char* name;      // 00
-	const NiRTTI* base;    // 08
-};
-
-class NiObject141b97e00
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual const NiRTTI* GetRTTI();  // 10
-
-	uint64_t unk08;       // 08
-	uint64_t unk10;       // 10
-	uint64_t unk18;       // 18
-	uint64_t unk20;       // 20
-	uint64_t unk28;       // 28
-	uint64_t unk30;       // 30
-	uint64_t unk38;       // 38
-	NiObject141b97e00* next;  // 40
-};
-
-struct Chain141b97e00
-{
-	NiObject141b97e00* NiObjectNET_GetController(const NiRTTI* a_type);
-
-	uint64_t unk00;       // 00
-	uint64_t unk08;       // 08
-	uint64_t unk10;       // 10
-	NiObject141b97e00* first;  // 18
-};
-
-NiObject141b97e00* Chain141b97e00::NiObjectNET_GetController(const NiRTTI* a_type)
-{
-	for (NiObject141b97e00* object = first; object; object = object->next) {
-		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->base) {
-			if (rtti == a_type)
-				return object;
-		}
-	}
-	return 0;
-}
-}   // namespace f4m_141b97e00
-
-// @f4 0x141b97e50
-// NiObjectNET::PostLinkObject   niobjectnet.cpp:427
-namespace f4m_141b97e60 {
-void NiObject_PostLinkObject();
-
-void NiObjectNET_PostLinkObject(void)
-{
-    NiObject_PostLinkObject();
-    return;
-}
-}   // namespace f4m_141b97e60
-
 // @f4 0x141b97e60
 // NiObjectNET::ProcessClone   niobjectnet.cpp:85
 namespace f4m_141b97e70 {
@@ -1026,37 +914,6 @@ extern "C" void NiObjectNET_MoveExtraDataFrom(Node_141b97ec0* self, Node_141b97e
     }
 }
 }   // namespace f4m_141b97ec0
-
-// @f4 0x141b97f00
-// NiObjectNET::NiObjectNET   niobjectnet.cpp:34
-namespace f4m_141b97f10 {
-struct Member10
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	Member10 k10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-};
-void NiObject_ctor(Object* apThis);
-extern void* DAT_142e14668[];
-void BSFixedString_ctor_2(void* apThis);
-
-Object* NiObjectNET_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e14668;
-	BSFixedString_ctor_2(&apThis->k10);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	return apThis;
-}
-}   // namespace f4m_141b97f10
 
 // @f4 0x141b98180
 // NiObjectNET::`scalar deleting destructor'

@@ -4,15 +4,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141b3f3d0
-// NiMemManager::_SDMShutdown   nimemmanager.cpp:39
-namespace f4m_141b3f3e0 {
-// Does nothing (an empty override or callback).
-void NiMemManager_SDMShutdown()
-{
-}
-}   // namespace f4m_141b3f3e0
-
 // @f4 0x141b3f3e0
 // NiMemManager::VerifyAddress   nimemmanager.cpp:44
 namespace f4m_141b3f3f0 {

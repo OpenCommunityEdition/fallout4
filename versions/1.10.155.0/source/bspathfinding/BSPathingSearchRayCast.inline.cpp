@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingSearchRayCast.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkPickData;
+
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkworld.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/movementmessage.h"

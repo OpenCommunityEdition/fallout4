@@ -3,6 +3,8 @@
 class __declspec(dllexport) BGSTextureSet;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"

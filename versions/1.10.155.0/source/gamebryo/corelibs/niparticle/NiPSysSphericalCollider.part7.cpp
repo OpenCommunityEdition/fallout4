@@ -75,24 +75,6 @@ void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream*
 }
 }   // namespace f4m_141c79bf0
 
-// @f4 0x141c79c40
-// NiPSysSphericalCollider::LinkObject   nipsyssphericalcollider.cpp:229
-namespace f4m_141c79c50 {
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
-}   // namespace f4m_141c79c50
-
-// @f4 0x141c79c80
-// NiPSysSphericalCollider::RegisterStreamables   nipsyssphericalcollider.cpp:236
-namespace f4m_141c79c90 {
-void NiPSysCollider_RegisterStreamables();
-
-void NiPSysSphericalCollider_RegisterStreamables(void)
-{
-    NiPSysCollider_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c79c90
-
 // @f4 0x141c79c90
 // NiPSysSphericalCollider::SaveBinary   nipsyssphericalcollider.cpp:241
 namespace f4m_141c79ca0 {
@@ -328,19 +310,6 @@ void NiPSysSphericalCollider_ProcessClone(Owner_141c7ab10* self, NiCloningProces
     }
 }
 }   // namespace f4m_141c7ab10
-
-// @f4 0x141c7ac10
-// CreateNS_NiPSysSphericalCollider::Create   nipsyssphericalcollider.cpp:215
-namespace f4m_141c7ac20 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysSphericalCollider_CreateObject();
-
-void CreateNS_NiPSysSphericalCollider_Create(void)
-{
-    NiPSysSphericalCollider_CreateObject();
-    return;
-}
-}   // namespace f4m_141c7ac20
 
 // @f4 0x141c7ac60
 // NiPSysSphericalCollider::`scalar deleting destructor'

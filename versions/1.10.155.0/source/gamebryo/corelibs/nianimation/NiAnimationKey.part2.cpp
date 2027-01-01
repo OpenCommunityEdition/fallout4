@@ -3,15 +3,6 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c2c030
-// NiAnimationKey::Equal   nianimationkey.cpp:116
-namespace f4m_141c2c040 {
-bool NiAnimationKey_Equal(float* a, float* b)
-{
-    return *a == *b;
-}
-}   // namespace f4m_141c2c040
-
 // @f4 0x141c2c4a0
 // NiAnimationKey::GuaranteeKeyAtStartAndEnd   nianimationkey.cpp:260
 namespace f4m_141c2c4b0 {

@@ -57,30 +57,6 @@ NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, N
 }
 }   // namespace f4m_141c74e00
 
-// @f4 0x141c74ed0
-// NiPSysModifierActiveCtlr::LoadBinary   nipsysmodifieractivectlr.cpp:82
-namespace f4m_141c74ee0 {
-void NiPSysModifierBoolCtlr_LoadBinary();
-
-void NiPSysModifierActiveCtlr_LoadBinary(void)
-{
-    NiPSysModifierBoolCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c74ee0
-
-// @f4 0x141c74ee0
-// NiPSysModifierActiveCtlr::LinkObject   nipsysmodifieractivectlr.cpp:87
-namespace f4m_141c74ef0 {
-void NiPSysModifierBoolCtlr_LinkObject();
-
-void NiPSysModifierActiveCtlr_LinkObject(void)
-{
-    NiPSysModifierBoolCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c74ef0
-
 // @f4 0x141c74ef0
 // NiPSysModifierActiveCtlr::RegisterStreamables   nipsysmodifieractivectlr.cpp:92
 namespace f4m_141c74f00 {
@@ -293,44 +269,6 @@ bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem
 }
 }   // namespace f4m_141c75040
 
-// @f4 0x141c750a0
-// NiPSysModifierActiveCtlr::GetTargetBoolValue   nipsysmodifieractivectlr.cpp:49
-namespace f4m_141c750b0 {
-// Whether the controlled modifier is active.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
-
-// src: RTTI (NiPSysModifierCtlr; bases NiSingleInterpController, NiInterpController, NiTimeController); the modifier
-// it controls (found by the modifier name the NIF format stores) is named in our own words.
-class NiPSysModifierCtlr : public NiObject
-{
-public:
-    unsigned char unknown010[0x48];
-    NiPSysModifier* modifier;   // 058
-};
-
-// src: RTTI (NiPSysModifierActiveCtlr; base NiPSysModifierBoolCtlr)
-class NiPSysModifierActiveCtlr : public NiPSysModifierCtlr
-{
-public:
-    void NiPSysModifierActiveCtlr_GetTargetBoolValue(bool& value) const;
-};
-
-void NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_GetTargetBoolValue(bool& value) const
-{
-    value = static_cast<NiPSysModifier*>(modifier)->active;
-}
-}   // namespace f4m_141c750b0
-
 // @f4 0x141c750c0
 // NiPSysModifierActiveCtlr::SetTargetBoolValue   nipsysmodifieractivectlr.cpp:55
 namespace f4m_141c750d0 {
@@ -402,18 +340,6 @@ void NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_SetTargetBoolValue(uint8
     }
 }
 }   // namespace f4m_141c750d0
-
-// @f4 0x141c750e0
-// CreateNS_NiPSysModifierActiveCtlr::Create   nipsysmodifieractivectlr.cpp:79
-namespace f4m_141c750f0 {
-void NiPSysModifierActiveCtlr_CreateObject();
-
-void CreateNS_NiPSysModifierActiveCtlr_Create(void)
-{
-    NiPSysModifierActiveCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c750f0
 
 // @f4 0x141c75110
 // NiPSysModifierActiveCtlr::`scalar deleting destructor'

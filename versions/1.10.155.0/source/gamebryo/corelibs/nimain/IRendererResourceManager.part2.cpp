@@ -3,22 +3,6 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x141ba0740
-// IRendererResourceManager::~IRendererResourceManager   irendererresourcemanager.cpp:19
-namespace f4m_141ba0750 {
-// The destructor of IRendererResourceManager: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class IRendererResourceManager {
-public:
-    virtual ~IRendererResourceManager();
-};
-
-IRendererResourceManager::~IRendererResourceManager()
-{
-}
-}   // namespace f4m_141ba0750
-
 // @f4 0x141ba0750
 // IRendererResourceManager::`scalar deleting destructor'
 namespace f4m_141ba0760 {

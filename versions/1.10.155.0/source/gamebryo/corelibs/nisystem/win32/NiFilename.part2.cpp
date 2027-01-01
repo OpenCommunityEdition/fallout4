@@ -24,18 +24,6 @@ PathParts::PathParts(const char* path) {
 }
 }   // namespace f4m_141b3eea0
 
-// @f4 0x141b3ef00
-// NiFilename::GetFullPath   nifilename.cpp:32
-namespace f4m_141b3ef10 {
-void NiFilename_Makepath(void* a, void* b, uint64_t value);
-
-// Forwards with the value widened.
-void NiFilename_GetFullPath(void* a, void* b, uint32_t value)
-{
-    NiFilename_Makepath(a, b, value);
-}
-}   // namespace f4m_141b3ef10
-
 // @f4 0x141b3ef10
 // NiFilename::Splitpath   nifilename.cpp:40
 namespace f4m_141b3ef20 {

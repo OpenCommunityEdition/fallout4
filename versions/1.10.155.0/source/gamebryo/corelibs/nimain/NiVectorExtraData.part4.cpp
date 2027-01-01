@@ -96,30 +96,6 @@ void Object_141bd7ee0::NiVectorExtraData_LoadBinary(NiStream* stream)
 }
 }   // namespace f4m_141bd7ee0
 
-// @f4 0x141bd7f80
-// NiVectorExtraData::LinkObject   nivectorextradata.cpp:89
-namespace f4m_141bd7f90 {
-void NiExtraData_LinkObject();
-
-void NiVectorExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd7f90
-
-// @f4 0x141bd7f90
-// NiVectorExtraData::RegisterStreamables   nivectorextradata.cpp:94
-namespace f4m_141bd7fa0 {
-void NiExtraData_RegisterStreamables();
-
-void NiVectorExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd7fa0
-
 // @f4 0x141bd7fa0
 // NiVectorExtraData::SaveBinary   nivectorextradata.cpp:99
 namespace f4m_141bd7fb0 {
@@ -183,75 +159,6 @@ void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value24);
 }
 }   // namespace f4m_141bd7fb0
-
-// @f4 0x141bd8140
-// NiVectorExtraData::NiVectorExtraData   nivectorextradata.cpp:28
-namespace f4m_141bd8150 {
-extern "C" void NiExtraData_ctor(void* self);
-extern "C" void* DAT_142e1b298;
-
-struct NiVectorExtraData_141bd8150 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-};
-
-extern "C" NiVectorExtraData_141bd8150* NiVectorExtraData_ctor(NiVectorExtraData_141bd8150* self, const uint32_t* src)
-{
-    NiExtraData_ctor(self);
-    self->vtable = &DAT_142e1b298;
-    self->unk18 = src[0];
-    self->unk1c = src[1];
-    self->unk20 = src[2];
-    self->unk24 = src[3];
-    return self;
-}
-}   // namespace f4m_141bd8150
-
-// @f4 0x141bd8190
-// NiVectorExtraData::NiVectorExtraData   nivectorextradata.cpp:33
-namespace f4m_141bd81a0 {
-struct Object;
-struct Arg1;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	float f18;
-	float f1c;
-	float f20;
-	unsigned int u24;
-};
-
-struct Arg1
-{
-	float f0;
-	float f4;
-	float f8;
-};
-
-extern void* DAT_142e1b298[];
-void NiExtraData_ctor();
-
-Object* NiVectorExtraData_ctor_2(Object* apThis, Arg1* apArg1)
-{
-	NiExtraData_ctor();
-	apThis->pVtable = DAT_142e1b298;
-	float v0 = apArg1->f0;
-	float v1 = apArg1->f4;
-	float v2 = apArg1->f8;
-	apThis->u24 = 0;
-	apThis->f18 = v0;
-	apThis->f1c = v1;
-	apThis->f20 = v2;
-	return apThis;
-}
-}   // namespace f4m_141bd81a0
 
 // @f4 0x141bd8230
 // NiVectorExtraData::NiVectorExtraData   nivectorextradata.cpp:23

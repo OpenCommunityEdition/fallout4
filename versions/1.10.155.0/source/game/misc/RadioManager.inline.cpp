@@ -12,7 +12,11 @@ namespace RadioManager { struct __declspec(dllexport) PipboyTransmitterDetection
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/misc/radiomanager.h"
+#include "shared/misc/workshop.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -85,6 +89,7 @@ template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEve
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::~BSTArrayIterator();
 template BSTDefaultScatterTable<float, int>::~BSTDefaultScatterTable();
+template BSTEventSink<Workshop::ItemDestroyedEvent>::~BSTEventSink();
 template BSTHashMap<float, int, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::~BSTHashMapBase();
 template BSTScatterTable<float, int, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();

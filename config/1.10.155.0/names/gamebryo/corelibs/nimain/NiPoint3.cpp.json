@@ -2,13 +2,10 @@
 "2": {
 "?DAT_142c48d68@f4m_141b8f6d0@@3MA": "__real@7f7fffff",
 "?DEG_1@f4m_141b8f7d0@@3MA": "DEG_1",
-"?DEG_360@f4m_141b8f780@@3MA": "DEG_360",
 "?DEG_90@f4m_141b8f7d0@@3MA": "DEG_90",
-"?GetUnclampedZAngleFromVector@NiPoint3@f4m_141b8f780@@QEBAMXZ": "?GetUnclampedZAngleFromVector@NiPoint3@@QEBAMXZ",
 "?GetUnclampedZAngleFromVector@NiPoint3@f4m_141b8f7d0@@QEBAMXZ": "?GetUnclampedZAngleFromVector@NiPoint3@@QEBAMXZ",
 "?IsOk@NiPoint3@f4m_141b8f6d0@@QEBA_NXZ": "?IsOk@NiPoint3@@QEBA_NXZ",
 "?NiMalloc@f4m_141b8fa80@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?NiPoint3_GetZAngleFromVector@f4m_141b8f780@@YAMPEAVNiPoint3@1@@Z": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
 "?NiPoint3_InitSqrtTable@f4m_141b8fa80@@YAPEAIXZ": "?InitSqrtTable@NiPoint3@@KAPEAIXZ"
 },
 "3": {

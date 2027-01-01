@@ -130,30 +130,6 @@ void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* sel
 }
 }   // namespace f4m_141c7ae80
 
-// @f4 0x141c7af00
-// NiPSysTurbulenceFieldModifier::LinkObject   nipsysturbulencefieldmodifier.cpp:258
-namespace f4m_141c7af10 {
-void NiPSysFieldModifier_LinkObject();
-
-void NiPSysTurbulenceFieldModifier_LinkObject(void)
-{
-    NiPSysFieldModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c7af10
-
-// @f4 0x141c7af10
-// NiPSysTurbulenceFieldModifier::RegisterStreamables   nipsysturbulencefieldmodifier.cpp:263
-namespace f4m_141c7af20 {
-void NiPSysFieldModifier_RegisterStreamables();
-
-void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
-{
-    NiPSysFieldModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c7af20
-
 // @f4 0x141c7af20
 // NiPSysTurbulenceFieldModifier::SaveBinary   nipsysturbulencefieldmodifier.cpp:268
 namespace f4m_141c7af30 {
@@ -618,19 +594,6 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
   }
 }
 }   // namespace f4m_141c7b6e0
-
-// @f4 0x141c7ba20
-// CreateNS_NiPSysTurbulenceFieldModifier::Create   nipsysturbulencefieldmodifier.cpp:236
-namespace f4m_141c7ba30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysTurbulenceFieldModifier_CreateObject();
-
-void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)
-{
-    NiPSysTurbulenceFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c7ba30
 
 // @f4 0x141c7ba40
 // NiPSysTurbulenceFieldModifier::`scalar deleting destructor'

@@ -4,6 +4,9 @@ class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BGSWorldLocation;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"

@@ -9,51 +9,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140379930
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140379940 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140379940
-
-// @f4 0x140379950
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140379960 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140379960
-
 // @f4 0x140379990
 // LoadedReferenceMap::LoadedReferenceMap   bgsloadedreferencecollection.cpp:36
 namespace f4m_1403799a0 {
@@ -1242,23 +1197,6 @@ bool CheckCanAccess_f(Owner* owner, Record* record)
 }
 }   // namespace f4m_14037ab10
 
-// @f4 0x14037ae60
-// <lambda_6abe02bd79b54d2ae66a6ec3976165f9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14037ae70 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6abe02bd_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14037ae70
-
 // @f4 0x14037aee0
 // <lambda_5a711aeda9d57439702f56ab72eb2a80>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14037aef0 {
@@ -1275,72 +1213,6 @@ bool lambda_5a711aed_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14037aef0
-
-// @f4 0x14037af70
-// <lambda_849af0e0f6bdaebd34132584f02b60a4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14037af80 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_849af0e0_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14037af80
-
-// @f4 0x14037afc0
-// <lambda_849af0e0f6bdaebd34132584f02b60a4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14037afd0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_849af0e0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14037afd0
 
 // @f4 0x14037b040
 // <lambda_43f7f6b8ba97852de6fdc966d8308ec2>::operator()   bsqueuedresourcecollection.h:251
@@ -1458,57 +1330,6 @@ void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_
     }
 }
 }   // namespace f4m_14037b430
-
-// @f4 0x14037b4b0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BST   bstscattertable.h:606
-namespace f4m_14037b4c0 {
-struct ScatterTableEntry14037b4c0
-{
-    uint32_t key;
-    ScatterTableEntry14037b4c0* next;
-};
-
-struct ScatterTable14037b4c0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry14037b4c0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove_14037b4c0(ScatterTable14037b4c0* table, ScatterTableEntry14037b4c0* entries, uint32_t hash, const uint32_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry14037b4c0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry14037b4c0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry14037b4c0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_14037b4c0
 
 // @f4 0x14037b620
 // LoadedReferenceMap::ForEach<`anonymous namespace'::RunEnumRefsFunc>   bgsloadedreferencecollection.h:57
@@ -2066,41 +1887,6 @@ void QuickSort_f(SortList* list, void* context)
 }
 }   // namespace f4m_14037bd20
 
-// @f4 0x14037c210
-// FindObjectIterator::ObjectData::ObjectData   bgsloadedreferencecollection.h:81
-namespace f4m_14037c220 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-struct Member8_Object
-{
-	char data[0x10];
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Member8_Object k8;
-	float f18;
-};
-
-void BGSObjectInstance_ctor_2(void*, unsigned __int64);
-
-Object* FindObjectIterator_ObjectData_ctor(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, float afArg3)
-{
-	apThis->u0 = apArg1->u0;
-	BGSObjectInstance_ctor_2(&apThis->k8, auiArg2);
-	apThis->f18 = afArg3;
-	return apThis;
-}
-}   // namespace f4m_14037c220
-
 // @f4 0x14037c2a0
 // BSScrapArray<LoadedReferenceMap *>::~BSScrapArray<LoadedReferenceMap *>
 namespace f4m_14037c2b0 {
@@ -2150,98 +1936,6 @@ void* BGSLoadedReferenceCollection_scalar_deleting_destructor(void* object, uint
     return object;
 }
 }   // namespace f4m_14037c850
-
-// @f4 0x14037cfb0
-// BSTHashMapBase<BSTHashMapTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTDefaultScatterTable<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>   bsthashmap.h:238
-namespace f4m_14037cfc0 {
-struct Bucket
-{
-    uint32_t key;
-    Bucket* next;
-};
-
-struct FormIdSet
-{
-    uint32_t mutationState;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeSearchIndex;
-    Bucket* chainEnd;
-    void* allocator;
-    Bucket* buckets;
-};
-
-struct FormIdCollection
-{
-    void* vtable;
-    FormIdSet ids;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(FormIdSet* set, Bucket* buckets, uint32_t hash, const uint32_t* key, bool* removed);
-
-bool BSTHashMapBase_Remove(FormIdCollection* collection, const uint32_t* key)
-{
-    FormIdSet* ids = &collection->ids;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-
-    bool removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt(ids, ids->buckets, hash, key, &removed);
-}
-}   // namespace f4m_14037cfc0
-
-// @f4 0x14037d000
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BST   bstscattertable.h:691
-namespace f4m_14037d010 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_14037d010
-
-// @f4 0x14037d020
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTSc   bstscattertable.h:1159
-namespace f4m_14037d030 {
-// Bethesda scatter table forward declarations // src: reasoned
-extern "C" void __cdecl BSCRC32_GenerateCRC( uint32_t* outHash, uint32_t key, uint32_t seed );
-extern "C" bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt( void* table, void* entries, uint32_t hash, const uint32_t* key, bool* outValue );
-
-struct ScatterTable  // src: reasoned
-{
-	uint32_t unk00;
-	uint32_t capacity;
-	uint64_t unk08;
-	void* sentinel;
-	void* unk18;
-	void* entries;
-
-	bool BSTScatterTableBase_RemoveImpl( const uint32_t* key );  // src: reasoned
-};
-
-bool ScatterTable::BSTScatterTableBase_RemoveImpl( const uint32_t* key )
-{
-	bool removed;
-	uint32_t hash;
-	BSCRC32_GenerateCRC( &hash, *key, 0 );
-	return BSTScatterTableKernel_ConditionalRemoveAt( this, entries, hash, key, &removed );
-}
-}   // namespace f4m_14037d030
-
-// @f4 0x1429cad40
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429cad50 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429cad50
 
 // @f4 0x142b68190
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

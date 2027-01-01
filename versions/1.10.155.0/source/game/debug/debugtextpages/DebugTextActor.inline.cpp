@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextActor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) ModelReferenceEffect;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) AIProcess;
 #endif
@@ -9,17 +10,33 @@ class __declspec(dllexport) AIProcess;
 #include "bsanimation/animationstancedata.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatmathutilities.h"
+#include "game/magic/modelreferenceeffect.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinteractionutils.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 #ifdef BETAVERSION

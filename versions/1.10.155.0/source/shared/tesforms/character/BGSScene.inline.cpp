@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSNumericIDIndex;
 struct __declspec(dllexport) FOVDATA;
+namespace REFREventCallbacks { class __declspec(dllexport) IEventCallbackFactory; }
 class __declspec(dllexport) BGSScenePhase;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) BGSSceneActionConversationBase;
 class __declspec(dllexport) BGSSceneAction;
@@ -10,6 +12,7 @@ class __declspec(dllexport) MenuTopicManager;
 class __declspec(dllexport) BGSSceneActionStartScene;
 class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSSceneActionDialogue;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSSceneActionRadio;
 
 #include "bscore/bscoretypes.h"
@@ -18,21 +21,31 @@ class __declspec(dllexport) BGSSceneActionRadio;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
 #include "game/dialogue/menutopic.h"
 #include "game/savegame/bgssaveloadstructs.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/bgsscene.local.h"
 #include "shared/tesforms/character/bgssceneaction.h"
 #include "shared/tesforms/character/bgssceneactionconversationbase.h"
 #include "shared/tesforms/character/bgssceneactiondialogue.h"
 #include "shared/tesforms/character/bgssceneactionradio.h"
 #include "shared/tesforms/character/bgssceneactionstartscene.h"
 #include "shared/tesforms/character/bgsscenephase.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -59,7 +72,9 @@ template unsigned int Find<BGSScenePhase *, ArrayEqualFunctor<BGSScenePhase *, B
 template unsigned int Find<BGSScenePhase *, BSTArrayHeapAllocator, BGSScenePhase *>(BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> const &, BGSScenePhase *const &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::AddorRemoveSceneOnActorsFunctor>(BGSScene::AddorRemoveSceneOnActorsFunctor &) const;
 template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<BGSScene::AllowFaceTargetFunctor>(BGSScene::AllowFaceTargetFunctor &);
+template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<CalculateDialogueActionPlayerFOVFunctor>(CalculateDialogueActionPlayerFOVFunctor &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::CanActorsRunSceneFunctor>(BGSScene::CanActorsRunSceneFunctor &) const;
+template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<CompleteReferenceCurrentActionFunctor>(CompleteReferenceCurrentActionFunctor &);
 template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<BGSScene::DisplaySpeechChallengeFunctor>(BGSScene::DisplaySpeechChallengeFunctor &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::FindCenterPointFunctor>(BGSScene::FindCenterPointFunctor &) const;
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::IsDialogueWaitFunctor>(BGSScene::IsDialogueWaitFunctor &) const;
@@ -154,6 +169,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTSca
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template ConcreteFormFactory<BGSScene, 126>::~ConcreteFormFactory();
+template BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount> &&);
 template NiTFlags<unsigned int, BGSScene> & NiTFlags<unsigned int, BGSScene>::operator=(unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(float const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BGSKeywordForm *const &);

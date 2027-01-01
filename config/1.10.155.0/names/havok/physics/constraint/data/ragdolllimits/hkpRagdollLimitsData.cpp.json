@@ -19,25 +19,12 @@
 "?hkpRagdollLimitsData_isValid@f4m_14192c8b0@@YAPEAD_JPEAD@Z": "?isValid@hkpRagdollLimitsData@@UEBA?AVhkBool@@XZ"
 },
 "5": {
-"??0Descriptor_14192ca70@f4m_14192ca70@@QEAA@XZ": "??0hkpTwistLimitConstraintAtom@@QEAA@XZ",
-"??0hkpConeLimitConstraintAtom_14192ca40@f4m_14192ca40@@QEAA@XZ": "??0hkpConeLimitConstraintAtom@@QEAA@XZ",
-"?DAT_142c4a7c0@f4m_14192ca80@@3PAEA": "??_7hkBaseObject@@6B@",
 "?getType@hkpRagdollLimitsData@f4m_14192c8a0@@UEBAHXZ": "?getType@hkpRagdollLimitsData@@UEBAHXZ",
 "?hkpConstraintData_getConstraintInfoUtil@f4m_14192c9b0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
 "?hkpRagdollLimitsData_Atoms_ctor@f4m_14192c9f0@@YAPEAUObject@1@PEAU21@@Z": "??0Atoms@hkpRagdollLimitsData@@QEAA@XZ",
-"?hkpRagdollLimitsData_dtor@f4m_14192ca80@@YAPEAXPEAUObject@1@@Z": "??1hkpRagdollLimitsData@@UEAA@XZ",
 "?hkpRagdollLimitsData_getConstraintInfo@f4m_14192c9b0@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpRagdollLimitsData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpRagdollLimitsData_getRuntimeInfo@f4m_14192c9d0@@YAXPEAX0PEAUObject@1@@Z": "?getRuntimeInfo@hkpRagdollLimitsData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
 "?hkpRagdollLimitsData_setConeLimitStabilization@f4m_14192c880@@YAXPEAVhkpRagdollLimitsData@1@E@Z": "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAXVhkBool@@@Z",
-"?hkpSetLocalRotationsConstraintAtom_ctor@f4m_14192ca60@@YAPEAUObject@1@PEAU21@@Z": "??0hkpSetLocalRotationsConstraintAtom@@QEAA@XZ",
-"?target_14192caf0@f4m_14192caf0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpRagdollLimitsData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"6": {
-"??0hkEnum_ctor@f4m_14192c9e0@@QEAA@XZ": "??0?$hkEnum@W4MeasurementMode@hkpConeLimitConstraintAtom@@E@@QEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_14192ca90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpRagdollLimitsData_op_delete@f4m_14192ca90@@YAXPEAUGameObject@1@_K@Z": "??3hkpRagdollLimitsData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

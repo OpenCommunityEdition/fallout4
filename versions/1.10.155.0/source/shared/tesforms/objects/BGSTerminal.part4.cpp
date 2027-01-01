@@ -7,89 +7,6 @@
 #include "TESForm.h"
 #include <new>
 
-// @f4 0x140306d00
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140306d10 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140306d10
-
-// @f4 0x140306d40
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_140306d50 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140306d50
-
-// @f4 0x140306d50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140306d60 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140306d60
-
-// @f4 0x140306da0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140306db0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140306db0
-
 // @f4 0x140306eb0
 // BGSTerminal::BodyTextItem::BodyTextItem   bgsterminal.cpp:617
 namespace f4m_140306ec0 {
@@ -1047,40 +964,6 @@ void BGSTerminal_Revert(void)
 }
 }   // namespace f4m_140308620
 
-// @f4 0x140308620
-// <lambda_73e30e5414aea7ed5cd66b70b47832d8>::<lambda_73e30e5414aea7ed5cd66b70b47832d8>   aiprocess.h:1380
-namespace f4m_140308630 {
-void* lambda_73e30e54_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140308630
-
-// @f4 0x140308630
-// <lambda_73e30e5414aea7ed5cd66b70b47832d8>::operator()   aiprocess.h:1380
-namespace f4m_140308640 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_73e30e54_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140308640
-
-// @f4 0x140308660
-// <lambda_a0639c8da4aa74dbf348aa107eba8b24>::operator()   aiprocess.h:1395
-namespace f4m_140308670 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a0639c8d_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140308670
-
 // @f4 0x140308680
 // `anonymous namespace'::GetComponentsTERM   bgsterminal.cpp:63
 namespace f4m_140308690 {
@@ -1158,23 +1041,6 @@ finish:
 }
 }   // namespace f4m_140308720
 
-// @f4 0x140308790
-// <lambda_48f3c31a5f0be90bf96f140ba8d07a96>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403087a0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_48f3c31a_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403087a0
-
 // @f4 0x140308810
 // <lambda_22ab5b3934bcbb554c67d187b304e4ff>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140308820 {
@@ -1191,62 +1057,6 @@ bool lambda_22ab5b39_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_140308820
-
-// @f4 0x1403088c0
-// <lambda_b93449dd7d6d997fe72761460e3418fc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403088d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b93449dd_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1403088d0
-
-// @f4 0x140308910
-// <lambda_b93449dd7d6d997fe72761460e3418fc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140308920 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b93449dd(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140308920
 
 // @f4 0x140308990
 // <lambda_b1b2bf9861070a07ffc942ff75ae11f0>::operator()   bsqueuedresourcecollection.h:251
@@ -1274,76 +1084,6 @@ bool lambda_b1b2bf98(void** handle)
     return true;
 }
 }   // namespace f4m_1403089c0
-
-// @f4 0x140308a00
-// <lambda_328fe0add78b3ab8d9784b5ea6bd48c5>::operator()   aiprocess.h:1441
-namespace f4m_140308a10 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry140308a10 {
-    TESForm* form;
-};
-
-struct FormTypeCollector140308a10 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry140308a10* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_140308a10(FormTypeCollector140308a10* collector, const FormEntry140308a10& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140308a10
-
-// @f4 0x140308a40
-// <lambda_e71043594352c58d02b21b542f6d9644>::operator()   aiprocess.h:1453
-namespace f4m_140308a50 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_e7104359_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140308a50
-
-// @f4 0x140308a80
-// <lambda_9849c5b5bb87df158616034509c2909f>::operator()   aiprocess.h:1441
-namespace f4m_140308a90 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_9849c5b5_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140308a90
 
 // @f4 0x140308ab0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::ForEach<<lambda_9ea1470d9ccf2f44756de51cfb27c9c9> >   bstarray.h:700
@@ -1500,143 +1240,6 @@ uint32_t BSTArray_ForEach_2(ElementArray* array, void* const* source)
 }
 }   // namespace f4m_140308c10
 
-// @f4 0x140308d40
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140308d50 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140308d50
-
-// @f4 0x140308d60
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140308d70 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140308d70
-
-// @f4 0x140308dc0
-// ConcreteFormFactory<BGSTerminal,55>::ConcreteFormFactory<BGSTerminal,55>   tesform.h:206
-namespace f4m_140308dd0 {
-class TESForm;
-class BGSTerminal;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
-
-// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
-void IFormFactory_dtor(IFormFactory* factory);
-
-// The factory of the forms of type FormType, which are T objects.  src: RTTI
-template <class T, int FormType>
-class ConcreteFormFactory : public IFormFactory {
-public:
-    ConcreteFormFactory(const char* name);
-    virtual ~ConcreteFormFactory();
-    virtual TESForm* Create();
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-ConcreteFormFactory<BGSTerminal, 55>::ConcreteFormFactory(const char* name)
-    : IFormFactory(name)
-{
-    IFormFactory_RegisterFormFactory(55, this);
-}
-}   // namespace f4m_140308dd0
-
-// @f4 0x140308e30
-// BGSTerminal::BodyTextItem::BodyTextItem   bgsterminal.h:74
-namespace f4m_140308e40 {
-// BGSTerminal_BodyTextItem_ctor_2: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
-struct Part_140308e40 {
-    uint64_t unk00;  // 00
-
-    void TESCondition_ctor();
-};
-
-struct Object_140308e40 {
-    uint64_t unk00;  // 00
-    Part_140308e40 part;  // 08
-
-    void BGSLocalizedString_ctor();
-    Object_140308e40* BGSTerminal_BodyTextItem_ctor_2();
-};
-
-Object_140308e40* Object_140308e40::BGSTerminal_BodyTextItem_ctor_2()
-{
-    BGSLocalizedString_ctor();
-    part.TESCondition_ctor();
-    return this;
-}
-}   // namespace f4m_140308e40
-
-// @f4 0x140308e50
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::~BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140308e60 {
-void TESCondition_dtor(uint64_t);
-void BSFixedStringCS_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-void BSTArrayBase_dtor(uint64_t);
-void BSTArrayHeapAllocator_dtor(uint64_t);
-
-void BSTArray_dtor(int64_t *argument1)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  
-  value1 = *argument1;
-  if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        TESCondition_dtor((uint64_t)(value1 + 8));
-        BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_140308e60
-
 // @f4 0x140308ec0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::~BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_140308ed0 {
@@ -1699,156 +1302,6 @@ Outer_FUN_140308ed0::~Outer_FUN_140308ed0() throw()
 }
 }   // namespace f4m_140308ed0
 
-// @f4 0x140308f80
-// ConcreteFormFactory<BGSTerminal,55>::~ConcreteFormFactory<BGSTerminal,55>   tesform.h:207
-namespace f4m_140308f90 {
-class TESForm;
-class BGSTerminal;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
-
-// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
-void IFormFactory_dtor(IFormFactory* factory);
-
-// The factory of the forms of type FormType, which are T objects.  src: RTTI
-template <class T, int FormType>
-class ConcreteFormFactory : public IFormFactory {
-public:
-    ConcreteFormFactory(const char* name);
-    virtual ~ConcreteFormFactory();
-    virtual TESForm* Create();
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory()
-{
-    IFormFactory_UnregisterFormFactory(55);
-    IFormFactory_dtor(this);
-}
-}   // namespace f4m_140308f90
-
-// @f4 0x140308fe0
-// BGSTerminal::BodyTextItem::~BodyTextItem
-namespace f4m_140308ff0 {
-struct FixedString140308ff0 {
-    const char* data;
-};
-// BSFixedString destructor.
-void BSFixedStringCS_dtor(FixedString140308ff0* string);
-// Destructor of the member at +8.
-void TESCondition_dtor(void* member);
-
-// A named entry: the name, then its data.
-struct NamedEntry140308ff0 {
-    FixedString140308ff0 name;  // 00
-    char data[8];               // 08
-
-    void BGSTerminal_BodyTextItem_dtor();
-};
-
-// Destructor: destroy the data, then the name.
-void NamedEntry140308ff0::BGSTerminal_BodyTextItem_dtor()
-{
-    TESCondition_dtor(data);
-    BSFixedStringCS_dtor(&name);
-}
-}   // namespace f4m_140308ff0
-
-// @f4 0x140309100
-// ConcreteFormFactory<BGSTerminal,55>::`scalar deleting destructor'
-#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
-namespace f4m_140309110 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
-extern void IFormFactory_dtor(void* factory);
-
-class BGSTerminal;
-#ifndef CONCRETE_FORM_FACTORY_DECLARED
-#define CONCRETE_FORM_FACTORY_DECLARED
-template<class Form, int FormType>
-class ConcreteFormFactory {
-public:
-    virtual ~ConcreteFormFactory()
-    {
-        IFormFactory_UnregisterFormFactory(FormType);
-        IFormFactory_dtor(this);
-    }
-};
-#endif
-
-ConcreteFormFactory<BGSTerminal, 55>* ConcreteFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSTerminal, 55>* object, unsigned int flags)
-{
-    object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140309110
-#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
-
-// @f4 0x140309170
-// ConcreteObjectFormFactory<BGSTerminal,55,116,3>::`scalar deleting destructor'
-#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
-namespace f4m_140309180 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
-extern void IFormFactory_dtor(void* factory);
-
-class BGSTerminal;
-#ifndef CONCRETE_FORM_FACTORY_DECLARED
-#define CONCRETE_FORM_FACTORY_DECLARED
-template<class Form, int FormType>
-class ConcreteFormFactory {
-public:
-    virtual ~ConcreteFormFactory()
-    {
-        IFormFactory_UnregisterFormFactory(FormType);
-        IFormFactory_dtor(this);
-    }
-};
-#endif
-
-ConcreteFormFactory<BGSTerminal, 55>* ConcreteObjectFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSTerminal, 55>* object, unsigned int flags)
-{
-    object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140309180
-#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
-
 // @f4 0x1403091e0
 // BGSLocalizedString::`scalar deleting destructor'
 namespace f4m_1403091f0 {
@@ -1903,32 +1356,6 @@ Object* Object::BGSTerminal_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_140309250
 
-// @f4 0x1403092a0
-// BGSTerminal::BodyTextItem::`scalar deleting destructor'
-namespace f4m_1403092b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void TESCondition_dtor(void*, int);
-void BSFixedStringCS_dtor(void*);
-
-void* BGSTerminal_BodyTextItem_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    TESCondition_dtor((char*)apArg1 + 8, apArg2);
-    BSFixedStringCS_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1403092b0
-
 // @f4 0x140309310
 // BGSTerminal::MenuItem::`scalar deleting destructor'
 namespace f4m_140309320 {
@@ -1971,49 +1398,6 @@ Object* BGSTerminal_MenuItem_scalar_deleting_destructor(Object* apThis, unsigned
 	return apThis;
 }
 }   // namespace f4m_140309320
-
-// @f4 0x140309380
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_140309390 {
-struct Elem_140309390 {
-    uint8_t m_o0[8];
-    uint8_t m_o8[8];
-};
-
-struct S1_140309390 {
-    Elem_140309390* m_o0;
-    uint32_t m_o8;
-    uint8_t m_oc[4];
-    uint8_t m_o10;
-};
-
-struct BSTArrayAllocatorFunctor_140309390 {
-    void* m_o0;
-    void* m_o8;
-};
-
-extern void* DAT_142c4a948;
-extern void* DAT_142c496c8;
-extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
-extern void BGSLocalizedString_ctor(void*);
-extern void TESCondition_ctor(void*);
-
-uint32_t BSTArray_Add_3(S1_140309390* a1) {
-    BSTArrayAllocatorFunctor_140309390 functor;
-    functor.m_o0 = &DAT_142c4a948;
-    functor.m_o8 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&a1->m_o10, &functor, a1->m_o8, 0x10);
-    functor.m_o0 = &DAT_142c496c8;
-    if (idx != (uint32_t)-1) {
-        Elem_140309390* e = &a1->m_o0[idx];
-        if (e) {
-            BGSLocalizedString_ctor(e);
-            TESCondition_ctor(e->m_o8);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_140309390
 
 // @f4 0x140309410
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::Add   bstarray.inl:616
@@ -2078,77 +1462,6 @@ uint32_t AddRecord(RecordArray* self)
 }
 }   // namespace f4m_140309420
 
-// @f4 0x1403094b0
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1403094c0 {
-struct BGSTerminal_BodyTextItem;  // BGSTerminal::BodyTextItem
-
-// BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>
-struct BGSTerminal_BodyTextItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminal_BodyTextItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSTerminal::BodyTextItem) */);
-}
-}   // namespace f4m_1403094c0
-
-// @f4 0x1403094f0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140309500 {
-struct BGSTerminal_MenuItem;  // BGSTerminal::MenuItem
-
-// BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>
-struct BGSTerminal_MenuItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminal_MenuItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BGSTerminal::MenuItem) */);
-}
-}   // namespace f4m_140309500
-
-// @f4 0x140309530
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140309540 {
-void TESCondition_dtor(uint64_t);
-void BSFixedStringCS_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-
-void BSTArray_Clear(int64_t *argument1,char argument2)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  
-  value1 = *argument1;
-  if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        TESCondition_dtor((uint64_t)(value1 + 8));
-        BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    }
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  return;
-}
-}   // namespace f4m_140309540
-
 // @f4 0x1403095b0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1403095c0 {
@@ -2184,49 +1497,6 @@ void BSTArray_Clear_2(int64_t *argument1,char argument2)
   return;
 }
 }   // namespace f4m_1403095c0
-
-// @f4 0x140309650
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140309660 {
-class BGSLocalizedString {
-    const char* data;
-};
-struct TESConditionItem;
-class TESCondition {
-    TESConditionItem* head;
-};
-extern void BGSLocalizedString_ctor(BGSLocalizedString* text) throw();
-extern void TESCondition_ctor(TESCondition* conditions) throw();
-
-class BGSTerminal {
-public:
-    class BodyTextItem {
-        BGSLocalizedString itemText;
-        TESCondition conditions;
-
-    public:
-        BodyTextItem() {
-            BGSLocalizedString_ctor(&itemText);
-            TESCondition_ctor(&conditions);
-        }
-    };
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140309660
-void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BGSTerminal::BodyTextItem Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++item)
-        new (item) Item;
-}
-}   // namespace f4m_140309660
 
 // @f4 0x1403096a0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
@@ -2283,55 +1553,6 @@ void BSTArray_ConstructDefaultItems(SlotTable* self, uint32_t first, uint32_t co
 }
 }   // namespace f4m_1403096b0
 
-// @f4 0x140309720
-// ConcreteFormFactory<BGSTerminal,55>::Create   tesform.h:210
-namespace f4m_140309730 {
-class MemoryManager;
-class BGSTerminal;
-enum class ENUM_FORM_ID : int;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern BGSTerminal* BGSTerminal_ctor(void* storage);
-
-template <class Form, ENUM_FORM_ID FormID>
-class ConcreteFormFactory;
-
-template <>
-class ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)> {
-public:
-    virtual ~ConcreteFormFactory();
-    virtual BGSTerminal* DoCreate();
-};
-
-// src: RTTI identifies the factory specialization. The modding community names slot 1 DoCreate.
-BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::DoCreate()
-{
-    const int initialized = 2;
-    if (DAT_1438cce00 != initialized) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-
-    const size_t objectSize = 0x1e0;
-    void* storage = MemoryManager_Allocate(&DAT_1438cc980, objectSize, 0, false);
-    if (storage) {
-        return BGSTerminal_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace f4m_140309730
-
-// @f4 0x140309770
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140309780 {
-struct KeyValuePair_140309780 { void* key; void* value; };
-void TESCondition_dtor(void* value); void BSFixedStringCS_dtor(void* key);
-struct KeyValuePairArray_140309780 { KeyValuePair_140309780* data; void DestroyRange(uint32_t index, uint32_t count); };
-void KeyValuePairArray_140309780::DestroyRange(uint32_t index, uint32_t count) { KeyValuePair_140309780* p = data + index; for (uint32_t i = 0; i < count; i++) { TESCondition_dtor(&p[i].value); BSFixedStringCS_dtor(&p[i].key); } }
-}   // namespace f4m_140309780
-
 // @f4 0x1403097c0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_1403097d0 {
@@ -2367,44 +1588,6 @@ void BSTArray_DestructItems(ElementTable_1403097d0* table, uint32_t index, uint3
 }
 }   // namespace f4m_1403097d0
 
-// @f4 0x140309830
-// ConcreteFormFactory<BGSTerminal,55>::GetFormID   tesform.h:219
-namespace f4m_140309840 {
-class IFormFactory;
-enum class ENUM_FORM_ID;
-
-// src: BGSTerminal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSTerminalFactoryFormID(const IFormFactory*)
-{
-    return static_cast<ENUM_FORM_ID>(0x37);
-}
-}   // namespace f4m_140309840
-
-// @f4 0x140309840
-// ConcreteFormFactory<BGSTerminal,55>::GetFormName   tesform.h:215
-namespace f4m_140309850 {
-class BGSTerminal;
-
-enum class ENUM_FORM_ID : int;
-
-template <class Form, ENUM_FORM_ID FormID>
-class ConcreteFormFactory;
-
-template <>
-class ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)> {
-public:
-    virtual const char* ConcreteFormFactory_GetFormName() const;
-
-private:
-    const char* name;
-};
-
-const char* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::ConcreteFormFactory_GetFormName() const
-{
-    return name;
-}
-}   // namespace f4m_140309850
-
 // @f4 0x140309850
 // BGSTerminal::MenuItem::GetHolotape   bgsterminal.h:149
 namespace f4m_140309860 {
@@ -2426,156 +1609,6 @@ void* FUN_140309860_Object::BGSTerminal_MenuItem_GetHolotape() const
     return NULL;
 }
 }   // namespace f4m_140309860
-
-// @f4 0x140309860
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::GetLast   bstarray.inl:546
-namespace f4m_140309870 {
-struct FUN_140309870_Entry
-{
-    uint8_t data[0x10];
-};
-
-// Reasoned: a BSTArray (data at 0x00, size at 0x10); its last entry.
-struct FUN_140309870_Array
-{
-    FUN_140309870_Entry* BSTArray_GetLast();
-
-    FUN_140309870_Entry* data;     // 0x00
-    uint64_t      capacity; // 0x08
-    uint32_t      size;     // 0x10
-};
-
-FUN_140309870_Entry* FUN_140309870_Array::BSTArray_GetLast()
-{
-    return &data[size - 1];
-}
-}   // namespace f4m_140309870
-
-// @f4 0x140309870
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::GetLast   bstarray.inl:546
-namespace f4m_140309880 {
-struct FUN_140309880_Entry
-{
-    uint8_t data[0x28];
-};
-
-// Reasoned: a BSTArray (data at 0x00, size at 0x10); its last entry.
-struct FUN_140309880_Array
-{
-    FUN_140309880_Entry* BSTArray_GetLast_2();
-
-    FUN_140309880_Entry* data;     // 0x00
-    uint64_t             capacity; // 0x08
-    uint32_t             size;     // 0x10
-};
-
-FUN_140309880_Entry* FUN_140309880_Array::BSTArray_GetLast_2()
-{
-    return &data[size - 1];
-}
-}   // namespace f4m_140309880
-
-// @f4 0x140309890
-// ConcreteObjectFormFactory<BGSTerminal,55,116,3>::GetObjectCategory   tesform.h:235
-namespace f4m_1403098a0 {
-class IFormFactory;
-enum class OBJECT_CATEGORY_TYPE;
-
-// src: BGSTerminal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSTerminalFactoryObjectCategory(const IFormFactory*)
-{
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
-}
-}   // namespace f4m_1403098a0
-
-// @f4 0x1403098a0
-// ConcreteObjectFormFactory<BGSTerminal,55,116,3>::GetObjectName   tesform.h:233
-namespace f4m_1403098b0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* ConcreteObjectFormFactory_GetObjectName(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1403098b0
-
-// @f4 0x1403098b0
-// ConcreteObjectFormFactory<BGSTerminal,55,116,3>::GetObjectType   tesform.h:234
-namespace f4m_1403098c0 {
-class BGSTerminal;
-
-template <class Form, unsigned FormType, unsigned ObjectType, unsigned ObjectCategory>
-class ConcreteObjectFormFactory;
-
-template <>
-class ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3> {
-public:
-    virtual unsigned ConcreteObjectFormFactory_GetObjectType() const;
-};
-
-unsigned ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::ConcreteObjectFormFactory_GetObjectType() const
-{
-    return 116;
-}
-}   // namespace f4m_1403098c0
-
-// @f4 0x1403098c0
-// BGSTerminal::MenuItem::GetSubMenu   bgsterminal.h:137
-namespace f4m_1403098d0 {
-// Reasoned: the object at 0x10 when flag 4 of the byte at 0x22 is set, else NULL.
-struct FUN_1403098d0_Object
-{
-    void* BGSTerminal_MenuItem_GetSubMenu() const;
-
-    uint8_t unk00[0x10];
-    void*   object; // 0x10
-    uint8_t unk18[0xa];
-    uint8_t flags;  // 0x22
-};
-
-void* FUN_1403098d0_Object::BGSTerminal_MenuItem_GetSubMenu() const
-{
-    if (flags & 4)
-        return object;
-    return NULL;
-}
-}   // namespace f4m_1403098d0
-
-// @f4 0x1403098d0
-// BGSTerminal::MenuItem::IsFlagSet   bgsterminal.h:117
-namespace f4m_1403098e0 {
-// Reasoned: tests one bit of the flag byte at 0x22.
-struct FUN_1403098e0_Object
-{
-    bool BGSTerminal_MenuItem_IsFlagSet(uint32_t bit) const;
-
-    uint8_t unk00[0x22];
-    uint8_t flags; // 0x22
-};
-
-bool FUN_1403098e0_Object::BGSTerminal_MenuItem_IsFlagSet(uint32_t bit) const
-{
-    return (flags & (1 << bit)) ? true : false;
-}
-}   // namespace f4m_1403098e0
-
-// @f4 0x1403098f0
-// REFR_LOCK::IsLocked   extradataobjects.h:362
-namespace f4m_140309900 {
-// Object this getter reads; only the flags byte at 0x10 is known.
-struct UnkObj309900 {
-    uint64_t unk00;
-    uint64_t unk08;
-    char unk10;
-};
-
-// Returns bit 0 of the flags byte.
-int REFR_LOCK_IsLocked(UnkObj309900* obj) {
-    return obj->unk10 & 1;
-}
-}   // namespace f4m_140309900
 
 // @f4 0x140309900
 // ActorState::QInteractingState   actorstate.h:145
@@ -2613,154 +1646,6 @@ int32_t FUN_140309920_Object::REFR_LOCK_QLeveled() const
 }
 }   // namespace f4m_140309920
 
-// @f4 0x140309920
-// BGSTerminal::MenuItem::QResultIsHolotape   bgsterminal.h:134
-namespace f4m_140309930 {
-struct Object_140309930
-{
-    uint32_t BGSTerminal_MenuItem_QResultIsHolotape() const;
-
-    uint8_t unk00[0x22];
-    uint8_t unkBits : 5; // 0x22
-    uint8_t flag : 1;    // bit 5
-};
-
-// Returns flag bit 5.
-uint32_t Object_140309930::BGSTerminal_MenuItem_QResultIsHolotape() const
-{
-    return flag;
-}
-}   // namespace f4m_140309930
-
-// @f4 0x140309930
-// BGSTerminal::MenuItem::QResultIsImage   bgsterminal.h:133
-namespace f4m_140309940 {
-struct Object_140309940
-{
-    uint32_t BGSTerminal_MenuItem_QResultIsImage() const;
-
-    uint8_t unk00[0x22];
-    uint8_t unkBits : 4; // 0x22
-    uint8_t flag : 1;    // bit 4
-};
-
-// Returns flag bit 4.
-uint32_t Object_140309940::BGSTerminal_MenuItem_QResultIsImage() const
-{
-    return flag;
-}
-}   // namespace f4m_140309940
-
-// @f4 0x140309940
-// BGSTerminal::MenuItem::QResultIsSubmenu   bgsterminal.h:131
-namespace f4m_140309950 {
-struct Object_140309950
-{
-    uint32_t BGSTerminal_MenuItem_QResultIsSubmenu() const;
-
-    uint8_t unk00[0x22];
-    uint8_t unkBits : 2; // 0x22
-    uint8_t flag : 1;    // bit 2
-};
-
-// Returns flag bit 2.
-uint32_t Object_140309950::BGSTerminal_MenuItem_QResultIsSubmenu() const
-{
-    return flag;
-}
-}   // namespace f4m_140309950
-
-// @f4 0x140309950
-// BGSTerminal::MenuItem::QResultIsText   bgsterminal.h:132
-namespace f4m_140309960 {
-struct Object_140309960
-{
-    uint32_t BGSTerminal_MenuItem_QResultIsText() const;
-
-    uint8_t unk00[0x22];
-    uint8_t unkBits : 3; // 0x22
-    uint8_t flag : 1;    // bit 3
-};
-
-// Returns flag bit 3.
-uint32_t Object_140309960::BGSTerminal_MenuItem_QResultIsText() const
-{
-    return flag;
-}
-}   // namespace f4m_140309960
-
-// @f4 0x140309960
-// BSTArray<BGSTerminal::BodyTextItem,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140309970 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
-}
-}   // namespace f4m_140309970
-
-// @f4 0x1403099a0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_1403099b0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_2(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_2(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
-}
-}   // namespace f4m_1403099b0
-
-// @f4 0x1429c2ad0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429c2ae0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429c2ae0
-
-// @f4 0x1429c2b00
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429c2b10 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429c2b10
-
 // @f4 0x1429c2b10
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_1429c2b20 {
@@ -2778,39 +1663,6 @@ void InitIdentityMatrix_1429c2b20()
 }
 }   // namespace f4m_1429c2b20
 
-// @f4 0x1429c2b60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429c2b70 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429c2b70
-
-// @f4 0x1429c2b70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429c2b80 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429c2b80
-
-// @f4 0x1429c2b80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429c2b90 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429c2b90
-
 // @f4 0x1429c2b90
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429c2ba0 {
@@ -2821,18 +1673,6 @@ void* init_MaxKeyValue_4(void) {
     return atexit_f(&destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_1429c2ba0
-
-// @f4 0x1429c2be0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429c2bf0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429c2bf0
 
 // @f4 0x1429c2bf0
 // `anonymous namespace'::`dynamic initializer for 'TERMregister''   bgsterminal.cpp:78
@@ -2860,18 +1700,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429c2c20
 
-// @f4 0x1429c2ca0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c2cb0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c2cb0
-
 // @f4 0x1429c2cc0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429c2cd0 {
@@ -2883,30 +1711,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429c2cd0
-
-// @f4 0x1429c2ce0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c2cf0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c2cf0
-
-// @f4 0x1429c2d00
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c2d10 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c2d10
 
 // @f4 0x1429c2e40
 // `anonymous namespace'::`dynamic initializer for 'sTreeFactory''   bgsterminal.cpp:56
@@ -2960,66 +1764,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458e31d8 = v;
 }
 }   // namespace f4m_1429c2eb0
-
-// @f4 0x142b637f0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b63800 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b63800() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b63800
-
-// @f4 0x142b63850
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b63860 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b63860
-
-// @f4 0x142b63860
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b63870 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b63870
-
-// @f4 0x142b63870
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b63880 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b63880
 
 // @f4 0x142b63880
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

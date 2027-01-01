@@ -5,38 +5,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141c7fc60
-// NiParticleInfo::NiParticleInfo   niparticleinfo.cpp:24
-namespace f4m_141c7fc70 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
-
-struct Point_145c08da0 {
-    float x;
-    float y;
-    float z;
-};
-
-extern Point_145c08da0 NiPoint3_ZERO;
-
-struct Value_141c7fc70 {
-    Point_145c08da0 point;  // 00
-    int a;                  // 0c
-    int b;                  // 10
-    int c;                  // 14
-    int d;                  // 18
-};
-
-// src: reasoned; fills *result with the global point and four zeros and returns result. Name unknown.
-Value_141c7fc70* NiParticleInfo_ctor(Value_141c7fc70* result)
-{
-    result->point.x = NiPoint3_ZERO.x;
-    result->point.y = NiPoint3_ZERO.y;
-    result->point.z = NiPoint3_ZERO.z;
-    memset(&result->a, 0, 16);
-    return result;
-}
-}   // namespace f4m_141c7fc70
-
 // @f4 0x141c7fca0
 // NiParticleInfo::LoadBinary   niparticleinfo.cpp:28
 namespace f4m_141c7fcb0 {

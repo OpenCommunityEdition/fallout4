@@ -1041,17 +1041,6 @@ void TESParameters_SplitParameter(unsigned int auiArg0, Arg1* apArg1, Arg2* apAr
 }
 }   // namespace f4m_14072e040
 
-// @f4 0x14072e050
-// <lambda_9e2c02eea3cc071fa46259eb5919d449>::<lambda_9e2c02eea3cc071fa46259eb5919d449>   bsqueuedresourcecollection.h:216
-namespace f4m_14072e060 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14072e060
-
 // @f4 0x14072e060
 // <lambda_9e2c02eea3cc071fa46259eb5919d449>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14072e070 {
@@ -1072,27 +1061,6 @@ bool lambda_9e2c02ee_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_14072e070
-
-// @f4 0x14072e0e0
-// <lambda_4b05d4aa8f4a56cd6795081f77c10bd1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14072e0f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4b05d4aa_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14072e0f0
 
 // @f4 0x14072e160
 // <lambda_e6eae850b8c02d24db9f14135ccf39f4>::operator()   bsqueuedresourcecollection.h:216
@@ -1157,67 +1125,6 @@ bool lambda_f28db584(void* const& item)
 }
 }   // namespace f4m_14072e220
 
-// @f4 0x14072e240
-// <lambda_62537c59a9a8c92cc353d16545916af2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14072e250 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry14072e250 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager14072e250 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager14072e250* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry14072e250* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_62537c59_op_call(void* context, Entry14072e250** item)
-{
-    EntryManager14072e250* manager = DAT_1458cd0a0;
-    Entry14072e250* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14072e250
-
-// @f4 0x14072e290
-// <lambda_62537c59a9a8c92cc353d16545916af2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14072e2a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_62537c59(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14072e2a0
-
 // @f4 0x14072e310
 // <lambda_ddb6788fe4d3cfba6d8b45a09162b5a7>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14072e320 {
@@ -1273,19 +1180,6 @@ bool lambda_ddb6788f(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14072e370
-
-// @f4 0x142a63a10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a63a20 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a63a20
 
 // @f4 0x142a63a20
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -1450,16 +1344,6 @@ int ScriptShared_init_sUserFlagConditional()
     return atexit_f(ScriptShared_destroy_sUserFlagConditional);
 }
 }   // namespace f4m_142a63b70
-
-// @f4 0x142bbd0a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbd0b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bbd0b0
 
 // @f4 0x142bbd0b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

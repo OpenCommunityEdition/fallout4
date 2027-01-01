@@ -3,11 +3,14 @@
 class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) PathingRequestCover;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "shared/pathfinding/searches/pathingrequestcover.h"

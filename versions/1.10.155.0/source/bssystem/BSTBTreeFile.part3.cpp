@@ -54,60 +54,6 @@ void BSBTreeFile_PageFile_dtor(PageFile* thisPtr)
 }
 }   // namespace f4m_141b59380
 
-// @f4 0x141b59460
-// BSBTreeFile::PageFile::Read   bstbtreefile.cpp:181
-namespace f4m_141b59470 {
-class BSSystemFile
-{
-public:
-	enum ErrorCode
-	{
-		kErrorNone = 0,
-		kErrorInvalidOffset = 6
-	};
-
-	ErrorCode ReadAt(void* apDest, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned __int64& arRead) const
-	{
-		ErrorCode eError = DoReadAt(apDest, auiSize, auiOffset, arRead);
-		uiState = (uiState & 0x80000000) | eError;
-		return eError;
-	}
-
-private:
-	ErrorCode DoReadAt(void* apDest, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned __int64& arRead) const;
-
-	mutable unsigned int uiState; // the last error in the low 31 bits, a flag in bit 31
-	void* hFile;
-};
-
-namespace BSBTreeFile
-{
-	class PageFile
-	{
-	public:
-		BSSystemFile::ErrorCode Read(void* apDest, unsigned __int64 auiPageIndex);
-
-		BSSystemFile File;
-		unsigned int uiOwnerCount;
-		unsigned int uiPhysicalSize;
-		unsigned int uiLogicalSize;
-		unsigned int uiPageSize;
-		unsigned int uiPageShift;
-		bool bValid;
-	};
-
-	// src: PC_PDB_2019 0x141b59470 (BSSystem/BSTBTreeFile.cpp)
-	BSSystemFile::ErrorCode PageFile::Read(void* apDest, unsigned __int64 auiPageIndex)
-	{
-		unsigned __int64 ult = 0;
-		const unsigned __int64 uiOffset = auiPageIndex << uiPageShift;
-		if (uiOffset && uiOffset < uiPhysicalSize)
-			return File.ReadAt(apDest, uiPageSize, uiOffset, ult);
-		return BSSystemFile::kErrorInvalidOffset;
-	}
-}
-}   // namespace f4m_141b59470
-
 // @f4 0x141b594c0
 // BSBTreeFile::PageFile::Write   bstbtreefile.cpp:198
 namespace f4m_141b594d0 {
@@ -201,21 +147,6 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 }
 }   // namespace f4m_141b594d0
 
-// @f4 0x141b59580
-// BSBTreeFile::PageInfoTable::QRequiredTableSize   bstbtreefile.cpp:226
-namespace f4m_141b59590 {
-// Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
-uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
-{
-    uint32_t wanted = (count * 3) >> 1;
-    uint32_t size = 1;
-    uint32_t steps = 31;
-    while (size < wanted && steps-- != 0)
-        size += size;
-    return size;
-}
-}   // namespace f4m_141b59590
-
 // @f4 0x141b595b0
 // BSBTreeFile::PageInfoTable::PageInfoTable   bstbtreefile.cpp:267
 namespace f4m_141b595c0 {
@@ -246,15 +177,6 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *argument1,uint64_t argument2
   return argument1;
 }
 }   // namespace f4m_141b595c0
-
-// @f4 0x141b59620
-// BSBTreeFile::PageInfoTable::~PageInfoTable   bstbtreefile.cpp:286
-namespace f4m_141b59630 {
-// Does nothing (an empty override or callback).
-void BSBTreeFile_PageInfoTable_dtor()
-{
-}
-}   // namespace f4m_141b59630
 
 // @f4 0x141b59630
 // BSBTreeFile::PageInfoTable::AcquireInfo   bstbtreefile.cpp:402
@@ -674,51 +596,6 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
 }
 }   // namespace f4m_141b599b0
 
-// @f4 0x141b59bb0
-// BSBTreeFile::PageInfoTable::AllocatePage   bstbtreefile.cpp:366
-namespace f4m_141b59bc0 {
-struct CacheNode
-{
-    CacheNode* next;
-    CacheNode* previous;
-    uint32_t flags;
-    uint32_t key;
-
-    uint32_t GetKey() const
-    {
-        return (flags & 0x80000000u) ? key : 0;
-    }
-};
-
-struct NodeCache
-{
-    CacheNode* freeNodes;
-    CacheNode* leastRecent;
-
-    CacheNode* BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey);
-};
-
-CacheNode* BSBTreeFile_PageInfoTable_PopLRU(NodeCache* cache);
-
-CacheNode* NodeCache::BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey)
-{
-    CacheNode* node = freeNodes;
-    if (node)
-    {
-        freeNodes = node->next;
-        node->next = 0;
-        previousKey = 0;
-    }
-    else
-    {
-        node = BSBTreeFile_PageInfoTable_PopLRU(this);
-        if (node)
-            previousKey = node->GetKey();
-    }
-    return node;
-}
-}   // namespace f4m_141b59bc0
-
 // @f4 0x141b59c20
 // BSBTreeFile::PageInfoTable::PopLRU   bstbtreefile.cpp:348
 namespace f4m_141b59c30 {
@@ -831,45 +708,6 @@ void BSBTreeFile_PageInfoTable_RemoveFromTable(HashSlotTable* self, HashKey* key
     } while (!removed);
 }
 }   // namespace f4m_141b59d30
-
-// @f4 0x141b59d80
-// BSBTreeFile::MemoryPager::MemoryPager   bstbtreefile.cpp:686
-namespace f4m_141b59d90 {
-// A small record whose first field is a 32-bit value.
-struct Record
-{
-    unsigned int value;
-};
-
-// src: reasoned name (assigns the value and returns the record).
-Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned int value)
-{
-    self->value = value;
-    return self;
-}
-}   // namespace f4m_141b59d90
-
-// @f4 0x141b59d90
-// BSBTreeFile::MemoryPager::~MemoryPager   bstbtreefile.cpp:688
-namespace f4m_141b59da0 {
-// Does nothing (an empty override or callback).
-void BSBTreeFile_MemoryPager_dtor()
-{
-}
-}   // namespace f4m_141b59da0
-
-// @f4 0x141b59da0
-// BSBTreeFile::MemoryPager::AcquireRoot   bstbtreefile.cpp:690
-namespace f4m_141b59db0 {
-void* BSBTreeFile_MemoryPager_AllocatePage(void* a, void* b, void* c, int* done);
-
-// src: reasoned; sets *done, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
-void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* b, void* c, int* done)
-{
-    *done = 1;
-    return BSBTreeFile_MemoryPager_AllocatePage(a, b, c, done);
-}
-}   // namespace f4m_141b59db0
 
 // @f4 0x141b59dc0
 // BSBTreeFile::MemoryPager::AllocatePage   bstbtreefile.cpp:695

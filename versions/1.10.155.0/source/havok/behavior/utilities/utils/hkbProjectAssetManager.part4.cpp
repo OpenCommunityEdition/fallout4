@@ -1543,84 +1543,6 @@ int hkMath_max2(int apArg1, int apArg2)
 }
 }   // namespace f4m_141993230
 
-// @f4 0x141993230
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::LoadCast<hkbProjectAssetManager::AnimationBindingSetInfo *>   hkpointermap.h:97
-namespace f4m_141993240 {
-// src: PC_PDB_2019 0x141993240  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbProjectAssetManager::AnimationBindingSetInfo*>(hkbProjectAssetManager::AnimationBindingSetInfo* t)
-struct hkPointerMap_LoadCast
-{
-    hkPointerMap_LoadCast();
-};
-
-hkPointerMap_LoadCast::hkPointerMap_LoadCast()
-{
-}
-}   // namespace f4m_141993240
-
-// @f4 0x141993240
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::LoadCast<hkbAnimationBindingSet const *>   hkpointermap.h:97
-namespace f4m_141993250 {
-// src: PC_PDB_2019 0x141993250  static hkbAnimationBindingSet const* hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::LoadCast<hkbAnimationBindingSet const*>(unsigned __int64 s)
-struct hkPointerMap_LoadCast_2
-{
-    hkPointerMap_LoadCast_2();
-};
-
-hkPointerMap_LoadCast_2::hkPointerMap_LoadCast_2()
-{
-}
-}   // namespace f4m_141993250
-
-// @f4 0x141993250
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::StoreCast<hkbProjectAssetManager::AnimationBindingSetInfo *>   hkpointermap.h:91
-namespace f4m_141993260 {
-// src: PC_PDB_2019 0x141993260  hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>::hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>()
-struct hkPointerMap_StoreCast
-{
-    hkPointerMap_StoreCast();
-};
-
-hkPointerMap_StoreCast::hkPointerMap_StoreCast()
-{
-}
-}   // namespace f4m_141993260
-
-// @f4 0x141993260
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::StoreCast<hkbAnimationBindingSet const *>   hkpointermap.h:91
-namespace f4m_141993270 {
-// src: PC_PDB_2019 0x141993270  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbAnimationBindingSet const*>(hkbAnimationBindingSet const* t)
-struct hkPointerMap_StoreCast_2
-{
-    hkPointerMap_StoreCast_2();
-};
-
-hkPointerMap_StoreCast_2::hkPointerMap_StoreCast_2()
-{
-}
-}   // namespace f4m_141993270
-
-// @f4 0x141993280
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBi   hkpointermap.h:112
-namespace f4m_141993290 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-};
-
-
-Object* hkPointerMap_ctor(Object* apArg1)
-{
-    apArg1->mc = 0xffffffff;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141993290
-
 // @f4 0x141993360
 // hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>::hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>
 namespace f4m_141993370 {
@@ -1758,20 +1680,6 @@ hkStorageStringMapProjectData::hkStorageStringMapProjectData()
 {
 }
 }   // namespace f4m_1419933d0
-
-// @f4 0x1419934a0
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::~hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationB   hkpointermap.h:123
-namespace f4m_1419934b0 {
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkPointerMap_dtor(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_1419934b0
 
 // @f4 0x141993650
 // hkbProjectAssetManager::AnimationBindingSetInfo::~AnimationBindingSetInfo
@@ -1982,37 +1890,6 @@ void* hkbProjectAssetManager_ProjectDependencies_op_new()
 }
 }   // namespace f4m_141993850
 
-// @f4 0x141993870
-// hkbCharacter::operator new   hkbcharacter.h:44
-namespace f4m_141993880 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkbCharacter_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_141993880
-
 // @f4 0x1419938d0
 // hkbProjectAssetManager::AnimationBindingSetInfo::operator delete   hkbprojectassetmanager.h:225
 namespace f4m_1419938e0 {
@@ -2183,45 +2060,6 @@ void hkbProjectAssetManager_ProjectDependencies_op_delete(void* p, uint64_t __fo
 }
 }   // namespace f4m_141993960
 
-// @f4 0x141993990
-// hkbProjectAssetManager::operator delete   hkbprojectassetmanager.h:40
-namespace f4m_1419939a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbProjectAssetManager_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_1419939a0
-
 // @f4 0x141993b60
 // hkbProjectAssetManager::AnimationBindingSetInfo::`scalar deleting destructor'
 namespace f4m_141993b70 {
@@ -2362,15 +2200,3 @@ hkObj* target_141993c90(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141993c90
-
-// @f4 0x141994560
-// hkPointerMap<hkbAnimationBindingSet const *,hkbProjectAssetManager::AnimationBindingSetInfo *,hkContainerHeapAllocator>::remove   hkpointermap.h:209
-namespace f4m_141994570 {
-void hkMapBase_remove(void*, void*);
-
-void* hkPointerMap_remove(void* apArg1, void* apArg2)
-{
-    hkMapBase_remove(apArg1, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141994570

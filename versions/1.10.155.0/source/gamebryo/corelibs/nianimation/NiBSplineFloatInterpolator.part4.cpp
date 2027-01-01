@@ -100,30 +100,6 @@ void LoadBinary(NiBSplineFloatInterpolatorView* object, PairStream& stream)
 }
 }   // namespace f4m_141c38680
 
-// @f4 0x141c386e0
-// NiBSplineFloatInterpolator::LinkObject   nibsplinefloatinterpolator.cpp:167
-namespace f4m_141c386f0 {
-void NiBSplineInterpolator_LinkObject();
-
-void NiBSplineFloatInterpolator_LinkObject(void)
-{
-    NiBSplineInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c386f0
-
-// @f4 0x141c386f0
-// NiBSplineFloatInterpolator::RegisterStreamables   nibsplinefloatinterpolator.cpp:172
-namespace f4m_141c38700 {
-unsigned char NiBSplineInterpolator_RegisterStreamables();
-
-bool NiBSplineFloatInterpolator_RegisterStreamables()
-{
-    unsigned char result = NiBSplineInterpolator_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c38700
-
 // @f4 0x141c38710
 // NiBSplineFloatInterpolator::SaveBinary   nibsplinefloatinterpolator.cpp:181
 namespace f4m_141c38720 {
@@ -284,69 +260,6 @@ NiObject* NiBSplineFloatInterpolator::CreateObject()
 }
 }   // namespace f4m_141c387e0
 
-// @f4 0x141c38890
-// NiBSplineFloatInterpolator::NiBSplineFloatInterpolator   nibsplinefloatinterpolator.cpp:27
-namespace f4m_141c388a0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned int u30;
-	unsigned int u34;
-};
-
-extern void* DAT_142e21558[];
-void NiBSplineInterpolator_ctor(Object*, unsigned __int64, unsigned __int64);
-
-Object* NiBSplineFloatInterpolator_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3)
-{
-	NiBSplineInterpolator_ctor(apThis, auiArg1, auiArg3);
-	apThis->u30 = 0;
-	apThis->pVtable = DAT_142e21558;
-	apThis->u34 = (unsigned int)auiArg2;
-	return apThis;
-}
-}   // namespace f4m_141c388a0
-
-// @f4 0x141c388d0
-// NiBSplineFloatInterpolator::NiBSplineFloatInterpolator   nibsplinefloatinterpolator.cpp:34
-namespace f4m_141c388e0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	float f30;
-	unsigned int u34;
-};
-
-extern void* DAT_142e21558[];
-void NiBSplineInterpolator_ctor(Object*, unsigned int, unsigned int);
-
-Object* NiBSplineFloatInterpolator_ctor_2(Object* apThis, float afArg1)
-{
-	NiBSplineInterpolator_ctor(apThis, 0, 0);
-	apThis->u34 = 0xffff;
-	apThis->f30 = afArg1;
-	apThis->pVtable = DAT_142e21558;
-	return apThis;
-}
-}   // namespace f4m_141c388e0
-
-// @f4 0x141c389c0
-// NiBSplineFloatInterpolator::IsFloatValueSupported   nibsplinefloatinterpolator.cpp:38
-namespace f4m_141c389d0 {
-class NiBSplineCompFloatInterpolator;
-
-bool NiBSplineFloatInterpolator_IsFloatValueSupported(const NiBSplineCompFloatInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c389d0
-
 // @f4 0x141c389d0
 // NiBSplineFloatInterpolator::SetPoseValue   nibsplinefloatinterpolator.cpp:105
 namespace f4m_141c389e0 {
@@ -379,35 +292,6 @@ void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolato
     }
 }
 }   // namespace f4m_141c389e0
-
-// @f4 0x141c38a10
-// NiBSplineFloatInterpolator::GetChannelCount   nibsplinefloatinterpolator.cpp:43
-namespace f4m_141c38a20 {
-class NiBSplineCompFloatInterpolator;
-
-unsigned int NiBSplineFloatInterpolator_GetChannelCount(const NiBSplineCompFloatInterpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c38a20
-
-// @f4 0x141c38a20
-// NiBSplineFloatInterpolator::GetDimension   nibsplinefloatinterpolator.cpp:88
-namespace f4m_141c38a30 {
-class NiBSplineCompFloatInterpolator
-{
-public:
-    int NiBSplineFloatInterpolator_GetDimension(unsigned short value);
-};
-
-// Whether the supplied 16-bit value is zero.
-int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsigned short value)
-{
-    unsigned short a = 0;
-    unsigned short b = 0;
-    return (a == b) && (b == value);
-}
-}   // namespace f4m_141c38a30
 
 // @f4 0x141c38a40
 // NiBSplineFloatInterpolator::GetDegree   nibsplinefloatinterpolator.cpp:97
@@ -501,95 +385,6 @@ bool NiBSplineFloatInterpolator_GetChannelPosed(Object* object, uint16_t index)
     return false;
 }
 }   // namespace f4m_141c38a70
-
-// @f4 0x141c38aa0
-// NiBSplineFloatInterpolator::GetControlHandle   nibsplinefloatinterpolator.cpp:114
-namespace f4m_141c38ab0 {
-// The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplineFloatInterpolator); Handle as nif.xml (NifTools) names it
-class NiBSplineFloatInterpolator
-{
-public:
-    virtual ~NiBSplineFloatInterpolator();
-    uint32_t NiBSplineFloatInterpolator_GetControlHandle(uint16_t channel) const;
-
-    unsigned char unknown008[0x2C];
-    uint32_t handle;    // 034
-};
-
-uint32_t NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_GetControlHandle(uint16_t channel) const
-{
-    if (channel != 0)
-        return 0xFFFF;
-    return handle;
-}
-}   // namespace f4m_141c38ab0
-
-// @f4 0x141c38ac0
-// NiBSplineFloatInterpolator::SetControlHandle   nibsplinefloatinterpolator.cpp:126
-namespace f4m_141c38ad0 {
-// Sets the data handle of a channel; only channel 0 has one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplineFloatInterpolator); Handle as nif.xml (NifTools) names it
-class NiBSplineFloatInterpolator
-{
-public:
-    virtual ~NiBSplineFloatInterpolator();
-    void NiBSplineFloatInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel);
-
-    unsigned char unknown008[0x2C];
-    uint32_t handle;    // 034
-};
-
-void NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel)
-{
-    if (channel == 0)
-        handle = newHandle;
-}
-}   // namespace f4m_141c38ad0
-
-// @f4 0x141c38ae0
-// CreateNS_NiBSplineFloatInterpolator::Create   nibsplinefloatinterpolator.cpp:156
-namespace f4m_141c38af0 {
-void NiBSplineFloatInterpolator_CreateObject();
-
-void CreateNS_NiBSplineFloatInterpolator_Create(void)
-{
-    NiBSplineFloatInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c38af0
-
-// @f4 0x141c38af0
-// NiBSplineFloatInterpolator::`scalar deleting destructor'
-namespace f4m_141c38b00 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBSplineInterpolator_dtor(void*, int);
-
-void* NiBSplineFloatInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBSplineInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c38b00
 
 // @f4 0x142af16f0
 // `dynamic initializer for 'NiBSplineFloatInterpolator::ms_RTTI''   nibsplinefloatinterpolator.cpp:20

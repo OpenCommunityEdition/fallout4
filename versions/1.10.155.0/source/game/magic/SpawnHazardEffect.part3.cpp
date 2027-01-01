@@ -10,53 +10,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x140d57530
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d57540 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d57540
-
-// @f4 0x140d57580
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d57590 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140d57590 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140d57590 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140d57590* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140d57590* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140d57590** item)
-{
-    EntryManager140d57590* manager = DAT_1458cd0a0;
-    Entry140d57590* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140d57590
-
 // @f4 0x140d575e0
 // <lambda_fbdc0466addcaa6442a8fce1d1c04ef6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d575f0 {
@@ -224,34 +177,6 @@ bool lambda_12215d00_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140d578a0
-
-// @f4 0x140d578e0
-// <lambda_12215d0005be1258c5fe439edcbe5a7f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d578f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_12215d00(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d578f0
 
 // @f4 0x140d57940
 // SpawnHazardEffect::SpawnHazardEffect   spawnhazardeffect.cpp:56
@@ -861,31 +786,6 @@ void SpawnHazardEffect_Start(Object* apThis)
 	ActiveEffect_Dispel(apThis, 1);
 }
 }   // namespace f4m_140d57e30
-
-// @f4 0x142aa3c00
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142aa3c10 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142aa3c10
-
-// @f4 0x142aa3c20
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142aa3c30 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142aa3c30
 
 // @f4 0x142aa3c40
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

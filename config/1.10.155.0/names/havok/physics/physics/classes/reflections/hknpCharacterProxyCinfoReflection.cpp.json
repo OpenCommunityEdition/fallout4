@@ -24,8 +24,5 @@
 "?hknpCharacterProxyCinfo_ctor@f4m_1419c81d0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpCharacterProxyCinfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hknpCharacterProxyCinfoClass@f4m_142ae5da0@@YAXXZ": "`dynamic initializer for 'hknpCharacterProxyCinfoClass''",
 "?init_hknpCharacterProxyCinfoTypeInfo@f4m_142ae5e10@@YAXXZ": "`dynamic initializer for 'hknpCharacterProxyCinfoTypeInfo''"
-},
-"3": {
-"?hknpCharacterProxyCinfo_op_new@f4m_1419c81e0@@YAPEAX_KPEAX@Z": "??2hknpCharacterProxyCinfo@@SAPEAX_KPEAX@Z"
 }
 }

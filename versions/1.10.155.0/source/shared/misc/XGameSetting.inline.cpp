@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Setting;
 
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"

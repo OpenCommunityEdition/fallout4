@@ -7,60 +7,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140a36c10
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a36c20 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140a36c20
-
-// @f4 0x140a36c60
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a36c70 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140a36c70 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140a36c70 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140a36c70* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140a36c70* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140a36c70** item)
-{
-    EntryManager140a36c70* manager = DAT_1458cd0a0;
-    Entry140a36c70* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140a36c70
-
 // @f4 0x140a36cb0
 // HUDFloatingQuestMarkers::HUDFloatingQuestMarkers   hudfloatingquestmarkers.cpp:77
 namespace f4m_140a36cc0 {

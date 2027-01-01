@@ -123,25 +123,6 @@ size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
 }
 }   // namespace f4m_141b3e0e0
 
-// @f4 0x141b3e1e0
-// NiPath::ConvertToAbsolute   nipath.cpp:175
-namespace f4m_141b3e1f0 {
-// Fills the buffer with the caller's request.  src: reasoned name
-extern "C" bool NiPath_GetCurrentWorkingDirectory(char* aBuffer, unsigned int aSize);
-
-// Feeds the buffer back through the parser.  src: reasoned name
-extern "C" int NiPath_ConvertToAbsolute(void* aArg1, void* aArg2, const char* aBuffer);
-
-// Parses the request through a stack buffer.  src: reasoned name
-int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
-{
-    char buffer[0x104];
-    if (!NiPath_GetCurrentWorkingDirectory(buffer, 0x104))
-        return 0;
-    return NiPath_ConvertToAbsolute(aArg1, aArg2, buffer);
-}
-}   // namespace f4m_141b3e1f0
-
 // @f4 0x141b3e240
 // NiPath::ConvertToAbsolute   nipath.cpp:184
 namespace f4m_141b3e250 {
@@ -281,41 +262,6 @@ void RemoveDotDots(char* pcPath)
 
 } // namespace NiPath
 }   // namespace f4m_141b3e3b0
-
-// @f4 0x141b3e520
-// NiPath::Standardize   nipath.cpp:332
-namespace f4m_141b3e530 {
-// Always false (a trivial override).
-bool NiPath_Standardize()
-{
-    return false;
-}
-}   // namespace f4m_141b3e530
-
-// @f4 0x141b3e530
-// NiPath::ReplaceInvalidFilenameCharacters   nipath.cpp:356
-namespace f4m_141b3e540 {
-// Replaces every character that is not allowed in a file name with replacement.
-void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
-    size_t length = strlen(name);
-    char* p = name;
-    for (size_t i = 0; i < length; ++i, ++p) {
-        switch (*p) {
-        case '"':
-        case '*':
-        case '/':
-        case ':':
-        case '<':
-        case '>':
-        case '?':
-        case '\\':
-        case '|':
-            *p = replacement;
-            break;
-        }
-    }
-}
-}   // namespace f4m_141b3e540
 
 // @f4 0x141b3e600
 // NiPath::StripAbsoluteBase   nipath.h:75

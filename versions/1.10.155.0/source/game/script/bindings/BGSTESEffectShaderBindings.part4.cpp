@@ -7,43 +7,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
-// @f4 0x1413e8f90
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1413e8fa0 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
-{
-    ptr->first = first;
-    ptr->second = second;
-    return ptr;
-}
-}   // namespace f4m_1413e8fa0
-
-// @f4 0x1413e8fb0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1413e8fc0 {
-void BSTSmartPointerPrivate_IfHelperDummy();
-
-typedef void (*BoolType)();
-
-static inline BoolType ToBool(void* const* handle)
-{
-    return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
-}
-
-bool lambda_3763db3e_op_call(void*** self, void** other)
-{
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
-    }
-    return *self[1] == 0;
-}
-}   // namespace f4m_1413e8fc0
-
 // @f4 0x1413e9160
 // GameScript::`anonymous namespace'::mem_EffectShader_Stop   bgsteseffectshaderbindings.cpp:58
 namespace f4m_1413e9170 {

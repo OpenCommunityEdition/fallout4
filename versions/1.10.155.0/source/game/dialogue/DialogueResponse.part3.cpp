@@ -8,53 +8,6 @@
 #include <float.h>
 #include <new>
 
-// @f4 0x140ca1af0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ca1b00 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ca1b00
-
-// @f4 0x140ca1b40
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ca1b50 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140ca1b50 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140ca1b50 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140ca1b50* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140ca1b50* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140ca1b50** item)
-{
-    EntryManager140ca1b50* manager = DAT_1458cd0a0;
-    Entry140ca1b50* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140ca1b50
-
 // @f4 0x140ca1b90
 // DialogueResponse::DialogueResponse   dialogueresponse.cpp:29
 namespace f4m_140ca1ba0 {
@@ -307,51 +260,6 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140ca1fc0
 
-// @f4 0x140ca2180
-// <lambda_d57affb0431daebe906b32526aafe507>::operator()   bgsbasealias.h:166
-namespace f4m_140ca2190 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_d57affb0_op_call: notify the optional object, then report success.
-int lambda_d57affb0_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140ca2190
-
-// @f4 0x140ca21b0
-// <lambda_d57affb0431daebe906b32526aafe507>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140ca21c0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_d57affb0(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140ca21c0
-
 // @f4 0x140ca21f0
 // <lambda_d4c65ae5af24c77a6b7a52e9f7cc3d00>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140ca2200 {
@@ -515,19 +423,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a9a8c0
 
-// @f4 0x142a9a8c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9a8d0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9a8d0
-
 // @f4 0x142a9a8d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a9a8e0 {
@@ -676,16 +571,6 @@ void DestroyNiPtrArray_142bd7210() {
     }
 }
 }   // namespace f4m_142bd7210
-
-// @f4 0x142bd7260
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd7270 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd7270
 
 // @f4 0x142bd7270
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

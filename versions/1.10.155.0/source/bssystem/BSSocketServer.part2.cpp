@@ -71,76 +71,6 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t a1)
 }
 }   // namespace f4m_1429718d0
 
-// @f4 0x1429719c0
-// BSSocketServer::DoDisconnect   bssocketserver.cpp:30
-namespace f4m_1429719d0 {
-struct Connection_1429719d0 {
-    char pad00[0x10];
-    SOCKET socket;  // 10
-};
-
-// Shuts down both directions of the connection's socket.
-void BSSocketServer_DoDisconnect(Connection_1429719d0* connection)
-{
-    shutdown(connection->socket, SD_BOTH);
-}
-}   // namespace f4m_1429719d0
-
-// @f4 0x1429719e0
-// BSSocketServer::DoClose   bssocketserver.cpp:45
-namespace f4m_1429719f0 {
-// src: RTTI
-//
-// The table at 0x1430a2e88 is preceded by an object locator that reaches the type
-// descriptor for class BSSocketServer, and this function is the entry three slots
-// into that table.  The class and the slot are the evidence for a virtual member;
-// the slots before it and the rest of the class are not modelled, because nothing
-// here says what they are.
-//
-// The function hands the socket it holds to the socket-closing routine and marks
-// the handle unused afterwards.  The handle is pointer sized: the read of it and
-// the write of the unused marker are both the width of a pointer.  Only the two
-// fields needed to place and hold it are declared.
-extern "C" __declspec(dllimport) int closesocket(unsigned __int64 socket);
-
-class BSSocketServer
-{
-public:
-    virtual void CloseSocket();
-
-protected:
-    void*            unknown08;        // not reached here; places the handle below
-    unsigned __int64 socket;           // closed and then marked unused
-};
-
-void BSSocketServer::CloseSocket()
-{
-    closesocket(this->socket);
-    this->socket = ~static_cast<unsigned __int64>(0);
-}
-}   // namespace f4m_1429719f0
-
-// @f4 0x142971a10
-// BSSocketServer::Create   bssocketserver.cpp:62
-namespace f4m_142971a20 {
-extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
-
-// Reasoned: creates the IPv6 TCP socket (0x10).
-struct FUN_142971a20_Connection
-{
-    void BSSocketServer_Create();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t sock; // 0x10
-};
-
-void FUN_142971a20_Connection::BSSocketServer_Create()
-{
-    sock = socket(23, 1, 6);
-}
-}   // namespace f4m_142971a20
-
 // @f4 0x142971a50
 // BSSocketServer::Bind   bssocketserver.cpp:96
 namespace f4m_142971a60 {
@@ -194,24 +124,3 @@ void Listener::BSSocketServer_Bind(int port)
     FreeAddrInfoW(result);
 }
 }   // namespace f4m_142971a60
-
-// @f4 0x142971b20
-// BSSocketServer::Accept   bssocketserver.cpp:153
-namespace f4m_142971b30 {
-extern "C" __declspec(dllimport) uint64_t __stdcall accept(uint64_t s, void* addr, int* addrlen);
-
-// Reasoned: accepts a connection on the listening socket (0x10) into 0x08.
-struct FUN_142971b30_Server
-{
-    void BSSocketServer_Accept();
-
-    uint64_t unk00;
-    uint64_t client; // 0x08
-    uint64_t listen; // 0x10
-};
-
-void FUN_142971b30_Server::BSSocketServer_Accept()
-{
-    client = accept(listen, NULL, NULL);
-}
-}   // namespace f4m_142971b30

@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSMessage;
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
 
 template <class Function, Function pFunction>

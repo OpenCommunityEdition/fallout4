@@ -32,7 +32,6 @@
 "?getDataChunks@hkaQuantizedAnimation@f4m_141facf80@@UEBAXIMPEAUDataChunk@hkaAnimation@2@H@Z": "?getDataChunks@hkaQuantizedAnimation@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z",
 "?getMaxDecompressionTempBytes@hkaQuantizedAnimation@f4m_141fad010@@UEBAHXZ": "?getMaxDecompressionTempBytes@hkaQuantizedAnimation@@UEBAHXZ",
 "?getMaxSizeOfCombinedDataChunks@hkaQuantizedAnimation@f4m_141facfe0@@UEBAHXZ": "?getMaxSizeOfCombinedDataChunks@hkaQuantizedAnimation@@UEBAHXZ",
-"?hkArray_ctor@f4m_141fadaf0@@YAPEAU?$hkArray@UhkQsTransformf@f4m_141fadaf0@@UhkContainerTempAllocator@2@@1@PEAU21@H@Z": "??0?$hkArray@VhkQsTransformf@@UhkContainerTempAllocator@@@@QEAA@H@Z",
 "?hkaQuantizedAnimation_getNumDataChunks@f4m_141facf70@@YAHXZ": "?getNumDataChunks@hkaQuantizedAnimation@@UEBAHIM@Z",
 "?hkaQuantizedAnimation_getNumOriginalFrames@f4m_141fac410@@YAHPEAUObject@1@@Z": "?getNumOriginalFrames@hkaQuantizedAnimation@@UEBAHXZ",
 "?hkaQuantizedAnimation_getSkeleton@f4m_141fad820@@YA_KPEBURecord_141fad820@1@@Z": "?getSkeleton@hkaQuantizedAnimation@@UEBAPEBVhkaSkeleton@@XZ",

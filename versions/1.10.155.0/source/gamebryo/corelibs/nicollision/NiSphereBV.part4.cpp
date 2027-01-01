@@ -108,20 +108,6 @@ void NiSphereBV_LoadBinary(void* param, void* param2) {
 }
 }   // namespace f4m_141bf0850
 
-// @f4 0x141bf0880
-// NiSphereBV::SaveBinary   nispherebv.cpp:428
-namespace f4m_141bf0890 {
-extern "C" {
-    void NiBoundingVolume_SaveBinary(void* param);
-    void NiSphere_SaveBinary(void* param1, void* param2);
-}
-
-void NiSphereBV_SaveBinary(void* param, void* param2) {
-    NiBoundingVolume_SaveBinary(param);
-    NiSphere_SaveBinary((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141bf0890
-
 // @f4 0x141bf08c0
 // NiSphereBV::NiSphereBV   nispherebv.cpp:39
 namespace f4m_141bf08d0 {

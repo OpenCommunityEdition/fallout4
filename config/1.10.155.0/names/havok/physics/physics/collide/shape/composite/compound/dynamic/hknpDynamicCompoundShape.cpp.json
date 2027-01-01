@@ -25,7 +25,6 @@
 "?grow@?$hkFreeListArray@UhknpShapeInstance@f4m_14165c6d0@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165c6d0@@@@$07U12@@f4m_14165c6d0@@QEAAXH@Z": "?grow@?$hkFreeListArray@UhknpShapeInstance@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@$07U1@@@QEAAXH@Z"
 },
 "4": {
-"??4hknpShapeInstance@f4m_14165cdd0@@QEAAAEAU01@AEBU01@@Z": "??4hknpShapeInstance@@QEAAAEAU0@AEBU0@@Z",
 "?DAT_142dbfbb8@f4m_14165c610@@3DB": "??_7hknpDynamicCompoundShape@@6B@",
 "?DAT_142dbfbb8@f4m_14165c640@@3PAEA": "??_7hknpDynamicCompoundShape@@6B@",
 "?DAT_143828480@f4m_14165c8e0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
@@ -46,7 +45,6 @@
 "?hknpDynamicCompoundShape_ctor@f4m_14165c610@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0hknpDynamicCompoundShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpDynamicCompoundShape_dtor@f4m_14165c640@@YAXPEAUObject@1@@Z": "??1hknpDynamicCompoundShape@@UEAA@XZ",
 "?hknpDynamicCompoundShape_getClassType@f4m_14165c6c0@@YAPEAXXZ": "?getClassType@hknpDynamicCompoundShape@@UEBAPEBVhkClass@@XZ",
-"?isFull@?$hkFreeListArray@UhknpShapeInstance@f4m_14165d010@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165d010@@@2@$07U12@@f4m_14165d010@@QEBAIXZ": "?isFull@?$hkFreeListArray@UhknpShapeInstance@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@$07U1@@@QEBAIXZ",
 "?release@?$hkFreeListArray@UhknpShapeInstance@f4m_14165d020@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165d020@@@2@$07U12@@f4m_14165d020@@QEAAXU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165d020@@@2@@Z": "?release@?$hkFreeListArray@UhknpShapeInstance@@U?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@$07U1@@@QEAAXU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@@Z",
 "?removeInstances@hknpDynamicCompoundShape@f4m_14165c8e0@@QEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165c8e0@@@@H@Z": "?removeInstances@hknpDynamicCompoundShape@@QEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@H@Z",
 "?removeInstancesFromBoundingVolume@hknpDynamicCompoundShape@f4m_14165c8e0@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165c8e0@@@@H@Z": "?removeInstancesFromBoundingVolume@hknpDynamicCompoundShape@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@H@Z",
@@ -57,16 +55,6 @@
 "?updateInstances@hknpDynamicCompoundShape@f4m_14165ca40@@QEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165ca40@@@@HPEBUhknpShapeInstance@2@@Z": "?updateInstances@hknpDynamicCompoundShape@@QEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@HPEBUhknpShapeInstance@@@Z",
 "?updateInstancesInBoundingVolume@hknpDynamicCompoundShape@f4m_14165ca40@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165ca40@@@@H@Z": "?updateInstancesInBoundingVolume@hknpDynamicCompoundShape@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@H@Z",
 "?updateInstancesInBoundingVolume@hknpDynamicCompoundShape@f4m_14165cbd0@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@f4m_14165cbd0@@@2@H@Z": "?updateInstancesInBoundingVolume@hknpDynamicCompoundShape@@IEAAXPEBU?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@H@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkString_memSet": "?memSet@hkString@@YAXPEAXHH@Z",
-"hknpDynamicCompoundShape_dtor": "??1hknpDynamicCompoundShape@@UEAA@XZ"
-},
-"5": {
-"?hkHandle_invalid@f4m_14165d000@@YAPEAUObject@1@PEAU21@@Z": "?invalid@?$hkHandle@F$0HPPP@UhknpShapeInstanceIdDiscriminant@@@@SA?AU1@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_14165cce0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkRefPtr_op_assign@hkRefPtr_14165cd30@f4m_14165cd30@@QEAAXAEBU12@@Z": "??4?$hkRefPtr@$$CBVhknpShape@@@@QEAAXAEBV0@@Z",
-"?hknpDynamicCompoundShape_getType@f4m_14165cff0@@YAHXZ": "?getType@hknpDynamicCompoundShape@@UEBA?AW4Enum@hknpShapeType@@XZ",
-"?hknpDynamicCompoundShape_op_delete@f4m_14165cce0@@YAXPEAUGameObject@1@_K@Z": "??3hknpDynamicCompoundShape@@SAXPEAX_K@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkString_memSet": "?memSet@hkString@@YAXPEAXHH@Z",
 "hknpDynamicCompoundShape_dtor": "??1hknpDynamicCompoundShape@@UEAA@XZ"

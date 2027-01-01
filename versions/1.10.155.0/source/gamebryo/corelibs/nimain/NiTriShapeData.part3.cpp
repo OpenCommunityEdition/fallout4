@@ -91,30 +91,6 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141bd5be0
 
-// @f4 0x141bd5d00
-// NiTriShapeData::LinkObject   nitrishapedata.cpp:234
-namespace f4m_141bd5d10 {
-void NiTriBasedGeomData_LinkObject();
-
-void NiTriShapeData_LinkObject(void)
-{
-    NiTriBasedGeomData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd5d10
-
-// @f4 0x141bd5d10
-// NiTriShapeData::RegisterStreamables   nitrishapedata.cpp:239
-namespace f4m_141bd5d20 {
-void NiTriBasedGeomData_RegisterStreamables();
-
-void NiTriShapeData_RegisterStreamables(void)
-{
-    NiTriBasedGeomData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd5d20
-
 // @f4 0x141bd5d20
 // NiTriShapeData::SaveBinary   nitrishapedata.cpp:244
 namespace f4m_141bd5d30 {
@@ -201,32 +177,6 @@ void NiTriShapeData::SaveBinary(NiStream& kStream)
     kStream.output->Write(&usnormals, 2);
 }
 }   // namespace f4m_141bd5d30
-
-// @f4 0x141bd5df0
-// NiTriShapeData::IsEqual   nitrishapedata.cpp:263
-namespace f4m_141bd5e00 {
-extern "C" int memcmp(const void*, const void*, size_t);
-
-class NiTriShapeData
-{
-public:
-    bool NiTriShapeData_IsEqual(NiTriShapeData* other);
-    bool NiTriBasedGeomData_IsEqual(NiTriShapeData* other);
-
-    char pad00[0x80];
-    uint32_t triangleCount;     // 0x80
-    uint16_t* triangles;        // 0x88
-};
-
-bool NiTriShapeData::NiTriShapeData_IsEqual(NiTriShapeData* other)
-{
-    if (!NiTriBasedGeomData_IsEqual(other))
-        return false;
-    if (triangleCount != other->triangleCount)
-        return false;
-    return memcmp(triangles, other->triangles, triangleCount * 2) == 0;
-}
-}   // namespace f4m_141bd5e00
 
 // @f4 0x141bd5f30
 // NiTriShapeData::NiTriShapeData   nitrishapedata.cpp:34
@@ -723,49 +673,6 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAl
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
 }   // namespace f4m_141bd62e0
 
-// @f4 0x141bd6340
-// NiTriShapeData::NiTriShapeData   nitrishapedata.cpp:126
-namespace f4m_141bd6350 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x78];
-	unsigned int u80;
-	char pad84[0x4];
-	unsigned __int64 u88;
-};
-extern void* DAT_142e1ad28[];
-void NiTriBasedGeomData_ctor(Object* apThis);
-
-Object* NiTriShapeData_ctor(Object* apThis)
-{
-	NiTriBasedGeomData_ctor(apThis);
-	apThis->pVtable = DAT_142e1ad28;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	return apThis;
-}
-}   // namespace f4m_141bd6350
-
-// @f4 0x141bd6380
-// NiTriShapeData::~NiTriShapeData   nitrishapedata.cpp:132
-namespace f4m_141bd6390 {
-extern "C" void* DAT_142e1ad28;
-extern "C" void NiFree_f(void* ptr);
-extern "C" void NiTriBasedGeomData_dtor(void* self);
-
-extern "C" void NiTriShapeData_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142e1ad28;
-    void* ptr = *reinterpret_cast<void**>(p + 0x88);
-    if (ptr != nullptr) {
-        NiFree_f(ptr);
-    }
-    NiTriBasedGeomData_dtor(self);
-}
-}   // namespace f4m_141bd6390
-
 // @f4 0x141bd63e0
 // NiTriShapeData::GetTriangleIndices   nitrishapedata.cpp:169
 namespace f4m_141bd63f0 {
@@ -812,98 +719,6 @@ void NiTriShapeData_Replace(Object* object, uint32_t value, void* pointer)
     object->unknown080 = value * 3;
 }
 }   // namespace f4m_141bd6430
-
-// @f4 0x141bd6490
-// NiTriShapeData::GetStripData   nitrishapedata.cpp:187
-namespace f4m_141bd64a0 {
-// src: RTTI NiTriShapeData, virtual function slot 48
-class NiTriShapeData
-{
-public:
-	void NiTriShapeData_GetStripData(unsigned short& count, void** normals, void** triangles, unsigned int* indexCount);
-
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	void* unk60;
-	void* unk68;
-	unsigned short triangleCount;   // 70
-	unsigned short unk72;
-	unsigned int unk74;
-	void* unk78;
-	void* unk80;
-	void* triangleList;             // 88
-};
-
-void NiTriShapeData::NiTriShapeData_GetStripData(unsigned short& count, void** normals, void** triangles, unsigned int* indexCount)
-{
-	count = triangleCount;
-	*normals = 0;
-	*triangles = triangleList;
-	*indexCount = triangleCount * 3;
-}
-}   // namespace f4m_141bd64a0
-
-// @f4 0x141bd64c0
-// CreateNS_NiTriShapeData::Create   nitrishapedata.cpp:197
-namespace f4m_141bd64d0 {
-void NiTriShapeData_CreateObject();
-
-void CreateNS_NiTriShapeData_Create(void)
-{
-    NiTriShapeData_CreateObject();
-    return;
-}
-}   // namespace f4m_141bd64d0
-
-// @f4 0x141bd64d0
-// NiTriShapeData::`scalar deleting destructor'
-namespace f4m_141bd64e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x80];
-    void* m88; // +0x88
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e1ad28[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_f(void*, int);
-void* NiTriBasedGeomData_dtor(void*);
-
-void* NiTriShapeData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e1ad28;
-    if (apArg1->m88 != 0)
-    {
-        NiFree_f(apArg1->m88, apArg2);
-    }
-    NiTriBasedGeomData_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bd64e0
 
 // @f4 0x142af0160
 // `dynamic initializer for 'NiTriShapeData::ms_RTTI''   nitrishapedata.cpp:22

@@ -5,6 +5,9 @@
 #include <xmemory0>
 #include <xtr1common>
 #include "bscore/bsstring.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #endif
 

@@ -145,30 +145,6 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream)
 }
 }   // namespace f4m_141c78130
 
-// @f4 0x141c78240
-// NiPSysRotationModifier::LinkObject   nipsysrotationmodifier.cpp:196
-namespace f4m_141c78250 {
-void NiPSysModifier_LinkObject();
-
-void NiPSysRotationModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c78250
-
-// @f4 0x141c78250
-// NiPSysRotationModifier::RegisterStreamables   nipsysrotationmodifier.cpp:221
-namespace f4m_141c78260 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysRotationModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c78260
-
 // @f4 0x141c78260
 // NiPSysRotationModifier::SaveBinary   nipsysrotationmodifier.cpp:226
 namespace f4m_141c78270 {
@@ -487,19 +463,6 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 {
 }
 }   // namespace f4m_141c78bd0
-
-// @f4 0x141c78c20
-// CreateNS_NiPSysRotationModifier::Create   nipsysrotationmodifier.cpp:170
-namespace f4m_141c78c30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysRotationModifier_CreateObject();
-
-void CreateNS_NiPSysRotationModifier_Create(void)
-{
-    NiPSysRotationModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c78c30
 
 // @f4 0x141c78c40
 // NiPSysRotationModifier::`scalar deleting destructor'

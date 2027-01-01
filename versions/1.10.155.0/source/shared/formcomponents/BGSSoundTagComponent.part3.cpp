@@ -10,68 +10,6 @@
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
 
-// @f4 0x140055000
-// BGSSoundTagComponent::BGSSoundTagComponent   bgssoundtagcomponent.cpp:25
-namespace f4m_140055000 {
-class BGSSoundTagComponent {
-public:
-    BGSSoundTagComponent();
-    virtual ~BGSSoundTagComponent();
-};
-
-// src: RTTI for BGSSoundTagComponent; initializes its component interface.
-BGSSoundTagComponent::BGSSoundTagComponent()
-{}
-}   // namespace f4m_140055000
-
-// @f4 0x140055020
-// BGSSoundTagComponent::~BGSSoundTagComponent   bgssoundtagcomponent.cpp:31
-namespace f4m_140055020 {
-class BaseFormComponent
-{
-public:
-    BaseFormComponent() {}
-    virtual void unknown000();
-};
-
-class BGSSoundTagComponent
-{
-public:
-    BGSSoundTagComponent() {}
-    virtual void unknown000();
-};
-
-void BGSSoundTagComponent_ClearDataComponent(void* object);
-
-void BGSSoundTagComponent_dtor(BGSSoundTagComponent* object)
-{
-    object->BGSSoundTagComponent::BGSSoundTagComponent();
-    BGSSoundTagComponent_ClearDataComponent(object);
-    ((BaseFormComponent*)object)->BaseFormComponent::BaseFormComponent();
-}
-}   // namespace f4m_140055020
-
-// @f4 0x140055050
-// BGSSoundTagComponent::LookupTag   bgssoundtagcomponent.cpp:133
-namespace f4m_140055050 {
-struct FUN_140055050_Source;
-struct FUN_140055050_Handle;
-struct FUN_140055050_Argument;
-
-FUN_140055050_Handle* BGSSoundTagComponent_GetTagSet(FUN_140055050_Source* source);
-void* BGSSoundTagSet_LookupTag(FUN_140055050_Handle* handle, FUN_140055050_Argument* argument);
-
-// Resolves the source to its handle and forwards the argument to it; null when there is no handle.
-void* BGSSoundTagComponent_LookupTag(FUN_140055050_Source* source, FUN_140055050_Argument* argument)
-{
-    FUN_140055050_Handle* handle = BGSSoundTagComponent_GetTagSet(source);
-    if (handle) {
-        return BGSSoundTagSet_LookupTag(handle, argument);
-    }
-    return 0;
-}
-}   // namespace f4m_140055050
-
 // @f4 0x140055080
 // BGSSoundTagComponent::GetTagSet   bgssoundtagcomponent.cpp:159
 namespace f4m_140055080 {
@@ -337,26 +275,6 @@ void BGSSoundTagComponent::Load(TESFile* apFile)
 }
 }   // namespace f4m_1400552f0
 
-// @f4 0x140055420
-// BGSSoundTagComponent::GetFormComponentType   bgssoundtagcomponent.cpp:38
-namespace f4m_140055420 {
-class BGSSoundTagComponent;
-
-unsigned int BGSSoundTagComponent_GetFormComponentType(const BGSSoundTagComponent*)
-{
-    return 0x43544143u;
-}
-}   // namespace f4m_140055420
-
-// @f4 0x140055430
-// BGSSoundTagComponent::InitializeDataComponent   bgssoundtagcomponent.cpp:44
-namespace f4m_140055430 {
-// Does nothing (an empty override or callback).
-void BGSSoundTagComponent_InitializeDataComponent()
-{
-}
-}   // namespace f4m_140055430
-
 // @f4 0x140055440
 // BGSSoundTagComponent::ClearDataComponent   bgssoundtagcomponent.cpp:49
 namespace f4m_140055440 {
@@ -542,15 +460,6 @@ void BGSSoundTagComponent::InitComponent(TESForm* owner) {
 }
 }   // namespace f4m_140055530
 
-// @f4 0x1400557b0
-// BGSSoundTagComponent::CopyComponent   bgssoundtagcomponent.cpp:93
-namespace f4m_1400557b0 {
-// Does nothing (an empty override or callback).
-void BGSSoundTagComponent_CopyComponent()
-{
-}
-}   // namespace f4m_1400557b0
-
 // @f4 0x1400557c0
 // BGSSoundTagComponent::CopyComponent   bgssoundtagcomponent.cpp:100
 namespace f4m_1400557c0 {
@@ -663,40 +572,6 @@ void BGSSoundTagComponent::CopyComponent(BaseFormComponent *apCopyFC,
   DAT_1458cf0c8.Unlock();
 }
 }   // namespace f4m_1400557c0
-
-// @f4 0x1400564d0
-// BGSSoundTagComponent::`scalar deleting destructor'
-namespace f4m_1400564d0 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142c4c558[];
-    extern char DAT_142c4bf38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void BGSSoundTagComponent_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct BGSSoundTagComponent_scalar_deleting_destructor {
-    void* vptr;
-
-    BGSSoundTagComponent_scalar_deleting_destructor(int flag);
-};
-
-BGSSoundTagComponent_scalar_deleting_destructor::BGSSoundTagComponent_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142c4c558;
-    BGSSoundTagComponent_ClearDataComponent(this);
-    vptr = DAT_142c4bf38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_1400564d0
 
 // @f4 0x1429a2a40
 // `anonymous namespace'::`dynamic initializer for 'ComponentMap''   bgssoundtagcomponent.cpp:18

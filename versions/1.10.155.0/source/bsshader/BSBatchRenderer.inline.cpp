@@ -11,6 +11,8 @@ class __declspec(dllexport) BSLines;
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallindexscattertable.h"
 #include "bsmain/bscombinedtrishape.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/debrisinstancegroup.h"

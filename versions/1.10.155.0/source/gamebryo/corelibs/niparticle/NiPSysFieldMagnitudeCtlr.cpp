@@ -1,0 +1,38 @@
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysfieldmagnitudectlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
+
+NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
+}
+
+NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr() {
+}
+
+namespace CreateNS_NiPSysFieldMagnitudeCtlr {
+
+NiObject * Create() {
+    return NiPSysFieldMagnitudeCtlr::CreateObject();
+}
+
+}  // namespace CreateNS_NiPSysFieldMagnitudeCtlr
+
+void NiPSysFieldMagnitudeCtlr::LoadBinary(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
+}
+
+void NiPSysFieldMagnitudeCtlr::LinkObject(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
+}
+
+bool NiPSysFieldMagnitudeCtlr::RegisterStreamables(NiStream &kStream) {
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
+}
+
+void NiPSysFieldMagnitudeCtlr::SaveBinary(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
+}
+
+bool NiPSysFieldMagnitudeCtlr::IsEqual(NiObject *pkObject) {
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
+}

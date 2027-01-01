@@ -6,6 +6,8 @@ class __declspec(dllexport) BSEffectShaderMaterial;
 class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSMultiIndexTriShape;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/shaders/bseffectshadermaterial.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"

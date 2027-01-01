@@ -12,39 +12,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141b46f40
-// BSSystemFile::BSSystemFile   bssystemfile.cpp:63
-namespace f4m_141b46f50 {
-struct Packed_141b46f50
-{
-    uint32_t flags;         // 0x00
-
-    Packed_141b46f50* BSSystemFile_ctor(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo);
-};
-
-uint32_t BSSystemFile_DoOpen(Packed_141b46f50* self, void* a, uint32_t b, uint32_t c, void* d);
-
-Packed_141b46f50* Packed_141b46f50::BSSystemFile_ctor(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo)
-{
-    flags = ((hi << 1) | lo) << 30;
-    uint32_t value = BSSystemFile_DoOpen(this, a, b, c, d);
-    flags = (flags & 0x80000000) | value;
-    return this;
-}
-}   // namespace f4m_141b46f50
-
-// @f4 0x141b46f90
-// BSSystemFile::~BSSystemFile   bssystemfile.cpp:71
-namespace f4m_141b46fa0 {
-void BSSystemFile_DoClose();
-
-void BSSystemFile_dtor(void)
-{
-    BSSystemFile_DoClose();
-    return;
-}
-}   // namespace f4m_141b46fa0
-
 // @f4 0x141b46fa0
 // BSSystemFile::SetErrorCallback   bssystemfile.cpp:97
 namespace f4m_141b46fb0 {
@@ -84,76 +51,6 @@ bool Dispatch(void* self, uint32_t first, uint32_t second)
     return handled;
 }
 }   // namespace f4m_141b46fc0
-
-// @f4 0x141b47020
-// BSSystemFile::DoTruncate   bssystemfile.cpp:78
-namespace f4m_141b47030 {
-// Moves the file pointer.  src: traced callee (SetFilePointerEx wrapper)
-extern "C" int32_t BSSystemFile_DoSeek(void* pFile, int64_t iDistance,
-                                 uint32_t uMethod, int64_t* pNewPosition);
-
-// Truncates the file at the current position.  src: traced callee
-extern "C" int32_t BSSystemFile_DoSetEndOfFile(void* pFile);
-
-// Seeks the given distance back from the end and truncates there.
-// src: reasoned name
-//
-// Keeping the result in a local makes cl reuse eax across the second call:
-// `test eax, eax; jne done; ... call BSSystemFile_DoSetEndOfFile; done: ret`.  The unused
-// out-parameter lives in the second parameter's home slot.
-int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
-{
-    int64_t iNewPosition;
-
-    int32_t iResult = BSSystemFile_DoSeek(self, -iDistance, 2, &iNewPosition);
-    if (iResult == 0)
-        iResult = BSSystemFile_DoSetEndOfFile(self);
-
-    return iResult;
-}
-}   // namespace f4m_141b47030
-
-// @f4 0x141b47060
-// BSSystemFile::Invalidate   bssystemfile.cpp:119
-namespace f4m_141b47070 {
-struct Object
-{
-	unsigned int u0;
-};
-void BSSystemFile_InvalidateFile(Object* apThis);
-
-void BSSystemFile_Invalidate(Object* apThis)
-{
-	apThis->u0 = 1;
-	BSSystemFile_InvalidateFile(apThis);
-}
-}   // namespace f4m_141b47070
-
-// @f4 0x141b47080
-// BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor   bssystemfile.cpp:20
-namespace f4m_141b47090 {
-// The destructor of BSSystemFileAsyncFunctor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class BSSystemFileAsyncFunctor {
-public:
-    virtual ~BSSystemFileAsyncFunctor();
-};
-
-BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor()
-{
-}
-}   // namespace f4m_141b47090
-
-// @f4 0x141b470a0
-// BSSystemFileAsyncFunctor::operator()   bssystemfile.cpp:25
-namespace f4m_141b470b0 {
-class BSSystemFileAsyncFunctor;
-
-void BSSystemFileAsyncFunctor_op_call(BSSystemFileAsyncFunctor*)
-{
-}
-}   // namespace f4m_141b470b0
 
 // @f4 0x141b472e0
 // BSSystemFileAsyncFunctor::`scalar deleting destructor'

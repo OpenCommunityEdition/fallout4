@@ -12,6 +12,8 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"

@@ -73,17 +73,6 @@ bool AnimationGraph_ProcessEvent(void* context, Request* request)
 }
 }   // namespace f4m_140f8c3b0
 
-// @f4 0x140f8c3d0
-// <lambda_eccae57689c0447da3286cc9693fbbea>::<lambda_eccae57689c0447da3286cc9693fbbea>   bsqueuedresourcecollection.h:216
-namespace f4m_140f8c3e0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_eccae576_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140f8c3e0
-
 // @f4 0x140f8c3e0
 // <lambda_eccae57689c0447da3286cc9693fbbea>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f8c3f0 {
@@ -215,24 +204,6 @@ bool lambda_714fcfa6(void* entry)
 }
 }   // namespace f4m_140f8c5f0
 
-// @f4 0x142ab3710
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ab3720 {
-// Global instance whose address is handed to atexit_f.  src: referenced
-// directly by this thunk in the executable at 0x142be7d80.
-extern unsigned char destroy_MaxKeyValue;
-
-// Consumes the global instance passed in rcx.  src: call target of this thunk.
-void atexit_f(unsigned char* instance);
-
-// Forwards the global instance to atexit_f without building a stack frame.
-// Name unknown; this is the address-only placeholder.
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ab3720
-
 // @f4 0x142ab3720
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142ab3730 {
@@ -256,16 +227,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_142ab3740
-
-// @f4 0x142be7d70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be7d80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be7d80
 
 // @f4 0x142be7d80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

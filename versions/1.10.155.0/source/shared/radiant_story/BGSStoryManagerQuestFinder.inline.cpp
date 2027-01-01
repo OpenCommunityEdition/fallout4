@@ -12,9 +12,13 @@ class __declspec(dllexport) TESQuest;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/radiant_story/bgsstorymanagernodebase.h"
 #include "shared/radiant_story/bgsstorymanagerquestnode.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 
 template <class Function, Function pFunction>

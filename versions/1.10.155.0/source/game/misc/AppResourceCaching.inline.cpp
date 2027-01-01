@@ -9,11 +9,15 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 #include "bscore/bstset.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresource.h"
 #include "bsresource/bsresourceasyncstream.h"
+#include "bsresource/bsresourcecachedrive.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourceloosefiles.h"
 #include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/fileio/tesdatahandler.h"
@@ -38,6 +42,9 @@ template BSTSet<BSResource::ID, ::BSTScatterTableDefaultHashPolicy>::BSTSet();
 template BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::BSTSetBase();
 template BSTSetKeyValuePolicy<BSResource::ID, BSResource::ID>::BSTSetKeyValuePolicy(BSResource::ID const &, BSResource::ID const &);
 template BSTSmallArray<BSTTuple<BSFixedString, BSResource::LooseFileLocation *>, 4>::BSTSmallArray();
+template BSTSmartPointer<BSResource::ICacheDriveOp, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSResource::CacheDrive::Op *);
+template BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTArray<BSTTuple<BSFixedString, BSResource::LooseFileLocation *>, BSTSmallArrayHeapAllocator<64>>::~BSTArray();
 template BSTEventSink<BSResource::ArchiveRegisteredEvent>::~BSTEventSink();
 template BSTEventSink<TESDataHandlerPostBuildFileListEvent>::~BSTEventSink();
@@ -52,8 +59,14 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource:
 template BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::~BSTSetBase();
 template BSTSetKeyValuePolicy<BSResource::ID, BSResource::ID>::~BSTSetKeyValuePolicy();
 template BSTSmartPointer<BSResource::AsyncStream, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSResource::ICacheDriveOp, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTTuple<BSFixedString, BSResource::LooseFileLocation *>::~BSTTuple();
+template BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSResource::CacheDrive::Task *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(BSResource::ID const &);
+template BSResource::CacheDrive::Op * BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Op>::Acquire(BSResource::CacheDrive::Op *);
+template BSResource::CacheDrive::Task * BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Task>::Acquire(BSResource::CacheDrive::Task *);
 template bool BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElement(BSResource::ID const &);
 template BSTScatterTableEntry<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
@@ -85,6 +98,9 @@ template BSResource::ID const & BSTSetKeyValuePolicy<BSResource::ID, BSResource:
 template void BSTEventSource<TESDataHandlerPostBuildFileListEvent>::RegisterSink(BSTEventSink<TESDataHandlerPostBuildFileListEvent> *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<BSResource::AsyncStream>::Release(BSResource::AsyncStream *);
+template void BSTSmartPointerIntrusiveRefCount<BSResource::ICacheDriveOp>::Release(BSResource::ICacheDriveOp *);
+template void BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Op>::Release(BSResource::CacheDrive::Op *);
+template void BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Task>::Release(BSResource::CacheDrive::Task *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(BSResource::ID const &, BSResource::ID const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::SetTableCounters(unsigned int);

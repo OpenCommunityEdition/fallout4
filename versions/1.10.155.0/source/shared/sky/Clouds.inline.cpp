@@ -5,9 +5,12 @@ class __declspec(dllexport) BSSkyShaderProperty;
 class __declspec(dllexport) TESWeather;
 class __declspec(dllexport) BSShaderProperty;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
-#include "gamebryo/corelibs/nimain/ninode.h"
 #include "shared/sky/clouds.h"
 #include "shared/tesforms/world/tesweather.h"
 

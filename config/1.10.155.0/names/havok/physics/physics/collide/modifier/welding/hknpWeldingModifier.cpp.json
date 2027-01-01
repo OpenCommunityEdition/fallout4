@@ -39,19 +39,5 @@
 "?postMeshCollideCallback@hknpTriangleWeldingModifier@f4m_14177ff80@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUWeldingInfo@hknpWeldingModifier@2@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@PEIAUhknpManifold@2@H@Z": "?postMeshCollideCallback@hknpTriangleWeldingModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUWeldingInfo@hknpWeldingModifier@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEIAUhknpManifold@@H@Z",
 "?setupMotionWeldConfigBodyA@f4m_141781ab0@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@f4m_141781ab0@@@1@AEAUMotionWeldConfig@hkcdWeldingUtil@1@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"5": {
-"?hkMemoryRouter_s_memoryRouter@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"6": {
-"??1?$hkLocalBuffer@VManifoldData@hknpWeldingUtil@f4m_141782090@@@f4m_141782090@@QEAA@XZ": "??1?$hkLocalBuffer@UManifoldData@hknpWeldingUtil@@@@QEAA@XZ",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_141782000@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?hkDeallocateStack_f@f4m_141781f80@@YAXPEAUhkbGeneratorOutput_141781f80@1@H@Z": "??$hkDeallocateStack@UManifoldData@hknpWeldingUtil@@@@YAXPEAUManifoldData@hknpWeldingUtil@@H@Z",
-"?hkLifoAllocator_slowBlockFree@f4m_141781f80@@YAXPEAUhkLifoAllocator_141781f80@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?hkLocalBuffer_ctor@f4m_141782000@@YAPEAXPEAVLocalBuffer@1@HPEBD@Z": "??0?$hkLocalBuffer@UManifoldData@hknpWeldingUtil@@@@QEAA@HPEBD@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141781f80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141782000@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141782090@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?slowBlockFree@hkLifoAllocator@f4m_141782090@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z"
 }
 }

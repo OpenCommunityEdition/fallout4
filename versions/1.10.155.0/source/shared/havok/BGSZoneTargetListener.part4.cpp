@@ -562,27 +562,6 @@ void BGSZoneTargetListener_RemoveTargetFromZone(List_1406300a0* list, Node_14063
 }
 }   // namespace f4m_1406300a0
 
-// @f4 0x140630130
-// <lambda_b291a72a8cb0b0ec2c9bab2d511c3897>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140630140 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b291a72a_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140630140
-
 // @f4 0x1406301b0
 // <lambda_d04ac3a22a2084ba824c269a5185b013>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1406301c0 {
@@ -599,72 +578,6 @@ bool lambda_d04ac3a2_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1406301c0
-
-// @f4 0x140630240
-// <lambda_8aece887216a0991f96ab9cf40842af6>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140630250 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_8aece887_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140630250
-
-// @f4 0x140630290
-// <lambda_8aece887216a0991f96ab9cf40842af6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406302a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8aece887(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406302a0
 
 // @f4 0x140630310
 // <lambda_fa282fbf57fe17c2c677043b0dc3a18d>::operator()   bsqueuedresourcecollection.h:251
@@ -774,80 +687,6 @@ TrapTargetEntry::TrapTargetEntry(REFRHandle ahRef, hknpBodyId aBodyId) throw()
 }
 }   // namespace f4m_1406303b0
 
-// @f4 0x140630440
-// TargetEntry::operator new   bgszonetargetlistener.h:51
-namespace f4m_140630450 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* TargetEntry_op_new(size_t bytes)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    return MemoryManager_Allocate(&DAT_1438cc980, bytes, 16, true);
-}
-}   // namespace f4m_140630450
-
-// @f4 0x140630490
-// TargetEntry::operator delete   bgszonetargetlistener.h:51
-namespace f4m_1406304a0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void TargetEntry_op_delete(void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, true);
-}
-}   // namespace f4m_1406304a0
-
-// @f4 0x1406304e0
-// bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::`scalar deleting destructor'
-namespace f4m_1406304f0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cbe2a0;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* bhkTTNode_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cbe2a0;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1406304f0
-
 // @f4 0x140630530
 // BGSZoneTargetListener::`scalar deleting destructor'
 namespace f4m_140630540 {
@@ -901,37 +740,6 @@ BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_delet
     return this;
 }
 }   // namespace f4m_140630540
-
-// @f4 0x1406305d0
-// TargetEntry::`scalar deleting destructor'
-namespace f4m_1406305e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142cbe2a0[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* TargetEntry_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142cbe2a0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406305e0
 
 // @f4 0x140630620
 // TrapTargetEntry::`scalar deleting destructor'
@@ -1196,23 +1004,6 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(REFRHandle ahZone, hknpBodyId 
 }
 }   // namespace f4m_1406307c0
 
-// @f4 0x140630840
-// TargetEntry::DataSetupFinished   bgszonetargetlistener.h:107
-namespace f4m_140630850 {
-// src: RTTI .?AVTargetEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class TargetEntry {
-public:
-    virtual void TargetEntry_Run();  // vtable slot 1
-    virtual void TargetEntry_DataSetupFinished();  // vtable slot 2
-};
-
-// Does nothing in this class.
-void TargetEntry::TargetEntry_DataSetupFinished()
-{
-}
-}   // namespace f4m_140630850
-
 // @f4 0x140630850
 // bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::GetEntry   bhkttnode.h:148
 namespace f4m_140630860 {
@@ -1365,35 +1156,6 @@ void* ZoneEntry_QNextEntry(UnkObject* self) {
 }
 }   // namespace f4m_140630900
 
-// @f4 0x140630900
-// ZoneEntry::QTargetEntryList   bgszonetargetlistener.h:154
-namespace f4m_140630910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* ZoneEntry_QTargetEntryList(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_140630910
-
-// @f4 0x140630910
-// BGSZoneTargetListener::QZoneEntryList   bgszonetargetlistener.h:176
-namespace f4m_140630920 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BGSZoneTargetListener_QZoneEntryList(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_140630920
-
 // @f4 0x140630920
 // bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::RemoveFromList   bhkttnode.h:65
 namespace f4m_140630930 {
@@ -1485,39 +1247,6 @@ void NodeOwner::ZoneEntry_RemoveTarget(const uint32_t& id)
 }
 }   // namespace f4m_140630970
 
-// @f4 0x140630a00
-// TargetEntry::Run   bgszonetargetlistener.h:103
-namespace f4m_140630a10 {
-// src: RTTI .?AVTargetEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class TargetEntry {
-public:
-    virtual void TargetEntry_Run();  // vtable slot 1
-    virtual void TargetEntry_DataSetupFinished();  // vtable slot 2
-};
-
-// Does nothing in this class.
-void TargetEntry::TargetEntry_Run()
-{
-}
-}   // namespace f4m_140630a10
-
-// @f4 0x140630a10
-// ZoneEntry::Run   bgszonetargetlistener.h:160
-namespace f4m_140630a20 {
-// src: RTTI .?AVZoneEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class ZoneEntry {
-public:
-    virtual void ZoneEntry_Run();  // vtable slot 2
-};
-
-// Does nothing in this class.
-void ZoneEntry::ZoneEntry_Run()
-{
-}
-}   // namespace f4m_140630a20
-
 // @f4 0x140630a20
 // bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::SetFlags   bhkttnode.h:51
 namespace f4m_140630a30 {
@@ -1600,49 +1329,6 @@ void TargetEntry_SetVelocityAtHit(Record_140630a70* destination, const __m128* s
 }
 }   // namespace f4m_140630a70
 
-// @f4 0x140630a80
-// hkVector4f::setZero4   hkvector4f.inl:885
-namespace f4m_140630a90 {
-void hkVector4f_setZero4(__m128* value)
-{
-    *value = _mm_setzero_ps();
-}
-}   // namespace f4m_140630a90
-
-// @f4 0x1429d8f30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d8f40 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d8f40
-
-// @f4 0x1429d8f40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d8f50 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d8f50
-
-// @f4 0x1429d8f50
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d8f60 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d8f60
-
 // @f4 0x1429d8f60
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_1429d8f70 {
@@ -1687,23 +1373,3 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459db5b8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_1429d8fc0
-
-// @f4 0x142b70090
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b700a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b700a0
-
-// @f4 0x142b700a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b700b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b700b0

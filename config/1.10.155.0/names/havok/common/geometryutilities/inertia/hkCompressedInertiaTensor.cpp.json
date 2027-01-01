@@ -20,7 +20,6 @@
 "?hkPackedVector3_unpack@f4m_14174e890@@YAXPEBXPEAT__m128@@@Z": "?unpack@hkPackedVector3@@QEBAXAEAVhkVector4f@@@Z",
 "?pack@hkCompressedMassProperties@f4m_14174e4a0@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkCompressedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",
 "?pack@hkDiagonalizedMassProperties@f4m_14174e330@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkDiagonalizedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",
-"?storeAsFloat32BitRepresentation@hkIntVector@f4m_14174e880@@QEBAXAEAUhkVector4f@2@@Z": "?storeAsFloat32BitRepresentation@hkIntVector@@QEBAXAEAVhkVector4f@@@Z",
 "?unpack@hkCompressedMassProperties@f4m_14174e640@@QEBAXAEAUhkMassProperties@2@@Z": "?unpack@hkCompressedMassProperties@@QEBAXAEAUhkMassProperties@@@Z",
 "DAT_142c67d70": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
 "DAT_142dc3ea0": "hkVector4fComparison_maskToComparison+0x20",

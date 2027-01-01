@@ -16,66 +16,6 @@ void NiInterpController_CopyMembers(void)
 }
 }   // namespace f4m_141c1b5f0
 
-// @f4 0x141c1b5f0
-// NiInterpController::LoadBinary   niinterpcontroller.cpp:135
-namespace f4m_141c1b600 {
-void NiTimeController_LoadBinary();
-
-void NiInterpController_LoadBinary(void)
-{
-    NiTimeController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c1b600
-
-// @f4 0x141c1b600
-// NiInterpController::LinkObject   niinterpcontroller.cpp:140
-namespace f4m_141c1b610 {
-void NiTimeController_LinkObject();
-
-void NiInterpController_LinkObject(void)
-{
-    NiTimeController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1b610
-
-// @f4 0x141c1b610
-// NiInterpController::RegisterStreamables   niinterpcontroller.cpp:145
-namespace f4m_141c1b620 {
-void NiTimeController_RegisterStreamables();
-
-void NiInterpController_RegisterStreamables(void)
-{
-    NiTimeController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c1b620
-
-// @f4 0x141c1b620
-// NiInterpController::SaveBinary   niinterpcontroller.cpp:150
-namespace f4m_141c1b630 {
-void NiTimeController_SaveBinary();
-
-void NiInterpController_SaveBinary(void)
-{
-    NiTimeController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c1b630
-
-// @f4 0x141c1b630
-// NiInterpController::IsEqual   niinterpcontroller.cpp:155
-namespace f4m_141c1b640 {
-void NiTimeController_IsEqual();
-
-void NiInterpController_IsEqual(void)
-{
-    NiTimeController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c1b640
-
 // @f4 0x141c1b640
 // NiInterpController::ResetTimeExtrema   niinterpcontroller.cpp:41
 namespace f4m_141c1b650 {
@@ -204,23 +144,6 @@ void NiInterpController::NiInterpController_ResetTimeExtrema()
     }
 }
 }   // namespace f4m_141c1b650
-
-// @f4 0x141c1b660
-// NiInterpController::GetCtlrID   niinterpcontroller.cpp:36
-namespace f4m_141c1b670 {
-// NiMultiTargetTransformController is not in the shared headers yet;
-// declare only what virtual slot 57 needs.
-class NiMultiTargetTransformController {
-public:
-    virtual int NiInterpController_GetCtlrID();
-};
-
-// Virtual slot 57: unconditionally reports zero.
-int NiMultiTargetTransformController::NiInterpController_GetCtlrID()
-{
-    return 0;
-}
-}   // namespace f4m_141c1b670
 
 // @f4 0x141c1b670
 // NiInterpController::GuaranteeTimeRange   niinterpcontroller.cpp:54

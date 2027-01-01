@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) NiMatrix3;
 
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -10,6 +11,10 @@ class __declspec(dllexport) NiMatrix3;
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#ifdef BETAVERSION
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#endif
 
 template void BSSwap<NiPointer<BSFaceGenAnimationData>>(NiPointer<BSFaceGenAnimationData> &, NiPointer<BSFaceGenAnimationData> &);
 template void BSSwap<NiPointer<BSGeometry>>(NiPointer<BSGeometry> &, NiPointer<BSGeometry> &);

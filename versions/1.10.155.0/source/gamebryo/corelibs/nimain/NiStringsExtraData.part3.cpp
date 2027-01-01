@@ -180,30 +180,6 @@ struct Data {void* field0;void* field8;void* field10;unsigned int count;void** o
 void Data::NiStringsExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_f(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace f4m_141bd4cf0
 
-// @f4 0x141bd4da0
-// NiStringsExtraData::LinkObject   nistringsextradata.cpp:178
-namespace f4m_141bd4db0 {
-void NiExtraData_LinkObject();
-
-void NiStringsExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd4db0
-
-// @f4 0x141bd4db0
-// NiStringsExtraData::RegisterStreamables   nistringsextradata.cpp:183
-namespace f4m_141bd4dc0 {
-void NiExtraData_RegisterStreamables();
-
-void NiStringsExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd4dc0
-
 // @f4 0x141bd4dc0
 // NiStringsExtraData::SaveBinary   nistringsextradata.cpp:188
 namespace f4m_141bd4dd0 {
@@ -371,35 +347,6 @@ NiStringsExtraData* NiStringsExtraData_CreateObject()
 }
 }   // namespace f4m_141bd4f40
 
-// @f4 0x141bd4ff0
-// NiStringsExtraData::NiStringsExtraData   nistringsextradata.cpp:24
-namespace f4m_141bd5000 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-};
-
-extern void* DAT_142e1aa38[];
-void NiExtraData_ctor();
-void NiStringsExtraData_SetArray(Object*, unsigned int, unsigned __int64);
-
-Object* NiStringsExtraData_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	NiExtraData_ctor();
-	apThis->pVtable = DAT_142e1aa38;
-	apThis->u20 = 0;
-	apThis->u18 = 0;
-	NiStringsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
-	return apThis;
-}
-}   // namespace f4m_141bd5000
-
 // @f4 0x141bd5050
 // NiStringsExtraData::SetArray   nistringsextradata.cpp:32
 namespace f4m_141bd5060 {
@@ -448,39 +395,6 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
     }
 }
 }   // namespace f4m_141bd5060
-
-// @f4 0x141bd5150
-// NiStringsExtraData::SetValue   nistringsextradata.cpp:75
-namespace f4m_141bd5160 {
-void NiFree(void* memory);
-void* NiMalloc_f(size_t size);
-
-struct NameTable {
-    bool NiStringsExtraData_SetValue(uint32_t index, const char* name);
-
-    uint8_t unk00[0x18];
-    uint32_t count;
-    uint32_t unk1c;
-    char** names;
-};
-
-// Replaces the name at index with a copy of name.
-bool NameTable::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
-    if (index < count) {
-        if (names[index]) {
-            NiFree(names[index]);
-            names[index] = 0;
-        }
-        if (name && strlen(name)) {
-            size_t size = strlen(name) + 1;
-            names[index] = static_cast<char*>(NiMalloc_f(size));
-            strcpy_s(names[index], size, name);
-        }
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141bd5160
 
 // @f4 0x141bd5240
 // NiStringsExtraData::NiStringsExtraData   nistringsextradata.inl:18

@@ -1,41 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x140c4b780
-// <lambda_e73b3edf9291fd2d4fe792c9d827cf41>::operator()   bgsbasealias.h:166
-namespace f4m_140c4b790 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_e73b3edf_op_call: notify the optional object, then report success.
-int lambda_e73b3edf_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140c4b790
-
-// @f4 0x140c4b7b0
-// <lambda_e73b3edf9291fd2d4fe792c9d827cf41>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140c4b7c0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_e73b3edf(char* arg0)
-{
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
-    }
-    return 1;
-}
-}   // namespace f4m_140c4b7c0
-
 // @f4 0x140c4b7e0
 // QuestMenuUtils::SetDisplayingMiscObjectives   questmenuutils.cpp:21
 namespace f4m_140c4b7f0 {

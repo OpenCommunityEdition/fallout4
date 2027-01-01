@@ -64,20 +64,6 @@ uint64_t getVtablehclCollidable_f()
 }
 }   // namespace f4m_141dfa310
 
-// @f4 0x141dfa330
-// hclCollidable::hclCollidable   hclcollidable.h:103
-namespace f4m_141dfa340 {
-extern void* DAT_142e45bb8[];
-void hkStringPtr_ctor(void* apThis);
-
-void** hclCollidable_ctor(void** apThis)
-{
-	*apThis = DAT_142e45bb8;
-	hkStringPtr_ctor(apThis + 2);
-	return apThis;
-}
-}   // namespace f4m_141dfa340
-
 // @f4 0x142b0bf50
 // `dynamic initializer for 'hclCollidableClass''   hclcollidablereflection.cpp:67
 namespace f4m_142b0bf60 {

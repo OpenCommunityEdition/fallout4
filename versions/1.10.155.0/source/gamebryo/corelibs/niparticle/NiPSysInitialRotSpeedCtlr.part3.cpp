@@ -53,76 +53,6 @@ NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self,
 }
 }   // namespace f4m_141c746a0
 
-// @f4 0x141c74770
-// NiPSysInitialRotSpeedCtlr::LoadBinary   nipsysinitialrotspeedctlr.cpp:76
-namespace f4m_141c74780 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysInitialRotSpeedCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c74780
-
-// @f4 0x141c74780
-// NiPSysInitialRotSpeedCtlr::LinkObject   nipsysinitialrotspeedctlr.cpp:81
-namespace f4m_141c74790 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysInitialRotSpeedCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c74790
-
-// @f4 0x141c74790
-// NiPSysInitialRotSpeedCtlr::RegisterStreamables   nipsysinitialrotspeedctlr.cpp:86
-namespace f4m_141c747a0 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysInitialRotSpeedCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c747a0
-
-// @f4 0x141c747a0
-// NiPSysInitialRotSpeedCtlr::SaveBinary   nipsysinitialrotspeedctlr.cpp:91
-namespace f4m_141c747b0 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c747b0
-
-// @f4 0x141c747b0
-// NiPSysInitialRotSpeedCtlr::IsEqual   nipsysinitialrotspeedctlr.cpp:96
-namespace f4m_141c747c0 {
-// src: PC_PDB_2019 0x141c747c0
-class NiObject;
-
-class NiPSysInitialRotSpeedCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
-
-// src: reasoned from the inherited equality check
-extern "C" bool NiPSysModifierFloatCtlr_IsEqual(NiPSysInitialRotSpeedCtlr* controller, NiObject* pkObject);
-
-// src: PC_PDB_2019 0x141c747c0
-bool NiPSysInitialRotSpeedCtlr::IsEqual(NiObject* pkObject)
-{
-    return NiPSysModifierFloatCtlr_IsEqual(this, pkObject);
-}
-}   // namespace f4m_141c747c0
-
 // @f4 0x141c747c0
 // NiPSysInitialRotSpeedCtlr::CreateObject   nipsysinitialrotspeedctlr.cpp:73
 namespace f4m_141c747d0 {
@@ -185,44 +115,6 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr_CreateObject()
     return NULL;
 }
 }   // namespace f4m_141c747d0
-
-// @f4 0x141c74870
-// NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr   nipsysinitialrotspeedctlr.cpp:25
-namespace f4m_141c74880 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e2b688[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiPSysInitialRotSpeedCtlr_ctor();
-};
-// Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_2(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedCtlr_ctor()
-{
-    NiPSysModifierFloatCtlr_ctor_2(this);
-    vftable = DAT_142e2b688;
-    return this;
-}
-}   // namespace f4m_141c74880
-
-// @f4 0x141c748a0
-// NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr   nipsysinitialrotspeedctlr.cpp:29
-namespace f4m_141c748b0 {
-struct DispatchObject141c748b0 { const void* dispatch; };
-extern const char DAT_142e2b688[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c748b0* self);
-
-DispatchObject141c748b0* NiPSysInitialRotSpeedCtlr_ctor_2(DispatchObject141c748b0* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e2b688;
-    return self;
-}
-}   // namespace f4m_141c748b0
 
 // @f4 0x141c748d0
 // NiPSysInitialRotSpeedCtlr::InterpTargetIsCorrectType   nipsysinitialrotspeedctlr.cpp:34
@@ -342,42 +234,6 @@ void Object_141c74990::NiPSysInitialRotSpeedCtlr_SetTargetFloatValue(float a_val
     inner->value = a_value;
 }
 }   // namespace f4m_141c74990
-
-// @f4 0x141c74990
-// CreateNS_NiPSysInitialRotSpeedCtlr::Create   nipsysinitialrotspeedctlr.cpp:73
-namespace f4m_141c749a0 {
-void NiPSysInitialRotSpeedCtlr_CreateObject();
-
-void CreateNS_NiPSysInitialRotSpeedCtlr_Create(void)
-{
-    NiPSysInitialRotSpeedCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c749a0
-
-// @f4 0x141c749b0
-// NiPSysInitialRotSpeedCtlr::`scalar deleting destructor'
-namespace f4m_141c749c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysInitialRotSpeedCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c749c0
 
 // @f4 0x142af3930
 // `dynamic initializer for 'NiPSysInitialRotSpeedCtlr::ms_RTTI''   nipsysinitialrotspeedctlr.cpp:20

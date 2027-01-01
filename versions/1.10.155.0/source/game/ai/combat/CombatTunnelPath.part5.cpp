@@ -12,66 +12,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x1409b9490
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409b94a0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409b94a0
-
-// @f4 0x1409b94e0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409b94f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409b94f0
-
 // @f4 0x1409b9570
 // <lambda_0c1d30567efec8c13991f80fe4eb2336>::operator()   combatpathingrequest.h:70
 namespace f4m_1409b9580 {
@@ -1811,38 +1751,6 @@ bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t mask)
 }
 }   // namespace f4m_1409bbc20
 
-// @f4 0x1409bbc30
-// bhkCharacterController::QSupportLayer   bhkcharactercontroller.h:721
-namespace f4m_1409bbc40 {
-// src: reasoned name. An object with a uint32_t field at +0x420.
-struct FieldHolder_u32_420 {
-    char unk00[0x420];
-    uint32_t field;  // 420
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1409bbc40
-
-// @f4 0x1409bbc40
-// bhkCharacterController::QSupportMaterial   bhkcharactercontroller.h:719
-namespace f4m_1409bbc50 {
-// src: reasoned name. An object with a uint32_t field at +0x41c.
-struct FieldHolder_u32_41c {
-    char unk00[0x41c];
-    uint32_t field;  // 41c
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1409bbc50
-
 // @f4 0x1409bbc60
 // CombatPathingRequest::SetFlag   combatpathingrequest.h:89
 namespace f4m_1409bbc70 {
@@ -1936,18 +1844,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a73560
-
-// @f4 0x142a73560
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a73570 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a73570
 
 // @f4 0x142a73570
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -2142,16 +2038,6 @@ void DestroyNiPtrArray_142bc5e70() {
     }
 }
 }   // namespace f4m_142bc5e70
-
-// @f4 0x142bc5ec0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc5ed0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc5ed0
 
 // @f4 0x142bc5ed0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

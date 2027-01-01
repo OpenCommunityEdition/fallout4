@@ -7,11 +7,17 @@ class __declspec(dllexport) DialogueResponse;
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/dialogue/dialogueresponse.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+template void BSSwap<TESObjectREFR *>(TESObjectREFR *&, TESObjectREFR *&);
 template void BSSwap<TESQuest *>(TESQuest *&, TESQuest *&);
 template void BSSwap<TESTopic *>(TESTopic *&, TESTopic *&);
 template void BSSwap<TESTopicInfo *>(TESTopicInfo *&, TESTopicInfo *&);

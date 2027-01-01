@@ -11,147 +11,6 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x140151ae0
-// IFormFactory::~IFormFactory   tesform.cpp:386
-namespace f4m_140151af0 {
-// Object whose vtable is installed here (src: RTTI IFormFactory).
-struct IFormFactory {
-    const void* const* vtable;
-};
-
-// vtable of IFormFactory (src: RTTI .?AVIFormFactory@@)
-extern const void* const DAT_142c4d018[];
-
-// src: RTTI (constructor of IFormFactory with nothing to do but install its vtable)
-void ConstructIFormFactory(IFormFactory* object)
-{
-    object->vtable = DAT_142c4d018;
-}
-}   // namespace f4m_140151af0
-
-// @f4 0x140151b00
-// IFormFactory::GetObjectName   tesform.cpp:449
-namespace f4m_140151b10 {
-// IFormFactory, virtual function slot 4 (RTTI). Not implemented in this
-// build: returns 0.
-class IFormFactory
-{
-public:
-    virtual int IFormFactory_GetObjectName();
-};
-
-int IFormFactory::IFormFactory_GetObjectName()
-{
-    return 0;
-}
-}   // namespace f4m_140151b10
-
-// @f4 0x140151b10
-// IFormFactory::GetObjectType   tesform.cpp:454
-namespace f4m_140151b20 {
-// Number of bytes in this record's serialised form.
-uint32_t IFormFactory_GetObjectType()
-{
-    return 0x7e;
-}
-}   // namespace f4m_140151b20
-
-// @f4 0x140151b20
-// IFormFactory::GetObjectCategory   tesform.cpp:459
-namespace f4m_140151b30 {
-// Returns the constant slot count 9.
-int IFormFactory_GetObjectCategory()
-{
-    return 9;
-}
-}   // namespace f4m_140151b30
-
-// @f4 0x140151b30
-// IFormFactory::GetPropertyBridge   tesform.cpp:464
-namespace f4m_140151b40 {
-// IFormFactory virtual slot 7 (src: RTTI): null stub that returns zero.
-int IFormFactory_GetPropertyBridge()
-{
-    return 0;
-}
-}   // namespace f4m_140151b40
-
-// @f4 0x140151b40
-// IFormFactory::IFactoryVisitor::~IFactoryVisitor   tesform.cpp:387
-namespace f4m_140151b50 {
-// Object whose vtable is installed here (src: RTTI IFormFactory::IFactoryVisitor).
-struct IFormFactory_IFactoryVisitor {
-    const void* const* vtable;
-};
-
-// vtable of IFormFactory::IFactoryVisitor (src: RTTI .?AVIFactoryVisitor@IFormFactory@@)
-extern const void* const DAT_142c59740[];
-
-// src: RTTI (constructor of IFormFactory::IFactoryVisitor with nothing to do but install its vtable)
-void ConstructIFormFactory_IFactoryVisitor(IFormFactory_IFactoryVisitor* object)
-{
-    object->vtable = DAT_142c59740;
-}
-}   // namespace f4m_140151b50
-
-// @f4 0x140151b60
-// IFormFactory::GetFormFactory   tesform.cpp:390
-namespace f4m_140151b70 {
-extern "C" void* memset_f(void* dest, int value, size_t count);
-extern "C" char DAT_1458d36c3;
-extern "C" uint64_t DAT_1458d3bf0[];
-
-extern "C" uint64_t IFormFactory_GetFormFactory(uint8_t index)
-{
-    if (DAT_1458d36c3 == 0) {
-        memset_f(DAT_1458d3bf0, 0, 0x4F8);
-        DAT_1458d36c3 = 1;
-    }
-    if (index < 0x9F) {
-        return DAT_1458d3bf0[index];
-    }
-    return 0;
-}
-}   // namespace f4m_140151b70
-
-// @f4 0x140151bc0
-// IFormFactory::RegisterFormFactory   tesform.cpp:401
-namespace f4m_140151bd0 {
-extern "C" void* memset_f(void* dest, int value, size_t count);
-extern "C" uint8_t DAT_1458d36c3;
-extern "C" uint8_t DAT_1458d3bf0;
-
-extern "C" void IFormFactory_RegisterFormFactory(uint8_t index, void* value)
-{
-    if (DAT_1458d36c3 == 0) {
-        memset_f(&DAT_1458d3bf0, 0, 0x4F8);
-        DAT_1458d36c3 = 1;
-    }
-    if (index < 0x9F) {
-        reinterpret_cast<void**>(&DAT_1458d3bf0)[index] = value;
-    }
-}
-}   // namespace f4m_140151bd0
-
-// @f4 0x140151c20
-// IFormFactory::UnregisterFormFactory   tesform.cpp:410
-namespace f4m_140151c30 {
-extern bool DAT_1458d36c3;              // the table has been cleared once
-extern void* DAT_1458d3bf0[0x9F];       // one entry per form type
-
-// Clears the entry for the form type, clearing the whole table on first use.
-void IFormFactory_UnregisterFormFactory(uint8_t formType)
-{
-    if (!DAT_1458d36c3)
-    {
-        memset(DAT_1458d3bf0, 0, sizeof(DAT_1458d3bf0));
-        DAT_1458d36c3 = true;
-    }
-    if (formType < 0x9F)
-        DAT_1458d3bf0[formType] = 0;
-}
-}   // namespace f4m_140151c30
-
 // @f4 0x140151c80
 // IFormFactory::VisitFormFactories   tesform.cpp:415
 namespace f4m_140151c90 {
@@ -290,24 +149,6 @@ void* ObjectType_FindByType(int32_t type)
 }
 }   // namespace f4m_140151d80
 
-// @f4 0x140151e00
-// RegisterComponentAccessFunction::RegisterComponentAccessFunction   tesform.cpp:280
-namespace f4m_140151e10 {
-extern void* DAT_1458d36f0[]; // a global table indexed by a byte
-
-// Reasoned: registers an entry in the global table; returns the registrar.
-struct FUN_140151e10_Registrar
-{
-    FUN_140151e10_Registrar* RegisterComponentAccessFunction_ctor(uint8_t index, void* entry);
-};
-
-FUN_140151e10_Registrar* FUN_140151e10_Registrar::RegisterComponentAccessFunction_ctor(uint8_t index, void* entry)
-{
-    DAT_1458d36f0[index] = entry;
-    return this;
-}
-}   // namespace f4m_140151e10
-
 // @f4 0x140152020
 // TESForm::~TESForm   tesform.cpp:624
 namespace f4m_140152030 {
@@ -341,148 +182,6 @@ void TESForm_dtor(uint8_t *self)
     return;
 }
 }   // namespace f4m_140152030
-
-// @f4 0x1401520a0
-// TESForm::GetFormTypeName   tesform.cpp:652
-namespace f4m_1401520b0 {
-class DispatchInterface1401520b0_52 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t memset_f(uint64_t, uint32_t, uint32_t);
-
-extern uint8_t DAT_1458d36c3;
-extern unsigned char DAT_1458d3bf0[];
-extern unsigned char DAT_142c52d90[];
-
-uint64_t TESForm_GetFormTypeName(uint8_t arg1)
-{
-    const uint8_t value101 = DAT_1458d36c3;
-    if (!(value101 != 0)) {
-        memset_f(reinterpret_cast<uintptr_t>(DAT_1458d3bf0), 0, 0x4f8);
-        DAT_1458d36c3 = 1;
-    }
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(arg1)) >= 0x9f)) {
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_1458d3bf0) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg1)))) * 8));
-        if (!(value601 == 0)) {
-            const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
-            return reinterpret_cast<DispatchInterface1401520b0_52*>(value601)->Invoke();
-        } else {
-            return reinterpret_cast<uintptr_t>(DAT_142c52d90);
-        }
-    } else {
-        return reinterpret_cast<uintptr_t>(DAT_142c52d90);
-    }
-}
-}   // namespace f4m_1401520b0
-
-// @f4 0x140152120
-// TESForm::InitializeData   tesform.cpp:715
-namespace f4m_140152130 {
-// Does nothing (an empty override or callback).
-void TESForm_InitializeData()
-{
-}
-}   // namespace f4m_140152130
-
-// @f4 0x140152130
-// TESForm::InitializeDataComponent   tesform.cpp:720
-namespace f4m_140152140 {
-// Does nothing (an empty override or callback).
-void TESForm_InitializeDataComponent()
-{
-}
-}   // namespace f4m_140152140
-
-// @f4 0x140152210
-// TESForm::ClearData   tesform.cpp:761
-namespace f4m_140152220 {
-// Does nothing (an empty override or callback).
-void TESForm_ClearData()
-{
-}
-}   // namespace f4m_140152220
-
-// @f4 0x140152220
-// TESForm::ClearDataComponent   tesform.cpp:766
-namespace f4m_140152230 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59(void*);
-};
-
-extern char DAT_142c4bb83[];
-
-void TESForm_ClearDataComponent(Object* apThis)
-{
-	apThis->V59(DAT_142c4bb83);
-}
-}   // namespace f4m_140152230
 
 // @f4 0x140152240
 // TESForm::ClearDataAllComponents   tesform.cpp:772
@@ -626,22 +325,6 @@ void TESForm::ClearDataAllComponents()
     TESFullName_SetSparseFullName(this, &DAT_1458d0690);
 }
 }   // namespace f4m_140152250
-
-// @f4 0x140152360
-// TESForm::GetFormComponentFromForm   tesform.cpp:703
-namespace f4m_140152370 {
-typedef uint32_t (*FUN_140152370_Handler)(void* context, uint32_t value);
-extern FUN_140152370_Handler DAT_1458d36f0[]; // handlers by type
-
-// Reasoned: runs the handler registered for the type, or returns 0.
-uint32_t TESForm_GetFormComponentFromForm(void* context, uint32_t type, uint32_t value)
-{
-    FUN_140152370_Handler handler = DAT_1458d36f0[type];
-    if (handler)
-        return handler(context, value);
-    return 0;
-}
-}   // namespace f4m_140152370
 
 // @f4 0x140152510
 // TESForm::GetDataSizeAdded   tesform.cpp:4420
@@ -823,26 +506,6 @@ void TESForm::TESForm_RemoveChange(uint32_t changeFlags)
 }
 }   // namespace f4m_1401529b0
 
-// @f4 0x1401529d0
-// TESForm::FindInFileFast   tesform.cpp:1864
-namespace f4m_1401529e0 {
-// Always false (a trivial override).
-bool TESForm_FindInFileFast()
-{
-    return false;
-}
-}   // namespace f4m_1401529e0
-
-// @f4 0x1401529e0
-// TESForm::CheckSaveGame   tesform.cpp:1872
-namespace f4m_1401529f0 {
-// Always true (a trivial override).
-bool TESForm_CheckSaveGame()
-{
-    return true;
-}
-}   // namespace f4m_1401529f0
-
 // @f4 0x1401529f0
 // TESForm::SaveGame   tesform.cpp:1879
 namespace f4m_140152a00 {
@@ -993,33 +656,6 @@ void Form::TESForm_LoadGame(LoadBuffer* a_buffer)
 }
 }   // namespace f4m_140152a90
 
-// @f4 0x140152b80
-// TESForm::InitLoadGame   tesform.cpp:1923
-namespace f4m_140152b90 {
-// Does nothing (an empty override or callback).
-void TESForm_InitLoadGame()
-{
-}
-}   // namespace f4m_140152b90
-
-// @f4 0x140152b90
-// TESForm::FinishLoadGame   tesform.cpp:1929
-namespace f4m_140152ba0 {
-// Does nothing (an empty override or callback).
-void TESForm_FinishLoadGame()
-{
-}
-}   // namespace f4m_140152ba0
-
-// @f4 0x140152ba0
-// TESForm::Revert   tesform.cpp:1935
-namespace f4m_140152bb0 {
-// Does nothing (an empty override or callback).
-void TESForm_Revert()
-{
-}
-}   // namespace f4m_140152bb0
-
 // @f4 0x140152bb0
 // TESForm::InitItem   tesform.cpp:2213
 namespace f4m_140152bc0 {
@@ -1095,38 +731,6 @@ void Form::TESForm_InitItem()
 	context.Restore();
 }
 }   // namespace f4m_140152bc0
-
-// @f4 0x140152c50
-// TESForm::GetFormTypeByNumericID   tesform.cpp:815
-namespace f4m_140152c60 {
-// TESForm_GetFormTypeByNumericID: 40 bytes.
-// Looks the id up through TESForm_GetFormByNumericID; on a hit it returns the byte
-// stored at offset 0x1a of the record, and on a miss it defers to
-// TESFile_GetTypeForTransientFormID with the same id. The record type is not in the shared
-// headers yet, so only the fields this function touches are declared.
-
-struct LookupRecord
-{
-    void* f00;
-    void* f08;
-    void* f10;
-    unsigned short f18;
-    unsigned char field1A;
-};
-
-LookupRecord* TESForm_GetFormByNumericID(int id);
-unsigned char TESFile_GetTypeForTransientFormID(int id);
-
-unsigned char TESForm_GetFormTypeByNumericID(int id)
-{
-    LookupRecord* record = TESForm_GetFormByNumericID(id);
-    if (record != nullptr)
-    {
-        return record->field1A;
-    }
-    return TESFile_GetTypeForTransientFormID(id);
-}
-}   // namespace f4m_140152c60
 
 // @f4 0x140152c80
 // TESForm::GetFormByNumericID   tesform.cpp:833
@@ -2031,17 +1635,6 @@ void* TESForm_GetLastSourceFile(PointerArrayHolder* holder)
 }
 }   // namespace f4m_1401536c0
 
-// @f4 0x1401536e0
-// TESForm::GetOwnerMaster   tesform.cpp:2112
-namespace f4m_1401536f0 {
-void TESFileContainer_GetMaster(unsigned __int64, unsigned int);
-
-void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
-{
-	TESFileContainer_GetMaster(auiArg0 + 8, 0);
-}
-}   // namespace f4m_1401536f0
-
 // @f4 0x1401537e0
 // TESForm::GetFormTypeFromFormString   tesform.cpp:4554
 namespace f4m_1401537f0 {
@@ -2297,29 +1890,6 @@ void TESForm::TESForm_RemoveFromDataStructures()
 }
 }   // namespace f4m_140153940
 
-// @f4 0x140153ad0
-// TESForm::SetNeedToChangeProcess   tesform.cpp:1578
-namespace f4m_140153ae0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetNeedToChangeProcess(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x20000u;
-    else
-        form->formFlags &= ~0x20000u;
-}
-}   // namespace f4m_140153ae0
-
 // @f4 0x140153af0
 // TESForm::SetHasSpokenFlag   tesform.cpp:1499
 namespace f4m_140153b00 {
@@ -2484,35 +2054,6 @@ bool TESForm_GetHiResFirstPerson(Record* record)
 }
 }   // namespace f4m_140153bf0
 
-// @f4 0x140153c00
-// TESForm::SetOnLocalMap   tesform.cpp:1646
-namespace f4m_140153c10 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-class AlchemyItem : public TESForm {
-public:
-    void TESForm_SetOnLocalMap(bool enabled);
-};
-
-// src: RTTI for AlchemyItem, virtual slot 38; the enabled state clears the inhibiting record flag.
-void AlchemyItem::TESForm_SetOnLocalMap(bool enabled)
-{
-    if (enabled)
-        formFlags &= ~0x200u;
-    else
-        formFlags |= 0x200u;
-}
-}   // namespace f4m_140153c10
-
 // @f4 0x140153c20
 // TESForm::CanBeOnLocalMap   tesform.cpp:1667
 namespace f4m_140153c30 {
@@ -2636,32 +2177,6 @@ void TESForm_IsCreated(Object* apThis)
 }
 }   // namespace f4m_140153cc0
 
-// @f4 0x140153cd0
-// TESForm::SetNonOccluder   tesform.cpp:1300
-namespace f4m_140153ce0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[4] |= 0x10;
-    } else {
-        fields[4] &= ~0x10;
-    }
-}
-}   // namespace f4m_140153ce0
-
-// @f4 0x140153cf0
-// TESForm::SetMaster   tesform.cpp:1292
-namespace f4m_140153d00 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[4] |= 0x1;
-    } else {
-        fields[4] &= ~0x1;
-    }
-}
-}   // namespace f4m_140153d00
-
 // @f4 0x140153d10
 // TESForm::SetDelete   tesform.cpp:1309
 namespace f4m_140153d20 {
@@ -2714,19 +2229,6 @@ void TESForm::TESForm_SetDelete(bool deleted)
 }
 }   // namespace f4m_140153d20
 
-// @f4 0x140153d60
-// TESForm::SetInitialized   tesform.cpp:1804
-namespace f4m_140153d70 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[4] |= 0x8;
-    } else {
-        fields[4] &= ~0x8;
-    }
-}
-}   // namespace f4m_140153d70
-
 // @f4 0x140153d80
 // TESForm::SetAltered   tesform.cpp:1452
 namespace f4m_140153d90 {
@@ -2760,29 +2262,6 @@ void TESForm::SetAltered(bool altered)
         formFlags &= ~2u;
 }
 }   // namespace f4m_140153d90
-
-// @f4 0x140153dd0
-// TESForm::SetIgnore   tesform.cpp:1354
-namespace f4m_140153de0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetIgnore(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x1000u;
-    else
-        form->formFlags &= ~0x1000u;
-}
-}   // namespace f4m_140153de0
 
 // @f4 0x140153df0
 // TESForm::SetKnownFlag   tesform.cpp:1515
@@ -2856,281 +2335,6 @@ void TESForm_SetUnlockedFlag(Obj* self, bool enable)
 }
 }   // namespace f4m_140153e50
 
-// @f4 0x140153e90
-// TESForm::SetTreatAsPowerFlag   tesform.cpp:1547
-namespace f4m_140153ea0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetTreatAsPowerFlag(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x80u;
-    else
-        form->formFlags &= ~0x80u;
-}
-}   // namespace f4m_140153ea0
-
-// @f4 0x140153eb0
-// TESForm::SetRandomAnim   tesform.cpp:1570
-namespace f4m_140153ec0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetRandomAnim(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x10000u;
-    else
-        form->formFlags &= ~0x10000u;
-}
-}   // namespace f4m_140153ec0
-
-// @f4 0x140153ed0
-// TESForm::SetFireOff   tesform.cpp:1772
-namespace f4m_140153ee0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetFireOff(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x80u;
-    else
-        form->formFlags &= ~0x80u;
-}
-}   // namespace f4m_140153ee0
-
-// @f4 0x140153ef0
-// TESForm::SetTemporary   tesform.cpp:1279
-namespace f4m_140153f00 {
-class TESForm;
-class TESDataHandler;
-
-extern TESDataHandler* pSaveLoadGame;
-
-void TESForm_RemoveFromDataStructures(TESForm* form);
-void BGSSaveLoadGame_RemoveChanges(TESDataHandler* handler, TESForm* form);
-
-// A form: its flags at 0x10 (0x4000: temporary).  src: modding community (CommonLibF4 TESForm)
-class TESForm {
-public:
-    void SetTemporary();
-
-    char unk00[0x10];
-    uint32_t formFlags;
-};
-
-// Marks the form as temporary (not saved) and tells the shared handler about it, if there is one.  src: modding community (CommonLibF4 + Address Library)
-void TESForm::SetTemporary()
-{
-    TESForm_RemoveFromDataStructures(this);
-    if (pSaveLoadGame) {
-        BGSSaveLoadGame_RemoveChanges(pSaveLoadGame, this);
-    }
-    formFlags |= 0x4000;
-}
-}   // namespace f4m_140153f00
-
-// @f4 0x140153f70
-// TESForm::SetIgnoreFriendlyHits   tesform.cpp:1593
-namespace f4m_140153f80 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetIgnoreFriendlyHits(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x100000u;
-    else
-        form->formFlags &= ~0x100000u;
-}
-}   // namespace f4m_140153f80
-
-// @f4 0x140153f90
-// TESForm::SetObstacle   tesform.cpp:1601
-namespace f4m_140153fa0 {
-class TESFileArray;
-struct TESForm
-{
-    virtual ~TESForm();
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetObstacle(TESForm* form, bool enabled)
-{
-    const uint32_t mask = 1u << 25;
-    if (enabled)
-        form->formFlags |= mask;
-    else
-        form->formFlags &= ~mask;
-}
-}   // namespace f4m_140153fa0
-
-// @f4 0x140153fb0
-// TESForm::SetNoAIAcquire   tesform.cpp:1756
-namespace f4m_140153fc0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetNoAIAcquire(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x2000000u;
-    else
-        form->formFlags &= ~0x2000000u;
-}
-}   // namespace f4m_140153fc0
-
-// @f4 0x140153fd0
-// TESForm::SetReflectedByAutoWater   tesform.cpp:1780
-namespace f4m_140153fe0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetReflectedByAutoWater(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x10000000u;
-    else
-        form->formFlags &= ~0x10000000u;
-}
-}   // namespace f4m_140153fe0
-
-// @f4 0x140153ff0
-// TESForm::SetLockMultiBound   tesform.cpp:1788
-namespace f4m_140154000 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetLockMultiBound(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x80000000u;
-    else
-        form->formFlags &= ~0x80000000u;
-}
-}   // namespace f4m_140154000
-
-// @f4 0x140154010
-// TESForm::SetGlobalConstant   tesform.cpp:1796
-namespace f4m_140154020 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[4] |= 0x40;
-    } else {
-        fields[4] &= ~0x40;
-    }
-}
-}   // namespace f4m_140154020
-
-// @f4 0x140154030
-// TESForm::SetChildCanUse   tesform.cpp:1608
-namespace f4m_140154040 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetChildCanUse(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x20000000u;
-    else
-        form->formFlags &= ~0x20000000u;
-}
-}   // namespace f4m_140154040
-
-// @f4 0x140154050
-// TESForm::SetPersistentFlag   tesform.cpp:1616
-namespace f4m_140154060 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetPersistentFlag(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x400u;
-    else
-        form->formFlags &= ~0x400u;
-}
-}   // namespace f4m_140154060
-
 // @f4 0x140154070
 // TESForm::SetDisabled   tesform.cpp:1812
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
@@ -3184,52 +2388,6 @@ void TESForm_SetDisabled(TESForm* form, bool enabled)
 }
 }   // namespace f4m_140154080
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
-
-// @f4 0x1401540c0
-// TESForm::SetEmpty   tesform.cpp:1364
-namespace f4m_1401540d0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetEmpty(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x2000u;
-    else
-        form->formFlags &= ~0x2000u;
-}
-}   // namespace f4m_1401540d0
-
-// @f4 0x1401540e0
-// TESForm::SetResetDestruct   tesform.cpp:1376
-namespace f4m_1401540f0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetResetDestruct(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x2000u;
-    else
-        form->formFlags &= ~0x2000u;
-}
-}   // namespace f4m_1401540f0
 
 // @f4 0x140154100
 // TESForm::SetDestroyed   tesform.cpp:1388
@@ -3285,29 +2443,6 @@ void TESForm_SetDestroyed(TESForm* form, bool enabled)
 }   // namespace f4m_140154110
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 
-// @f4 0x140154150
-// TESForm::SetDestructible   tesform.cpp:1401
-namespace f4m_140154160 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetDestructible(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x1000000u;
-    else
-        form->formFlags &= ~0x1000000u;
-}
-}   // namespace f4m_140154160
-
 // @f4 0x140154170
 // TESForm::SetVATSTargetOverride   tesform.cpp:1409
 namespace f4m_140154180 {
@@ -3351,29 +2486,6 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool state)
 }
 }   // namespace f4m_140154180
 
-// @f4 0x1401541c0
-// TESForm::SetHasResults   tesform.cpp:1444
-namespace f4m_1401541d0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
-
-void TESForm_SetHasResults(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->formFlags |= 0x2000u;
-    else
-        form->formFlags &= ~0x2000u;
-}
-}   // namespace f4m_1401541d0
-
 // @f4 0x1401541e0
 // TESForm::IsDefaultForm   tesform.cpp:1827
 namespace f4m_1401541f0 {
@@ -3408,124 +2520,6 @@ bool FUN_140154210_Object::TESForm_IsDefaultForm_2() const
     return id - 1 <= 0x7FE ? true : false;
 }
 }   // namespace f4m_140154210
-
-// @f4 0x1401544c0
-// TESForm::LoadSoundTagComponent   tesform.cpp:2079
-namespace f4m_1401544d0 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual unsigned __int64 V70();
-};
-
-void BGSSoundTagComponent_Load(unsigned __int64, unsigned __int64);
-
-void TESForm_LoadSoundTagComponent(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = apThis->V70();
-	unsigned __int64 v0 = r0;
-	if (v0)
-	{
-	BGSSoundTagComponent_Load(v0, auiArg1);
-	return;
-	}
-}
-}   // namespace f4m_1401544d0
-
-// @f4 0x140154510
-// TESForm::LoadForm   tesform.cpp:2175
-namespace f4m_140154520 {
-// src: reasoned name
-
-void* TESFile_LoadForm(void*, void*);
-
-void* TESForm_LoadForm(char* rcx, char* rdx)
-{
-    return TESFile_LoadForm(rdx, rcx);
-}
-}   // namespace f4m_140154520
-
-// @f4 0x140154530
-// TESForm::Copy   tesform.cpp:2237
-namespace f4m_140154540 {
-// Does nothing (an empty override or callback).
-void TESForm_Copy()
-{
-}
-}   // namespace f4m_140154540
 
 // @f4 0x140154600
 // TESForm::CopyAllComponents   tesform.cpp:2256
@@ -3661,122 +2655,6 @@ void TESForm::TESForm_CreateGroupData(FORM* header, FORM_GROUP* group)
     }
 }
 }   // namespace f4m_140154740
-
-// @f4 0x140154770
-// TESForm::IsParentForm   tesform.cpp:2645
-namespace f4m_140154780 {
-// Always false (a trivial override).
-bool TESForm_IsParentForm()
-{
-    return false;
-}
-}   // namespace f4m_140154780
-
-// @f4 0x140154780
-// TESForm::IsParentFormTree   tesform.cpp:2652
-namespace f4m_140154790 {
-// Always false (a trivial override).
-bool TESForm_IsParentFormTree()
-{
-    return false;
-}
-}   // namespace f4m_140154790
-
-// @f4 0x140154790
-// TESForm::SetInGameFormFlags   tesform.cpp:5356
-namespace f4m_1401547a0 {
-// Sets or clears bits in a word of the object it is given, then hands the object to one of the
-// slots of that object's own table and answers with what the slot answers.  The third argument
-// picks which of the two happens: when it is set, the bits named by the second argument are turned
-// on in the word; when it is clear, exactly those bits are turned off and every other bit of the
-// word is left as it was.  The hand-off is the last thing done and is left to answer for this
-// function: it goes to the slot by jump, with the object and the flag 1.
-// src: no name is recoverable for this function.  Nothing in the executable points at it as data -
-// its cross-references are all code, so it sits in no table of pointers and is not itself a table
-// body - and it reads no string; the table it jumps through belongs to its argument, not to it.
-// The two operations and the flag they are chosen by are what it is called here for.
-
-// The object, as far as this function sees it: the table it dispatches through, and the word at
-// +0x18 whose bits are written here.
-struct BitsOwner_1401547a0
-{
-    void**        table;   // 0x00 its own table; the slot at +0x68 is what this hands the object to
-    unsigned char gap_08[0x10];
-    uint16_t      bits;    // 0x18
-};
-
-// What that slot is called with: the object, and a flag this function passes as 1.  Whatever it
-// answers becomes this function's answer unchanged.
-typedef bool (*Handoff_1401547a0)(BitsOwner_1401547a0* self, uint32_t flag);
-
-bool TESForm_SetInGameFormFlags(BitsOwner_1401547a0* self, uint16_t mask, bool setNotClear)
-{
-    if (setNotClear)
-    {
-        self->bits |= mask;
-    }
-    else
-    {
-        self->bits &= (uint16_t)~mask;
-    }
-
-    return ((Handoff_1401547a0)self->table[0x68 / sizeof(void*)])(self, 1);
-}
-}   // namespace f4m_1401547a0
-
-// @f4 0x1401547c0
-// TESForm::GetFormIDWithoutIndex   tesform.cpp:3932
-namespace f4m_1401547d0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt14ByFFFFFF(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[5]) & 0xffffff;
-}
-}   // namespace f4m_1401547d0
-
-// @f4 0x1401547d0
-// TESForm::FormIDMatchesWithoutIndex   tesform.cpp:3940
-namespace f4m_1401547e0 {
-// Reasoned: whether the form id at 0x14 matches in its low 24 bits (the same object in any file).
-struct FUN_1401547e0_Form
-{
-    bool TESForm_FormIDMatchesWithoutIndex(uint32_t formID) const;
-
-    uint8_t  unk00[0x14];
-    uint32_t formID; // 0x14
-};
-
-bool FUN_1401547e0_Form::TESForm_FormIDMatchesWithoutIndex(uint32_t id) const
-{
-    return ((formID ^ id) & 0xFFFFFF) == 0;
-}
-}   // namespace f4m_1401547e0
-
-// @f4 0x1401549e0
-// TESForm::AddCompileIndex   tesform.cpp:4026
-namespace f4m_1401549f0 {
-class TESFile;
-
-TESFile* TESFile_GetIndexFile(TESFile* file, uint32_t index);
-void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t& id);
-
-// A form.  src: modding community (CommonLibF4 TESForm)
-class TESForm {
-public:
-    static void AddCompileIndex(uint32_t& id, TESFile* file);
-};
-
-// Turns a file-relative form id into a load-order one (hard-coded ids 1-0x7ff stay as they are).  src: modding community (CommonLibF4 + Address Library)
-void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
-{
-    if (id - 1 > 0x7FE && file) {
-        TESFile* master = TESFile_GetIndexFile(file, (id >> 24) + 1);
-        if (!master) {
-            master = file;
-        }
-        TESFile_AdjustFormIDFileIndex(master, id);
-    }
-}
-}   // namespace f4m_1401549f0
 
 // @f4 0x140154a40
 // TESForm::ReleaseFormDataStructures   tesform.cpp:977
@@ -4062,15 +2940,6 @@ int TESForm_GetFilledSlotsImpl()
     return -1;
 }
 }   // namespace f4m_140154e80
-
-// @f4 0x140154e80
-// TESForm::GetDesirability   tesform.cpp:6501
-namespace f4m_140154e90 {
-float TESForm_GetDesirability()
-{
-    return 0.0f;
-}
-}   // namespace f4m_140154e90
 
 // @f4 0x140154e90
 // GetAsActor   tesform.cpp:7685
@@ -4470,18 +3339,6 @@ void BGSTypedFormValuePair_Clear(int64_t *argument1)
 }
 }   // namespace f4m_140155450
 
-// @f4 0x1401554e0
-// BGSTypedFormValuePair::CountPairs   tesform.cpp:6696
-namespace f4m_1401554f0 {
-// src: REASONED reads the selected field, or returns zero for a null pointer.
-uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
-    if (fields) {
-        return fields[4];
-    }
-    return 0;
-}
-}   // namespace f4m_1401554f0
-
 // @f4 0x140155500
 // BGSTypedFormValuePair::FindIndexForForm   tesform.cpp:6705
 namespace f4m_140155510 {
@@ -4669,62 +3526,6 @@ void ChangeIntToFloat(FormValues*& values)
 }
 }
 }   // namespace f4m_140155b50
-
-// @f4 0x140155ba0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_140155bb0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140155bb0
-
-// @f4 0x140155bb0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140155bc0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140155bc0
-
-// @f4 0x140155c00
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140155c10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140155c10
 
 // @f4 0x140155c50
 // `anonymous namespace'::GetFormFactory   tesform.cpp:369
@@ -5595,40 +4396,6 @@ void* BSVMLoadTask_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140157ca0
 
-// @f4 0x140157cf0
-// IFormFactory::IFactoryVisitor::`scalar deleting destructor'
-namespace f4m_140157d00 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c59740;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* IFormFactory_IFactoryVisitor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c59740;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140157d00
-
 // @f4 0x140157d40
 // `anonymous namespace'::ObjectFactoryVisitor::`scalar deleting destructor'
 namespace f4m_140157d50 {
@@ -5721,19 +4488,6 @@ void* TESForm_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_140157e50
-
-// @f4 0x1401581a0
-// BSVMLoadTask::Finish   tesform.cpp:1995
-namespace f4m_1401581b0 {
-extern void *pIOManager;
-void IOManager_AddPostProcessTask(void *manager, void *task);
-
-// Forwards the load task to the task manager's queue routine.
-void BSVMLoadTask_Finish(void *task)
-{
-    IOManager_AddPostProcessTask(pIOManager, task);
-}
-}   // namespace f4m_1401581b0
 
 // @f4 0x140158290
 // TESForm::AllFormsByEditorID::GetAt   tesform.h:1003
@@ -5985,17 +4739,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429abe50
-
-// @f4 0x1429abe50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429abe60 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429abe60
 
 // @f4 0x1429abe60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -6276,16 +5019,6 @@ void ReleaseObjectHandleTable_142b57c10()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b57c10
-
-// @f4 0x142b57c60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57c70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b57c70
 
 // @f4 0x142b57c70
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

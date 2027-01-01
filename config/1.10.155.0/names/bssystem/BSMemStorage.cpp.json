@@ -1,11 +1,7 @@
 {
 "2": {
 "?Add@BSCounterStorage@f4m_141b59190@@UEAAH_K@Z": "?Write@BSCounterStorage@@UEAA?AW4ErrorCode@BSStorageDefs@@_KQEBE@Z",
-"?BSCounterStorage_GetPosition@f4m_141b590f0@@YAPEAXPEAUUnkObject@1@@Z": "?GetPosition@BSCounterStorage@@UEBA_KXZ",
-"?BSCounterStorage_GetSize@f4m_141b590e0@@YAPEAXPEAUUnkObject@1@@Z": "?GetSize@BSCounterStorage@@UEBA_KXZ",
 "?BSCounterStorage_Read@f4m_141b59180@@YAIPEBVBSCounterStorage@1@@Z": "?Read@BSCounterStorage@@UEBA?AW4ErrorCode@BSStorageDefs@@_KQEAE@Z",
-"?BSMemStorage_GetPosition@f4m_141b58f90@@YAPEAXPEAUUnkObject@1@@Z": "?GetPosition@BSMemStorage@@UEBA_KXZ",
-"?BSMemStorage_GetSize@f4m_141b58f80@@YAPEAXPEAUUnkObject@1@@Z": "?GetSize@BSMemStorage@@UEBA_KXZ",
 "?BSMemStorage_Write@f4m_141b59080@@YAHPEAUObject@1@_KPEBE@Z": "?Write@BSMemStorage@@UEAA?AW4ErrorCode@BSStorageDefs@@_KQEBE@Z",
 "?BSMemStorage_dtor@f4m_141b58f10@@YAPEAXPEAUObject@1@@Z": "??1BSMemStorage@@UEAA@XZ",
 "?BSStorage_dtor@f4m_141b58ea0@@YAXPEA_K@Z": "??1BSStorage@@UEAA@XZ",

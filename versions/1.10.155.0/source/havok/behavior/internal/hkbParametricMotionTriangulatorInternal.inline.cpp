@@ -3,26 +3,11 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector2f.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
+template int hkPointerMap<hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex const *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
+template unsigned __int64 hkPointerMap<hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex const *, int, hkContainerHeapAllocator>::StoreCast<hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex const *>(hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex const *);
 template void hkArrayUtil::construct<hkVector2f>(hkVector2f *, int, hkTrait::TraitBool<1>);
-template void hkArrayUtil::destruct<hkVector2f>(hkVector2f *, int, hkTrait::TraitBool<1>);
-template hkVector2f * hkAllocateStack<hkVector2f>(int, char const *);
-template void hkDeallocateStack<hkVector2f>(hkVector2f *, int);
-template hkArray<hkVector2f, hkContainerHeapAllocator>::hkArray();
-template hkArrayBase<hkVector2f>::hkArrayBase();
-template hkLocalArray<hkVector2f>::hkLocalArray(int);
-template hkArray<hkVector2f, hkContainerHeapAllocator>::~hkArray();
-template hkArrayBase<hkVector2f>::~hkArrayBase();
-template hkLocalArray<hkVector2f>::~hkLocalArray();
-template hkVector2f & hkArrayBase<hkVector2f>::operator[](int);
-template void hkArrayBase<hkVector2f>::_clearAndDeallocate(hkMemoryAllocator &);
-template void hkArrayBase<hkVector2f>::clear();
-template void hkArray<hkVector2f, hkContainerHeapAllocator>::clearAndDeallocate();
-template int hkArrayBase<hkVector2f>::getCapacity() const;
-template void hkArrayBase<hkVector2f>::setSizeUnchecked(int);
-template hkBool hkLocalArray<hkVector2f>::wasReallocated() const;

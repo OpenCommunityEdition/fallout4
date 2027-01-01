@@ -3,7 +3,9 @@
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Clipboard; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) TextFieldDef; } }
 
+#include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_loader.h"
+#include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -20,9 +22,11 @@ template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::K
 template Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::Ptr<Scaleform::Render::Text::Allocator>::Ptr(Scaleform::Render::Text::Allocator &);
+template Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::ResourcePtr();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::~ResourcePtr();
 template Scaleform::GFx::TextKeyMap::KeyMapEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::Construct(void *, Scaleform::GFx::TextKeyMap::KeyMapEntry const &);
 template void Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::CopyArrayBackward(Scaleform::GFx::TextKeyMap::KeyMapEntry *, Scaleform::GFx::TextKeyMap::KeyMapEntry const *, unsigned __int64);
@@ -34,3 +38,4 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyM
 template bool Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::IsMovable();
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::SetFromHandle(Scaleform::GFx::ResourceHandle const &);

@@ -6,51 +6,6 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x14026b170
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14026b180 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14026b180
-
-// @f4 0x14026b1c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14026b1d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14026b1d0
-
 // @f4 0x14026b770
 // NVFlex::Simulation::~Simulation   simulation.cpp:161
 namespace f4m_14026b780 {
@@ -990,43 +945,6 @@ bool lambda_b50b026b(void** handle)
 }
 }   // namespace f4m_14026e420
 
-// @f4 0x14026e790
-// hkIntVector::load<4>   hksseintvector.inl:343
-namespace f4m_14026e7a0 {
-// A 32-byte block whose first 16 bytes form an aligned 128-bit field.
-struct Unk32 {
-    __m128i unk00;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-};
-
-// Copies the first 16-byte aligned block from src to dst.
-void hkIntVector_load(Unk32* dst, const Unk32* src) {
-    dst->unk00 = src->unk00;
-}
-}   // namespace f4m_14026e7a0
-
-// @f4 0x14026e7a0
-// hkIntVector::store<2>   hksseintvector.inl:477
-namespace f4m_14026e7b0 {
-// src: reasoned - stores the first component of a packed double vector.
-void StoreFirstDouble(const __m128d* value, double* output)
-{
-    __m128d components = *value;
-    _mm_store_sd(output, components);
-}
-}   // namespace f4m_14026e7b0
-
-// @f4 0x14026e7b0
-// hkIntVector::store<4>   hksseintvector.inl:477
-namespace f4m_14026e7c0 {
-// Copies the 16-byte-aligned 128-bit value pointed to by the first argument onto the second.
-void hkIntVector_store(const __m128i* src, __m128i* dst)
-{
-    *dst = *src;
-}
-}   // namespace f4m_14026e7c0
-
 // @f4 0x14026ef50
 // NVFlex::CollisionGeometryCache::CollisionGeometryCache   collisiongeometrycache.h:98
 namespace f4m_14026ef60 {
@@ -1179,55 +1097,6 @@ uint64_t Simulation_Instance_op_assign(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14026f6c0
 
-// @f4 0x140270330
-// FlexExtSmoothTimeStepper::Pull   flexext.h:418
-namespace f4m_140270340 {
-struct FlexExtSmoothTimeStepper
-{
-    float mData[128];
-    int mCount;
-    float mMaxDt;
-
-    float Pull() const;
-};
-
-// src: PC_PDB_2019 0x140270340
-float FlexExtSmoothTimeStepper::Pull() const
-{
-    int count = mCount < 128 ? mCount : 128;
-    if (count == 0)
-        return 0.0f;
-
-    float sum = 0.0f;
-    for (int i = 0; i < count; ++i)
-        sum += mData[i];
-
-    return sum / count;
-}
-}   // namespace f4m_140270340
-
-// @f4 0x1402703c0
-// FlexExtSmoothTimeStepper::Push   flexext.h:410
-namespace f4m_1402703d0 {
-struct SampleBuffer_1402703d0
-{
-    void FlexExtSmoothTimeStepper_Push(float value);
-
-    float samples[128];     // 0x000
-    int32_t count;          // 0x200
-    float maximum;          // 0x204
-};
-
-void SampleBuffer_1402703d0::FlexExtSmoothTimeStepper_Push(float value)
-{
-    int index = count % 128;
-    if (value >= maximum)
-        value = maximum;
-    samples[index] = value;
-    ++count;
-}
-}   // namespace f4m_1402703d0
-
 // @f4 0x140270ca0
 // hknpWorld::getBodyIterator   hknpworld.inl:128
 namespace f4m_140270cb0 {
@@ -1329,17 +1198,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429bdd30
-
-// @f4 0x1429bdd30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429bdd40 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429bdd40
 
 // @f4 0x1429bdd40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -1592,16 +1450,6 @@ void ReleaseObjectHandleTable_142b61090()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b61090
-
-// @f4 0x142b610e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b610f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b610f0
 
 // @f4 0x142b610f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

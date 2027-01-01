@@ -6,26 +6,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b67c70
-// FileFinder::SearchCWD   filefinder_win32.cpp:90
-namespace f4m_141b67c80 {
-// src: reasoned; true when bit 1 of the flags is clear. Name unknown.
-bool FileFinder_SearchCWD(void* unused, unsigned int flags)
-{
-    return !((flags >> 1) & 1);
-}
-}   // namespace f4m_141b67c80
-
-// @f4 0x141b67c90
-// FileFinder::SearchAlternateSubdirectories   filefinder_win32.cpp:95
-namespace f4m_141b67ca0 {
-// src: reasoned; true when bit 2 of the flags is clear. Name unknown.
-bool FileFinder_SearchAlternateSubdirectories(void* unused, unsigned int flags)
-{
-    return !((flags >> 2) & 1);
-}
-}   // namespace f4m_141b67ca0
-
 // @f4 0x141b67e90
 // FileFinder::PlatformFindSingleFile   filefinder_win32.cpp:59
 namespace f4m_141b67ea0 {

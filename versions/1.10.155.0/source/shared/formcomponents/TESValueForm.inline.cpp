@@ -4,7 +4,11 @@ class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) TESValueForm;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesvalueform.h"
+#include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 

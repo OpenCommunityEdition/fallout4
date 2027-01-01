@@ -4,6 +4,8 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextCharacter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
 
+#include "scaleform/gfx/gfx_fontresource.h"
+#include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/gfx/gfx_statictext.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/kernel/sf_array.h"
@@ -39,6 +41,7 @@ template Scaleform::ArrayStaticBuffPOD<Scaleform::RefCountImpl *, 32, 2>::~Array
 template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter> const & Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::operator=(Scaleform::GFx::StaticTextCharacter *);
+template Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource> & Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::operator=(Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource> const &);
 template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator Scaleform::GFx::StaticTextDef *() const;
 template Scaleform::Render::Point<float> const & Scaleform::Render::Point<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void Scaleform::ArrayStaticBuffPOD<unsigned char, 1024, 2>::Clear();

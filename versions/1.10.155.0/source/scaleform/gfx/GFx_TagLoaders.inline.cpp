@@ -10,8 +10,10 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ConstShapeWithStyles; } }
 namespace Scaleform { namespace Render { namespace JPEG { struct __declspec(dllexport) ExtraData; } } }
 namespace Scaleform { namespace Render { namespace JPEG { struct __declspec(dllexport) TablesHeader; } } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) TextureGlyphData; } }
 
 #include "scaleform/gfx/gfx_buttondef.h"
+#include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_imageresource.h"
 #include "scaleform/gfx/gfx_loadprocess.h"
@@ -70,11 +72,13 @@ template Scaleform::Ptr<Scaleform::Render::Image>::Ptr(Scaleform::Ptr<Scaleform:
 template Scaleform::Ptr<Scaleform::GFx::MorphCharacterDef>::Ptr(Scaleform::GFx::MorphCharacterDef &);
 template Scaleform::Ptr<Scaleform::GFx::SpriteDef>::Ptr(Scaleform::GFx::SpriteDef &);
 template Scaleform::Ptr<Scaleform::GFx::SwfShapeCharacterDef>::Ptr(Scaleform::GFx::SwfShapeCharacterDef &);
+template Scaleform::Ptr<Scaleform::GFx::TextureGlyphData>::Ptr(Scaleform::GFx::TextureGlyphData *);
 template Scaleform::Render::Rect<unsigned long>::Rect(unsigned long, unsigned long, unsigned long, unsigned long);
 template Scaleform::RefCountBase<Scaleform::Render::JPEG::ExtraData, 2>::RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::TextureGlyph, 2>::RefCountBase(Scaleform::RefCountBase<Scaleform::Render::TextureGlyph, 2> const &);
 template Scaleform::RefCountBase<Scaleform::Render::TextureGlyph, 2>::RefCountBase();
 template Scaleform::RefCountBaseNTS<Scaleform::GFx::SubImageResourceInfo, 2>::RefCountBaseNTS();
+template Scaleform::RefCountBaseNTS<Scaleform::GFx::TextureGlyphData, 261>::RefCountBaseNTS();
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::RefCountBaseStatImpl(Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2> const &);
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 261>::RefCountBaseStatImpl();
 template Scaleform::Render::Size<unsigned long>::Size(unsigned long, unsigned long);
@@ -97,9 +101,11 @@ template Scaleform::Ptr<Scaleform::GFx::ConstShapeWithStyles>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::MorphCharacterDef>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::SpriteDef>::~Ptr();
 template Scaleform::Ptr<Scaleform::GFx::SwfShapeCharacterDef>::~Ptr();
+template Scaleform::Ptr<Scaleform::GFx::TextureGlyphData>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Render::JPEG::ExtraData, 2>::~RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Render::TextureGlyph, 2>::~RefCountBase();
 template Scaleform::RefCountBaseNTS<Scaleform::GFx::SubImageResourceInfo, 2>::~RefCountBaseNTS();
+template Scaleform::RefCountBaseNTS<Scaleform::GFx::TextureGlyphData, 261>::~RefCountBaseNTS();
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 261>::~RefCountBaseStatImpl();
 template Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>::~ResourcePtr();
 template void * Scaleform::NewOverrideBase<2>::operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
@@ -111,6 +117,7 @@ template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountVImpl, 3>::op
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 261>::operator delete(void *);
 template Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader> const & Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader>::operator=(Scaleform::Render::JPEG::TablesHeader *);
 template Scaleform::Ptr<Scaleform::Render::Font> const & Scaleform::Ptr<Scaleform::Render::Font>::operator=(Scaleform::Render::Font &);
+template Scaleform::Ptr<Scaleform::GFx::TextureGlyphData> const & Scaleform::Ptr<Scaleform::GFx::TextureGlyphData>::operator=(Scaleform::GFx::TextureGlyphData &);
 template Scaleform::Render::Rect<unsigned long> const & Scaleform::Render::Rect<unsigned long>::operator=(Scaleform::Render::Rect<unsigned long> const &);
 template Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader>::operator Scaleform::Render::JPEG::TablesHeader *() const;
 template void * Scaleform::AllocatorBaseLH<261>::Alloc(void const *, unsigned __int64, char const *, unsigned int);

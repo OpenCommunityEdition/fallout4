@@ -49,60 +49,6 @@ void* getVtablehkbSequenceStringData_f()
 }
 }   // namespace f4m_1419ccee0
 
-// @f4 0x1419ccef0
-// hkbSequenceStringData::~hkbSequenceStringData
-namespace f4m_1419ccf00 {
-// src: PC_PDB_2019 0x1419ccf00
-
-class __declspec(novtable) hkbSequenceStringData : public hkReferencedObject
-{
-public:
-    hkArray<hkStringPtr> m_eventNames;      // +0x10
-    hkArray<hkStringPtr> m_variableNames;   // +0x20
-    virtual ~hkbSequenceStringData() throw();
-};
-
-hkbSequenceStringData::~hkbSequenceStringData() throw()
-{
-}
-}   // namespace f4m_1419ccf00
-
-// @f4 0x1419cd050
-// hkbSequenceStringData::`scalar deleting destructor'
-namespace f4m_1419cd060 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbSequenceStringData_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1419cd060(hkObj* self, uint32_t flags) {
-    hkbSequenceStringData_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1419cd060
-
 // @f4 0x142ae6700
 // `dynamic initializer for 'hkbSequenceStringDataClass''   hkbsequencestringdatareflection.cpp:60
 namespace f4m_142ae6710 {

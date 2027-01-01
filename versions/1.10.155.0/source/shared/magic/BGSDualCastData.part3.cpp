@@ -433,40 +433,6 @@ void BGSDualCastData_InitItemImpl(BGSDualCastData* apThis)
 }
 }   // namespace f4m_14006b870
 
-// @f4 0x14006bb60
-// TESFile::GetChunkDataStructStream<BGSDualCastDataDEF>   tesfile.h:638
-namespace f4m_14006bb60 {
-extern "C" {
-    void BSStreamer_ScrapAllocator_Allocate(void*);
-    uint8_t TESFile_GetChunkData_2(void*, void*, uint32_t);
-    void BGSDualCastDataDEF_LoadFrom(void*, void*);
-    void BSStreamer_ScrapAllocator_Free(void*);
-}
-
-struct Local {
-    void* f0;
-    uint32_t f8;
-    void* f10;
-    uint16_t f18;
-    char pad[6];
-};
-
-uint8_t TESFile_GetChunkDataStructStream(void* self, void* arg)
-{
-    Local loc;
-    loc.f8 = *(uint32_t*)((char*)self + 0x2b8);
-    BSStreamer_ScrapAllocator_Allocate(&loc);
-    uint16_t w = *(uint16_t*)((char*)self + 0x2b0);
-    loc.f10 = loc.f0;
-    loc.f18 = w;
-    uint8_t r = TESFile_GetChunkData_2(self, loc.f0, loc.f8);
-    if (r)
-        BGSDualCastDataDEF_LoadFrom(arg, &loc);
-    BSStreamer_ScrapAllocator_Free(&loc);
-    return r;
-}
-}   // namespace f4m_14006bb60
-
 // @f4 0x14006c210
 // BGSDualCastData::`scalar deleting destructor'
 namespace f4m_14006c210 {

@@ -6,28 +6,6 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x1429720e0
-// NiCompUtility::DecompressFloatArray   nicomputility.cpp:55
-namespace f4m_1429720f0 {
-class NiCompUtility
-{
-public:
-    static void DecompressFloatArray(short const* psSrcArray,
-        unsigned int uiSrcCount, float fOffset, float fHalfRange,
-        float* pfDestArray, unsigned int uiDestCount);
-};
-
-// src: PC_PDB_2019 0x1429720f0
-void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
-    unsigned int uiSrcCount, float fOffset, float fHalfRange,
-    float* pfDestArray, unsigned int uiDestCount)
-{
-    float fScale = fHalfRange * (1.0f / 32767.0f);
-    for (unsigned int i = 0; i < uiDestCount; ++i)
-        pfDestArray[i] = (float)psSrcArray[i] * fScale + fOffset;
-}
-}   // namespace f4m_1429720f0
-
 // @f4 0x1429721f0
 // NiCompUtility::GetMinMax   nicomputility.cpp:68
 namespace f4m_142972200 {

@@ -3,6 +3,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/setting.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tempeffects/bstempeffectweaponblood.h"

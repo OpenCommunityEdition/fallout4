@@ -3,6 +3,9 @@
 class __declspec(dllexport) CombatBehaviorTreeLinkNode;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 

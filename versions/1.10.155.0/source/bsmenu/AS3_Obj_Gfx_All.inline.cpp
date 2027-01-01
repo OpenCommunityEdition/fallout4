@@ -293,6 +293,7 @@ template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scalefo
 template Scaleform::GFx::AS3::DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~DefArgs5();
 template Scaleform::GFx::AS3::DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::~DefArgs6();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, unsigned long>::~UnboxArgV1();

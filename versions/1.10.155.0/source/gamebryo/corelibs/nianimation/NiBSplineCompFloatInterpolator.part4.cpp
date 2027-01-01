@@ -74,30 +74,6 @@ void Record::NiBSplineCompFloatInterpolator_LoadBinary(File* file)
 }
 }   // namespace f4m_141c37200
 
-// @f4 0x141c37240
-// NiBSplineCompFloatInterpolator::LinkObject   nibsplinecompfloatinterpolator.cpp:153
-namespace f4m_141c37250 {
-void NiBSplineFloatInterpolator_LinkObject();
-
-void NiBSplineCompFloatInterpolator_LinkObject(void)
-{
-    NiBSplineFloatInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c37250
-
-// @f4 0x141c37250
-// NiBSplineCompFloatInterpolator::RegisterStreamables   nibsplinecompfloatinterpolator.cpp:158
-namespace f4m_141c37260 {
-unsigned char NiBSplineFloatInterpolator_RegisterStreamables();
-
-bool NiBSplineCompFloatInterpolator_RegisterStreamables()
-{
-    unsigned char result = NiBSplineFloatInterpolator_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c37260
-
 // @f4 0x141c37270
 // NiBSplineCompFloatInterpolator::SaveBinary   nibsplinecompfloatinterpolator.cpp:167
 namespace f4m_141c37280 {
@@ -179,29 +155,6 @@ Object* NiBSplineCompFloatInterpolator_ctor_2(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c37430
-
-// @f4 0x141c37590
-// NiBSplineCompFloatInterpolator::UsesCompressedControlPoints   nibsplinecompfloatinterpolator.cpp:117
-namespace f4m_141c375a0 {
-class NiBSplineCompFloatInterpolator;
-
-bool NiBSplineCompFloatInterpolator_UsesCompressedControlPoints(const NiBSplineCompFloatInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c375a0
-
-// @f4 0x141c375a0
-// CreateNS_NiBSplineCompFloatInterpolator::Create   nibsplinecompfloatinterpolator.cpp:143
-namespace f4m_141c375b0 {
-void NiBSplineCompFloatInterpolator_CreateObject();
-
-void CreateNS_NiBSplineCompFloatInterpolator_Create(void)
-{
-    NiBSplineCompFloatInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c375b0
 
 // @f4 0x141c375d0
 // NiBSplineCompFloatInterpolator::`scalar deleting destructor'

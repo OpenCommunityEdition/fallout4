@@ -40,27 +40,6 @@ struct Vector3 { float x,y,z; }; struct Plane { Vector3 normal; float constant; 
 Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
 }   // namespace f4m_141baaca0
 
-// @f4 0x141baacb0
-// NiPlane::NiPlane   niplane.cpp:33
-namespace f4m_141baacc0 {
-struct Vec4_141baacc0
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-Vec4_141baacc0* NiPlane_ctor(Vec4_141baacc0* result, const Vec4_141baacc0* a, const Vec4_141baacc0* b)
-{
-    result->x = a->x;
-    result->y = a->y;
-    result->z = a->z;
-    result->w = a->x * b->x + a->y * b->y + a->z * b->z;
-    return result;
-}
-}   // namespace f4m_141baacc0
-
 // @f4 0x141baae40
 // NiPlane::LoadBinary   niplane.cpp:53
 namespace f4m_141baae50 {

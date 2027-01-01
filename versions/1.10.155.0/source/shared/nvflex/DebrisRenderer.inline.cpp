@@ -4,9 +4,11 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/misc/xgamesetting.h"
 #include "shared/nvflex/debrisnode.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 

@@ -4,6 +4,9 @@ struct __declspec(dllexport) WeatherEntry;
 class __declspec(dllexport) TESClimate;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"

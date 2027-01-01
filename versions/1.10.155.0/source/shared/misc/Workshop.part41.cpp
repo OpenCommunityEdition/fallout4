@@ -316,54 +316,6 @@ Elem24_1402522d0* std_allocator_allocate_7(void* self, unsigned __int64 count)
 }   // namespace f4m_1402522d0
 #pragma pop_macro("MemoryManager_1402522d0")
 
-// @f4 0x1402528c0
-// BSTObjectArena<TESObjectREFR *,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
-namespace f4m_1402528d0 {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-class PagedBuffer
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_begin() const;
-
-    unsigned char unknown000[8];
-    void* owner;
-    unsigned char unknown010[8];
-    Page* page;
-    unsigned char unknown020[8];
-    unsigned char* start;
-    unsigned char* current;
-};
-
-Position PagedBuffer::BSTObjectArena_begin() const
-{
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
-}
-}   // namespace f4m_1402528d0
-
 // @f4 0x140252930
 // BSTObjectArena<bhkNPCollisionObject *,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
 namespace f4m_140252940 {

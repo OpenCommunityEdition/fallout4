@@ -438,17 +438,6 @@ void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
 }
 }   // namespace f4m_141b40f10
 
-// @f4 0x141b40f90
-// NiStandardAllocator::VerifyAddress   nistandardallocator.cpp:345
-namespace f4m_141b40fa0 {
-class NiStandardAllocator;
-
-bool NiStandardAllocator_VerifyAddress(const NiStandardAllocator*)
-{
-    return true;
-}
-}   // namespace f4m_141b40fa0
-
 // @f4 0x141b40fa0
 // NiStandardAllocator::GetSmallAllocator   nistandardallocator.cpp:351
 namespace f4m_141b40fb0 {

@@ -131,44 +131,6 @@ BSLines::BSLines(void* apRendererData, unsigned __int64 auiVertexDesc, unsigned 
 }
 }   // namespace f4m_142976680
 
-// @f4 0x1429766c0
-// BSLines::BSLines   bslines.cpp:36
-namespace f4m_1429766d0 {
-// src: RTTI and the vftable ??_7BSLines@@6B@ in the executable identify this as
-// the default constructor of BSLines, built on the engine's shared base helper.
-class BSLines;
-
-extern "C" void* BSGeometry_ctor(const void* obj);
-
-struct BaseHelper {
-    BaseHelper(void* self);
-};
-
-// The leading bytes hold the vftable pointer; declared member offsets therefore
-// run eight bytes behind their positions in the complete object.
-class BSLines : public BaseHelper {
-public:
-    BSLines();
-    virtual void Unk00();
-
-    char pad0[0x150];
-    uint8_t state;          // 0x158
-    char pad1[7];
-    uint32_t count;         // 0x160
-};
-
-inline BaseHelper::BaseHelper(void* self)
-{
-    BSGeometry_ctor(self);
-}
-
-BSLines::BSLines() : BaseHelper(this)
-{
-    state = 0xc;
-    memset(&count, 0, sizeof(count));
-}
-}   // namespace f4m_1429766d0
-
 // @f4 0x142976700
 // BSLines::~BSLines   bslines.cpp:41
 namespace f4m_142976710 {

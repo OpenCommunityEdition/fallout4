@@ -38,8 +38,6 @@
 "?CopyAndRelink@ComponentSlotSet@f4m_140147b40@@QEAAXPEAU12@@Z": "?CopyAllComponents@FormComponentCollection@@QEAAXPEAV1@@Z",
 "?FormComponentCollection_InitAllComponents@f4m_140147bd0@@YAXPEBURecordGroups@1@PEAURecordVisitor@1@@Z": "?InitAllComponents@FormComponentCollection@@QEAAXPEAVTESForm@@@Z",
 "?FormComponentCollection_InitFormComponentArray@f4m_1401474c0@@YAXPEAUFormComponents@1@PEAVTESForm@1@@Z": "?InitFormComponentArray@FormComponentCollection@@QEAAXPEAVTESForm@@@Z",
-"?FormComponentCollection_ctor@f4m_140147480@@YAPEAXPEAX@Z": "??0FormComponentCollection@@QEAA@XZ",
-"?FormComponentCollection_dtor@f4m_1401474b0@@YAXXZ": "??1FormComponentCollection@@QEAA@XZ",
 "?TESForm_GetFormComponent@f4m_1401474c0@@YAPEAXPEAVTESForm@1@I@Z": "?GetFormComponent@TESForm@@AEAAPEAVBaseFormComponent@@I@Z",
 "FormComponentCollection_ClearDataAllComponents": "?ClearDataAllComponents@FormComponentCollection@@QEAAXXZ",
 "FormComponentCollection_InitializeDataAllComponents": "?InitializeDataAllComponents@FormComponentCollection@@QEAAXXZ"

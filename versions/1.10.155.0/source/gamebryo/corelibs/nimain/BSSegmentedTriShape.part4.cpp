@@ -53,30 +53,6 @@ extern "C" void BSSegmentedTriShape_LoadBinary(Object_141bc50c0* self, void* arg
 }
 }   // namespace f4m_141bc50c0
 
-// @f4 0x141bc50f0
-// BSSegmentedTriShape::LinkObject   bssegmentedtrishape.cpp:77
-namespace f4m_141bc5100 {
-void NiTriShape_LinkObject();
-
-void BSSegmentedTriShape_LinkObject(void)
-{
-    NiTriShape_LinkObject();
-    return;
-}
-}   // namespace f4m_141bc5100
-
-// @f4 0x141bc5100
-// BSSegmentedTriShape::RegisterStreamables   bssegmentedtrishape.cpp:82
-namespace f4m_141bc5110 {
-void NiTriShape_RegisterStreamables();
-
-void BSSegmentedTriShape_RegisterStreamables(void)
-{
-    NiTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc5110
-
 // @f4 0x141bc5110
 // BSSegmentedTriShape::SaveBinary   bssegmentedtrishape.cpp:87
 namespace f4m_141bc5120 {
@@ -95,18 +71,6 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls_141bc5120* self, void* arg)
     fn(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
 }
 }   // namespace f4m_141bc5120
-
-// @f4 0x141bc5150
-// BSSegmentedTriShape::IsEqual   bssegmentedtrishape.cpp:93
-namespace f4m_141bc5160 {
-void NiTriShape_IsEqual();
-
-void BSSegmentedTriShape_IsEqual(void)
-{
-    NiTriShape_IsEqual();
-    return;
-}
-}   // namespace f4m_141bc5160
 
 // @f4 0x141bc5160
 // BSSegmentedTriShape::CreateObject   bssegmentedtrishape.cpp:68
@@ -171,96 +135,6 @@ BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
     return new BSSegmentedTriShape;
 }
 }   // namespace f4m_141bc5170
-
-// @f4 0x141bc52d0
-// BSSegmentedTriShape::~BSSegmentedTriShape   bssegmentedtrishape.cpp:49
-namespace f4m_141bc52e0 {
-struct Member150
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x148];
-	Member150 k150;
-};
-extern void* DAT_142e18098[];
-void BSGeometrySegmentData_dtor(void* apThis);
-void NiTriShape_dtor(Object* apThis);
-
-void BSSegmentedTriShape_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e18098;
-	BSGeometrySegmentData_dtor(&apThis->k150);
-	NiTriShape_dtor(apThis);
-}
-}   // namespace f4m_141bc52e0
-
-// @f4 0x141bc5380
-// BSSegmentedTriShape::BSSegmentedTriShape   bssegmentedtrishape.cpp:44
-namespace f4m_141bc5390 {
-struct Member150
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x148];
-	Member150 k150;
-};
-void NiTriShape_ctor(Object* apThis);
-extern void* DAT_142e18098[];
-void BSGeometrySegmentData_ctor(void* apThis);
-
-Object* BSSegmentedTriShape_ctor(Object* apThis)
-{
-	NiTriShape_ctor(apThis);
-	apThis->pVtable = DAT_142e18098;
-	BSGeometrySegmentData_ctor(&apThis->k150);
-	return apThis;
-}
-}   // namespace f4m_141bc5390
-
-// @f4 0x141bc53f0
-// BSSegmentedTriShape::`scalar deleting destructor'
-namespace f4m_141bc5400 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x148];
-    unsigned char m150; // +0x150
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e18098[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSGeometrySegmentData_dtor(void*, int);
-void* NiTriShape_dtor(void*);
-
-void* BSSegmentedTriShape_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e18098;
-    BSGeometrySegmentData_dtor(&apArg1->m150, apArg2);
-    NiTriShape_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bc5400
 
 // @f4 0x141bc5470
 // NiGeometry::AttachProperty   nigeometry.h:153

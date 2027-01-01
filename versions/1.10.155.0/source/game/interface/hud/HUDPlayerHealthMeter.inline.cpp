@@ -7,6 +7,9 @@
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudradiationmodel.h"
 
 template void BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<CurrentRadsPercentOfLethal> *const &>(unsigned int, unsigned int, BSTEventSink<CurrentRadsPercentOfLethal> *const &);

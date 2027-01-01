@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ViewCaster.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) PlayerCamera;
 struct __declspec(dllexport) ViewCasterUpdateData;
 class __declspec(dllexport) TESFurniture;
+class __declspec(dllexport) bhkCharacterController;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ThirdPersonState;
+class __declspec(dllexport) hkVector4f;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -12,13 +16,23 @@ class __declspec(dllexport) ThirdPersonState;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkworld.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actordef.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/camera/thirdpersonstate.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/refrinteraction.h"
 #include "game/ai/viewcaster.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/shape/convex/sphere/hknpsphereshape.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const &);
@@ -92,6 +106,7 @@ template BSTValueEventSource<ViewCasterUpdateEvent>::~BSTValueEventSource();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>::~EventSource();
 template BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>::~EventSource();
 template BSTOptional<ACTOR_LIFE_STATE> & BSTOptional<ACTOR_LIFE_STATE>::operator=(BSTOptional<ACTOR_LIFE_STATE> const &);
+template void hkRefPtr<hknpSphereShape>::operator=(hknpSphereShape *);
 template bool BSTArrayConstIterator<BSTEventSink<ViewCasterUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ViewCasterUpdateEvent> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ViewCasterUpdateEvent> *const & BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;

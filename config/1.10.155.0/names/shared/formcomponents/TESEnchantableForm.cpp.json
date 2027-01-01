@@ -20,7 +20,6 @@
 "?DAT_1458cd0a0@f4m_140150840@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?EnchantmentItem_IsValidEnchantForObject@f4m_140150480@@YA_NPEAVEnchantmentItem@1@PEAVTESForm@@@Z": "?IsValidEnchantForObject@EnchantmentItem@@QEAA_NPEAVTESForm@@@Z",
 "?ExtraDataList_GetBaseCharge@f4m_140150610@@YAGPEAX@Z": "?GetBaseCharge@ExtraDataList@@QEBAGXZ",
-"?TESEnchantableForm_ClearDataComponent@f4m_140150470@@YAXXZ": "?ClearDataComponent@TESEnchantableForm@@UEAAXXZ",
 "?TESEnchantableForm_CopyComponent@TESEnchantableForm@f4m_140150540@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESEnchantableForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?TESEnchantableForm_GetFormBaseCharge@f4m_140150610@@YAGPEAX0@Z": "?GetFormBaseCharge@TESEnchantableForm@@SAGPEAVTESForm@@PEBVExtraDataList@@@Z",
 "?TESEnchantableForm_InitComponent@f4m_140150480@@YAXPEAUEnchantmentSlot@1@PEAVTESForm@@@Z": "?InitComponent@TESEnchantableForm@@UEAAXPEAVTESForm@@@Z",

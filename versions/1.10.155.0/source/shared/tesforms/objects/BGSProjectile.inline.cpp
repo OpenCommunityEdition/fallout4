@@ -1,8 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProjectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) Projectile;
 class __declspec(dllexport) BGSCollisionLayer;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/combat/projectile.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
@@ -11,6 +18,7 @@ class __declspec(dllexport) BGSCollisionLayer;
 #include "shared/tesforms/objects/tesobjectweap.h"
 
 template unsigned int BSLimit<unsigned int>(unsigned int, unsigned int, unsigned int);
+template bool TESFile::GetChunkDataStructStream<BGSProjectileData>(BGSProjectileData &);
 template bool TESForm::InitItemT<BGSCollisionLayer>(BGSCollisionLayer *&, unsigned int &);
 template bool TESForm::InitItemT<BGSCollisionLayer>(BGSCollisionLayer *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<TESObjectWEAP>(TESObjectWEAP *&, unsigned int &);

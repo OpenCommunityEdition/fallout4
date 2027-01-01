@@ -1469,65 +1469,6 @@ Scope_140259cd0* NVFlex_Timer_ctor(Scope_140259cd0* scope, const char* name)
 }
 }   // namespace f4m_140259cd0
 
-// @f4 0x140259fa0
-// hkLocalArray<hkHandle<short,32767,hknpShapeInstanceIdDiscriminant> >::hkLocalArray<hkHandle<short,32767,hknpShapeInstanceIdDiscriminant> >   hklocalarray.h:35
-namespace f4m_140259fb0 {
-// Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
-struct hkLifoAllocator_140259fb0 {
-    void* vtable;      // src: reasoned
-    void* m_impl;      // src: reasoned
-    int m_slabSize;    // src: reasoned
-    char* m_cur;       // src: reasoned
-    char* m_end;       // src: reasoned
-
-    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);  // slowBlockAlloc  src: reasoned
-
-    void* fastBlockAlloc(int numBytesIn) {
-        int numBytes = (numBytesIn + 127) & ~127;
-        void* result = m_cur;
-        char* nextPtr = m_cur + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end) {
-            m_cur = nextPtr;
-            return result;
-        }
-        return hkLifoAllocator_allocateFromNewSlab(numBytes);
-    }
-};
-
-extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
-
-// src: PC_PDB_2019 0x140259fb0 (hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>)
-typedef short hknpShapeInstanceId_140259fb0;
-
-// src: PC_PDB_2019 0x140259fb0 (hkLocalArray<...>, 32 bytes)
-struct hkLocalArray_140259fb0 {
-    hknpShapeInstanceId_140259fb0* m_data;          // src: reasoned (hkArray)
-    int m_size;                                     // src: reasoned (hkArray)
-    int m_capacityAndFlags;                         // src: reasoned (hkArray)
-    hknpShapeInstanceId_140259fb0* m_localMemory;   // src: PC_PDB_2019 0x140259fb0
-    int m_initialCapacity;                          // src: PC_PDB_2019 0x140259fb0
-
-    hkLocalArray_140259fb0* hkLocalArray_ctor(int capacity);
-};
-
-// src: PC_PDB_2019 0x140259fb0 (hkLocalArray<...>::hkLocalArray(capacity))
-hkLocalArray_140259fb0* hkLocalArray_140259fb0::hkLocalArray_ctor(int capacity) {
-    m_data = 0;
-    m_size = 0;
-    m_capacityAndFlags = (int)0x80000000;
-    m_initialCapacity = capacity;
-    hknpShapeInstanceId_140259fb0* memory = 0;
-    if (capacity) {
-        hkLifoAllocator_140259fb0* stack = (hkLifoAllocator_140259fb0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memory = (hknpShapeInstanceId_140259fb0*)stack->fastBlockAlloc(capacity * (int)sizeof(hknpShapeInstanceId_140259fb0));
-    }
-    m_data = memory;
-    m_localMemory = memory;
-    m_capacityAndFlags = capacity | (int)0x80000000;
-    return this;
-}
-}   // namespace f4m_140259fb0
-
 // @f4 0x14025a610
 // NVFlex::Timer<NVFlex::timer::CPU>::~Timer<NVFlex::timer::CPU>   timer.h:88
 namespace f4m_14025a620 {
@@ -1712,37 +1653,6 @@ struct Obj {
 
 int NVFlex_CollisionGeometryCache_NumShapes(Obj* self) { return self->m_value; }
 }   // namespace f4m_14025bcb0
-
-// @f4 0x14025c0c0
-// BSTHashMapBase<BSTHashMapTraits<NVFlex::CollisionGeometryCache::ShapeRef,FlexTriangleMesh *,BSTDefaultScatterTable<NVFlex::CollisionGeometryCache::ShapeRef,FlexTriangleMesh *> > >::Remove   bsthashmap.h:238
-namespace f4m_14025c0d0 {
-struct UnkTable_14025c0d0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_14025c0d0
-{
-    uint64_t unk00;
-    UnkTable_14025c0d0 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_14025c0d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_14025c0d0* owner, uint64_t* key)
-{
-    UnkTable_14025c0d0* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_14025c0d0
 
 // @f4 0x14025ca40
 // BSTArray<NVFlex::CollisionObjectInfo,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
@@ -1968,17 +1878,6 @@ void ListPushBack(ListHead* self, const ListValue* value)
 }
 }   // namespace f4m_14025de40
 
-// @f4 0x1429bd2c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429bd2d0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429bd2d0
-
 // @f4 0x1429bd2d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429bd2e0 {
@@ -2050,16 +1949,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458e10a8 = v;
 }
 }   // namespace f4m_1429bd350
-
-// @f4 0x142b60ba0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b60bb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b60bb0
 
 // @f4 0x142b60bb0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

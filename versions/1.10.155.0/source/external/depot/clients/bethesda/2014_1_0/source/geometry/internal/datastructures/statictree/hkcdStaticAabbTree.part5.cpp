@@ -4307,42 +4307,6 @@ struct hkArray_141f423b0 {
 template struct hkArray_141f423b0<Elem_141f423b0>;
 }   // namespace f4m_141f423b0
 
-// @f4 0x141f424d0
-// hkcdStaticTree::DefaultTreeStorage6::operator new   hkcdstatictree.h:304
-namespace f4m_141f424e0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint8_t pad[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-namespace hkcdStaticTree {
-
-class DefaultTreeStorage6 {
-public:
-    uint8_t data[0x30];
-    static void* operator new(unsigned __int64 nbytes);
-};
-
-// src: PC_PDB_2019 0x141f424e0
-void* DefaultTreeStorage6::operator new(unsigned __int64 nbytes) {
-    (void)nbytes;
-    hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->m_heap->blockAlloc(sizeof(DefaultTreeStorage6));
-}
-
-}  // namespace hkcdStaticTree
-}   // namespace f4m_141f424e0
-
 // @f4 0x141f42500
 // hkcdStaticAabbTree::operator delete   hkcdstaticaabbtree.h:26
 namespace f4m_141f42510 {

@@ -39,17 +39,6 @@ void InitializePackInItem(BGSPackIn* form)
 }
 }   // namespace f4m_1402f9020
 
-// @f4 0x1402f9020
-// <lambda_b27cb0d345b9f4a85702e7842c8b59f6>::<lambda_b27cb0d345b9f4a85702e7842c8b59f6>   bsqueuedresourcecollection.h:216
-namespace f4m_1402f9030 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1402f9030
-
 // @f4 0x1402f9030
 // <lambda_b27cb0d345b9f4a85702e7842c8b59f6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1402f9040 {

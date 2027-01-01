@@ -3,16 +3,11 @@
 "?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
 },
 "6": {
-"??$getElement@$02$0A@@hkMatrix4f@f4m_14197de00@@QEBA?BVhkSimdFloat32@1@XZ": "??$getElement@$02$0A@@hkMatrix4f@@QEBA?BVhkSimdFloat32@@XZ",
 "?DAT_143828480@f4m_14197d8d0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828650@f4m_14197dd90@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?add@hkMatrix4f@f4m_14197dcc0@@QEAAXAEBV12@@Z": "?add@hkMatrix4f@@QEAAXAEBV1@@Z",
 "?get4x4RowMajor@hkMatrix4f@f4m_14197da90@@QEBAXPEAM@Z": "?get4x4RowMajor@hkMatrix4f@@QEBAXPEIAM@Z",
 "?hkMatrix4UtilAlgo_setInverse@f4m_14197dc40@@YAXPEAX00@Z": "?setInverse@__hkMatrix4UtilAlgo@@YA?AUhkResult@@AEBVhkMatrix4f@@AEAV3@AEBVhkSimdFloat32@@@Z",
-"?hkMatrix4f_getElement@hkMatrix4f@f4m_14197ddd0@@QEBA?AT__m128@@XZ": "??$getElement@$02$00@hkMatrix4f@@QEBA?BVhkSimdFloat32@@XZ",
-"?hkMatrix4f_getElement_2@hkMatrix4f@f4m_14197dde0@@QEBA?BUhkSimdFloat32@2@XZ": "??$getElement@$02$01@hkMatrix4f@@QEBA?BVhkSimdFloat32@@XZ",
-"?hkMatrix4f_getElement_3@hkMatrix4f@f4m_14197ddf0@@QEBA?BUhkSimdFloat32@2@XZ": "??$getElement@$02$02@hkMatrix4f@@QEBA?BVhkSimdFloat32@@XZ",
-"?hkMatrix4f_getRow@f4m_14197de10@@YAXPEAUMatrix_14197de10@1@PEAT__m128@@@Z": "??$getRow@$02@hkMatrix4f@@QEBAXAEAVhkVector4f@@@Z",
 "?hkMatrix4f_isAffineTransformation@f4m_14197dd90@@YAIPEBUVec4@1@@Z": "?isAffineTransformation@hkMatrix4f@@QEBAIXZ",
 "?hkMatrix4f_isOk@f4m_14197dd40@@YA_NPEBUMatrix4_14197dd40@1@@Z": "?isOk@hkMatrix4f@@QEBA_NXZ",
 "?hkMatrix4f_set4x4ColumnMajor@f4m_14197da10@@YAXPEAUhkMatrix4f@1@PEBM@Z": "?set4x4ColumnMajor@hkMatrix4f@@QEAAXPEBM@Z",

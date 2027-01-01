@@ -5,102 +5,6 @@
 #include <atomic>
 #include "BSTArray.h"
 
-// @f4 0x14016a130
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14016a140 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14016a140
-
-// @f4 0x14016a180
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14016a190 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14016a190
-
-// @f4 0x14016a1d0
-// TESWeightForm::TESWeightForm   tesweightform.cpp:41
-namespace f4m_14016a1e0 {
-extern void* DAT_142c5a608[];
-
-void** TESWeightForm_ctor(void** apThis)
-{
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
-	*apThis = DAT_142c5a608;
-	return apThis;
-}
-}   // namespace f4m_14016a1e0
-
-// @f4 0x14016a1f0
-// TESWeightForm::~TESWeightForm   tesweightform.cpp:47
-namespace f4m_14016a200 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_14016a200(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_14016a200
-
-// @f4 0x14016a210
-// TESWeightForm::InitializeDataComponent   tesweightform.cpp:55
-namespace f4m_14016a220 {
-struct ObjectWithValue8 {
-  void *unk00;
-  uint32_t value08;
-};
-
-void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->value08 = 0; }
-}   // namespace f4m_14016a220
-
-// @f4 0x14016a220
-// TESWeightForm::ClearDataComponent   tesweightform.cpp:63
-namespace f4m_14016a230 {
-// Does nothing (an empty override or callback).
-void TESWeightForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_14016a230
-
 // @f4 0x14016a230
 // TESWeightForm::CopyComponent   tesweightform.cpp:70
 namespace f4m_14016a240 {
@@ -238,34 +142,6 @@ bool lambda_51419b00_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14016a620
 
-// @f4 0x14016a660
-// <lambda_51419b00d988c84e84c473f0289709a6>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14016a670 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_51419b00(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14016a670
-
 // @f4 0x14016a6e0
 // <lambda_c2496134fe44702ff3e9da80275655d7>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14016a6f0 {
@@ -387,17 +263,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429acf20
-
-// @f4 0x1429acf20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429acf30 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429acf30
 
 // @f4 0x1429acf30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -551,16 +416,6 @@ void ReleaseObjectHandleTable_142b584f0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b584f0
-
-// @f4 0x142b58540
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b58550 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b58550
 
 // @f4 0x142b58550
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

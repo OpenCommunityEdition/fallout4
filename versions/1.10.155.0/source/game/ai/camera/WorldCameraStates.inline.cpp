@@ -7,7 +7,10 @@ class __declspec(dllexport) NiPick;
 #ifdef BETAVERSION
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundnode.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #endif
 

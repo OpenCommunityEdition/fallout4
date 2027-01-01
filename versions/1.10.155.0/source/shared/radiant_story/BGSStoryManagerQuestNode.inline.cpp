@@ -12,6 +12,7 @@ class __declspec(dllexport) BGSStoryManagerNodeBase;
 #include "shared/radiant_story/bgsstorymanagernodebase.h"
 #include "shared/radiant_story/bgsstorymanagerquestnode.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESQuest *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);

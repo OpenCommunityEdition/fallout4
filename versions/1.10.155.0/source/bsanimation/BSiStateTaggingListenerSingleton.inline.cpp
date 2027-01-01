@@ -4,6 +4,8 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 
 #include "bsanimation/bsistatetagginglistenersingleton.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/custom/generator/bsistatetagging/iistatetagginglistenersingleton.h"
 
 template BSTSingletonSDM<BSiStateTaggingListenerSingleton, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();

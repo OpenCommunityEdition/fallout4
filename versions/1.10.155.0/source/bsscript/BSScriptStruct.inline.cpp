@@ -2,5 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSScript { class __declspec(dllexport) Struct; }
 
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptstruct.h"
 

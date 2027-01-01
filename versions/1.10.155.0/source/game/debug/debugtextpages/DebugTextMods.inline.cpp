@@ -1,10 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextMods.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #ifdef BETAVERSION
-#include "bssystem/bstsmartpointer.h"
-#include "shared/tesforms/objects/tesobject.h"
+#include "bscore/bstarray.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
-#ifdef BETAVERSION
-template TBO_InstanceData & BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-#endif

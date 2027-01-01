@@ -13,77 +13,6 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x140a229c0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140a229d0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140a229d0
-
-// @f4 0x140a22a10
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140a22a20 {
-struct Item_140a22a20
-{
-    uint8_t  unk00[0x0C];
-    volatile uint32_t flags; // 0x0C, bits 28-30: state
-};
-
-struct Manager_140a22a20
-{
-    uint8_t unk000[0x100];
-    uint8_t queue[1]; // 0x100
-};
-
-extern Manager_140a22a20* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* queue, Item_140a22a20* item);
-
-struct Visitor_140a22a20
-{
-    bool lambda_4b841932_op_call(Item_140a22a20* const& item);
-};
-
-// Queues items in state 1 or 2; always asks to continue.
-bool Visitor_140a22a20::lambda_4b841932_op_call(Item_140a22a20* const& item)
-{
-    Item_140a22a20* current = item;
-    Manager_140a22a20* manager = DAT_1458cd0a0;
-    uint32_t state = current->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->queue, current);
-        current->flags; // read again and dropped in the original
-    }
-    return true;
-}
-}   // namespace f4m_140a22a20
-
 // @f4 0x140a22c00
 // HUDComponentBase::UpdateHUDMode   hudcomponentbase.cpp:66
 namespace f4m_140a22c10 {
@@ -646,18 +575,6 @@ void InitIdentityMatrix_142a78e60()
 }
 }   // namespace f4m_142a78e60
 
-// @f4 0x142a78ea0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a78eb0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a78eb0
-
 // @f4 0x142a78eb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a78ec0 {
@@ -804,16 +721,6 @@ void DestroyNiPtrArray_142bc83d0() {
     }
 }
 }   // namespace f4m_142bc83d0
-
-// @f4 0x142bc8420
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc8430 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc8430
 
 // @f4 0x142bc8430
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

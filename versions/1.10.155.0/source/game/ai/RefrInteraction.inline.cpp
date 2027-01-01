@@ -1,13 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for RefrInteraction.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/refrinteraction.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<RefrInteraction::INTERACT_METHOD, IBSTCreator<RefrInteraction> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<RefrInteraction::INTERACT_METHOD>, BSTStaticHashMapBase<RefrInteraction::INTERACT_METHOD, IBSTCreator<RefrInteraction> const *, 2, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<RefrInteraction::INTERACT_METHOD, IBSTCreator<RefrInteraction> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IBSTCreator<RefrInteraction> const *>(BSTScatterTableEntry<RefrInteraction::INTERACT_METHOD, IBSTCreator<RefrInteraction> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, RefrInteraction::INTERACT_METHOD const &, IBSTCreator<RefrInteraction> const *&) const;
 template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(RefrInteraction *);

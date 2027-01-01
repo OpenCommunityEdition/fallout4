@@ -32,53 +32,6 @@ extern "C" Cls_140b37b50* nsHUDTypes_ObjectiveData_ctor(Cls_140b37b50* self, voi
 }
 }   // namespace f4m_140b37b50
 
-// @f4 0x140b37ea0
-// <lambda_825a184fdca8eda232b70a2d058d5234>::operator()   bgsbasealias.h:166
-namespace f4m_140b37eb0 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_825a184f_op_call: notify the optional object, then report success.
-int lambda_825a184f_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140b37eb0
-
-// @f4 0x140b37ed0
-// <lambda_825a184fdca8eda232b70a2d058d5234>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140b37ee0 {
-// src: PDB 1.10.155  (BGSBaseAlias_vtbl)
-struct BGSBaseAlias
-{
-    virtual void Destroy() {}
-    virtual bool Load(void*) { return false; }
-    virtual void InitItem(void*) {}
-    virtual void* QType() { return nullptr; }
-    virtual void* QExternalQuest() { return nullptr; }
-    virtual void ClearExternalQuest() {}
-    virtual void UpdateFromExternalAlias() {}
-    virtual void* GetLinkedAlias() { return nullptr; }
-};
-
-// Callback that refreshes an alias from its external source; result is a ForEachRes.
-// src: PDB 1.10.155
-__int64 lambda_825a184f(BGSBaseAlias* apAlias)
-{
-    if (apAlias != nullptr)
-        apAlias->UpdateFromExternalAlias();
-    return 1;
-}
-}   // namespace f4m_140b37ee0
-
 // @f4 0x142a843e0
 // `anonymous namespace'::`dynamic initializer for 'strCompleteQuestSound''   hudtypes.cpp:29
 namespace f4m_142a843f0 {

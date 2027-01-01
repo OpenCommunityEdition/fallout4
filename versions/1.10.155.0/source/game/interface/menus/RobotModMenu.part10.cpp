@@ -1199,34 +1199,6 @@ void RobotModMenu::RobotModMenu_Call(Message_140badba0* message)
 }
 }   // namespace f4m_140badba0
 
-// @f4 0x140bae2d0
-// <lambda_157759e63479f81d90eaa53f7b588d04>::operator()   aiprocess.h:1380
-namespace f4m_140bae2e0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_157759e6_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140bae2e0
-
-// @f4 0x140bae300
-// <lambda_e5e004170e1a34ce6a4b01dee76edffd>::operator()   aiprocess.h:1395
-namespace f4m_140bae310 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_e5e00417_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140bae310
-
 // @f4 0x140bae320
 // `anonymous namespace'::GetPrefixForKeywordAndIndex   robotmodmenu.cpp:113
 namespace f4m_140bae330 {
@@ -2928,35 +2900,6 @@ BSContainer::ForEachResult Lambda_140bb0e50::operator()(TESForm* apForm, uint32_
 }
 }   // namespace f4m_140bb0e50
 
-// @f4 0x140bb1020
-// <lambda_7d21b1b7b4aa78baa5523a1caa97fa19>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bb1030 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_7d21b1b7_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140bb1030
-
 // @f4 0x140bb1220
 // <lambda_719a34a92ac3205e44111441e9b4a9b1>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bb1230 {
@@ -2970,62 +2913,6 @@ bool lambda_719a34a9_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140bb1230
-
-// @f4 0x140bb12b0
-// <lambda_0ad667b0f0bef9b957628a369ee97f74>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bb12c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0ad667b0_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bb12c0
-
-// @f4 0x140bb1300
-// <lambda_0ad667b0f0bef9b957628a369ee97f74>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bb1310 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0ad667b0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bb1310
 
 // @f4 0x140bb1410
 // <lambda_6352efa189c0bd29990a5a525b5b4e85>::operator()   bsqueuedresourcecollection.h:251
@@ -3088,47 +2975,6 @@ bool lambda_b34ab00b(EventSink* sink)
     return true;
 }
 }   // namespace f4m_140bb1500
-
-// @f4 0x140bb1560
-// <lambda_cbb9c49bebaa3bee62689772f58a0930>::operator()   aiprocess.h:1441
-namespace f4m_140bb1570 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_cbb9c49b_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140bb1570
-
-// @f4 0x140bb15a0
-// <lambda_7cbc54c503c1914efb5b3edd9f52d1dc>::operator()   aiprocess.h:1453
-namespace f4m_140bb15b0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_7cbc54c5_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140bb15b0
 
 // @f4 0x140bb15e0
 // <lambda_95a4d1688d52be4c6f94e82681050918>::operator()   buildabot.h:154
@@ -3290,34 +3136,6 @@ int lambda_19891e11_op_call(Obj* obj, Arg2* a2, Arg3* a3) {
 }
 }   // namespace f4m_140bb1960
 
-// @f4 0x140bb1a40
-// <lambda_9df4f32c58e69b1cd947e00b982ff515>::operator()   aiprocess.h:1441
-namespace f4m_140bb1a50 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_9df4f32c_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140bb1a50
-
 // @f4 0x140bb1a90
 // <lambda_42dfe06b0a2accb885c812e5845ebe13>::operator()   bgsobjectinstanceextra.h:164
 namespace f4m_140bb1aa0 {
@@ -3406,46 +3224,6 @@ int lambda_c3fe7db8_op_call(void** a, int* b) {
     return 1;
 }
 }   // namespace f4m_140bb1b90
-
-// @f4 0x140bb1eb0
-// Find<BSTEventSink<ActorCPMEvent> *,ArrayEqualFunctor<BSTEventSink<ActorCPMEvent> *,BSTEventSink<ActorCPMEvent> *>,BSTArrayHeapAllocator,BSTEventSink<ActorCPMEvent> *>   bstarrayalg.h:197
-namespace f4m_140bb1ec0 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_2(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140bb1ec0
-
-// @f4 0x140bb1f00
-// Find<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator,BSTEventSink<ActorCPMEvent> *>   bstarrayalg.h:220
-namespace f4m_140bb1f10 {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
-    uint32_t field_c;
-    uint32_t size;
-};
-int32_t Find_3(PointerArray* array, void* const& item)
-{
-    int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140bb1f10
 
 // @f4 0x140bb20c0
 // Find<WorkbenchMenuBase::ModChoiceData,<lambda_e510a0a6acea201b8f6ae5c7a5b325f2>,BSTArrayHeapAllocator,BSTTuple<BGSMod::Attachment::Mod *,unsigned char> >   bstarrayalg.h:197
@@ -5687,57 +5465,6 @@ void BGSTypedFormValuePair_ForEachPair_4(Lambda_140bb3b10* arFunc, Array_140bb3b
 }
 }   // namespace f4m_140bb3b10
 
-// @f4 0x140bb3cc0
-// IsInArray<BSTEventSink<ActorCPMEvent> *,ArrayEqualFunctor<BSTEventSink<ActorCPMEvent> *,BSTEventSink<ActorCPMEvent> *>,BSTArrayHeapAllocator,BSTEventSink<ActorCPMEvent> *>   bstarrayalg.h:305
-namespace f4m_140bb3cd0 {
-struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
-
-// BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorCPMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// ArrayEqualFunctor<BSTEventSink<ActorCPMEvent>*, BSTEventSink<ActorCPMEvent>*>: tells whether two items are the same.
-struct BSTEventSinkActorCPMEventEqualFunctor {
-    bool operator()(const BSTEventSinkActorCPMEvent* a, const BSTEventSinkActorCPMEvent* b) const { return a == b; }
-};
-
-// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether equal() matches any item with key.
-bool IsInArray(BSTEventSinkActorCPMEventPtrArray& array, BSTEventSinkActorCPMEvent*& key, BSTEventSinkActorCPMEventEqualFunctor& equal)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (equal(static_cast<BSTEventSinkActorCPMEvent**>(array.data)[i], key)) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140bb3cd0
-
-// @f4 0x140bb3d20
-// IsInArray<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator,BSTEventSink<ActorCPMEvent> *>   bstarrayalg.h:310
-namespace f4m_140bb3d30 {
-struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
-
-// BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorCPMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Tells whether any item equals key.
-bool IsInArray(BSTEventSinkActorCPMEventPtrArray& array, BSTEventSinkActorCPMEvent*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkActorCPMEvent**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index != (uint32_t)-1;
-}
-}   // namespace f4m_140bb3d30
-
 // @f4 0x140bb4820
 // TMenuFactory<RobotModMenu,&g_pRobotModMenuNameA>::TMenuFactory<RobotModMenu,&g_pRobotModMenuNameA>   tmenufactory.h:39
 namespace f4m_140bb4830 {
@@ -5816,40 +5543,6 @@ _140bb4e30_ExtraObj::~_140bb4e30_ExtraObj() {
     vtbl = DAT_142c632e0;
 }
 }   // namespace f4m_140bb4e30
-
-// @f4 0x140bb4fc0
-// BSTEventSink<ActorCPMEvent>::`scalar deleting destructor'
-namespace f4m_140bb4fd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct ActorCPMEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UActorCPMEvent@@@@)
-template <>
-class BSTEventSink<ActorCPMEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<ActorCPMEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<ActorCPMEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<ActorCPMEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bb4fd0
 
 // @f4 0x140bb50b0
 // `anonymous namespace'::BaseBotConfirmCallback::`scalar deleting destructor'
@@ -5971,51 +5664,6 @@ void *ObjectStub::RobotModMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140bb51a0
 
-// @f4 0x140bb51d0
-// BSTArray<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140bb51e0 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_6(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140bb51e0
-
-// @f4 0x140bb5320
-// BSTArray<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bb5330 {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace f4m_140bb5330
-
 // @f4 0x140bb5690
 // BSTObjectArena<BuildABot::ModTreeNode *,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_140bb56a0 {
@@ -6077,17 +5725,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_140bb56a0
 
-// @f4 0x140bb5b10
-// RobotModMenu::GetCurrent3DLoaded   robotmodmenu.h:58
-namespace f4m_140bb5b20 {
-class RobotModMenu;
-
-bool RobotModMenu_GetCurrent3DLoaded(const RobotModMenu*)
-{
-    return true;
-}
-}   // namespace f4m_140bb5b20
-
 // @f4 0x140bb5b20
 // ActorState::GetHeadTracking   actorstate.h:61
 namespace f4m_140bb5b30 {
@@ -6105,40 +5742,6 @@ uint32_t Object_140bb5b30::ActorState_GetHeadTracking()
     return static_cast<uint32_t>(value) >> 31;
 }
 }   // namespace f4m_140bb5b30
-
-// @f4 0x140bb5c00
-// RobotModMenu::GetRankSuffix   robotmodmenu.h:70
-namespace f4m_140bb5c10 {
-extern char DAT_142c4bb83;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* RobotModMenu_GetRankSuffix() const;
-};
-
-const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
-{
-    return &DAT_142c4bb83;
-}
-}   // namespace f4m_140bb5c10
-
-// @f4 0x140bb5e70
-// BSTArray<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140bb5e80 {
-struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
-
-// BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorCPMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkActorCPMEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkActorCPMEvent*));
-}
-}   // namespace f4m_140bb5e80
 
 // @f4 0x140bb5ec0
 // `anonymous namespace'::BaseBotConfirmCallback::OnAccept   robotmodmenu.cpp:1127
@@ -6203,257 +5806,6 @@ void FavoriteMissingComponentsConfirmCallback_OnAccept(Container_140bb5ee0* cont
 }
 }   // namespace f4m_140bb5ee0
 
-// @f4 0x140bb5f70
-// RobotModMenu::QIgnoreRank   robotmodmenu.h:71
-namespace f4m_140bb5f80 {
-class RobotModMenu;
-
-bool RobotModMenu_QIgnoreRank(const RobotModMenu*)
-{
-    return true;
-}
-}   // namespace f4m_140bb5f80
-
-// @f4 0x140bb6050
-// BSTEventSource<ActorCPMEvent>::RegisterSink   bstevent.h:131
-namespace f4m_140bb6060 {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void BSTEventSource_RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_RegisterSink(BSTEventSink* sink) {
-    if (!sink) {
-        return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingRegisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(sink);
-        }
-    } else {
-        if (sinks.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(sink);
-        }
-    }
-
-    uint32_t unregIdx = pendingUnregisters.Find(sink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace f4m_140bb6060
-
-// @f4 0x140bb6420
-// BSTArray<BSTEventSink<ActorCPMEvent> *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140bb6430 {
-void BSTArray_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
-}   // namespace f4m_140bb6430
-
-// @f4 0x140bb69d0
-// RobotModMenu::ShouldInitToFirstMod   robotmodmenu.h:69
-namespace f4m_140bb69e0 {
-class RobotModMenu;
-
-bool RobotModMenu_ShouldInitToFirstMod(const RobotModMenu*)
-{
-    return false;
-}
-}   // namespace f4m_140bb69e0
-
-// @f4 0x140bb69e0
-// BSTEventSource<ActorCPMEvent>::UnregisterSink   bstevent.h:166
-namespace f4m_140bb69f0 {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void BSTEventSource_UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UnregisterSink(BSTEventSink* sink) {
-    if (!sink) {
-        return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
-        }
-    } else {
-        uint32_t sinkIdx = sinks.Find(sink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast(&sinks, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pendingRegisters.Find(sink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace f4m_140bb69f0
-
-// @f4 0x142a8a3c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8a3d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8a3d0
-
 // @f4 0x142a8a3d0
 // `anonymous namespace'::`dynamic initializer for 'KeywordAndIndexIntoDefaultObj''   robotmodmenu.cpp:111
 namespace f4m_142a8a3e0 {
@@ -6494,18 +5846,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a8a430
 
-// @f4 0x142a8a440
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a8a450 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a8a450
-
 // @f4 0x142a8a460
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a8a470 {
@@ -6517,30 +5857,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a8a470
-
-// @f4 0x142a8a480
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a8a490 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8a490
-
-// @f4 0x142a8a4a0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a8a4b0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a8a4b0
 
 // @f4 0x142a8a4c0
 // `dynamic initializer for 'g_RobotModMenuFactory''   robotmodmenu.cpp:57
@@ -6601,36 +5917,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145a687b8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a8a540
-
-// @f4 0x142bcfd10
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bcfd20 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bcfd20() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bcfd20
 
 // @f4 0x142bcfdd0
 // `anonymous namespace'::`dynamic atexit destructor for 'KeywordAndIndexIntoDefaultObj''

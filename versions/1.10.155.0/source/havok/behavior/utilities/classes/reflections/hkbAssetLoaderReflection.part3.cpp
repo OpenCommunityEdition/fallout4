@@ -96,42 +96,6 @@ void cleanupLoadedObjecthkbAssetBundleStringData_f(void)
 }
 }   // namespace f4m_1419b3500
 
-// @f4 0x1419b3670
-// hkbAssetBundleStringData::~hkbAssetBundleStringData
-namespace f4m_1419b3680 {
-// src: PC_PDB_2019 0x1419b3680
-
-extern "C" void hkStringPtr_dtor(void* str);
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-// src: Havok SDK
-struct StringPtr { void* data; };
-struct Bundle {
-    uint8_t pad[8];
-    StringPtr* strings;
-    int32_t count;
-    uint32_t capacity;
-    ~Bundle();
-};
-
-Bundle::~Bundle() {
-
-    StringPtr* arr = strings;
-    for (int32_t i = count - 1; i >= 0; --i) hkStringPtr_dtor(&arr[i]);
-    uint32_t cap = capacity;
-    count = 0;
-    if ((int32_t)cap >= 0) {
-        void* mgr = hkContainerHeapAllocator_s_alloc;
-        void** fn = *(void***)mgr;
-        uint32_t bytes = (cap & 0x3fffffff) * 8;
-        ((void (*)(void*, void*, uint32_t))fn[4])(mgr, strings, bytes);
-    }
-    strings = nullptr;
-    capacity = 0x80000000;
-    hkStringPtr_dtor(this);
-}
-}   // namespace f4m_1419b3680
-
 // @f4 0x1419b3810
 // hkbAssetBundleStringData::`scalar deleting destructor'
 namespace f4m_1419b3820 {

@@ -1,46 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESWater.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) CubeMapSide;
-class __declspec(dllexport) WadingWaterData;
-class __declspec(dllexport) NiColorA;
-class __declspec(dllexport) NiFrustumPlanes;
-class __declspec(dllexport) TESWaterDisplacement;
-class __declspec(dllexport) TESWaterObject;
-class __declspec(dllexport) TESWaterReflections;
-class __declspec(dllexport) NiFogProperty;
-class __declspec(dllexport) TESWaterNormals;
-class __declspec(dllexport) TESWaterSystem;
-class __declspec(dllexport) NiAVObject;
-class __declspec(dllexport) Main;
-class __declspec(dllexport) BSPortal;
-class __declspec(dllexport) TESWaterForm;
-class __declspec(dllexport) BSPortalSharedNode;
-class __declspec(dllexport) BSCompoundFrustum;
-class __declspec(dllexport) NiPlane;
-class __declspec(dllexport) BSCubeMapCamera;
-class __declspec(dllexport) BSSpinLock;
-
-#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
-#include "bsmain/bscompoundfrustum.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bsmultiboundaabb.h"
-#include "bsmain/bsportal.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsshader/bscubemapcamera.h"
-#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/shaders/bswatershadermaterial.h"
 #include "bssystem/bstsmartpointer.h"
-#include "game/misc/main.h"
-#include "gamebryo/corelibs/nimain/niavobject.h"
-#include "gamebryo/corelibs/nimain/nicolor.h"
-#include "gamebryo/corelibs/nimain/nifogproperty.h"
-#include "gamebryo/corelibs/nimain/nifrustumplanes.h"
-#include "gamebryo/corelibs/nimain/niplane.h"
+#include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
-#include "shared/tesforms/world/teswaterform.h"
+#include "gamebryo/corelibs/nimain/nitlistbase.h"
+#include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "shared/water/bgswateraudio.h"
 #include "shared/water/teswater.h"
 
@@ -72,6 +49,9 @@ template NiPointer<TESWaterObject>::NiPointer(TESWaterObject *);
 template NiPointer<TESWaterReflections>::NiPointer(NiPointer<TESWaterReflections> const &);
 template NiPointer<TESWaterReflections>::NiPointer(TESWaterReflections *);
 template NiPointer<TESWaterReflections>::NiPointer();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::NiTListBase();
+template NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::NiTMapBase(unsigned int);
+template NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::NiTPointerMap(unsigned int);
 template BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::~BSTArray();
@@ -86,6 +66,11 @@ template NiPointer<TESWaterDisplacement>::~NiPointer();
 template NiPointer<TESWaterNormals>::~NiPointer();
 template NiPointer<TESWaterObject>::~NiPointer();
 template NiPointer<TESWaterReflections>::~NiPointer();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::~NiTListBase();
+template NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::~NiTMapBase();
+template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::~NiTPointerListBase();
+template NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::~NiTPointerMap();
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>::operator=(unsigned int);
 template BSTSmartPointer<BSWaterShaderMaterial, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSWaterShaderMaterial, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSWaterShaderMaterial *);
 template NiPointer<BSCubeMapCamera> & NiPointer<BSCubeMapCamera>::operator=(BSCubeMapCamera *);
 template NiPointer<TESWaterDisplacement> & NiPointer<TESWaterDisplacement>::operator=(NiPointer<TESWaterDisplacement> const &);
@@ -123,7 +108,10 @@ template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::
 template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::Clear(bool);
+template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::ClearValue(NiTMapItem<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *> *);
 template BGSWaterAudio * BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>::Create();
+template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::DeleteItem(NiTListItem<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> *);
+template void NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::DeleteItem(NiTMapItem<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *> *);
 template void BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>::Destroy(BGSWaterAudio *);
 template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -133,14 +121,20 @@ template NiPointer<TESWaterDisplacement> const & BSTArray<NiPointer<TESWaterDisp
 template NiPointer<TESWaterNormals> const & BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<TESWaterObject> const & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<TESWaterReflections> const & BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *&) const;
+template void * NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetFirstPos() const;
+template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetNext(void *&, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, WadingWaterData *&) const;
 template void BSTSingletonSDM<BGSWaterAudio, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::InitSDM();
+template bool NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::IsKeysEqual(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::KeyToHashIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
 template void BSTSingletonSDM<BGSWaterAudio, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::KillSDM();
 template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template NiTMapItem<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *> * NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::NewItem();
 template unsigned int BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::QAllocSize() const;
 template void * BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>::QBuffer();
 template bool BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::QInitialized();
@@ -152,12 +146,17 @@ template void NiPointer<TESWaterDisplacement>::Release(TESWaterDisplacement *);
 template void NiPointer<TESWaterNormals>::Release(TESWaterNormals *);
 template void NiPointer<TESWaterObject>::Release(TESWaterObject *);
 template void NiPointer<TESWaterReflections>::Release(TESWaterReflections *);
+template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::RemoveAll();
+template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::RemoveAll();
+template bool NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::RemoveAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>);
 template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void NiTArray<bool, NiTMallocInterface<bool>>::SetAt(unsigned int, bool const &);
+template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::SetAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *);
+template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::SetValue(NiTMapItem<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *);
 template BSTArrayConstIterator<NiPointer<BSMultiBoundAABB>> BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiPointer<BSMultiBoundAABB>> BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::end() const;
 template TESWaterDisplacement * NiPointer<TESWaterDisplacement>::getPtr() const;

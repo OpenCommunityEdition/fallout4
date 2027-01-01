@@ -53,96 +53,6 @@ NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusC
 }
 }   // namespace f4m_141c709e0
 
-// @f4 0x141c70ab0
-// NiPSysEmitterInitialRadiusCtlr::LoadBinary   nipsysemitterinitialradiusctlr.cpp:76
-namespace f4m_141c70ac0 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c70ac0
-
-// @f4 0x141c70ac0
-// NiPSysEmitterInitialRadiusCtlr::LinkObject   nipsysemitterinitialradiusctlr.cpp:81
-namespace f4m_141c70ad0 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c70ad0
-
-// @f4 0x141c70ad0
-// NiPSysEmitterInitialRadiusCtlr::RegisterStreamables   nipsysemitterinitialradiusctlr.cpp:86
-namespace f4m_141c70ae0 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c70ae0
-
-// @f4 0x141c70ae0
-// NiPSysEmitterInitialRadiusCtlr::SaveBinary   nipsysemitterinitialradiusctlr.cpp:91
-namespace f4m_141c70af0 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c70af0
-
-// @f4 0x141c70af0
-// NiPSysEmitterInitialRadiusCtlr::IsEqual   nipsysemitterinitialradiusctlr.cpp:96
-namespace f4m_141c70b00 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c70b00
-
-// @f4 0x141c70bb0
-// NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr   nipsysemitterinitialradiusctlr.cpp:25
-namespace f4m_141c70bc0 {
-struct DispatchObject141c70bc0 { const void* dispatch; };
-extern const char DAT_142e29aa8[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c70bc0* self);
-
-DispatchObject141c70bc0* NiPSysEmitterInitialRadiusCtlr_ctor(DispatchObject141c70bc0* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e29aa8;
-    return self;
-}
-}   // namespace f4m_141c70bc0
-
-// @f4 0x141c70be0
-// NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr   nipsysemitterinitialradiusctlr.cpp:29
-namespace f4m_141c70bf0 {
-struct DispatchObject141c70bf0 { const void* dispatch; };
-extern const char DAT_142e29aa8[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c70bf0* self);
-
-DispatchObject141c70bf0* NiPSysEmitterInitialRadiusCtlr_ctor_2(DispatchObject141c70bf0* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e29aa8;
-    return self;
-}
-}   // namespace f4m_141c70bf0
-
 // @f4 0x141c70c10
 // NiPSysEmitterInitialRadiusCtlr::InterpTargetIsCorrectType   nipsysemitterinitialradiusctlr.cpp:34
 namespace f4m_141c70c20 {
@@ -267,42 +177,6 @@ void Object_141c70cd0::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float 
     inner->value = a_value;
 }
 }   // namespace f4m_141c70cd0
-
-// @f4 0x141c70cd0
-// CreateNS_NiPSysEmitterInitialRadiusCtlr::Create   nipsysemitterinitialradiusctlr.cpp:73
-namespace f4m_141c70ce0 {
-void NiPSysEmitterInitialRadiusCtlr_CreateObject();
-
-void CreateNS_NiPSysEmitterInitialRadiusCtlr_Create(void)
-{
-    NiPSysEmitterInitialRadiusCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c70ce0
-
-// @f4 0x141c70cf0
-// NiPSysEmitterInitialRadiusCtlr::`scalar deleting destructor'
-namespace f4m_141c70d00 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysEmitterInitialRadiusCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c70d00
 
 // @f4 0x142af3380
 // `dynamic initializer for 'NiPSysEmitterInitialRadiusCtlr::ms_RTTI''   nipsysemitterinitialradiusctlr.cpp:20

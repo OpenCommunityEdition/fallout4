@@ -555,15 +555,6 @@ void* hkpWheelFrictionConstraintAtom_Axle_ctor(void* value)
 }
 }   // namespace f4m_141df3bf0
 
-// @f4 0x141df3bf0
-// hkpOverwritePivotConstraintAtom::hkpOverwritePivotConstraintAtom   hkpconstraintatom.h:585
-namespace f4m_141df3c00 {
-void* hkpOverwritePivotConstraintAtom_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141df3c00
-
 // @f4 0x141df3c00
 // hkpWheelFrictionConstraintAtom::Axle::operator new   hkpconstraintatom.h:1064
 namespace f4m_141df3c10 {

@@ -305,54 +305,6 @@ void NiTCBRotKey_DeleteArray_2(void* memory)
 }
 }   // namespace f4m_141c54580
 
-// @f4 0x141c54810
-// NiTCBRotKey::Interpolate   nitcbrotkey.cpp:79
-namespace f4m_141c54820 {
-struct Arg2;
-struct Arg1;
-
-struct Member4_Arg2
-{
-	char data[0x2c];
-};
-
-struct Member30_Arg2
-{
-	char data[0x8];
-};
-
-struct Arg2
-{
-	char pad00[0x4];
-	Member4_Arg2 k4;
-	Member30_Arg2 k30;
-};
-
-struct Member4_Arg1
-{
-	char data[0x1c];
-};
-
-struct Member20_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x4];
-	Member4_Arg1 k4;
-	Member20_Arg1 k20;
-};
-
-void NiQuaternion_Squad(unsigned __int64, float, void*, void*, void*, void*);
-
-void NiTCBRotKey_Interpolate_2(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	NiQuaternion_Squad(auiArg3, afArg0, &apArg1->k4, &apArg1->k20, &apArg2->k30, &apArg2->k4);
-}
-}   // namespace f4m_141c54820
-
 // @f4 0x141c54900
 // NiTCBRotKey::FillDerivedVals   nitcbrotkey.cpp:126
 namespace f4m_141c54910 {
@@ -537,19 +489,6 @@ Object* NiTCBRotKey_ctor(Object* object)
     return object;
 }
 }   // namespace f4m_141c54e10
-
-// @f4 0x141c54e30
-// NiTCBRotKeyautoloader::NiTCBRotKeyautoloader   nitcbrotkey.cpp:20
-namespace f4m_141c54e40 {
-extern int NiTCBRotKeyautoloaderresult;
-int NiTCBRotKey_RegisterLoader(void*);
-
-void* NiTCBRotKeyautoloader_ctor(void* apArg1)
-{
-    NiTCBRotKeyautoloaderresult = NiTCBRotKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c54e40
 
 // @f4 0x141c54e60
 // NiTCBRotKey::`vector deleting destructor'

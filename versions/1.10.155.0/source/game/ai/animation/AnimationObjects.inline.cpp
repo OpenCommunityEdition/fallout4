@@ -3,20 +3,56 @@
 class __declspec(dllexport) TESObjectANIO;
 
 #include "bsanimation/bsanimationstream.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/animation/animationobjects.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/tesforms/objects/tesobjectanio.h"
 
+template unsigned int BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<AnimationObject *>(AnimationObject *);
+template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<AnimationObject *>(unsigned int, unsigned int, AnimationObject *);
 template bool BGSLoadGameBuffer::LoadFormID<TESObjectANIO>(TESObjectANIO *&);
 template bool IAnimationStreamRead::Read<unsigned int>(unsigned int &);
 template bool IAnimationStreamWrite::Write<unsigned int>(unsigned int const &);
+template BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> *);
+template BSTSingletonSDM<AnimationObjects, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<AnimationObjects, BSTSingletonSDMOpStaticBuffer<AnimationObjects>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<AnimationObjects>::BSTSingletonSDMOpStaticBuffer();
+template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(AnimationObject *);
 template NiPointer<QueuedAnimationObject>::NiPointer(NiPointer<QueuedAnimationObject> const &);
 template NiPointer<QueuedAnimationObject>::NiPointer();
+template BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
+template BSTSingletonSDM<AnimationObjects, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<AnimationObjects, BSTSingletonSDMOpStaticBuffer<AnimationObjects>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<AnimationObjects>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template NiPointer<QueuedAnimationObject>::~NiPointer();
 template NiPointer<QueuedAnimationObject> & NiPointer<QueuedAnimationObject>::operator=(NiPointer<QueuedAnimationObject> const &);
 template NiPointer<QueuedAnimationObject> & NiPointer<QueuedAnimationObject>::operator=(QueuedAnimationObject *);
+template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator==(AnimationObject const *) const;
 template bool NiPointer<QueuedAnimationObject>::operator==(QueuedAnimationObject *) const;
+template bool BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
+template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator!=(AnimationObject const *) const;
 template bool NiPointer<QueuedAnimationObject>::operator!=(QueuedAnimationObject *) const;
+template BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template AnimationObject * BSTSmartPointerIntrusiveRefCount<AnimationObject>::Acquire(AnimationObject *);
 template QueuedAnimationObject * NiPointer<QueuedAnimationObject>::Acquire(QueuedAnimationObject *);
+template unsigned int BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTSmartPointerIntrusiveRefCount<AnimationObject>::Release(AnimationObject *);
 template void NiPointer<QueuedAnimationObject>::Release(QueuedAnimationObject *);
+template void BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();

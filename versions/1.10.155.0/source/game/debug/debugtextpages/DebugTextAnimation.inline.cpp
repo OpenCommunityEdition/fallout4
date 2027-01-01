@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextAnimation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace AnimationSystemUtils { struct __declspec(dllexport) GetMotionStateFunctor; }
+class __declspec(dllexport) BSAnimationGraphManager;
 namespace BSAnimGraphVisit { class __declspec(dllexport) BShkbVisitor; }
 class __declspec(dllexport) IMovementQueryState;
+class __declspec(dllexport) bhkCharacterController;
+class __declspec(dllexport) hkbBlendingTransitionEffect;
+class __declspec(dllexport) BShkbAnimationGraph;
 class __declspec(dllexport) hkbStateMachine;
 #endif
 
@@ -11,22 +16,37 @@ class __declspec(dllexport) hkbStateMachine;
 #include <xmemory0>
 #include <xtr1common>
 #include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bsanimationgraphevent.h"
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationgraphvisitation.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/imovementquerystate.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/animation/animationobjects.h"
+#include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "shared/animation/animationsystemutils.h"
+#include "shared/animation/animationsystemutils_visitor.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -44,21 +64,36 @@ template bool IsInArray<BGSBehaviorRootData, BSScrapArrayAllocator, BGSBehaviorR
 template bool IsInObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, BSFixedString, 32>(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> const &, BSFixedString const &);
 template BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount> && std::forward<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount> &);
 template BSScrapArray<BSTTuple<BSFixedString, float>>::BSScrapArray();
+template BSScrapArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>>::BSScrapArray();
 template BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray();
+template BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount> *);
+template BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &&);
 template std::allocator<std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::allocator<std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator();
 template BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
 template BSTTuple<BSFixedString, float>::~BSTTuple();
 template std::_Func_base<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<BSContainer::ForEachResult (BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>)>::~function();
+template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator==(AnimationObject const *) const;
+template bool BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
+template bool BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>::operator!=(AnimationObject const *) const;
+template BSTEventSource<BSAnimationGraphEvent> *& BSTArray<BSTEventSource<BSAnimationGraphEvent> *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTTuple<BSFixedString, float> & BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSAnimationGraphManager::DependentManagerSmartPtr const & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hkbStateMachine::ActiveTransitionInfo const & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::operator[](int) const;
 template hkbEventProperty & hkArrayBase<hkbEventProperty>::operator[](int);
 template bool ArrayEqualFunctor<BGSBehaviorRootData, BGSBehaviorRootData>::operator()(BGSBehaviorRootData const &, BGSBehaviorRootData const &) const;
 template BSContainer::ForEachResult std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>) const;
 template void BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<BSFixedString, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSFixedString>);
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSFixedString>);
@@ -67,7 +102,9 @@ template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::RemoveFast(unsigne
 template bool std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<BSContainer::ForEachResult, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayIterator<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationObject, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
 template struct Emit<const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & (hkbStateMachine::*)(), &hkbStateMachine::getActiveTransitionInfo>;
 template int hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::getSize() const;

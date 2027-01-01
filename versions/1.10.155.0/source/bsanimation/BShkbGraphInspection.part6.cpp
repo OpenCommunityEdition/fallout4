@@ -711,46 +711,6 @@ bool lambda_ccf6d398(ManagedObject* const& object)
 }
 }   // namespace f4m_14172c910
 
-// @f4 0x14172c960
-// AllocateSufficient<BShkbUtils::StateRecursionData,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_14172c970 {
-// One stored element: three 64-bit words.
-struct ScrapArrayItem
-{
-    uint64_t value[3];
-};
-
-// Where a scrap array gets its block from: a heap, the block itself and how many elements fit.
-class BSScrapArrayAllocator
-{
-public:
-    void* scrapHeap;         // 0x00
-    ScrapArrayItem* buffer;  // 0x08
-    uint32_t capacity;       // 0x10
-};
-
-// The array itself: the allocator state followed by the live element count.
-struct ScrapArray : BSScrapArrayAllocator
-{
-    uint32_t count;          // 0x18
-};
-
-void BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>* allocator,
-                   uint32_t capacity, uint32_t required, uint32_t itemSize);
-
-// Makes room for `extraCount` more elements, growing the block when the count would pass the capacity.
-void AllocateSufficient_f(ScrapArray* array, uint32_t extraCount)
-{
-    const uint32_t required = array->count + extraCount;
-    const uint32_t capacity = array->capacity;
-    if (required > capacity)
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-        BSTArrayBase_SetAllocSize(&array->count, &allocator, capacity, required, sizeof(ScrapArrayItem));
-    }
-}
-}   // namespace f4m_14172c970
-
 // @f4 0x14172cbf0
 // BSScrapArray<BShkbUtils::StateRecursionData>::~BSScrapArray<BShkbUtils::StateRecursionData>
 namespace f4m_14172cc00 {

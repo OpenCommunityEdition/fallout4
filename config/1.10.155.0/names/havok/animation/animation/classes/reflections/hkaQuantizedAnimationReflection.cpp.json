@@ -19,7 +19,6 @@
 "?getVtablehkaQuantizedAnimation_f@f4m_142b145a0@@YAPEAXXZ": "getVtablehkaQuantizedAnimation",
 "?hkClass_ctor@f4m_142b144d0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142b14540@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e13a80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkaAnimationClass@f4m_142b144d0@@3PAEA": "?hkaAnimationClass@@3VhkClass@@B",
 "?hkaQuantizedAnimationClass_f@f4m_142b144d0@@3PAEA": "?hkaQuantizedAnimationClass@@3VhkClass@@B",
 "?hkaQuantizedAnimationTrackCompressionParamsClass_f@f4m_142b14540@@3PAEA": "?hkaQuantizedAnimationTrackCompressionParamsClass@@3VhkClass@@B",
@@ -29,11 +28,9 @@
 "?hkaQuantizedAnimation_ctor@f4m_141e13a40@@YAPEAXPEAUObject@1@H@Z": "??0hkaQuantizedAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkaQuantizedAnimation_handleEndian@f4m_141e13a00@@YAXPEAX@Z": "?handleEndian@hkaQuantizedAnimation@@AEAAXXZ",
 "?hkaQuantizedAnimation_handleEndian@f4m_141e13a40@@YAXPEAUObject@1@H@Z": "?handleEndian@hkaQuantizedAnimation@@AEAAXXZ",
-"?hkaQuantizedAnimation_op_delete@f4m_141e13a80@@YAXPEAUGameObject@1@_K@Z": "??3hkaQuantizedAnimation@@SAXPEAX_K@Z",
 "?init_hkaQuantizedAnimationClass@f4m_142b144d0@@YAXXZ": "`dynamic initializer for 'hkaQuantizedAnimationClass''",
 "?init_hkaQuantizedAnimationTrackCompressionParamsClass@f4m_142b14540@@YAXXZ": "`dynamic initializer for 'hkaQuantizedAnimationTrackCompressionParamsClass''",
 "?init_hkaQuantizedAnimationTypeInfo@f4m_142b145a0@@YAXXZ": "`dynamic initializer for 'hkaQuantizedAnimationTypeInfo''",
-"?target_141e13ad0@f4m_141e13ad0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaQuantizedAnimation@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaQuantizedAnimation_dtor": "??1hkaQuantizedAnimation@@UEAA@XZ"
 }

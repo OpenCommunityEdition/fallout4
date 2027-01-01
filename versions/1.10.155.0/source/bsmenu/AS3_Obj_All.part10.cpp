@@ -2484,37 +2484,6 @@ void Scaleform_HashSetBase_Add_3(uint64_t argument1,uint64_t argument2,uint64_t 
 }
 }   // namespace f4m_14215cff0
 
-// @f4 0x14215d1d0
-// Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl::RegExp>   as3_vm.h:2400
-namespace f4m_14215d1e0 {
-namespace Scaleform { namespace GFx { namespace AS3 {
-class Object;
-class Value;
-class CheckResult {
-public:
-    CheckResult(bool r) : Result(r) {}
-    bool Result;
-};
-template <class T> class SPtr { public: T* pObject; };
-namespace Instances { namespace fl { class RegExp; } }
-class VM {
-public:
-    template <class T>
-    CheckResult ConstructBuiltinObject(SPtr<T>& pobj, const char* gname, unsigned argc, const Value* argv);
-private:
-    CheckResult constructBuiltinObject(SPtr<Object>& pobj, const char* gname, unsigned argc, const Value* argv);
-};
-}}}
-
-using namespace Scaleform::GFx::AS3;
-
-// src: PC_PDB_2019 0x14215d1e0
-template <>
-CheckResult VM::ConstructBuiltinObject<Instances::fl::RegExp>(SPtr<Instances::fl::RegExp>& pobj, const char* gname, unsigned argc, const Value* argv) {
-    return constructBuiltinObject(reinterpret_cast<SPtr<Object>&>(pobj), gname, argc, argv);
-}
-}   // namespace f4m_14215d1e0
-
 // @f4 0x14215d920
 // Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Object::DynAttrsKey,Scaleform::GFx::AS3::Value,Scaleform::GFx::AS3::Object::DynAttrsKey::HashFunctor>,Scaleform::HashNode<Scaleform::GFx   sf_hash.h:676
 namespace f4m_14215d930 {
@@ -63984,91 +63953,6 @@ void fl_XMLList_SetTargetProperty(Holder_1421a03d0* holder, RefCounted_1421a03d0
         ++ref->refCount;
 }
 }   // namespace f4m_1421a03d0
-
-// @f4 0x1421a0420
-// Scaleform::GFx::AS3::Instances::fl::Namespace::SetUri   as3_obj_namespace.h:119
-namespace f4m_1421a0430 {
-namespace Scaleform { namespace GFx
-{
-    class ASStringManager;
-
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
-
-    class ASConstString
-    {
-    protected:
-        void AssignNode(ASStringNode* pnode) const
-        {
-            pnode->AddRef();
-            pNode->Release();
-            pNode = pnode;
-        }
-
-        mutable ASStringNode* pNode;
-    };
-
-    class ASString : public ASConstString
-    {
-    public:
-        void operator=(const ASString& src) { AssignNode(src.pNode); }
-    };
-} }
-
-namespace Scaleform { namespace GFx { namespace AS3
-{
-    class Value;
-} } }
-
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
-    using namespace Scaleform::GFx;
-    using namespace Scaleform::GFx::AS3;
-
-    class GASRefCountBase
-    {
-    public:
-        virtual ~GASRefCountBase();
-
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-    };
-
-    class Namespace : public GASRefCountBase
-    {
-    public:
-        void SetUri(ASString const& value);
-
-        ASString Uri;
-    };
-
-    // src: PC_PDB_2019 0x1421a0430
-    void Namespace::SetUri(ASString const& value)
-    {
-        Uri = value;
-    }
-} } } } }
-}   // namespace f4m_1421a0430
 
 // @f4 0x1421a0540
 // Scaleform::GFx::AS3::Classes::ClassClass::SetupPrototype   as3_obj_classclass.cpp:36

@@ -20,6 +20,9 @@ class __declspec(dllexport) NiTimeController;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bssystemfile.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
@@ -44,6 +47,7 @@ class __declspec(dllexport) NiTimeController;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -127,15 +131,22 @@ template void std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::E
 #ifdef BETAVERSION
 template unsigned int AddUnique<NiTexture *, BSScrapArrayAllocator>(BSTArray<NiTexture *, BSScrapArrayAllocator> &, NiTexture *const &);
 template void BSTArray<NiTexture *, BSScrapArrayAllocator>::ConstructItems<NiTexture *const &>(unsigned int, unsigned int, NiTexture *const &);
+template void BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::ConstructItems<TESObjectREFR *const &>(unsigned int, unsigned int, TESObjectREFR *const &);
 template unsigned int Find<NiTexture *, ArrayEqualFunctor<NiTexture *, NiTexture *>, BSScrapArrayAllocator, NiTexture *>(BSTArray<NiTexture *, BSScrapArrayAllocator> const &, NiTexture *const &, unsigned int, ArrayEqualFunctor<NiTexture *, NiTexture *> const &);
 template unsigned int Find<NiTexture *, BSScrapArrayAllocator, NiTexture *>(BSTArray<NiTexture *, BSScrapArrayAllocator> const &, NiTexture *const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &, unsigned int, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *> const &);
+template unsigned int Find<TESObjectREFR *, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &);
 template BSScrapArray<NiTexture *>::BSScrapArray();
 template BSTArray<NiTexture *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<NiTexture *, BSScrapArrayAllocator>::~BSTArray();
 template NiTexture *const & BSTArray<NiTexture *, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template TESObjectREFR *const & BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<NiTexture *, NiTexture *>::operator()(NiTexture *const &, NiTexture *const &) const;
+template bool ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>::operator()(TESObjectREFR *const &, TESObjectREFR *const &) const;
 template unsigned int BSTArray<NiTexture *, BSScrapArrayAllocator>::Add(NiTexture *const &);
+template unsigned int BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::Add(TESObjectREFR *const &);
 template unsigned int BSTArray<NiTexture *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<NiTexture *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiTexture *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 #endif

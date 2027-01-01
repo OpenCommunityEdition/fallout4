@@ -1319,20 +1319,6 @@ bool lambda_c40ca313_op_call(WorkQueue* queue, WorkBatch* batch)
 }
 }   // namespace f4m_140f8eb50
 
-// @f4 0x140f8eba0
-// <lambda_9a5fccf987a8fe6d5c0066c9597b4b2c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f8ebb0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_9a5fccf9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f8ebb0
-
 // @f4 0x140f8ec20
 // <lambda_a47ad428b6fb6d7ed4468685dd7d94e3>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f8ec30 {
@@ -1346,62 +1332,6 @@ bool lambda_a47ad428_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140f8ec30
-
-// @f4 0x140f8ecb0
-// <lambda_9c1a1c02e42c90c268f6c15543e338c8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f8ecc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9c1a1c02_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f8ecc0
-
-// @f4 0x140f8ed00
-// <lambda_9c1a1c02e42c90c268f6c15543e338c8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f8ed10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9c1a1c02(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f8ed10
 
 // @f4 0x140f8ed80
 // <lambda_5ac8c4ef7feac4551ad0d872213906b7>::operator()   bsqueuedresourcecollection.h:251
@@ -1429,43 +1359,6 @@ bool lambda_5ac8c4ef(void* entry)
     return true;
 }
 }   // namespace f4m_140f8edb0
-
-// @f4 0x140f8edd0
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Add<AnimationObject *>   bstarray.inl:629
-namespace f4m_140f8ede0 {
-// A reference-counted object the array keeps pointers to.
-struct ReferencedObject_140f8ede0 {
-    void* dispatch;
-    uint64_t unk08[2];
-    long referenceCount;
-};
-
-// The array's element: keeps its object alive for as long as it is stored.
-struct ObjectPointer_140f8ede0 {
-    ReferencedObject_140f8ede0* object;
-
-    explicit ObjectPointer_140f8ede0(ReferencedObject_140f8ede0* value) : object(value)
-    {
-        if (value)
-            _InterlockedIncrement(&value->referenceCount);
-    }
-};
-
-// A BSTArray of ObjectPointer on the heap allocator.
-struct ObjectPointerArray_140f8ede0 : BSTArrayHeapAllocator {
-    BSTArrayBase base;
-};
-
-// Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add(ObjectPointerArray_140f8ede0* array, ReferencedObject_140f8ede0* object)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(ObjectPointer_140f8ede0));
-    if (index != uint32_t(-1))
-        new (static_cast<ObjectPointer_140f8ede0*>(array->data) + index) ObjectPointer_140f8ede0(object);
-    return index;
-}
-}   // namespace f4m_140f8ede0
 
 // @f4 0x140f8ee70
 // BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_19b3bd4fe9489aa9684c00e286fc3828> >   bstarray.h:700
@@ -1770,125 +1663,6 @@ template BSVisitControl TraverseScenegraphAVObjects<GraphVisitor>( NiAVObject* a
 }  // namespace BSVisit
 }   // namespace f4m_140f8f190
 
-// @f4 0x140f8f260
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140f8f270 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140f8f270
-
-// @f4 0x140f8f320
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::~BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140f8f330 {
-// A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
-class AnimationObject
-{
-public:
-    virtual ~AnimationObject();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;
-};
-
-// The reference-count policy of BSTSmartPointer for objects that count their own references.  src: PC_PDB_2019 (class name)
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-// A counted reference to an object, released through its policy.  src: PC_PDB_2019 (class name)
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    ~BSTSmartPointer()
-    {
-        T* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            delete held;
-        }
-    }
-
-    T* object;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray();
-
-    void Clear(bool freeMemory)
-    {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            if (freeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-};
-
-// Destroys every element, frees the block, and destroys the bases.
-// src: PC_PDB_2019 0x140f8f330
-template <class T, class Allocator>
-BSTArray<T, Allocator>::~BSTArray()
-{
-    Clear(true);
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-
-template BSTArray<BSTSmartPointer<AnimationObject, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
-}   // namespace f4m_140f8f330
-
-// @f4 0x140f8f560
-// BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140f8f570 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTSmartPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 24)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140f8f570
-
 // @f4 0x140f8f5d0
 // AnimationObject::`scalar deleting destructor'
 namespace f4m_140f8f5e0 {
@@ -1915,168 +1689,6 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140f8f5e0
-
-// @f4 0x140f8f650
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140f8f660 {
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
-}   // namespace f4m_140f8f660
-
-// @f4 0x140f8f690
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140f8f6a0 {
-struct RefCounted_140f8f6a0
-{
-    virtual void Release(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;              
-};
-
-struct Array_140f8f6a0
-{
-    RefCounted_140f8f6a0** data;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t size;
-};
-
-void BSTArray_Clear(Array_140f8f6a0* array, uint8_t freeMemory)
-{
-    RefCounted_140f8f6a0** items = array->data;
-    if (items != 0)
-    {
-        uint32_t count = array->size;
-        for (uint32_t i = 0; i < count; ++i)
-        {
-            RefCounted_140f8f6a0* item = items[i];
-            if (item != 0 && _InterlockedDecrement(&item->refCount) == 0)
-                item->Release(1);
-        }
-
-        if (freeMemory)
-            ((BSTArrayHeapAllocator*)array)->Deallocate();
-
-        array->size = 0;
-    }
-}
-}   // namespace f4m_140f8f6a0
-
-// @f4 0x140f8f710
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140f8f720 {
-struct RefCountedObject
-{
-    virtual void unk00(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;
-};
-
-struct RefArray_140f8f720
-{
-    RefCountedObject** items;
-};
-
-void BSTArray_DestructItems(RefArray_140f8f720* array, uint32_t startIndex, uint32_t count)
-{
-    RefCountedObject** slot = &array->items[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        RefCountedObject* object = *slot;
-        if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
-            object->unk00(1);
-        ++slot;
-    }
-}
-}   // namespace f4m_140f8f720
-
-// @f4 0x140f8f770
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140f8f780 {
-struct BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>
-
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-struct BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace f4m_140f8f780
-
-// @f4 0x140f8f7f0
-// BSTArray<BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140f8f800 {
-struct _140f8f800_Ref {
-    void* vtbl;
-    uint8_t pad08[16];
-    volatile long refCount;
-    void Delete(int d) {
-        typedef void (__fastcall *Fn)(void*, int);
-        (*(Fn**)this)[0](this, d);
-    }
-};
-
-struct _140f8f800_Ptr {
-    _140f8f800_Ref* p;
-    ~_140f8f800_Ptr() {
-        _140f8f800_Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
-            r->Delete(1);
-        }
-    }
-};
-
-struct _140f8f800_Arr {
-    _140f8f800_Ptr* data;
-    uint32_t pad08;
-    uint32_t cap;
-    uint32_t size;
-
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
-};
-
-void __fastcall _140f8f800_Arr::RemoveRange(uint32_t idx, uint32_t count) {
-    uint32_t tail = size - idx - count;
-    uint32_t moveCnt = count;
-    if (tail < count) {
-        moveCnt = tail;
-    }
-    _140f8f800_Ptr* p = &data[idx];
-    if (count) {
-        uint64_t i = count;
-        do {
-            p->~_140f8f800_Ptr();
-            ++p;
-            --i;
-        } while (i);
-    }
-    ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
-    size -= count;
-}
-}   // namespace f4m_140f8f800
 
 // @f4 0x142ab3740
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -2111,18 +1723,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ab3780
 
-// @f4 0x142ab3790
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab37a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ab37a0
-
 // @f4 0x142ab37a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142ab37b0 {
@@ -2134,18 +1734,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142ab37b0
-
-// @f4 0x142ab37f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ab3800 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ab3800
 
 // @f4 0x142ab3800
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -2263,16 +1851,6 @@ void destroy_HandleEntries()
     while (--remaining >= 0);
 }
 }   // namespace f4m_142be7da0
-
-// @f4 0x142be7e00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be7e10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be7e10
 
 // @f4 0x142be7e10
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

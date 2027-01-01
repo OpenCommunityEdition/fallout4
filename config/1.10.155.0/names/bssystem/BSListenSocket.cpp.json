@@ -5,7 +5,6 @@
 "?BSFixedString_ctor_2@f4m_141b67820@@YA_K_K0@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSListenSocket_Bind@ListenSocket141b67b30@f4m_141b67b30@@QEAAXXZ": "?Bind@BSListenSocket@@IEBAXXZ",
 "?BSListenSocket_Bind@f4m_141b679a0@@YAXPEAUObject@1@@Z": "?Bind@BSListenSocket@@IEBAXXZ",
-"?BSListenSocket_Create@FUN_141b67a60_Connection@f4m_141b67a60@@QEAAXXZ": "?Create@BSListenSocket@@IEAAXXZ",
 "?BSListenSocket_Initialize@f4m_141b677a0@@YAXPEAUObject@1@@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
 "?BSListenSocket_Initialize@f4m_141b67820@@YA_K_K@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
 "?BSListenSocket_Initialize@f4m_141b678a0@@YAXPEAX@Z": "?Initialize@BSListenSocket@@IEAAXXZ",

@@ -8,7 +8,6 @@
 "3": {
 "??0hkbPoseStoringGeneratorOutputListener@f4m_141deeb30@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbPoseStoringGeneratorOutputListener@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkbPoseStoringGeneratorOutputListener@f4m_141deeba0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbPoseStoringGeneratorOutputListener@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??1hkbPoseStoringGeneratorOutputListener@f4m_141deef30@@UEAA@XZ": "??1hkbPoseStoringGeneratorOutputListener@@UEAA@XZ",
 "??_7hkbPoseStoringGeneratorOutputListener@f4m_141deeba0@@6B@": "??_7hkbPoseStoringGeneratorOutputListener@@6B@",
 "?DAT_142c4a7c0@f4m_141deec80@@3DA": "??_7hkBaseObject@@6B@",
 "?DAT_142e6f1c8@f4m_141deeac0@@3EA": "??_7StoredPose@hkbPoseStoringGeneratorOutputListener@@6B@",
@@ -36,7 +35,6 @@
 "?hkClass_ctor@f4m_142b04f10@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141deec80@@3VObject_141de0800@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141deed40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141deef30@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142b04f10@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hkbGeneratorOutputListenerClass@f4m_142b04ea0@@3PAEA": "?hkbGeneratorOutputListenerClass@@3VhkClass@@B",
 "?hkbPoseStoringGeneratorOutputListenerClass_f@f4m_142b04ea0@@3PAEA": "?hkbPoseStoringGeneratorOutputListenerClass@@3VhkClass@@B",
@@ -48,21 +46,10 @@
 "?hkbPoseStoringGeneratorOutputListener_StoredPose_dtor@f4m_141deec80@@YAXPEAUBufferEntry_141deec80@1@@Z": "??1StoredPose@hkbPoseStoringGeneratorOutputListener@@UEAA@XZ",
 "?hkbPoseStoringGeneratorOutputListener_StoredPose_op_delete@f4m_141deed40@@YAXPEAUGameObject@1@_K@Z": "??3StoredPose@hkbPoseStoringGeneratorOutputListener@@SAXPEAX_K@Z",
 "?hkbPoseStoringGeneratorOutputListener_ctor@f4m_141deeb00@@YAXPEAX@Z": "??0hkbPoseStoringGeneratorOutputListener@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbPoseStoringGeneratorOutputListener_scalar_deleting_destructor@f4m_141deef30@@YAPEAXPEAVhkbPoseStoringGeneratorOutputListener@1@I@Z": "??_EhkbPoseStoringGeneratorOutputListener@@UEAAPEAXI@Z",
 "?init_hkbPoseStoringGeneratorOutputListenerClass@f4m_142b04ea0@@YAXXZ": "`dynamic initializer for 'hkbPoseStoringGeneratorOutputListenerClass''",
 "?init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass@f4m_142b04f10@@YAXXZ": "`dynamic initializer for 'hkbPoseStoringGeneratorOutputListenerStoredPoseClass''",
 "?init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo@f4m_142b04f80@@YAXXZ": "`dynamic initializer for 'hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo''",
 "?init_hkbPoseStoringGeneratorOutputListenerTypeInfo@f4m_142b04fe0@@YAXXZ": "`dynamic initializer for 'hkbPoseStoringGeneratorOutputListenerTypeInfo''",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"4": {
-"?clearAndDeallocate@?$hkArray_141deec10@UElem_141deec10@f4m_141deec10@@@f4m_141deec10@@QEAAXXZ": "??1?$hkArray@PEAVStoredPose@hkbPoseStoringGeneratorOutputListener@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"?clearAndDeallocate@?$hkArray_141def000@UElem_141def000@f4m_141def000@@@f4m_141def000@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@PEAVStoredPose@hkbPoseStoringGeneratorOutputListener@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArrayBase_clearAndDeallocate@f4m_141deef90@@YAXPEAUValueBuffer_141505ed0@1@PEAVAllocator_141505ed0@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@PEAVStoredPose@hkbPoseStoringGeneratorOutputListener@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141deede0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbPoseStoringGeneratorOutputListener_op_delete@f4m_141deede0@@YAXPEAUGameObject@1@_K@Z": "??3hkbPoseStoringGeneratorOutputListener@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

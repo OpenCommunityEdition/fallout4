@@ -103,25 +103,6 @@ hkbFootIkDriverInfo_Leg_ctor::hkbFootIkDriverInfo_Leg_ctor()
 }
 }   // namespace f4m_1419b4120
 
-// @f4 0x1419b4120
-// hkbFootIkDriverInfo::hkbFootIkDriverInfo   hkbfootikdriverinfo.h:211
-namespace f4m_1419b4130 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142de6f28[];
-
-Object* hkbFootIkDriverInfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142de6f28;
-    return apArg1;
-}
-}   // namespace f4m_1419b4130
-
 // @f4 0x142ae5070
 // `dynamic initializer for 'hkbFootIkDriverInfoClass''   hkbfootikdriverinforeflection.cpp:526
 namespace f4m_142ae5080 {

@@ -24,6 +24,7 @@ template hkRefPtr<hkbCompiledExpressionSet>::hkRefPtr(hkRefPtr<hkbCompiledExpres
 template hkRefPtr<hkbExpressionDataArray>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkbExpressionDataArray>::hkRefPtr();
 template hkRefPtr<hkbExpressionDataArray>::~hkRefPtr();
+template hkArray<hkbExpressionData, hkContainerHeapAllocator> & hkArray<hkbExpressionData, hkContainerHeapAllocator>::operator=(hkArray<hkbExpressionData, hkContainerHeapAllocator> const &);
 template hkBool hkEnum<hkbExpressionData::ExpressionEventMode, signed char>::operator==(hkbExpressionData::ExpressionEventMode) const;
 template hkbEvaluateExpressionModifier::InternalExpressionData & hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::operator[](int);
 template hkbEvaluateExpressionModifier::InternalExpressionData const & hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::operator[](int) const;
@@ -32,6 +33,7 @@ template hkResult hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionD
 template hkResult hkArrayBase<hkbExpressionData>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbExpressionData>::copy(hkbExpressionData *, hkbExpressionData const *, int);
+template hkArrayBase<hkbExpressionData> & hkArrayBase<hkbExpressionData>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbExpressionData> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkbExpressionData>::getSize() const;
 template void hkRefPtr<hkbExpressionDataArray>::setAndDontIncrementRefCount(hkbExpressionDataArray *);
 template void hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::setSize(int);

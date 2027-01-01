@@ -4,6 +4,8 @@ struct __declspec(dllexport) BGSDualCastDataDEF;
 class __declspec(dllexport) TESObject;
 class __declspec(dllexport) TESForm;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/bgsdualcastdata.h"
@@ -15,6 +17,7 @@ class __declspec(dllexport) TESForm;
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template bool TESFile::GetChunkDataStructStream<BGSDualCastDataDEF>(BGSDualCastDataDEF &);
 template bool TESForm::InitItemT<BGSArtObject>(BGSArtObject *&, unsigned int &);
 template bool TESForm::InitItemT<BGSArtObject>(BGSArtObject *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<BGSExplosion>(BGSExplosion *&, unsigned int &);

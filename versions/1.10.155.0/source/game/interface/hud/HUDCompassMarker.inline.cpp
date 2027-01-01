@@ -7,7 +7,10 @@ class __declspec(dllexport) HUDMarkerData;
 #include <memory>
 #include <xmemory0>
 #include "bscore/bsstring.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxdisplayobject.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudcompassmarker.h"
 #include "game/interface/hud/hudmarkerdata.h"
 

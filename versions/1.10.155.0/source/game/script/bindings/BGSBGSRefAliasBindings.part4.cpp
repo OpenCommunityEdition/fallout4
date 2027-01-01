@@ -7,45 +7,6 @@
 #include <intrin.h>
 #include <stddef.h>
 
-// @f4 0x1413b18c0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1413b18d0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1413b18d0
-
-// @f4 0x1413b18e0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1413b18f0 {
-void BSTSmartPointerPrivate_IfHelperDummy();
-
-typedef void (*BoolType)();
-
-static inline BoolType ToBool(void* const* handle)
-{
-    return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
-}
-
-bool lambda_3763db3e_op_call(void*** self, void** other)
-{
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
-    }
-    return *self[1] == 0;
-}
-}   // namespace f4m_1413b18f0
-
 // @f4 0x1413b1980
 // GameScript::`anonymous namespace'::mem_ReferenceAlias_ApplyToRef   bgsbgsrefaliasbindings.cpp:30
 namespace f4m_1413b1990 {

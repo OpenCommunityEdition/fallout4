@@ -3,8 +3,10 @@
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
 #endif
 
 #ifdef BETAVERSION
 template void hkArray<unsigned char, hkContainerHeapAllocator>::swap(hkArray<unsigned char, hkContainerHeapAllocator> &);
+template void hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator>::swap(hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator> &);
 #endif

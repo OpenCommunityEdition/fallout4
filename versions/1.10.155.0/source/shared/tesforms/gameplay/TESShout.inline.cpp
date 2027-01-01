@@ -3,11 +3,19 @@
 class __declspec(dllexport) TESWordOfPower;
 class __declspec(dllexport) TESForm;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/gameplay/teswordofpower.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/fileio/tesfile.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -27,3 +35,7 @@ template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESShout, 123, 79, 9>::G
 template char const * ConcreteObjectFormFactory<TESShout, 123, 79, 9>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESShout, 123, 79, 9>::GetObjectType() const;
 template struct Emit<bool (TESShout::Variation::*)() const, &TESShout::Variation::IsValid>;
+
+#ifdef BETAVERSION
+template bool TESFile::GetChunkDataStructStream<TESShout::Variation>(TESShout::Variation &);
+#endif

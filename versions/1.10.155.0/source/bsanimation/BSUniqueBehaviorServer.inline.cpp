@@ -21,6 +21,8 @@ class __declspec(dllexport) hkbBehaviorGraphData;
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
 #include "bscore/bsthashmap.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringptr.h"

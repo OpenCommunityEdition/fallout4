@@ -81,8 +81,6 @@
 "?lambda_45003154_op_call@f4m_1405608f0@@YA_NAEBIAEBQEAX@Z": "<lambda_4500315457e197e3996df523e6a4eb67>::operator()",
 "?lambda_48daa3ab@f4m_1405609a0@@YA_NAEBQEAX@Z": "<lambda_48daa3abec5d7847cd964f046837d4b1>::<helper_func_cdecl>",
 "?lambda_48daa3ab_op_call@f4m_140560980@@YA_NPEAX0@Z": "<lambda_48daa3abec5d7847cd964f046837d4b1>::operator()",
-"?lambda_782ae04c@f4m_1405608b0@@YAHPEAUClosable221@1@@Z": "<lambda_782ae04ca8c39eb397bbfb2bfe4c8d1e>::<helper_func_cdecl>",
-"?lambda_782ae04c_op_call@f4m_140560880@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_782ae04ca8c39eb397bbfb2bfe4c8d1e>::operator()",
 "?sDialogBranchFactory_f@f4m_1429d2d00@@3PAEA": "sDialogBranchFactory",
 "?v1@Base_TESForm_dtor@f4m_140560ab0@@UEAAXXZ": "??1TESForm@@UEAA@XZ",
 "?v2@Base_TESForm_dtor@f4m_140560ab0@@UEAAXXZ": "??1TESForm@@UEAA@XZ",

@@ -299,18 +299,6 @@ void ThreadGroup::BSWin32TaskletManager_ShutdownAllTasks()
 }
 }   // namespace f4m_141b6bcd0
 
-// @f4 0x141b6bd60
-// BSWin32TaskletManager::QWin32Instance   bswin32taskletmanager.cpp:425
-namespace f4m_141b6bd70 {
-void BSTaskletManager_QInstance();
-
-void BSWin32TaskletManager_QWin32Instance(void)
-{
-    BSTaskletManager_QInstance();
-    return;
-}
-}   // namespace f4m_141b6bd70
-
 // @f4 0x141b6bd70
 // BSWin32TaskletManager::ProcessTasklet   bswin32taskletmanager.cpp:307
 namespace f4m_141b6bd80 {
@@ -410,29 +398,6 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
     }
 }
 }   // namespace f4m_141b6bd80
-
-// @f4 0x141b6beb0
-// BSWin32TaskletManager::IsTaskletThread   bswin32taskletmanager.cpp:409
-namespace f4m_141b6bec0 {
-// Reasoned: whether the value is one of the six at 0x60.
-struct FUN_141b6bec0_Object
-{
-    bool BSWin32TaskletManager_IsTaskletThread(int32_t value) const;
-
-    uint8_t unk00[0x60];
-    int32_t values[6]; // 0x60
-};
-
-bool FUN_141b6bec0_Object::BSWin32TaskletManager_IsTaskletThread(int32_t value) const
-{
-    for (uint32_t i = 0; i < 6; ++i)
-    {
-        if (values[i] == value)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b6bec0
 
 // @f4 0x141b6bee0
 // BSWin32TaskletManager::CreateTaskGroupData   bswin32taskletmanager.cpp:117
@@ -629,27 +594,6 @@ bool BSWin32TaskletManager::BSWin32TaskletManager_CloseTaskGroupData(BSWin32Task
 }
 }   // namespace f4m_141b6c090
 
-// @f4 0x141b6c0d0
-// BSWin32TaskletManager::DestroyTaskGroupData   bswin32taskletmanager.cpp:265
-namespace f4m_141b6c0e0 {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
-class BGSProcedureRangeCreator
-{
-public:
-    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* procedure);
-};
-
-void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* procedure)
-{
-    delete procedure;
-}
-}   // namespace f4m_141b6c0e0
-
 // @f4 0x141b6c0f0
 // BSWin32TaskletManager::QueueTaskData   bswin32taskletmanager.cpp:159
 namespace f4m_141b6c100 {
@@ -788,26 +732,6 @@ void BSWin32TaskletManager::ProcessQueue()
     }
 }
 }   // namespace f4m_141b6c1d0
-
-// @f4 0x141b6c340
-// BSWin32TaskletManager::ResumeTaskletThreads   bswin32taskletmanager.cpp:289
-namespace f4m_141b6c350 {
-extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* thread);
-
-struct Manager_141b6c350 {
-    char unk00[0x2c];
-    unsigned int count;   // 2c
-    void* threads[1];     // 30
-};
-
-// src: Windows import (ResumeThread); resumes every worker thread. Name unknown.
-void BSWin32TaskletManager_ResumeTaskletThreads(Manager_141b6c350* manager)
-{
-    for (unsigned int i = 0; i < manager->count; ++i) {
-        ResumeThread(manager->threads[i]);
-    }
-}
-}   // namespace f4m_141b6c350
 
 // @f4 0x141b6c380
 // BSWin32TaskletManager::ThreadInitProc   bswin32taskletmanager.cpp:273

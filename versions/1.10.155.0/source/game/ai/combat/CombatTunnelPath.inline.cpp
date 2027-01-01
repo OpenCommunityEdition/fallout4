@@ -4,8 +4,13 @@ class __declspec(dllexport) CombatEvent;
 class __declspec(dllexport) CombatPathTeleportEvent;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) BGSMaterialType;
+class __declspec(dllexport) bhkCharacterController;
 
+#include "bshavok/bhkcharactercontroller.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviorstack.h"
@@ -13,6 +18,7 @@ class __declspec(dllexport) BGSMaterialType;
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"

@@ -178,26 +178,3 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     return (float)_mm_cvtss_f32(value7);
 }
 }   // namespace f4m_141e25250
-
-// @f4 0x141e253b0
-// hkAabb::setFromPoint   hkaabb.h:38
-namespace f4m_141e253c0 {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-
-    // src: PC_PDB_2019 0x141e253c0
-    void setFromPoint(const hkVector4f& x);
-};
-
-void hkAabb::setFromPoint(const hkVector4f& x) {
-    m_min.m_quad = x.m_quad;
-    m_max.m_quad = x.m_quad;
-}
-}   // namespace f4m_141e253c0

@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentGraphDrivenAnimationDriven.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/movementagent.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"

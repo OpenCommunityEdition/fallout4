@@ -3,6 +3,11 @@
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) ActorValue;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/interface/menus/bartermenu.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"

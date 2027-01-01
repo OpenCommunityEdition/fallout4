@@ -7,8 +7,5 @@
 "?hkMassPropertiesClass_f@f4m_142b06b80@@3PAEA": "?hkMassPropertiesClass@@3VhkClass@@B",
 "?hkMassProperties_ctor@f4m_141df1060@@YAPEAXPEAX@Z": "??0hkMassProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkMassPropertiesClass@f4m_142b06b80@@YAXXZ": "`dynamic initializer for 'hkMassPropertiesClass''"
-},
-"3": {
-"?hkMassProperties_op_new@f4m_141df1070@@YAPEAXPEAX0@Z": "??2hkMassProperties@@SAPEAX_KPEAX@Z"
 }
 }

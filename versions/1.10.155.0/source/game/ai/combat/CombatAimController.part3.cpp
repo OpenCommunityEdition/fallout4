@@ -1393,22 +1393,3 @@ void CombatProjectileAimController::CalculateAimLocation(const NiPoint3& arFireL
     }
 }
 }   // namespace f4m_140ff45c0
-
-// @f4 0x140ff63f0
-// CombatUtilities::CalculateDistance<TESObjectREFR *,NiPoint3>   combatutilities.h:139
-namespace f4m_140ff6400 {
-class SquaredLengthSource;
-
-// src: reasoned layout from this function: the owner (the source first)
-struct SquaredLengthOwner {
-    SquaredLengthSource* source;   // 00
-};
-
-float CombatUtilities_CalculateDistanceSquared_2(SquaredLengthSource* source);   // a squared length
-
-// src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_2 for the owner's source.
-float CombatUtilities_CalculateDistance(SquaredLengthOwner* owner)
-{
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_2(owner->source));
-}
-}   // namespace f4m_140ff6400

@@ -3,6 +3,11 @@
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptevents.h"
 #endif

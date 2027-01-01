@@ -53,66 +53,6 @@ void* CreateGuardedProperty_141c25d40(void* self, void* arg) {
 }
 }   // namespace f4m_141c25d40
 
-// @f4 0x141c25e10
-// NiVisController::LoadBinary   niviscontroller.cpp:85
-namespace f4m_141c25e20 {
-void NiBoolInterpController_LoadBinary();
-
-void NiVisController_LoadBinary(void)
-{
-    NiBoolInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c25e20
-
-// @f4 0x141c25e20
-// NiVisController::LinkObject   niviscontroller.cpp:90
-namespace f4m_141c25e30 {
-void NiBoolInterpController_LinkObject();
-
-void NiVisController_LinkObject(void)
-{
-    NiBoolInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c25e30
-
-// @f4 0x141c25e30
-// NiVisController::RegisterStreamables   niviscontroller.cpp:95
-namespace f4m_141c25e40 {
-void NiBoolInterpController_RegisterStreamables();
-
-void NiVisController_RegisterStreamables(void)
-{
-    NiBoolInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c25e40
-
-// @f4 0x141c25e40
-// NiVisController::SaveBinary   niviscontroller.cpp:100
-namespace f4m_141c25e50 {
-void NiBoolInterpController_SaveBinary();
-
-void NiVisController_SaveBinary(void)
-{
-    NiBoolInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c25e50
-
-// @f4 0x141c25e50
-// NiVisController::IsEqual   niviscontroller.cpp:105
-namespace f4m_141c25e60 {
-void NiBoolInterpController_IsEqual();
-
-void NiVisController_IsEqual(void)
-{
-    NiBoolInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c25e60
-
 // @f4 0x141c25e60
 // NiVisController::CreateObject   niviscontroller.cpp:82
 namespace f4m_141c25e70 {
@@ -160,29 +100,6 @@ void* Create_NiVisController_141c25e70()
     return 0;
 }
 }   // namespace f4m_141c25e70
-
-// @f4 0x141c25f10
-// NiVisController::NiVisController   niviscontroller.cpp:27
-namespace f4m_141c25f20 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1e7c8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiVisController_ctor();
-};
-// Base class constructor.
-void NiBoolInterpController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiVisController_ctor()
-{
-    NiBoolInterpController_ctor(this);
-    vftable = DAT_142e1e7c8;
-    return this;
-}
-}   // namespace f4m_141c25f20
 
 // @f4 0x141c25f40
 // NiVisController::Update   niviscontroller.cpp:41
@@ -353,44 +270,6 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
 }
 }   // namespace f4m_141c25f50
 
-// @f4 0x141c26000
-// NiVisController::InterpTargetIsCorrectType   niviscontroller.cpp:31
-namespace f4m_141c26010 {
-// addr: 0x141c26010
-// src: reasoned from listing: virtual slot-2 getter, linked-list walk to a static sentinel
-
-struct ChainNode141c26010
-{
-    void*                field0;   // +0x00
-    ChainNode141c26010*  next;     // +0x08
-};
-
-extern ChainNode141c26010 NiAVObject_ms_RTTI;
-
-struct QueryObj141c26010
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual ChainNode141c26010* getNode();
-};
-
-bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj141c26010* p)
-{
-    if (!p)
-        return false;
-    ChainNode141c26010* cur = p->getNode();
-    if (!cur)
-        return false;
-    do
-    {
-        if (cur == &NiAVObject_ms_RTTI)
-            return true;
-        cur = cur->next;
-    } while (cur);
-    return false;
-}
-}   // namespace f4m_141c26010
-
 // @f4 0x141c26050
 // NiVisController::GetTargetBoolValue   niviscontroller.cpp:36
 namespace f4m_141c26060 {
@@ -447,72 +326,6 @@ void NiVisController_GetTargetBoolValue(const Node_141c26060* node, uint8_t* out
     *out = ~node->target->flag & 1;
 }
 }   // namespace f4m_141c26060
-
-// @f4 0x141c26070
-// CreateNS_NiVisController::Create   niviscontroller.cpp:82
-namespace f4m_141c26080 {
-void NiVisController_CreateObject();
-
-void CreateNS_NiVisController_Create(void)
-{
-    NiVisController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c26080
-
-// @f4 0x141c260e0
-// NiVisController::`scalar deleting destructor'
-namespace f4m_141c260f0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiInterpController;
-
-void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
-
-// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiVisControllerMemberRef {
-public:
-    virtual ~NiVisControllerMemberRef();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
-// src: RTTI (.?AVNiVisController@@); the reference it holds at +0x48
-struct NiVisControllerDtorView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    NiVisControllerMemberRef* member;  // 48
-};
-
-// src: RTTI (slot 0 of NiVisController's vtable: its scalar deleting destructor, written out). Releases the reference at
-// +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiVisControllerDtorView* object, unsigned int flags)
-{
-    NiVisControllerMemberRef* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
-        member->DeleteThis();
-    }
-    NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141c260f0
 
 // @f4 0x142af0c40
 // `dynamic initializer for 'NiVisController::ms_RTTI''   niviscontroller.cpp:23

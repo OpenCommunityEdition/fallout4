@@ -6,6 +6,8 @@ class __declspec(dllexport) BGSCameraShot;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "shared/formcomponents/tesform.h"

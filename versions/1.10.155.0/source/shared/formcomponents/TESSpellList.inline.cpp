@@ -2,7 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/objects/teslevspell.h"

@@ -5,6 +5,10 @@ class __declspec(dllexport) BGSSceneActionTimer;
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgssceneactiontimer.h"
 
 template unsigned int BSCRC32::CRC<BGSSceneActionTimer const *>(BGSSceneActionTimer const *const &, unsigned int);

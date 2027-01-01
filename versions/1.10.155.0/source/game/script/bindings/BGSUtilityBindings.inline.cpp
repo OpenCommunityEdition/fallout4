@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSUtilityBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 

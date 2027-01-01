@@ -41,11 +41,5 @@
 "?init_hclSphereShapeClass@f4m_142b0e9b0@@YAXXZ": "`dynamic initializer for 'hclSphereShapeClass''",
 "?init_hclSphereShapeTypeInfo@f4m_142b0ea20@@YAXXZ": "`dynamic initializer for 'hclSphereShapeTypeInfo''",
 "hclSphereShape_ctor_2": "??0hclSphereShape@@QEAA@AEBVhkSphere@@@Z"
-},
-"3": {
-"?hclSphereShape_op_delete@f4m_141e018e0@@YAXPEAX_K@Z": "??3hclSphereShape@@SAXPEAX_K@Z",
-"?hclSphereShape_op_new@f4m_141e018d0@@YAPEAXPEAX0@Z": "??2hclSphereShape@@SAPEAX_KPEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e018e0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e018e0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hclSphereShape_ctor_2": "??0hclSphereShape@@QEAA@AEBVhkSphere@@@Z"
 }
 }

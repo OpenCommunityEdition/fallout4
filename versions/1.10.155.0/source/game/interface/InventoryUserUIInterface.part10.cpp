@@ -14,60 +14,6 @@
 #include "MemoryManager.h"
 #include <type_traits>
 
-// @f4 0x140aec780
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140aec790 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140aec790
-
-// @f4 0x140aec7d0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140aec7e0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140aec7e0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140aec7e0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140aec7e0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140aec7e0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140aec7e0** item)
-{
-    EntryManager140aec7e0* manager = DAT_1458cd0a0;
-    Entry140aec7e0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140aec7e0
-
 // @f4 0x140aec820
 // InventoryUserUIInterfaceEntry::GetEntryCount   inventoryuseruiinterface.cpp:160
 namespace f4m_140aec830 {
@@ -2436,34 +2382,6 @@ int InventoryUserUIUtils_GetNumDamagePositions()
 }
 }   // namespace f4m_140af1660
 
-// @f4 0x140af1670
-// <lambda_246f385adda823df93d593a4e2093836>::operator()   aiprocess.h:1380
-namespace f4m_140af1680 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_246f385a_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140af1680
-
-// @f4 0x140af16a0
-// <lambda_b2c7cb96d33198ee327986f66bc5d290>::operator()   aiprocess.h:1395
-namespace f4m_140af16b0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b2c7cb96_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140af16b0
-
 // @f4 0x140af16f0
 // `anonymous namespace'::InitResistanceActorValuePointers   inventoryuseruiinterface.cpp:98
 namespace f4m_140af1700 {
@@ -4230,27 +4148,6 @@ bool lambda_f806de94_op_call(uint32_t* key, uint64_t* value) {
 }
 }   // namespace f4m_140af3140
 
-// @f4 0x140af31b0
-// <lambda_fed39df3972cfb0965a24c2fd3e40ebc>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140af31c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fed39df3_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140af31c0
-
 // @f4 0x140af3230
 // <lambda_c6fa199eb88edb447ed9642d825bb8e2>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140af3240 {
@@ -4299,84 +4196,6 @@ bool lambda_d8cdd564(void* object) {
 }
 }   // namespace f4m_140af32f0
 
-// @f4 0x140af3330
-// <lambda_2a80f9293e3ea364f3dc85dff31dd60a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140af3340 {
-struct Resource
-{
-    const void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t flags;
-};
-
-struct ResourcePtr
-{
-    Resource* resource;
-};
-
-struct CacheTable;
-struct ResourceCache
-{
-    CacheTable* RegistrationTable()
-    {
-        const size_t registrationOffset = 0x100;
-        return reinterpret_cast<CacheTable*>(reinterpret_cast<char*>(this) + registrationOffset);
-    }
-};
-
-extern ResourceCache* DAT_1438ccfd0;
-void BSResource_EntryDBBase_ForceLoadEntry_2(CacheTable* table, Resource* resource);
-
-struct ResourceVisitor
-{
-    bool lambda_2a80f929_op_call(const ResourcePtr& entry);
-};
-
-bool ResourceVisitor::lambda_2a80f929_op_call(const ResourcePtr& entry)
-{
-    Resource* resource = entry.resource;
-    ResourceCache* cache = DAT_1438ccfd0;
-    const uint32_t resourceType = resource->flags & 0x70000000;
-    switch (resourceType)
-    {
-    case 0x10000000:
-    case 0x20000000:
-        BSResource_EntryDBBase_ForceLoadEntry_2(cache->RegistrationTable(), resource);
-        static_cast<void>(resource->flags);
-        break;
-    }
-    return true;
-}
-}   // namespace f4m_140af3340
-
-// @f4 0x140af3380
-// <lambda_2a80f9293e3ea364f3dc85dff31dd60a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140af3390 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a80f929(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140af3390
-
 // @f4 0x140af3400
 // <lambda_c41e061a73715ccc4bee249591182a5c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140af3410 {
@@ -4409,75 +4228,6 @@ bool lambda_c41e061a_op_call(void* context, Entry140af3410** item)
     return true;
 }
 }   // namespace f4m_140af3410
-
-// @f4 0x140af3450
-// <lambda_c41e061a73715ccc4bee249591182a5c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140af3460 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c41e061a(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140af3460
-
-// @f4 0x140af34d0
-// <lambda_e011d522916f12ad2d3b5ae3a04096d8>::operator()   aiprocess.h:1441
-namespace f4m_140af34e0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_e011d522_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140af34e0
-
-// @f4 0x140af3510
-// <lambda_c1309333629f106f73ac1c560600de62>::operator()   aiprocess.h:1453
-namespace f4m_140af3520 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_c1309333_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140af3520
 
 // @f4 0x140af3630
 // <lambda_8e1ca40c6e0078f22d0c06192d86b04d>::operator()   inventoryuseruiinterface.h:105
@@ -4898,34 +4648,6 @@ int lambda_356d7052_op_call(void** self, void* arg2) {
     return 1;
 }
 }   // namespace f4m_140af3b90
-
-// @f4 0x140af3bf0
-// <lambda_40107f52afd536fa6d73403476be5098>::operator()   aiprocess.h:1441
-namespace f4m_140af3c00 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_40107f52_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140af3c00
 
 // @f4 0x140af3f60
 // <lambda_991ba1a3c25ac6997a3602c3df3670ca>::operator()   inventoryuseruiinterface.h:213
@@ -7337,23 +7059,6 @@ void GFx_Value_GetMember(Object* object, void* source, void* context)
 }
 }   // namespace f4m_140af7e70
 
-// @f4 0x140af7fb0
-// BSTArray<InventoryUserUIInterfaceEntry,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140af7fc0 {
-struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
-
-// BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>
-struct InventoryUserUIInterfaceEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void InventoryUserUIInterfaceEntryArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 32  /* sizeof(InventoryUserUIInterfaceEntry) */);
-}
-}   // namespace f4m_140af7fc0
-
 // @f4 0x140af8000
 // `anonymous namespace'::MainStatusHandler::ProcessEvent   inventoryuseruiinterface.cpp:128
 namespace f4m_140af8010 {
@@ -7418,73 +7123,6 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
 
 template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
 }   // namespace f4m_140af81c0
-
-// @f4 0x140af8240
-// BSTArray<InventoryUserUIInterfaceEntry,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1121
-namespace f4m_140af8250 {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class InventoryUserUIInterfaceEntry
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    ~BSTArrayIterator() {}
-
-    T* ptr;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    void RemoveFast(uint32_t index, uint32_t count);
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
-
-    BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x140af8250
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveFast(BSTArrayIterator<T> it)
-{
-    uint32_t index = IndexOf(it);
-    RemoveFast(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
-}
-
-template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
-}   // namespace f4m_140af8250
-
-// @f4 0x140af82b0
-// BSTArray<InventoryUserUIInterfaceEntry,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140af82c0 {
-extern void BSTArray_DestructItems(void* self, uint32_t index, uint32_t count);
-
-void BSTArray_RemoveFast(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    BSTArray_DestructItems(self, index, count);
-    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x20);
-    base->size -= count;
-}
-}   // namespace f4m_140af82c0
 
 // @f4 0x140af8330
 // Scaleform::GFx::Value::SetInt   gfx_player.h:947
@@ -7739,18 +7377,6 @@ void init_INVALID_ENTRY()
     atexit_f(destroy_INVALID_ENTRY);
 }
 }   // namespace f4m_142a82310
-
-// @f4 0x142a82430
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a82440 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a82440
 
 // @f4 0x142a82440
 // `anonymous namespace'::`dynamic initializer for 'Resistances''   inventoryuseruiinterface.cpp:85

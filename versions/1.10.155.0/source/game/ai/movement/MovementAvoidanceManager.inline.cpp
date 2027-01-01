@@ -6,10 +6,16 @@ class __declspec(dllexport) MovementAvoidancePriority;
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/imovementavoidancemanager.h"
 #include "bspathfinding/movementavoidancepriority.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/movement/movementavoidancemanager.h"
 
+template unsigned int ArrayPartitionRecursive<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float> const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float> const &, unsigned int, unsigned int);
+template void QuickSort<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float> const &);
 template BSScrapArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>>::BSScrapArray();
 template BSScrapArray<IMovementAvoidanceManager::AvoidanceData>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::BSTArray();

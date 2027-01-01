@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESCombatStyle;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 

@@ -5782,57 +5782,6 @@ bool lambda_9ded3bbf(ManagedObject* const& object)
 }
 }   // namespace f4m_140c92de0
 
-// @f4 0x140c933a0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSetKeyValuePolicy,BSTScatterTab   bstscattertable.h:606
-namespace f4m_140c933b0 {
-struct ScatterTableEntry140c933b0
-{
-    uint32_t key;
-    ScatterTableEntry140c933b0* next;
-};
-
-struct ScatterTable140c933b0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140c933b0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove_140c933b0(ScatterTable140c933b0* table, ScatterTableEntry140c933b0* entries, uint32_t hash, const uint32_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140c933b0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140c933b0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry140c933b0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140c933b0
-
 // @f4 0x140c93460
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<`anonymous namespace'::ChildMarkerSet,BSTSmartPointerIntrusiveRefCount>,BSTScat   bstscattertable.h:606
 namespace f4m_140c93470 {
@@ -11155,31 +11104,6 @@ Node140cd2190* BSTScatterTableKernel_GetOccupied_3(Node140cd2190* cur, Node140cd
 }
 }   // namespace f4m_140c9be10
 
-// @f4 0x140c9be20
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSetKeyValuePolicy,BSTScatterTab   bstscattertable.h:171
-namespace f4m_140c9be30 {
-// BSTScatterTableKernel_GetOccupied_4: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry_140c9be30 {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty_140c9be30(const Entry_140c9be30* a_it, const Entry_140c9be30* a_end)
-{
-    return a_it < a_end && a_it->value == 0;
-}
-
-Entry_140c9be30* BSTScatterTableKernel_GetOccupied_4(Entry_140c9be30* a_begin, Entry_140c9be30* a_end)
-{
-    while (IsEmpty_140c9be30(a_begin, a_end)) {
-        ++a_begin;
-    }
-    return a_begin;
-}
-}   // namespace f4m_140c9be30
-
 // @f4 0x140c9be40
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<TESAudio::`anonymous namespace'::RepeaterData,BSTSmartPointerIntrusiveRefCount>   bstscattertable.h:171
 namespace f4m_140c9be50 {
@@ -12337,28 +12261,6 @@ bool BSTHashMapBase_Remove_3(UnkOwner_140c9e330* a_this, const uint32_t* a_key)
 }
 }   // namespace f4m_140c9e330
 
-// @f4 0x140c9e390
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSetKeyValuePolicy,BSTScatterTab   bstscattertable.h:691
-namespace f4m_140c9e3a0 {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_4(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
-{
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(table, entries, count, key, &removed);
-}
-}   // namespace f4m_140c9e3a0
-
 // @f4 0x140c9e3b0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<`anonymous namespace'::ChildMarkerSet,BSTSmartPointerIntrusiveRefCount>,BSTScat   bstscattertable.h:691
 namespace f4m_140c9e3c0 {
@@ -12551,61 +12453,6 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_2(ScatterTable* table, Scatter
     return result;
 }
 }   // namespace f4m_140c9e580
-
-// @f4 0x140c9e660
-// BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::RemoveElement   bstset.h:84
-namespace f4m_140c9e670 {
-struct UnkMap_140c9e670
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner_140c9e670
-{
-    uint64_t unk00;
-    UnkMap_140c9e670 map;  // 08
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_4(UnkMap_140c9e670* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTSetBase_RemoveElement(UnkOwner_140c9e670* a_this, const uint32_t* a_key)
-{
-    UnkMap_140c9e670* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(map, map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_140c9e670
-
-// @f4 0x140c9e8a0
-// BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSetKeyValuePolicy,BSTScatterTable   bstscattertable.h:1159
-namespace f4m_140c9e8b0 {
-struct UnkMap_140c9e8b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_4(UnkMap_140c9e8b0* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_2(UnkMap_140c9e8b0* map, const uint32_t* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(map, map->entries, hash, key, &found);
-}
-}   // namespace f4m_140c9e8b0
 
 // @f4 0x140c9e8f0
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<`anonymous namespace'::ChildMarkerSet,BSTSmartPointerIntrusiveRefCount>,BSTScatte   bstscattertable.h:1159

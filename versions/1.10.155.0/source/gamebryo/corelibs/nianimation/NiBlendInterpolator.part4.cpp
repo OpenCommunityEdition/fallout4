@@ -6,18 +6,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x141c29d00
-// NiBlendInterpolator::LinkObject   niblendinterpolator.cpp:831
-namespace f4m_141c29d10 {
-void NiInterpolator_LinkObject();
-
-void NiBlendInterpolator_LinkObject(void)
-{
-    NiInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c29d10
-
 // @f4 0x141c29d10
 // NiBlendInterpolator::RegisterStreamables   niblendinterpolator.cpp:836
 namespace f4m_141c29d20 {
@@ -827,48 +815,6 @@ void ChildGroup::NiBlendInterpolator_Collapse() {
     }
 }
 }   // namespace f4m_141c2a450
-
-// @f4 0x141c2a700
-// NiBlendInterpolator::GetHighestWeightedIndex   niblendinterpolator.cpp:270
-namespace f4m_141c2a710 {
-struct WeightedEntry
-{
-	void*   object;  // 00
-	uint8_t unk08[4];
-	float   weight;  // 0C
-	uint8_t unk10[0x10];
-};
-
-class WeightedSelector
-{
-public:
-	uint8_t NiBlendInterpolator_GetHighestWeightedIndex() const;
-
-	uint8_t        unk00[0x19];
-	uint8_t        count;     // 19
-	uint8_t        mode;      // 1A
-	uint8_t        selected;  // 1B
-	uint32_t       pad1C;     // 1C
-	WeightedEntry* entries;   // 20
-};
-
-uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
-{
-	if (mode == 1)
-		return selected;
-	float bestWeight = 0.0f;
-	uint8_t best = 0xFF;
-	for (uint8_t i = 0; i < count; ++i) {
-		if (entries[i].object && entries[i].weight > bestWeight) {
-			best = i;
-			bestWeight = entries[i].weight;
-		}
-	}
-	if (best == 0xFF)
-		return 0xFF;
-	return best;
-}
-}   // namespace f4m_141c2a710
 
 // @f4 0x141c2a760
 // NiBlendInterpolator::ProcessClone   niblendinterpolator.cpp:702

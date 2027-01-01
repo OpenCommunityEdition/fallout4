@@ -97,20 +97,6 @@ void NiBoxBV_LoadBinary(void* param, void* param2) {
 }
 }   // namespace f4m_141be2620
 
-// @f4 0x141be2650
-// NiBoxBV::SaveBinary   niboxbv.cpp:2056
-namespace f4m_141be2660 {
-extern "C" {
-    void NiBoundingVolume_SaveBinary(void* param);
-    void NiBox_SaveBinary(void* param1, void* param2);
-}
-
-void NiBoxBV_SaveBinary(void* param, void* param2) {
-    NiBoundingVolume_SaveBinary(param);
-    NiBox_SaveBinary((uint8_t*)param + 8, param2);
-}
-}   // namespace f4m_141be2660
-
 // @f4 0x141be2690
 // NiBoxBV::NiBoxBV   niboxbv.cpp:31
 namespace f4m_141be26a0 {
@@ -318,43 +304,6 @@ bool NiBoxBV::NiBoxBV_op_equals(const NiBoundingVolume& volume) const
     return volume.unknownVirtual018() == kBoxBV && static_cast<const NiBoxBV&>(volume).box.NiBox_op_equals(box);
 }
 }   // namespace f4m_141be2aa0
-
-// @f4 0x141be2ae0
-// NiBoxBV::operator!=   niboxbv.cpp:53
-namespace f4m_141be2af0 {
-// Tells whether this box bound differs from another bound: the negation of slot 9's comparison.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiBoundingVolume); virtual slots named by their offsets.
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual bool unknown048(const NiBoundingVolume& other) const;
-};
-
-// src: RTTI (NiBoxBV)
-class NiBoxBV : public NiBoundingVolume
-{
-public:
-    bool NiBoxBV_op_differs(const NiBoundingVolume& other) const;
-};
-
-bool NiBoxBV::NiBoxBV_op_differs(const NiBoundingVolume& other) const
-{
-    return !unknown048(other);
-}
-}   // namespace f4m_141be2af0
 
 // @f4 0x141bebf80
 // NiBoxBV::RefinePoint   niboxbv.cpp:1389

@@ -7,15 +7,21 @@ class __declspec(dllexport) TESFaction;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/packagelocation.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesreactionform.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -31,8 +37,10 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsign
 template bool TESFile::GetChunkDataStruct<FACTION_CRIME_DATA_VALUES>(FACTION_CRIME_DATA_VALUES &);
 template bool TESFile::GetChunkDataStruct<FACTION_VENDOR_DATA_VALUES>(FACTION_VENDOR_DATA_VALUES &);
 template bool TESFile::GetChunkDataStruct<PACK_LOC_FILE>(PACK_LOC_FILE &);
+template bool TESFile::GetChunkDataStructStream<GROUP_REACTION>(GROUP_REACTION &);
 template bool TESForm::InitItemT<BGSOutfit>(BGSOutfit *&, unsigned int &);
 template bool TESForm::InitItemT<BGSOutfit>(BGSOutfit *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemT<TESObjectREFR>(TESObjectREFR *&, unsigned int &);
 template bool TESForm::InitItemTT<BGSOutfit, TESForm::DefaultFormIDResolver<BGSOutfit>>(BGSOutfit *&, unsigned int &, TESForm *);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESNPC const *const &, unsigned int const &)>(void (&)(TESNPC const *const &, unsigned int const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESNPC const *const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

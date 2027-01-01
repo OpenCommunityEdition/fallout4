@@ -10,14 +10,20 @@ class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) ActorState;
 
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementquerypathingstate.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actor.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/custompackages/custompackage.h"
 #include "shared/ai/bgsdeferredpathhelper.h"
 #include "shared/ai/bgsprocedureactivate.h"
@@ -25,6 +31,7 @@ class __declspec(dllexport) ActorState;
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
@@ -32,6 +39,8 @@ template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::BSTDerivedCreator(
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::~BSTDerivedCreator();
+template BSTEventSink<AttachReference::Event>::~BSTEventSink();
+template BSTEventSink<TESFurnitureEvent>::~BSTEventSink();
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template IProcedure * BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Destroy(IProcedure const *) const;

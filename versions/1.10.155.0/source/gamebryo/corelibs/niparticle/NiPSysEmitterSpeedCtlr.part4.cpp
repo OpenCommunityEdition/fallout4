@@ -53,96 +53,6 @@ NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiClo
 }
 }   // namespace f4m_141c71890
 
-// @f4 0x141c71960
-// NiPSysEmitterSpeedCtlr::LoadBinary   nipsysemitterspeedctlr.cpp:76
-namespace f4m_141c71970 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysEmitterSpeedCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c71970
-
-// @f4 0x141c71970
-// NiPSysEmitterSpeedCtlr::LinkObject   nipsysemitterspeedctlr.cpp:81
-namespace f4m_141c71980 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysEmitterSpeedCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c71980
-
-// @f4 0x141c71980
-// NiPSysEmitterSpeedCtlr::RegisterStreamables   nipsysemitterspeedctlr.cpp:86
-namespace f4m_141c71990 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysEmitterSpeedCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c71990
-
-// @f4 0x141c71990
-// NiPSysEmitterSpeedCtlr::SaveBinary   nipsysemitterspeedctlr.cpp:91
-namespace f4m_141c719a0 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysEmitterSpeedCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c719a0
-
-// @f4 0x141c719a0
-// NiPSysEmitterSpeedCtlr::IsEqual   nipsysemitterspeedctlr.cpp:96
-namespace f4m_141c719b0 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysEmitterSpeedCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c719b0
-
-// @f4 0x141c71a60
-// NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr   nipsysemitterspeedctlr.cpp:25
-namespace f4m_141c71a70 {
-struct DispatchObject141c71a70 { const void* dispatch; };
-extern const char DAT_142e2a3a8[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c71a70* self);
-
-DispatchObject141c71a70* NiPSysEmitterSpeedCtlr_ctor(DispatchObject141c71a70* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e2a3a8;
-    return self;
-}
-}   // namespace f4m_141c71a70
-
-// @f4 0x141c71a90
-// NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr   nipsysemitterspeedctlr.cpp:29
-namespace f4m_141c71aa0 {
-struct DispatchObject141c71aa0 { const void* dispatch; };
-extern const char DAT_142e2a3a8[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c71aa0* self);
-
-DispatchObject141c71aa0* NiPSysEmitterSpeedCtlr_ctor_2(DispatchObject141c71aa0* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e2a3a8;
-    return self;
-}
-}   // namespace f4m_141c71aa0
-
 // @f4 0x141c71ac0
 // NiPSysEmitterSpeedCtlr::InterpTargetIsCorrectType   nipsysemitterspeedctlr.cpp:34
 namespace f4m_141c71ad0 {
@@ -262,42 +172,6 @@ void Object_141c71b80::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
     inner->value = a_value;
 }
 }   // namespace f4m_141c71b80
-
-// @f4 0x141c71b80
-// CreateNS_NiPSysEmitterSpeedCtlr::Create   nipsysemitterspeedctlr.cpp:73
-namespace f4m_141c71b90 {
-void NiPSysEmitterSpeedCtlr_CreateObject();
-
-void CreateNS_NiPSysEmitterSpeedCtlr_Create(void)
-{
-    NiPSysEmitterSpeedCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c71b90
-
-// @f4 0x141c71ba0
-// NiPSysEmitterSpeedCtlr::`scalar deleting destructor'
-namespace f4m_141c71bb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysEmitterSpeedCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c71bb0
 
 // @f4 0x142af3540
 // `dynamic initializer for 'NiPSysEmitterSpeedCtlr::ms_RTTI''   nipsysemitterspeedctlr.cpp:20

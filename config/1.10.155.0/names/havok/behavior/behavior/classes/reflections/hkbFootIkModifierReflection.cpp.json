@@ -20,7 +20,6 @@
 "?hkClass_ctor@f4m_142afc660@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142afc6e0@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkClass_ctor@f4m_142afc750@@YAXPEAXPEBDHI_JH2H0I12HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141de3fe0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbFootIkModifierAlignModeEnum@f4m_142afc650@@3_KA": "?hkbFootIkModifierAlignModeEnum@@3PEBVhkClassEnum@@EB",
 "?hkbFootIkModifierClass_f@f4m_142afc660@@3PAEA": "?hkbFootIkModifierClass@@3VhkClass@@B",
 "?hkbFootIkModifierEnums@f4m_142afc660@@3PAEA": "hkbFootIkModifierEnums",
@@ -31,7 +30,6 @@
 "?hkbFootIkModifier_Default@f4m_142afc660@@3PAEA": "hkbFootIkModifier_Default",
 "?hkbFootIkModifier_InternalLegDataClass_Members@f4m_142afc6e0@@3PAEA": "hkbFootIkModifier_InternalLegDataClass_Members",
 "?hkbFootIkModifier_LegClass_Members@f4m_142afc750@@3PAEA": "hkbFootIkModifier_LegClass_Members",
-"?hkbFootIkModifier_Leg_op_delete@f4m_141de3fe0@@YAX_J@Z": "??3Leg@hkbFootIkModifier@@SAXPEAX_K@Z",
 "?hkbFootIkModifier_Members@f4m_142afc660@@3PAEA": "?Members@hkbFootIkModifier@@2QBUhkInternalClassMember@@B",
 "?hkbFootIkModifier_ctor@f4m_141de3ef0@@YAXPEAX@Z": "??0hkbFootIkModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbModifierClass@f4m_142afc660@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
@@ -41,7 +39,6 @@
 "?init_hkbFootIkModifierLegClass@f4m_142afc750@@YAXXZ": "`dynamic initializer for 'hkbFootIkModifierLegClass''",
 "?init_hkbFootIkModifierTypeInfo@f4m_142afc7c0@@YAXXZ": "`dynamic initializer for 'hkbFootIkModifierTypeInfo''",
 "?target_141de3e70@f4m_141de3e70@@YAXPEAUhkbClipTrigger_141de3e70@1@@Z": "cleanupLoadedObjecthkbFootIkModifierLeg",
-"?target_141de3f50@f4m_141de3f50@@YAXPEAUhkbClipTrigger_141de3f50@1@@Z": "??1Leg@hkbFootIkModifier@@QEAA@XZ",
 "hkbFootIkModifier_Leg_scalar_deleting_destructor": "??_GLeg@hkbFootIkModifier@@QEAAPEAXI@Z"
 }
 }

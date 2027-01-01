@@ -8,8 +8,11 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 
 #include <memory>
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/components/buttonhintbar.h"
 #include "scaleform/gfx/gfx_player.h"

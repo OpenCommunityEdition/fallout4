@@ -4,7 +4,6 @@
 "?BSSocketError_FromPlatformCode@f4m_141b674c0@@YAXPEAUResult_141b674c0@1@H@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
 "?BSSocketError_NONE@f4m_141b67440@@3HA": "?NONE@BSSocketError@@2V1@B",
 "?BSUDPSocket_Bind@SockUser@f4m_141b67630@@QEAAXXZ": "?Bind@BSUDPSocket@@AEBAXXZ",
-"?BSUDPSocket_Create@f4m_141b67550@@YAXPEA_K@Z": "?Create@BSUDPSocket@@AEAAXXZ",
 "?BSUDPSocket_Receive@f4m_141b67440@@YAPEAHPEAUSocket_141b67440@1@PEAHPEADHPEA_JPEAX@Z": "?Receive@BSUDPSocket@@QEBA?AVBSSocketError@@PEADHAEA_KAEAUsockaddr_in@@@Z",
 "?BSUDPSocket_Send@Socket_141b674c0@f4m_141b674c0@@QEAA?AUResult_141b674c0@2@PEBDHPEBX@Z": "?Send@BSUDPSocket@@QEBA?AVBSSocketError@@PEBDHUsockaddr_in@@@Z",
 "?SetOptions@BSUDPSocket@f4m_141b67580@@AEBAXXZ": "?SetOptions@BSUDPSocket@@AEBAXXZ",

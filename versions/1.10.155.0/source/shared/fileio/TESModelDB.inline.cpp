@@ -9,6 +9,7 @@ class __declspec(dllexport) NiControllerManager;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"

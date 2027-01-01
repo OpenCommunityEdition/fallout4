@@ -54,7 +54,6 @@
 "?NiLookAtController_ms_RTTI@f4m_141c301a0@@3UType@1@A": "?ms_RTTI@NiLookAtController@@2VNiRTTI@@B",
 "?NiObject_ctor@f4m_141c30f30@@YAPEAXPEAUObject2@1@@Z": "??0NiObject@@IEAA@XZ",
 "?NiObject_ctor@f4m_141c31050@@YAPEAXPEAUObject2@1@@Z": "??0NiObject@@IEAA@XZ",
-"?NiOldAnimationConverter_Convert@f4m_141c30190@@YAXXZ": "?Convert@NiOldAnimationConverter@@SAXAEAVNiStream@@PEAVNiObject@@@Z",
 "?NiOldAnimationConverter_ConvertLookAtController@Controller@f4m_141c301a0@@QEAAXXZ": "?ConvertLookAtController@NiOldAnimationConverter@@KAXPEAVNiLookAtController@@@Z",
 "?NiOldAnimationConverter_ConvertPathController@Controller@f4m_141c301a0@@QEAAXXZ": "?ConvertPathController@NiOldAnimationConverter@@KAXPEAVNiPathController@@@Z",
 "?NiOldAnimationConverter_ConvertRollController@Controller@f4m_141c301a0@@QEAAXXZ": "?ConvertRollController@NiOldAnimationConverter@@KAXPEAVNiRollController@@@Z",

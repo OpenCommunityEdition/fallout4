@@ -188,50 +188,6 @@ Object* hknpTyremarksWheel_ctor(Object* apArg1)
 }
 }   // namespace f4m_141e072c0
 
-// @f4 0x141e073a0
-// hknpTyremarksWheel::~hknpTyremarksWheel   hknptyremarksinfo.h:68
-namespace f4m_141e073b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
-};
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142e92570[];
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void* hknpTyremarksWheel_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e92570;
-    int value = (&apArg1->m24)[0];
-    apArg1->m20 = 0;
-    if (value >= 0)
-    {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value & 0x3fffffff) * 0x20);
-    }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141e073b0
-
 // @f4 0x141e074e0
 // hknpTyremarksInfo::`scalar deleting destructor'
 namespace f4m_141e074f0 {

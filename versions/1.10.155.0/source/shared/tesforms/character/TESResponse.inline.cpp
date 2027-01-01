@@ -7,8 +7,13 @@ class __declspec(dllexport) TESTopicInfo;
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesresponse.h"
@@ -30,6 +35,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, B
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, TESIdleForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESResponse const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const *, TESIdleForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESIdleForm *>(BSTScatterTableEntry<TESResponse const *, TESIdleForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESResponse const *const &, TESIdleForm *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESResponse const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<TESResponse const *, bool, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESResponse const *const &, bool &) const;
 template bool TESFile::GetChunkDataStruct<RESPONSE_DATA_OLD>(RESPONSE_DATA_OLD &);
+template bool TESFile::GetChunkDataStructStream<RESPONSE_DATA_FILE>(RESPONSE_DATA_FILE &);
 template TESTopicInfo * GetFormAsTypeChecked<TESTopicInfo>(TESForm *);
 template bool TESForm::InitItemT<TESIdleForm>(TESIdleForm *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESIdleForm, TESForm::DefaultFormIDResolver<TESIdleForm>>(TESIdleForm *&, unsigned int &, TESForm *);

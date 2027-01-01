@@ -6,49 +6,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x14023c2f0
-// BSContainer::ArrayElementDeleter<Workshop::DeletedItemInfo>::operator()   bstarrayalg.h:114
-namespace f4m_14023c300 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    return 1;
-}
-}   // namespace f4m_14023c300
-
-// @f4 0x14023c340
-// BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid>::operator()   bstarrayalg.h:114
-namespace f4m_14023c350 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PowerUtils_PowerGrid_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call_2(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        PowerUtils_PowerGrid_dtor(apArg2, apArg2);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    }
-    return 1;
-}
-}   // namespace f4m_14023c350
-
 // @f4 0x14023c390
 // BSContainer::ArrayElementDeleter<Workshop::WorkshopMenuNode>::operator()   bstarrayalg.h:114
 namespace f4m_14023c3a0 {

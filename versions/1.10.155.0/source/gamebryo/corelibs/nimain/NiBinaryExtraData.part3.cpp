@@ -110,30 +110,6 @@ void NiBinaryExtraData::LoadBinary(NiStream* stream)
 }
 }   // namespace f4m_141bcff10
 
-// @f4 0x141bcff90
-// NiBinaryExtraData::LinkObject   nibinaryextradata.cpp:65
-namespace f4m_141bcffa0 {
-void NiExtraData_LinkObject();
-
-void NiBinaryExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bcffa0
-
-// @f4 0x141bcffa0
-// NiBinaryExtraData::RegisterStreamables   nibinaryextradata.cpp:70
-namespace f4m_141bcffb0 {
-void NiExtraData_RegisterStreamables();
-
-void NiBinaryExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bcffb0
-
 // @f4 0x141bcffb0
 // NiBinaryExtraData::SaveBinary   nibinaryextradata.cpp:75
 namespace f4m_141bcffc0 {
@@ -196,32 +172,6 @@ void SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
     }
 }
 }   // namespace f4m_141bcffc0
-
-// @f4 0x141bd0030
-// NiBinaryExtraData::IsEqual   nibinaryextradata.cpp:85
-namespace f4m_141bd0040 {
-extern "C" int memcmp(const void* lhs, const void* rhs, size_t count);
-
-struct FUN_141bd0040_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    const void* data;
-    uint32_t size;
-};
-
-extern "C" bool NiBinaryExtraData_IsEqual(FUN_141bd0040_Struct* self, FUN_141bd0040_Struct* other)
-{
-    if (other == nullptr) {
-        return false;
-    }
-    uint32_t size = self->size;
-    if (size != other->size) {
-        return false;
-    }
-    return memcmp(self->data, other->data, size) == 0;
-}
-}   // namespace f4m_141bd0040
 
 // @f4 0x141bd0140
 // NiBinaryExtraData::NiBinaryExtraData   nibinaryextradata.inl:18

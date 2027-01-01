@@ -43,11 +43,7 @@
 },
 "4": {
 "??0SweepSphereOut@hknpFirstPersonGun@f4m_141f8b450@@QEAA@XZ": "??0SweepSphereOut@hknpFirstPersonGun@@QEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f8b520@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpBallGun_op_delete@f4m_141f8b520@@YAXPEAUGameObject@1@_K@Z": "??3hknpBallGun@@SAXPEAX_K@Z",
 "?hknpBallGun_reset@hknpBallGun@f4m_141f8b310@@QEAAXPEAUhknpWorld@2@@Z": "?reset@hknpBallGun@@UEAAXPEAVhknpWorld@@@Z",
-"?hknpFirstPersonGun_initGun@f4m_141f8b710@@YAXXZ": "?initGun@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@@Z",
-"?hknpFirstPersonGun_stepGun@f4m_141f8b890@@YAXXZ": "?stepGun@hknpFirstPersonGun@@UEAAXMPEAVhknpWorld@@UhknpBodyId@@AEBVhkTransformf@@_N3@Z",
 "?target_141f8b590@f4m_141f8b590@@YAPEAXPEAXI@Z": "??_G?$hkQueue@UhknpBodyId@@@@QEAAPEAXI@Z",
 "?target_141f8b5e0@f4m_141f8b5e0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpBallGun@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

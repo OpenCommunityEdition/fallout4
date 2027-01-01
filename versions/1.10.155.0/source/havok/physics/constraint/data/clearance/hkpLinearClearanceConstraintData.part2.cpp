@@ -723,13 +723,3 @@ void* hkpLinearClearanceConstraintData_getRuntime(void* object)
     return object;
 }
 }   // namespace f4m_141f739a0
-
-// @f4 0x141f739a0
-// hkpLinearClearanceConstraintData::Atoms::getSizeOfAllAtoms   hkplinearclearanceconstraintdata.h:78
-namespace f4m_141f739b0 {
-// src: reasoned - constant getter
-int hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms()
-{
-    return 0x118;
-}
-}   // namespace f4m_141f739b0

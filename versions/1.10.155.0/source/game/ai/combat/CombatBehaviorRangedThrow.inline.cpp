@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorRangedThrow.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
-#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
@@ -18,6 +20,7 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextThrow>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorThrow>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextThrow, float (CombatBehaviorContextThrow::*)() const>>>>>(CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextThrow, float (CombatBehaviorContextThrow::*)() const>>>> const &, bool);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateContext<CombatBehaviorContextThrow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
@@ -63,6 +66,7 @@ template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, Com
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>::DeallocateBuffer(unsigned int);
 template void CombatBehaviorContext<CombatBehaviorContextThrow>::Enter();
 template void CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextThrow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorThrow>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::EnterContext(CombatBehaviorThread *, CombatBehaviorStack::ObjectPtr) const;
 template void CombatBehaviorContext<CombatBehaviorContextThrow>::Exit();
@@ -77,6 +81,7 @@ template unsigned int CombatBehaviorContext<CombatBehaviorContextThrow>::GetObje
 template BSFixedString const & CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextThrow, float (CombatBehaviorContextThrow::*)() const>>>>>::GetType() const;
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::GetType() const;
 template void CombatBehaviorContext<CombatBehaviorContextThrow>::LoadGame(BGSLoadFormBuffer *);
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>> & BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>>>::QInstance();
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>>::QMember(unsigned int) const;

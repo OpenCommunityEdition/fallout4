@@ -5,10 +5,16 @@ class __declspec(dllexport) ActorValue;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/package.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgssceneactionpackage.h"
 
+template void AllocateSufficient<TESPackage *, BSTArrayHeapAllocator>(BSTArray<TESPackage *, BSTArrayHeapAllocator> &, unsigned int);
 template void BSTArray<TESPackage *, BSTArrayHeapAllocator>::ConstructItems<TESPackage *const &>(unsigned int, unsigned int, TESPackage *const &);
 template BSContainer::ForEachResult BSTArray<TESPackage *, BSTArrayHeapAllocator>::ForEach<BGSSceneActionPackage::CalculateCurrentScenePackageFunctor>(BGSSceneActionPackage::CalculateCurrentScenePackageFunctor &);
 template BSTArrayIterator<TESPackage *>::BSTArrayIterator(TESPackage **);

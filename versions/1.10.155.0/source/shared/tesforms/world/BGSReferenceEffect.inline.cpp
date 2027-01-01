@@ -2,10 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSReferenceEffect;
 
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsreferenceeffect.h"
+#ifdef BETAVERSION
+#include "shared/fileio/tesfile.h"
+#endif
 
 template ConcreteFormFactory<BGSReferenceEffect, 60>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::ConcreteObjectFormFactory(char const *);
@@ -16,3 +20,7 @@ template char const * ConcreteFormFactory<BGSReferenceEffect, 60>::GetFormName()
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template bool TESFile::GetChunkDataStructStream<BGSReferenceEffect::Data>(BGSReferenceEffect::Data &);
+#endif

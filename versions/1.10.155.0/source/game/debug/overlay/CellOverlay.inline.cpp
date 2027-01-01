@@ -1,10 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CellOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) PlayerCharacter;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #endif
 

@@ -5,6 +5,9 @@ class __declspec(dllexport) PipboyLogData;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"

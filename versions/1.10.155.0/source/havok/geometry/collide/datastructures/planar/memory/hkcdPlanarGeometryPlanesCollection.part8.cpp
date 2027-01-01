@@ -632,22 +632,6 @@ Mask32_141f28130* hkInt64Vector4_lessZero(const int32_t* source, Mask32_141f2813
 }
 }   // namespace f4m_141f28130
 
-// @f4 0x141f28150
-// hkIntVector::setComponent<1>   hksseintvector.inl:120
-namespace f4m_141f28160 {
-class hkIntVector {
-public:
-    template <int I> void setComponent(int value);
-    __m128i m_quad;
-};
-
-// src: PC_PDB_2019 0x141f28160
-template <>
-void hkIntVector::setComponent<1>(int value) {
-    m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, value, 2), value >> 16, 3);
-}
-}   // namespace f4m_141f28160
-
 // @f4 0x141f28170
 // hkInt64Vector4::setComponent<3>   hksseint64vector4.inl:86
 namespace f4m_141f28180 {
@@ -681,27 +665,6 @@ void hkInt64Vector4::setComponent<3>(__int64 value)
             _mm_setzero_si128()));
 }
 }   // namespace f4m_141f28180
-
-// @f4 0x141f281a0
-// hkIntVector::setComponent<0>   hksseintvector.inl:114
-namespace f4m_141f281b0 {
-class hkIntVector
-{
-public:
-    template<int I>
-    void setComponent(int value);
-
-    __m128i m_quad;
-};
-
-// The game's component-0 version writes the value to the low lane and clears the other three.
-// src: PC_PDB_2019 0x141f281b0
-template<>
-void hkIntVector::setComponent<0>(int value)
-{
-    m_quad = _mm_cvtsi32_si128(value);
-}
-}   // namespace f4m_141f281b0
 
 // @f4 0x141f281b0
 // hkIntVector::setHorizontalMaxS32<3>   hksseintvector.inl:1781

@@ -639,47 +639,6 @@ extern "C" void NiGeometry_dtor(Cls_141bc6e80* self)
 }
 }   // namespace f4m_141bc6e80
 
-// @f4 0x141bc6f20
-// NiGeometry::UpdateDownwardPass   nigeometry.cpp:684
-namespace f4m_141bc6f30 {
-// Updates the geometry downward as any object does, then refreshes it when bit 0 of the update data's flags is set.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (NiUpdateData); the flags field is named by its offset
-class NiUpdateData
-{
-public:
-    unsigned char unknown000[0x10];
-    uint32_t unknown010;   // 010
-};
-
-// src: RTTI (NiAVObject)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    void NiAVObject_UpdateDownwardPass(NiUpdateData& data, uint32_t flags);   // NiAVObject's UpdateDownwardPass (src: CommonLibF4 NiAVObject.h, slot 30)
-};
-
-// src: RTTI (NiGeometry)
-class NiGeometry : public NiAVObject
-{
-public:
-    void NiGeometry_UpdateDownwardPass(NiUpdateData& data, uint32_t flags);   // NiGeometry's UpdateDownwardPass
-    void NiGeometry_UpdatePropertyControllers(NiUpdateData& data);                   // refreshes the geometry for the update
-};
-
-void NiGeometry::NiGeometry_UpdateDownwardPass(NiUpdateData& data, uint32_t flags)
-{
-    NiAVObject::NiAVObject_UpdateDownwardPass(data, flags);
-    if (data.unknown010 & 1)
-        NiGeometry_UpdatePropertyControllers(data);
-}
-}   // namespace f4m_141bc6f30
-
 // @f4 0x141bc6f60
 // NiGeometry::UpdateSelectedDownwardPass   nigeometry.cpp:691
 namespace f4m_141bc6f70 {
@@ -881,17 +840,6 @@ void NiGeometry_UpdatePropertyControllers(Object* apThis, unsigned __int64 auiAr
 }
 }   // namespace f4m_141bc6ff0
 
-// @f4 0x141bc7050
-// NiGeometry::GetRenderableTris   nigeometry.cpp:729
-namespace f4m_141bc7060 {
-class NiGeometry;
-
-int NiGeometry_GetRenderableTris(const NiGeometry*)
-{
-    return 0;
-}
-}   // namespace f4m_141bc7060
-
 // @f4 0x141bc7060
 // NiGeometry::SetModelData   nigeometry.cpp:109
 namespace f4m_141bc7070 {
@@ -1029,64 +977,6 @@ void SetModelData(NiGeometryModelView* geometry, NiGeometryData* data)
     }
 }
 }   // namespace f4m_141bc7070
-
-// @f4 0x141bc77e0
-// NiGeometry::CalculateNormals   nigeometry.cpp:126
-namespace f4m_141bc77f0 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void a18();
-    virtual void a19();
-    virtual void a20();
-    virtual void a21();
-    virtual void a22();
-    virtual void a23();
-    virtual void a24();
-    virtual void a25();
-    virtual void a26();
-    virtual void a27();
-    virtual void a28();
-    virtual void a29();
-    virtual void a30();
-    virtual void a31();
-    virtual void a32();
-    virtual void a33();
-    virtual void a34();
-    virtual void a35();
-    virtual void a36();
-    virtual void a37();
-    virtual void a38();
-    virtual void a39();
-    virtual void a40();
-    virtual void a41();
-    virtual void a42();
-    virtual void a43();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x130];
-    Base* m_obj;
-};
-
-void NiGeometry_CalculateNormals(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_141bc77f0
 
 // @f4 0x141bc7800
 // NiGeometry::CalculateConsistency   nigeometry.cpp:256

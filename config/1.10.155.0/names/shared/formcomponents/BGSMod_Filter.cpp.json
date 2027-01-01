@@ -26,7 +26,6 @@
 "?Filter_Compiler_Push_5@f4m_14004f590@@YA_NPEAXHPEBD@Z": "?Push@?$Compiler@$0IAA@@Filter@BGSMod@@AEAA_NW4OP@23@PEBD@Z",
 "?Filter_Data_CreateAndLoad@f4m_14004ecf0@@YAPEAUSizedBuffer@1@PEAUBufferSource@1@@Z": "?CreateAndLoad@Data@Filter@BGSMod@@SAPEAV123@PEAVTESFile@@@Z",
 "?Filter_Reader_HasData@f4m_14004f1e0@@YA_NPEAUBoundedCount@1@@Z": "?HasData@Reader@Filter@BGSMod@@QEBA_NXZ",
-"?Filter_Reader_Init@f4m_14004f200@@YAXPEAUObject@1@PEAX@Z": "?Init@Reader@Filter@BGSMod@@IEAAXPEBVData@23@@Z",
 "?Filter_Stack_Pop@ItemStack@f4m_14004f210@@QEAA?AUStackItem@2@XZ": "?Pop@?$Stack@VValue@Filter@BGSMod@@$03@Filter@BGSMod@@QEAA?AVValue@23@XZ",
 "?Filter_Tester_PopProperty@f4m_14004f340@@YAIPEAUReader_14004f340@1@@Z": "?PopProperty@Tester@Filter@BGSMod@@AEAAIXZ",
 "?HasData@Reader@Filter@BGSMod@f4m_14004fc60@@QEBA_NXZ": "?HasData@Reader@Filter@BGSMod@@QEBA_NXZ",

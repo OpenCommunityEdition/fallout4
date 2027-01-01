@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSPackageDataTopic;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"

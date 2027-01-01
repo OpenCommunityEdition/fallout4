@@ -7,6 +7,8 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include <functional>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptstack.h"
@@ -17,6 +19,7 @@ template void * BSAtomicCompareExchange<void *>(void *volatile *, void *, void *
 template BSScript::Object const & std::forward<BSScript::Object const &>(BSScript::Object const &);
 template BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<BSScript::Stack, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTThreadScrapFunction<bool (BSScript::Object const &)>::~BSTThreadScrapFunction();
 template std::_Func_base<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
 template std::function<bool (BSScript::Object const &)>::~function();

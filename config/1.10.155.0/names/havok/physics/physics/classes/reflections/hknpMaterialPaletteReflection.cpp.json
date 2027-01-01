@@ -1,8 +1,5 @@
 {
 "3": {
-"??1hkStringPtr@f4m_141e068f0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hknpMaterialPalette@f4m_141e068f0@@UEAA@XZ": "??1hknpMaterialPalette@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141e068f0@@6B@": "??_7hkBaseObject@@6B@",
 "?DAT_142e918f8@f4m_141e066f0@@3EA": "??_7hknpMaterialPalette@@6B@",
 "?DAT_142e918f8@f4m_141e06720@@3PAEA": "??_7hknpMaterialPalette@@6B@",
 "?DAT_1465750b8@f4m_142b11510@@3PEBDEB": "?hknpMaterialPaletteTypeInfo@@3VhkTypeInfo@@B+0x8",
@@ -17,7 +14,6 @@
 "?getVtablehknpMaterialPalette_f@f4m_141e06720@@YAPEAXXZ": "getVtablehknpMaterialPalette",
 "?getVtablehknpMaterialPalette_f@f4m_142b11510@@YAPEAXXZ": "getVtablehknpMaterialPalette",
 "?hkClass_ctor@f4m_142b114a0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e068f0@@3VhkContainerHeapAllocatorImpl@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141e06a30@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e06a30@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkReferencedObjectClass_f@f4m_142b114a0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
 "?hknpMaterialPaletteClass_f@f4m_141e066e0@@3PAEA": "?hknpMaterialPaletteClass@@3VhkClass@@B",

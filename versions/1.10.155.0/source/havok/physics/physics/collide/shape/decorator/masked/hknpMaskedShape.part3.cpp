@@ -1122,46 +1122,6 @@ class hknpMaskedShape { public: class MaskWrapper { public: virtual int calcSize
 int hknpMaskedShape::MaskWrapper::calcSize() const { return 16; }
 }   // namespace f4m_141e14910
 
-// @f4 0x141e14910
-// hknpMaskedShape::MaskWrapper::~MaskWrapper
-namespace f4m_141e14920 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142c4a7c0[];
-
-void* hknpMaskedShape_MaskWrapper_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141e14920
-
-// @f4 0x141e149b0
-// hknpMaskedShape::MaskWrapper::`scalar deleting destructor'
-namespace f4m_141e149c0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142c4a7c0[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpMaskedShape_MaskWrapper_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142c4a7c0);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
-  }
-  return argument1;
-}
-}   // namespace f4m_141e149c0
-
 // @f4 0x141e149f0
 // hknpMaskedShape::`scalar deleting destructor'
 namespace f4m_141e14a00 {

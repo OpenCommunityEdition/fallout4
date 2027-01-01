@@ -6,7 +6,13 @@ class __declspec(dllexport) TESObjectACTI;
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/tescondition.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgslocalizedstring.h"
@@ -28,6 +34,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocal
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESObjectACTIDefs::RadioReceiverData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESObjectACTIDefs::RadioReceiverData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESObjectACTIDefs::RadioReceiverData *>(BSTScatterTableEntry<unsigned int, TESObjectACTIDefs::RadioReceiverData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, TESObjectACTIDefs::RadioReceiverData *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESCondition *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESCondition *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESCondition *>(BSTScatterTableEntry<unsigned int, TESCondition *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, TESCondition *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocalizedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocalizedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSLocalizedString>(BSTScatterTableEntry<unsigned int, BGSLocalizedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSLocalizedString &) const;
+template bool TESFile::GetChunkDataStructStream<TESObjectACTIDefs::RadioReceiverData>(TESObjectACTIDefs::RadioReceiverData &);
 template bool TESForm::InitItemT<BGSSoundOutput>(BGSSoundOutput *&, unsigned int &);
 template bool TESForm::InitItemT<TESWaterForm>(TESWaterForm *&, unsigned int &);
 template bool TESForm::InitItemT<TESWaterForm>(TESWaterForm *&, unsigned int &, TESForm *);

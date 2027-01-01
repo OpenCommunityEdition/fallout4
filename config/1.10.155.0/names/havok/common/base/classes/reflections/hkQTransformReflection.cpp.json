@@ -8,10 +8,6 @@
 "?hkQTransformClass_f@f4m_142b00970@@3DA": "?hkQTransformClass@@3VhkClass@@B",
 "?hkQTransform_staticClass@f4m_141de8b90@@YAPEAXXZ": "?staticClass@hkQTransform@@SAAEBVhkClass@@XZ",
 "?hkQTransformfClass@f4m_142b00970@@3DA": "?hkQTransformfClass@@3VhkClass@@B",
-"?hkQTransformf_ctor@Obj_141de8bd0@f4m_141de8bd0@@QEAAPEAXXZ": "??0hkQTransformf@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkQTransformClass@f4m_142b00970@@YAXXZ": "`dynamic initializer for 'hkQTransformClass''"
-},
-"3": {
-"??2hkQTransform@f4m_141de8be0@@SAPEAX_KPEAX@Z": "??2hkQTransform@@SAPEAX_KPEAX@Z"
 }
 }

@@ -9,6 +9,9 @@ class __declspec(dllexport) HUDComponentBase;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudnotificationevents.h"
 

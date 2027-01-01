@@ -5,8 +5,6 @@
 },
 "3": {
 "?FileFinder_PlatformFindSingleFile@f4m_141b67ea0@@YA_NPEBD@Z": "?PlatformFindSingleFile@FileFinder@@KA_NPEBD@Z",
-"?FileFinder_PlatformGetFileTime@f4m_141b67ee0@@YA_NPEBDPEAUFileTime_141b67ee0@1@@Z": "?PlatformGetFileTime@FileFinder@@KA_NPEBDAEAU_FILETIME@@@Z",
-"?FileFinder_SearchAlternateSubdirectories@f4m_141b67ca0@@YA_NPEAXI@Z": "?SearchAlternateSubdirectories@FileFinder@@IEAA_NHH@Z",
-"?FileFinder_SearchCWD@f4m_141b67c80@@YA_NPEAXI@Z": "?SearchCWD@FileFinder@@IEAA_NHH@Z"
+"?FileFinder_PlatformGetFileTime@f4m_141b67ee0@@YA_NPEBDPEAUFileTime_141b67ee0@1@@Z": "?PlatformGetFileTime@FileFinder@@KA_NPEBDAEAU_FILETIME@@@Z"
 }
 }

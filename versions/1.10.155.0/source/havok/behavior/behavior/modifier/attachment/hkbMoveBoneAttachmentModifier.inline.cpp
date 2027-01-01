@@ -3,4 +3,17 @@
 class __declspec(dllexport) hkbMoveBoneAttachmentModifier;
 
 #include "havok/behavior/behavior/modifier/attachment/hkbmoveboneattachmentmodifier.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/source/animation/animation/rig/hkaboneattachment.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template hkaBoneAttachment *const & hkArrayBase<hkaBoneAttachment *>::operator[](int) const;
+template struct Emit<const hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> & (hkbCharacter::*)() const, &hkbCharacter::getBoneAttachments>;

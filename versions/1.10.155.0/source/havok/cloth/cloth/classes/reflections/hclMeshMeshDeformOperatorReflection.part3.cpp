@@ -151,29 +151,6 @@ hclMeshMeshDeformOperator::~hclMeshMeshDeformOperator() throw()
 }
 }   // namespace f4m_141dfc860
 
-// @f4 0x141dfc9a0
-// hclMeshMeshDeformOperator::`scalar deleting destructor'
-namespace f4m_141dfc9b0 {
-void hclMeshMeshDeformOperator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclMeshMeshDeformOperator; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclMeshMeshDeformOperator(void* object, uint32_t flags) {
-    hclMeshMeshDeformOperator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 104 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dfc9b0
-
 // @f4 0x142b0cb60
 // `dynamic initializer for 'hclMeshMeshDeformOperatorClass''   hclmeshmeshdeformoperatorreflection.cpp:173
 namespace f4m_142b0cb70 {

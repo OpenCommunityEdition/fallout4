@@ -242,18 +242,6 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c279d0
 
-// @f4 0x141c27ae0
-// NiBlendAccumTransformInterpolator::LinkObject   niblendaccumtransforminterpolator.cpp:664
-namespace f4m_141c27af0 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendAccumTransformInterpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c27af0
-
 // @f4 0x141c27af0
 // NiBlendAccumTransformInterpolator::RegisterStreamables   niblendaccumtransforminterpolator.cpp:669
 namespace f4m_141c27b00 {
@@ -391,17 +379,6 @@ void NiBlendAccumTransformInterpolator_dtor(Object* apThis)
 }
 }   // namespace f4m_141c27c80
 
-// @f4 0x141c27ea0
-// NiBlendAccumTransformInterpolator::IsTransformValueSupported   niblendaccumtransforminterpolator.cpp:120
-namespace f4m_141c27eb0 {
-class NiBlendAccumTransformInterpolator;
-
-bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAccumTransformInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c27eb0
-
 // @f4 0x141c280f0
 // NiBlendAccumTransformInterpolator::InterpolatorIsCorrectType   niblendaccumtransforminterpolator.cpp:126
 namespace f4m_141c28100 {
@@ -474,19 +451,6 @@ void Object_141c28100::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectTy
     a_object->Unk33();
 }
 }   // namespace f4m_141c28100
-
-// @f4 0x141c29670
-// CreateNS_NiBlendAccumTransformInterpolator::Create   niblendaccumtransforminterpolator.cpp:646
-namespace f4m_141c29680 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendAccumTransformInterpolator_CreateObject();
-
-void CreateNS_NiBlendAccumTransformInterpolator_Create(void)
-{
-    NiBlendAccumTransformInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c29680
 
 // @f4 0x141c29680
 // NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator   niblendaccumtransforminterpolator.inl:63

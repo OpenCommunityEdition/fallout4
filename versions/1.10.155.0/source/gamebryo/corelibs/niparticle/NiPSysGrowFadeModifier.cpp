@@ -1,0 +1,36 @@
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysgrowfademodifier.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+NiPSysGrowFadeModifier::NiPSysGrowFadeModifier() {
+    m_fGrowTime = 0.0f;
+    m_usGrowGeneration = 0;
+    m_fFadeTime = 0.0f;
+    m_usFadeGeneration = 0;
+    m_fBaseScale = 0.0f;
+}
+
+namespace CreateNS_NiPSysGrowFadeModifier {
+
+NiObject * Create() {
+    return NiPSysGrowFadeModifier::CreateObject();
+}
+
+}  // namespace CreateNS_NiPSysGrowFadeModifier
+
+void NiPSysGrowFadeModifier::LinkObject(NiStream &kStream) {
+    NiPSysModifier::LinkObject(kStream);
+}
+
+bool NiPSysGrowFadeModifier::RegisterStreamables(NiStream &kStream) {
+    return NiPSysModifier::RegisterStreamables(kStream);
+}
+
+bool NiPSysGrowFadeModifier::IsEqual(NiObject *pkObject) {
+    return NiPSysModifier::IsEqual(pkObject) && m_fGrowTime == static_cast<NiPSysGrowFadeModifier *>(pkObject)->m_fGrowTime
+        && m_usGrowGeneration == static_cast<NiPSysGrowFadeModifier *>(pkObject)->m_usGrowGeneration
+            && m_fFadeTime == static_cast<NiPSysGrowFadeModifier *>(pkObject)->m_fFadeTime
+                && m_fBaseScale == static_cast<NiPSysGrowFadeModifier *>(pkObject)->m_fBaseScale
+                    && m_usFadeGeneration == static_cast<NiPSysGrowFadeModifier *>(pkObject)->m_usFadeGeneration;
+}

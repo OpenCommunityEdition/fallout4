@@ -71,30 +71,6 @@ void Record::NiBlendBoolInterpolator_LoadBinary(File* file)
 }
 }   // namespace f4m_141c313a0
 
-// @f4 0x141c313e0
-// NiBlendBoolInterpolator::LinkObject   niblendboolinterpolator.cpp:179
-namespace f4m_141c313f0 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendBoolInterpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c313f0
-
-// @f4 0x141c313f0
-// NiBlendBoolInterpolator::RegisterStreamables   niblendboolinterpolator.cpp:184
-namespace f4m_141c31400 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendBoolInterpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c31400
-
 // @f4 0x141c31400
 // NiBlendBoolInterpolator::SaveBinary   niblendboolinterpolator.cpp:189
 namespace f4m_141c31410 {
@@ -329,67 +305,6 @@ NiObject* NiBlendBoolInterpolator::CreateObject()
 }
 }   // namespace f4m_141c314a0
 
-// @f4 0x141c31550
-// NiBlendBoolInterpolator::NiBlendBoolInterpolator   niblendboolinterpolator.cpp:28
-namespace f4m_141c31560 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char u48;
-};
-
-extern unsigned char NiInterpolator_INVALID_BOOL;
-extern void* DAT_142e1f968[];
-void NiBlendInterpolator_ctor();
-
-Object* NiBlendBoolInterpolator_ctor(Object* apThis)
-{
-	NiBlendInterpolator_ctor();
-	apThis->pVtable = DAT_142e1f968;
-	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
-	return apThis;
-}
-}   // namespace f4m_141c31560
-
-// @f4 0x141c31640
-// NiBlendBoolInterpolator::IsBoolValueSupported   niblendboolinterpolator.cpp:37
-namespace f4m_141c31650 {
-class NiBlendBoolInterpolator;
-
-bool NiBlendBoolInterpolator_IsBoolValueSupported(const NiBlendBoolInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c31650
-
-// @f4 0x141c31650
-// NiBlendBoolInterpolator::NiBlendBoolInterpolator   niblendboolinterpolator.cpp:33
-namespace f4m_141c31660 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char u48;
-};
-
-extern unsigned char NiInterpolator_INVALID_BOOL;
-extern void* DAT_142e1f968[];
-void NiBlendInterpolator_ctor_2();
-
-Object* NiBlendBoolInterpolator_ctor_2(Object* apThis)
-{
-	NiBlendInterpolator_ctor_2();
-	apThis->pVtable = DAT_142e1f968;
-	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
-	return apThis;
-}
-}   // namespace f4m_141c31660
-
 // @f4 0x141c31690
 // NiBlendBoolInterpolator::InterpolatorIsCorrectType   niblendboolinterpolator.cpp:43
 namespace f4m_141c316a0 {
@@ -457,43 +372,6 @@ void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_1
     a_object->Unk2E();
 }
 }   // namespace f4m_141c316a0
-
-// @f4 0x141c318a0
-// CreateNS_NiBlendBoolInterpolator::Create   niblendboolinterpolator.cpp:169
-namespace f4m_141c318b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendBoolInterpolator_CreateObject();
-
-void CreateNS_NiBlendBoolInterpolator_Create(void)
-{
-    NiBlendBoolInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c318b0
-
-// @f4 0x141c318c0
-// NiBlendBoolInterpolator::`scalar deleting destructor'
-namespace f4m_141c318d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBlendInterpolator_dtor(void*, int);
-
-void* NiBlendBoolInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBlendInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c318d0
 
 // @f4 0x142af1490
 // `dynamic initializer for 'NiBlendBoolInterpolator::ms_RTTI''   niblendboolinterpolator.cpp:21

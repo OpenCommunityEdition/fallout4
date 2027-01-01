@@ -120,18 +120,6 @@ PairB220* ActorPackageLoadFormBuffer_ctor_2(PairB220* self, void* first, void* s
 }
 }   // namespace f4m_140e22b90
 
-// @f4 0x140e22ba0
-// <lambda_7a6b16ce578e517573a79ff482e1fb36>::<lambda_7a6b16ce578e517573a79ff482e1fb36>   bsqueuedresourcecollection.h:216
-namespace f4m_140e22bb0 {
-// mov eax, dword ptr [rdx]. // src: reasoned name
-
-void* lambda_7a6b16ce_ctor(void* self, void* a2, void* a3, void* a4)
-{
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
-    return self;
-}
-}   // namespace f4m_140e22bb0
-
 // @f4 0x140e22bb0
 // <lambda_7a6b16ce578e517573a79ff482e1fb36>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140e22bc0 {
@@ -289,19 +277,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aa78c0
 
-// @f4 0x142aa78c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa78d0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa78d0
-
 // @f4 0x142aa78d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142aa78e0 {
@@ -362,16 +337,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bdf1e0
-
-// @f4 0x142bdf230
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdf240 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdf240
 
 // @f4 0x142bdf240
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

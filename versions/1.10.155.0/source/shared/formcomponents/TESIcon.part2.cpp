@@ -2,38 +2,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x14015aec0
-// TESIcon::TESIcon   tesicon.cpp:20
-namespace f4m_14015aed0 {
-extern char DAT_142c59b68;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void TESTexture_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* TESIcon_ctor(VtableObject* object)
-{
-    TESTexture_ctor(object);
-    object->vtable = &DAT_142c59b68;
-    return object;
-}
-}   // namespace f4m_14015aed0
-
-// @f4 0x14015aef0
-// TESIcon::GetDefaultPath   tesicon.cpp:27
-namespace f4m_14015af00 {
-class TESIcon;
-
-// src: TESIcon vtable slot 9 and its default texture directory literal.
-const char* GetIconDefaultPath(const TESIcon*)
-{
-    return "Textures";
-}
-}   // namespace f4m_14015af00
-
 // @f4 0x14015af00
 // TESIcon::`scalar deleting destructor'
 namespace f4m_14015af10 {

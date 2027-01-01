@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorRangedBow.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
-#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
@@ -19,6 +21,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBowAttack>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextBow>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateContext<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorBowAttack>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorBowAttack>();
@@ -54,6 +57,7 @@ template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, Comba
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>::DeallocateBuffer(unsigned int);
 template void CombatBehaviorContext<CombatBehaviorContextBow>::Enter();
 template void CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::EnterContext(CombatBehaviorThread *, CombatBehaviorStack::ObjectPtr) const;
 template void CombatBehaviorContext<CombatBehaviorContextBow>::Exit();

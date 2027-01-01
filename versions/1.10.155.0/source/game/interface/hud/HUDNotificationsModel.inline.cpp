@@ -12,19 +12,27 @@ class __declspec(dllexport) TESQuest;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstcachedcalculation.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudnotificationevents.h"
 #include "game/interface/hud/xpchangedata.h"
 #include "game/interface/menus/hudtypes.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
+#ifdef BETAVERSION
+#include "bsmenu/uidebug.h"
+#endif
 
 template unsigned int BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator>::Add<HUDNotificationEvent>(HUDNotificationEvent);
 template unsigned int BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>::Add<HUDNotificationEvent>(HUDNotificationEvent);

@@ -3,14 +3,22 @@
 namespace GameScript { struct __declspec(dllexport) SuspendedScript; }
 
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.local.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/character/tesqueststage.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
@@ -74,6 +82,7 @@ template BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::~BSTArray
 template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
+template BSTEventSink<TESQuestStartStopEvent>::~BSTEventSink();
 template BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();

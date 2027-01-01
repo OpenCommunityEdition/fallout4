@@ -12,51 +12,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x14015b160
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14015b170 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14015b170
-
-// @f4 0x14015b1b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14015b1c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14015b1c0
-
 // @f4 0x14015b2c0
 // INSTANCE_FILTER::operator=   tesleveledlist.cpp:1389
 namespace f4m_14015b2d0 {
@@ -422,21 +377,6 @@ Object* TESLeveledList_ctor(Object* apThis)
 }
 }   // namespace f4m_14015b610
 
-// @f4 0x14015b630
-// TESLeveledList::~TESLeveledList   tesleveledlist.cpp:78
-namespace f4m_14015b640 {
-extern void* DAT_142c59d48[];
-extern void* DAT_142c4bf38[];
-void TESLeveledList_ClearDataComponent(void* apThis);
-
-void TESLeveledList_dtor(void** apThis)
-{
-	*apThis = DAT_142c59d48;
-	TESLeveledList_ClearDataComponent(apThis);
-	*apThis = DAT_142c4bf38;
-}
-}   // namespace f4m_14015b640
-
 // @f4 0x14015b660
 // TESLeveledList::InitializeDataComponent   tesleveledlist.cpp:87
 namespace f4m_14015b670 {
@@ -538,56 +478,6 @@ void TESLeveledList::ClearDataComponent()
 }
 }   // namespace f4m_14015b690
 
-// @f4 0x14015b760
-// TESLeveledList::GetChanceNone   tesleveledlist.cpp:117
-namespace f4m_14015b770 {
-// The chance of none: the value of the chance global when there is one, else the stored chance.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h and TESForms.h.
-class TESGlobal
-{
-public:
-    unsigned char unknown000[0x30];
-    float value;
-};
-
-// src: RTTI (TESLeveledList); the target is its GetChanceNone (src: CommonLibF4 FormComponents.h, slot 07).
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-
-    uint8_t TESLeveledList_GetChanceNone() const;
-
-    TESGlobal* chanceGlobal;
-    unsigned char unknown010[0x1A];
-    uint8_t chanceNone;
-    uint8_t llFlags;
-};
-
-uint8_t TESLeveledList::TESLeveledList_GetChanceNone() const
-{
-    if (chanceGlobal)
-        return static_cast<uint8_t>(chanceGlobal->value);
-    return chanceNone;
-}
-}   // namespace f4m_14015b770
-
-// @f4 0x14015b780
-// TESLeveledList::SetChanceNone   tesleveledlist.cpp:128
-namespace f4m_14015b790 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14015b790 {
-    uint8_t unknown0[42];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void TESLeveledList_SetChanceNone(Owner_14015b790* p, bool value) { p->value = value; }
-}   // namespace f4m_14015b790
-
 // @f4 0x14015b790
 // TESLeveledList::GetCalcAllBelow   tesleveledlist.cpp:137
 namespace f4m_14015b7a0 {
@@ -604,19 +494,6 @@ bool TESLeveledList_GetCalcAllBelow(Self14015b7a0* self)
     return false;
 }
 }   // namespace f4m_14015b7a0
-
-// @f4 0x14015b7a0
-// TESLeveledList::SetCalcAllBelow   tesleveledlist.cpp:147
-namespace f4m_14015b7b0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[43] |= 0x1;
-    } else {
-        fields[43] &= ~0x1;
-    }
-}
-}   // namespace f4m_14015b7b0
 
 // @f4 0x14015b7c0
 // TESLeveledList::GetMultCalc   tesleveledlist.cpp:159
@@ -653,19 +530,6 @@ bool TESLeveledList::TESLeveledList_GetMultCalc() const
 }
 }   // namespace f4m_14015b7d0
 
-// @f4 0x14015b7d0
-// TESLeveledList::SetMultCalc   tesleveledlist.cpp:169
-namespace f4m_14015b7e0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[43] |= 0x2;
-    } else {
-        fields[43] &= ~0x2;
-    }
-}
-}   // namespace f4m_14015b7e0
-
 // @f4 0x14015b7f0
 // TESLeveledList::GetUseAll   tesleveledlist.cpp:180
 namespace f4m_14015b800 {
@@ -681,19 +545,6 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_14015b800
-
-// @f4 0x14015b800
-// TESLeveledList::SetUseAll   tesleveledlist.cpp:190
-namespace f4m_14015b810 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[43] |= 0x4;
-    } else {
-        fields[43] &= ~0x4;
-    }
-}
-}   // namespace f4m_14015b810
 
 // @f4 0x14015b820
 // TESLeveledList::GetSpecialGlobal   tesleveledlist.cpp:1444
@@ -1850,40 +1701,6 @@ void UcharArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_14015edc0
 
-// @f4 0x14015f040
-// TESLeveledList::`scalar deleting destructor'
-namespace f4m_14015f050 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142c59d48[];
-    extern char DAT_142c4bf38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void TESLeveledList_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct TESLeveledList_scalar_deleting_destructor {
-    void* vptr;
-
-    TESLeveledList_scalar_deleting_destructor(int flag);
-};
-
-TESLeveledList_scalar_deleting_destructor::TESLeveledList_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142c59d48;
-    TESLeveledList_ClearDataComponent(this);
-    vptr = DAT_142c4bf38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_14015f050
-
 // @f4 0x1429ac160
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429ac170 {
@@ -1915,17 +1732,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429ac1a0
-
-// @f4 0x1429ac1a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ac1b0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ac1b0
 
 // @f4 0x1429ac1b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -2115,16 +1921,6 @@ void destroy_HandleEntries()
     } while (--index >= 0);
 }
 }   // namespace f4m_142b57d90
-
-// @f4 0x142b57de0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57df0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b57df0
 
 // @f4 0x142b57df0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

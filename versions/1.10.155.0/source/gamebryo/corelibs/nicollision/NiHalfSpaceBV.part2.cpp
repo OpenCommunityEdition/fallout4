@@ -2,49 +2,6 @@
 #include <math.h>
 #include "NiPoint3.h"
 
-// @f4 0x141bee5b0
-// NiHalfSpaceBV::SetPlane   nihalfspacebv.cpp:30
-namespace f4m_141bee5c0 {
-struct PlaneComponents
-{
-    float x;
-    float y;
-    float z;
-    float distance;
-};
-
-struct NormalizedPlaneStorage
-{
-    void* vtable;
-    PlaneComponents plane;
-};
-
-// src: reasoned name; normalizes a plane's normal and scales its distance by the same length.
-void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneComponents* input)
-{
-    float x = input->x;
-    float y = input->y;
-    float z = input->z;
-    float distance = input->distance;
-    float length = sqrtf(x * x + y * y + z * z);
-    if (length > 0.000001f) {
-        float reciprocal = 1.0f / length;
-        x *= reciprocal;
-        y *= reciprocal;
-        z *= reciprocal;
-    } else {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        length = 0.0f;
-    }
-    output->plane.x = x;
-    output->plane.y = y;
-    output->plane.z = z;
-    output->plane.distance = distance / length;
-}
-}   // namespace f4m_141bee5c0
-
 // @f4 0x141bee7d0
 // NiHalfSpaceBV::operator==   nihalfspacebv.cpp:48
 namespace f4m_141bee7e0 {

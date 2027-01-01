@@ -878,6 +878,35 @@
 "destroy_MaxKeyValue_6": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''"
 },
 "7": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?EmptyIdentifierSC_f@f4m_142a5ed70@@3PAEA": "EmptyIdentifierSC",
+"?MoveItems@BSTTupleUintFloatArray@f4m_1406fd3d0@@QEAAXIII@Z": "?MoveItems@?$BSTArray@U?$BSTTuple@IM@@VBSTArrayHeapAllocator@@@@AEAAXIII@Z",
+"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a5ed70@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
+"?SubgraphIdentifier_ctor_2@f4m_142a5ed70@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
+"Actor_GetFloatHeight": "?GetFloatHeight@Actor@@QEBAMXZ",
+"Actor_IsFloating": "?IsFloating@Actor@@QEBA_NXZ",
+"BGSListForm_ForEachInList": "??$ForEachInList@V<lambda_b3b0934e050379fb107cb16e8dc8021f>@@@BGSListForm@@QEAAXAEBV<lambda_b3b0934e050379fb107cb16e8dc8021f>@@@Z",
+"BGSProcedureTyped_ProcedureTypeName": "?ProcedureTypeName@?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureSandboxParamTypes@@3QBUBGSProcedureParamInfo@@B@@1VBSFixedString@@A",
+"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSFixedString_ctor": "??0BSFixedString@@QEAA@PEBD@Z",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"BSTScatterTableBase_Rehash": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@AEAAXXZ",
+"BSTScatterTableKernel_SetAt": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@QEAA_NPEAU?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VIProcedure@@@@AEAUNoOpPreviousValueFunctor@0@@Z",
+"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@XZ",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"Calendar_GetHour": "?GetHour@Calendar@@QEBAMXZ",
+"DAT_145a057d8": "$S18",
+"DAT_145a057e0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSSceneFillerSingleton@@U?$BSTSingletonSDMOpStaticBuffer@VBGSSceneFillerSingleton@@@@@@@@CAAEAPEAVBGSSceneFillerSingleton@@XZ@4PEAV3@EA",
+"InitSDM_2_destroy_autoRegBGSProcedureSandbox": "`BGSProcedureSandbox::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureSandbox''",
+"SandboxFurnitureInfo_SaveGame": "?SaveGame@SandboxFurnitureInfo@@QEBAXPEAVBGSSaveFormBuffer@@@Z",
+"__ImageBase": "_sub_140000000",
+"atexit_f": "atexit",
+"autoRegBGSProcedureSandbox_f": "autoRegBGSProcedureSandbox",
+"destroy_MaxKeyValue_6": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''"
+},
+"8": {
 "??$AddUnique@VSandBoxTarget@f4m_1406fbbc0@@VBSTArrayHeapAllocator@@@f4m_1406fbbc0@@YAIAEAV?$BSTArray@VSandBoxTarget@f4m_1406fbbc0@@VBSTArrayHeapAllocator@@@0@AEBVSandBoxTarget@0@@Z": "??$AddUnique@VSandBoxTarget@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@VSandBoxTarget@@VBSTArrayHeapAllocator@@@@AEBVSandBoxTarget@@@Z",
 "??$ConstructItems@AEBU?$BSTTuple@IM@f4m_1406fbc30@@@?$BSTArray@U?$BSTTuple@IM@f4m_1406fbc30@@VBSTArrayHeapAllocator@@@f4m_1406fbc30@@AEAAXIIAEBU?$BSTTuple@IM@1@@Z": "??$ConstructItems@AEBU?$BSTTuple@IM@@@?$BSTArray@U?$BSTTuple@IM@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBU?$BSTTuple@IM@@@Z",
 "??$Find@VSandBoxTarget@f4m_1406fbd70@@U?$ArrayEqualFunctor@VSandBoxTarget@f4m_1406fbd70@@V12@@2@VBSTArrayHeapAllocator@@V12@@f4m_1406fbd70@@YAIAEBV?$BSTArray@VSandBoxTarget@f4m_1406fbd70@@VBSTArrayHeapAllocator@@@0@AEBVSandBoxTarget@0@IAEBU?$ArrayEqualFunctor@VSandBoxTarget@f4m_1406fbd70@@V12@@0@@Z": "??$Find@VSandBoxTarget@@U?$ArrayEqualFunctor@VSandBoxTarget@@V1@@@VBSTArrayHeapAllocator@@V1@@@YAIAEBV?$BSTArray@VSandBoxTarget@@VBSTArrayHeapAllocator@@@@AEBVSandBoxTarget@@IAEBU?$ArrayEqualFunctor@VSandBoxTarget@@V1@@@@Z",
@@ -983,9 +1012,7 @@
 "?DAT_142c4a948@f4m_1406fcbd0@@3PEAXEA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_142c4a948@f4m_1406fd250@@3QBDB": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_142cf8558@f4m_1406fbf00@@3PEAXEA": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureSandbox@@VIProcedure@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
-"?EmptyIdentifierSC_f@f4m_142a5ed70@@3PAEA": "EmptyIdentifierSC",
 "?Find_f@f4m_1406fbdd0@@YAHPEAUObject@1@PEBI@Z": "??$Find@VSandBoxTarget@@VBSTArrayHeapAllocator@@V1@@@YAIAEBV?$BSTArray@VSandBoxTarget@@VBSTArrayHeapAllocator@@@@AEBVSandBoxTarget@@@Z",
-"?MoveItems@BSTTupleUintFloatArray@f4m_1406fd3d0@@QEAAXIII@Z": "?MoveItems@?$BSTArray@U?$BSTTuple@IM@@VBSTArrayHeapAllocator@@@@AEAAXIII@Z",
 "?MoveUp@?$BSTBinaryHeap@U?$BSTTuple@IM@f4m_1406fd5f0@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@2@VBSTArrayHeapAllocator@@@f4m_1406fd5f0@@IEAAII@Z": "?MoveUp@?$BSTBinaryHeap@U?$BSTTuple@IM@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@@VBSTArrayHeapAllocator@@@@IEAAII@Z",
 "?PushImpl@?$BSTBinaryHeap@U?$BSTTuple@IM@f4m_1406fd5f0@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@2@VBSTArrayHeapAllocator@@@f4m_1406fd5f0@@IEAA_NAEBU?$BSTTuple@IM@2@@Z": "?PushImpl@?$BSTBinaryHeap@U?$BSTTuple@IM@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@@VBSTArrayHeapAllocator@@@@IEAA_NAEBU?$BSTTuple@IM@@@Z",
 "?SandBoxTarget_GetSandboxProcedure@f4m_1406fd1e0@@YAHPEAH@Z": "?GetSandboxProcedure@SandBoxTarget@@QEBA?AW4PROCEDURE@BGSSandbox@@XZ",
@@ -993,8 +1020,6 @@
 "?SandboxFurnitureInfo_HasWalkingEnter@f4m_1406fd200@@YAIPEAUUnkObject@1@@Z": "?HasWalkingEnter@SandboxFurnitureInfo@@QEAA_NXZ",
 "?SandboxFurnitureInfo_ctor_2@f4m_1406fcbd0@@YAXPEAXPEBX@Z": "??0SandboxFurnitureInfo@@QEAA@AEBV0@@Z",
 "?SetSize@SandBoxTargetArray@f4m_1406fda10@@QEAA_NI@Z": "?SetSize@?$BSTArray@VSandBoxTarget@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
-"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a5ed70@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
-"?SubgraphIdentifier_ctor_2@f4m_142a5ed70@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "Actor_GetFloatHeight": "?GetFloatHeight@Actor@@QEBAMXZ",
 "Actor_IsFloating": "?IsFloating@Actor@@QEBA_NXZ",
 "BGSListForm_ForEachInList": "??$ForEachInList@V<lambda_b3b0934e050379fb107cb16e8dc8021f>@@@BGSListForm@@QEAAXAEBV<lambda_b3b0934e050379fb107cb16e8dc8021f>@@@Z",
@@ -1018,31 +1043,31 @@
 "autoRegBGSProcedureSandbox_f": "autoRegBGSProcedureSandbox",
 "destroy_MaxKeyValue_6": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''"
 },
-"8": {
+"9": {
 "?BSTArrayBase_InitialReserve@@YA_NPEAUBSTArrayBase@@PEAUIAllocatorFunctor@1@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@@YAPEAUBSTArrayBase@@PEAU1@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArray_ctor@@YAPEAUPointerEntryArray@@PEAU1@I@Z": "??0?$BSTArray@U?$BSTTuple@IM@@VBSTArrayHeapAllocator@@@@QEAA@I@Z"
 },
-"9": {
+"10": {
 "?BSTArrayBase_InitialReserve@@YA_NPEAUBSTArrayBase@@PEAUIAllocatorFunctor@1@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@@YAPEAUBSTArrayBase@@PEAU1@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTBinaryHeap_ctor@@YAPEAUPointerEntryArray_1406fc130@@PEAU1@I@Z": "??0?$BSTBinaryHeap@U?$BSTTuple@IM@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@@VBSTArrayHeapAllocator@@@@IEAA@I@Z"
 },
-"10": {
+"11": {
 "?BSTArrayBase_InitialReserve@@YA_NPEAUBSTArrayBase@@PEAUIAllocatorFunctor@1@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@@YAPEAUBSTArrayBase@@PEAU1@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTDefaultBinaryHeap_ctor@@YAPEAUPointerEntryArray_1406fc190@@PEAU1@I@Z": "??0?$BSTDefaultBinaryHeap@U?$BSTTuple@IM@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@@@@IEAA@I@Z"
 },
-"11": {
+"17": {
 "?BSTArrayBase_InitialReserve@@YA_NPEAUBSTArrayBase@@PEAUIAllocatorFunctor@1@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@@YAPEAUBSTArrayBase@@PEAU1@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTPriorityQueue_ctor@@YAPEAUPointerEntryArray_1406fc200@@PEAU1@I@Z": "??0?$BSTPriorityQueue@U?$BSTTuple@IM@@V?$SecondObjectGreaterThanOperator@IM@TupleUtils@@VBSTDefaultBinaryHeap@@@@QEAA@I@Z"
 },
-"17": {
+"18": {
 "??_7BGSProcedureBase@f4m_1406fcf00@@6B@": "??_7BGSProcedureBase@@6B@",
 "??_7BGSProcedureSandbox@f4m_1406fcf00@@6B@": "??_7BGSProcedureSandbox@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",

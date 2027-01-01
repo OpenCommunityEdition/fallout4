@@ -49,19 +49,5 @@
 "hclConstraintSet_ctor": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z",
 "hclTransitionConstraintSet_ctor": "??0hclTransitionConstraintSet@@QEAA@XZ",
 "hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
-},
-"5": {
-"?DAT_142c4a7c0@f4m_141f90af0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?hclTransitionConstraintInstanceData_dtor@f4m_141f90af0@@YAXPEAUIntBuffer1415d86a0@1@@Z": "??1hclTransitionConstraintInstanceData@@UEAA@XZ",
-"?hclTransitionConstraintInstanceData_op_delete@f4m_141f90b80@@YAXPEAX_K@Z": "??3hclTransitionConstraintInstanceData@@SAXPEAX_K@Z",
-"?hclTransitionConstraintInstanceData_op_new@f4m_141f90b50@@YAPEAX_K@Z": "??2hclTransitionConstraintInstanceData@@SAPEAX_K@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141f90af0@@3VAllocator1415d86a0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f90b50@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f90b50@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f90b80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
-"DAT_142e8ee98": "??_7hclTransitionConstraintSet@@6B@",
-"hclConstraintSet_ctor": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z",
-"hclTransitionConstraintSet_ctor": "??0hclTransitionConstraintSet@@QEAA@XZ",
-"hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
 }
 }

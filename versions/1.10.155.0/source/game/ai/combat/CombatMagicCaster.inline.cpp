@@ -1,19 +1,71 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatMagicCaster.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace ActiveEffectFactory { struct __declspec(dllexport) CheckTargetArgs; }
+class __declspec(dllexport) CombatInventoryItemMagic;
+class __declspec(dllexport) CombatInventoryItemPotion;
+class __declspec(dllexport) CombatInventoryItemScroll;
+class __declspec(dllexport) CombatInventoryItemStaff;
+class __declspec(dllexport) CombatMagicCaster;
+class __declspec(dllexport) CombatMagicCasterArmor;
+class __declspec(dllexport) CombatMagicCasterBoundItem;
+class __declspec(dllexport) CombatMagicCasterChameleon;
+class __declspec(dllexport) CombatMagicCasterCloak;
+class __declspec(dllexport) CombatMagicCasterDisarm;
+class __declspec(dllexport) CombatMagicCasterInvisibility;
+class __declspec(dllexport) CombatMagicCasterLight;
+class __declspec(dllexport) CombatMagicCasterOffensive;
+class __declspec(dllexport) CombatMagicCasterParalyze;
+class __declspec(dllexport) CombatMagicCasterRestore;
+class __declspec(dllexport) CombatMagicCasterScript;
+class __declspec(dllexport) CombatMagicCasterStagger;
+class __declspec(dllexport) CombatMagicCasterSummon;
+class __declspec(dllexport) CombatMagicCasterTargetEffect;
+class __declspec(dllexport) CombatMagicCasterWard;
+class __declspec(dllexport) CombatMagicEffectDataManager;
+class __declspec(dllexport) CombatMagicCasterReanimate;
+class __declspec(dllexport) CombatAimController;
+class __declspec(dllexport) CombatMagicItemData;
+class __declspec(dllexport) CombatState;
+
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventoryitem.h"
 #include "game/ai/combat/combatmagiccaster.h"
 #include "game/ai/combat/combatmagiccaster.local.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatstate.h"
+#include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/processlists.h"
+#include "game/magic/activeeffect.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<CombatMagicEffectData *>(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, CombatMagicEffectData *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned __int64 const &, CombatMagicEffectData *const &)>(void (&)(unsigned __int64 const &, CombatMagicEffectData *const &), bool);
+template void CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Load<CombatInventoryItemMagic>(BGSLoadFormBuffer *, NiPointer<CombatInventoryItemMagic> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned __int64 const &, CombatMagicEffectData *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned __int64 const &, CombatMagicEffectData *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>>::AutoRegisterCombatObject();
@@ -348,6 +400,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMag
 template BSTSingletonSDM<CombatMagicEffectDataManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>::BSTSingletonSDMOpStaticBuffer();
+template CombatHandlePtrProxy<Actor>::CombatHandlePtrProxy(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>);
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CombatInventoryItemMagicT(CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor> const &);
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CombatInventoryItemMagicT(TESForm *, float);
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CombatInventoryItemMagicT();
@@ -540,6 +593,8 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTa
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::CombatInventoryItemMagicT(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard> const &);
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::CombatInventoryItemMagicT(TESForm *, float);
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::CombatInventoryItemMagicT();
+template NiPointer<CombatInventoryItemMagic>::NiPointer(CombatInventoryItemMagic *);
+template NiPointer<CombatInventoryItemMagic>::NiPointer();
 template AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>>::~AutoRegisterCombatObject();
@@ -935,7 +990,10 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSt
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::~CombatInventoryItemMagicT();
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>::~CombatInventoryItemMagicT();
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::~CombatInventoryItemMagicT();
+template NiPointer<CombatInventoryItemMagic>::~NiPointer();
+template NiPointer<CombatInventoryItemMagic> & NiPointer<CombatInventoryItemMagic>::operator=(CombatInventoryItemMagic *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(CombatMagicEffectData *const &);
+template CombatInventoryItemMagic * NiPointer<CombatInventoryItemMagic>::Acquire(CombatInventoryItemMagic *);
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template bool CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CheckShouldEquip(CombatController *) const;
 template bool CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>::CheckShouldEquip(CombatController *) const;
@@ -1351,6 +1409,7 @@ template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCas
 template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::Equip(CombatController *) const;
 template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>::Equip(CombatController *) const;
 template void CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::Equip(CombatController *) const;
+template NiPointer<CombatThreat> const & BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, CombatMagicEffectData *, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData *>>>::GetAt(unsigned __int64 const &, CombatMagicEffectData *&) const;
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned __int64 const &, CombatMagicEffectData *&) const;
@@ -1370,6 +1429,70 @@ template CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventory
 template CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>::GetCategory() const;
 template CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>::GetCategory() const;
 template CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>::GetCategory() const;
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>::GetClassType();
+template unsigned int CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::GetClassType();
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> *);
 template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::GetObjectType() const;
 template unsigned int CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>::GetObjectType() const;
@@ -1440,15 +1563,18 @@ template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTSc
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, CombatMagicEffectData *const &);
+template struct Emit<const BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> * (CombatState::*)() const, &CombatState::QAnticipatedThreatArray>;
 template CombatMagicEffectDataManager & BSTSingletonSDM<CombatMagicEffectDataManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatMagicEffectDataManager & BSTSingletonSDMBase<BSTSDMTraits<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>>>::QInstance();
 template CombatMagicEffectDataManager *& BSTSingletonSDMBase<BSTSDMTraits<CombatMagicEffectDataManager, BSTSingletonSDMOpStaticBuffer<CombatMagicEffectDataManager>>>::QInstancePtr();
 template unsigned __int64 const & BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::QKey() const;
 template unsigned __int64 const & BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<const NiPointer<Actor> & (CombatMagicItemData::*)() const, &CombatMagicItemData::QTarget>;
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template CombatMagicEffectData *const & BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::QValue() const;
 template CombatMagicEffectData *const & BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void NiPointer<CombatInventoryItemMagic>::Release(CombatInventoryItemMagic *);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, CombatMagicEffectData *, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData *>>>::SetAt(unsigned __int64 const &, CombatMagicEffectData *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned __int64 const &, CombatMagicEffectData *const &);

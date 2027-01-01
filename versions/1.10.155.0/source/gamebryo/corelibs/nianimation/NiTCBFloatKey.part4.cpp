@@ -447,26 +447,6 @@ void NiTCBFloatKey::CalculateDVals(NiTCBFloatKey& result, float fValSub1, float 
 }
 }   // namespace f4m_141c52b40
 
-// @f4 0x141c52c50
-// NiTCBFloatKeyautoloader::NiTCBFloatKeyautoloader   nitcbfloatkey.cpp:23
-namespace f4m_141c52c60 {
-// NiTCBFloatKeyautoloader_ctor: refreshes the cached global value from the given object and returns it.
-
-extern unsigned int NiTCBFloatKeyautoloaderresult;
-
-struct CachedSource
-{
-    CachedSource* NiTCBFloatKeyautoloader_ctor();
-    unsigned int NiTCBFloatKey_RegisterLoader();
-};
-
-CachedSource* CachedSource::NiTCBFloatKeyautoloader_ctor()
-{
-    NiTCBFloatKeyautoloaderresult = NiTCBFloatKey_RegisterLoader();
-    return this;
-}
-}   // namespace f4m_141c52c60
-
 // @f4 0x141c52c80
 // NiTCBFloatKey::`vector deleting destructor'
 namespace f4m_141c52c90 {

@@ -1,11 +1,4 @@
 {
-"2": {
-"??_7hkBaseObject@f4m_141e12a40@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e12a40@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e12a40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaDefaultAnimatedReferenceFrame_scalar_deleting_destructor@hkaDefaultAnimatedReferenceFrame@f4m_141e12a40@@QEAAPEAXI@Z": "??_EhkaDefaultAnimatedReferenceFrame@@UEAAPEAXI@Z",
-"imp_TlsGetValue": "__imp_TlsGetValue"
-},
 "3": {
 "??0hkaAnimatedReferenceFrame@f4m_141e12880@@QEAA@VhkFinishLoadedObjectFlag@1@W4hkaReferenceFrameTypeEnum@01@@Z": "??0hkaAnimatedReferenceFrame@@QEAA@VhkFinishLoadedObjectFlag@@W4hkaReferenceFrameTypeEnum@0@@Z",
 "??_7hkaAnimatedReferenceFrame@f4m_141e12880@@6B@": "??_7hkaAnimatedReferenceFrame@@6B@",
@@ -31,15 +24,6 @@
 "?hkaDefaultAnimatedReferenceFrame_ctor@f4m_141e128a0@@YAPEAUObject@1@PEAU21@PEAXE@Z": "??0hkaDefaultAnimatedReferenceFrame@@QEAA@VhkFinishLoadedObjectFlag@@W4hkaReferenceFrameTypeEnum@hkaAnimatedReferenceFrame@@@Z",
 "?init_hkaDefaultAnimatedReferenceFrameClass@f4m_142b13de0@@YAXXZ": "`dynamic initializer for 'hkaDefaultAnimatedReferenceFrameClass''",
 "?init_hkaDefaultAnimatedReferenceFrameTypeInfo@f4m_142b13e50@@YAXXZ": "`dynamic initializer for 'hkaDefaultAnimatedReferenceFrameTypeInfo''",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"4": {
-"?DAT_142c4a7c0@f4m_141e128d0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e128d0@@3VAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e12990@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaDefaultAnimatedReferenceFrame_dtor@f4m_141e128d0@@YAXPEAUObject_141e128d0@1@@Z": "??1hkaDefaultAnimatedReferenceFrame@@UEAA@XZ",
-"?hkaDefaultAnimatedReferenceFrame_op_delete@f4m_141e12990@@YAXPEAUGameObject@1@_K@Z": "??3hkaDefaultAnimatedReferenceFrame@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

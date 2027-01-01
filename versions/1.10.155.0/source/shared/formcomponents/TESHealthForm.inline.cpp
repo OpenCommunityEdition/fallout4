@@ -4,6 +4,8 @@ class __declspec(dllexport) TESHealthForm;
 class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) TESAmmo;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/teshealthform.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"

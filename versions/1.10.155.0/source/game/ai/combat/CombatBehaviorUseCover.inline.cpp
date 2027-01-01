@@ -7,7 +7,13 @@ class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) CombatBehaviorThread;
 class __declspec(dllexport) CombatState;
 
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
@@ -19,6 +25,8 @@ class __declspec(dllexport) CombatState;
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatgroup.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatthreatmap.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -27,6 +35,7 @@ class __declspec(dllexport) CombatState;
 
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorChildSelector<RandomChoiceChildSelector>>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorIgnoreFailure>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLoop>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorChildSelector<RandomChoiceChildSelector>>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorIgnoreFailure>();
@@ -74,6 +83,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>::Abort(Combat
 template void CombatBehaviorChildSelector<RandomChoiceChildSelector>::Enter();
 template void CombatBehaviorFallbackSelector<RandomChanceChildSelector>::Enter();
 template void CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomChoiceChildSelector>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorLoop>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector>>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::Exit(CombatBehaviorThread *) const;
@@ -88,6 +98,7 @@ template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorIg
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>::GetType() const;
 template void CombatBehaviorFallbackSelector<RandomChanceChildSelector>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorFallbackSelector<RandomChanceChildSelector>::SaveGame(BGSSaveFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;

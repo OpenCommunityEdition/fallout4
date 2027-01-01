@@ -60,30 +60,6 @@ void LoadBinary(NiColorDataView* data, ColorDataStream& stream)
 }
 }   // namespace f4m_141c1e530
 
-// @f4 0x141c1e5d0
-// NiColorData::LinkObject   nicolordata.cpp:132
-namespace f4m_141c1e5e0 {
-void NiObject_LinkObject();
-
-void NiColorData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1e5e0
-
-// @f4 0x141c1e5e0
-// NiColorData::RegisterStreamables   nicolordata.cpp:137
-namespace f4m_141c1e5f0 {
-void NiObject_RegisterStreamables();
-
-void NiColorData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c1e5f0
-
 // @f4 0x141c1e5f0
 // NiColorData::SaveBinary   nicolordata.cpp:142
 namespace f4m_141c1e600 {
@@ -244,28 +220,6 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
 }
 }   // namespace f4m_141c1e860
 
-// @f4 0x141c1e920
-// NiColorData::GuaranteeKeysAtStartAndEnd   nicolordata.cpp:69
-namespace f4m_141c1e930 {
-uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
-
-void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t arg1, float arg2, float arg3)
-{
-    uint64_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (value1 <= 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x10, arg2, arg3);
-    const uint64_t value6 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value6;
-    return;
-}
-}   // namespace f4m_141c1e930
-
 // @f4 0x141c1e970
 // NiColorData::GetSequenceData   nicolordata.cpp:80
 namespace f4m_141c1e980 {
@@ -372,19 +326,6 @@ void NiColorData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
     }
 }
 }   // namespace f4m_141c1e980
-
-// @f4 0x141c1eaa0
-// CreateNS_NiColorData::Create   nicolordata.cpp:104
-namespace f4m_141c1eab0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiColorData_CreateObject();
-
-void CreateNS_NiColorData_Create(void)
-{
-    NiColorData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c1eab0
 
 // @f4 0x142af0a50
 // `dynamic initializer for 'NiColorData::ms_RTTI''   nicolordata.cpp:20

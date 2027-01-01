@@ -1,6 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkUnionFind;
+class __declspec(dllexport) hknpDeactivatedIsland;
+struct __declspec(dllexport) hknpCollisionCache;
+struct __declspec(dllexport) hknpGskCollisionCache;
+struct __declspec(dllexport) hknpDeactivationState;
+class __declspec(dllexport) hknpGridSpaceSplitter;
+class __declspec(dllexport) hknpSingleCellSpaceSplitter;
+
 #include "havok/common/base/algorithm/sort/hksort.h"
+#include "havok/common/base/algorithm/unionfind/hkunionfind.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -8,17 +17,29 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
+#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventtype.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
@@ -57,6 +78,8 @@ template hkInplaceArray<int, 5, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<int, 256, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkPadSpu<int *>::hkPadSpu(int *);
 template hkPadSpu<hkBlockStream<char> *>::hkPadSpu();
+template hkPadSpu<hknpSpaceSplitter *>::hkPadSpu();
+template hkPadSpu<hknpSolverInfo const *>::hkPadSpu();
 template hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator>::~hkArray();
@@ -73,6 +96,8 @@ template hkInplaceArray<int, 256, hkContainerHeapAllocator>::~hkInplaceArray();
 template hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::~hkPointerMap();
 template void * hkFixedArray<int>::operator new(unsigned __int64);
 template void hkFixedArray<int>::operator delete(void *, unsigned __int64);
+template void hkPadSpu<hknpSpaceSplitter *>::operator=(hknpSpaceSplitter *);
+template void hkPadSpu<hknpSolverInfo const *>::operator=(hknpSolverInfo const *);
 template hkBool hkEnum<hknpCollisionCacheType::Enum, unsigned char>::operator==(hknpCollisionCacheType::Enum) const;
 template hkBool hkEnum<hknpEventType::Enum, unsigned short>::operator==(hknpEventType::Enum) const;
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::operator==(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>) const;
@@ -101,6 +126,7 @@ template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> & hkArrayBase
 template hknpDeactivatedIsland ** hkArrayBase<hknpDeactivatedIsland *>::begin();
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> * hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::begin();
 template hknpBodyIdPair const * hkArrayBase<hknpBodyIdPair>::begin() const;
+template hknpMotion * hkArrayBase<hknpMotion>::begin();
 template void hkArrayBase<hknpDeactivatedIsland *>::clear();
 template void hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::clear();
 template void hkArrayBase<hknpDeactivatedIsland::ActivationInfo>::clear();

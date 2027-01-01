@@ -1,12 +1,7 @@
 {
-"2": {
-"?NiParticleInfo_IsEqual@f4m_141c7fe60@@YA_NAEBUNiParticleInfo@1@0@Z": "?IsEqual@NiParticleInfo@@QEAA_NAEBV1@@Z"
-},
 "3": {
 "?NiParticleInfo_SaveBinary@f4m_141c7fd90@@YAXPEAURecord_141c7fd90@1@PEAVStream_141c7fd90@1@@Z": "?SaveBinary@NiParticleInfo@@QEAAXAEAVNiStream@@@Z",
-"?NiParticleInfo_ctor@f4m_141c7fc70@@YAPEAUValue_141c7fc70@1@PEAU21@@Z": "??0NiParticleInfo@@QEAA@XZ",
 "?NiPoint3_SaveBinary@f4m_141c7fd90@@YAXPEAURecord_141c7fd90@1@PEAVStream_141c7fd90@1@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
-"?NiPoint3_ZERO@f4m_141c7fc70@@3UPoint_145c08da0@1@A": "?ZERO@NiPoint3@@2V1@B",
 "NiParticleInfo_LoadBinary": "?LoadBinary@NiParticleInfo@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
 }

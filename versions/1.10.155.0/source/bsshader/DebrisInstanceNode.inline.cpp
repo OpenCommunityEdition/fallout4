@@ -3,6 +3,8 @@
 class __declspec(dllexport) NiAVObject;
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bsshader/debrisinstancenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"

@@ -178,8 +178,6 @@
 "?lambda_70d01690@f4m_1413b6240@@YA_NPEAX@Z": "<lambda_70d016908c0fb22cbfaef71e430d79d0>::<helper_func_cdecl>",
 "?lambda_70d01690_op_call@f4m_1413b6220@@YA_NPEAXPEAPEAX@Z": "<lambda_70d016908c0fb22cbfaef71e430d79d0>::operator()",
 "?lambda_b3e2a844_op_call@f4m_1413b6040@@YA_NPEAIPEAPEAX@Z": "<lambda_b3e2a844194acd9f75ba95d203a97b65>::operator()",
-"?lambda_df608cef@f4m_1413b5930@@YAHPEAUClosable221@1@@Z": "<lambda_df608cef0ca25deb588a8c4d86477174>::<helper_func_cdecl>",
-"?lambda_df608cef_op_call@f4m_1413b5900@@YAHPEAXPEAUOwner6@1@@Z": "<lambda_df608cef0ca25deb588a8c4d86477174>::operator()",
 "?mem_Scene_ForceStart@?A0x@GameScript@f4m_1413b5960@@YAXPEAVIVirtualMachine@BSScript@3@IPEAVBGSScene@3@@Z": "?mem_Scene_ForceStart@?A0x0bef5bc6@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVBGSScene@@@Z",
 "?sUserFlagConditional_f@f4m_142ad7f50@@3VBSFixedString@1@A": "sUserFlagConditional",
 "?sUserFlagConditional_f@f4m_142bf9080@@3DA": "sUserFlagConditional",

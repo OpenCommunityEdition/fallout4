@@ -4636,30 +4636,3 @@ NiRefObject* ObjectTable::CombatInventory_GetItem(int32_t type, uint32_t index)
     return array.size > index ? NiPointer<NiRefObject>(array.data[index]) : NiPointer<NiRefObject>();
 }
 }   // namespace f4m_14104bb00
-
-// @f4 0x14104bca0
-// ExtraDataList::HasDismembermentExtra   extradatalist.h:1643
-namespace f4m_14104bcb0 {
-void BSReadWriteLock_LockForRead(void* lock);
-void BSReadWriteLock_UnlockRead(void* lock);
-bool BaseExtraList_HasExtra(void* object, uint8_t key);
-
-struct LockedOwner_14104bcb0 {
-    uint8_t unk00[8];
-    void* object;       
-    uint8_t unk10[0x10];
-    uint8_t lock[8];    
-};
-
-struct ReadGuard_14104bcb0 {
-    void* lock;
-    explicit ReadGuard_14104bcb0(void* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadGuard_14104bcb0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-};
-
-bool ExtraDataList_HasDismembermentExtra(LockedOwner_14104bcb0* owner)
-{
-    ReadGuard_14104bcb0 guard(owner->lock);
-    return BaseExtraList_HasExtra(&owner->object, 0x5c);
-}
-}   // namespace f4m_14104bcb0

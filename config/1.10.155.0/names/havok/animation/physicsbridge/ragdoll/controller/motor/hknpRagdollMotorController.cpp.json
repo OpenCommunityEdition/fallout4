@@ -7,12 +7,10 @@
 "3": {
 "?DAT_142e002c8@f4m_141a745f0@@3PAPEAXA": "??_7hknpRagdollMotorController@@6B@",
 "?DAT_142e002c8@f4m_141a74620@@3PAPEAXA": "??_7hknpRagdollMotorController@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a74ab0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpRagdollController_ctor@f4m_141a745f0@@YAXPEAUObject@1@@Z": "??0hknpRagdollController@@IEAA@PEAVhknpRagdoll@@_N@Z",
 "?hknpRagdollController_dtor@f4m_141a74620@@YAXPEAUObject@1@@Z": "??1hknpRagdollController@@UEAA@XZ",
 "?hknpRagdollMotorController_ctor@f4m_141a745f0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpRagdollMotorController@@QEAA@PEAVhknpRagdoll@@_N@Z",
 "?hknpRagdollMotorController_dtor@f4m_141a74620@@YAXPEAUObject@1@@Z": "??1hknpRagdollMotorController@@UEAA@XZ",
-"?hknpRagdollMotorController_op_delete@f4m_141a74ab0@@YAXPEAUGameObject@1@_K@Z": "??3hknpRagdollMotorController@@SAXPEAX_K@Z",
 "?hknpRagdollMotorController_updateMotors@f4m_141a74620@@YAXPEAUObject@1@@Z": "?updateMotors@hknpRagdollMotorController@@IEAAHXZ",
 "?setMotorEnabled@hkpLimitedHingeConstraintData@f4m_141a748f0@@QEAAXPEAUhkpConstraintRuntime@2@VhkBool@@@Z": "?setMotorEnabled@hkpLimitedHingeConstraintData@@QEAAXPEAUhkpConstraintRuntime@@VhkBool@@@Z",
 "?setMotorsEnabled@hkpRagdollConstraintData@f4m_141a748f0@@QEAAXPEAUhkpConstraintRuntime@2@VhkBool@@@Z": "?setMotorsEnabled@hkpRagdollConstraintData@@QEAAXPEAUhkpConstraintRuntime@@VhkBool@@@Z",

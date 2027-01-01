@@ -1572,135 +1572,6 @@ int lambda_20d549fb_op_call(Object* apArg1, unsigned short apArg2, void* apArg3)
 }
 }   // namespace f4m_14255ffd0
 
-// @f4 0x142560060
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned short,NiPointer<BSNavmeshObstacleData>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned short>,BSTScatterTableHeapAllocato   bstscattertable.h:606
-namespace f4m_142560070 {
-// src: PC_PDB_2019 0x142560070
-
-class BSNavmeshObstacleData {
-public:
-    void** vftable;
-    volatile long m_refCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-static inline void releaseObject(BSNavmeshObstacleData* p) throw()
-{
-    if (p) {
-        long r = _InterlockedDecrement(&p->m_refCount);
-        if (!r)
-            ((void (**)(BSNavmeshObstacleData*))p->vftable)[1](p);
-    }
-}
-
-struct BSTScatterTableDefaultKVStorage {
-    template <class K, class V>
-    struct Storage {
-        K key;
-        V value;
-    };
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
-
-template <class K, class V, class StoragePolicy>
-struct BSTScatterTableEntry : public StoragePolicy::template Storage<K, V> {
-    BSTScatterTableEntry* pNext;
-};
-
-template <class K, class V, class StoragePolicy, class HashPolicy, class Allocator, unsigned int T_SIZE>
-struct BSTScatterTableTraits {
-    typedef K key_type;
-    typedef V mapped_type;
-    typedef BSTScatterTableEntry<K, V, StoragePolicy> entry_type;
-    typedef HashPolicy hash_policy;
-};
-
-template <class Traits>
-class BSTScatterTableKernel : public Traits, public Traits::hash_policy {
-public:
-    typedef typename Traits::key_type key_type;
-    typedef typename Traits::mapped_type mapped_type;
-    typedef typename Traits::entry_type entry_type;
-
-    struct AlwaysMatchFunctor {
-        bool operator()(const entry_type&) {
-            return true;
-        }
-    };
-
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    entry_type* pTerminator;
-
-    template <class Functor>
-    bool ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue, const key_type& arKey, Functor& arFunctor);
-};
-
-template <class Traits>
-template <class Functor>
-bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue, const key_type& arKey, Functor& arFunctor) {
-    bool bRemoved = false;
-    if (apTable) {
-        entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
-            entry_type* pPrev = 0;
-            do {
-                if (pEntry->key == arKey && arFunctor(*pEntry)) {
-                    bRemoved = true;
-                    entry_type* pNext = pEntry->pNext;
-                    if (pNext == pTerminator) {
-                        if (pPrev) {
-                            pPrev->pNext = pTerminator;
-                        }
-                        pEntry->pNext = 0;
-                        releaseObject(pEntry->value.m_pObject);
-                    } else {
-                        pEntry->pNext = 0;
-                        releaseObject(pEntry->value.m_pObject);
-                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                        pNext->pNext = 0;
-                    }
-                    ++uiFree;
-                } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
-                }
-            } while (!bRemoved && pEntry != pTerminator);
-        }
-    }
-    return bRemoved;
-}
-
-typedef BSTScatterTableTraits<
-    unsigned short,
-    NiPointer<BSNavmeshObstacleData>,
-    BSTScatterTableDefaultKVStorage,
-    BSTScatterTableDefaultHashPolicy<unsigned short>,
-    BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage> >,
-    8
-> ObstacleTraits;
-
-typedef BSTScatterTableKernel<ObstacleTraits> ObstacleKernel;
-
-template bool ObstacleKernel::ConditionalRemoveAt<ObstacleKernel::AlwaysMatchFunctor>(
-    BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>*,
-    unsigned int,
-    unsigned short const&,
-    ObstacleKernel::AlwaysMatchFunctor&
-);
-}   // namespace f4m_142560070
-
 // @f4 0x1425601c0
 // FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment,ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>,BSScrapArrayAllocator,ObstacleCoverEdgeSegment>   bstarrayalg.inl:262
 namespace f4m_1425601d0 {
@@ -2709,29 +2580,6 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>&, const ObstacleCoverEdgeSegment&);
 }   // namespace f4m_142560c40
 
-// @f4 0x142560da0
-// BSTArray<PortalEdgeSwap,BSTArrayHeapAllocator>::BSTArray<PortalEdgeSwap,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_142560db0 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_142560db0
-
 // @f4 0x142560f00
 // BSNavmeshObstacleUndoData::BSNavmeshObstacleUndoData   bsnavmeshobstacledata.h:196
 namespace f4m_142560f10 {
@@ -2893,32 +2741,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_1425610b0
 
-// @f4 0x142561100
-// BSTArray<PortalEdgeSwap,BSTArrayHeapAllocator>::~BSTArray<PortalEdgeSwap,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_142561110 {
-struct PortalEdgeSwap;  // PortalEdgeSwap
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<PortalEdgeSwap, BSTArrayHeapAllocator>
-struct PortalEdgeSwapArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void PortalEdgeSwapArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_142561110
-
 // @f4 0x142561280
 // BSNavmeshObstacleUndoData::~BSNavmeshObstacleUndoData
 namespace f4m_142561290 {
@@ -3041,28 +2863,6 @@ void* BSNavmeshObstacleUndoData_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_1425614e0
-
-// @f4 0x1425615f0
-// BSTArray<PortalEdgeSwap,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142561600 {
-struct PortalEdgeSwap;  // PortalEdgeSwap
-
-// BSTArray<PortalEdgeSwap, BSTArrayHeapAllocator>
-struct PortalEdgeSwapArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PortalEdgeSwapArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_142561600
 
 // @f4 0x1425619c0
 // BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle,unsigned short,BSTDefaultScatterTable<BSNavmeshEdgeHandle,unsigned short> > >::QContainsKey   bsthashmap.h:216
@@ -3234,73 +3034,6 @@ void BSTScatterTableBase_Rehash(Map40* self)
     }
 }
 }   // namespace f4m_142561b40
-
-// @f4 0x142561c50
-// BSTHashMapBase<BSTHashMapTraits<unsigned short,NiPointer<BSNavmeshObstacleData>,BSTDefaultScatterTable<unsigned short,NiPointer<BSNavmeshObstacleData> > > >::Remove   bsthashmap.h:238
-namespace f4m_142561c60 {
-// BSTHashMapBase<BSTHashMapTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData> > > >::Remove  // src: PDB 1.10.155
-
-void BSCRC32_GenerateCRC(unsigned int* outCrc, unsigned int key, unsigned int seed);  // BSCRC32::GenerateCRC
-__int64 BSTScatterTableKernel_ConditionalRemoveAt(void* scatterTable, void* pTable, unsigned int crc, const unsigned short* key, void* functor);  // ConditionalRemoveAt
-
-struct ScatterTable {
-    char reserved0[0x20];
-    void* pTable;
-};
-
-__int64 BSTHashMapBase_Remove(char* self, const unsigned short* aKey)
-{
-    ScatterTable* table = (ScatterTable*)(self + 8);
-    unsigned int crc;
-    BSCRC32_GenerateCRC(&crc, *aKey, 0);
-    char functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt(table, table->pTable, crc, aKey, &functor);
-}
-}   // namespace f4m_142561c60
-
-// @f4 0x142561ca0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned short,NiPointer<BSNavmeshObstacleData>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned short>,BSTScatterTableHeapAllocato   bstscattertable.h:691
-namespace f4m_142561cb0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_142561cb0
-
-// @f4 0x142561cc0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned short,NiPointer<BSNavmeshObstacleData>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned short>,BSTScatterTableHeapAllocator<   bstscattertable.h:1159
-namespace f4m_142561cd0 {
-// The scatter table and its entries.  src: reasoned (the table is only used through
-// these two calls here, so the shared headers do not define it yet).
-struct ScatterTableEntry {
-    uint16_t id;
-};
-
-struct ScatterTable {
-    uint8_t unk_00[0x20];
-    void* entries;
-};
-
-struct ScatterTableKey {
-    unsigned int hash;
-};
-
-void BSCRC32_GenerateCRC(ScatterTableKey* out, uint16_t id, unsigned int flags);
-bool BSTScatterTableKernel_ConditionalRemoveAt(ScatterTable* table, void* entries, unsigned int hash, ScatterTableEntry* entry, void* removed);
-
-// Removes one entry from a scatter table; the key is built from the entry's id.
-bool BSTScatterTableBase_RemoveImpl(ScatterTable* table, ScatterTableEntry* entry)
-{
-    ScatterTableKey key;
-    uint8_t removed;
-
-    BSCRC32_GenerateCRC(&key, entry->id, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt(table, table->entries, key.hash, entry, &removed);
-}
-}   // namespace f4m_142561cd0
 
 // @f4 0x142561d20
 // BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle,unsigned short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>,BSTScatterTableHeapAllocator<BSTSca   bstscattertable.h:370

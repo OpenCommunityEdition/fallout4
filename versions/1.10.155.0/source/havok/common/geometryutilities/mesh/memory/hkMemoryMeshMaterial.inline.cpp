@@ -1,14 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshMaterial.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkMemoryMeshMaterial;
 class __declspec(dllexport) hkMeshMaterial;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
+#include "havok/common/geometryutilities/mesh/memory/hkmemorymeshmaterial.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -18,6 +21,7 @@ template void hkArrayUtil::constructWithArray<hkRefPtr<hkMeshTexture>>(hkRefPtr<
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkRefPtr<hkMeshTexture> const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> *, int, hkTrait::TraitBool<0>);
 template hkRefPtr<hkMeshTexture> const * hkAddByteOffsetConst<hkRefPtr<hkMeshTexture>>(hkRefPtr<hkMeshTexture> const *, __int64);
+template void hkVector4f::setConstant<32>();
 template hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkRefPtr<hkMeshTexture>>::hkArrayBase(hkFinishLoadedObjectFlag);

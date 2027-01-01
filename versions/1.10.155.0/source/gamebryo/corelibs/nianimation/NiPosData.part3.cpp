@@ -68,30 +68,6 @@ void NiPosData_LoadBinary(Value_141c2fba0* self, Stream_141c2fba0* stream)
 }
 }   // namespace f4m_141c2fba0
 
-// @f4 0x141c2fc60
-// NiPosData::LinkObject   niposdata.cpp:135
-namespace f4m_141c2fc70 {
-void NiObject_LinkObject();
-
-void NiPosData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c2fc70
-
-// @f4 0x141c2fc70
-// NiPosData::RegisterStreamables   niposdata.cpp:140
-namespace f4m_141c2fc80 {
-void NiObject_RegisterStreamables();
-
-void NiPosData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c2fc80
-
 // @f4 0x141c2fc80
 // NiPosData::SaveBinary   niposdata.cpp:145
 namespace f4m_141c2fc90 {
@@ -381,28 +357,6 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
 }
 }   // namespace f4m_141c2ff80
 
-// @f4 0x141c2ffb0
-// NiPosData::GuaranteeKeysAtStartAndEnd   niposdata.cpp:69
-namespace f4m_141c2ffc0 {
-uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
-
-void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t arg1, float arg2, float arg3)
-{
-    uint64_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (value1 <= 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value3, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x10, arg2, arg3);
-    const uint64_t value6 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value6;
-    return;
-}
-}   // namespace f4m_141c2ffc0
-
 // @f4 0x141c30000
 // NiPosData::GetSequenceData   niposdata.cpp:80
 namespace f4m_141c30010 {
@@ -509,19 +463,6 @@ void NiPosData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
     }
 }
 }   // namespace f4m_141c30010
-
-// @f4 0x141c30130
-// CreateNS_NiPosData::Create   niposdata.cpp:104
-namespace f4m_141c30140 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPosData_CreateObject();
-
-void CreateNS_NiPosData_Create(void)
-{
-    NiPosData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c30140
 
 // @f4 0x142af1420
 // `dynamic initializer for 'NiPosData::ms_RTTI''   niposdata.cpp:20

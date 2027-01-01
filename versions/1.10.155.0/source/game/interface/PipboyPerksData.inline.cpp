@@ -6,6 +6,10 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/character/bgsperk.h"
 
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);

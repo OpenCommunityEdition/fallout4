@@ -59,6 +59,7 @@ template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scale
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value, double, long>::UnboxArgV2(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs2<double, long> const &);
 template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value, double, long, Scaleform::GFx::AS3::Instances::fl_media::SoundTransform *>::UnboxArgV3(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs3<double, long, Scaleform::GFx::AS3::Instances::fl_media::SoundTransform *> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::ID3Info>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::ID3Info>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value, double>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_net::URLRequest *, Scaleform::GFx::AS3::Instances::fl_media::SoundLoaderContext *>::~UnboxArgV2();
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value, double, long>::~UnboxArgV2();

@@ -7,17 +7,28 @@ class __declspec(dllexport) ActorState;
 class __declspec(dllexport) BSPathingGoal;
 #endif
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatgroup.h"
+#include "game/ai/combat/combatmathutilities.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/ai/bgspackagedataref.h"
 #include "shared/ai/bgsprocedurefollow.h"
 #include "shared/ai/bgstypeditem.h"
@@ -69,7 +80,11 @@ template IProcedure * BSTDerivedCreator<BGSProcedureFollow, IProcedure>::Create(
 template IProcedure * BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureFollow, IProcedure>::Destroy(IProcedure const *) const;
 template void BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Destroy(IProcedure const *) const;
+template CombatMember const & BSTArray<CombatMember, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template CombatGroup *const & NiTArray<CombatGroup *, NiTMallocInterface<CombatGroup *>>::GetAt(unsigned int) const;
 template BSFixedString const & BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataRef>::GetDefaultTypeName() const;
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatGroup::*)(unsigned int) const, &CombatGroup::GetMember>;
+template unsigned int NiTArray<CombatGroup *, NiTMallocInterface<CombatGroup *>>::GetSize() const;
 template BSFixedString const & BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataRef>::GetTypeName() const;
 template BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataRef> const * BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataRef>::QInstanceS();
 template BSFixedString const & BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>::QType() const;

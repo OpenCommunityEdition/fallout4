@@ -87,21 +87,3 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls_140c89b30* self, uint32_
     return false;
 }
 }   // namespace f4m_140c89b30
-
-// @f4 0x140c8a220
-// MagicCaster::GetIsReRelease   magiccaster.h:178
-namespace f4m_140c8a230 {
-struct Object_140c8a230
-{
-    bool MagicCaster_GetIsReRelease() const;
-
-    uint8_t unk00[0x40];
-    float   value; // 0x40
-};
-
-// Whether the value is non-zero.
-bool Object_140c8a230::MagicCaster_GetIsReRelease() const
-{
-    return value != 0.0f;
-}
-}   // namespace f4m_140c8a230

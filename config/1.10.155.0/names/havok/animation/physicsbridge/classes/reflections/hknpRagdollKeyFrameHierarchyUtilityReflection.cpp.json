@@ -1,6 +1,5 @@
 {
 "2": {
-"??0hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor@f4m_141ddf560@@QEAA@XZ": "??0ControlData@hknpRagdollKeyFrameHierarchyUtility@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?cleanupLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData_f@f4m_141ddf550@@YAXXZ": "cleanupLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData",
 "?finishLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData_f@f4m_141ddf540@@YAXXZ": "finishLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData",
 "?hkClass_ctor@f4m_142af9550@@YAXPEAXPEBDHI_JH2H0I12HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
@@ -8,8 +7,5 @@
 "?hknpRagdollKeyFrameHierarchyUtilityControlData_Default@f4m_142af9550@@3QBDB": "hknpRagdollKeyFrameHierarchyUtilityControlData_Default",
 "?hknpRagdollKeyFrameHierarchyUtility_ControlDataClass_Members@f4m_142af9550@@3PAEA": "hknpRagdollKeyFrameHierarchyUtility_ControlDataClass_Members",
 "?init_hknpRagdollKeyFrameHierarchyUtilityControlDataClass@f4m_142af9550@@YAXXZ": "`dynamic initializer for 'hknpRagdollKeyFrameHierarchyUtilityControlDataClass''"
-},
-"3": {
-"?hknpRagdollKeyFrameHierarchyUtility_ControlData_op_new@f4m_141ddf570@@YAPEAX_KPEAX@Z": "??2ControlData@hknpRagdollKeyFrameHierarchyUtility@@SAPEAX_KPEAX@Z"
 }
 }

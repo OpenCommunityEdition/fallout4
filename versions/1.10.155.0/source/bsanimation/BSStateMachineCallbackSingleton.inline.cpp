@@ -4,6 +4,8 @@ class __declspec(dllexport) IStateMachineCallbackSingleton;
 
 #include "bsanimation/bsstatemachinecallbacksingleton.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/behavior/statemachine/istatemachinecallbacksingleton.h"
 
 template BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();

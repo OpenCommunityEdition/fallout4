@@ -3,45 +3,6 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// @f4 0x142b5e900
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b5e910 {
-// src: RTTI (BSHandleRefObject); the low 10 bits of the reference count are the strong references
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
-
-// one slot of a table of 0x200000 handle entries (16 bytes each)
-struct HandleTableEntry {
-    BSHandleRefObject* object;
-    uint64_t bits;
-};
-
-extern HandleTableEntry DAT_1438cd038[0x200000];
-
-// drops the reference of every slot in the handle table, last slot first
-void destroy_HandleEntries()
-{
-    int count = 0x200000 - 1;
-    HandleTableEntry* entry = DAT_1438cd038 + 0x200000;
-    do {
-        --entry;
-        if (entry->object)
-            entry->object->DecRefCount();
-    } while (--count >= 0);
-}
-}   // namespace f4m_142b5e910
-
 // @f4 0x142b5e9e0
 // Workshop::`dynamic atexit destructor for 'AllWorkshopsA''
 namespace f4m_142b5e9f0 {

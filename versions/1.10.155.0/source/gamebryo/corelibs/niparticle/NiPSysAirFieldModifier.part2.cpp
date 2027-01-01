@@ -3,28 +3,6 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c685a0
-// NiPSysAirFieldModifier::IsEqual   nipsysairfieldmodifier.cpp:411
-namespace f4m_141c685b0 {
-// NiPSysAirFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the NiPSysAirFieldModifier fields are the same.
-
-struct NiPSysAirFieldModifier
-{
-	char pad00[0x60];
-	float field60;  // +0x60
-	float field64;  // +0x64
-	float field68;  // +0x68
-};
-
-bool NiPSysFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other);
-
-bool NiPSysAirFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other)
-{
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field60 == self->field60 && other->field64 == self->field64 && other->field68 == self->field68;
-}
-}   // namespace f4m_141c685b0
-
 // @f4 0x141c69080
 // NiPSysAirFieldModifier::NiPSysAirFieldModifier   nipsysairfieldmodifier.cpp:49
 namespace f4m_141c69090 {

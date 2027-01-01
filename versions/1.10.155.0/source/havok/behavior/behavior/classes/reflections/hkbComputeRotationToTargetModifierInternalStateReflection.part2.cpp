@@ -46,25 +46,6 @@ void* getVtablehkbComputeRotationToTargetModifierInternalState_f()
 }
 }   // namespace f4m_141de15b0
 
-// @f4 0x141de15b0
-// hkbComputeRotationToTargetModifierInternalState::hkbComputeRotationToTargetModifierInternalState   hkbcomputerotationtotargetmodifierinternalstate.h:29
-namespace f4m_141de15c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e4d8e8[];
-
-Object* hkbComputeRotationToTargetModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e4d8e8;
-    return apArg1;
-}
-}   // namespace f4m_141de15c0
-
 // @f4 0x142afaf00
 // `dynamic initializer for 'hkbComputeRotationToTargetModifierInternalStateClass''   hkbcomputerotationtotargetmodifierinternalstatereflection.cpp:56
 namespace f4m_142afaf10 {

@@ -4,7 +4,11 @@ struct __declspec(dllexport) PerkRankData;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/tesforms/character/bgsperk.h"
 
 template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::Add<int>(int);
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::ConstructItems<int>(unsigned int, unsigned int, int);
+template bool TESFile::GetChunkDataStructStream<PerkRankData>(PerkRankData &);

@@ -1,0 +1,7 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpManifoldEventCreator.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/event/hknpcollideevents.h"
+
+template hkEnum<hknpManifoldStatusEvent::Status, unsigned char>::hkEnum();
+template void hkEnum<hknpManifoldStatusEvent::Status, unsigned char>::operator=(hknpManifoldStatusEvent::Status);

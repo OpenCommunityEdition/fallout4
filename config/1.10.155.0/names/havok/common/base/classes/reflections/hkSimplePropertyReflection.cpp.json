@@ -1,6 +1,5 @@
 {
 "2": {
-"??0hkSimplePropertyValue@f4m_141de8d00@@QEAA@XZ": "??0hkSimplePropertyValue@@QEAA@XZ",
 "?cleanupLoadedObjecthkSimplePropertyValue_f@f4m_141de8ce0@@YAXXZ": "cleanupLoadedObjecthkSimplePropertyValue",
 "?cleanupLoadedObjecthkSimpleProperty_f@f4m_141de8cd0@@YAXXZ": "cleanupLoadedObjecthkSimpleProperty",
 "?finishLoadedObjecthkSimpleProperty_f@f4m_141de8cc0@@YAXXZ": "finishLoadedObjecthkSimpleProperty",
@@ -13,7 +12,6 @@
 "?hkSimplePropertyValueClass_f@f4m_141de8ca0@@3PAEA": "?hkSimplePropertyValueClass@@3VhkClass@@B",
 "?hkSimplePropertyValueClass_f@f4m_142b00b70@@3PAEA": "?hkSimplePropertyValueClass@@3VhkClass@@B",
 "?hkSimplePropertyValue_staticClass@f4m_141de8ca0@@YAPEAXXZ": "?staticClass@hkSimplePropertyValue@@SAAEBVhkClass@@XZ",
-"?hkSimpleProperty_ctor@Obj_141de8cf0@f4m_141de8cf0@@QEAAPEAXXZ": "??0hkSimpleProperty@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkSimpleProperty_staticClass@f4m_141de8cb0@@YAPEAXXZ": "?staticClass@hkSimpleProperty@@SAAEBVhkClass@@XZ",
 "?init_hkSimplePropertyClass@f4m_142b00b00@@YAXXZ": "`dynamic initializer for 'hkSimplePropertyClass''",
 "?init_hkSimplePropertyValueClass@f4m_142b00b70@@YAXXZ": "`dynamic initializer for 'hkSimplePropertyValueClass''"

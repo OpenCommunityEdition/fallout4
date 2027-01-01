@@ -4,53 +4,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140ba0370
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ba0380 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140ba0380
-
-// @f4 0x140ba03c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ba03d0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140ba03d0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140ba03d0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140ba03d0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140ba03d0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140ba03d0** item)
-{
-    EntryManager140ba03d0* manager = DAT_1458cd0a0;
-    Entry140ba03d0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140ba03d0
-
 // @f4 0x140ba0410
 // PipboyWorkshopMenu::PipboyWorkshopMenu   pipboyworkshopmenu.cpp:16
 namespace f4m_140ba0420 {
@@ -666,16 +619,6 @@ void DestroyNiPtrArray_142bcf950() {
     }
 }
 }   // namespace f4m_142bcf950
-
-// @f4 0x142bcf9a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bcf9b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bcf9b0
 
 // @f4 0x142bcf9b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -6,12 +6,16 @@ class __declspec(dllexport) ClipGeneratorData;
 
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bslinearinterpolator.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 
@@ -24,6 +28,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void TESForm::CopyMember<BGSEquipSlot>(BGSEquipSlot *, BGSEquipSlot *&, TESForm *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<BGSAttackData>>(BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, NiPointer<BGSAttackData> &) const;
+template bool TESFile::GetChunkDataStructStream<AttackData>(AttackData &);
 template bool TESForm::InitItemT<BGSEquipSlot>(BGSEquipSlot *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSEquipSlot, TESForm::DefaultFormIDResolver<BGSEquipSlot>>(BGSEquipSlot *&, unsigned int &, TESForm *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, NiPointer<BGSAttackData> const &)>(void (&)(BSFixedString const &, NiPointer<BGSAttackData> const &), bool);

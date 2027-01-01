@@ -1778,28 +1778,6 @@ uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }
 }   // namespace f4m_141dd19f0
 
-// @f4 0x141dd1b00
-// hkJobQueue::hkJobHandlerFuncs::initProcessJobFuncs   hkjobqueue.h:296
-namespace f4m_141dd1b10 {
-// src: unknown (stand-in type; address 0x141dd1b10)
-
-// A two-field record: a 64-bit value followed by a 32-bit value.
-struct UnkClass_141dd1b10 {
-    uint64_t unk00;
-    uint32_t unk08;
-
-    void hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, uint32_t flags);
-};
-
-static_assert(offsetof(UnkClass_141dd1b10, unk08) == 0x8, "");
-
-// Sets the record's two fields.
-void UnkClass_141dd1b10::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, uint32_t flags) {
-    unk00 = value;
-    unk08 = flags;
-}
-}   // namespace f4m_141dd1b10
-
 // @f4 0x141dd1cb0
 // hkArray<hclFullClothJob,hkContainerHeapAllocator>::pushBack   hkarray.h:345
 namespace f4m_141dd1cc0 {

@@ -118,22 +118,3 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 
 template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator>&, const NVFlex::ArrayQuickSortFunctorNiPoint3&, unsigned int, unsigned int);
 }   // namespace f4m_14027d1e0
-
-// @f4 0x14027f3f0
-// NiQuaternion::Normalize   niquaternion.inl:231
-namespace f4m_14027f400 {
-struct Quat_14027f400
-{
-    float x, y, z, w;
-};
-
-void NiQuaternion_Normalize(Quat_14027f400* q)
-{
-    float len = sqrtf(q->x * q->x + q->y * q->y + q->z * q->z + q->w * q->w);
-    float inv = 1.0f / len;
-    q->x = q->x * inv;
-    q->y = q->y * inv;
-    q->z = q->z * inv;
-    q->w = q->w * inv;
-}
-}   // namespace f4m_14027f400

@@ -1,10 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDamageType.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicitem.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/fileio/tesfile.h"
+#include "shared/tesforms/gameplay/bgsdamagetype.local.h"
+#endif
 
 template bool TESForm::InitItemT<MagicItem>(MagicItem *&, unsigned int &);
 template bool TESForm::InitItemT<MagicItem>(MagicItem *&, unsigned int &, TESForm *);
@@ -19,3 +25,8 @@ template char const * ConcreteFormFactory<BGSDamageType, 12>::GetFormName() cons
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSDamageType, 12, 118, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSDamageType, 12, 118, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSDamageType, 12, 118, 4>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template bool TESFile::GetChunkDataStructStream<BGSDamageType::Data>(BGSDamageType::Data &);
+template bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data &);
+#endif

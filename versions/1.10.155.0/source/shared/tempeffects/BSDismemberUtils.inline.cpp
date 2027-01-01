@@ -3,6 +3,7 @@
 namespace BSDismember { struct __declspec(dllexport) MeatCapData; }
 namespace BSSkin { class __declspec(dllexport) BoneData; }
 namespace DirectX { struct __declspec(dllexport) XMVECTORU32; }
+class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSGeometrySegmentSharedData;
@@ -28,12 +29,17 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bscore/bsstring.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -43,6 +49,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tempeffects/bsdismemberutils.local.h"
 #include "shared/tesforms/character/bgsbodypart.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
 
 template unsigned int BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add<BSSubIndexTriShape *>(BSSubIndexTriShape *);
 template BSDismember::DismembermentData * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Allocate<BSDismember::DismembermentData::InitParams>(BSDismember::DismembermentData::InitParams const &);

@@ -134,18 +134,6 @@ void NiPSysBombModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_141c6a8a0
 
-// @f4 0x141c6a8d0
-// NiPSysBombModifier::RegisterStreamables   nipsysbombmodifier.cpp:208
-namespace f4m_141c6a8e0 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysBombModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6a8e0
-
 // @f4 0x141c6a8e0
 // NiPSysBombModifier::SaveBinary   nipsysbombmodifier.cpp:213
 namespace f4m_141c6a8f0 {
@@ -365,87 +353,6 @@ void NiPSysBombModifier_ProcessClone(Owner_141c6b210* self, NiCloningProcess* cl
     dest->field = cloned ? fieldClone : self->field;
 }
 }   // namespace f4m_141c6b210
-
-// @f4 0x141c6b310
-// NiPSysBombModifier::NiPSysBombModifier   nipsysbombmodifier.cpp:36
-namespace f4m_141c6b320 {
-// The engine modifier constructor this type derives from.  src: reasoned name
-extern "C" void NiPSysModifier_ctor_2(void* self);
-
-// The vtable of NiPSysBombModifier.  src: RTTI
-extern "C" char DAT_142e289a8[];
-
-// The unit-X components.  src: reasoned name
-extern "C" const float NiPoint3_UNIT_X[];
-
-// A particle-system bomb modifier.  src: reasoned name
-struct NiPSysBombModifier {
-    void* vtable;       // +0x00
-    char pad08[0x28];   // +0x08
-    void* target;       // +0x30
-    float positionX;    // +0x38
-    float positionY;    // +0x3c
-    float positionZ;    // +0x40
-    float radius;       // +0x44
-    float strength;     // +0x48
-    int32_t decayType;  // +0x4c
-    int32_t symmType;   // +0x50
-};
-
-// Builds a bomb modifier with its default position and no target.  src: reasoned name
-NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
-{
-    NiPSysModifier_ctor_2(self);
-    self->vtable = DAT_142e289a8;
-    self->target = NULL;
-    float* position = &self->positionX;
-    position[0] = NiPoint3_UNIT_X[0];
-    position[1] = NiPoint3_UNIT_X[1];
-    position[2] = NiPoint3_UNIT_X[2];
-    self->radius = 0.0f;
-    self->strength = 0.0f;
-    self->decayType = 0;
-    self->symmType = 0;
-    return self;
-}
-}   // namespace f4m_141c6b320
-
-// @f4 0x141c6b370
-// CreateNS_NiPSysBombModifier::Create   nipsysbombmodifier.cpp:186
-namespace f4m_141c6b380 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysBombModifier_CreateObject();
-
-void CreateNS_NiPSysBombModifier_Create(void)
-{
-    NiPSysBombModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6b380
-
-// @f4 0x141c6b4d0
-// NiPSysBombModifier::`scalar deleting destructor'
-namespace f4m_141c6b4e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysBombModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c6b4e0
 
 // @f4 0x142af2f70
 // `dynamic initializer for 'NiPSysBombModifier::ms_RTTI''   nipsysbombmodifier.cpp:21

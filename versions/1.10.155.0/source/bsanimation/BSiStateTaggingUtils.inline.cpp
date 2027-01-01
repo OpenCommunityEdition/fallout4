@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSiStateTaggingStateListener;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/custom/generator/bsistatetagging/bsistatetagginggenerator.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

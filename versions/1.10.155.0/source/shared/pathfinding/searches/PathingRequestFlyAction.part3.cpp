@@ -5,51 +5,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x140792fe0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140792ff0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140792ff0
-
-// @f4 0x140793000
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140793010 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140793010
-
 // @f4 0x140793040
 // PathingRequestFlyAction::PathingRequestFlyAction   pathingrequestflyaction.cpp:33
 namespace f4m_140793050 {
@@ -425,27 +380,6 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
 }
 }   // namespace f4m_140793480
 
-// @f4 0x140793650
-// <lambda_2feccaa07419912ed4dca99b542d297d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140793660 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2feccaa0_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140793660
-
 // @f4 0x1407936d0
 // <lambda_ec1ee69e917b39d66de7bd7da323165c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1407936e0 {
@@ -466,67 +400,6 @@ bool lambda_ec1ee69e_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_1407936e0
-
-// @f4 0x140793760
-// <lambda_64845043e036f87df3dbe84cd6732193>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140793770 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140793770 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140793770 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140793770* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140793770* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_64845043_op_call(void* context, Entry140793770** item)
-{
-    EntryManager140793770* manager = DAT_1438ccfd0;
-    Entry140793770* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140793770
-
-// @f4 0x1407937b0
-// <lambda_64845043e036f87df3dbe84cd6732193>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407937c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_64845043(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407937c0
 
 // @f4 0x140793830
 // <lambda_40a0680470aba7788736ff9c2a77ca16>::operator()   bsqueuedresourcecollection.h:251
@@ -580,18 +453,6 @@ void* PathingRequestFlyAction_scalar_deleting_destructor(void* apArg1, int apArg
     return apArg1;
 }
 }   // namespace f4m_140793b90
-
-// @f4 0x142a66240
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a66250 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a66250
 
 // @f4 0x142a66250
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestFlyAction''   pathingrequestflyaction.cpp:21

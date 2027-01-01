@@ -1,7 +1,6 @@
 {
 "2": {
 "??0BSReverseSpineTwistModifier@f4m_141df2690@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSReverseSpineTwistModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??2BSSpringState@f4m_141df26f0@@SAPEAX_KPEAX@Z": "??2BSReverseSpineTwistModifier@@SAPEAX_KPEAX@Z",
 "?BSReverseSpineTwistModifierClass_f@f4m_142b08960@@3PAEA": "?BSReverseSpineTwistModifierClass@@3VhkClass@@B",
 "?BSReverseSpineTwistModifierTypeInfo_f@f4m_142b089d0@@3PEBXEB": "?BSReverseSpineTwistModifierTypeInfo@@3VhkTypeInfo@@B",
 "?BSReverseSpineTwistModifier_Default@f4m_142b08960@@3QBDB": "BSReverseSpineTwistModifier_Default",
@@ -11,7 +10,6 @@
 "?BSSpringStateClass_f@f4m_142b08a30@@3EA": "?BSSpringStateClass@@3VhkClass@@B",
 "?BSSpringState_Default@f4m_142b08a30@@3EB": "BSSpringState_Default",
 "?BSSpringState_ctor@f4m_141df26c0@@YAXPEAVBSSpringState@1@_N@Z": "??0BSSpringState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?BSSpringState_op_new@f4m_141df2700@@YAPEAX_JPEAX@Z": "??2BSSpringState@@SAPEAX_KPEAX@Z",
 "?DAT_142e7e108@f4m_142b089d0@@3PADA": "??_C@_0BM@IGOBFKNI@BSReverseSpineTwistModifier?$AA@",
 "?DAT_142e7e128@f4m_142b089d0@@3PADA": "??_C@_0BN@LICCCNHI@?$CBBSReverseSpineTwistModifier?$AA@",
 "?DAT_14656f398@f4m_142b089d0@@3PEBXEB": "?BSReverseSpineTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x8",

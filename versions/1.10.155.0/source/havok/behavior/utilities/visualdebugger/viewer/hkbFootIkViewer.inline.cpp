@@ -5,6 +5,11 @@ class __declspec(dllexport) hkbFootIkViewer;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/viewer/hkbfootikviewer.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #endif
 
+#ifdef BETAVERSION
+template hkbWorld *const & hkArrayBase<hkbWorld *>::operator[](int) const;
+#endif

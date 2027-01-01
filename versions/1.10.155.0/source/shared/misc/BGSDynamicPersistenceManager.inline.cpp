@@ -15,8 +15,12 @@ namespace BSResource { class __declspec(dllexport) IEntryDB; }
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanager.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesfilecontainer.h"
@@ -24,6 +28,7 @@ namespace BSResource { class __declspec(dllexport) IEntryDB; }
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -113,6 +118,7 @@ template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::DestructItems(un
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::End() const;
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<QueuedPromoteReferencesTask> const & BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -126,6 +132,7 @@ template BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::E
 template BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template unsigned int BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template unsigned int const & BSTScrapSet<unsigned int>::Entry::QValue() const;
+template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::QWantsDelete>;
 template void NiPointer<QueuedPromoteReferencesTask>::Release(QueuedPromoteReferencesTask *);
 template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Reserve();

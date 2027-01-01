@@ -10,66 +10,6 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 
-// @f4 0x14083e3f0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14083e400 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_14083e400
-
-// @f4 0x14083e440
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14083e450 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14083e450
-
 // @f4 0x14083e820
 // VATSCamera::ModFuncLookAtObject::Execute   vatscamerastates.cpp:147
 namespace f4m_14083e830 {
@@ -1397,36 +1337,6 @@ void VATSCamera_ActorLookCameraState_PreUpdate(ActorLookCameraState* state)
 }
 }   // namespace f4m_14083fa20
 
-// @f4 0x14083fa60
-// <lambda_d690fc33b1c8b83878037949cd7f165f>::operator()   aiprocess.h:1380
-namespace f4m_14083fa70 {
-class VisitedItem;
-
-void BSTArray_Add(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_d690fc33_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add(item);
-    return 1;
-}
-}   // namespace f4m_14083fa70
-
-// @f4 0x14083fa90
-// <lambda_a233cf686758bc811ec592ed92be1ab2>::operator()   aiprocess.h:1395
-namespace f4m_14083faa0 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_a233cf68_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add_2(item);
-    return 1;
-}
-}   // namespace f4m_14083faa0
-
 // @f4 0x14083fd00
 // <lambda_0a09fba7e12f66b7278c5361cb642f65>::operator()   vatscamerastates.cpp:243
 namespace f4m_14083fd10 {
@@ -1598,78 +1508,6 @@ bool lambda_537940fc(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14083ff20
-
-// @f4 0x14083ffb0
-// <lambda_45775258c58c3e2c66754637e18e1144>::operator()   aiprocess.h:1441
-namespace f4m_14083ffc0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_45775258_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_14083ffc0
-
-// @f4 0x14083fff0
-// <lambda_6872bdec13f5307dd3a5fd6719d9c936>::operator()   aiprocess.h:1453
-namespace f4m_140840000 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
-// asks for the next.
-uint32_t lambda_6872bdec_op_call(VisitedItem* const* const& holder)
-{
-    BSTArray_Add_2(*holder);
-    return 1;
-}
-}   // namespace f4m_140840000
-
-// @f4 0x140840030
-// <lambda_87a5a5aa28cf211d3040f6036ad1b1ec>::operator()   aiprocess.h:1441
-namespace f4m_140840040 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_87a5a5aa_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140840040
 
 // @f4 0x1408403c0
 // BSTArray<VATSCamera::ModifierBase *,BSTArrayHeapAllocator>::ForEach<<lambda_0a09fba7e12f66b7278c5361cb642f65> >   bstarray.h:700
@@ -1880,18 +1718,6 @@ CameraState_140840810* VATSCamera_StationaryCameraState_scalar_deleting_destruct
 }
 }   // namespace f4m_140840810
 
-// @f4 0x1408408d0
-// VATSCamera::Modifier<VATSCamera::ModFuncEulerAngleSpring,VATSCamera::ModFuncSpringData<NiPoint3> >::Call   vatscamerastates.h:124
-namespace f4m_1408408e0 {
-struct Obj {
-    char m_pad_0[0x8];
-    void* m_v;
-};
-
-extern "C" void VATSCamera_ModFuncEulerAngleSpring_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncEulerAngleSpring_Execute(a, self->m_v); }
-}   // namespace f4m_1408408e0
-
 // @f4 0x1408408e0
 // VATSCamera::Modifier<VATSCamera::ModFuncFOVSpring,VATSCamera::ModFuncSpringData<float> >::Call   vatscamerastates.h:124
 namespace f4m_1408408f0 {
@@ -1924,42 +1750,6 @@ void VATSCamera_Modifier_Call_2(FOVSpringModifier* self, FOVSpringOutput* output
     output->value = spring->current;
 }
 }   // namespace f4m_1408408f0
-
-// @f4 0x140840920
-// VATSCamera::Modifier<VATSCamera::ModFuncLookAtEuler,NiPoint3>::Call   vatscamerastates.h:124
-namespace f4m_140840930 {
-struct Obj {
-    char m_pad_0[0x8];
-    void* m_v;
-};
-
-extern "C" void VATSCamera_ModFuncLookAtEuler_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_3(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtEuler_Execute(a, self->m_v); }
-}   // namespace f4m_140840930
-
-// @f4 0x140840930
-// VATSCamera::Modifier<VATSCamera::ModFuncLookAtObject,NiPointer<NiAVObject> >::Call   vatscamerastates.h:124
-namespace f4m_140840940 {
-struct Obj {
-    char m_pad_0[0x8];
-    void* m_v;
-};
-
-extern "C" void VATSCamera_ModFuncLookAtObject_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_4(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtObject_Execute(a, self->m_v); }
-}   // namespace f4m_140840940
-
-// @f4 0x140840940
-// VATSCamera::Modifier<VATSCamera::ModFuncLookAtRefr,VATSCamera::ModFuncLookAtRefr::Data>::Call   vatscamerastates.h:124
-namespace f4m_140840950 {
-struct Obj {
-    char m_pad_0[0x8];
-    void* m_v;
-};
-
-extern "C" void VATSCamera_ModFuncLookAtRefr_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_5(Obj* self, unsigned __int64 a) { VATSCamera_ModFuncLookAtRefr_Execute(a, self->m_v); }
-}   // namespace f4m_140840950
 
 // @f4 0x140840950
 // VATSCamera::Modifier<VATSCamera::ModFuncStateCopy,VATSCamera::StateOutput>::Call   vatscamerastates.h:124
@@ -2067,32 +1857,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a6f750
-
-// @f4 0x142a6f750
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6f760 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6f760
-
-// @f4 0x142a6f760
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6f770 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a6f770
 
 // @f4 0x142a6f770
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -2257,26 +2021,6 @@ void DestroyNiPtrArray_142bc4090() {
     }
 }
 }   // namespace f4m_142bc4090
-
-// @f4 0x142bc40e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc40f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bc40f0
-
-// @f4 0x142bc40f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc4100 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bc4100
 
 // @f4 0x142bc4100
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

@@ -12,65 +12,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140618850
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140618860 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140618860
-
-// @f4 0x1406188a0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406188b0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406188b0
-
 // @f4 0x140618cb0
 // TESTopic::Load   testopic.cpp:549
 namespace f4m_140618cc0 {
@@ -2174,54 +2115,6 @@ void TESTopic_InitInfoTree(int64_t argument1)
 }
 }   // namespace f4m_14061c3f0
 
-// @f4 0x14061c4a0
-// <lambda_8de6e4b69d4d54a8c76db340860fb783>::operator()   bgsbasealias.h:166
-namespace f4m_14061c4b0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_8de6e4b6_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14061c4b0
-
-// @f4 0x14061c4d0
-// <lambda_8de6e4b69d4d54a8c76db340860fb783>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_14061c4e0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_8de6e4b6(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14061c4e0
-
 // @f4 0x14061c500
 // `anonymous namespace'::QuickSortTopicCompare   testopic.cpp:1157
 namespace f4m_14061c510 {
@@ -2862,17 +2755,6 @@ void BSSimpleList_Remove(ListNode* list, void** itemPointer, NodeCallback callba
 }
 }   // namespace f4m_14061e780
 
-// @f4 0x1429d83e0
-// `dynamic initializer for 'TESTopic::AllTopicInSceneMap''   testopic.cpp:238
-namespace f4m_1429d83f0 {
-extern uint8_t destroy_AllTopicInSceneMap;
-void* atexit_f(void*);
-
-void* init_AllTopicInSceneMap(void) {
-    return atexit_f(&destroy_AllTopicInSceneMap);
-}
-}   // namespace f4m_1429d83f0
-
 // @f4 0x1429d83f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429d8400 {
@@ -3145,16 +3027,6 @@ void DestroyNiPtrArray_142b6f970() {
     }
 }
 }   // namespace f4m_142b6f970
-
-// @f4 0x142b6f9c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6f9d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b6f9d0
 
 // @f4 0x142b6f9d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

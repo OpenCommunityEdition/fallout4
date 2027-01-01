@@ -179,85 +179,11 @@ struct Data {void* field0;void* field8;void* field10;unsigned int count;void** o
 void Data::NiSwitchStringExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_f(count*sizeof(void*));for(unsigned int i=0;i<count;++i)stream.NiStream_LoadCString(&objects[i]);}else objects=0;Load(stream.underlying,&value,1);}
 }   // namespace f4m_141bd55a0
 
-// @f4 0x141bd5650
-// NiSwitchStringExtraData::LinkObject   niswitchstringextradata.cpp:158
-namespace f4m_141bd5660 {
-void NiExtraData_LinkObject();
-
-void NiSwitchStringExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd5660
-
-// @f4 0x141bd5660
-// NiSwitchStringExtraData::RegisterStreamables   niswitchstringextradata.cpp:163
-namespace f4m_141bd5670 {
-void NiExtraData_RegisterStreamables();
-
-void NiSwitchStringExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd5670
-
 // @f4 0x141bd5670
 // NiSwitchStringExtraData::SaveBinary   niswitchstringextradata.cpp:168
 namespace f4m_141bd5680 {
 struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct Stream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void SaveLink(void*);void NiStream_SaveCString(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct Object{void* vtable;void* field08;void* field10;unsigned count,field1c;void** links;unsigned count28;void NiExtraData_SaveBinary(Stream*);void NiSwitchStringExtraData_SaveBinary(Stream*);};void Object::NiSwitchStringExtraData_SaveBinary(Stream* stream){NiExtraData_SaveBinary(stream);Writer* writer=stream->writer;writer->written+=writer->Write(&count,4);for(unsigned i=0;i<count;++i)stream->NiStream_SaveCString(links[i]);writer=stream->writer;writer->written+=writer->Write(&count28,4);}
 }   // namespace f4m_141bd5680
-
-// @f4 0x141bd5710
-// NiSwitchStringExtraData::IsEqual   niswitchstringextradata.cpp:182
-namespace f4m_141bd5720 {
-// Reference: FNV niswitchstringextradata.cpp; reference type identity unconfirmed.
-struct StringData {void* field00;void* field08;void* field10;unsigned int m_uiSize;char** m_ppcStrings;int m_iType;bool NiSwitchStringExtraData_IsEqual(StringData*);};
-bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pkOther)
-
-{
-
-    if (!pkOther)
-
-        return false;
-
-    if (m_uiSize != pkOther->m_uiSize)
-
-        return false;
-
-    if (m_iType != pkOther->m_iType)
-
-        return false;
-
-    if ((m_ppcStrings && !pkOther->m_ppcStrings) || (!m_ppcStrings && pkOther->m_ppcStrings))
-
-        return false;
-
-    if (m_ppcStrings)
-
-    {
-
-        for (unsigned int i = 0; i < m_uiSize; i++)
-
-        {
-
-            if ((m_ppcStrings[i] && !pkOther->m_ppcStrings[i]) || (!m_ppcStrings[i] && pkOther->m_ppcStrings[i]))
-
-                return false;
-
-            if (m_ppcStrings[i] && strcmp(m_ppcStrings[i], pkOther->m_ppcStrings[i]) != 0)
-
-                return false;
-
-        }
-
-    }
-
-    return true;
-
-}
-}   // namespace f4m_141bd5720
 
 // @f4 0x141bd5800
 // NiSwitchStringExtraData::CreateObject   niswitchstringextradata.cpp:133
@@ -332,32 +258,6 @@ NiSwitchStringExtraData* NiSwitchStringExtraData_CreateObject()
     return NULL;
 }
 }   // namespace f4m_141bd5810
-
-// @f4 0x141bd58d0
-// NiSwitchStringExtraData::NiSwitchStringExtraData   niswitchstringextradata.cpp:25
-namespace f4m_141bd58e0 {
-class NiExtraData_FUN_141b965e0 {
-public:
-    NiExtraData_FUN_141b965e0() throw();
-    virtual ~NiExtraData_FUN_141b965e0();
-    char pad[0x18];
-};
-
-class NiSwitchStringExtraData : public NiExtraData_FUN_141b965e0 {
-public:
-    NiSwitchStringExtraData(uint32_t count, char** strings, uint32_t flag) throw();
-    virtual ~NiSwitchStringExtraData();
-    void NiSwitchStringExtraData_SetValue(uint32_t count, char** strings, uint32_t flag) throw();
-
-    char** stringArray;     // 0x20
-};
-
-NiSwitchStringExtraData::NiSwitchStringExtraData(uint32_t count, char** strings, uint32_t flag) throw()
-{
-    stringArray = 0;
-    NiSwitchStringExtraData_SetValue(count, strings, flag);
-}
-}   // namespace f4m_141bd58e0
 
 // @f4 0x141bd5940
 // NiSwitchStringExtraData::SetValue   niswitchstringextradata.cpp:33

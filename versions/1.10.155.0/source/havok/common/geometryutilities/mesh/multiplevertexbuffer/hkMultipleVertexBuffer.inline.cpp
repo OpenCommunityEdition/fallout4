@@ -45,6 +45,7 @@ template hkArrayBase<hkMultipleVertexBuffer::LockedElement>::~hkArrayBase();
 template hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::~hkArrayBase();
 template hkRefPtr<hkMemoryMeshVertexBuffer>::~hkRefPtr();
 template hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator> & hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>::operator=(hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator> const &);
+template hkArray<hkMultipleVertexBuffer::VertexBufferInfo, hkContainerHeapAllocator> & hkArray<hkMultipleVertexBuffer::VertexBufferInfo, hkContainerHeapAllocator>::operator=(hkArray<hkMultipleVertexBuffer::VertexBufferInfo, hkContainerHeapAllocator> const &);
 template void hkRefPtr<hkMemoryMeshVertexBuffer>::operator=(hkMemoryMeshVertexBuffer *);
 template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkRefPtr<hkMeshVertexBuffer> const &);
 template hkMultipleVertexBuffer::ElementInfo & hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::operator[](int);
@@ -66,7 +67,9 @@ template void hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAlloca
 template void hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkMultipleVertexBuffer::VertexBufferInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::copy(hkMultipleVertexBuffer::ElementInfo *, hkMultipleVertexBuffer::ElementInfo const *, int);
+template void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copy(hkMultipleVertexBuffer::VertexBufferInfo *, hkMultipleVertexBuffer::VertexBufferInfo const *, int);
 template hkArrayBase<hkMultipleVertexBuffer::ElementInfo> & hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkMultipleVertexBuffer::ElementInfo> const &, hkTrait::TraitBool<0>);
+template hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo> & hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo> const &, hkTrait::TraitBool<0>);
 template hkMultipleVertexBuffer::LockedElement * hkArrayBase<hkMultipleVertexBuffer::LockedElement>::end();
 template hkMultipleVertexBuffer::ElementInfo & hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::getCapacity() const;

@@ -1677,34 +1677,6 @@ template EnchantmentItem* AddCreatedItem<EnchantmentItem>(BSTArray<BGSCreatedObj
 }
 }   // namespace f4m_140d16310
 
-// @f4 0x140d165e0
-// Find<BGSCreatedObjectManager::CreatedMagicItemData,bool __cdecl(BGSCreatedObjectManager::CreatedMagicItemData const &,EnchantmentItem *),BSTArrayHeapAllocator,EnchantmentItem *>   bstarrayalg.h:197
-namespace f4m_140d165f0 {
-struct Entry
-{
-    uint8_t unknown000[0x10];
-};
-
-struct Object
-{
-    Entry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-uint32_t Find_f(Object* object, void** source, uint32_t start, bool (*predicate)(Entry*, void*))
-{
-    uint32_t count = object->count;
-    uint32_t result = -1;
-    for (uint32_t index = start; index < count && result == -1; ++index)
-    {
-        if (predicate(&object->entries[index], *source))
-            result = index;
-    }
-    return result;
-}
-}   // namespace f4m_140d165f0
-
 // @f4 0x140d16650
 // BSTArray<BGSCreatedObjectManager::CreatedMagicItemData,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::FreeFunc>   bstarray.h:676
 namespace f4m_140d16660 {

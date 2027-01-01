@@ -3,6 +3,9 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/bgsactorevents.h"
 
 template void BSTArray<BSTEventSink<BGSActorDeathEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSActorDeathEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BGSActorDeathEvent> *const &);

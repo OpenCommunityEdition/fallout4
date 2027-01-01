@@ -1,12 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMotionUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#endif
 
-#ifdef BETAVERSION
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f &), &hkMxVectorf_Implementation::addMulSH<1>>;
 template void hkArrayUtil::construct<hknpSolverVelocity>(hknpSolverVelocity *, int, hkTrait::TraitBool<0>);
-template void const * hkAddByteOffsetConst<void>(void const *, __int64);
-#endif
+template void hkMxVectorf<1>::gatherWithOffset<0>(void const **const);
+template void hkMxVectorf<1>::gatherWithOffset<16>(void const **const);
+template void hkMxVectorf<1>::gatherWithOffset<96>(void const **const);
+template void hkMxVectorf<1>::gatherWithOffset<112>(void const **const);
+template hkIntVector const & hkIntVector::getConstant<8>();
+template hkVector4f const & hkVector4f::getConstant<36>();

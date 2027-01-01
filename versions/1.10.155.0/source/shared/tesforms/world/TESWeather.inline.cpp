@@ -7,6 +7,8 @@ class __declspec(dllexport) TESWeather;
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/fileio/tesfile.h"

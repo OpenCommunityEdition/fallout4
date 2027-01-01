@@ -14,6 +14,7 @@ namespace BSResource { class __declspec(dllexport) StreamBase; }
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
 #ifdef BETAVERSION
+#include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourcestreambase.h"
 #endif
 

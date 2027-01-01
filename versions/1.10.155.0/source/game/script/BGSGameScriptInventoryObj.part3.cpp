@@ -256,41 +256,6 @@ bool FUN_1412c6d60_Object::GameScript_IsInContainer_2() const
 }
 }   // namespace f4m_1412c6d60
 
-// @f4 0x1412c6d70
-// <lambda_bd0e41678d93cfc674b4d05f38b6b524>::<lambda_bd0e41678d93cfc674b4d05f38b6b524>   bsqueuedresourcecollection.h:216
-namespace f4m_1412c6d80 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_bd0e4167_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1412c6d80
-
-// @f4 0x1412c6d80
-// <lambda_bd0e41678d93cfc674b4d05f38b6b524>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412c6d90 {
-// The registry the visitor hands items to: a table at 0x200.
-
-struct ItemRegistry
-{
-    uint8_t unk000[0x200];
-    uint8_t table[0x10];  // 0x200
-};
-
-extern ItemRegistry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* item, uint32_t key);
-
-// Visitor: registers a present item under its key; always returns false.
-bool lambda_bd0e4167_op_call(const uint32_t* key, void* const* item)
-{
-    if (*item)
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0->table, *item, *key);
-    return false;
-}
-}   // namespace f4m_1412c6d90
-
 // @f4 0x1412c6e00
 // <lambda_5e4f498ec57d1a34cdbe1898cd067395>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1412c6e10 {
@@ -513,67 +478,6 @@ void BSScript_Internal_BindCObject_2(Wrapper* wrapper, void* owner, Allocator* a
 }
 }   // namespace f4m_1412c73b0
 
-// @f4 0x1412c7490
-// <lambda_a1d9fca8aa51ce66ad9c02feff052560>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412c74a0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1412c74a0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1412c74a0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1412c74a0* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1412c74a0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_a1d9fca8_op_call(void* context, Entry1412c74a0** item)
-{
-    EntryManager1412c74a0* manager = DAT_1438ccfd0;
-    Entry1412c74a0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1412c74a0
-
-// @f4 0x1412c74e0
-// <lambda_a1d9fca8aa51ce66ad9c02feff052560>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412c74f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1d9fca8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412c74f0
-
 // @f4 0x1412c7560
 // <lambda_e1a4e420b2047a5db17786eece2534ae>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1412c7570 {
@@ -738,42 +642,6 @@ Object_1412c77f0* BSScript_TypeTraits_QTypeInfo_5(Object_1412c77f0* object)
 }
 }   // namespace f4m_1412c77f0
 
-// @f4 0x142ad1cd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ad1ce0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ad1ce0
-
-// @f4 0x142ad1ce0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ad1cf0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ad1cf0
-
-// @f4 0x142ad1cf0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad1d00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad1d00
-
 // @f4 0x142ad1d00
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142ad1d10 {
@@ -818,23 +686,3 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145adc7c8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142ad1e50
-
-// @f4 0x142bf6be0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bf6bf0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bf6bf0
-
-// @f4 0x142bf6bf0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf6c00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf6c00

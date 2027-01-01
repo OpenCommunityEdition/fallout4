@@ -27,13 +27,6 @@
 "?hkpBallAndSocketConstraintData_setSolvingMethod@f4m_14192d560@@YAXPEAXI@Z": "?setSolvingMethod@hkpBallAndSocketConstraintData@@UEAAXW4SolvingMethod@hkpConstraintAtom@@@Z",
 "?hkpConstraintData_getConstraintInfoUtil@f4m_14192d4c0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
 "?setInWorldSpace@hkpBallAndSocketConstraintData@f4m_14192d3d0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z": "?setInWorldSpace@hkpBallAndSocketConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z",
-"?target_14192d6f0@f4m_14192d6f0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpBallAndSocketConstraintData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"5": {
-"?hkMemoryRouter_s_memoryRouter@f4m_14192d6a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpBallAndSocketConstraintData_op_delete@f4m_14192d6a0@@YAXPEAUGameObject@1@_K@Z": "??3hkpBallAndSocketConstraintData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

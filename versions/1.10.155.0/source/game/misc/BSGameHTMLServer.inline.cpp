@@ -7,7 +7,15 @@
 #include <xstring>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #endif
 
 #ifdef BETAVERSION

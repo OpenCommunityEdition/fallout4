@@ -47,33 +47,6 @@ void cleanupLoadedObjecthkSimplePropertyValue_f() {
 }
 }   // namespace f4m_141de8ce0
 
-// @f4 0x141de8ce0
-// hkSimpleProperty::hkSimpleProperty   hksimpleproperty.h:79
-namespace f4m_141de8cf0 {
-struct Obj_141de8cf0
-{
-    void* hkSimpleProperty_ctor();
-};
-
-void* Obj_141de8cf0::hkSimpleProperty_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141de8cf0
-
-// @f4 0x141de8cf0
-// hkSimplePropertyValue::hkSimplePropertyValue   hksimpleproperty.h:31
-namespace f4m_141de8d00 {
-class hkSimplePropertyValue {
-public:
-    hkSimplePropertyValue();
-};
-
-hkSimplePropertyValue::hkSimplePropertyValue()
-{
-}
-}   // namespace f4m_141de8d00
-
 // @f4 0x142b00af0
 // `dynamic initializer for 'hkSimplePropertyClass''   hksimplepropertyreflection.cpp:60
 namespace f4m_142b00b00 {

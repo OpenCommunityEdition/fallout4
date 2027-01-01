@@ -5,123 +5,6 @@
 #include <string.h>
 #include "BSTArray.h"
 
-// @f4 0x140138920
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140138930 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140138930
-
-// @f4 0x140138970
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140138980 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140138980
-
-// @f4 0x1401389c0
-// BGSBipedObjectForm::BGSBipedObjectForm   bgsbipedobjectform.cpp:40
-namespace f4m_1401389d0 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-};
-extern void* DAT_142c57da8[];
-
-Object* BGSBipedObjectForm_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c57da8;
-	apThis->u8 = 0;
-	return apThis;
-}
-}   // namespace f4m_1401389d0
-
-// @f4 0x1401389e0
-// BGSBipedObjectForm::~BGSBipedObjectForm   bgsbipedobjectform.cpp:46
-namespace f4m_1401389f0 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_1401389f0(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_1401389f0
-
-// @f4 0x140138a00
-// BGSBipedObjectForm::InitializeDataComponent   bgsbipedobjectform.cpp:57
-namespace f4m_140138a10 {
-struct Object_140138a10
-{
-    void BGSBipedObjectForm_InitializeDataComponent();
-
-    uint8_t unk00[0x8];
-    uint32_t value; // 0x08
-};
-
-// Sets the field at 0x8 to 0.
-void Object_140138a10::BGSBipedObjectForm_InitializeDataComponent()
-{
-    value = 0;
-}
-}   // namespace f4m_140138a10
-
-// @f4 0x140138a10
-// BGSBipedObjectForm::ClearDataComponent   bgsbipedobjectform.cpp:65
-namespace f4m_140138a20 {
-// Does nothing (an empty override or callback).
-void BGSBipedObjectForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_140138a20
-
-// @f4 0x140138a20
-// BGSBipedObjectForm::InitComponent   bgsbipedobjectform.cpp:81
-namespace f4m_140138a30 {
-// Does nothing (an empty override or callback).
-void BGSBipedObjectForm_InitComponent()
-{
-}
-}   // namespace f4m_140138a30
-
 // @f4 0x140138a30
 // BGSBipedObjectForm::CopyComponent   bgsbipedobjectform.cpp:88
 namespace f4m_140138a40 {
@@ -142,25 +25,6 @@ void BGSBipedObjectForm_CopyComponent(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140138a40
 
-// @f4 0x140138a80
-// BGSBipedObjectForm::FillsMatchingBipedSlots   bgsbipedobjectform.cpp:123
-namespace f4m_140138a90 {
-// An object with a 32-bit mask at +0x8.
-struct MaskHolder_140138a90
-{
-	void* unk00;          // 00
-	unsigned int m_mask;  // 08
-
-	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder_140138a90& a_other) const;
-};
-
-// True when the two masks share a bit.
-bool MaskHolder_140138a90::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder_140138a90& a_other) const
-{
-	return (m_mask & a_other.m_mask) != 0;
-}
-}   // namespace f4m_140138a90
-
 // @f4 0x140138a90
 // BGSBipedObjectForm::FillsBipedSlot   bgsbipedobjectform.cpp:131
 namespace f4m_140138aa0 {
@@ -179,30 +43,6 @@ bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int bit) const
     return (bits & (1 << bit)) ? true : false;
 }
 }   // namespace f4m_140138aa0
-
-// @f4 0x140138ab0
-// BGSBipedObjectForm::SetFillsBipedSlot   bgsbipedobjectform.cpp:143
-namespace f4m_140138ac0 {
-extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, uint8_t r8b)
-{
-    struct TargetStruct {
-        uint8_t unk00[0x8];
-        uint32_t value;
-    };
-
-    TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t mask = 1 << edx;
-
-    if (r8b != 0)
-    {
-        target->value |= mask;
-    }
-    else
-    {
-        target->value &= ~mask;
-    }
-}
-}   // namespace f4m_140138ac0
 
 // @f4 0x140138ae0
 // BGSBipedObjectForm::GetFormAsBipedObject   bgsbipedobjectform.cpp:153
@@ -378,37 +218,6 @@ bool lambda_dbe5bc55(void** handle)
 }
 }   // namespace f4m_140138d60
 
-// @f4 0x140138d90
-// BGSBipedObjectForm::`scalar deleting destructor'
-#pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-namespace f4m_140138da0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BaseFormComponent_DESTRUCTOR_DECLARED
-#define BaseFormComponent_DESTRUCTOR_DECLARED
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-#endif
-
-BaseFormComponent* BGSBipedObjectForm_scalar_deleting_destructor(BaseFormComponent* object, unsigned int flags)
-{
-    object->BaseFormComponent::~BaseFormComponent();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140138da0
-#pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-
 // @f4 0x1429aa7b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429aa7c0 {
@@ -441,17 +250,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429aa7f0
 
-// @f4 0x1429aa7f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429aa800 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429aa800
-
 // @f4 0x1429aa800
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429aa810 {
@@ -473,31 +271,6 @@ void* init_MaxKeyValue_3(void) {
     return atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_1429aa820
-
-// @f4 0x1429aa820
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_1429aa830 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_1429aa830
-
-// @f4 0x1429aa840
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_1429aa850 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_1429aa850
 
 // @f4 0x1429aa860
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -630,16 +403,6 @@ void destroy_HandleEntries() {
     }
 }
 }   // namespace f4m_142b57110
-
-// @f4 0x142b57160
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57170 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b57170
 
 // @f4 0x142b57170
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

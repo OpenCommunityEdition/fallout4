@@ -65,30 +65,6 @@ void LoadBinary(BSAnimNoteView* object, PairStream& stream)
 }
 }   // namespace f4m_141c47c80
 
-// @f4 0x141c47ce0
-// BSAnimNote::LinkObject   bsanimnote.cpp:78
-namespace f4m_141c47cf0 {
-void NiObject_LinkObject();
-
-void BSAnimNote_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c47cf0
-
-// @f4 0x141c47cf0
-// BSAnimNote::RegisterStreamables   bsanimnote.cpp:90
-namespace f4m_141c47d00 {
-unsigned char NiObject_RegisterStreamables();
-
-bool BSAnimNote_RegisterStreamables()
-{
-    unsigned char result = NiObject_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c47d00
-
 // @f4 0x141c47d10
 // BSAnimNote::SaveBinary   bsanimnote.cpp:104
 namespace f4m_141c47d20 {
@@ -148,17 +124,6 @@ void SaveBinary(BSAnimNoteView* object, PairStream& stream)
 }
 }   // namespace f4m_141c47d20
 
-// @f4 0x141c47dd0
-// BSAnimNote::CreateClone   bsanimnote.cpp:40
-namespace f4m_141c47de0 {
-class BSAnimNote;
-
-BSAnimNote* BSAnimNote_CreateClone(BSAnimNote* self)
-{
-    return self;
-}
-}   // namespace f4m_141c47de0
-
 // @f4 0x141c47de0
 // BSAnimNote::CopyMembers   bsanimnote.cpp:50
 namespace f4m_141c47df0 {
@@ -201,34 +166,6 @@ extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void BSAnimNote_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace f4m_141c47e30
-
-// @f4 0x141c47e40
-// BSAnimNote::ParseTextKey   bsanimnote.cpp:155
-namespace f4m_141c47e50 {
-// BSAnimNote is not in the shared headers yet; only the fields this
-// function touches are declared here.
-class BSAnimNote
-{
-public:
-    bool BSAnimNote_ParseTextKey(uint32_t* value);
-
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-static_assert(offsetof(BSAnimNote, unk14) == 0x14, "field offset");
-
-// Copies a 32-bit value from the caller's buffer into the note and
-// reports success.
-bool BSAnimNote::BSAnimNote_ParseTextKey(uint32_t* value)
-{
-    unk14 = *value;
-    return true;
-}
-}   // namespace f4m_141c47e50
 
 // @f4 0x141c47e50
 // BSAnimNotes::LoadBinary   bsanimnote.cpp:219
@@ -486,18 +423,6 @@ void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
 }
 }   // namespace f4m_141c48030
 
-// @f4 0x141c480b0
-// BSAnimNotes::IsEqual   bsanimnote.cpp:292
-namespace f4m_141c480c0 {
-void NiObject_IsEqual();
-
-void BSAnimNotes_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141c480c0
-
 // @f4 0x141c480c0
 // BSAnimNotes::CreateObject   bsanimnote.cpp:165
 namespace f4m_141c480d0 {
@@ -556,17 +481,6 @@ NiObject* BSAnimNotes::CreateObject()
 }
 }   // namespace f4m_141c480d0
 
-// @f4 0x141c48180
-// BSAnimNotes::CreateClone   bsanimnote.cpp:196
-namespace f4m_141c48190 {
-class BSAnimNotes;
-
-BSAnimNotes* BSAnimNotes_CreateClone(BSAnimNotes* self)
-{
-    return self;
-}
-}   // namespace f4m_141c48190
-
 // @f4 0x141c48190
 // BSAnimNotes::CopyMembers   bsanimnote.cpp:206
 namespace f4m_141c481a0 {
@@ -595,29 +509,6 @@ void BSAnimNotes::CopyMembers(BSAnimNotes* pDest, NiCloningProcess& arCloneData)
     NiObject::CopyMembers(pDest, arCloneData);
 }
 }   // namespace f4m_141c481a0
-
-// @f4 0x141c481a0
-// BSAnimNotes::BSAnimNotes   bsanimnote.cpp:173
-namespace f4m_141c481b0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned short u18;
-};
-extern void* DAT_142e242d8[];
-void NiObject_ctor(Object* apThis);
-
-Object* BSAnimNotes_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e242d8;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c481b0
 
 // @f4 0x141c481e0
 // BSAnimNotes::~BSAnimNotes   bsanimnote.cpp:179
@@ -668,43 +559,6 @@ BSAnimNotes::~BSAnimNotes() throw()
     ((MemoryManager*)&DAT_1438cc980)->Deallocate(data, false);
 }
 }   // namespace f4m_141c481f0
-
-// @f4 0x141c482b0
-// CreateNS_BSAnimNotes::Create   bsanimnote.cpp:165
-namespace f4m_141c482c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSAnimNotes_CreateObject();
-
-void CreateNS_BSAnimNotes_Create(void)
-{
-    BSAnimNotes_CreateObject();
-    return;
-}
-}   // namespace f4m_141c482c0
-
-// @f4 0x141c48370
-// BSAnimNotes::`scalar deleting destructor'
-namespace f4m_141c48380 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSAnimNotes_dtor(void*, int);
-
-void* BSAnimNotes_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSAnimNotes_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c48380
 
 // @f4 0x142af1d40
 // `dynamic initializer for 'BSAnimNote::ms_RTTI''   bsanimnote.cpp:28

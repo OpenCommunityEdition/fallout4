@@ -5,6 +5,8 @@ class __declspec(dllexport) BSFlattenedBoneTree;
 class __declspec(dllexport) BSFlattenedBoneRef;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"

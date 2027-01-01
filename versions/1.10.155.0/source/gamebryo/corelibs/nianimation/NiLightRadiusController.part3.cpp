@@ -216,23 +216,6 @@ void NiLightRadiusController_dtor(Object* apThis)
 }
 }   // namespace f4m_141c3cf80
 
-// @f4 0x141c3d0b0
-// NiLightRadiusController::InterpTargetIsCorrectType   nilightradiuscontroller.cpp:62
-namespace f4m_141c3d0c0 {
-struct TypeInfo { const char* name; TypeInfo* parent; };
-extern TypeInfo NiLight_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool NiLightRadiusController_InterpTargetIsCorrectType(Object* object) const; };
-// Checks the object's runtime type and its ancestors.
-bool Controller::NiLightRadiusController_InterpTargetIsCorrectType(Object* object) const {
- if(object) {
-  TypeInfo* type=object->getType();
-  if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
- }
- return false;
-}
-}   // namespace f4m_141c3d0c0
-
 // @f4 0x141c3d100
 // NiLightRadiusController::GetTargetFloatValue   nilightradiuscontroller.cpp:49
 namespace f4m_141c3d110 {
@@ -255,18 +238,6 @@ void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object,
     }
 }
 }   // namespace f4m_141c3d110
-
-// @f4 0x141c3d120
-// CreateNS_NiLightRadiusController::Create   nilightradiuscontroller.cpp:15
-namespace f4m_141c3d130 {
-void NiLightRadiusController_CreateObject();
-
-void CreateNS_NiLightRadiusController_Create(void)
-{
-    NiLightRadiusController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3d130
 
 // @f4 0x141c3d130
 // NiLightRadiusController::`scalar deleting destructor'

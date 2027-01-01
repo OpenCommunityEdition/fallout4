@@ -454,62 +454,6 @@ HUDNotificationEvent::HUDNotificationEvent(const MapMarkerData& arMarkerData, co
 }
 }   // namespace f4m_140a648d0
 
-// @f4 0x140a64960
-// <lambda_9382cc72b4d775f1daa7bf241b8ed0cc>::operator()   bgsbasealias.h:166
-namespace f4m_140a64970 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
-// is an object, and asks for the next one; the functor itself is unused.
-struct SlotSixVisitor {
-    uint32_t lambda_9382cc72_op_call(SlotSixObject* object) const;
-};
-
-uint32_t SlotSixVisitor::lambda_9382cc72_op_call(SlotSixObject* object) const
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_140a64970
-
-// @f4 0x140a64990
-// <lambda_9382cc72b4d775f1daa7bf241b8ed0cc>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140a649a0 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
-// object, and asks for the next one.
-uint32_t lambda_9382cc72(SlotSixObject* object)
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_140a649a0
-
 // @f4 0x140a649d0
 // <lambda_9bccf1ddde260e5d669f7eb1ee6d225c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140a649e0 {
@@ -673,18 +617,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a7fcd0
 
-// @f4 0x142a7fcd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a7fce0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a7fce0
-
 // @f4 0x142a7fce0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a7fcf0 {
@@ -750,16 +682,6 @@ void DestroyNiPtrArray_142bca270() {
     }
 }
 }   // namespace f4m_142bca270
-
-// @f4 0x142bca2c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bca2d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bca2d0
 
 // @f4 0x142bca2d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

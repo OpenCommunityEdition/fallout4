@@ -11,9 +11,5 @@
 "?hkbGeneratorPartitionInfo_ctor@f4m_141ed75e0@@YAX_K@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "?hkbGeneratorSyncInfo_ctor@f4m_141ed75e0@@YAX_K@Z": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
 "?setInternalState@hkbExtrapolatingTransitionEffect@f4m_141ed71e0@@UEAAXAEBVhkReferencedObject@@@Z": "?setInternalState@hkbExtrapolatingTransitionEffect@@UEAAXAEBVhkReferencedObject@@@Z"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141ed7660@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbExtrapolatingTransitionEffectInternalState_op_new@f4m_141ed7660@@YAX_K@Z": "??2hkbExtrapolatingTransitionEffectInternalState@@SAPEAX_K@Z"
 }
 }

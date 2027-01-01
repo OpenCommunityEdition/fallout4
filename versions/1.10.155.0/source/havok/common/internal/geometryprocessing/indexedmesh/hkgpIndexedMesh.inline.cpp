@@ -8,9 +8,11 @@ class __declspec(dllexport) hkgpIndexedMesh;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.local.h"
+#include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
@@ -32,8 +34,14 @@ template void hkArrayUtil::destruct<hkgpIndexedMeshDefinitions::Edge>(hkgpIndexe
 template hkgpIndexedMeshDefinitions::Edge const * hkAddByteOffsetConst<hkgpIndexedMeshDefinitions::Edge>(hkgpIndexedMeshDefinitions::Edge const *, __int64);
 template void hkAlgorithm::quickSort<hkgpIndexedMeshDefinitions::Triangle *, hkgpIndexedMesh::SortByAscendingReferences>(hkgpIndexedMeshDefinitions::Triangle **, int, hkgpIndexedMesh::SortByAscendingReferences);
 template void hkAlgorithm::quickSort<hkgpIndexedMeshDefinitions::Triangle *, hkgpIndexedMeshInternals::TriangleSortLess>(hkgpIndexedMeshDefinitions::Triangle **, int, hkgpIndexedMeshInternals::TriangleSortLess);
+template hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::Edge();
+template hkGeometryProcessing::HashTable<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>::HashTable();
+template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Triangle, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>>::List();
+template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::List();
 template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::PoolAllocator();
 template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::PoolAllocator();
+template hkgpAbstractMeshDefinitions::Triangle<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkgpIndexedMeshDefinitions::Vertex *>::Triangle();
+template hkgpAbstractMeshDefinitions::Vertex<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase>::Vertex();
 template hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::hkArray(hkgpIndexedMeshDefinitions::Triangle **, int, int);
 template hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::hkArray();
@@ -50,6 +58,10 @@ template hkInplaceArray<hkgpIndexedMeshDefinitions::Triangle *, 64, hkContainerH
 template hkInplaceArray<hkgpIndexedMeshDefinitions::Triangle *, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::hkPointerMap();
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::hkgpAbstractMesh();
+template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>>::Item::Item();
+template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item::Item();
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::TriangleIterator(hkgpIndexedMeshDefinitions::Triangle *);
 template hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::~hkArrayBase();
@@ -59,11 +71,13 @@ template hkInplaceArray<hkgpIndexedMeshDefinitions::Triangle *, 128, hkContainer
 template hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template void * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::Pool::operator new(unsigned __int64, void *);
 template void * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::Pool::operator new(unsigned __int64, void *);
+template bool hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::operator!=(hkgpIndexedMeshDefinitions::Edge const &) const;
 template hkgpIndexedMeshDefinitions::Triangle *& hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::operator[](int);
 template hkgpIndexedMeshDefinitions::Edge & hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::operator[](int);
 template hkgpIndexedMesh::EdgeMatch & hkArrayBase<hkgpIndexedMesh::EdgeMatch>::operator[](int);
 template hkgpIndexedMesh::SetInfos & hkArrayBase<hkgpIndexedMesh::SetInfos>::operator[](int);
 template hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::operator[](int);
+template hkgpIndexedMeshDefinitions::Triangle * hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator::operator()() const;
 template hkgpIndexedMeshDefinitions::Vertex * hkPointerMapCast<hkgpIndexedMeshDefinitions::Vertex *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkgpIndexedMeshDefinitions::Vertex *, unsigned __int64>::StoreCast(hkgpIndexedMeshDefinitions::Vertex *);
 template unsigned __int64 hkPointerMapCast<hkgpIndexedMeshDefinitions::Vertex const *, unsigned __int64>::StoreCast(hkgpIndexedMeshDefinitions::Vertex const *);
@@ -79,11 +93,20 @@ template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::_reserve(
 template hkResult hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
+template hkgpIndexedMeshDefinitions::Triangle * hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Triangle, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>>::allocate();
+template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::allocate();
+template hkgpIndexedMeshDefinitions::Triangle * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::allocate();
+template hkgpIndexedMeshDefinitions::Vertex * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::allocate();
+template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::Item * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::allocateItem();
+template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::Item * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::allocateItem();
+template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::Pool * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>::allocateNewPool();
+template hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::Pool * hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>::allocateNewPool();
 template void hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::append(hkgpIndexedMeshDefinitions::Triangle *const *, int);
 template hkgpIndexedMeshDefinitions::Triangle *& hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::back();
 template hkgpIndexedMeshDefinitions::Edge & hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::back();
 template hkgpIndexedMeshDefinitions::Triangle ** hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::begin();
 template hkgpIndexedMeshDefinitions::Triangle *const * hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::begin() const;
+template void hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::bind(hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *> const &) const;
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::clear();
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::clear();
 template void hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::clear();
@@ -94,16 +117,22 @@ template hkArray<int, hkContainerHeapAllocator> & hkArray<hkArray<int, hkContain
 template int hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::getCapacity() const;
 template int hkArrayBase<hkgpIndexedMeshDefinitions::Vertex *>::getCapacity() const;
 template int hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::getCapacity() const;
+template int hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Triangle, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>>::getSize() const;
+template int hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::getSize() const;
 template int hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::getSize() const;
 template int hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::getSize() const;
 template int hkArrayBase<hkgpIndexedMesh::EdgeMatch>::getSize() const;
 template int hkArrayBase<hkgpIndexedMesh::SetInfos>::getSize() const;
 template int hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>>::getSize() const;
+template hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::TriangleIterator hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>::getTriangleIterator() const;
 template int hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::getWithDefault(hkgpIndexedMeshDefinitions::Vertex const *, int) const;
 template hkgpIndexedMeshDefinitions::Vertex * hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::getWithDefault(unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *) const;
 template unsigned int hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::insert(hkgpIndexedMeshDefinitions::Vertex const *, int);
 template unsigned int hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::insert(unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *);
+template hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator> & hkGeometryProcessing::HashTable<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>::lookupBucket(int);
+template hkgpIndexedMeshDefinitions::Edge const & hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::null();
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::popBack(int);
+template hkgpIndexedMeshDefinitions::Edge hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::prev() const;
 template void hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::pushBack(hkgpIndexedMeshDefinitions::Triangle *const &);
 template void hkArray<hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::pushBack(hkgpIndexedMeshDefinitions::Vertex *const &);
 template void hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::pushBack(hkgpIndexedMeshDefinitions::Edge const &);
@@ -115,4 +144,10 @@ template hkResult hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHea
 template void hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::reserve(int);
 template void hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::reserveExactly(int);
+template hkgpIndexedMeshDefinitions::Edge hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::self() const;
 template void hkArray<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
+template void hkgpAbstractMeshDefinitions::Triangle<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkgpIndexedMeshDefinitions::Vertex *>::setVertices(hkgpIndexedMeshDefinitions::Vertex *const &, hkgpIndexedMeshDefinitions::Vertex *const &, hkgpIndexedMeshDefinitions::Vertex *const &);
+template hkgpIndexedMeshDefinitions::Edge hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::turnCcw() const;
+template hkgpIndexedMeshDefinitions::Edge hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::turnCw() const;
+template unsigned __int64 hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::Vertex *>::uid() const;
+template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMeshDefinitions::Triangle<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkgpIndexedMeshDefinitions::Vertex *>::vertex(int) const;

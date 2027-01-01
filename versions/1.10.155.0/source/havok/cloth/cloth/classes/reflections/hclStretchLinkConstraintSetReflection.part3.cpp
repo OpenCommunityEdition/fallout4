@@ -72,18 +72,6 @@ hclStretchLinkConstraintSet::hclStretchLinkConstraintSet()
 }
 }   // namespace f4m_141e02f50
 
-// @f4 0x141e030b0
-// hclStretchLinkConstraintSet::`scalar deleting destructor'
-namespace f4m_141e030c0 {
-struct ArrayAllocator;
-struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
-struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();Owner* hclStretchLinkConstraintSet_scalar_deleting_destructor(unsigned);};Owner* Owner::hclStretchLinkConstraintSet_scalar_deleting_destructor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
-}   // namespace f4m_141e030c0
-
 // @f4 0x142b0f220
 // `dynamic initializer for 'hclStretchLinkConstraintSetClass''   hclstretchlinkconstraintsetreflection.cpp:108
 namespace f4m_142b0f230 {

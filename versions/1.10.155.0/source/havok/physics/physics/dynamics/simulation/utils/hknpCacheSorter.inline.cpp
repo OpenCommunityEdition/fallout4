@@ -5,6 +5,7 @@
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #endif
 
 #ifdef BETAVERSION

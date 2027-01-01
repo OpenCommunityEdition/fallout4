@@ -8,6 +8,8 @@ class __declspec(dllexport) BSSegmentDataStorage;
 #include "bsmain/bssubindextrishape.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 
 template <class Function, Function pFunction>
 struct Emit {

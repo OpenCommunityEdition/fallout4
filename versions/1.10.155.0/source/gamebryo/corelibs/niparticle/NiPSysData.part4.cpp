@@ -69,30 +69,6 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess* cloning)
 }
 }   // namespace f4m_141c637d0
 
-// @f4 0x141c63f30
-// NiPSysData::LinkObject   nipsysdata.cpp:319
-namespace f4m_141c63f40 {
-void NiParticlesData_LinkObject();
-
-void NiPSysData_LinkObject(void)
-{
-    NiParticlesData_LinkObject();
-    return;
-}
-}   // namespace f4m_141c63f40
-
-// @f4 0x141c63f40
-// NiPSysData::RegisterStreamables   nipsysdata.cpp:324
-namespace f4m_141c63f50 {
-void NiParticlesData_RegisterStreamables();
-
-void NiPSysData_RegisterStreamables(void)
-{
-    NiParticlesData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c63f50
-
 // @f4 0x141c63f50
 // NiPSysData::SaveBinary   nipsysdata.cpp:329
 namespace f4m_141c63f60 {
@@ -478,19 +454,6 @@ Object* NiPSysData_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c645a0
-
-// @f4 0x141c645d0
-// CreateNS_NiPSysData::Create   nipsysdata.cpp:266
-namespace f4m_141c645e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysData_CreateObject();
-
-void CreateNS_NiPSysData_Create(void)
-{
-    NiPSysData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c645e0
 
 // @f4 0x141c64630
 // NiPSysData::`scalar deleting destructor'

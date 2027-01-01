@@ -6,6 +6,8 @@ class __declspec(dllexport) BSProceduralLightningController;
 #include "bscore/bstevent.h"
 #include "bsmain/bsproceduralgeometry.h"
 #include "bsmain/bsprocedurallightningcontroller.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"

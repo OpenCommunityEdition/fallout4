@@ -487,58 +487,6 @@ void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMot
 }   // namespace f4m_1416e72c0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e7e20
-// hknpMotionPropertiesLibrary::~hknpMotionPropertiesLibrary
-namespace f4m_1416e7e30 {
-class Allocator_1416e7e30 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
-};
-
-extern Allocator_1416e7e30 hkContainerHeapAllocator_s_alloc;
-extern const void* const DAT_142c4a7c0[];
-
-struct SubObject_1416e7e30 {
-    uint64_t unk00;              
-};
-
-extern "C" void hkSignal_destroy(SubObject_1416e7e30* subObject);
-
-struct ComplexBuffer_1416e7e30 {
-    const void* const* vtable;   
-    uint64_t unk08;              
-    SubObject_1416e7e30 sub10;   
-    SubObject_1416e7e30 sub18;   
-    SubObject_1416e7e30 sub20;   
-    void* data;                  
-    uint32_t unk30;              
-    int32_t count;               
-};
-
-void hknpMotionPropertiesLibrary_dtor(ComplexBuffer_1416e7e30* buffer)
-{
-    uint32_t* unk30Slot = &buffer->unk30;
-    *unk30Slot = 0;
-    int32_t count = buffer->count;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
-        Allocator_1416e7e30* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
-    }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
-    hkSignal_destroy(&buffer->sub20);
-    hkSignal_destroy(&buffer->sub18);
-    hkSignal_destroy(&buffer->sub10);
-    buffer->vtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_1416e7e30
-
 // @f4 0x1416e7f60
 // hknpMotionPropertiesLibrary::`scalar deleting destructor'
 namespace f4m_1416e7f70 {

@@ -3,6 +3,8 @@
 class __declspec(dllexport) EffectSetting;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/magic/effectsetting.h"
 
 template void BSSimpleList<EffectSetting *>::Insert(EffectSetting *, int (*)(EffectSetting *, EffectSetting *), BSSimpleList<EffectSetting *> * (*)(EffectSetting *, void *), void *);

@@ -159,16 +159,3 @@ void* Obj_141f77790::hkpRotationalConstraintData_Atoms_getAtoms()
     return this;
 }
 }   // namespace f4m_141f77790
-
-// @f4 0x141f77790
-// hkpRotationalConstraintData::Atoms::getSizeOfAllAtoms   hkprotationalconstraintdata.h:51
-namespace f4m_141f777a0 {
-// hkpRotationalConstraintData::Atoms occupies 128 bytes: a
-// hkpSetLocalRotationsConstraintAtom (112 bytes) followed by a
-// hkpAngConstraintAtom (16 bytes).  getSizeOfAllAtoms reports that total.
-
-int hkpRotationalConstraintData_Atoms_getSizeOfAllAtoms()
-{
-    return 128;
-}
-}   // namespace f4m_141f777a0

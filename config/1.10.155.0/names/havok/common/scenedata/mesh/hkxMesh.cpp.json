@@ -8,21 +8,11 @@
 "5": {
 "??1hkxMesh@f4m_141a88b60@@UEAA@XZ": "??1hkxMesh@@UEAA@XZ",
 "?DAT_142e01cf8@f4m_141a88040@@3PAEA": "??_7hkxMesh@@6B@",
-"?_reserve@hkArrayUtil@f4m_141a88ee0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_spliceInto@?$hkArrayBase@VhkVector4f@f4m_141a88ee0@@@f4m_141a88ee0@@QEAAXAEAVhkMemoryAllocator@2@HHPEBVhkVector4f@2@H@Z": "?_spliceInto@?$hkArrayBase@VhkVector4f@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBVhkVector4f@@H@Z",
-"?hkArrayBase_insertAt_2@f4m_141a89370@@YAXPEAXPEAUhkContainerHeapAllocator@1@H0H@Z": "?_insertAt@?$hkArrayBase@VhkVector4f@@@@QEAAXAEAVhkMemoryAllocator@@HPEBVhkVector4f@@H@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141a89370@@3UhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a88b60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkxMeshSection_collectVertexPositions@f4m_141a881d0@@YAXPEAX0@Z": "?collectVertexPositions@hkxMeshSection@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?hkxMesh_collectVertexPositions@f4m_141a881d0@@YAXPEAUItemList_141a881d0@1@PEAX@Z": "?collectVertexPositions@hkxMesh@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?hkxMesh_ctor@f4m_141a88040@@YAPEAUObject@1@PEAU21@@Z": "??0hkxMesh@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkxMesh_scalar_deleting_destructor@hkxMesh@f4m_141a88b60@@QEAAPEAXI@Z": "??_EhkxMesh@@UEAAPEAXI@Z",
-"?insertAt@hkArray_141a89370@f4m_141a89370@@QEAAXHPEBVhkVector4f@2@H@Z": "?insertAt@?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@QEAAXHPEBVhkVector4f@@H@Z",
-"?memMove@hkMemUtil@f4m_141a88ee0@@YAXPEAXPEBXH@Z": "?memMove@hkMemUtil@@YAXPEAXPEBXH@Z",
 "?removeUserChannel@hkxMesh@f4m_141a88480@@QEAAXH@Z": "?removeUserChannel@hkxMesh@@QEAAXH@Z"
-},
-"3": {
-"?_insertAt@?$hkArrayBase@VhkVector4f@f4m_141a88d80@@@f4m_141a88d80@@QEAAXAEAVhkMemoryAllocator@2@HPEBVhkVector4f@2@H@Z": "?_insertAt@?$hkArrayBase@VhkVector4f@@@@QEAAXAEAVhkMemoryAllocator@@HPEBVhkVector4f@@H@Z",
-"?_spliceInto@?$hkArrayBase@VhkVector4f@f4m_141a88d80@@@f4m_141a88d80@@QEAAXAEAVhkMemoryAllocator@2@HHPEBVhkVector4f@2@H@Z": "?_spliceInto@?$hkArrayBase@VhkVector4f@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBVhkVector4f@@H@Z"
 }
 }

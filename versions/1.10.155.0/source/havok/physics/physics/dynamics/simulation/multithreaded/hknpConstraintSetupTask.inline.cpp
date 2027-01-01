@@ -5,6 +5,9 @@ class __declspec(dllexport) hknpPrepareConstraintsTask;
 
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/internal/dynamics/solver/constraintatom/hknpconstraintatomsolversetup.h"
 
 template hkPadSpu<hknpSolverData **>::hkPadSpu(hknpSolverData **);
+template hknpConstraintAtomSolverSetup::ConstraintGroup const & hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintGroup>::operator[](int) const;

@@ -5,124 +5,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141980b50
-// hkArrayUtil::constructWithArray<hkgpConvexHullImpl::Vertex>   hkarrayutil.inl:52
-namespace f4m_141980b60 {
-class hkPlacementNewArg;
-inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
-inline void operator delete(void*, hkPlacementNewArg*) throw() {}
-
-namespace hkTrait
-{
-    template<bool B>
-    struct TraitBool
-    {
-    };
-}
-
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-class hkgpConvexHull
-{
-public:
-    struct Vertex
-    {
-    };
-};
-
-struct hkgpAbstractMeshDefinitions
-{
-    // List item: the links belong to the owning list and are not copied by assignment.
-    template<typename T, typename BASE>
-    struct Vertex : public BASE
-    {
-        Vertex() {}
-        Vertex(const Vertex&) {}
-        Vertex& operator=(const Vertex&) { return *this; }
-
-        T* m_prev;
-        T* m_next;
-    };
-};
-
-class hkgpConvexHullImpl
-{
-public:
-    struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, hkgpConvexHull::Vertex>
-    {
-        hkVector4f m_source;
-        int m_x[3];
-        float m_scratch;
-        int m_refs;
-        int m_index;
-    };
-};
-
-class hkArrayUtil
-{
-public:
-    // Copy-constructs n objects in place from tcopy[0..n).
-    // src: PC_PDB_2019 0x141980b60
-    template<typename T>
-    static void constructWithArray(T* t, int n, const T* tcopy, hkTrait::TraitBool<false>)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
-        }
-    }
-};
-
-template void hkArrayUtil::constructWithArray<hkgpConvexHullImpl::Vertex>(hkgpConvexHullImpl::Vertex* t, int n, const hkgpConvexHullImpl::Vertex* tcopy,
-                                                                         hkTrait::TraitBool<false>);
-}   // namespace f4m_141980b60
-
-// @f4 0x141980d70
-// hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex,hkAlgorithm::less<hkgpConvexHullImpl::Vertex> >   hksort.inl:143
-namespace f4m_141980d80 {
-// src: PC_PDB_2019 0x141980d80
-// hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>
-// Sorts the array with the given comparison.
-
-namespace hkAlgorithm
-{
-
-template <class T>
-class less
-{
-};
-
-template <class T, class LESS>
-void quickSortRecursive(T* pArr, int iLeft, int iRight, LESS cmpLess);
-
-template <class T, class LESS>
-void quickSort(T* pArr, int iSize, LESS cmpLess)
-{
-	if (iSize > 1)
-	{
-		quickSortRecursive(pArr, 0, iSize - 1, cmpLess);
-	}
-}
-
-}   // namespace hkAlgorithm
-
-class hkgpConvexHullImpl
-{
-public:
-	struct Vertex
-	{
-	};
-};
-
-template void hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>(hkgpConvexHullImpl::Vertex* pArr, int iSize, hkAlgorithm::less<hkgpConvexHullImpl::Vertex> cmpLess);
-}   // namespace f4m_141980d80
-
 // @f4 0x141980d90
 // hkAlgorithm::quickSortRecursive<hkgpConvexHullImpl::Vertex,hkAlgorithm::less<hkgpConvexHullImpl::Vertex> >   hksort.inl:92
 namespace f4m_141980da0 {
@@ -251,51 +133,6 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate(uint8_t* self)
 }
 }   // namespace f4m_1419815f0
 
-// @f4 0x141981660
-// hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpConvexHull::Vertex,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl:   hkgpabstractmesh.inl:50
-namespace f4m_141981670 {
-int64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_2(void);
-
-void Help_1(int64_t * pl1, int64_t * a1)
-{
-    *pl1 = *(a1 + 1);
-    if (a1[1]) {
-        *(int64_t **)(a1[1] + 8) = pl1;
-    }
-    ++*(uint32_t *)((((uint8_t *)a1)) + 0x10);
-    *(a1 + 1) = (int64_t)pl1;
-}
-
-int64_t * hkgpAbstractMeshDefinitions_List_allocate_2(int64_t *a1)
-{
-    int64_t * __restrict ret_p2;
-    
-    {
-      int64_t l2;
-
-      l2 = *a1;
-      if ((l2 == 0) || (*(int64_t *)(0xa00 + l2) == 0)) {
-          l2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_2();
-      }
-      if (l2 != 0) {
-          int64_t *pl1;
-          pl1 = *(int64_t **)(0xa00 + l2);
-          *(int64_t *)(l2 + 0xa00) = *pl1;
-          pl1[8] = l2;
-          ++*(uint32_t *)((bool *)l2 + 0xa18);
-          *(uint32_t *)((bool *)pl1 + 0x2c) = 0;
-          *(uint32_t *)((char *)pl1 + 0x34) = 0xffffffff;
-          (&*(1 + pl1))[0] = 0;
-          Help_1(pl1, a1);
-          { ret_p2 = pl1; goto exit_p2; }
-      }
-    }
-    ret_p2 = (int64_t *)0x0;
-    exit_p2:
-    return ret_p2;
-}
-}   // namespace f4m_141981670
-
 // @f4 0x1419816e0
 // hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Triangle,32,hkContainerHeapAllocator>::allocate   hkgeometryprocessing.h:178
 namespace f4m_1419816f0 {
@@ -406,63 +243,6 @@ Node_1419816f0* hkGeometryProcessing_PoolAllocator_allocate(Owner_1419816f0* own
     return 0;
 }
 }   // namespace f4m_1419816f0
-
-// @f4 0x141981740
-// hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator>::allocate   hkgeometryprocessing.h:178
-namespace f4m_141981750 {
-struct Manager_141981750;
-
-struct Node_141981750
-{
-    Node_141981750* next;             
-    uint64_t unk08;                   
-    uint64_t unk10;                   
-    uint64_t unk18;                   
-    uint64_t unk20;                   
-    uint32_t unk28;                   
-    uint32_t unk2c;                   
-    uint32_t unk30;                   
-    uint32_t unk34;                   
-    uint32_t unk38;                   
-    uint32_t unk3c;                   
-    Manager_141981750* owner;         
-};
-
-struct Manager_141981750
-{
-    uint8_t unk00[0xa00];             
-    Node_141981750* freeList;         
-    uint8_t unkA08[0x10];             
-    uint32_t count;                   
-};
-
-struct Holder_141981750
-{
-    Manager_141981750* manager;       
-};
-
-Manager_141981750* hkGeometryProcessing_PoolAllocator_allocateNewPool_2();
-
-Node_141981750* hkGeometryProcessing_PoolAllocator_allocate_2(Holder_141981750* holder)
-{
-    Manager_141981750* manager = holder->manager;
-
-    if (manager == 0 || manager->freeList == 0)
-        manager = hkGeometryProcessing_PoolAllocator_allocateNewPool_2();
-
-    if (manager != 0)
-    {
-        Node_141981750* node = manager->freeList;
-        manager->freeList = node->next;
-        node->owner = manager;
-        ++manager->count;
-        node->unk2c = 0;
-        node->unk34 = 0xffffffff;
-        return node;
-    }
-    return 0;
-}
-}   // namespace f4m_141981750
 
 // @f4 0x1419817a0
 // hkgpConvexHullImpl::clearHorizon   hkgpconvexhullinternals.h:784
@@ -656,73 +436,6 @@ void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int nu
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141981ce0
-// hkArrayBase<hkgpConvexHullImpl::Vertex>::copy   hkarray.inl:99
-namespace f4m_141981cf0 {
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-class hkgpConvexHull
-{
-public:
-    struct Vertex
-    {
-    };
-};
-
-struct hkgpAbstractMeshDefinitions
-{
-    // List item: the links belong to the owning list and are not copied by assignment.
-    template<typename T, typename BASE>
-    struct Vertex : public BASE
-    {
-        Vertex& operator=(const Vertex&) { return *this; }
-
-        T* m_prev;
-        T* m_next;
-    };
-};
-
-class hkgpConvexHullImpl
-{
-public:
-    struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, hkgpConvexHull::Vertex>
-    {
-        hkVector4f m_source;
-        int m_x[3];
-        float m_scratch;
-        int m_refs;
-        int m_index;
-    };
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // Element-wise assignment of n objects.
-    // src: PC_PDB_2019 0x141981cf0
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkgpConvexHullImpl::Vertex>::copy(hkgpConvexHullImpl::Vertex* dst, const hkgpConvexHullImpl::Vertex* src, int n);
-}   // namespace f4m_141981cf0
 
 // @f4 0x141983830
 // hkgpConvexHullImpl::insert   hkgpconvexhullinternals.h:732
@@ -1275,27 +988,6 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     return;
 }
 }   // namespace f4m_1419840c0
-
-// @f4 0x141984220
-// hkArray<hkgpConvexHullImpl::Vertex,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141984230 {
-void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_141984230
 
 // @f4 0x141984250
 // hkgpTopology::Edge<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkgpConvexHullImpl::Vertex *>::unbind   hkgptopology.inl:76

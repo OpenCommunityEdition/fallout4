@@ -13,6 +13,13 @@
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template hkTaskScheduler::TaskInfo * hkMemoryAllocator::_bufAlloc<hkTaskScheduler::TaskInfo>(int &);
 template void hkArrayUtil::construct<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkTaskScheduler::TaskDepth>(hkTaskScheduler::TaskDepth *, int, hkTrait::TraitBool<0>);
@@ -34,6 +41,7 @@ template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkAr
 template hkTaskGraph::Dependency const & hkArrayBase<hkTaskGraph::Dependency>::operator[](int) const;
 template hkTaskScheduler::TaskDepth & hkArrayBase<hkTaskScheduler::TaskDepth>::operator[](int);
 template hkTaskScheduler::TaskInfo & hkArrayBase<hkTaskScheduler::TaskInfo>::operator[](int);
+template hkRefPtr<hkTask>::operator hkTask *() const;
 template void hkArrayBase<hkTaskScheduler::TaskDepth>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hkResult hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_reserve(hkMemoryAllocator &, int);
@@ -47,12 +55,14 @@ template hkTaskScheduler::TaskDepth * hkArrayBase<hkTaskScheduler::TaskDepth>::b
 template void hkArrayBase<hkTaskScheduler::TaskDepth>::clear();
 template void hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkTaskScheduler::TaskDepth>::getCapacity() const;
+template struct Emit<const hkArray<hkTaskGraph::Dependency, hkContainerHeapAllocator> & (hkTaskGraph::*)() const, &hkTaskGraph::getDependencies>;
 template int hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::getSize() const;
 template int hkArrayBase<hkTaskGraph::Dependency>::getSize() const;
 template int hkArrayBase<hkTaskScheduler::TaskDepth>::getSize() const;
 template int hkArrayBase<hkTaskScheduler::TaskInfo>::getSize() const;
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::pushBack(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hkResult hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::reserve(int);
+template struct Emit<void (hkTaskScheduler::TaskInfo::*)(const hkTaskGraph::TaskInfo &), &hkTaskScheduler::TaskInfo::set>;
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkTaskScheduler::TaskInfo, hkContainerHeapAllocator>::setSize(int);

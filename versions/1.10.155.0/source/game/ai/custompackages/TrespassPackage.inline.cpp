@@ -5,6 +5,10 @@ class __declspec(dllexport) TrespassPackage;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/custompackages/trespasspackage.h"
 
 template void BSTArray<BSTEventSink<Trespass::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Trespass::Event> *const &>(unsigned int, unsigned int, BSTEventSink<Trespass::Event> *const &);

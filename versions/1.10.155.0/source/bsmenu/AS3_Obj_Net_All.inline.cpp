@@ -266,6 +266,7 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::IO
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::SharedObject>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLVariables>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::SharedObject>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl::Array *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_net::NetConnection *>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, bool>::~UnboxArgV1();

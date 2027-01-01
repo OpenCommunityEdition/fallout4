@@ -4,9 +4,13 @@ class __declspec(dllexport) BGSProcedureFind;
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgspackagedata.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
 #include "shared/ai/bgsprocedurefind.h"
@@ -14,11 +18,15 @@ class __declspec(dllexport) BGSProcessParams;
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template BGSPackageDataObjectList * BSBetaDyncast<BGSPackageDataObjectList *, IPackageData *>(IPackageData *);
 template BGSPackageDataTargetSelector const * BSBetaDyncast<BGSPackageDataTargetSelector const *, IPackageData *>(IPackageData *);
 template void BGSInventoryList::ForEach<ValidateAndAddToObjectListFunctor>(ValidateAndAddToObjectListFunctor &) const;
+template void TESObjectREFR::ForEachInventoryItem<ValidateAndAddToObjectListFunctor>(ValidateAndAddToObjectListFunctor &, bool) const;
 template AutoRegisterCreator<BGSProcedureFind, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFind, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BGSPackageDataTypeCheck<BGSPackageDataObjectList, BGSPackageDataObjectList>::BGSPackageDataTypeCheck();

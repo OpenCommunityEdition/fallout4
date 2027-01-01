@@ -1,16 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PowerArmorModMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PowerArmorModMenu;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/interface/inventoryuseruiinterface.h"
+#include "game/interface/menus/powerarmormodmenu.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/bgsmod_container.h"
+#include "shared/formcomponents/bgsmod_template.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int AddUnique<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> &, BGSMod::Attachment::Mod *const &);
 template unsigned int Find<BGSMod::Attachment::Mod *, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *>, BSScrapArrayAllocator, BGSMod::Attachment::Mod *>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> const &, BGSMod::Attachment::Mod *const &, unsigned int, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *> const &);

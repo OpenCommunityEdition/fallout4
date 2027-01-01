@@ -926,44 +926,6 @@ BGSStaticCollection::RootFacade::RootFacade(uint32_t count)
 }
 }   // namespace f4m_140302000
 
-// @f4 0x140302940
-// hkLocalArray<hknpBodyCinfo>::~hkLocalArray<hknpBodyCinfo>   hklocalarray.h:54
-namespace f4m_140302950 {
-template <class T> class hkLocalArray : public hkArray<T> {
-public:
-    __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
-        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
-        this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
-        m_localMemory = this->m_data;
-    }
-    __forceinline hkBool wasReallocated() const { return m_localMemory != this->m_data; }
-    ~hkLocalArray();
-
-    T *m_localMemory;
-    int m_initialCapacity;
-};
-
-class hkLocalFrame : public hkReferencedObject {};
-
-// stand-in: body construction info (0x60 bytes); only the members with destructors are laid out
-struct hknpBodyCinfo {
-    char m_header[0x20];
-    hkStringPtr m_name;
-    char m_body[0x30];
-    hkRefPtr<const hkLocalFrame> m_localFrame;
-};
-
-// src: PC_PDB_2019 0x140302950
-template <class T> hkLocalArray<T>::~hkLocalArray() {
-    if (wasReallocated() != true) {
-        hkArray<T>::clear();
-    }
-    hkDeallocateStack<T>(m_localMemory, m_initialCapacity);
-}
-
-template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
-}   // namespace f4m_140302950
-
 // @f4 0x140302c40
 // `anonymous namespace'::QueuedBGSStaticCollection::~QueuedBGSStaticCollection   bgsstaticcollection.cpp:452
 namespace f4m_140302c50 {

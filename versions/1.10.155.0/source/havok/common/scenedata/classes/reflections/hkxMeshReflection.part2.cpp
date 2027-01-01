@@ -46,28 +46,3 @@ hkxMesh::UserChannelInfo::UserChannelInfo(hkFinishLoadedObjectFlag f)
 {
 }
 }   // namespace f4m_141a69050
-
-// @f4 0x141a692a0
-// hkxAttributeGroup::~hkxAttributeGroup
-namespace f4m_141a692b0 {
-// Havok 2014.1 hkxAttribute.h
-struct hkxAttribute
-{
-	hkStringPtr m_name;
-	hkRefVariant m_value;
-};
-
-// Havok 2014.1 hkxAttributeGroup.h
-struct hkxAttributeGroup
-{
-	~hkxAttributeGroup();
-
-	hkStringPtr m_name;
-	hkArray<struct hkxAttribute> m_attributes;
-};
-
-// src: PC_PDB_2019 0x141a692b0
-hkxAttributeGroup::~hkxAttributeGroup()
-{
-}
-}   // namespace f4m_141a692b0

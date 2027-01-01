@@ -1926,35 +1926,6 @@ bool lambda_ac39cb0b_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140c81f90
 
-// @f4 0x140c82000
-// <lambda_8a093397a3da3b6d0141f58bf16bd2d9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c82010 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_8a093397_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_3((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140c82010
-
 // @f4 0x140c82080
 // <lambda_ff347edbc3016ce3ffe9a4cfa0fb1421>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c82090 {
@@ -2000,62 +1971,6 @@ bool lambda_931a34ae(ManagedItem* item)
     return true;
 }
 }   // namespace f4m_140c82140
-
-// @f4 0x140c82180
-// <lambda_6a67d0fbe6e341bb849ee28b304370bd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c82190 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a67d0fb_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c82190
-
-// @f4 0x140c821d0
-// <lambda_6a67d0fbe6e341bb849ee28b304370bd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c821e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a67d0fb(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c821e0
 
 // @f4 0x140c82270
 // <lambda_f48876d24df734a1e5a737e7699114ae>::operator()   bsqueuedresourcecollection.h:251
@@ -2210,85 +2125,6 @@ void BSTArray_ConditionalRemove(PendingModels &models, const ModelVisitor &visit
 }
 }   // namespace f4m_140c82330
 
-// @f4 0x140c82620
-// ConcreteTempEffectFactory<ShaderReferenceEffect,10>::ConcreteTempEffectFactory<ShaderReferenceEffect,10>   bstempeffect.h:89
-namespace f4m_140c82630 {
-void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
-extern char DAT_142d32118[];
-
-// src: reasoned name (a constructor body written out: stores the vtable DAT_142d32118, then registers the object with
-// ITempEffectFactory_RegisterFactory under kind 10).
-void** ConcreteTempEffectFactory_ctor(void** object)
-{
-    object[0] = DAT_142d32118;
-    ITempEffectFactory_RegisterFactory(10, object);
-    return object;
-}
-}   // namespace f4m_140c82630
-
-// @f4 0x140c82720
-// ConcreteTempEffectFactory<ShaderReferenceEffect,10>::~ConcreteTempEffectFactory<ShaderReferenceEffect,10>   bstempeffect.h:96
-namespace f4m_140c82730 {
-class ShaderReferenceEffect;
-
-void ITempEffectFactory_UnregisterFactory(uint8_t effectType);
-
-class ITempEffectFactory
-{
-public:
-    virtual ~ITempEffectFactory() throw() {}
-};
-
-template <class Effect, int Type>
-class ConcreteTempEffectFactory : public ITempEffectFactory
-{
-public:
-    virtual ~ConcreteTempEffectFactory() throw() { ITempEffectFactory_UnregisterFactory(Type); }
-    void ConcreteTempEffectFactory_dtor();
-};
-
-template <>
-void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFactory_dtor()
-{
-    this->ConcreteTempEffectFactory::~ConcreteTempEffectFactory();
-}
-}   // namespace f4m_140c82730
-
-// @f4 0x140c82850
-// ConcreteTempEffectFactory<ShaderReferenceEffect,10>::`scalar deleting destructor'
-namespace f4m_140c82860 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142d32118[];
-extern unsigned char DAT_1438cc980[];
-void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* ConcreteTempEffectFactory_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d32118;
-    ITempEffectFactory_UnregisterFactory(0xa, apArg2);
-    apArg1->m0 = DAT_142c5afb8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c82860
-
 // @f4 0x140c828c0
 // ShaderReferenceEffect::`scalar deleting destructor'
 namespace f4m_140c828d0 {
@@ -2315,103 +2151,6 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
     return object;
 }
 }   // namespace f4m_140c828d0
-
-// @f4 0x140c82a80
-// ConcreteTempEffectFactory<ShaderReferenceEffect,10>::Create   bstempeffect.h:104
-namespace f4m_140c82a90 {
-class MemoryManager;
-class ShaderReferenceEffect;
-enum class TEMP_EFFECT_TYPE : int;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern ShaderReferenceEffect* ShaderReferenceEffect_ctor(void* storage);
-
-template <class Effect, TEMP_EFFECT_TYPE Type>
-class ConcreteTempEffectFactory;
-
-template <>
-class ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)> {
-public:
-    virtual ~ConcreteTempEffectFactory();
-    virtual ShaderReferenceEffect* Create();
-};
-
-// src: RTTI identifies the factory specialization. Create describes the guarded construction.
-ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)>::Create()
-{
-    const int initialized = 2;
-    if (DAT_1438cce00 != initialized) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-
-    const size_t objectSize = 0x120;
-    void* storage = MemoryManager_Allocate(&DAT_1438cc980, objectSize, 0, false);
-    if (storage) {
-        return ShaderReferenceEffect_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace f4m_140c82a90
-
-// @f4 0x140c82b90
-// ShaderReferenceEffect::GetRTTI   shaderreferenceeffect.h:63
-namespace f4m_140c82ba0 {
-struct NiRTTI;
-extern const NiRTTI ShaderReferenceEffect_ms_RTTI;
-
-class ShaderReferenceEffect {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* ShaderReferenceEffect::GetRTTI() const
-{
-    return &ShaderReferenceEffect_ms_RTTI;
-}
-}   // namespace f4m_140c82ba0
-
-// @f4 0x140c82bb0
-// ShaderReferenceEffect::GetType   shaderreferenceeffect.h:99
-namespace f4m_140c82bc0 {
-class ShaderReferenceEffect;
-
-unsigned int ShaderReferenceEffect_GetType(const ShaderReferenceEffect*)
-{
-    return 0xau;
-}
-}   // namespace f4m_140c82bc0
-
-// @f4 0x140c82bc0
-// ShaderReferenceEffect::IsFlagSet   shaderreferenceeffect.h:110
-namespace f4m_140c82bd0 {
-// Reasoned: a flag word at 0x118 tested by bit index.
-struct FUN_140c82bd0_Object
-{
-    bool ShaderReferenceEffect_IsFlagSet(uint32_t bit) const;
-
-    uint8_t  unk000[0x118];
-    uint32_t flags; // 0x118
-};
-
-bool FUN_140c82bd0_Object::ShaderReferenceEffect_IsFlagSet(uint32_t bit) const
-{
-    return ((flags & (1 << bit)) != 0) ? true : false;
-}
-}   // namespace f4m_140c82bd0
-
-// @f4 0x140c82bd0
-// ShaderReferenceEffect::IsInterfaceEffect   shaderreferenceeffect.h:107
-namespace f4m_140c82be0 {
-// src: reasoned name (a flag test: bit 1 of the uint32_t at offset 0x118; its real name is not known yet).
-uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
-{
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;
-}
-}   // namespace f4m_140c82be0
 
 // @f4 0x140c82c80
 // BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1040
@@ -2525,19 +2264,6 @@ Iterator EntryArray::BSTArray_RemoveAt(Iterator pos)
 }
 }   // namespace f4m_140c82d70
 
-// @f4 0x140c82ef0
-// ShaderReferenceEffect::SetInterfaceEffect   shaderreferenceeffect.h:108
-namespace f4m_140c82f00 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt118Mask2(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[70] |= 0x2;
-    } else {
-        fields[70] &= ~0x2;
-    }
-}
-}   // namespace f4m_140c82f00
-
 // @f4 0x140c82f10
 // BSEffectShaderData::SetNodeFilterFunction   bseffectshaderdata.h:339
 namespace f4m_140c82f20 {
@@ -2550,51 +2276,6 @@ void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
     self->unk08 = value;
 }
 }   // namespace f4m_140c82f20
-
-// @f4 0x142a982b0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a982c0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a982c0
-
-// @f4 0x142a982e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a982f0 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a982f0
-
-// @f4 0x142a98310
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a98320 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a98320
 
 // @f4 0x142a98320
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
@@ -2635,18 +2316,6 @@ void RegisterType_ShaderReferenceEffect()
     NiRTTI_ctor(&ShaderReferenceEffect_ms_RTTI, "ShaderReferenceEffect", &ReferenceEffect_ms_RTTI);
 }
 }   // namespace f4m_142a98350
-
-// @f4 0x142a983a0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a983b0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a983b0
 
 // @f4 0x142a983b0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -2707,46 +2376,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a6adb8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a984a0
-
-// @f4 0x142bd5f00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd5f10 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd5f10() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd5f10
-
-// @f4 0x142bd5f80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd5f90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd5f90
 
 // @f4 0x142bd5f90
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

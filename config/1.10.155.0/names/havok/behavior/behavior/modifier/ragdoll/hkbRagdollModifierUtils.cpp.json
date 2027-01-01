@@ -26,10 +26,5 @@
 "?hkbRealToIntMap_dtor@f4m_141fcd3d0@@YAXPEAX@Z": "??1hkbRealToIntMap@@QEAA@XZ",
 "?setRealTrackData@hkbRagdollModifierUtils@f4m_141fcd310@@CAXAEAVhkbGeneratorOutput@2@HM@Z": "?setRealTrackData@hkbRagdollModifierUtils@@CAXAEAVhkbGeneratorOutput@@HM@Z",
 "hkMapBase_findKey": "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBAPEAVDummy@@_K@Z"
-},
-"6": {
-"?hkEnum_ctor@Obj_141fcd360@f4m_141fcd360@@QEAAPEAXXZ": "??0?$hkEnum@W4TrackTypes@hkbGeneratorOutput@@C@@QEAA@XZ",
-"?hkFlags_ctor@Obj_141fcd370@f4m_141fcd370@@QEAAPEAXXZ": "??0?$hkFlags@W4TrackFlags@hkbGeneratorOutput@@C@@QEAA@XZ",
-"hkMapBase_findKey": "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBAPEAVDummy@@_K@Z"
 }
 }

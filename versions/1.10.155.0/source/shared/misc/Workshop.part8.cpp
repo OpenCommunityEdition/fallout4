@@ -838,39 +838,6 @@ uint32_t PowerUtils_PowerGridPtrArray::BSTArray_Add_16(PowerUtils_PowerGrid* con
 }
 }   // namespace f4m_14023ebd0
 
-// @f4 0x14023ec20
-// BSTArray<TESObjectREFR *,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_14023ec30 {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_Add_17(ScrapPointerArray* array, void* const& value)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(value));
-    if (index != uint32_t(-1))
-    {
-        new (array->elements + index) void*(value);
-    }
-    return index;
-}
-}   // namespace f4m_14023ec30
-
 // @f4 0x14023ec80
 // BSTArray<Workshop::WorkshopMenuNode *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_14023ec90 {
@@ -1109,27 +1076,6 @@ uint32_t BSTObjectArena_Add(PointerBlockPool* pool, void* const* value)
     return pool->count - 1;
 }
 }   // namespace f4m_14023ef90
-
-// @f4 0x14023efb0
-// BSTObjectArena<TESObjectREFR *,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
-namespace f4m_14023efc0 {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
-void** BSTObjectArena_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_2(PointerBlockPool* pool, void* const* value)
-{
-    void** slot = BSTObjectArena_Reserve(pool);
-    if (slot)
-        *slot = *value;
-    return pool->count - 1;
-}
-}   // namespace f4m_14023efc0
 
 // @f4 0x14023efe0
 // BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176

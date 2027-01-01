@@ -13,34 +13,66 @@ namespace BSResource { class __declspec(dllexport) AsyncStream; }
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallindexscattertable.h"
 #include "bsresource/bsresource.h"
+#include "bsresource/bsresourcearchive2.h"
 #include "bsresource/bsresourcearchive2.local.h"
 #include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcesdirectory.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
+#include "bsresource/bsresourceutil.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 
+template void BSSwap<BSResource::Archive2::DataReader::DataLoader *>(BSResource::Archive2::DataReader::DataLoader *&, BSResource::Archive2::DataReader::DataLoader *&);
+template void BSSwap<BSResource::Archive2::DataReader::StringLoader *>(BSResource::Archive2::DataReader::StringLoader *&, BSResource::Archive2::DataReader::StringLoader *&);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &);
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &);
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::ConstructItems<BSResource::SDirectory2::Cursor *const &>(unsigned int, unsigned int, BSResource::SDirectory2::Cursor *const &);
 template unsigned int Find<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTEventSink<BSResource::ArchiveRegisteredEvent> *> const &);
 template unsigned int Find<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *> const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTEventSink<BSResource::Archive2::RegisteredEvent> *> const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> const &);
+template unsigned int Find<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &);
 template unsigned int Find<BSResource::SDirectory2::Cursor *, ArrayEqualFunctor<BSResource::SDirectory2::Cursor *, BSResource::SDirectory2::Cursor *>, BSTArrayHeapAllocator, BSResource::SDirectory2::Cursor *>(BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator> const &, BSResource::SDirectory2::Cursor *const &, unsigned int, ArrayEqualFunctor<BSResource::SDirectory2::Cursor *, BSResource::SDirectory2::Cursor *> const &);
 template unsigned int Find<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator, BSResource::SDirectory2::Cursor *>(BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator> const &, BSResource::SDirectory2::Cursor *const &);
 template bool IsInArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTEventSink<BSResource::ArchiveRegisteredEvent> *> const &);
 template bool IsInArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *> const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTEventSink<BSResource::Archive2::RegisteredEvent> *> const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> const &);
+template bool IsInArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>(BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &);
+template BSResource::Archive2::DataReader::DataLoader *&& std::move<BSResource::Archive2::DataReader::DataLoader *&>(BSResource::Archive2::DataReader::DataLoader *&);
+template BSResource::Archive2::DataReader::StringLoader *&& std::move<BSResource::Archive2::DataReader::StringLoader *&>(BSResource::Archive2::DataReader::StringLoader *&);
 template BSResource::Archive2::Index::Loose && std::move<BSResource::Archive2::Index::Loose &>(BSResource::Archive2::Index::Loose &);
 template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> && std::move<BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> &>(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> &);
+template BSResource::Archive2::DataReader && std::move<BSResource::Archive2::DataReader &>(BSResource::Archive2::DataReader &);
 template BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>::ArrayElementDeleter();
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::BPTree(BSResource::Archive2::Index::Pager *);
 template BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::BSTArrayConstIterator(BSTEventSink<BSResource::ArchiveRegisteredEvent> *const *);
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::BSTArrayConstIterator(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const *);
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::BSTArrayConstIterator(BSTEventSink<BSResource::Archive2::RegisteredEvent> *const *);
 template BSTArrayConstIterator<BSResource::SDirectory2::Cursor *>::BSTArrayConstIterator(BSResource::SDirectory2::Cursor *const *);
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::BSTArrayIterator(BSTEventSink<BSResource::ArchiveRegisteredEvent> **);
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::BSTArrayIterator(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> **);
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::BSTArrayIterator(BSTEventSink<BSResource::Archive2::RegisteredEvent> **);
 template BSTArrayIterator<BSResource::SDirectory2::Cursor *>::BSTArrayIterator(BSResource::SDirectory2::Cursor **);
 template BSTEventSource<BSResource::ArchiveRegisteredEvent>::BSTEventSource();
+template BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::BSTEventSource();
+template BSTEventSource<BSResource::Archive2::RegisteredEvent>::BSTEventSource();
+template BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::BSTEventSource();
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTSingletonSDM<BSResource::Archive2::Manager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -62,10 +94,17 @@ template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PG
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::PagePtr();
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::~BPTree();
 template BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSResource::SDirectory2::Cursor *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSResource::SDirectory2::Cursor *>::~BSTArrayIterator();
 template BSTEventSink<BSThreadEvent::ThreadEvent>::~BSTEventSink();
 template BSTSingletonSDM<BSResource::Archive2::Manager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
@@ -85,10 +124,15 @@ template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PG
 template bool BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator==(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> const &) const;
+template bool BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *> const &) const;
+template bool BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSResource::SDirectory2::Cursor *>::operator!=(BSTArrayConstIterator<BSResource::SDirectory2::Cursor *> const &) const;
 template bool BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator!=(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr const &) const;
 template BSTEventSink<BSResource::ArchiveRegisteredEvent> *const & BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const & BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSResource::Archive2::RegisteredEvent> *const & BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const & BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSResource::SDirectory2::Cursor *const & BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *() const;
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *() const;
@@ -97,16 +141,28 @@ template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PG
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const *() const;
 template BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr::operator void const *() const;
 template bool ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTEventSink<BSResource::ArchiveRegisteredEvent> *>::operator()(BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &) const;
+template bool ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>::operator()(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &, BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &) const;
+template bool ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTEventSink<BSResource::Archive2::RegisteredEvent> *>::operator()(BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &, BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &) const;
+template bool ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::operator()(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &, BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &) const;
 template bool ArrayEqualFunctor<BSResource::SDirectory2::Cursor *, BSResource::SDirectory2::Cursor *>::operator()(BSResource::SDirectory2::Cursor *const &, BSResource::SDirectory2::Cursor *const &) const;
 template void BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::NOOPFunctor::operator()(BSResource::Archive2::Index::Entry const &);
 template BSResource::SDirectory2::Cursor * BSResource::SDirectory2::ReaderHandlePolicy<BSResource::SDirectory2::Cursor>::Acquire(BSResource::SDirectory2::Cursor *&);
 template BSResource::SDirectory2::Cursor * BSResource::SDirectory2::WriterHandlePolicy<BSResource::SDirectory2::Cursor>::Acquire(BSResource::SDirectory2::Cursor *&);
 template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::RegisteredEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const &);
 template unsigned int BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::Add(BSResource::SDirectory2::Cursor *const &);
 template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSResource::Archive2::Index::NameIDAccess>>::Clear(bool);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::Clear(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *);
@@ -121,6 +177,9 @@ template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFil
 template void BSTSingletonSDMOpStaticBuffer<BSResource::Archive2::Manager>::Destroy(BSResource::Archive2::Manager *);
 template void BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor>::Destroy(BSResource::SDirectory2::ThreadCursor *);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::End() const;
 template bool BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::GetAt(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, BSResource::Archive2::Index::Entry &);
@@ -143,6 +202,9 @@ template void BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor, ::BSTSingle
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::Archive2::Manager, BSTSingletonSDMOpStaticBuffer<BSResource::Archive2::Manager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::SDirectory2::ThreadCursor, BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor>>>::KillSDM();
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
@@ -151,6 +213,8 @@ template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveToNode(BSBTreeF
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::NewPage(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, unsigned __int64 &) const;
 template void BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::NewRoot(BSResource::ID const &, unsigned __int64);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::Notify(BSResource::ArchiveRegisteredEvent const &);
+template void BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::Notify(BSResource::Archive2::ClearRegistryEvent const &);
+template void BSTEventSource<BSResource::Archive2::RegisteredEvent>::Notify(BSResource::Archive2::RegisteredEvent const &);
 template char const * BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BSResource::Archive2::Index::Entry const * BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template unsigned int BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::QActiveCount(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const *);
@@ -170,8 +234,14 @@ template BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const * BSB
 template unsigned int BSBTreeFile::PageBasics<BSResource::ID, 4096>::QPosForKey(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, BSResource::ID const &);
 template unsigned int BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::RegisterSink(BSTEventSink<BSResource::ArchiveRegisteredEvent> *);
+template void BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::RegisterSink(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *);
+template void BSTEventSource<BSResource::Archive2::RegisteredEvent>::RegisterSink(BSTEventSink<BSResource::Archive2::RegisteredEvent> *);
+template void BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::RegisterSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *);
 template void BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::SetActiveCount(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int);
@@ -184,19 +254,33 @@ template bool BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResourc
 template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryInsertAt(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned int);
 template bool BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::TryReplaceAt(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, BSResource::Archive2::Index::Entry const &, unsigned int, BSResource::Archive2::Index::Entry &);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::UnregisterSink(BSTEventSink<BSResource::ArchiveRegisteredEvent> *);
+template void BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::UnregisterSink(BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *);
+template void BSTEventSource<BSResource::Archive2::RegisteredEvent>::UnregisterSink(BSTEventSink<BSResource::Archive2::RegisteredEvent> *);
+template void BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::UnregisterSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *);
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSResource::SDirectory2::Cursor *> BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::begin();
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSResource::SDirectory2::Cursor *> BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 #ifdef BETAVERSION
 template void ClearArray<BSResource::SDirectory2::Cursor, BSTArrayHeapAllocator>(BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator> &, bool);
 template BSContainer::ForEachResult BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>>(BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor> &);
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::BSTArrayConstIterator(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *const *);
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::BSTArrayIterator(BSTEventSink<BSResource::Archive2::StreamOpenedEvent> **);
+template BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::~BSTArrayIterator();
+template bool BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> const &) const;
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>::operator()(BSResource::SDirectory2::Cursor *);
 template unsigned int BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Add(BSResource::Archive2::Index::Entry const &);
 template void BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::MoveRight(BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode *, unsigned int, unsigned int, unsigned int);
 template BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::QLeafNode(void const *);
 template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryOverflowLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSResource::ID const &, unsigned __int64, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int);
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent> *, BSTArrayHeapAllocator>::end();
 #endif

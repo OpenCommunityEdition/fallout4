@@ -1608,25 +1608,6 @@ void* hkStringMap_ctor(void* pThis)
 }
 }   // namespace f4m_1417efbf0
 
-// @f4 0x1417efc50
-// hkSubString::hkSubString   hksubstring.inl:11
-namespace f4m_1417efc60 {
-struct Range_1417efc60 {
-    const uint8_t* begin;
-    const uint8_t* end;
-};
-
-int hkString_strLen(const uint8_t* data);
-
-Range_1417efc60* hkSubString_ctor(Range_1417efc60* range, const uint8_t* data)
-{
-    range->begin = data;
-    int length = hkString_strLen(data);
-    range->end = data + length;
-    return range;
-}
-}   // namespace f4m_1417efc60
-
 // @f4 0x1417efd80
 // hkArray<hkDataObject,hkContainerHeapAllocator>::~hkArray<hkDataObject,hkContainerHeapAllocator>   hkarray.inl:533
 namespace f4m_1417efd90 {
@@ -2002,51 +1983,6 @@ void hkDataObject_op_assign(Handle_1417f0190* dest, Handle_1417f0190* source)
     dest->ptr = source->ptr;
 }
 }   // namespace f4m_1417f0190
-
-// @f4 0x1417f01f0
-// hkSubString::operator!=   hksubstring.h:67
-namespace f4m_1417f0200 {
-// src: PC_PDB_2019 0x1417f0200
-// hkSubString::operator!=
-
-class hkBool
-{
-public:
-    hkBool()
-        : m_bool(0)
-    {
-    }
-
-    hkBool(bool value)
-        : m_bool(value ? 1 : 0)
-    {
-    }
-
-    operator bool() const
-    {
-        return m_bool != 0;
-    }
-
-private:
-    char m_bool;    // 0x00
-};
-
-class hkSubString
-{
-public:
-    hkBool operator==(const char* rhs) const;
-    hkBool operator!=(const char* rhs) const;
-
-private:
-    const char* m_start;    // 0x00
-    const char* m_end;      // 0x08
-};
-
-hkBool hkSubString::operator!=(const char* rhs) const
-{
-    return !(*this == rhs);
-}
-}   // namespace f4m_1417f0200
 
 // @f4 0x1417f0220
 // hkDataObject::operator[]   hkdataobject.inl:149

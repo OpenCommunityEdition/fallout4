@@ -97,8 +97,6 @@
 "?TESForm_GetFormByNumericID@f4m_1412777a0@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?UpdateHelpMessages@HelpMessageManager@f4m_141276bf0@@QEAAXAEAV?$BSTOptional@VBSFixedString@@@2@@Z": "?UpdateHelpMessages@HelpMessageManager@@QEAAXAEAV?$BSTOptional@VBSFixedString@@@@@Z",
 "?lambda_94bd1de9_op_call@f4m_141277930@@YAIPEAD0@Z": "<lambda_94bd1de932f707d9daa8c4a03bd20401>::operator()",
-"?lambda_987a7f71@f4m_1412778f0@@YAHPEAUClosable221@1@@Z": "<lambda_987a7f71d5cf4f734550bc1179d16fde>::<helper_func_cdecl>",
-"?lambda_987a7f71_op_call@f4m_1412778c0@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_987a7f71d5cf4f734550bc1179d16fde>::operator()",
 "BGSMessage_GetConvertedDescription": "?GetConvertedDescription@BGSMessage@@QEBAIAEAVBSFixedString@@@Z",
 "HelpMessageManager_DeactivateHelpMessage": "?DeactivateHelpMessage@HelpMessageManager@@QEAAXPEBVBGSMessage@@@Z",
 "HelpMessageManager_DeactivateMessageIndex": "?DeactivateMessageIndex@HelpMessageManager@@IEAAXI@Z",

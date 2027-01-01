@@ -81,66 +81,6 @@ void NiBackToFrontAccumulator_CopyMembers(void)
 }
 }   // namespace f4m_141bda800
 
-// @f4 0x141bda800
-// NiBackToFrontAccumulator::LoadBinary   nibacktofrontaccumulator.cpp:168
-namespace f4m_141bda810 {
-void NiAccumulator_LoadBinary();
-
-void NiBackToFrontAccumulator_LoadBinary(void)
-{
-    NiAccumulator_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bda810
-
-// @f4 0x141bda810
-// NiBackToFrontAccumulator::LinkObject   nibacktofrontaccumulator.cpp:173
-namespace f4m_141bda820 {
-void NiAccumulator_LinkObject();
-
-void NiBackToFrontAccumulator_LinkObject(void)
-{
-    NiAccumulator_LinkObject();
-    return;
-}
-}   // namespace f4m_141bda820
-
-// @f4 0x141bda820
-// NiBackToFrontAccumulator::RegisterStreamables   nibacktofrontaccumulator.cpp:178
-namespace f4m_141bda830 {
-void NiAccumulator_RegisterStreamables();
-
-void NiBackToFrontAccumulator_RegisterStreamables(void)
-{
-    NiAccumulator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bda830
-
-// @f4 0x141bda830
-// NiBackToFrontAccumulator::SaveBinary   nibacktofrontaccumulator.cpp:183
-namespace f4m_141bda840 {
-void NiAccumulator_SaveBinary();
-
-void NiBackToFrontAccumulator_SaveBinary(void)
-{
-    NiAccumulator_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bda840
-
-// @f4 0x141bda840
-// NiBackToFrontAccumulator::IsEqual   nibacktofrontaccumulator.cpp:188
-namespace f4m_141bda850 {
-unsigned char NiAccumulator_IsEqual();
-
-bool NiBackToFrontAccumulator_IsEqual()
-{
-    unsigned char result = NiAccumulator_IsEqual();
-    return result != 0;
-}
-}   // namespace f4m_141bda850
-
 // @f4 0x141bda860
 // NiBackToFrontAccumulator::CreateObject   nibacktofrontaccumulator.cpp:165
 namespace f4m_141bda870 {
@@ -301,16 +241,6 @@ void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& 
     }
 }
 }   // namespace f4m_141bdaa60
-
-// @f4 0x141bdab00
-// NiBackToFrontAccumulator::FinishAccumulating   nibacktofrontaccumulator.cpp:55
-namespace f4m_141bdab10 {
-class NiAlphaAccumulator;
-
-void NiBackToFrontAccumulator_FinishAccumulating(NiAlphaAccumulator*)
-{
-}
-}   // namespace f4m_141bdab10
 
 // @f4 0x141bdad00
 // NiTPointerList<BSGeometry *>::~NiTPointerList<BSGeometry *>

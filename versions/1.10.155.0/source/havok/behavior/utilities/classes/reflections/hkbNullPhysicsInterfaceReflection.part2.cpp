@@ -60,29 +60,6 @@ void* getVtablehkbNullPhysicsInterface_f()
 }
 }   // namespace f4m_141dee7c0
 
-// @f4 0x141dee7c0
-// hkbNullPhysicsInterface::hkbNullPhysicsInterface   hkbnullphysicsinterface.h:98
-namespace f4m_141dee7d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-extern unsigned char DAT_142e6e7f8[];
-extern unsigned char DAT_142e6e8f0[];
-
-Object* hkbNullPhysicsInterface_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e6e7f8;
-    apArg1->m10 = DAT_142e6e8f0;
-    return apArg1;
-}
-}   // namespace f4m_141dee7d0
-
 // @f4 0x141dee7e0
 // hkbNullPhysicsInterface::~hkbNullPhysicsInterface
 namespace f4m_141dee7f0 {

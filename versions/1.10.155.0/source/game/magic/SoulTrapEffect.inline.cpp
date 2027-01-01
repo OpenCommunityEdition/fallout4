@@ -1,0 +1,9 @@
+// The inline functions and templates of headers that the original's compiler wrote out for SoulTrapEffect.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) SoulTrapEffect;
+
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/magic/soultrapeffect.h"
+

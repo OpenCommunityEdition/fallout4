@@ -24,7 +24,6 @@
 "?DAT_146573148@f4m_142b0e690@@3P6AXXZEA": "?hclSimulateOperatorTypeInfo@@3VhkTypeInfo@@B+0x18",
 "?DAT_146573150@f4m_142b0e690@@3PEAXEA": "?hclSimulateOperatorTypeInfo@@3VhkTypeInfo@@B+0x20",
 "?DAT_146573158@f4m_142b0e690@@3_KA": "?hclSimulateOperatorTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?DeletehclSimulateOperator@f4m_141e01450@@YAPEAXPEAXI@Z": "??_EhclSimulateOperator@@UEAAPEAXI@Z",
 "?cleanupLoadedObjecthclSimulateOperator_f@f4m_141e012f0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthclSimulateOperator",
 "?cleanupLoadedObjecthclSimulateOperator_f@f4m_142b0e690@@YAXXZ": "cleanupLoadedObjecthclSimulateOperator",
 "?finishLoadedObjecthclSimulateOperator@f4m_142b0e690@@YAXXZ": "finishLoadedObjecthclSimulateOperator",
@@ -33,17 +32,11 @@
 "?hclSimulateOperatorClass_Members@f4m_142b0e620@@3PAEA": "hclSimulateOperatorClass_Members",
 "?hclSimulateOperatorClass_f@f4m_142b0e620@@3PAEA": "?hclSimulateOperatorClass@@3VhkClass@@B",
 "?hclSimulateOperatorTypeInfo_f@f4m_142b0e690@@3PEBXEB": "?hclSimulateOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hclSimulateOperator_dtor@f4m_141e01450@@YAXPEAX@Z": "??1hclSimulateOperator@@UEAA@XZ",
 "?hkClass_ctor@f4m_142b0e620@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141e01370@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e01450@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkStringPtr_ctor@NameString_141e01330@f4m_141e01330@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkStringPtr_dtor@f4m_141e01370@@YAXPEAUhkStringPtr@1@@Z": "??1hkStringPtr@@QEAA@XZ",
 "?init_hclSimulateOperatorClass@f4m_142b0e620@@YAXXZ": "`dynamic initializer for 'hclSimulateOperatorClass''",
 "?init_hclSimulateOperatorTypeInfo@f4m_142b0e690@@YAXXZ": "`dynamic initializer for 'hclSimulateOperatorTypeInfo''"
-},
-"4": {
-"?hclSimulateOperator_op_delete@f4m_141e01400@@YAXPEAX_K@Z": "??3hclSimulateOperator@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e01400@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e01400@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

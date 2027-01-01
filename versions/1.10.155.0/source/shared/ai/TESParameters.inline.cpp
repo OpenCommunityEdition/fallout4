@@ -4,6 +4,9 @@
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 #endif
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #ifdef BETAVERSION
 #include "bsscript/bsscriptboundscript.h"
 #endif

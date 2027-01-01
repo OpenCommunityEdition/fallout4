@@ -5,42 +5,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c78370
-// NiPSysRotationModifier::IsEqual   nipsysrotationmodifier.cpp:239
-namespace f4m_141c78380 {
-// NiPSysRotationModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the rotation speeds, angles, flags and axis are the same.
-
-struct NiPSysRotationModifier
-{
-	char pad00[0x30];
-	float field30;  // +0x30
-	float field34;  // +0x34
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
-	bool field4C;  // +0x4C
-	bool field4D;  // +0x4D
-};
-
-bool NiPSysModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotationModifier* other);
-
-bool NiPSysRotationModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotationModifier* other)
-{
-	return NiPSysModifier_IsEqual(self, other) && other->field30 == self->field30
-		&& other->field34 == self->field34
-		&& other->field4D == self->field4D
-		&& other->field38 == self->field38
-		&& other->field3C == self->field3C
-		&& other->field4C == self->field4C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48;
-}
-}   // namespace f4m_141c78380
-
 // @f4 0x141c785a0
 // NiPSysRotationModifier::Update   nipsysrotationmodifier.cpp:53
 namespace f4m_141c785b0 {

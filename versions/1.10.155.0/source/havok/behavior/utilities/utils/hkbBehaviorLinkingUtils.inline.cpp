@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbBehaviorGraphStringData;
 class __declspec(dllexport) hkbBehaviorGraphData;
+class __declspec(dllexport) hkbVariableValueSet;
 class __declspec(dllexport) hkbSequence;
 class __declspec(dllexport) hkbBehaviorGraph;
 
@@ -10,6 +11,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefvariant.h"
@@ -18,11 +20,13 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphstringdata.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/event/hkbeventinfo.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/behavior/utilities/utils/hkbbehaviorlinkingutils.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -33,6 +37,8 @@ class __declspec(dllexport) hkbBehaviorGraph;
 
 template unsigned __int64 hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator>::StoreCast<hkbBehaviorGraph *>(hkbBehaviorGraph *);
+template int hkbVariableValueSet::addQuad<hkVector4f>(hkVector4f const &);
+template int hkbVariableValueSet::addWord<int>(int);
 template void hkArrayUtil::construct<hkbAnimationBindingWithTriggers *>(hkbAnimationBindingWithTriggers **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkbBehaviorLinkingUtils::BundleBindingInfo>(hkbBehaviorLinkingUtils::BundleBindingInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkRefPtr<hkbAssetBundle>>(hkRefPtr<hkbAssetBundle> *, int, hkTrait::TraitBool<0>);
@@ -63,10 +69,12 @@ template hkArray<hkbBehaviorLinkingUtils::BundleBindingInfo, hkContainerHeapAllo
 template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkbBehaviorGraph *>::~hkArrayBase();
 template hkArrayBase<hkbBehaviorLinkingUtils::BundleBindingInfo>::~hkArrayBase();
+template hkLocalArray<hkbBehaviorLinkingUtils::BundleBindingInfo>::~hkLocalArray();
 template hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template void hkRefPtr<hkbAssetBundle>::operator=(hkbAssetBundle *);
 template hkBool hkEnum<hkbVariableInfo::VariableType, signed char>::operator==(hkbVariableInfo::VariableType) const;
 template hkbBehaviorGraph *& hkArrayBase<hkbBehaviorGraph *>::operator[](int);
+template hkbCharacter *const & hkArrayBase<hkbCharacter *>::operator[](int) const;
 template hkbVariableBounds const & hkArrayBase<hkbVariableBounds>::operator[](int) const;
 template hkRefPtr<hkbAssetBundle> & hkArrayBase<hkRefPtr<hkbAssetBundle>>::operator[](int);
 template hkBool const & hkArrayBase<hkBool>::operator[](int) const;

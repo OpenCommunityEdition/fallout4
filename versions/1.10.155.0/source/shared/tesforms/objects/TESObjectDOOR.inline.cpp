@@ -4,8 +4,10 @@ struct __declspec(dllexport) AutoLoadDoorRolloverData;
 struct __declspec(dllexport) AutoLoadDoorRolloverEvent;
 namespace DoorLockpick { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) IFadeDoneCallback;
+class __declspec(dllexport) DoorLock;
 class __declspec(dllexport) DoorTeleportData;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActorValue;
@@ -18,18 +20,28 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/processlists.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/uimessagedata.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/objects/doorlock.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<AutoLoadDoorRolloverEvent> *const &>(unsigned int, unsigned int, BSTEventSink<AutoLoadDoorRolloverEvent> *const &);
 template void BSTArray<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ClearQuickContainerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ClearQuickContainerEvent> *const &);

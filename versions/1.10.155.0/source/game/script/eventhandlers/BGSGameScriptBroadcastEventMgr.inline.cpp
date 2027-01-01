@@ -4,6 +4,8 @@ namespace BSScript { class __declspec(dllexport) AutoMultiDispatchCallback; }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptstack.h"
 #include "bssystem/bstsmartpointer.h"

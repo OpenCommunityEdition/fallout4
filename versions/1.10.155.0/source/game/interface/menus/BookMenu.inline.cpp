@@ -6,7 +6,10 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/bsscaleformexternaltexture.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "game/interface/interface3drenderer.h"
 #include "shared/tesforms/objects/tesobjectbook.h"

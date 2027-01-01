@@ -441,62 +441,6 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 }
 }   // namespace f4m_140148490
 
-// @f4 0x1401487e0
-// TESActorBaseData::QCopiedTemplate   tesactorbasedata.cpp:236
-namespace f4m_1401487f0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAt16ByF(const uint16_t* fields) {
-    return static_cast<uint32_t>(fields[11]) >> 0xf;
-}
-}   // namespace f4m_1401487f0
-
-// @f4 0x1401487f0
-// TESActorBaseData::SetCopiedTemplate   tesactorbasedata.cpp:242
-namespace f4m_140148800 {
-struct FlaggedRecord
-{
-    const void* dispatch;
-    void* owner;
-    uint32_t identifier;
-    uint16_t state;
-    uint16_t flags;
-};
-
-void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool enabled)
-{
-    const uint16_t enabledMask = 0x8000;
-    if (enabled)
-        record->flags |= enabledMask;
-    else
-        record->flags &= static_cast<uint16_t>(~enabledMask);
-}
-}   // namespace f4m_140148800
-
-// @f4 0x140148810
-// TESActorBaseData::SetTemplateUseFlag   tesactorbasedata.cpp:251
-namespace f4m_140148820 {
-// Reasoned: sets or clears one of the 16 flags (0x16); a negative index is ignored.
-struct FUN_140148820_Object
-{
-    void TESActorBaseData_SetTemplateUseFlag(int32_t index, bool set);
-
-    uint8_t  unk00[0x16];
-    uint16_t flags; // 0x16
-};
-
-void FUN_140148820_Object::TESActorBaseData_SetTemplateUseFlag(int32_t index, bool set)
-{
-    if (index >= 0)
-    {
-        uint16_t mask = (uint16_t)(1 << index);
-        if (set)
-            flags |= mask;
-        else
-            flags &= ~mask;
-    }
-}
-}   // namespace f4m_140148820
-
 // @f4 0x140148840
 // TESActorBaseData::GetTemplateUseFlag   tesactorbasedata.cpp:267
 namespace f4m_140148850 {
@@ -516,24 +460,6 @@ bool FUN_140148850_Object::TESActorBaseData_GetTemplateUseFlag(int32_t index) co
     return true;
 }
 }   // namespace f4m_140148850
-
-// @f4 0x140148870
-// TESActorBaseData::QBaseTemplateForm   tesactorbasedata.cpp:280
-namespace f4m_140148880 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* TESActorBaseData_QBaseTemplateForm(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_140148880
 
 // @f4 0x140148880
 // TESActorBaseData::GetTemplateForm   tesactorbasedata.cpp:286
@@ -566,24 +492,6 @@ void* TESActorBaseData_GetTemplateForm(Self_140148890* self, int a2)
     return p;
 }
 }   // namespace f4m_140148890
-
-// @f4 0x1401488d0
-// TESActorBaseData::SetBaseTemplateForm   tesactorbasedata.cpp:302
-namespace f4m_1401488e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void TESActorBaseData_SetBaseTemplateForm(UnkObject* self, void* value) {
-    self->unk30 = value;
-}
-}   // namespace f4m_1401488e0
 
 // @f4 0x1401488e0
 // TESActorBaseData::SetTemplateForm   tesactorbasedata.cpp:308
@@ -1605,15 +1513,6 @@ uint8_t ObjectByteTable::TESActorBaseData_GetFactionRank( TargetObject* target, 
 }
 }   // namespace f4m_140149a80
 
-// @f4 0x140149c70
-// TESActorBaseData::SetVoiceType   tesactorbasedata.cpp:2952
-namespace f4m_140149c80 {
-void TESActorBaseData_SetVoiceType(unsigned char* object, uint64_t value)
-{
-    *reinterpret_cast<uint64_t*>(object + 0x28) = value;
-}
-}   // namespace f4m_140149c80
-
 // @f4 0x140149c80
 // TESActorBaseData::AddFormChange   tesactorbasedata.cpp:2800
 namespace f4m_140149c90 {
@@ -1686,41 +1585,6 @@ void TESActorBaseData_RemoveFormChange(FUN_140149cb0_Inner* part)
     }
 }
 }   // namespace f4m_140149cb0
-
-// @f4 0x140149cc0
-// TESActorBaseData::AddChangeFlags   tesactorbasedata.cpp:2822
-namespace f4m_140149cd0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140149cd0 {
-    uint8_t unknown0[0x1c];
-    int value;
-};
-
-// Merges the incoming flags into the object's field.
-void TESActorBaseData_AddChangeFlags(Owner_140149cd0* p, int value)
-{
-    p->value |= value;
-}
-}   // namespace f4m_140149cd0
-
-// @f4 0x140149cd0
-// TESActorBaseData::RemoveChangeFlags   tesactorbasedata.cpp:2827
-namespace f4m_140149ce0 {
-// The object this accessor works on; the flags it clears live in the 32-bit word at 0x1c.
-struct Rec140149ce0 {
-    uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
-    uint64_t unk10;   // 0x10
-    uint32_t unk18;   // 0x18
-    uint32_t unk1C;   // 0x1c
-};
-
-// Clears the given flag bits.
-void TESActorBaseData_RemoveChangeFlags(Rec140149ce0* self, uint32_t mask)
-{
-    self->unk1C &= ~mask;
-}
-}   // namespace f4m_140149ce0
 
 // @f4 0x140149ce0
 // TESActorBaseData::SaveGame   tesactorbasedata.cpp:2835

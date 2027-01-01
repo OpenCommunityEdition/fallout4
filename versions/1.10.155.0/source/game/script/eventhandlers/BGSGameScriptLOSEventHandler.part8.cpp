@@ -8,48 +8,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x14132fcf0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14132fd00 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14132fd00
-
-// @f4 0x14132fd40
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14132fd50 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14132fd50
-
 // @f4 0x14132fd90
 // GameScript::LOSEventHandler::LOSEventHandler   bgsgamescriptloseventhandler.cpp:605
 namespace f4m_14132fda0 {
@@ -1606,35 +1564,6 @@ uint32_t lambda_2dc86873_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_141332b30
 
-// @f4 0x141332c00
-// <lambda_5d1cd3e56e99ffa417856dbec08603aa>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141332c10 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_5d1cd3e5_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141332c10
-
 // @f4 0x141332c80
 // <lambda_8a37982f4ee82f2d30f0aea255e8f421>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141332c90 {
@@ -1648,67 +1577,6 @@ bool lambda_8a37982f_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_141332c90
-
-// @f4 0x141332f40
-// <lambda_00a70da8c8f95ad937099e79ca48634b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141332f50 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry141332f50 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager141332f50 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager141332f50* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry141332f50* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_00a70da8_op_call(void* context, Entry141332f50** item)
-{
-    EntryManager141332f50* manager = DAT_1438ccfd0;
-    Entry141332f50* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_141332f50
-
-// @f4 0x141332f90
-// <lambda_00a70da8c8f95ad937099e79ca48634b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141332fa0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_00a70da8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141332fa0
 
 // @f4 0x141333010
 // <lambda_eabdc631fd4151f6f009e767cf0febd3>::operator()   bsqueuedresourcecollection.h:251
@@ -2588,29 +2456,6 @@ void ThreadScrapFunction_5016f41b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace f4m_141334390
 
-// @f4 0x1413344f0
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusi   bstarray.inl:43
-namespace f4m_141334500 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_141334500
-
 // @f4 0x141334630
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >   bsscripterrorlogger.h:159
 namespace f4m_141334640 {
@@ -2907,86 +2752,6 @@ LOSEventData* Internal_LOSEventData_ctor(LOSEventData* self, ObjectRef* ref, voi
 }
 }   // namespace f4m_1413349e0
 
-// @f4 0x141334a30
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::~BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrus   bstarray.inl:155
-namespace f4m_141334a40 {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// An object kept alive by an intrusive reference count.
-struct RefCountedItem_141334a40 {
-    virtual ~RefCountedItem_141334a40();
-
-    long refCount;  // 08
-};
-
-// A BSTArray of reference-counted pointers.
-struct RefCountedItemArray_141334a40 {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArray_dtor(RefCountedItemArray_141334a40* array)
-{
-    RefCountedItem_141334a40** items = static_cast<RefCountedItem_141334a40**>(array->allocator.data);
-    if (items) {
-        uint32_t count = array->base.size;
-        if (count) {
-            for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem_141334a40* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
-                    delete item;
-                }
-                ++items;
-            }
-        }
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-}   // namespace f4m_141334a40
-
-// @f4 0x141334b20
-// BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)>::~BSTThreadScrapFunction<void __cdecl(BSTSmartPoin   bstscrapfunction.h:95
-namespace f4m_141334b30 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_141334b30
-
 // @f4 0x141334b90
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >::~CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >
 namespace f4m_141334ba0 {
@@ -3065,79 +2830,6 @@ void Internal_CachedErrorMessageImpl_dtor_6(void* object) {
 }
 }   // namespace f4m_141334c40
 
-// @f4 0x141334c60
-// std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::~_Func_class<void,BSTSmartPointer<   functional:516
-namespace f4m_141334c70 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace f4m_141334c70
-
-// @f4 0x141334cb0
-// std::function<void __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)>::~function<void __cdecl(BSTSmartPointer<BSScript::Object,BS   functional:637
-namespace f4m_141334cc0 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor();
-};
-
-void ObjectStub::std_function_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_141334cc0
-
 // @f4 0x141334d10
 // GameScript::Internal::LOSDirectEventData::~LOSDirectEventData
 namespace f4m_141334d20 {
@@ -3184,142 +2876,6 @@ void Internal_LOSEventData_dtor(uint64_t *argument1)
   return;
 }
 }   // namespace f4m_141334d50
-
-// @f4 0x141334dc0
-// BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_141334dd0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
-};
-
-RefCounted** BSTSmartPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_141334dd0
-
-// @f4 0x141334e00
-// BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_141334e10 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-void BSScript_Object_IncRef(char*);
-uint32_t BSScript_Object_DecRef(char*);
-void BSScript_Object_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_op_assign_2(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
-        if (arg1 != 0) {
-            BSScript_Object_IncRef(arg1);
-        }
-        *reinterpret_cast<char**>(arg0) = arg1;
-        if (value1 != 0) {
-            uint32_t result3 = BSScript_Object_DecRef(value1);
-            if (result3 == 0) {
-                BSScript_Object_dtor(value1);
-                int value5 = DAT_1438cce00;
-                if (value5 != 2) {
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                }
-                DAT_1438cc980.Deallocate(value1, false);
-            }
-        }
-    }
-    return arg0;
-}
-}   // namespace f4m_141334e10
-
-// @f4 0x141334f20
-// std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::operator()   functional:516
-namespace f4m_141334f30 {
-namespace std
-{
-    // The standard bad-function-call handler.  src: CRT
-    __declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
-}
-
-// The stored callback object.  src: reasoned name
-struct Callback
-{
-    virtual void Slot00();  // 0x00
-    virtual void Slot08();  // 0x08
-    virtual void Invoke(int a2, unsigned char& a3, void*& a4, void*& a5);  // 0x10
-};
-
-// The owner.  src: reasoned name
-struct Self
-{
-    char pad000[0x18];
-    Callback* m_p18;  // 0x18
-};
-
-// Invokes the stored callback with the forwarded arguments.
-// src: reasoned name
-void std_Func_class_op_call(Self* self, int a2, unsigned char a3, void* a4, void* a5)
-{
-    if (self->m_p18 == NULL)
-        std::_Xbad_function_call();
-
-    self->m_p18->Invoke(a2, a3, a4, a5);
-}
-}   // namespace f4m_141334f30
-
-// @f4 0x141334f60
-// BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_141334f70 {
-struct ObjectPool;
-
-struct RefCounted
-{
-    void** vtable;
-    long count;
-};
-
-struct Holder
-{
-    uint64_t value;
-};
-extern int32_t DAT_1438cce00;
-extern ObjectPool DAT_1438cc980;
-void MemoryManager_UpdateInitState(ObjectPool*,int32_t*);
-void MemoryManager_Deallocate(ObjectPool*,void*,uint32_t);
-
-Holder* BSTSmartPointer_scalar_deleting_destructor(Holder* holder, int flags)
-{
-    RefCounted* object = (RefCounted*)holder->value;
-    if (object != nullptr)
-    {
-        if (_InterlockedDecrement(&object->count) == 0)
-            ((void (*)(RefCounted*, int))object->vtable[0])(object, 1);
-    }
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState((ObjectPool*)&DAT_1438cc980, (int32_t*)&DAT_1438cce00);
-        MemoryManager_Deallocate((ObjectPool*)&DAT_1438cc980, holder, false);
-    }
-
-    return holder;
-}
-}   // namespace f4m_141334f70
 
 // @f4 0x141334fd0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >::`scalar deleting destructor'
@@ -3535,43 +3091,6 @@ CachedErrorMessageImpl141335210* CachedErrorMessageImpl141335210::ScalarDeleting
 }
 }   // namespace f4m_141335210
 
-// @f4 0x141335270
-// std::_Func_base<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::`scalar deleting destructor'
-namespace f4m_141335280 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const DAT_142d90738[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
-// Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
-struct EventSink141335280 {
-    const void* const* vftable;
-
-    EventSink141335280* std_Func_base_scalar_deleting_destructor(uint32_t flags);
-};
-
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink141335280* EventSink141335280::std_Func_base_scalar_deleting_destructor(uint32_t flags)
-{
-    vftable = DAT_142d90738;
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_141335280
-
 // @f4 0x1413352c0
 // std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
 namespace f4m_1413352d0 {
@@ -3786,54 +3305,6 @@ void* GameScript_LOSEventHandler_scalar_deleting_destructor(Object* apArg1, int 
 }
 }   // namespace f4m_1413354a0
 
-// @f4 0x141335550
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141335560 {
-struct Counted {
-    uint64_t field_00;
-    uint32_t refCount;
-};
-
-struct CountedArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_Add(CountedArray* array, Counted** value) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
-        if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
-            }
-        }
-    }
-    return index;
-}
-}   // namespace f4m_141335560
-
-// @f4 0x1413355c0
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1413355d0 {
-struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>
-
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCountArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCountArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace f4m_1413355d0
-
 // @f4 0x141335610
 // GameScript::Internal::LOSDirectEventData::ChangeNodes   bgsgamescriptloseventhandler.cpp:225
 namespace f4m_141335620 {
@@ -3858,42 +3329,6 @@ void Internal_LOSDirectEventData_ChangeNodes(Self* self, void* pFirst, void* pSe
 }
 }   // namespace f4m_141335620
 
-// @f4 0x141335640
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141335650 {
-struct RefCountedObject {
-    virtual void DeleteThis(uint32_t flags);
-    uint32_t refCount;
-};
-
-struct RefCountedArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArray_Clear(RefCountedArray* array, bool freeMemory)
-{
-    if (array->allocator.data) {
-        uint32_t count = array->base.size;
-        if (count != 0) {
-            size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
-            do {
-                RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
-                    object->DeleteThis(1);
-                }
-                ++entry;
-            } while (--remaining != 0);
-        }
-        if (freeMemory) {
-            array->allocator.Deallocate();
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace f4m_141335650
-
 // @f4 0x1413356c0
 // BSScript::TypeTraits<TESObjectREFR *>::CreateVarFromValue   bsscripttypetraitsobject.inl:349
 namespace f4m_1413356d0 {
@@ -3905,41 +3340,6 @@ void* BSScript_TypeTraits_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_1413356d0
-
-// @f4 0x1413356e0
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1413356f0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 08
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            delete this;
-        }
-    }
-};
-
-struct RefObjectPtrArray_1413356f0
-{
-    NiRefObject** data;  // 00
-};
-
-void BSTArray_DestructItems(RefObjectPtrArray_1413356f0* a_array, uint32_t a_start, uint32_t a_count)
-{
-    NiRefObject** iter = a_array->data + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
-        NiRefObject* object = iter[i];
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-}
-}   // namespace f4m_1413356f0
 
 // @f4 0x141335730
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_072ca50fef522dae621eda4732773008> >::GetErrorMsg   bsscripterrorlogger.h:164
@@ -4360,232 +3760,6 @@ unsigned char Internal_LOSEventData_Matches_2(Object* apThis, Arg1* apArg1, unsi
 }
 }   // namespace f4m_141335bb0
 
-// @f4 0x141335bc0
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141335bd0 {
-struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>
-
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCountArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace f4m_141335bd0
-
-// @f4 0x141335c70
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_141335c80 {
-struct RefCounted {
-    virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
-};
-
-struct RefArray {
-    RefCounted** data;
-    uint32_t capacity;
-    uint32_t pad_0c;
-    BSTArrayBase base;
-};
-
-static inline void Release(RefCounted* object)
-{
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
-        object->Destroy(1);
-}
-
-// Removes a run of reference-counted elements from an array, releasing them.
-void BSTArray_Remove(RefArray* array, uint32_t index, uint32_t count)
-{
-    if (count == array->base.size) {
-        RefCounted** item = array->data;
-        if (item) {
-            if (array->base.size != 0) {
-                for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
-                    Release(*item);
-            }
-            array->base.size = 0;
-        }
-    } else {
-        RefCounted** item = array->data + index;
-        if (count != 0) {
-            for (uint64_t remaining = count; remaining != 0; ++item, --remaining)
-                Release(*item);
-        }
-        array->base.MoveItems(array->data, index, index + count, array->base.size - index - count, 8);
-        array->base.size -= count;
-    }
-}
-}   // namespace f4m_141335c80
-
-// @f4 0x141335d60
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_141335d70 {
-namespace GameScript {
-namespace Internal {
-class LOSEventData;
-}
-}
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T, class RefCount>
-class BSTSmartPointer
-{
-public:
-    T* object;
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    ~BSTArrayIterator() {}
-
-    T* ptr;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    void Remove(uint32_t index, uint32_t count);
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x141335d70
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
-{
-    uint32_t index = IndexOf(it);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
-}
-
-template BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> >);
-}   // namespace f4m_141335d70
-
-// @f4 0x141335dd0
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1121
-namespace f4m_141335de0 {
-// addr: 0x140fdee10
-// src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
-
-struct Item_140fdee10
-{
-    uint64_t ptr;
-};
-
-class Iterator_140fdee10
-{
-public:
-    Iterator_140fdee10() : pItem(0) {}
-    Iterator_140fdee10(Item_140fdee10* apItem) : pItem(apItem) {}
-    Iterator_140fdee10(const Iterator_140fdee10& arOther) : pItem(arOther.pItem) {}
-
-    Item_140fdee10* pItem;
-};
-
-class Array_140fdee10
-{
-public:
-    bool empty() const { return uiSize == 0; }
-
-    unsigned int IndexOf(Iterator_140fdee10 aWhere)
-    {
-        return static_cast<unsigned int>(aWhere.pItem - pData);
-    }
-
-    Iterator_140fdee10 At(unsigned int auiIndex)
-    {
-        if (empty())
-            return Iterator_140fdee10();
-        return Iterator_140fdee10(pData + auiIndex);
-    }
-
-    void BSTArray_RemoveFast(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator_140fdee10 BSTArray_RemoveFast_2(Iterator_140fdee10 aWhere);
-
-    Item_140fdee10* pData;   // 00
-    uint32_t uiCapacity;     // 08
-    uint32_t uiPad;          // 0c
-    uint32_t uiSize;         // 10
-};
-
-Iterator_140fdee10 Array_140fdee10::BSTArray_RemoveFast_2(Iterator_140fdee10 aWhere)
-{
-    unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_RemoveFast(uiIndex, 1);
-    return At(uiIndex);
-}
-}   // namespace f4m_141335de0
-
-// @f4 0x141335e40
-// BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_141335e50 {
-struct _141335e50_Ref {
-    void* vtbl;
-    volatile long refCount;
-    void Delete(int d) {
-        typedef void (__fastcall *Fn)(void*, int);
-        (*(Fn**)this)[0](this, d);
-    }
-};
-
-struct _141335e50_Ptr {
-    _141335e50_Ref* p;
-    ~_141335e50_Ptr() {
-        _141335e50_Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
-            r->Delete(1);
-        }
-    }
-};
-
-struct _141335e50_Arr {
-    _141335e50_Ptr* data;
-    uint32_t pad08;
-    uint32_t cap;
-    uint32_t size;
-
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
-};
-
-void __fastcall _141335e50_Arr::RemoveRange(uint32_t idx, uint32_t count) {
-    uint32_t tail = size - idx - count;
-    uint32_t moveCnt = count;
-    if (tail < count) {
-        moveCnt = tail;
-    }
-    _141335e50_Ptr* p = &data[idx];
-    if (count) {
-        uint64_t i = count;
-        do {
-            p->~_141335e50_Ptr();
-            ++p;
-            --i;
-        } while (i);
-    }
-    ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
-    size -= count;
-}
-}   // namespace f4m_141335e50
-
 // @f4 0x141335f20
 // std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_141335f30 {
@@ -4886,24 +4060,6 @@ void* std_Func_impl_Get_2(UnkObject* self) {
 }
 }   // namespace f4m_141336180
 
-// @f4 0x141336180
-// std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Local   functional:516
-namespace f4m_141336190 {
-class NiPointer {
-public:
-    bool std_Func_class_Local();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* pointer;
-};
-
-bool NiPointer::std_Func_class_Local()
-{
-    return pointer == this;
-}
-}   // namespace f4m_141336190
-
 // @f4 0x141336190
 // std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_1413361a0 {
@@ -5035,40 +4191,6 @@ void* std_Func_impl_Target_type_2()
     return DAT_14380f230;
 }
 }   // namespace f4m_1413362d0
-
-// @f4 0x1413362d0
-// std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Tidy   functional:516
-namespace f4m_1413362e0 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace f4m_1413362e0
 
 // @f4 0x141336300
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_5016f41b4f1d50c8770fe9bb9903028b>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,   bstscrapstlallocator.h:105
@@ -5205,30 +4327,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ad3980
 
-// @f4 0x142ad3980
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ad3990 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ad3990
-
-// @f4 0x142ad3990
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ad39a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ad39a0
-
 // @f4 0x142ad39a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142ad39b0 {
@@ -5237,18 +4335,6 @@ void atexit_f(void *object);
 
 void init_MaxKeyValue_3() { atexit_f(&destroy_MaxKeyValue_3); }
 }   // namespace f4m_142ad39b0
-
-// @f4 0x142ad39f0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad3a00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad3a00
 
 // @f4 0x142ad3a00
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -5299,39 +4385,6 @@ void Movement_Constants_init_fSmallAngleSpeedS()
 }
 }   // namespace f4m_142ad3a70
 
-// @f4 0x142ad3a80
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad3a90 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_3(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad3a90
-
-// @f4 0x142ad3ab0
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad3ac0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_3(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_3(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad3ac0
-
 // @f4 0x142ad3ae0
 // `anonymous namespace'::`dynamic initializer for 'sOnGainLOSEvent''   bgsgamescriptloseventhandler.cpp:19
 namespace f4m_142ad3af0 {
@@ -5365,56 +4418,6 @@ void init_sOnLostLOSEvent()
     atexit_f(destroy_sOnLostLOSEvent);
 }
 }   // namespace f4m_142ad3b20
-
-// @f4 0x142ad3b40
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad3b50 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-
-void BSFixedString_ctor_3(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_3(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad3b50
-
-// @f4 0x142ad3b70
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad3b80 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-
-void BSFixedString_ctor_3(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_3(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad3b80
-
-// @f4 0x142ad3ba0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad3bb0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_3(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_3(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad3bb0
 
 // @f4 0x142ad3bd0
 // ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
@@ -5501,26 +4504,6 @@ void destroy_HandleEntries()
 }
 }   // namespace f4m_142bf7660
 
-// @f4 0x142bf76b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bf76c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bf76c0
-
-// @f4 0x142bf76c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf76d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf76d0
-
 // @f4 0x142bf76d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142bf76e0 {
@@ -5530,29 +4513,6 @@ void destroy_MaxKeyValue_4()
 {
 }
 }   // namespace f4m_142bf76e0
-
-// @f4 0x142bf76e0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf76f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bf76f0
-
-// @f4 0x142bf76f0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf7700 {
-void BSFixedString_dtor(void* object);
-extern char sEmptyStateNameC_f;
-
-void BSScript_Constants_destroy_sEmptyStateNameC()
-{
-    BSFixedString_dtor(&sEmptyStateNameC_f);
-}
-}   // namespace f4m_142bf7700
 
 // @f4 0x142bf7700
 // `anonymous namespace'::`dynamic atexit destructor for 'sOnGainLOSEvent''
@@ -5581,46 +4541,6 @@ void DestroyOnLostLOSString()
     BSFixedString_dtor(&sOnLostLOSEvent_f);
 }
 }   // namespace f4m_142bf7720
-
-// @f4 0x142bf7720
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf7730 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "self" is the initial value of the static released by BSScript_Constants_destroy_sSelfVarNameC.
-void BSScript_Constants_destroy_sSelfVarNameC()
-{
-    BSFixedString_dtor(&sSelfVarNameC_f);
-}
-}   // namespace f4m_142bf7730
-
-// @f4 0x142bf7730
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf7740 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "::State" is the initial value of the static released by BSScript_Constants_destroy_sStateVarNameC.
-void BSScript_Constants_destroy_sStateVarNameC()
-{
-    BSFixedString_dtor(&sStateVarNameC_f);
-}
-}   // namespace f4m_142bf7740
-
-// @f4 0x142bf7740
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf7750 {
-void BSFixedString_dtor(void* object);
-extern char sUngroupedPropertyGroupNameC_f;
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f);
-}
-}   // namespace f4m_142bf7750
 
 // @f4 0x142bf7750
 // ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''

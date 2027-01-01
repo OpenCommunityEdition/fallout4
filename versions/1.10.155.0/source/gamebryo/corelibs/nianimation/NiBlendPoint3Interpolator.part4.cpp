@@ -39,51 +39,6 @@ void NiBlendPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141c32400
 
-// @f4 0x141c324a0
-// NiBlendPoint3Interpolator::LinkObject   niblendpoint3interpolator.cpp:171
-namespace f4m_141c324b0 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendPoint3Interpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c324b0
-
-// @f4 0x141c324b0
-// NiBlendPoint3Interpolator::RegisterStreamables   niblendpoint3interpolator.cpp:176
-namespace f4m_141c324c0 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendPoint3Interpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c324c0
-
-// @f4 0x141c324c0
-// NiBlendPoint3Interpolator::SaveBinary   niblendpoint3interpolator.cpp:181
-namespace f4m_141c324d0 {
-extern "C" {
-    void NiBlendInterpolator_SaveBinary(void* param1, void* param2);
-    void NiPoint3_SaveBinary(void* param1, void* param2);
-}
-
-void NiBlendPoint3Interpolator_SaveBinary(void* param_rcx, void* param_rdx) {
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
-
-    NiBlendInterpolator_SaveBinary(rbx, rdi);
-
-    void* arg_rcx = (uint8_t*)rbx + 0x48;
-    void* arg_rdx = rdi;
-
-    NiPoint3_SaveBinary(arg_rcx, arg_rdx);
-}
-}   // namespace f4m_141c324d0
-
 // @f4 0x141c32630
 // NiBlendPoint3Interpolator::NiBlendPoint3Interpolator   niblendpoint3interpolator.cpp:28
 namespace f4m_141c32640 {
@@ -120,54 +75,6 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator() throw()
 {
 }
 }   // namespace f4m_141c32640
-
-// @f4 0x141c32690
-// NiBlendPoint3Interpolator::Update   niblendpoint3interpolator.cpp:117
-namespace f4m_141c326a0 {
-class NiObjectNET;
-struct NiPoint3;
-
-// src: RTTI (.?AVNiBlendPoint3Interpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendPoint3InterpolatorUpdateView {
-    void* vtable;
-    void* unk08;
-    float lastTime;          // 10
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t interpCount;     // 1A
-};
-
-bool NiBlendPoint3Interpolator_StoreSingleValue(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendPoint3InterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendPoint3Interpolator_BlendValues(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // BlendValues
-
-// src: modding community (NiInterpolator::Update, slot 42, overridden by NiBlendPoint3Interpolator) and RTTI. One interpolator
-// stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value)
-{
-    bool result = false;
-    if (interpolator->interpCount == 1) {
-        result = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
-        NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendPoint3Interpolator_BlendValues(interpolator, time, target, value);
-    }
-    interpolator->lastTime = time;
-    return result;
-}
-}   // namespace f4m_141c326a0
-
-// @f4 0x141c32710
-// NiBlendPoint3Interpolator::IsPoint3ValueSupported   niblendpoint3interpolator.cpp:37
-namespace f4m_141c32720 {
-class NiBlendPoint3Interpolator;
-
-bool NiBlendPoint3Interpolator_IsPoint3ValueSupported(const NiBlendPoint3Interpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c32720
 
 // @f4 0x141c32720
 // NiBlendPoint3Interpolator::NiBlendPoint3Interpolator   niblendpoint3interpolator.cpp:33
@@ -281,19 +188,6 @@ void Object_141c32790::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(Inner
     a_object->Unk31();
 }
 }   // namespace f4m_141c32790
-
-// @f4 0x141c32a70
-// CreateNS_NiBlendPoint3Interpolator::Create   niblendpoint3interpolator.cpp:157
-namespace f4m_141c32a80 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendPoint3Interpolator_CreateObject();
-
-void CreateNS_NiBlendPoint3Interpolator_Create(void)
-{
-    NiBlendPoint3Interpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c32a80
 
 // @f4 0x141c32a90
 // NiBlendPoint3Interpolator::`scalar deleting destructor'

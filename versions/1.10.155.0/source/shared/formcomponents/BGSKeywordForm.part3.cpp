@@ -10,47 +10,6 @@
 #include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x140140ed0
-// IKeywordFormBase::~IKeywordFormBase   bgskeywordform.cpp:519
-namespace f4m_140140ee0 {
-// Object whose vtable is installed here (src: RTTI IKeywordFormBase).
-struct IKeywordFormBase {
-    const void* const* vtable;
-};
-
-// vtable of IKeywordFormBase (src: RTTI .?AVIKeywordFormBase@@)
-extern const void* const DAT_142c58250[];
-
-// src: RTTI (constructor of IKeywordFormBase with nothing to do but install its vtable)
-void ConstructIKeywordFormBase(IKeywordFormBase* object)
-{
-    object->vtable = DAT_142c58250;
-}
-}   // namespace f4m_140140ee0
-
-// @f4 0x140140ef0
-// BGSKeywordForm::BGSKeywordForm   bgskeywordform.cpp:46
-namespace f4m_140140f00 {
-struct Object
-{
-	void** pVtable;
-	void** pVtable8;
-	unsigned __int64 u10;
-	unsigned int u18;
-};
-extern void* DAT_142c58278[];
-extern void* DAT_142c582c0[];
-
-Object* BGSKeywordForm_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c58278;
-	apThis->pVtable8 = DAT_142c582c0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_140140f00
-
 // @f4 0x140140f20
 // BGSKeywordForm::~BGSKeywordForm   bgskeywordform.cpp:51
 namespace f4m_140140f30 {
@@ -88,38 +47,6 @@ void BGSKeywordForm_dtor(Object* apThis)
 	apThis->pVtable = DAT_142c4bf38;
 }
 }   // namespace f4m_140140f30
-
-// @f4 0x140140fa0
-// BGSKeywordForm::InitializeDataComponent   bgskeywordform.cpp:59
-namespace f4m_140140fb0 {
-// Does nothing (an empty override or callback).
-void BGSKeywordForm_InitializeDataComponent()
-{
-}
-}   // namespace f4m_140140fb0
-
-// @f4 0x140140fb0
-// BGSKeywordForm::ClearDataComponent   bgskeywordform.cpp:64
-namespace f4m_140140fc0 {
-class BGSKeyword;
-
-// src: PC_PDB_2019 0x140140fc0
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    virtual void ClearDataComponent() override;
-    void ClearAllKeywords();
-
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
-
-// src: PC_PDB_2019 0x140140fc0
-void BGSKeywordForm::ClearDataComponent()
-{
-    ClearAllKeywords();
-}
-}   // namespace f4m_140140fc0
 
 // @f4 0x140140fc0
 // BGSKeywordForm::CopyComponent   bgskeywordform.cpp:71
@@ -195,15 +122,6 @@ void BGSKeywordForm::CopyComponent(BaseFormComponent* apCopyFC)
         pKeywordsA[i] = pCopy->pKeywordsA[i];
 }
 }   // namespace f4m_140140fd0
-
-// @f4 0x1401412c0
-// BGSKeywordForm::InitComponent   bgskeywordform.cpp:174
-namespace f4m_1401412d0 {
-// Does nothing (an empty override or callback).
-void BGSKeywordForm_InitComponent()
-{
-}
-}   // namespace f4m_1401412d0
 
 // @f4 0x1401412d0
 // BGSKeywordForm::GetInstanceKeywordData   bgskeywordform.cpp:215
@@ -376,29 +294,6 @@ void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKe
     }
 }
 }   // namespace f4m_1401413c0
-
-// @f4 0x1401414c0
-// BGSKeywordForm::GetFormAsKeywordForm   bgskeywordform.cpp:306
-namespace f4m_1401414d0 {
-class BGSKeyword;
-
-// src: PC_PDB_2019 0x1401414d0
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-    static const BGSKeywordForm* GetFormAsKeywordFormConst(const TESForm* apForm);
-
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
-
-// src: PC_PDB_2019 0x1401414d0
-BGSKeywordForm* BGSKeywordForm::GetFormAsKeywordForm(TESForm* apForm)
-{
-    return const_cast<BGSKeywordForm*>(GetFormAsKeywordFormConst(apForm));
-}
-}   // namespace f4m_1401414d0
 
 // @f4 0x1401414d0
 // BGSKeywordForm::GetFormAsKeywordFormConst   bgskeywordform.cpp:315
@@ -615,35 +510,6 @@ void BGSKeywordForm::AddKeyword(BGSKeyword* apKeyword)
     pKeywordsA = pNewKeywords;
 }
 }   // namespace f4m_1401416e0
-
-// @f4 0x140141830
-// BGSKeywordForm::RemoveKeyword   bgskeywordform.cpp:277
-namespace f4m_140141840 {
-extern "C" uint32_t KeywordIndex_f(void* self, void* item);
-
-struct Container_140141840 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void** data;
-    uint32_t size;
-    uint32_t pad1c;
-};
-
-extern "C" void BGSKeywordForm_RemoveKeyword(Container_140141840* self, void* item)
-{
-    if (item == nullptr) {
-        return;
-    }
-    uint32_t index = KeywordIndex_f(self, item);
-    if (index != 0xFFFFFFFF) {
-        uint32_t count = self->size;
-        void** data = self->data;
-        void* last = data[count - 1];
-        data[index] = last;
-        --self->size;
-    }
-}
-}   // namespace f4m_140141840
 
 // @f4 0x140141870
 // BGSKeywordForm::ModKeywords   bgskeywordform.cpp:461
@@ -1149,61 +1015,6 @@ void FormGroup::BGSKeywordForm_ForEachKeyword_2(VisitContext* context) {
 }
 }   // namespace f4m_140141eb0
 
-// @f4 0x140141f70
-// BGSKeywordForm::`scalar deleting destructor'
-namespace f4m_140141f80 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSKeywordForm_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSKeywordForm_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSKeywordForm_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140141f80
-
-// @f4 0x140141fd0
-// IKeywordFormBase::`scalar deleting destructor'
-namespace f4m_140141fe0 {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* initFlag);
-void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-class IKeywordFormBase {  // src: RTTI
-public:
-    virtual ~IKeywordFormBase() {}
-
-    static void FreeData(void* ptr) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, ptr, false);
-    }
-};
-
-IKeywordFormBase* IKeywordFormBase_scalar_deleting_destructor(IKeywordFormBase* self, uint32_t flags) {  // src: RTTI
-    self->IKeywordFormBase::~IKeywordFormBase();
-    if (flags & 1) {
-        IKeywordFormBase::FreeData(self);
-    }
-    return self;
-}
-}   // namespace f4m_140141fe0
-
 // @f4 0x140142060
 // `anonymous namespace'::KeywordIndex   bgskeywordform.cpp:204
 namespace f4m_140142070 {
@@ -1263,31 +1074,6 @@ void* init_MaxKeyValue_3(void) {
     return atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_1429aad30
-
-// @f4 0x1429aad30
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_1429aad40 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_1429aad40
-
-// @f4 0x1429aad50
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_1429aad60 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_1429aad60
 
 // @f4 0x1429aad70
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

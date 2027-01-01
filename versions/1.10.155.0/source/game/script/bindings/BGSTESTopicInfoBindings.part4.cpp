@@ -7,54 +7,6 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14144ed30
-// <lambda_bd2a90c310ed6872f4601f060bca044d>::operator()   bgsbasealias.h:166
-namespace f4m_14144ed40 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_bd2a90c3_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14144ed40
-
-// @f4 0x14144ed60
-// <lambda_bd2a90c310ed6872f4601f060bca044d>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_14144ed70 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_bd2a90c3(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14144ed70
-
 // @f4 0x14144ed90
 // GameScript::`anonymous namespace'::mem_TopicInfo_GetOwningQuest   bgstestopicinfobindings.cpp:27
 namespace f4m_14144eda0 {

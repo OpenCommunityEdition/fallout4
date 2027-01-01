@@ -9,19 +9,32 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstcachedcalculation.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
+#include "game/interface/inventoryuseruiinterface.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/formcomponents/tesenchantableform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/effectitem.h"
+#include "shared/magic/magicitem.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/teswaterform.h"
 
 template BGSObjectInstance::operator TESAmmo const *() const;
@@ -45,9 +58,11 @@ template BSTArrayConstIterator<TESBoundObject const *>::BSTArrayConstIterator(TE
 template BSTArrayConstIterator<BSTTuple<unsigned int, float>>::BSTArrayConstIterator(BSTTuple<unsigned int, float> const *);
 template BSTArrayConstIterator<BSTTuple<float, TESForm *>>::BSTArrayConstIterator(BSTTuple<float, TESForm *> const *);
 template BSTArrayConstIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::BSTArrayConstIterator(BSTTuple<BGSInventoryItem const *, unsigned int> const *);
+template BSTArrayConstIterator<InventoryUserUIInterfaceEntry>::BSTArrayConstIterator(BSTArrayConstIterator<InventoryUserUIInterfaceEntry> const &);
 template BSTArrayIterator<EffectItem *>::BSTArrayIterator(EffectItem **);
 template BSTArrayIterator<BSTTuple<unsigned int, float>>::BSTArrayIterator(BSTTuple<unsigned int, float> *);
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::BSTArrayIterator(BSTTuple<BGSInventoryItem const *, unsigned int> *);
+template BSTArrayIterator<InventoryUserUIInterfaceEntry>::BSTArrayIterator(BSTArrayIterator<InventoryUserUIInterfaceEntry> const &);
 template BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::BSTOptional();
 template BSTTuple<float, TESForm *>::BSTTuple(BSTTuple<float, TESForm *> const &);
 template BSTTuple<float, TESForm *>::BSTTuple();
@@ -66,6 +81,7 @@ template BSTArrayIterator<BSTTuple<unsigned int, float>>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::~BSTArrayIterator();
 template BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::~BSTOptional();
 template Scaleform::Ptr<Scaleform::GFx::Movie>::~Ptr();
+template BSTArrayIterator<InventoryUserUIInterfaceEntry> const & BSTArrayIterator<InventoryUserUIInterfaceEntry>::operator=(BSTArrayIterator<InventoryUserUIInterfaceEntry> const &);
 template bool BSTArrayConstIterator<TESBoundObject const *>::operator!=(BSTArrayConstIterator<TESBoundObject const *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, float>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, float>> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<float, TESForm *>>::operator!=(BSTArrayConstIterator<BSTTuple<float, TESForm *>> const &) const;
@@ -88,7 +104,9 @@ template void BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::De
 template void BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::DestructValue();
+template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
 template bool BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::OnCreated();
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::OnDestructed();
 template void * BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QBuffer();
@@ -96,6 +114,8 @@ template bool BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QHasValue() const;
 template BGSObjectInstanceT<TESObjectWEAP> & BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QValue();
 template BSTArrayIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::RBegin();
 template BSTArrayIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::REnd();
+template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
+template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::SetValue(BGSObjectInstanceT<TESObjectWEAP> &&);
 template BSTArrayConstIterator<TESBoundObject const *> BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::begin() const;
@@ -106,3 +126,8 @@ template BSTArrayConstIterator<TESBoundObject const *> BSTArray<TESBoundObject c
 template BSTArrayIterator<BSTTuple<unsigned int, float>> BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<BSTTuple<float, TESForm *>> BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>> BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
+#endif

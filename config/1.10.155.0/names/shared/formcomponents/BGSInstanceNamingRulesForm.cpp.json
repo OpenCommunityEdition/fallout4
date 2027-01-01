@@ -1,10 +1,8 @@
 {
 "2": {
 "??_7BaseFormComponent@f4m_14004a0d0@@6B@": "??_7BaseFormComponent@@6B@",
-"?BGSInstanceNamingRulesForm_ClearDataComponent@f4m_14004a000@@YAXPEAX@Z": "?ClearDataComponent@BGSInstanceNamingRulesForm@@UEAAXXZ",
 "?BGSInstanceNamingRulesForm_CopyComponent@f4m_14004a080@@YAXPEAUS@1@PEAX@Z": "?CopyComponent@BGSInstanceNamingRulesForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSInstanceNamingRulesForm_InitComponent@f4m_14004a010@@YAXPEAUNamingRuleLink@1@PEAUFormFile@1@@Z": "?InitComponent@BGSInstanceNamingRulesForm@@UEAAXPEAVTESForm@@@Z",
-"?BGSInstanceNamingRulesForm_InitializeDataComponent@f4m_140049ff0@@YAX_J@Z": "?InitializeDataComponent@BGSInstanceNamingRulesForm@@UEAAXXZ",
 "?BGSInstanceNamingRulesForm_ctor@f4m_140049fc0@@YAPEAUS@1@PEAU21@@Z": "??0BGSInstanceNamingRulesForm@@QEAA@XZ",
 "?BGSInstanceNamingRulesForm_scalar_deleting_destructor@f4m_14004a0d0@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSInstanceNamingRulesForm@@UEAAPEAXI@Z",
 "?DAT_1438cc980@f4m_14004a0d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

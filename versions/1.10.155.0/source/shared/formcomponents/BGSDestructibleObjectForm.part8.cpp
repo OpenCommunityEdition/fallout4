@@ -15,27 +15,6 @@
 #include <DirectXMath.h>
 #include <stddef.h>
 
-// @f4 0x140139230
-// DestructibleObjectStage::~DestructibleObjectStage   bgsdestructibleobjectform.cpp:161
-namespace f4m_140139240 {
-uint64_t BSFixedString_dtor(uint64_t);
-class DispatchInterface140139240_1a {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint64_t DestructibleObjectStage_dtor(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (value1 == 0) {
-        return BSFixedString_dtor(arg1 + 0x28);
-    }
-    reinterpret_cast<DispatchInterface140139240_1a*>(value1)->Invoke(1);
-    return BSFixedString_dtor(arg1 + 0x28);
-}
-}   // namespace f4m_140139240
-
 // @f4 0x140139260
 // DestructibleObjectStage::CreateReplacementModel   bgsdestructibleobjectform.cpp:166
 namespace f4m_140139270 {
@@ -178,47 +157,6 @@ void DestructibleObjectStage_Copy(Record* self, Record* src)
 }
 }   // namespace f4m_1401392e0
 
-// @f4 0x1401393c0
-// DestructibleObjectStage::CheckReplacementModel   bgsdestructibleobjectform.cpp:2471
-namespace f4m_1401393d0 {
-int BSFixedString_QLength(const void* holder);
-
-// Block a reference holder points at; only its first field matters to the callers here.
-struct RefHolder
-{
-    void* block;
-};
-
-class RefTarget
-{
-public:
-    virtual void Release(int mode);
-    RefHolder holder;
-};
-
-// Stand-in layout: only the target pointer at 0x20 is used by this function.
-class Wrapper
-{
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    RefTarget* target;
-};
-
-void DestructibleObjectStage_CheckReplacementModel(Wrapper* self)
-{
-    if (!self->target)
-        return;
-    if (BSFixedString_QLength(&self->target->holder) != 0)
-        return;
-    if (self->target)
-        self->target->Release(1);
-    self->target = 0;
-}
-}   // namespace f4m_1401393d0
-
 // @f4 0x140139440
 // DestructibleObjectData::~DestructibleObjectData   bgsdestructibleobjectform.cpp:128
 namespace f4m_140139450 {
@@ -286,97 +224,6 @@ void NodeTable_FUN_140139450::DestructibleObjectData_dtor()
     }
 }
 }   // namespace f4m_140139450
-
-// @f4 0x140139530
-// DestructibleObjectMapManager::KillSDM   bgsdestructibleobjectform.cpp:152
-namespace f4m_140139540 {
-class PointerMap
-{
-public:
-	void RemoveAll();
-};
-PointerMap* Destructible_QDestructibleObjects();
-
-void DestructibleObjectMapManager_KillSDM()
-{
-	Destructible_QDestructibleObjects()->RemoveAll();
-}
-}   // namespace f4m_140139540
-
-// @f4 0x140139550
-// BGSDestructibleObjectForm::BGSDestructibleObjectForm   bgsdestructibleobjectform.cpp:174
-namespace f4m_140139560 {
-struct BGSDestructibleObjectForm
-{
-    virtual void unknown000();
-    uint64_t unknown008;
-
-    BGSDestructibleObjectForm()
-    {
-        unknown008 = 0;
-    }
-};
-
-BGSDestructibleObjectForm* BGSDestructibleObjectForm_ctor(BGSDestructibleObjectForm* object)
-{
-    object->BGSDestructibleObjectForm::BGSDestructibleObjectForm();
-    return object;
-}
-}   // namespace f4m_140139560
-
-// @f4 0x140139570
-// BGSDestructibleObjectForm::~BGSDestructibleObjectForm   bgsdestructibleobjectform.cpp:178
-namespace f4m_140139580 {
-// BGSDestructibleObjectForm destructor: 40 bytes.
-// Class and base names are the game's own (src: RTTI): the destructor
-// installs this class's vtable, runs its cleanup call, and the base
-// destructor then installs BaseFormComponent's vtable. The shared
-// headers do not define either class yet, so only what this function
-// needs is declared here.
-
-struct BGSDestructibleObjectForm;
-
-void BGSDestructibleObjectForm_ClearDataComponent(BGSDestructibleObjectForm* self) throw();
-
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-};
-
-struct BGSDestructibleObjectForm : BaseFormComponent
-{
-    ~BGSDestructibleObjectForm();
-};
-
-BGSDestructibleObjectForm::~BGSDestructibleObjectForm()
-{
-    BGSDestructibleObjectForm_ClearDataComponent(this);
-}
-}   // namespace f4m_140139580
-
-// @f4 0x1401395a0
-// BGSDestructibleObjectForm::KillSDM   bgsdestructibleobjectform.cpp:184
-namespace f4m_1401395b0 {
-// Does nothing (an empty override or callback).
-void BGSDestructibleObjectForm_KillSDM()
-{
-}
-}   // namespace f4m_1401395b0
-
-// @f4 0x1401395b0
-// BGSDestructibleObjectForm::InitializeDataComponent   bgsdestructibleobjectform.cpp:192
-namespace f4m_1401395c0 {
-struct Self1401395c0 {
-    long long unk00;
-    long long field08;
-};
-
-// src: reasoned — clear a qword field at offset 8
-void BGSDestructibleObjectForm_InitializeDataComponent(Self1401395c0* self)
-{
-    self->field08 = 0;
-}
-}   // namespace f4m_1401395c0
 
 // @f4 0x1401395c0
 // BGSDestructibleObjectForm::ClearDataComponent   bgsdestructibleobjectform.cpp:198
@@ -926,44 +773,6 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
 }
 }   // namespace f4m_14013a1a0
 
-// @f4 0x14013a2e0
-// BGSDestructibleObjectForm::IsDestructible   bgsdestructibleobjectform.cpp:205
-namespace f4m_14013a2f0 {
-struct Data_14013a2f0 { char pad00[4]; uint8_t count; };
-struct Entry_14013a2f0 { char pad00[8]; Data_14013a2f0* data; };
-
-Entry_14013a2f0* BGSDestructibleObjectForm_GetDestructionForm();
-
-bool BGSDestructibleObjectForm_IsDestructible()
-{
-    Entry_14013a2f0* entry = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!entry)
-        return false;
-    Data_14013a2f0* data = entry->data;
-    return data && data->count > 0;
-}
-}   // namespace f4m_14013a2f0
-
-// @f4 0x14013a320
-// BGSDestructibleObjectForm::GetObjectHealth   bgsdestructibleobjectform.cpp:215
-namespace f4m_14013a330 {
-uint64_t BGSDestructibleObjectForm_GetDestructionForm();
-
-uint32_t BGSDestructibleObjectForm_GetObjectHealth()
-{
-    const uint64_t callResult1 = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!(callResult1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-        if (!(value2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
-            return value3;
-        }
-        return 0;
-    }
-    return 0;
-}
-}   // namespace f4m_14013a330
-
 // @f4 0x14013a350
 // BGSDestructibleObjectForm::GetDestructionForm   bgsdestructibleobjectform.cpp:229
 namespace f4m_14013a360 {
@@ -1082,46 +891,6 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(void* a1, void* a2)
     return -1;
 }
 }   // namespace f4m_14013a4c0
-
-// @f4 0x14013a510
-// BGSDestructibleObjectForm::GetModelSwap   bgsdestructibleobjectform.cpp:369
-namespace f4m_14013a520 {
-struct ItemEntry_14013a520 {
-    uint8_t unk00[0x20];
-    void* value;                 
-};
-
-struct ItemList_14013a520 {
-    uint8_t unk00[4];
-    uint8_t count;               
-    uint8_t unk05[3];
-    ItemEntry_14013a520** items; 
-};
-
-struct ItemHolder_14013a520 {
-    uint8_t unk00[8];
-    ItemList_14013a520* list;    
-};
-
-ItemHolder_14013a520* BGSDestructibleObjectForm_GetDestructionForm(void* owner);
-
-void* BGSDestructibleObjectForm_GetModelSwap(void* owner, int index)
-{
-    ItemHolder_14013a520* holder = BGSDestructibleObjectForm_GetDestructionForm(owner);
-    if (holder == 0 || index == -1)
-        return 0;
-
-    ItemList_14013a520* list = holder->list;
-    if (list == 0)
-        return 0;
-
-    if (index >= list->count)
-        return 0;
-
-    ItemEntry_14013a520* entry = list->items[index];
-    return entry->value;
-}
-}   // namespace f4m_14013a520
 
 // @f4 0x14013a580
 // BGSDestructibleObjectForm::GetMaxHealth   bgsdestructibleobjectform.cpp:394
@@ -1791,51 +1560,6 @@ void BGSDestructibleObjectForm_ClearStages(PooledObject* self)
 }
 }   // namespace f4m_14013d530
 
-// @f4 0x14013d5a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14013d5b0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14013d5b0
-
-// @f4 0x14013d5f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14013d600 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14013d600
-
 // @f4 0x14013d640
 // Destructible::QDestructibleObjects   bgsdestructibleobjectform.cpp:142
 namespace f4m_14013d650 {
@@ -1987,23 +1711,6 @@ unsigned int lambda_f9d1a160_op_call(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_14013d7a0
 
-// @f4 0x14013d800
-// <lambda_18d63374aecaf83c0cd0c4e3b48212da>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14013d810 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_18d63374_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14013d810
-
 // @f4 0x14013d880
 // <lambda_beba0da3752fbcaff1a27d6a1d05af42>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14013d890 {
@@ -2037,62 +1744,6 @@ bool lambda_995df958_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_14013d910
-
-// @f4 0x14013d990
-// <lambda_0e225c59a5ab84a43ff8aabea06f4b0b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14013d9a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e225c59_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14013d9a0
-
-// @f4 0x14013d9e0
-// <lambda_0e225c59a5ab84a43ff8aabea06f4b0b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14013d9f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e225c59(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14013d9f0
 
 // @f4 0x14013da60
 // <lambda_36de2614ebf6f5acf5d8d5c6bf564521>::operator()   bsqueuedresourcecollection.h:251
@@ -2148,34 +1799,6 @@ bool lambda_671860a5_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14013dac0
-
-// @f4 0x14013db00
-// <lambda_671860a5ac5b60c88509e59f5116a830>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14013db10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_671860a5(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14013db10
 
 // @f4 0x14013de40
 // BGSTypedFormValuePair::ForEachPair<<lambda_e2f88da39e5cd8b8a2220c9842b7dd2b> >   tesform.h:1571
@@ -2309,87 +1932,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_14013df60
 
-// @f4 0x14013e0b0
-// NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>   nitmap.h:66
-namespace f4m_14013e0c0 {
-class TESObjectREFR;
-template <uint32_t IndexBits, uint32_t AgeBits> class BSUntypedPointerHandle;
-template <class Object, class Handle> class BSPointerHandle;
-template <class Key, class Value> class NiTMapItem;
-template <class Item> class DFALL;
-
-void NiTMapBase_RemoveAll(void* map);
-void* NiMalloc(uint32_t size);
-void NiFree_f(void* buckets);
-
-template <class Allocator, class Key, class Value>
-class NiTMapBase
-{
-public:
-    NiTMapBase(uint32_t capacity)
-    {
-        bucketCount = capacity;
-        itemCount = 0;
-        buckets = static_cast<NiTMapItem<Key, Value>**>(NiMalloc(capacity * 8));
-        memset(buckets, 0, static_cast<size_t>(bucketCount) * 8);
-    }
-
-    virtual ~NiTMapBase()
-    {
-        NiTMapBase_RemoveAll(this);
-        NiFree_f(buckets);
-    }
-
-protected:
-    uint32_t bucketCount;
-    NiTMapItem<Key, Value>** buckets;
-    uint32_t itemCount;
-};
-
-template <class Key, class Value>
-class NiTMap : public NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>
-{
-public:
-    NiTMap(uint32_t capacity) : NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>(capacity) {}
-
-    NiTMap* NiTMap_ctor(uint32_t capacity)
-    {
-        this->NiTMap::NiTMap(capacity);
-        return this;
-    }
-};
-
-template class NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, uint32_t>;
-}   // namespace f4m_14013e0c0
-
-// @f4 0x14013e110
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::NiTMapBase<DFALL<Ni   nitmapbase.inl:21
-namespace f4m_14013e120 {
-struct HandleMapEntry;
-
-struct HandleMap
-{
-    const void* const* dispatch;
-    uint32_t bucketCount;
-    HandleMapEntry** buckets;
-    uint32_t itemCount;
-};
-
-extern const void* const DAT_142c57fd8[];
-void* NiMalloc(uint32_t bytes);
-
-HandleMap* NiTMapBase_ctor(HandleMap* map, uint32_t bucketCount)
-{
-    map->dispatch = DAT_142c57fd8;
-    map->bucketCount = bucketCount;
-    map->itemCount = 0;
-    map->buckets = static_cast<HandleMapEntry**>(
-        NiMalloc(bucketCount * static_cast<uint32_t>(sizeof(*map->buckets))));
-    std::memset(map->buckets, 0, static_cast<size_t>(map->bucketCount) * sizeof(*map->buckets));
-    return map;
-}
-}   // namespace f4m_14013e120
-
 // @f4 0x14013e1a0
 // DestructibleObjectStage::DestructibleObjectStage   bgsdestructibleobjectform.h:69
 namespace f4m_14013e1b0 {
@@ -2417,58 +1959,6 @@ CachedEntryState::CachedEntryState()
   BSFixedString_ctor(&name);
 }
 }   // namespace f4m_14013e1b0
-
-// @f4 0x14013e290
-// NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::~NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>   nitmap.inl:17
-namespace f4m_14013e2a0 {
-// NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> (Gamebryo hash map; hash table at +0x10).  src: RTTI
-struct NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint {
-    const void* const* vtable;
-    uint32_t m_uiHashSize;
-    void** m_ppkHashTable;
-};
-
-// vtables of NiTMap and of its NiTMapBase (src: RTTI)
-extern const void* const DAT_142c58018[];
-extern const void* const DAT_142c57fd8[];
-// RemoveAll of this map type
-void NiTMapBase_RemoveAll(NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint* map);
-// NiFree
-void NiFree_f(void* memory);
-
-// src: RTTI: destructor of NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> (NiTMapBase destructor inlined)
-void DestroyNiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint(NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint* map)
-{
-    map->vtable = DAT_142c58018;
-    NiTMapBase_RemoveAll(map);
-    map->vtable = DAT_142c57fd8;
-    NiTMapBase_RemoveAll(map);
-    NiFree_f(map->m_ppkHashTable);
-}
-}   // namespace f4m_14013e2a0
-
-// @f4 0x14013e2d0
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::~NiTMapBase<DFALL<N   nitmapbase.inl:34
-namespace f4m_14013e2e0 {
-extern "C" {
-    void* DAT_142c57fd8[];
-    void NiTMapBase_RemoveAll(void* self);
-    void NiFree_f(void* ptr);
-}
-
-struct NiTMapBase_14013e2e0 {
-    void* vtable;
-    uint64_t unk08;
-    void* unk10;
-};
-
-extern "C" void NiTMapBase_dtor(NiTMapBase_14013e2e0* self)
-{
-    self->vtable = DAT_142c57fd8;
-    NiTMapBase_RemoveAll(self);
-    NiFree_f(self->unk10);
-}
-}   // namespace f4m_14013e2e0
 
 // @f4 0x14013e310
 // BGSObjectInstanceT<TESObjectWEAP>::operator=
@@ -2533,120 +2023,6 @@ NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
     return NiMatrix3(out0, out1, out2);
 }
 }   // namespace f4m_14013e380
-
-// @f4 0x14013e420
-// NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::`scalar deleting destructor'
-namespace f4m_14013e430 {
-void NiTMapBase_RemoveAll(void* map);
-void NiFree_f(void* storage);
-extern const void* const DAT_142c58018[];
-extern const void* const DAT_142c57fd8[];
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI NiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt; REASONED destroys the object and conditionally releases its storage.
-void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c58018;
-    NiTMapBase_RemoveAll(object);
-    *static_cast<const void* const**>(object) = DAT_142c57fd8;
-    NiTMapBase_RemoveAll(object);
-    NiFree_f(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14013e430
-
-// @f4 0x14013e4a0
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::`scalar deleting de
-namespace f4m_14013e4b0 {
-class TESObjectREFR;
-template <uint32_t IndexBits, uint32_t AgeBits> class BSUntypedPointerHandle;
-template <class Object, class Handle> class BSPointerHandle;
-template <class Key, class Value> class NiTMapItem;
-template <class Item> class DFALL;
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void NiTMapBase_RemoveAll(void* map);
-void NiFree_f(void* buckets);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-template <class Allocator, class Key, class Value>
-class NiTMapBase
-{
-public:
-    virtual ~NiTMapBase()
-    {
-        NiTMapBase_RemoveAll(this);
-        NiFree_f(buckets);
-    }
-
-private:
-    uint32_t bucketCount;
-    uint32_t itemCount;
-    NiTMapItem<Key, Value>** buckets;
-};
-
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
-typedef NiTMapItem<ReferenceHandle, uint32_t> ReferenceMapItem;
-typedef NiTMapBase<DFALL<ReferenceMapItem>, ReferenceHandle, uint32_t> ReferenceMap;
-
-ReferenceMap* NiTMapBase_scalar_deleting_destructor(ReferenceMap* map, uint32_t flags)
-{
-    map->ReferenceMap::~ReferenceMap();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, map, false);
-    }
-    return map;
-}
-}   // namespace f4m_14013e4b0
-
-// @f4 0x14013e510
-// BGSDestructibleObjectForm::`scalar deleting destructor'
-namespace f4m_14013e520 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142c57f98[];
-    extern char DAT_142c4bf38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void BGSDestructibleObjectForm_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct BGSDestructibleObjectForm_scalar_deleting_destructor {
-    void* vptr;
-
-    BGSDestructibleObjectForm_scalar_deleting_destructor(int flag);
-};
-
-BGSDestructibleObjectForm_scalar_deleting_destructor::BGSDestructibleObjectForm_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142c57f98;
-    BGSDestructibleObjectForm_ClearDataComponent(this);
-    vptr = DAT_142c4bf38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_14013e520
 
 // @f4 0x14013e580
 // DestructibleObjectData::`scalar deleting destructor'
@@ -2740,15 +2116,6 @@ extern "C" void* DFALL_Allocate(void* self)
 }
 }   // namespace f4m_14013e780
 
-// @f4 0x14013e7f0
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::ClearValue   nitmapbase.inl:197
-namespace f4m_14013e800 {
-// Does nothing (an empty override or callback).
-void NiTMapBase_ClearValue()
-{
-}
-}   // namespace f4m_14013e800
-
 // @f4 0x14013e800
 // BGSDestructibleObjectForm::CreateData   bgsdestructibleobjectform.h:338
 namespace f4m_14013e810 {
@@ -2792,93 +2159,6 @@ void Owner_14013e810::BGSDestructibleObjectForm_CreateData()
 }
 }   // namespace f4m_14013e810
 
-// @f4 0x14013e880
-// DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >::Deallocate   nitdefaultallocator.h:34
-namespace f4m_14013e890 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void DFALL_Deallocate(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_14013e890
-
-// @f4 0x14013e8c0
-// NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::DeleteItem   nitmap.inl:33
-namespace f4m_14013e8d0 {
-struct MemoryManager;
-struct AllocationOwner;
-
-struct AllocationBlock
-{
-    void* data;
-    uint32_t capacity;
-    uint32_t count;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-void NiTMap_DeleteItem(AllocationOwner*, AllocationBlock* block)
-{
-    block->count = 0;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_14013e8d0
-
-// @f4 0x14013eb50
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::GetNext   nitmapbase.inl:214
-namespace f4m_14013eb60 {
-// Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
-struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
-struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext(Node**,unsigned*,unsigned*);};
-void Map::NiTMapBase_GetNext(Node** entry,unsigned* key,unsigned* value){unsigned index;Node* current=*entry;*key=current->GetKey();*value=current->value;if(current->next){*entry=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*entry=current;return;}}*entry=0;}}
-}   // namespace f4m_14013eb60
-
-// @f4 0x14013ed00
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::IsKeysEqual   nitmapbase.inl:181
-namespace f4m_14013ed10 {
-struct Self14013ed10 {
-    int value;
-};
-
-// src: reasoned — compare the dwords behind the two pointer arguments
-bool NiTMapBase_IsKeysEqual(void* self, Self14013ed10* a, Self14013ed10* b)
-{
-    return a->value == b->value;
-}
-}   // namespace f4m_14013ed10
-
-// @f4 0x14013ed10
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::KeyToHashIndex   nitmapbase.inl:171
-namespace f4m_14013ed20 {
-struct HashTable {
-    uint64_t unk00;
-    uint32_t capacity;
-};
-
-// NiTMapBase_KeyToHashIndex: maps the key behind a pointer to a bucket index.  src: reasoned name (placeholder kept)
-uint32_t NiTMapBase_KeyToHashIndex(HashTable* table, const uint32_t* key)
-{
-    return (uint32_t)((uint64_t)*key % table->capacity);
-}
-}   // namespace f4m_14013ed20
-
 // @f4 0x14013ed40
 // NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::NewItem   nitmap.inl:26
 namespace f4m_14013ed50 {
@@ -2905,148 +2185,6 @@ extern "C" void* NiTMap_NewItem(void* self)
     return nullptr;
 }
 }   // namespace f4m_14013ed50
-
-// @f4 0x14013ee60
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::RemoveAll   nitmapbase.inl:130
-namespace f4m_14013ee70 {
-// src: New Vegas Hash-map clear / remove all entries reference.
-struct MapEntry
-{
-    MapEntry* next;
-};
-struct PointerMap
-{
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
-
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
-
-    void __thiscall RemoveAll();
-};
-void __thiscall PointerMap::RemoveAll()
-{
-    unsigned int index;
-
-    for (index = 0; index < this->unk04; ++index)
-    {
-        while (this->unk08[index] != 0)
-        {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
-        }
-    }
-
-    this->unk0C = 0;
-}
-}   // namespace f4m_14013ee70
-
-// @f4 0x14013ef10
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::RemoveAt   nitmapbase.inl:82
-namespace f4m_14013ef20 {
-struct MapKey{unsigned value;MapKey(const MapKey& k):value(k.value){}};
-struct RMapItem
-{
-    RMapItem* m_pkNext;
-    MapKey m_key;
-};
-
-class RMapBase
-{
-  public:
-    virtual void v00();
-    virtual unsigned int KeyToHashIndex(MapKey key);
-    virtual bool IsKeysEqual(MapKey key1, MapKey key2);
-    virtual void v0C();
-    virtual void ClearValue(RMapItem* pkItem);
-    virtual void v14();
-    virtual void DeleteItem(RMapItem* pkItem);
-
-    unsigned int m_uiHashSize;
-    RMapItem** m_ppkHashTable;
-    unsigned int m_uiCount;
-
-    bool NiTMapBase_RemoveAt(const MapKey& key);
-};
-
-bool RMapBase::NiTMapBase_RemoveAt(const MapKey& key)
-
-{
-
-    unsigned int uiIndex = KeyToHashIndex(key);
-
-    RMapItem* pkItem = m_ppkHashTable[uiIndex];
-
-    if (pkItem)
-
-    {
-
-        if (IsKeysEqual(key, pkItem->m_key))
-
-        {
-
-            m_ppkHashTable[uiIndex] = pkItem->m_pkNext;
-
-            ClearValue(pkItem);
-
-            DeleteItem(pkItem);
-
-            m_uiCount--;
-
-            return true;
-
-        }
-
-        else
-
-        {
-
-            RMapItem* pkPrev = pkItem;
-
-            RMapItem* pkCurr = pkPrev->m_pkNext;
-
-            while (pkCurr && !IsKeysEqual(key, pkCurr->m_key))
-
-            {
-
-                pkPrev = pkCurr;
-
-                pkCurr = pkCurr->m_pkNext;
-
-            }
-
-            if (pkCurr)
-
-            {
-
-                pkPrev->m_pkNext = pkCurr->m_pkNext;
-
-                ClearValue(pkCurr);
-
-                DeleteItem(pkCurr);
-
-                m_uiCount--;
-
-                return true;
-
-            }
-
-        }
-
-    }
-
-    return false;
-
-}
-}   // namespace f4m_14013ef20
 
 // @f4 0x14013f030
 // BGSDestructibleObjectForm::RemoveData   bgsdestructibleobjectform.h:339
@@ -3085,84 +2223,6 @@ void BGSDestructibleObjectForm_RemoveData(RecordOwner* owner)
     owner->record = 0;
 }
 }   // namespace f4m_14013f040
-
-// @f4 0x14013f0d0
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::SetAt   nitmapbase.inl:53
-namespace f4m_14013f0e0 {
-struct Key {
-    uint32_t id;
-    Key(const Key& other) : id(other.id) {}
-};
-
-struct Node {
-    Node* next;
-    Key key;
-    uint32_t value;
-};
-
-struct HashMapBase {
-    virtual void Vfunc0();
-    virtual uint32_t Hash(Key key);
-    virtual bool Equals(Key a, Key b);
-    virtual void ConstructNode(Node* node, Key key, uint32_t value);
-    virtual void Vfunc4();
-    virtual Node* AllocateNode();
-
-    void Insert(const Key* key, uint32_t value);
-
-    char pad[8];
-    Node** buckets;
-    uint32_t count;
-};
-
-void HashMapBase::Insert(const Key* key, uint32_t value)
-{
-    uint32_t hash = Hash(*key);
-    Node* node = buckets[hash];
-    while (node) {
-        if (Equals(*key, node->key)) {
-            node->value = value;
-            return;
-        }
-        node = node->next;
-    }
-    Node* fresh = AllocateNode();
-    ConstructNode(fresh, *key, value);
-    fresh->next = buckets[hash];
-    buckets[hash] = fresh;
-    ++count;
-}
-}   // namespace f4m_14013f0e0
-
-// @f4 0x14013f230
-// NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::SetValue   nitmapbase.inl:189
-namespace f4m_14013f240 {
-// A 32-bit id (copied by its own constructor).
-struct FUN_14013f240_Id
-{
-    FUN_14013f240_Id& operator=(const FUN_14013f240_Id& o) { value = o.value; return *this; }
-    uint32_t value;
-};
-
-struct FUN_14013f240_Pair
-{
-    uint64_t unk00;
-    FUN_14013f240_Id first; // 0x08
-    uint32_t second; // 0x0c
-};
-
-// Reasoned: a setter that does not use its own state.
-struct FUN_14013f240_Writer
-{
-    void NiTMapBase_SetValue(FUN_14013f240_Pair* pair, const FUN_14013f240_Id& first, uint32_t second);
-};
-
-void FUN_14013f240_Writer::NiTMapBase_SetValue(FUN_14013f240_Pair* pair, const FUN_14013f240_Id& first, uint32_t second)
-{
-    pair->first = first;
-    pair->second = second;
-}
-}   // namespace f4m_14013f240
 
 // @f4 0x14013f240
 // Explosion::SetWeaponSource   explosion.h:332
@@ -3302,28 +2362,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429aa990
 
-// @f4 0x1429aa990
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429aa9a0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429aa9a0
-
-// @f4 0x1429aa9a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429aa9b0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429aa9b0
-
 // @f4 0x1429aa9b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429aa9c0 {
@@ -3356,18 +2394,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_1429aa9e0
-
-// @f4 0x1429aaa20
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429aaa30 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429aaa30
 
 // @f4 0x1429aaa30
 // Destructible::`dynamic initializer for 'PreloadedModelLock''   bgsdestructibleobjectform.cpp:148
@@ -3507,26 +2533,6 @@ void ReleaseObjectHandleTable_142b571a0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b571a0
-
-// @f4 0x142b571f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57200 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b57200
-
-// @f4 0x142b57200
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b57210 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b57210
 
 // @f4 0x142b57210
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

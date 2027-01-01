@@ -1,38 +1,27 @@
 #include "f4_common.h"
-#define HK_DISABLE_MATH_CONSTRUCTORS
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <new>
+#include <intrin.h>
 
-// @f4 0x1419810c0
-// hkArray<hkgpConvexHullImpl::Vertex,hkContainerHeapAllocator>::operator=   hkarray.inl:583
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_1419810d0 {
-// src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1419810d0); algorithm per Havok 2014.1 SDK Common/Base/Container/Array/hkArray.inl:576 (hkArray::operator=(const hkArray&); PDB line map 583-586) calling copyFromArray TypeIsClass (hkArray.inl:136). Real name hkArray<hkgpConvexHullImpl::Vertex,hkContainerHeapAllocator>::operator=; written as FUN_ because the shared symbol map has no name for 0x1419810d0.
-#ifndef HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#endif
-
-struct hkgpConvexHullImpl
+// @f4 0x141984220
+// hkArray<hkgpConvexHullImpl::Vertex,hkContainerHeapAllocator>::swap   hkarray.inl:590
+namespace f4m_141984230 {
+void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
 {
-    struct Item
-    {
-        Item* m_next;     // 0x0
-        Item* m_prev;     // 0x8
-        Item() {}
-        Item(const Item&) {}
-        Item& operator=(const Item&) { return *this; }
-    };
-    struct Vertex : public Item
-    {
-        hkVector4f m_source;   // 0x10
-        int m_x[3];         // 0x20
-        float m_scratch;    // 0x2c
-        int m_refs;         // 0x30
-        int m_index;        // 0x34
-    };
-};
+  uint32_t value1;
+  uint64_t value2;
 
-typedef hkArray<hkgpConvexHullImpl::Vertex, hkContainerHeapAllocator> VertexArray;
-VertexArray& hkArray_op_assign(VertexArray& self, const VertexArray& a) { self = a; return self; }
-
-}   // namespace f4m_1419810d0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+  value2 = *argument1;
+  *argument1 = *argument2;
+  *argument2 = value2;
+  value1 = *(uint32_t *)(argument1 + 1);
+  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
+  *(uint32_t *)(argument2 + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
+  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
+  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  return;
+}
+}   // namespace f4m_141984230

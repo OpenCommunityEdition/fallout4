@@ -17,25 +17,6 @@ void NiPSysVolumeEmitter_CopyMembers(void)
 }
 }   // namespace f4m_141c7f600
 
-// @f4 0x141c7f600
-// NiPSysVolumeEmitter::LoadBinary   nipsysvolumeemitter.cpp:105
-namespace f4m_141c7f610 {
-// NiPSysVolumeEmitter::LoadBinary (vtable slot 27): loads the base emitter data, then reads
-// the link id of the emitter object.
-
-struct NiPSysVolumeEmitter;
-struct NiStream;
-
-void NiPSysEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream);
-void NiStream_ReadLinkID(NiStream* stream);
-
-void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream)
-{
-	NiPSysEmitter_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-}
-}   // namespace f4m_141c7f610
-
 // @f4 0x141c7f630
 // NiPSysVolumeEmitter::LinkObject   nipsysvolumeemitter.cpp:112
 namespace f4m_141c7f640 {
@@ -59,81 +40,6 @@ void NiPSysVolumeEmitter_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 	apThis->u70 = v1;
 }
 }   // namespace f4m_141c7f640
-
-// @f4 0x141c7f670
-// NiPSysVolumeEmitter::RegisterStreamables   nipsysvolumeemitter.cpp:119
-namespace f4m_141c7f680 {
-void NiPSysEmitter_RegisterStreamables();
-
-void NiPSysVolumeEmitter_RegisterStreamables(void)
-{
-    NiPSysEmitter_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c7f680
-
-// @f4 0x141c7f680
-// NiPSysVolumeEmitter::SaveBinary   nipsysvolumeemitter.cpp:124
-namespace f4m_141c7f690 {
-class Arg1;
-struct Object;
-
-class Arg1
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
-};
-
-struct Object
-{
-	char pad00[0x70];
-	unsigned __int64 u70;
-};
-
-void NiPSysEmitter_SaveBinary();
-
-void NiPSysVolumeEmitter_SaveBinary(Object* apThis, Arg1* apArg1)
-{
-	NiPSysEmitter_SaveBinary();
-	apArg1->V11(apThis->u70);
-}
-}   // namespace f4m_141c7f690
-
-// @f4 0x141c7f6c0
-// NiPSysVolumeEmitter::IsEqual   nipsysvolumeemitter.cpp:131
-namespace f4m_141c7f6d0 {
-// NiPSysVolumeEmitter::IsEqual (vtable slot 31): equal when the base emitter
-// data matches and both either have or lack an emitter object.
-
-struct NiPSysVolumeEmitter
-{
-	char pad00[0x70];
-	void* emitterObj;  // +0x70
-};
-
-bool NiPSysEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* other);
-
-bool NiPSysVolumeEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* other)
-{
-	if (!NiPSysEmitter_IsEqual(self, other))
-		return false;
-	if (self->emitterObj && !other->emitterObj || !self->emitterObj && other->emitterObj)
-		return false;
-	return true;
-}
-}   // namespace f4m_141c7f6d0
 
 // @f4 0x141c7f720
 // NiPSysVolumeEmitter::ProcessClone   nipsysvolumeemitter.cpp:76
@@ -250,64 +156,6 @@ NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* name, NiAVObject_141c7f840*
     emitterObject = object;
 }
 }   // namespace f4m_141c7f840
-
-// @f4 0x141c7f920
-// NiPSysVolumeEmitter::NiPSysVolumeEmitter   nipsysvolumeemitter.cpp:37
-namespace f4m_141c7f930 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x68];
-	unsigned __int64 uiValue;
-};
-extern void* DAT_142e2d0a8[];
-void NiPSysEmitter_ctor(Object* apThis);
-
-Object* NiPSysVolumeEmitter_ctor(Object* apThis)
-{
-	NiPSysEmitter_ctor(apThis);
-	apThis->pVtable = DAT_142e2d0a8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_141c7f930
-
-// @f4 0x141c7fbf0
-// NiPSysVolumeEmitter::`scalar deleting destructor'
-namespace f4m_141c7fc00 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-// Particle-system volume emitter (NiPSysVolumeEmitter).
-struct ParticleVolumeEmitter
-{
-    ParticleVolumeEmitter* NiPSysVolumeEmitter_scalar_deleting_destructor(uint32_t flags);
-};
-
-void NiPSysModifier_dtor(ParticleVolumeEmitter* controller);
-
-// Deleting destructor: runs the base destructor and frees the object when asked to.
-ParticleVolumeEmitter* ParticleVolumeEmitter::NiPSysVolumeEmitter_scalar_deleting_destructor(uint32_t flags)
-{
-    NiPSysModifier_dtor(this);
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace f4m_141c7fc00
 
 // @f4 0x142af3ff0
 // `dynamic initializer for 'NiPSysVolumeEmitter::ms_RTTI''   nipsysvolumeemitter.cpp:21

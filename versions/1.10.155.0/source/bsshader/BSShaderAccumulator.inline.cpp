@@ -6,6 +6,8 @@ class __declspec(dllexport) ImageSpaceEffectRefraction;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSShaderPropertyLightData;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmultiindextrishape.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"

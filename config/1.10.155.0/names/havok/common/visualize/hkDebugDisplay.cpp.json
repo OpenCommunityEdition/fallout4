@@ -108,19 +108,5 @@
 "hkSingletonRegisterhkDebugDisplay_f": "hkSingletonRegisterhkDebugDisplay",
 "imp_EnterCriticalSection": "__imp_EnterCriticalSection",
 "imp_LeaveCriticalSection": "__imp_LeaveCriticalSection"
-},
-"5": {
-"?hkDebugDisplay_op_delete@f4m_1418e9b50@@YAXPEAUGameObject@1@_K@Z": "??3hkDebugDisplay@@SAXPEAX_K@Z",
-"?hkDebugDisplay_op_new@f4m_1418e9b20@@YAX_K@Z": "??2hkDebugDisplay@@SAPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418e9b20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418e9b50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"DAT_143833b30": "hkSingletonRegisterhkDebugDisplay+0x10",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkDebugDisplay_dtor": "??1hkDebugDisplay@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
-"hkSingletonRegisterhkDebugDisplay_f": "hkSingletonRegisterhkDebugDisplay",
-"imp_EnterCriticalSection": "__imp_EnterCriticalSection",
-"imp_LeaveCriticalSection": "__imp_LeaveCriticalSection"
 }
 }

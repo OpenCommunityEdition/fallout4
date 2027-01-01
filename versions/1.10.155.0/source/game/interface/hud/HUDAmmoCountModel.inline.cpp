@@ -9,7 +9,14 @@ struct __declspec(dllexport) PlayerAmmoCounts;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/interface/hud/hudevents.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template bool ConditionalSetValue<BSTValueEventSource<PlayerAmmoCountEvent>>(BSTValueEventSource<PlayerAmmoCountEvent> &, PlayerAmmoCounts const &, SetValueCondition);
 template void BSTGlobalEvent::Notify<HUDExplosiveAmmoCounterData>(HUDExplosiveAmmoCounterData const &);

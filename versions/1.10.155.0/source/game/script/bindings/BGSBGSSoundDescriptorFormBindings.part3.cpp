@@ -10,56 +10,6 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14144d410
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14144d420 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14144d420
-
-// @f4 0x14144d430
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14144d440 {
-// An intrusive handle whose first word holds the controlled object, or null when empty.
-struct RefHandle {
-    void* object;
-};
-
-struct HandleOwner {
-    RefHandle* pending;   // offset 0
-    RefHandle* current;   // offset 8
-};
-
-// BSTSmartPointerPrivate::IfHelperDummy — the error callback installed in handles.  src: string in executable
-void BSTSmartPointerPrivate_IfHelperDummy();
-
-typedef void (*NotifyFn)();
-
-bool lambda_3763db3e_op_call(HandleOwner* owner, RefHandle* other)
-{
-    NotifyFn otherFn = &BSTSmartPointerPrivate_IfHelperDummy;
-    NotifyFn pendingFn = otherFn;
-    if (!owner->pending->object)
-        pendingFn = nullptr;
-    if (!other->object)
-        otherFn = nullptr;
-    if (otherFn == pendingFn)
-        owner->current->object = other;
-    return owner->current->object == nullptr;
-}
-}   // namespace f4m_14144d440
-
 // @f4 0x14144d610
 // GameScript::`anonymous namespace'::latentMem_Sound_PlayAndWait   bgsbgssounddescriptorformbindings.cpp:67
 namespace f4m_14144d620 {

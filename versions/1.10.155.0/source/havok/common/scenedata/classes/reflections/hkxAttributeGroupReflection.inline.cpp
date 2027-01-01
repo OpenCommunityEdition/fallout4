@@ -3,7 +3,6 @@
 struct __declspec(dllexport) hkxAttributeGroup;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/scenedata/attributes/hkxattribute.h"

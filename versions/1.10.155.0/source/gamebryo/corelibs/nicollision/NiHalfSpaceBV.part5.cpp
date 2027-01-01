@@ -82,15 +82,6 @@ void HalfSpaceVolume::NiHalfSpaceBV_LoadBinary(Stream& stream)
 }
 }   // namespace f4m_141bee540
 
-// @f4 0x141bee570
-// NiHalfSpaceBV::SaveBinary   nihalfspacebv.cpp:905
-namespace f4m_141bee580 {
-// Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
-struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
-struct Object {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
-void Object::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_SaveBinary(stream);first.NiPlane_SaveBinary(stream);second.NiPoint3_SaveBinary(stream);}
-}   // namespace f4m_141bee580
-
 // @f4 0x141bee650
 // NiHalfSpaceBV::UpdateWorldData   nihalfspacebv.cpp:60
 namespace f4m_141bee660 {

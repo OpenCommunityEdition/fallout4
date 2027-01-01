@@ -67,30 +67,6 @@ void NiStringPalette::LoadBinary(NiStream* stream)
 }
 }   // namespace f4m_141c463f0
 
-// @f4 0x141c46490
-// NiStringPalette::LinkObject   nistringpalette.cpp:64
-namespace f4m_141c464a0 {
-void NiObject_LinkObject();
-
-void NiStringPalette_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c464a0
-
-// @f4 0x141c464a0
-// NiStringPalette::RegisterStreamables   nistringpalette.cpp:30
-namespace f4m_141c464b0 {
-void NiObject_RegisterStreamables();
-
-void NiStringPalette_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c464b0
-
 // @f4 0x141c464b0
 // NiStringPalette::SaveBinary   nistringpalette.cpp:35
 namespace f4m_141c464c0 {
@@ -151,54 +127,6 @@ void NiStringPalette::SaveBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c464c0
 
-// @f4 0x141c46560
-// NiStringPalette::IsEqual   nistringpalette.cpp:69
-namespace f4m_141c46570 {
-// src: PC_PDB_2019 0x141c46570
-// NiStringPalette equality: the palette data matches when the object base state,
-// the buffer capacity and the used length are the same and the buffers hold the
-// same bytes.
-
-
-// Base class of every game object: a vtable pointer plus the reference count.
-// Declared here in the shape the shared headers give it (16 bytes).
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned int m_uiRefCount;   // 0x08
-    unsigned int m_uiUnknown;    // 0x0c
-};
-
-// A string palette owns a character buffer of a fixed capacity and records how
-// much of it is used.
-class NiStringPalette : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    char* m_pcBuffer;                  // 0x10: buffer holding the palette text
-    unsigned int m_uiAllocatedSize;    // 0x18: capacity of the buffer
-    unsigned int m_uiEndOfBuffer;      // 0x1c: length of the text in the buffer
-};
-
-bool NiStringPalette::IsEqual(NiObject* pkObject)
-{
-    if (!NiObject::IsEqual(pkObject))
-        return false;
-
-    NiStringPalette* pkOther = (NiStringPalette*)pkObject;
-    unsigned int uiSize = m_uiAllocatedSize;
-    if (pkOther->m_uiAllocatedSize == uiSize
-        && pkOther->m_uiEndOfBuffer == m_uiEndOfBuffer
-        && (uiSize == 0 ||
-            memcmp(pkOther->m_pcBuffer, m_pcBuffer, uiSize) == 0))
-        return true;
-    return false;
-}
-}   // namespace f4m_141c46570
-
 // @f4 0x141c465d0
 // NiStringPalette::CreateObject   nistringpalette.cpp:27
 namespace f4m_141c465e0 {
@@ -250,19 +178,6 @@ NiStringPalette* NiStringPalette_CreateObject()
     return result;
 }
 }   // namespace f4m_141c465e0
-
-// @f4 0x141c46690
-// CreateNS_NiStringPalette::Create   nistringpalette.cpp:27
-namespace f4m_141c466a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiStringPalette_CreateObject();
-
-void CreateNS_NiStringPalette_Create(void)
-{
-    NiStringPalette_CreateObject();
-    return;
-}
-}   // namespace f4m_141c466a0
 
 // @f4 0x141c466a0
 // NiStringPalette::NiStringPalette   nistringpalette.inl:18

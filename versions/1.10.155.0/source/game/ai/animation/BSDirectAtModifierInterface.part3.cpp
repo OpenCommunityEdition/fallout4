@@ -10,48 +10,6 @@
 #include <cstdlib>
 #include <cstring>
 
-// @f4 0x140f9ab20
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f9ab30 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f9ab30
-
-// @f4 0x140f9ab70
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f9ab80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f9ab80
-
 // @f4 0x140f9abc0
 // BSDirectAtModifierInterface::BSDirectAtModifierInterface   bsdirectatmodifierinterface.cpp:41
 namespace f4m_140f9abd0 {
@@ -88,40 +46,6 @@ void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImp
     BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(apArg2, apArg3, apArg3);
 }
 }   // namespace f4m_140f9b060
-
-// @f4 0x140f9b070
-// <lambda_34bd34e5afd0691acdc56d65ad79d087>::<lambda_34bd34e5afd0691acdc56d65ad79d087>   aiprocess.h:1380
-namespace f4m_140f9b080 {
-void* lambda_34bd34e5_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140f9b080
-
-// @f4 0x140f9b080
-// <lambda_34bd34e5afd0691acdc56d65ad79d087>::operator()   aiprocess.h:1380
-namespace f4m_140f9b090 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_34bd34e5_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140f9b090
-
-// @f4 0x140f9b0b0
-// <lambda_df370d3ea9d944aa8fd4401cfd05b55b>::operator()   aiprocess.h:1395
-namespace f4m_140f9b0c0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_df370d3e_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140f9b0c0
 
 // @f4 0x140f9b0e0
 // <lambda_8db186164a8562a3821f882997f714a2>::operator()   bsqueuedresourcecollection.h:216
@@ -252,85 +176,6 @@ bool lambda_258f163d(void* entry)
 }
 }   // namespace f4m_140f9b2f0
 
-// @f4 0x140f9b350
-// <lambda_061922b9239f82dc39939a8630c78ad8>::operator()   aiprocess.h:1441
-namespace f4m_140f9b360 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_061922b9_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140f9b360
-
-// @f4 0x140f9b390
-// <lambda_98b78308d752207a2976164734ff8903>::operator()   aiprocess.h:1453
-namespace f4m_140f9b3a0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_98b78308_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140f9b3a0
-
-// @f4 0x140f9b3d0
-// <lambda_ed34933f272408d0729f8ecdbdab0f20>::operator()   aiprocess.h:1441
-namespace f4m_140f9b3e0 {
-struct Form_140f9b3e0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140f9b3e0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140f9b3e0** form);
-
-struct Functor_140f9b3e0
-{
-    const uint8_t* formType;
-    Collector_140f9b3e0** collector;
-
-    uint32_t operator()(Form_140f9b3e0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_ed34933f_op_call(Functor_140f9b3e0* self, Form_140f9b3e0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140f9b3e0
-
 // @f4 0x140f9b4a0
 // BSDirectAtModifierInterface::`scalar deleting destructor'
 namespace f4m_140f9b4b0 {
@@ -356,31 +201,6 @@ void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_140f9b4b0
-
-// @f4 0x142ab3ee0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142ab3ef0 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142ab3ef0
-
-// @f4 0x142ab3f00
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142ab3f10 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142ab3f10
 
 // @f4 0x142ab3f20
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

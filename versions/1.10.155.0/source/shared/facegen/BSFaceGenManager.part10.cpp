@@ -1660,34 +1660,6 @@ void BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_DoOnTaskFinished()
 }
 }   // namespace f4m_14067b4c0
 
-// @f4 0x14067b4e0
-// <lambda_8a583364d01b2f6090a6c434dd5f2686>::operator()   aiprocess.h:1380
-namespace f4m_14067b4f0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_8a583364_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_14067b4f0
-
-// @f4 0x14067b510
-// <lambda_5c82d53b1691ab09cf40919a678e60b0>::operator()   aiprocess.h:1395
-namespace f4m_14067b520 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5c82d53b_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_14067b520
-
 // @f4 0x14067b530
 // `anonymous namespace'::UpdateBodyTintHelper   bsfacegenmanager.cpp:139
 namespace f4m_14067b540 {
@@ -2227,76 +2199,6 @@ bool lambda_5003b07f(void* const& item)
     return true;
 }
 }   // namespace f4m_14067be40
-
-// @f4 0x14067bfb0
-// <lambda_a9e2ff449106e393266695d6d73741f9>::operator()   aiprocess.h:1441
-namespace f4m_14067bfc0 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry14067bfc0 {
-    TESForm* form;
-};
-
-struct FormTypeCollector14067bfc0 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry14067bfc0* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_14067bfc0(FormTypeCollector14067bfc0* collector, const FormEntry14067bfc0& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_14067bfc0
-
-// @f4 0x14067bff0
-// <lambda_b6b082830131e1a84a00d88f19b4959d>::operator()   aiprocess.h:1453
-namespace f4m_14067c000 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_b6b08283_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_14067c000
-
-// @f4 0x14067c030
-// <lambda_69a7574c7a3d9068a7d727ff5c4f8c50>::operator()   aiprocess.h:1441
-namespace f4m_14067c040 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_69a7574c_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_14067c040
 
 // @f4 0x14067c180
 // BSTArray<BGSHeadPart *,BSScrapArrayAllocator>::ForEach<`anonymous namespace'::ApplyCharGenMorphFunctor>   bstarray.h:688

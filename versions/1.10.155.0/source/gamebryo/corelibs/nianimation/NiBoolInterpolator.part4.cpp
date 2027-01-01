@@ -186,18 +186,6 @@ uint64_t NiBoolInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c33ed0
 
-// @f4 0x141c33f40
-// NiBoolInterpolator::LinkObject   niboolinterpolator.cpp:258
-namespace f4m_141c33f50 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void NiBoolInterpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c33f50
-
 // @f4 0x141c33f50
 // NiBoolInterpolator::RegisterStreamables   niboolinterpolator.cpp:263
 namespace f4m_141c33f60 {
@@ -520,17 +508,6 @@ NiBoolInterpolator* NiBoolInterpolator_ctor_2(NiBoolInterpolator* self, uint8_t 
 }
 }   // namespace f4m_141c341c0
 
-// @f4 0x141c342d0
-// NiBoolInterpolator::IsBoolValueSupported   niboolinterpolator.cpp:34
-namespace f4m_141c342e0 {
-class NiBoolInterpolator;
-
-bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c342e0
-
 // @f4 0x141c342e0
 // NiBoolInterpolator::SetPoseValue   niboolinterpolator.cpp:156
 namespace f4m_141c342f0 {
@@ -559,41 +536,6 @@ void NiBoolInterpolator_SetPoseValue(uint64_t arg1, uint8_t arg2)
 }
 }   // namespace f4m_141c342f0
 
-// @f4 0x141c34330
-// NiBoolInterpolator::GetKeyChannelCount   niboolinterpolator.cpp:39
-namespace f4m_141c34340 {
-class NiBoolInterpolator;
-
-unsigned int NiBoolInterpolator_GetKeyChannelCount(const NiBoolInterpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c34340
-
-// @f4 0x141c34340
-// NiBoolInterpolator::GetKeyCount   niboolinterpolator.cpp:44
-namespace f4m_141c34350 {
-struct Data_141c34350 {
-    char unk00[0x10];
-    unsigned int value;  // 10
-};
-
-struct Object_141c34350 {
-    char unk00[0x20];
-    Data_141c34350* data;  // 20
-};
-
-// src: reasoned; the data +0x10 value, or 0 without data. Name unknown.
-unsigned int NiBoolInterpolator_GetKeyCount(const Object_141c34350* object)
-{
-    Data_141c34350* data = object->data;
-    if (!data) {
-        return 0;
-    }
-    return data->value;
-}
-}   // namespace f4m_141c34350
-
 // @f4 0x141c34360
 // NiBoolInterpolator::GetKeyType   niboolinterpolator.cpp:54
 namespace f4m_141c34370 {
@@ -617,17 +559,6 @@ unsigned int NiBoolInterpolator_GetKeyType(const Object_141c34370* object)
     return data->value;
 }
 }   // namespace f4m_141c34370
-
-// @f4 0x141c34380
-// NiBoolInterpolator::GetKeyContent   niboolinterpolator.cpp:68
-namespace f4m_141c34390 {
-class NiBoolInterpolator;
-
-unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
-{
-    return 5u;
-}
-}   // namespace f4m_141c34390
 
 // @f4 0x141c34390
 // NiBoolInterpolator::GetKeyArray   niboolinterpolator.cpp:75
@@ -676,51 +607,6 @@ unsigned long long NiBoolInterpolator_GetKeyStride(const Object_141c343c0* objec
     return data->value;
 }
 }   // namespace f4m_141c343c0
-
-// @f4 0x141c343d0
-// NiBoolInterpolator::GetChannelPosed   niboolinterpolator.cpp:103
-namespace f4m_141c343e0 {
-// Posed (any channel) when there is no key data and the value differs from the invalid value.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-extern bool NiInterpolator_INVALID_BOOL;   // the value that marks an interpolator's bool as invalid
-
-// Private stand-ins until include/ has the types; fields named in our own words.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (NiBoolData)
-class NiBoolData : public NiObject
-{
-};
-
-// src: RTTI (NiBoolInterpolator)
-class NiBoolInterpolator : public NiObject
-{
-public:
-    bool NiBoolInterpolator_GetChannelPosed(uint16_t channel) const;
-
-    unsigned char unknown010[0x8];
-    bool value;
-    unsigned char unknown019[0x7];
-    NiBoolData* data;
-};
-
-bool NiBoolInterpolator::NiBoolInterpolator_GetChannelPosed(uint16_t channel) const
-{
-    if (data != NULL)
-        return false;
-    if (value == NiInterpolator_INVALID_BOOL)
-        return false;
-    return true;
-}
-}   // namespace f4m_141c343e0
 
 // @f4 0x141c343f0
 // NiBoolInterpolator::Collapse   niboolinterpolator.cpp:113
@@ -896,26 +782,6 @@ void NiBoolInterpolator::Collapse()
 }
 }   // namespace f4m_141c34400
 
-// @f4 0x141c344e0
-// NiBoolInterpolator::GuaranteeTimeRange   niboolinterpolator.cpp:163
-namespace f4m_141c344f0 {
-void NiBoolData_GuaranteeKeysAtStartAndEnd(void* data);
-
-struct Object_141c344f0 {
-    char unk00[0x20];
-    void* data;  // 20
-};
-
-// src: reasoned; NiBoolData_GuaranteeKeysAtStartAndEnd on the data when there is some. Name unknown.
-void NiBoolInterpolator_GuaranteeTimeRange(const Object_141c344f0* object)
-{
-    void* data = object->data;
-    if (data) {
-        NiBoolData_GuaranteeKeysAtStartAndEnd(data);
-    }
-}
-}   // namespace f4m_141c344f0
-
 // @f4 0x141c34500
 // NiBoolInterpolator::GetSequenceInterpolator   niboolinterpolator.cpp:176
 namespace f4m_141c34510 {
@@ -993,19 +859,6 @@ NiInterpolator* NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, fl
     return interp;
 }
 }   // namespace f4m_141c34510
-
-// @f4 0x141c345c0
-// CreateNS_NiBoolInterpolator::Create   niboolinterpolator.cpp:246
-namespace f4m_141c345d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBoolInterpolator_CreateObject();
-
-void CreateNS_NiBoolInterpolator_Create(void)
-{
-    NiBoolInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c345d0
 
 // @f4 0x141c34650
 // NiBoolInterpolator::`scalar deleting destructor'

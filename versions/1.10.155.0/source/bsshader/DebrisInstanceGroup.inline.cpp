@@ -10,6 +10,8 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/debrisinstancedata.h"
 #include "bsshader/debrisinstancegroup.h"

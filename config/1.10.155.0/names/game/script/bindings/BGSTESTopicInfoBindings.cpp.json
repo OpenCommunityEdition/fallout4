@@ -80,8 +80,6 @@
 "?UnpackScriptForm_14144f6b0@f4m_14144f6b0@@YAPEAXPEBX@Z": "?ExtractFromVariable@?$TypeTraits@PEAVTESTopicInfo@@@BSScript@@SAPEAVTESTopicInfo@@AEBVVariable@2@AEAVIVirtualMachine@2@@Z",
 "?etMemContextS@f4m_14144f310@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_14144f3f0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?lambda_bd2a90c3@f4m_14144ed70@@YAHPEAUClosable221@1@@Z": "<lambda_bd2a90c310ed6872f4601f060bca044d>::<helper_func_cdecl>",
-"?lambda_bd2a90c3_op_call@f4m_14144ed40@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_bd2a90c310ed6872f4601f060bca044d>::operator()",
 "?mem_TopicInfo_GetOwningQuest@GameScript@f4m_14144eda0@@YAPEAVTESQuest@2@PEAVIVirtualMachine@BSScript@2@IPEAVTESTopicInfo@2@@Z": "?mem_TopicInfo_GetOwningQuest@?A0xccac3d5a@GameScript@@YAPEAVTESQuest@@PEAVIVirtualMachine@BSScript@@IPEAVTESTopicInfo@@@Z",
 "?mem_TopicInfo_HasBeenSaid@GameScript@f4m_14144eff0@@YA_NPEAVIVirtualMachine@BSScript@2@IPEAVTESTopicInfo@2@@Z": "`GameScript::BindTESTopicInfoToScript'::`2'::mem_TopicInfo_HasBeenSaid::TopicInfo_HasBeenSaid",
 "DAT_142cbe110": "??_C@_09DDGLGAGO@TopicInfo?$AA@"

@@ -179,18 +179,6 @@ uint64_t NiPoint3Interpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c42a70
 
-// @f4 0x141c42ad0
-// NiPoint3Interpolator::LinkObject   nipoint3interpolator.cpp:257
-namespace f4m_141c42ae0 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void NiPoint3Interpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c42ae0
-
 // @f4 0x141c42ae0
 // NiPoint3Interpolator::RegisterStreamables   nipoint3interpolator.cpp:262
 namespace f4m_141c42af0 {
@@ -544,17 +532,6 @@ uint32_t NiPoint3Interpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c42ee0
 
-// @f4 0x141c42f20
-// NiPoint3Interpolator::GetKeyChannelCount   nipoint3interpolator.cpp:41
-namespace f4m_141c42f30 {
-class NiPoint3Interpolator;
-
-unsigned int NiPoint3Interpolator_GetKeyChannelCount(const NiPoint3Interpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c42f30
-
 // @f4 0x141c42f30
 // NiPoint3Interpolator::GetKeyCount   nipoint3interpolator.cpp:47
 namespace f4m_141c42f40 {
@@ -594,17 +571,6 @@ unsigned int DataOwner::NiPoint3Interpolator_GetKeyType()
 	return m_data->m_value;
 }
 }   // namespace f4m_141c42f60
-
-// @f4 0x141c42f70
-// NiPoint3Interpolator::GetKeyContent   nipoint3interpolator.cpp:71
-namespace f4m_141c42f80 {
-class NiPoint3Interpolator;
-
-unsigned int NiPoint3Interpolator_GetKeyContent(const NiPoint3Interpolator*)
-{
-    return 1u;
-}
-}   // namespace f4m_141c42f80
 
 // @f4 0x141c42f80
 // NiPoint3Interpolator::GetKeyArray   nipoint3interpolator.cpp:78
@@ -672,19 +638,6 @@ void UpdateOptionalData(Record_141c43150* record, float first, float second)
         NiPosData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
 }
 }   // namespace f4m_141c43150
-
-// @f4 0x141c43220
-// CreateNS_NiPoint3Interpolator::Create   nipoint3interpolator.cpp:246
-namespace f4m_141c43230 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPoint3Interpolator_CreateObject();
-
-void CreateNS_NiPoint3Interpolator_Create(void)
-{
-    NiPoint3Interpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c43230
 
 // @f4 0x141c43230
 // NiPoint3Interpolator::~NiPoint3Interpolator

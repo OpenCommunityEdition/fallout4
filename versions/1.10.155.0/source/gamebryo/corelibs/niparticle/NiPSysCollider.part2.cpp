@@ -2,38 +2,6 @@
 #include "NiObject.h"
 #include <cmath>
 
-// @f4 0x141c80f10
-// NiPSysCollider::IsEqual   nipsyscollider.cpp:202
-namespace f4m_141c80f20 {
-// NiPSysCollider::IsEqual (vtable slot 31): equal when the base class data matches and
-// the bounce, spawn/die flags, spawn modifier, both colliders in the chain and the collider object match.
-
-struct NiPSysCollider
-{
-	char pad00[0x10];
-	float field10;  // +0x10
-	bool field14;  // +0x14
-	bool field15;  // +0x15
-	char pad16[0x2];
-	NiObject* field18;  // +0x18
-	char pad20[0x10];
-	NiObject* field30;  // +0x30
-	NiObject* field38;  // +0x38
-};
-
-bool NiObject_IsEqual(NiPSysCollider* self, NiPSysCollider* other);
-
-bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* other)
-{
-	return NiObject_IsEqual(self, other) && self->field10 == other->field10
-		&& self->field14 == other->field14
-		&& self->field15 == other->field15
-		&& !(self->field18 && !other->field18 || !self->field18 && other->field18) && (!self->field18 || !other->field18 || self->field18->IsEqual(other->field18))
-		&& !(self->field30 && !other->field30 || !self->field30 && other->field30)
-		&& !(self->field38 && !other->field38 || !self->field38 && other->field38) && (!self->field38 || !other->field38 || self->field38->IsEqual(other->field38));
-}
-}   // namespace f4m_141c80f20
-
 // @f4 0x142af41d0
 // `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
 namespace f4m_142af41e0 {

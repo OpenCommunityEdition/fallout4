@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSectionReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkxMeshSection;
+struct __declspec(dllexport) hkMeshBoneIndexMapping;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -8,7 +11,9 @@
 #include "havok/common/geometryutilities/mesh/indexedtransformset/hkindexedtransformset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/scenedata/material/hkxmaterial.h"
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
+#include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexanimation.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 
@@ -21,6 +26,7 @@ template hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::hkArra
 template hkArrayBase<hkMeshBoneIndexMapping>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkRefPtr<hkxMaterial>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkxVertexBuffer>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::~hkArray();
@@ -29,6 +35,7 @@ template hkArrayBase<hkMeshBoneIndexMapping>::~hkArrayBase();
 template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::~hkArrayBase();
 template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::~hkArrayBase();
 template hkRefPtr<hkxIndexBuffer>::~hkRefPtr();
+template hkRefPtr<hkxMaterial>::~hkRefPtr();
 template hkRefPtr<hkxVertexAnimation>::~hkRefPtr();
 template hkRefPtr<hkxVertexBuffer>::~hkRefPtr();
 template void hkRefPtr<hkxIndexBuffer>::operator delete(void *, unsigned __int64);

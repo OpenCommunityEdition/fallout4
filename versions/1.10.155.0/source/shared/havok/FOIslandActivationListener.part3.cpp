@@ -10,65 +10,6 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
-// @f4 0x140631ed0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140631ee0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140631ee0
-
-// @f4 0x140631f20
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140631f30 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140631f30
-
 // @f4 0x140632070
 // FOIslandActivationListener::AddToWorld   foislandactivationlistener.cpp:243
 namespace f4m_140632080 {
@@ -139,30 +80,6 @@ void FOIslandActivationListener_AddToWorld(bhkWorld_140632080* apWorld)
     }
 }
 }   // namespace f4m_140632080
-
-// @f4 0x1406322c0
-// <lambda_c8eeca76d6649cbbb4a4a25718e88b7e>::operator()   aiprocess.h:1380
-namespace f4m_1406322d0 {
-void BSTArray_Add(void* apObject);
-
-int lambda_c8eeca76_op_call(void** appObject)
-{
-	BSTArray_Add(*appObject);
-	return 1;
-}
-}   // namespace f4m_1406322d0
-
-// @f4 0x1406322f0
-// <lambda_b2d8878c089620ac7a17b04c4d05147b>::operator()   aiprocess.h:1395
-namespace f4m_140632300 {
-void BSTArray_Add_2(void* apObject);
-
-int lambda_b2d8878c_op_call(void** appObject)
-{
-	BSTArray_Add_2(*appObject);
-	return 1;
-}
-}   // namespace f4m_140632300
 
 // @f4 0x140632520
 // FOIslandActivationListener::ReferenceActivated   foislandactivationlistener.cpp:63
@@ -862,86 +779,6 @@ bool lambda_bd5e99aa(void* const& item)
     return true;
 }
 }   // namespace f4m_140632c30
-
-// @f4 0x140632c90
-// <lambda_5de84b9165a05fa9c7601d7c5e67920b>::operator()   aiprocess.h:1441
-namespace f4m_140632ca0 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry140632ca0 {
-    TESForm* form;
-};
-
-struct FormTypeCollector140632ca0 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry140632ca0* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_140632ca0(FormTypeCollector140632ca0* collector, const FormEntry140632ca0& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140632ca0
-
-// @f4 0x140632cd0
-// <lambda_e1f805ad554d4c86b0be56dd18a6eb28>::operator()   aiprocess.h:1453
-namespace f4m_140632ce0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_e1f805ad_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140632ce0
-
-// @f4 0x140632d10
-// <lambda_328840f6451caf02b689490a722e06aa>::operator()   aiprocess.h:1441
-namespace f4m_140632d20 {
-struct Form_140632d20
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140632d20
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140632d20** form);
-
-struct Functor_140632d20
-{
-    const uint8_t* formType;
-    Collector_140632d20** collector;
-
-    uint32_t operator()(Form_140632d20** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_328840f6_op_call(Functor_140632d20* self, Form_140632d20** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140632d20
 
 // @f4 0x140632d80
 // BSVisit::TraverseScenegraphNPCollision<<lambda_6675c7e1e288f218b85012ef8dac747a> >   bsnodevisitation.h:241
@@ -1686,28 +1523,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d9230
 
-// @f4 0x1429d9230
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d9240 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d9240
-
-// @f4 0x1429d9240
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429d9250 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d9250
-
 // @f4 0x1429d9250
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d9260 {
@@ -1886,26 +1701,6 @@ void DestroyNiPtrArray_142b70190() {
     }
 }
 }   // namespace f4m_142b70190
-
-// @f4 0x142b701e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b701f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b701f0
-
-// @f4 0x142b701f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b70200 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b70200
 
 // @f4 0x142b70200
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

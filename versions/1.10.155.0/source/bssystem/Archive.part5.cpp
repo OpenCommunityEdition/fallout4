@@ -18,32 +18,6 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141b59f00
-// FindTexturePathOffset   archive.cpp:78
-namespace f4m_141b59f10 {
-extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const char* s2, size_t n);
-
-extern "C" int FindTexturePathOffset_f(const char* path, uint8_t flag)
-{
-    const char* rbx = path;
-    if (path[1] == ':') {
-        rbx = path + 3;
-    }
-    if (*rbx == '\\') {
-        ++rbx;
-    }
-    if (_strnicmp(rbx, "data\\", 5) == 0) {
-        rbx += 5;
-    }
-    if (flag != 0) {
-        if (_strnicmp(rbx, "textures\\", 9) == 0) {
-            rbx += 9;
-        }
-    }
-    return static_cast<int>(rbx - path);
-}
-}   // namespace f4m_141b59f10
-
 // @f4 0x141b59f90
 // StandardizeTexturePath   archive.cpp:124
 namespace f4m_141b59fa0 {
@@ -72,27 +46,6 @@ bool StandardizeTexturePath(char const* apInPath, char* apOutPath, unsigned int 
     return true;
 }
 }   // namespace f4m_141b59fa0
-
-// @f4 0x141b5a030
-// StandardizeModelPath   archive.cpp:154
-namespace f4m_141b5a040 {
-extern const char DAT_142cada64[];  // 3-char extension
-
-// src: PC_PDB_2019 0x141b5a040
-void StandardizeModelPath(const char* apFileName, char* apStandardizedFileName, unsigned __int64 auiOutSize)
-{
-	size_t len = strlen(apFileName);
-	if (len > 3 && !_stricmp(apFileName + len - 3, DAT_142cada64)) {
-		strcpy_s(apStandardizedFileName, auiOutSize, "Trees");
-		strcat_s(apStandardizedFileName, auiOutSize, apFileName);
-	} else if (_strnicmp(apFileName, "meshes\\", 7)) {
-		strcpy_s(apStandardizedFileName, auiOutSize, "meshes\\");
-		strcat_s(apStandardizedFileName, auiOutSize, apFileName);
-	} else {
-		strcpy_s(apStandardizedFileName, auiOutSize, apFileName);
-	}
-}
-}   // namespace f4m_141b5a040
 
 // @f4 0x141b5a100
 // ArchiveManager::Init   archive.cpp:326
@@ -762,20 +715,6 @@ bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeInd
 }
 }   // namespace f4m_141b5b4a0
 
-// @f4 0x141b5c970
-// ArchiveManager::WildCardMatch   archive.cpp:1467
-namespace f4m_141b5c980 {
-extern "C" void BSHash_ctor(void* self, void* a, uint32_t b);
-extern "C" int BSHash_WildCardCompare(void* self, void* a);
-
-extern "C" bool ArchiveManager_WildCardMatch(void* a, void* b)
-{
-    uint8_t local[8];
-    BSHash_ctor(local, a, 0);
-    return BSHash_WildCardCompare(b, local) == 0;
-}
-}   // namespace f4m_141b5c980
-
 // @f4 0x141b5c9d0
 // ArchiveManager::GetArchiveTypeFromFileExtension   archive.cpp:1430
 namespace f4m_141b5c9e0 {
@@ -828,16 +767,6 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
     return static_cast<ARCHIVE_TYPE>(0x100);
 }
 }   // namespace f4m_141b5c9e0
-
-// @f4 0x141b5ca70
-// ArchiveManager::OutputProfileStats   archive.cpp:196
-namespace f4m_141b5ca80 {
-// Always false (a trivial override).
-bool ArchiveManager_OutputProfileStats()
-{
-    return false;
-}
-}   // namespace f4m_141b5ca80
 
 // @f4 0x141b5ca80
 // ArchiveManager::CleanupArchiveStringsAfterStartup   archive.cpp:714
@@ -922,17 +851,6 @@ void ArchiveManager::CleanupArchiveStringsAfterStartup() throw()
     }
 }
 }   // namespace f4m_141b5ca90
-
-// @f4 0x141b5cbb0
-// ArchiveManager::SetStartupFinished   archive.cpp:393
-namespace f4m_141b5cbc0 {
-extern uint64_t ArchiveManager_uiArchiveFileBufferSizeS;
-
-void ArchiveManager_SetStartupFinished()
-{
-    ArchiveManager_uiArchiveFileBufferSizeS = 0x20000;
-}
-}   // namespace f4m_141b5cbc0
 
 // @f4 0x141b5d210
 // Archive::~Archive   archive.cpp:1872
@@ -1036,37 +954,6 @@ struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x8000000
 void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;unsigned f1c8,flags,count,f1d4;void* p1d8;void* p1e0;Entry* entries;bool Flag1()const{return(flags&1)!=0;}bool Flag2()const{return(flags>>1)&1;}const char* Archive_GetDirectoryString(size_t);const char* Archive_GetFileString(size_t,size_t);void Archive_PlatformGetLastWriteTime(unsigned __int64*);unsigned Archive_InvalidateOlderFilesByPath(void*,const char*,unsigned __int64*);size_t Archive_FindNewerAndInvalidate();};
 size_t Object::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char path[260];strcpy_s(path,260,DAT_142c56eb0);strcat_s(path,260,Archive_GetDirectoryString(i));if(_access(path,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char full[260];strcpy_s(full,260,path);strcat_s(full,260,DAT_142c4bc50);strcat_s(full,260,Archive_GetFileString(i,j));if(_access(full,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 hash;Archive_PlatformGetLastWriteTime(&hash);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,DAT_142c4bb83,&hash);}return result;}
 }   // namespace f4m_141b5d3d0
-
-// @f4 0x141b5d670
-// Archive::FindFile   archive.cpp:2131
-namespace f4m_141b5d680 {
-struct Arg3;
-
-struct Arg3
-{
-	unsigned __int64 u0;
-};
-
-unsigned char Archive_FindDirectory(unsigned __int64, unsigned __int64, Arg3*, unsigned __int64);
-unsigned char Archive_FindFileInDirectory(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
-
-unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
-{
-	unsigned char r0 = Archive_FindDirectory(auiArg0, auiArg1, apArg3, auiArg5);
-	unsigned __int64 v0;
-	v0 = r0;
-	if ((unsigned char)r0)
-	{
-	unsigned char r1 = Archive_FindFileInDirectory(auiArg0, apArg3->u0, auiArg2, auiArg4, auiArg5, 0);
-	if ((unsigned char)r1)
-	{
-	return 1;
-	}
-	v0 = r1;
-	}
-	return 0;
-}
-}   // namespace f4m_141b5d680
 
 // @f4 0x141b5d6f0
 // Archive::FindDirectory   archive.cpp:2149
@@ -2140,28 +2027,6 @@ extern "C" uint8_t ArchiveFile_Open(FUN_141b5e960_Struct* self)
 }
 }   // namespace f4m_141b5e960
 
-// @f4 0x141b5e9a0
-// ArchiveFile::Seek   archive.cpp:2874
-namespace f4m_141b5e9b0 {
-class Stream_141b5e9b0 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void* Slot07(void* value, unsigned int count);
-};
-
-// src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(Stream_141b5e9b0* stream, void* value)
-{
-    return stream->Slot07(value, 1);
-}
-}   // namespace f4m_141b5e9b0
-
 // @f4 0x141b5e9c0
 // ArchiveFile::Seek   archive.cpp:2887
 namespace f4m_141b5e9d0 {
@@ -2258,28 +2123,6 @@ void Seek(ArchiveFile* file, int64_t offset, uint32_t mode)
     }
 }
 }   // namespace f4m_141b5e9d0
-
-// @f4 0x141b5ea50
-// ArchiveFile::GetSize   archive.cpp:2941
-namespace f4m_141b5ea60 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
-};
-
-void* ArchiveFile_GetSize(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b5ea60
-
-// @f4 0x141b5ea60
-// ArchiveFile::Exist   archive.cpp:3263
-namespace f4m_141b5ea70 {
-struct Obj {
-    char m_pad_0x0[0x1b0];
-    void* m_value;
-};
-
-bool ArchiveFile_Exist(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141b5ea70
 
 // @f4 0x141b5ea80
 // ArchiveFile::RdNoSwap   archive.cpp:3280
@@ -2689,53 +2532,6 @@ uint64_t ArchiveFile_ReadString_2(ArchiveFile* pThis, BSStringT<char, -1, int>* 
 }
 }   // namespace f4m_141b5ef20
 
-// @f4 0x141b5efd0
-// ArchiveFile::DoRead   archive.cpp:3067
-namespace f4m_141b5efe0 {
-// A file inside an archive, read from a position within a known length.  src: RTTI
-struct ArchiveFile
-{
-    uint8_t pad000[0x180];
-    size_t position;  // 0x180
-    size_t length;    // 0x188
-
-    size_t ArchiveFile_DoRead(void* buffer, size_t size);
-};
-
-size_t ArchiveFile_ReadFromBuffer(ArchiveFile* file, void* buffer, size_t size);
-
-// Reads up to size bytes, clamped to the end of the file, and advances the position.
-size_t ArchiveFile::ArchiveFile_DoRead(void* buffer, size_t size)
-{
-    if (position + size > length)
-    {
-        if (position > length)
-        {
-            position = length;
-            size = 0;
-        }
-        else
-        {
-            size = length - position;
-        }
-    }
-    size_t read = ArchiveFile_ReadFromBuffer(this, buffer, size);
-    position += read;
-    return read;
-}
-}   // namespace f4m_141b5efe0
-
-// @f4 0x141b5f030
-// ArchiveFile::DoWrite   archive.cpp:3252
-namespace f4m_141b5f040 {
-class ArchiveFile;
-
-int ArchiveFile_DoWrite(const ArchiveFile*)
-{
-    return 0;
-}
-}   // namespace f4m_141b5f040
-
 // @f4 0x141b5f040
 // CompressedArchiveFile::~CompressedArchiveFile   archive.cpp:3322
 namespace f4m_141b5f050 {
@@ -2815,85 +2611,6 @@ extern "C" uint8_t CompressedArchiveFile_Open(FUN_141b5e960_Struct* self)
     return 1;
 }
 }   // namespace f4m_141b5f100
-
-// @f4 0x141b5f140
-// CompressedArchiveFile::Seek   archive.cpp:3356
-namespace f4m_141b5f150 {
-class Stream_141b5f150 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void* Slot07(void* value, unsigned int count);
-};
-
-// src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(Stream_141b5f150* stream, void* value)
-{
-    return stream->Slot07(value, 1);
-}
-}   // namespace f4m_141b5f150
-
-// @f4 0x141b5f160
-// CompressedArchiveFile::Seek   archive.cpp:3369
-namespace f4m_141b5f170 {
-// A file stream over a compressed archive entry.  src: RTTI
-class CompressedArchiveFile {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual uint64_t Read(void* buffer, uint64_t size);
-    virtual void Unk06();
-    virtual void CompressedArchiveFile_Seek_2(uint64_t size);
-
-    uint64_t position;
-};
-
-// Skips size bytes by reading them into nowhere.
-void CompressedArchiveFile::CompressedArchiveFile_Seek_2(uint64_t size) {
-    position += Read(0, size);
-}
-}   // namespace f4m_141b5f170
-
-// @f4 0x141b5f190
-// CompressedArchiveFile::GetSize   archive.cpp:3385
-namespace f4m_141b5f1a0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
-};
-
-void* CompressedArchiveFile_GetSize(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b5f1a0
-
-// @f4 0x141b5f1a0
-// CompressedArchiveFile::GetFileSize   archive.cpp:3394
-namespace f4m_141b5f1b0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
-};
-
-void* CompressedArchiveFile_GetFileSize(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b5f1b0
-
-// @f4 0x141b5f1b0
-// CompressedArchiveFile::Exist   archive.cpp:3542
-namespace f4m_141b5f1c0 {
-struct Obj {
-    char m_pad_0x0[0x1b0];
-    void* m_value;
-};
-
-bool CompressedArchiveFile_Exist(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141b5f1c0
 
 // @f4 0x141b5f1d0
 // CompressedArchiveFile::RdNoSwap   archive.cpp:3650
@@ -3124,70 +2841,6 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
     return uiBytesRead;
 }
 }   // namespace f4m_141b5f3f0
-
-// @f4 0x141b5f5d0
-// CompressedArchiveFile::ReadString   archive.cpp:3513
-namespace f4m_141b5f5e0 {
-class CompressedArchiveFile;
-
-int CompressedArchiveFile_ReadString(const CompressedArchiveFile*)
-{
-    return 0;
-}
-}   // namespace f4m_141b5f5e0
-
-// @f4 0x141b5f5e0
-// CompressedArchiveFile::ReadString   archive.cpp:3519
-namespace f4m_141b5f5f0 {
-class CompressedArchiveFile;
-
-int CompressedArchiveFile_ReadString_2(const CompressedArchiveFile*)
-{
-    return 0;
-}
-}   // namespace f4m_141b5f5f0
-
-// @f4 0x141b5f5f0
-// CompressedArchiveFile::DoRead   archive.cpp:3500
-namespace f4m_141b5f600 {
-void CompressedArchiveFile_StandardReadF();
-
-void CompressedArchiveFile_DoRead(void)
-{
-    CompressedArchiveFile_StandardReadF();
-    return;
-}
-}   // namespace f4m_141b5f600
-
-// @f4 0x141b5f600
-// CompressedArchiveFile::DoWrite   archive.cpp:3531
-namespace f4m_141b5f610 {
-class CompressedArchiveFile;
-
-int CompressedArchiveFile_DoWrite(const CompressedArchiveFile*)
-{
-    return 0;
-}
-}   // namespace f4m_141b5f610
-
-// @f4 0x141b5f610
-// StandardizeDataPath   archive.cpp:175
-namespace f4m_141b5f620 {
-// src: PC_PDB_2019 0x141b5f620
-void StandardizeDataPath(char const* apFileName, char* apStandardizedFileName, unsigned __int64 auiOutSize)
-{
-    size_t length = strlen(apFileName);
-
-    const char* source = apFileName;
-    if (length > 3 && apFileName[1] == ':')
-        source += 3;
-
-    if (_strnicmp(source, "data\\", 5) == 0)
-        source += 5;
-
-    strcpy_s(apStandardizedFileName, auiOutSize, source);
-}
-}   // namespace f4m_141b5f620
 
 // @f4 0x141b5f690
 // QuickSortHashArray   archive.cpp:1087

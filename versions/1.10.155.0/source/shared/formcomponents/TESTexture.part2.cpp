@@ -9,51 +9,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140169070
-// TESTexture::TESTexture   testexture.cpp:29
-namespace f4m_140169080 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142c5a418[];
-void BSFixedString_ctor(void* apThis);
-void TESTexture_InitializeDataComponent(Object* apThis);
-
-Object* TESTexture_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c5a418;
-	BSFixedString_ctor(&apThis->k8);
-	TESTexture_InitializeDataComponent(apThis);
-	return apThis;
-}
-}   // namespace f4m_140169080
-
-// @f4 0x1401690b0
-// TESTexture::~TESTexture   testexture.cpp:35
-namespace f4m_1401690c0 {
-extern "C" {
-    void BSFixedString_dtor(void* param1);
-}
-
-extern "C" {
-    const void* DAT_142c5a418[];
-    const void* DAT_142c4bf38[];
-}
-
-void TESTexture_dtor(void* param1) {
-    *(const void**)param1 = DAT_142c5a418;
-    BSFixedString_dtor((uint8_t*)param1 + 0x8);
-    *(const void**)param1 = DAT_142c4bf38;
-}
-}   // namespace f4m_1401690c0
-
 // @f4 0x1401690f0
 // TESTexture::InitializeDataComponent   testexture.cpp:41
 namespace f4m_140169100 {
@@ -99,15 +54,6 @@ void AlchemyItem::TESTexture_InitializeDataComponent() {
     etMemContextS = saved.value;
 }
 }   // namespace f4m_140169100
-
-// @f4 0x140169180
-// TESTexture::ClearDataComponent   testexture.cpp:58
-namespace f4m_140169190 {
-// Does nothing (an empty override or callback).
-void TESTexture_ClearDataComponent()
-{
-}
-}   // namespace f4m_140169190
 
 // @f4 0x140169190
 // TESTexture::CopyComponent   testexture.cpp:110
@@ -177,19 +123,6 @@ bool Component::TESTexture_CompareComponent(Component* other){
  return false;
 }
 }   // namespace f4m_140169230
-
-// @f4 0x1401692f0
-// TESTexture::GetAsNormalFile   testexture.cpp:147
-namespace f4m_140169300 {
-unsigned __int64 BSFixedString_QString(unsigned __int64);
-void TESTexture_GetAsNormalFile(unsigned __int64, unsigned __int64);
-
-void TESTexture_GetAsNormalFile_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = BSFixedString_QString(auiArg0 + 8);
-	TESTexture_GetAsNormalFile(auiArg1, r0);
-}
-}   // namespace f4m_140169300
 
 // @f4 0x140169320
 // TESTexture::GetAsNormalFile   testexture.cpp:156
@@ -429,29 +362,6 @@ uint64_t TESTexture_GetMessageIconName(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_1401696f0
 
-// @f4 0x140169760
-// TESTexture::GetDefaultPath   testexture.cpp:284
-namespace f4m_140169770 {
-class TESTexture;
-
-// src: CommonLibF4 TESTexture::GetDefaultPath and the TESTexture vtable.
-const char* GetTextureDefaultPath(const TESTexture*)
-{
-    return "Textures\\";
-}
-}   // namespace f4m_140169770
-
-// @f4 0x140169770
-// <lambda_291d3e6e93028d497319d9266a498820>::<lambda_291d3e6e93028d497319d9266a498820>   bsqueuedresourcecollection.h:216
-namespace f4m_140169780 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_291d3e6e_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140169780
-
 // @f4 0x140169780
 // <lambda_291d3e6e93028d497319d9266a498820>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140169790 {
@@ -569,43 +479,6 @@ bool lambda_13f0742c(void** handle)
 }
 }   // namespace f4m_140169990
 
-// @f4 0x1401699b0
-// TESTexture::`scalar deleting destructor'
-namespace f4m_1401699c0 {
-extern const void* const DAT_142c5a418[];
-void BSFixedString_dtor(void* subobject);
-extern const void* const DAT_142c4bf38[];
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI TESTexture; REASONED destroys the object and conditionally releases its storage.
-void* DeleteTESTexture(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c5a418;
-    BSFixedString_dtor(static_cast<unsigned char*>(object) + 8);
-    *static_cast<const void* const**>(object) = DAT_142c4bf38;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1401699c0
-
-// @f4 0x1429ace90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429acea0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429acea0
-
 // @f4 0x1429acea0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429aceb0 {
@@ -628,16 +501,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429acec0
-
-// @f4 0x142b584a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b584b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b584b0
 
 // @f4 0x142b584b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

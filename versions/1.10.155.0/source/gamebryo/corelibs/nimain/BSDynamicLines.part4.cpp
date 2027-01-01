@@ -156,30 +156,6 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_1429769f0
 
-// @f4 0x142976ae0
-// BSDynamicLines::LinkObject   bsdynamiclines.cpp:180
-namespace f4m_142976af0 {
-void BSGeometry_LinkObject();
-
-void BSDynamicLines_LinkObject(void)
-{
-    BSGeometry_LinkObject();
-    return;
-}
-}   // namespace f4m_142976af0
-
-// @f4 0x142976af0
-// BSDynamicLines::RegisterStreamables   bsdynamiclines.cpp:185
-namespace f4m_142976b00 {
-void BSGeometry_RegisterStreamables();
-
-void BSDynamicLines_RegisterStreamables(void)
-{
-    BSGeometry_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_142976b00
-
 // @f4 0x142976b00
 // BSDynamicLines::SaveBinary   bsdynamiclines.cpp:190
 namespace f4m_142976b10 {
@@ -225,76 +201,6 @@ void BSDynamicLines::BSDynamicLines_SaveBinary(ObjectStream* stream)
     stream->binaryStream->Write(&lineCount, 4);
 }
 }   // namespace f4m_142976b10
-
-// @f4 0x142976b50
-// BSDynamicLines::IsEqual   bsdynamiclines.cpp:202
-namespace f4m_142976b60 {
-class BSDynamicLines;
-
-bool BSDynamicLines_IsEqual(const BSDynamicLines*)
-{
-    return false;
-}
-}   // namespace f4m_142976b60
-
-// @f4 0x142976c40
-// BSDynamicLines::BSDynamicLines   bsdynamiclines.cpp:27
-namespace f4m_142976c50 {
-// src: PC_PDB_2019 0x142976c50
-// BSDynamicLines::BSDynamicLines (Gamebryo/CoreLibs/NiMain/BSDynamicLines.cpp): line geometry whose vertex data is
-// rewritten each frame from a CPU-side buffer guarded by a spin lock.
-
-void* NiMalloc(size_t stSize) throw();
-
-// Spin lock that is zeroed by its constructor.
-struct ConstructedSpinLock : BSSpinLock
-{
-    ConstructedSpinLock() { owningThread = 0; lockCount = 0; }
-};
-
-class BSGeometry;
-void BSGeometry_SetVertexDesc(BSGeometry* apGeometry, uint64_t auiVertexDesc) throw();   // BSGeometry::SetVertexDesc
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-
-    char pad008[0x158 - 0x8];       // NiAVObject data, not used here
-    uint8_t ucType;                 // 158 geometry type
-    char pad159[0x160 - 0x159];
-};
-
-class BSLines : public BSGeometry
-{
-public:
-    BSLines();
-
-    uint16_t usLineCount;           // 160
-    uint16_t usVertexCount;         // 162
-    char pad164[0x170 - 0x164];
-};
-
-class BSDynamicLines : public BSLines
-{
-public:
-    BSDynamicLines(unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiLineCount, unsigned int auiDynamicBufferSize);
-
-    unsigned int uiDynamicDataSize;                     // 170
-    ConstructedSpinLock DynamicDataAccessSpinLock;      // 174
-    void* pDynamicData;                                 // 180
-};
-
-BSDynamicLines::BSDynamicLines(unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiLineCount, unsigned int auiDynamicBufferSize)
-{
-    ucType = 13;
-    BSGeometry_SetVertexDesc(this, auiVertexDesc);
-    usVertexCount = static_cast<uint16_t>(auiVertexCount);
-    usLineCount = static_cast<uint16_t>(auiLineCount);
-    uiDynamicDataSize = auiDynamicBufferSize;
-    pDynamicData = NiMalloc(auiDynamicBufferSize);
-}
-}   // namespace f4m_142976c50
 
 // @f4 0x142976cf0
 // BSDynamicLines::BSDynamicLines   bsdynamiclines.cpp:47
@@ -367,24 +273,6 @@ extern "C" void BSDynamicLines_dtor(BSDynamicLines_142976d50* self)
 }
 }   // namespace f4m_142976d50
 
-// @f4 0x142976da0
-// BSDynamicLines::LockDynamicData   bsdynamiclines.cpp:68
-namespace f4m_142976db0 {
-struct Object_142976db0 {
-    char pad00[0x174];
-    char lock[0xc];   // 174
-    void* value;      // 180
-};
-void BSSpinLock_Lock(void* lock, uint32_t value);
-
-// Runs BSSpinLock_Lock on the member at +0x174 and returns the pointer at +0x180.
-void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
-{
-    BSSpinLock_Lock(object->lock, 0);
-    return object->value;
-}
-}   // namespace f4m_142976db0
-
 // @f4 0x142976dd0
 // BSDynamicLines::UnlockDynamicData   bsdynamiclines.cpp:81
 namespace f4m_142976de0 {
@@ -411,41 +299,6 @@ void BSDynamicLines_UnlockDynamicData(LockOwner* self)
     }
 }
 }   // namespace f4m_142976de0
-
-// @f4 0x142976e00
-// BSDynamicLines::SetDynamicDataSize   bsdynamiclines.cpp:86
-namespace f4m_142976e10 {
-struct BSDynamicLines;
-
-struct BSDynamicLines
-{
-    void SetDynamicDataSize(uint32_t);
-
-    uint8_t unknown000[0x170];
-    uint32_t uiDynamicDataSize;
-    uint8_t unknown174[0xc];
-    void* unknown180;
-};
-
-void* NiMalloc_f(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
-void NiFree_f(void*);  // NiFree (src: f4decomp symbol map)
-
-// src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void BSDynamicLines::SetDynamicDataSize(uint32_t dynamicDataSize)
-{
-    void* object;
-
-    if (dynamicDataSize != this->uiDynamicDataSize)
-    {
-        NiFree_f(this->unknown180);
-        object = NiMalloc_f((uint64_t)dynamicDataSize);
-        this->uiDynamicDataSize = dynamicDataSize;
-        this->unknown180 = object;
-        return;
-    }
-    this->uiDynamicDataSize = dynamicDataSize;
-}
-}   // namespace f4m_142976e10
 
 // @f4 0x142976e60
 // BSDynamicLines::UpdateDynamicPositions   bsdynamiclines.cpp:102

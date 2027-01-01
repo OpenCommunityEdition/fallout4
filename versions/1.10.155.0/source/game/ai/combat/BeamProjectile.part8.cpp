@@ -14,48 +14,6 @@
 #include <cstdlib>
 #include <cstring>
 
-// @f4 0x140fa4170
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fa4180 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fa4180
-
-// @f4 0x140fa41c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fa41d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140fa41d0
-
 // @f4 0x140fa4e50
 // BeamProjectile::GetCastResultValid   beamprojectile.cpp:573
 namespace f4m_140fa4e60 {
@@ -962,20 +920,6 @@ bool lambda_f53c9304_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140fa5d10
 
-// @f4 0x140fa5d80
-// <lambda_7c6265b1953e0e0a00f388ab88da512d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fa5d90 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7c6265b1_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fa5d90
-
 // @f4 0x140fa5e10
 // <lambda_6882efeac053298eada8499c8622b9a3>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140fa5e20 {
@@ -1002,62 +946,6 @@ bool lambda_6882efea(void* entry)
     return true;
 }
 }   // namespace f4m_140fa5e40
-
-// @f4 0x140fa5e80
-// <lambda_63f82da83b95e924ccb716a9edc20ec8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fa5e90 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_63f82da8_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140fa5e90
-
-// @f4 0x140fa5ed0
-// <lambda_63f82da83b95e924ccb716a9edc20ec8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fa5ee0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_63f82da8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140fa5ee0
 
 // @f4 0x140fa6100
 // BSVisit::TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>   bsnodevisitation.h:130
@@ -1304,65 +1192,6 @@ int BSVisit_TraverseScenegraphNodes(Node* start, Context** ctx)
 }
 }   // namespace f4m_140fa62b0
 
-// @f4 0x140fa6370
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BeamProjectileImpactEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140fa6380 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140fa6380
-
-// @f4 0x140fa63c0
-// BSTEventSource<BeamProjectileImpactEvent>::BSTEventSource<BeamProjectileImpactEvent>   bstevent.h:126
-namespace f4m_140fa63d0 {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct LockedLists140FA63D0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
-
-    LockedLists140FA63D0();
-};
-
-// Starts unlocked with empty lists.
-LockedLists140FA63D0::LockedLists140FA63D0() : flag(false)
-{
-}
-}   // namespace f4m_140fa63d0
-
 // @f4 0x140fa64d0
 // ProjectileLaunchData::ProjectileLaunchData
 namespace f4m_140fa64e0 {
@@ -1444,32 +1273,6 @@ uint64_t ProjectileLaunchData_ctor(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 }   // namespace f4m_140fa64e0
-
-// @f4 0x140fa6870
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent> *,BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BeamProjectileImpactEvent> *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140fa6880 {
-struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBeamProjectileImpactEventPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140fa6880
 
 // @f4 0x140fa68e0
 // BSTEventSource<BeamProjectileImpactEvent>::~BSTEventSource<BeamProjectileImpactEvent>
@@ -1556,45 +1359,6 @@ extern "C" void BeamProjectile_dtor(Cls_140fa6990* self)
     Projectile_dtor(self);
 }
 }   // namespace f4m_140fa6990
-
-// @f4 0x140fa69d0
-// hkRefPtr<hknpBSWorld const >::operator=   hkrefptr.inl:109
-namespace f4m_140fa69e0 {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
-void hkRefPtr_op_assign(SharedObject** slot, SharedObject* object)
-{
-    if (object && object->owners) {
-        long old;
-        long updated;
-        do {
-            old = object->bits;
-            updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
-    }
-    SharedObject* previous = *slot;
-    if (previous && previous->owners) {
-        long old;
-        long updated;
-        do {
-            old = previous->bits;
-            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
-        if ((unsigned short)updated == 0)
-            previous->vtable[3](previous);
-    }
-    *slot = object;
-}
-}   // namespace f4m_140fa69e0
 
 // @f4 0x140fa6ab0
 // `anonymous namespace'::RegisterProceduralGeomFunctor::operator()   beamprojectile.cpp:49
@@ -1854,188 +1618,6 @@ Child* child;void Projectile_dtor();Object* BeamProjectile_scalar_deleting_destr
 Object* Object::BeamProjectile_scalar_deleting_destructor(unsigned flags){Release(child);sinkVtable=DAT_142d53438;member278.BSTEventSource_dtor();Projectile_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,true);}return this;}
 }   // namespace f4m_140fa6c10
 
-// @f4 0x140fa6d40
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140fa6d50 {
-struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
-
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBeamProjectileImpactEventPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140fa6d50
-
-// @f4 0x140fa6e20
-// BSTEventSource<BeamProjectileImpactEvent>::Notify   bstevent.h:207
-namespace f4m_140fa6e30 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown140fa6e30Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown140fa6e30Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = DAT_142c496c8;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent140fa6e30;
-class Unknown140fa6e30;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink140fa6e30 {
-public:
-    virtual ~UnknownSink140fa6e30();
-    virtual int ProcessEvent(const UnknownEvent140fa6e30* event, Unknown140fa6e30* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class Unknown140fa6e30 {
-public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink140fa6e30*> sinks;
-    BSTArray<UnknownSink140fa6e30*> pendingRegisters;
-    BSTArray<UnknownSink140fa6e30*> pendingUnregisters;
-    int8_t notifying;
-
-    void BSTEventSource_Notify(const UnknownEvent140fa6e30* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown140fa6e30::BSTEventSource_Notify(const UnknownEvent140fa6e30* event)
-{
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
-            }
-        }
-        pendingRegisters.Clear();
-    }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
-                break;
-            }
-        }
-    }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
-            }
-        }
-        pendingUnregisters.Clear();
-    }
-    lock.Unlock();
-}
-}   // namespace f4m_140fa6e30
-
 // @f4 0x142ab4860
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ab4870 {
@@ -2068,30 +1650,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142ab48a0
-
-// @f4 0x142ab48a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ab48b0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ab48b0
-
-// @f4 0x142ab48b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142ab48c0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ab48c0
 
 // @f4 0x142ab48c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -2128,18 +1686,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142ab48f0
-
-// @f4 0x142ab4930
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ab4940 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ab4940
 
 // @f4 0x142ab49a0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -2253,26 +1799,6 @@ void DestroyNiPtrArray_142be83b0() {
     }
 }
 }   // namespace f4m_142be83b0
-
-// @f4 0x142be8400
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be8410 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be8410
-
-// @f4 0x142be8410
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142be8420 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be8420
 
 // @f4 0x142be8420
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

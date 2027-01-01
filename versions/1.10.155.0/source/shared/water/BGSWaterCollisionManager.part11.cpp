@@ -11,55 +11,6 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 
-// @f4 0x1407d66b0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d66c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d66c0
-
-// @f4 0x1407d6700
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d6710 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d6710
-
 // @f4 0x1407d6750
 // BGSWaterCollisionManager::PlaySplashEffects   bgswatercollisionmanager.cpp:115
 namespace f4m_1407d6760 {
@@ -1666,27 +1617,6 @@ int lambda_88d50a50_op_call(const Capture* capture, Item* item)
 }
 }   // namespace f4m_1407d94c0
 
-// @f4 0x1407d94f0
-// <lambda_8863b402a64bb150196c1fb2025357ce>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407d9500 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8863b402_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407d9500
-
 // @f4 0x1407d9570
 // <lambda_4cca1c7edd788a00a15922d94bfc0518>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1407d9580 {
@@ -1707,62 +1637,6 @@ bool lambda_4cca1c7e_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_1407d9580
-
-// @f4 0x1407d9600
-// <lambda_f94e63a801a020698eab5d6fdbb8fde4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407d9610 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f94e63a8_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d9610
-
-// @f4 0x1407d9650
-// <lambda_f94e63a801a020698eab5d6fdbb8fde4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407d9660 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f94e63a8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407d9660
 
 // @f4 0x1407d96d0
 // <lambda_32451c1fd8868307f9eba5770277f828>::operator()   bsqueuedresourcecollection.h:251
@@ -1792,27 +1666,6 @@ bool lambda_32451c1f(void* const& item)
     return true;
 }
 }   // namespace f4m_1407d9700
-
-// @f4 0x1407d99a0
-// Find<BGSWaterCollisionManager::RefInWater *,bool __cdecl(BGSWaterCollisionManager::RefInWater const *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >),BSTArrayHeapAllocator,BSPointerHandl   bstarrayalg.h:197
-namespace f4m_1407d99b0 {
-template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    T* items() const { return static_cast<T*>(data); }
-};
-uint32_t Find_f(PointerArray<void*>* array, const uint32_t* key, uint32_t start,
-    bool (*predicate)(void* item, uint32_t* key))
-{
-    uint32_t size = array->size;
-    uint32_t result = 0xffffffff;
-    for (uint32_t i = start; i < size && result == 0xffffffff; ++i)
-    {
-        uint32_t current = *key;
-        if (predicate(array->items()[i], &current))
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_1407d99b0
 
 // @f4 0x1407d9a20
 // BSTArray<BGSWaterCollisionManager::RefInWater *,BSTArrayHeapAllocator>::ForEach<<lambda_7caa45bbede2d6866a8b192258b6a05f> >   bstarray.h:700
@@ -3795,66 +3648,6 @@ extern "C" int hkSignal2_MemberSlot_matchMethod_3(FUN_1403df2a0_Self* self, FUN_
     return 0;
 }
 }   // namespace f4m_1407db3b0
-
-// @f4 0x1407db3e0
-// hkVector4f::mul4   hkvector4f.inl:861
-namespace f4m_1407db3f0 {
-// A four-component float vector stored as one SSE register.
-struct Vec4f
-{
-    __m128 m;
-    void hkVector4f_mul4(const Vec4f* factor);
-};
-
-// Component-wise multiply of this vector by another, in place.
-void Vec4f::hkVector4f_mul4(const Vec4f* factor)
-{
-    m = _mm_mul_ps(factor->m, m);
-}
-}   // namespace f4m_1407db3f0
-
-// @f4 0x1407db3f0
-// hkVector4f::setSub4   hkvector4f.inl:910
-namespace f4m_1407db400 {
-// src: Havok hkVector4
-struct hkVector4_1407db400
-{
-    void hkVector4f_setSub4(const hkVector4_1407db400& a, const hkVector4_1407db400& b); // setSub
-    __m128 quad;
-};
-
-void hkVector4_1407db400::hkVector4f_setSub4(const hkVector4_1407db400& a, const hkVector4_1407db400& b)
-{
-    quad = _mm_sub_ps(a.quad, b.quad);
-}
-}   // namespace f4m_1407db400
-
-// @f4 0x1407db400
-// hkVector4f::setW   hkssevector4.inl:681
-namespace f4m_1407db410 {
-// hkVector4f_setW: recombine the four-float vector at [rcx], taking the high
-// pair of the unpack of [rcx] with [rdx] and the low pair of [rcx] itself.
-// src: reasoned name (SSE shuffle/unpack sequence on a four-float vector)
-void hkVector4f_setW(float* dst, const float* src)
-{
-    __m128 a = _mm_load_ps(dst);
-    __m128 hi = _mm_unpackhi_ps(a, _mm_load_ps(src));
-    __m128 result = _mm_shuffle_ps(a, hi, 0xC4);
-    _mm_store_ps(dst, result);
-}
-}   // namespace f4m_1407db410
-
-// @f4 0x142a68290
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a682a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a682a0
 
 // @f4 0x142a682a0
 // BGSWaterCollisionManager::`dynamic initializer for 'FrameProcessedBodySet''   bgswatercollisionmanager.cpp:103

@@ -3,15 +3,18 @@
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #endif
 
 #ifdef BETAVERSION
 template float * hkMemoryAllocator::_bufAlloc<float>(int &);
 template void hkMemoryAllocator::_bufFree<float>(void *, int);
+template hkArray<float, hkContainerHeapAllocator> & hkArray<float, hkContainerHeapAllocator>::operator=(hkArray<float, hkContainerHeapAllocator> const &);
 template float & hkArrayBase<float>::operator[](int);
 template void hkArrayBase<float>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<float>::copy(float *, float const *, int);
+template hkArrayBase<float> & hkArrayBase<float>::copyFromArray(hkMemoryAllocator &, hkArrayBase<float> const &, hkTrait::TraitBool<1>);
 template int hkArrayBase<float>::getSize() const;
 template void hkArray<float, hkContainerHeapAllocator>::setSize(int);
 #endif

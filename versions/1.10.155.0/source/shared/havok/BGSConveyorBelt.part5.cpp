@@ -588,23 +588,6 @@ uint32_t lambda_1365669b_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140057890
 
-// @f4 0x140057a30
-// <lambda_36ad81089a2d7634b7637bc6fcb3ea88>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140057a30 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_36ad8108_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140057a30
-
 // @f4 0x140057ab0
 // <lambda_9d2ebbad3fa8c59f44a5bd074c33e858>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140057ab0 {
@@ -621,62 +604,6 @@ bool lambda_9d2ebbad_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_140057ab0
-
-// @f4 0x140057b40
-// <lambda_d1f26e28755bab01c5e0351c6307ba6a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140057b40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1f26e28_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140057b40
-
-// @f4 0x140057b90
-// <lambda_d1f26e28755bab01c5e0351c6307ba6a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140057b90 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1f26e28(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140057b90
 
 // @f4 0x140057c10
 // <lambda_92d99a07c3bc78983147c7ac0e9dd471>::operator()   bsqueuedresourcecollection.h:251
@@ -1015,50 +942,6 @@ S* hknpThreadSafetyCheck_Accessor_ctor_2(S* self, void* p)
 }
 }   // namespace f4m_140058280
 
-// @f4 0x1400582a0
-// AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt,BSTCreateFactoryManager<unsigned int,InitActionI,16> >::AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt,BSTCreateFactoryManager<unsigned int,InitAct   bstcreatefactory.h:124
-namespace f4m_1400582a0 {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const DAT_142c4c768;
-// vtable of AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const DAT_142c4c788;
-
-void* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the InitActionI
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSConveyorBeltConveyorBelt(const void** creator, const unsigned int& key)
-{
-    *creator = &DAT_142c4c768;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_2(static_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, key, &self);
-    *creator = &DAT_142c4c788;
-    return creator;
-}
-}   // namespace f4m_1400582a0
-
-// @f4 0x1400582f0
-// AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt,InitActionI>,BSTCreateFactoryManager<unsigned int,InitActionI,16> >::AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::Conveyor   bstfactory.h:205
-namespace f4m_1400582f0 {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-extern const void* const DAT_142c4c768;
-
-void* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
-// (constructor): registers the creator under its key with the InitActionI factory manager.
-const void** AutoRegisterFactory_BGSConveyorBeltConveyorBelt(const void** creator, const unsigned int& key)
-{
-    *creator = &DAT_142c4c768;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_2(static_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, key, &self);
-    return creator;
-}
-}   // namespace f4m_1400582f0
-
 // @f4 0x140058430
 // BGSConveyorBelt::ConveyorBelt::ConveyorBelt   bgsconveyorbelt.cpp:61
 namespace f4m_140058430 {
@@ -1215,23 +1098,6 @@ void bhkAutoWorldMark_dtor(S* self)
 }
 }   // namespace f4m_1400586c0
 
-// @f4 0x140058710
-// BGSConveyorBelt::ConveyorBelt::operator new   bgsconveyorbelt.cpp:53
-namespace f4m_140058710 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* BGSConveyorBelt_ConveyorBelt_op_new(uint64_t size)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    return MemoryManager_Allocate(DAT_1438cc980, size, 16, true);
-}
-}   // namespace f4m_140058710
-
 // @f4 0x140058790
 // BGSConveyorBelt::ConveyorBelt::operator delete   bgsconveyorbelt.cpp:53
 namespace f4m_140058790 {
@@ -1250,111 +1116,6 @@ void FreeAlignedAllocation(void* allocation)
     MemoryManager_Deallocate(&DAT_1438cc980, allocation, true);
 }
 }   // namespace f4m_140058790
-
-// @f4 0x1400588f0
-// AutoRegisterCreator<BGSConveyorBelt::ConveyorBelt,BSTCreateFactoryManager<unsigned int,InitActionI,16> >::`scalar deleting destructor'
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace f4m_1400588f0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-class InitActionI;
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_destructor(IBSTCreator<InitActionI>* object, unsigned int flags)
-{
-    object->IBSTCreator<InitActionI>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400588f0
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x140058940
-// AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt,InitActionI>,BSTCreateFactoryManager<unsigned int,InitActionI,16> >::`scalar deleting destructor'
-namespace f4m_140058940 {
-class InitActionI;
-
-template <class Product>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-struct ConveyorBeltActionRegistrar : IBSTCreator<InitActionI>
-{
-    ConveyorBeltActionRegistrar* AutoRegisterFactory_scalar_deleting_destructor(uint32_t deletionFlags);
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-ConveyorBeltActionRegistrar* ConveyorBeltActionRegistrar::AutoRegisterFactory_scalar_deleting_destructor(uint32_t deletionFlags)
-{
-    IBSTCreator<InitActionI>::~IBSTCreator();
-    if (deletionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140058940
-
-// @f4 0x140058990
-// BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt,InitActionI>::`scalar deleting destructor'
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace f4m_140058990 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-class InitActionI;
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_destructor(IBSTCreator<InitActionI>* object, unsigned int flags)
-{
-    object->IBSTCreator<InitActionI>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140058990
-#pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x140058a30
 // BGSConveyorBelt::ConveyorBelt::`scalar deleting destructor'
@@ -1379,41 +1140,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_140058a30
-
-// @f4 0x140058bd0
-// BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt,InitActionI>::Destroy   bstcreatefactory.h:111
-#pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
-namespace f4m_140058bd0 {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef InitActionI_DESTRUCTOR_DECLARED
-#define InitActionI_DESTRUCTOR_DECLARED
-class InitActionI {
-public:
-    virtual ~InitActionI();
-};
-#endif
-
-void BSTDerivedCreator_Destroy(void*, InitActionI* product)
-{
-    delete product;
-}
-}   // namespace f4m_140058bd0
-#pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
-
-// @f4 0x140058c00
-// LOADED_REF_DATA::GetFlag   tesobjectrefr.h:330
-namespace f4m_140058c00 {
-struct Obj_140058c00 {
-    char pad[0x20];
-    uint16_t flags;
-};
-
-bool LOADED_REF_DATA_GetFlag(const Obj_140058c00* self, uint32_t mask)
-{
-    return (mask & self->flags) != 0;
-}
-}   // namespace f4m_140058c00
 
 // @f4 0x140058c10
 // TESObjectREFR::GetLoadedDataFlag   tesobjectrefr.h:1526
@@ -2418,32 +2144,6 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t argument1)
 }
 }   // namespace f4m_140059840
 
-// @f4 0x1429a2a60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a2a70 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a2a70
-
-// @f4 0x1429a2a70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a2a80 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a2a80
-
 // @f4 0x1429a2a80
 // BGSConveyorBelt::`dynamic initializer for 'ConveyorBeltVelocityNodeNameSC''   bgsconveyorbelt.cpp:419
 namespace f4m_1429a2a90 {
@@ -2477,18 +2177,6 @@ int BGSConveyorBelt_init_ConveyorBeltsNodeNameSC()
     return atexit_f(BGSConveyorBelt_destroy_ConveyorBeltsNodeNameSC);
 }
 }   // namespace f4m_1429a2ac0
-
-// @f4 0x1429a2ae0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a2af0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a2af0
 
 // @f4 0x1429a2af0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -2590,26 +2278,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458cf0f8 = v;
 }
 }   // namespace f4m_1429a2c20
-
-// @f4 0x142b52980
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b52990 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b52990
-
-// @f4 0x142b52990
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b529a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b529a0
 
 // @f4 0x142b529a0
 // BGSConveyorBelt::`dynamic atexit destructor for 'ConveyorBeltVelocityNodeNameSC''

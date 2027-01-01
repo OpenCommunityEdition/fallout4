@@ -7,6 +7,12 @@ class __declspec(dllexport) MemoryLevelManager;
 
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourcecachedrive.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "game/misc/main.h"
 #include "game/misc/memorylevelmanager.h"
@@ -21,5 +27,20 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::CacheEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::CacheEvent> *const &);
+template unsigned int Find<BSTEventSink<BSResource::CacheEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::CacheEvent> *>(BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::CacheEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *> const &);
+template unsigned int Find<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::CacheEvent> *>(BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::CacheEvent> *const &);
+template bool IsInArray<BSTEventSink<BSResource::CacheEvent> *, ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSResource::CacheEvent> *>(BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::CacheEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *> const &);
+template bool IsInArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSResource::CacheEvent> *>(BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSResource::CacheEvent> *const &);
+template BSTEventSink<BSResource::CacheEvent>::~BSTEventSink();
+template BSTEventSink<BSResource::CacheEvent> *const & BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiBound const & BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int) const;
+template bool ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *>::operator()(BSTEventSink<BSResource::CacheEvent> *const &, BSTEventSink<BSResource::CacheEvent> *const &) const;
+template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::CacheEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<const BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator> & (BSFadeNode::*)(), &BSFadeNode::QMergedGeomBounds>;
+template void BSTEventSource<BSResource::CacheEvent>::RegisterSink(BSTEventSink<BSResource::CacheEvent> *);
+template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTEventSource<BSResource::CacheEvent>::UnregisterSink(BSTEventSink<BSResource::CacheEvent> *);

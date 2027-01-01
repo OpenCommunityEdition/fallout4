@@ -15,9 +15,5 @@
 "?hkpConstraintAtomClass@f4m_142b0ab80@@3PAEA": "?hkpConstraintAtomClass@@3VhkClass@@B",
 "?init_hkpBridgeAtomsClass@f4m_142b0ab20@@YAXXZ": "`dynamic initializer for 'hkpBridgeAtomsClass''",
 "?init_hkpBridgeConstraintAtomClass@f4m_142b0ab80@@YAXXZ": "`dynamic initializer for 'hkpBridgeConstraintAtomClass''"
-},
-"3": {
-"?hkpBridgeAtoms_op_new@f4m_141df4380@@YAPEAXPEBXPEAX@Z": "??2hkpBridgeAtoms@@SAPEAX_KPEAX@Z",
-"?hkpBridgeConstraintAtom_op_new@f4m_141df4390@@YAPEAXPEBXPEAX@Z": "??2hkpBridgeConstraintAtom@@SAPEAX_KPEAX@Z"
 }
 }

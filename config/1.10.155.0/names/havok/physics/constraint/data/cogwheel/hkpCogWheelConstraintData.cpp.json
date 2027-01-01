@@ -5,10 +5,8 @@
 },
 "3": {
 "?getType@hkpCogWheelConstraintData@f4m_141f714b0@@UEBAHXZ": "?getType@hkpCogWheelConstraintData@@UEBAHXZ",
-"?hkpCogWheelConstraintAtom_ctor@f4m_141f71600@@YAPEAUObject@1@PEAU21@@Z": "??0hkpCogWheelConstraintAtom@@QEAA@XZ",
 "?hkpCogWheelConstraintData_Atoms_ctor@f4m_141f715e0@@YAPEAUObject@1@PEAU21@@Z": "??0Atoms@hkpCogWheelConstraintData@@QEAA@XZ",
 "?hkpCogWheelConstraintData_Atoms_getAtoms@f4m_141f71610@@YAPEAXPEAX@Z": "?getAtoms@Atoms@hkpCogWheelConstraintData@@QEBAPEBUhkpConstraintAtom@@XZ",
-"?hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms@f4m_141f71620@@YAHXZ": "?getSizeOfAllAtoms@Atoms@hkpCogWheelConstraintData@@QEBAHXZ",
 "?hkpCogWheelConstraintData_getConstraintInfo@f4m_141f715b0@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpCogWheelConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpCogWheelConstraintData_getRuntimeInfo@f4m_141f715d0@@YAXPEAX0PEAUObject@1@@Z": "?getRuntimeInfo@hkpCogWheelConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
 "?hkpConstraintData_getConstraintInfoUtil@f4m_141f715b0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",

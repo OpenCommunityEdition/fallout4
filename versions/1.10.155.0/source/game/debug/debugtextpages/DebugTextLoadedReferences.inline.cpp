@@ -5,6 +5,11 @@ class __declspec(dllexport) BGSLoadedReferenceCollection;
 #endif
 
 #ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #endif
 

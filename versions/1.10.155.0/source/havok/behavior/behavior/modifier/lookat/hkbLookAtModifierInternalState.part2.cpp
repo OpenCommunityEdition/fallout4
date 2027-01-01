@@ -87,24 +87,3 @@ void hkbLookAtModifier_setInternalState(Dest_141fd1b60* dest, Source_141fd1b60* 
     dest->unkD6 = src->unk24;
 }
 }   // namespace f4m_141fd1b60
-
-// @f4 0x141fd1b70
-// hkbLookAtModifierInternalState::hkbLookAtModifierInternalState   hkblookatmodifierinternalstate.h:26
-namespace f4m_141fd1b80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e58500[];
-
-Object* hkbLookAtModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e58500;
-    return apArg1;
-}
-}   // namespace f4m_141fd1b80

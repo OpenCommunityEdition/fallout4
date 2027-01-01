@@ -73,66 +73,6 @@ void NiTriShape_CopyMembers(void)
 }
 }   // namespace f4m_141bc9d70
 
-// @f4 0x141bc9d70
-// NiTriShape::LoadBinary   nitrishape.cpp:141
-namespace f4m_141bc9d80 {
-void NiTriBasedGeom_LoadBinary();
-
-void NiTriShape_LoadBinary(void)
-{
-    NiTriBasedGeom_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bc9d80
-
-// @f4 0x141bc9d80
-// NiTriShape::LinkObject   nitrishape.cpp:146
-namespace f4m_141bc9d90 {
-void NiTriBasedGeom_LinkObject();
-
-void NiTriShape_LinkObject(void)
-{
-    NiTriBasedGeom_LinkObject();
-    return;
-}
-}   // namespace f4m_141bc9d90
-
-// @f4 0x141bc9d90
-// NiTriShape::RegisterStreamables   nitrishape.cpp:151
-namespace f4m_141bc9da0 {
-void NiTriBasedGeom_RegisterStreamables();
-
-void NiTriShape_RegisterStreamables(void)
-{
-    NiTriBasedGeom_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc9da0
-
-// @f4 0x141bc9da0
-// NiTriShape::SaveBinary   nitrishape.cpp:156
-namespace f4m_141bc9db0 {
-void NiTriBasedGeom_SaveBinary();
-
-void NiTriShape_SaveBinary(void)
-{
-    NiTriBasedGeom_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bc9db0
-
-// @f4 0x141bc9db0
-// NiTriShape::IsEqual   nitrishape.cpp:161
-namespace f4m_141bc9dc0 {
-void NiTriBasedGeom_IsEqual();
-
-void NiTriShape_IsEqual(void)
-{
-    NiTriBasedGeom_IsEqual();
-    return;
-}
-}   // namespace f4m_141bc9dc0
-
 // @f4 0x141bc9dc0
 // NiTriShape::CreateObject   nitrishape.cpp:138
 namespace f4m_141bc9dd0 {
@@ -391,43 +331,6 @@ NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoi
 }
 }   // namespace f4m_141bca390
 
-// @f4 0x141bca430
-// NiTriShape::NiTriShape   nitrishape.cpp:100
-namespace f4m_141bca440 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e18c08[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiTriShape_ctor_6();
-};
-// Base class constructor.
-void NiTriBasedGeom_ctor_2(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor_6()
-{
-    NiTriBasedGeom_ctor_2(this);
-    vftable = DAT_142e18c08;
-    return this;
-}
-}   // namespace f4m_141bca440
-
-// @f4 0x141bca460
-// NiTriShape::~NiTriShape   nitrishape.cpp:108
-namespace f4m_141bca470 {
-struct DispatchObject141bca470 { const void* dispatch; };
-extern const char DAT_142e18c08[];
-void NiTriBasedGeom_dtor(DispatchObject141bca470* self);
-
-void NiTriShape_dtor(DispatchObject141bca470* self)
-{
-    self->dispatch = DAT_142e18c08;
-    NiTriBasedGeom_dtor(self);
-}
-}   // namespace f4m_141bca470
-
 // @f4 0x141bca480
 // NiTriShape::CopyTo   nitrishape.cpp:131
 namespace f4m_141bca490 {
@@ -439,53 +342,6 @@ void NiTriShape_CopyTo(void)
     return;
 }
 }   // namespace f4m_141bca490
-
-// @f4 0x141bca490
-// NiTriShape::NiTriShape   nitrishape.cpp:104
-namespace f4m_141bca4a0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e18c08[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiTriShape_ctor_7();
-};
-// Base class constructor.
-void NiTriBasedGeom_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor_7()
-{
-    NiTriBasedGeom_ctor(this);
-    vftable = DAT_142e18c08;
-    return this;
-}
-}   // namespace f4m_141bca4a0
-
-// @f4 0x141bca4d0
-// NiTriShape::`scalar deleting destructor'
-namespace f4m_141bca4e0 {
-extern const void* const DAT_142e18c08[];
-void NiTriBasedGeom_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI NiTriShape; REASONED; destroys the object and conditionally releases its storage.
-void* DeleteNiTriShape(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142e18c08;
-    NiTriBasedGeom_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141bca4e0
 
 // @f4 0x142aefb50
 // `dynamic initializer for 'NiTriShape::ms_RTTI''   nitrishape.cpp:22

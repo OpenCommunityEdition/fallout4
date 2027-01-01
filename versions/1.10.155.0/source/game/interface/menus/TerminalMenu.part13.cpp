@@ -14,98 +14,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140bc6cc0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bc6cd0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bc6cd0
-
-// @f4 0x140bc6d10
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bc6d20 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140bc6d20 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140bc6d20 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140bc6d20* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140bc6d20* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140bc6d20** item)
-{
-    EntryManager140bc6d20* manager = DAT_1458cd0a0;
-    Entry140bc6d20* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140bc6d20
-
-// @f4 0x140bc6d60
-// <lambda_c8d06e015735b6724992dc1d14c63e91>::operator()   bgsbasealias.h:166
-namespace f4m_140bc6d70 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_c8d06e01_op_call: notify the optional object, then report success.
-int lambda_c8d06e01_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140bc6d70
-
-// @f4 0x140bc6d90
-// <lambda_c8d06e015735b6724992dc1d14c63e91>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140bc6da0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_c8d06e01(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140bc6da0
-
 // @f4 0x140bc70b0
 // TerminalMenu::~TerminalMenu   terminalmenu.cpp:1356
 namespace f4m_140bc70c0 {
@@ -1487,34 +1395,6 @@ void TerminalMenuButtons_Call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140bcb1d0
 
-// @f4 0x140bcb4d0
-// <lambda_d6076be813a2f0c16dc66e9e1863286d>::operator()   aiprocess.h:1380
-namespace f4m_140bcb4e0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d6076be8_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140bcb4e0
-
-// @f4 0x140bcb500
-// <lambda_7c64538a00cce27acfe0d24565fa15a1>::operator()   aiprocess.h:1395
-namespace f4m_140bcb510 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7c64538a_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140bcb510
-
 // @f4 0x140bcb520
 // TerminalMenuUtils::GetTopLevel   terminalmenu.cpp:219
 namespace f4m_140bcb530 {
@@ -2326,18 +2206,6 @@ int32_t lambda_2ad3bb42(const Object_140bcdfb0* a_lhs, const Object_140bcdfb0* a
 }
 }   // namespace f4m_140bcdfb0
 
-// @f4 0x140bcdfb0
-// <lambda_2ad3bb42a3097008d79d1668238150a4>::operator int (__cdecl*)(HackingGame::WordMapping const &,HackingGame::WordMapping const &)   terminalmenu.cpp:712
-namespace f4m_140bcdfc0 {
-void lambda_2ad3bb42();
-
-// Returns the callback.
-void (*operator_int_cdecl_HackingGame_WordMapping_const_HackingGame_WordMapping_const())()
-{
-    return lambda_2ad3bb42;
-}
-}   // namespace f4m_140bcdfc0
-
 // @f4 0x140bcdfc0
 // <lambda_1c93480278bbdf914c77892f2bac9764>::operator()   terminalmenu.cpp:764
 namespace f4m_140bcdfd0 {
@@ -2905,20 +2773,6 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
 }
 }   // namespace f4m_140bce840
 
-// @f4 0x140bce980
-// <lambda_945222f2a9f0cb8b188d7a3b77d16a27>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bce990 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_945222f2_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bce990
-
 // @f4 0x140bcea00
 // <lambda_d9eb38892195049cbc1f64dac7f809fb>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bcea10 {
@@ -2947,20 +2801,6 @@ bool lambda_4fb03977_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140bcea90
 
-// @f4 0x140bceb00
-// <lambda_71be04568616e8caded1c5a0700347e5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bceb10 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_71be0456_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bceb10
-
 // @f4 0x140bceb80
 // <lambda_58351bc37463869de2ac7648b08205f9>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bceb90 {
@@ -2974,67 +2814,6 @@ bool lambda_58351bc3_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140bceb90
-
-// @f4 0x140bcec10
-// <lambda_8d31610072572306a93d66d736d55b96>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bcec20 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140bcec20 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140bcec20 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140bcec20* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140bcec20* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_8d316100_op_call(void* context, Entry140bcec20** item)
-{
-    EntryManager140bcec20* manager = DAT_1438ccfd0;
-    Entry140bcec20* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140bcec20
-
-// @f4 0x140bcec60
-// <lambda_8d31610072572306a93d66d736d55b96>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bcec70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8d316100(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bcec70
 
 // @f4 0x140bcece0
 // <lambda_df75aa3a3d0c6369a6ad7c8037cb59a5>::operator()   bsqueuedresourcecollection.h:251
@@ -3094,34 +2873,6 @@ bool lambda_46893360_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140bced60
-
-// @f4 0x140bceda0
-// <lambda_468933603d5582004b956517bb76717d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bcedb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_46893360(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bcedb0
 
 // @f4 0x140bcee00
 // <lambda_8f876edf81b5b80035da32017bc4bb20>::operator()   bsqueuedresourcecollection.h:251
@@ -3184,47 +2935,6 @@ bool lambda_6ff1789e(EventSink* sink)
     return true;
 }
 }   // namespace f4m_140bcee80
-
-// @f4 0x140bceec0
-// <lambda_b5de0529028f694ae0e514ef0a038bb6>::operator()   aiprocess.h:1441
-namespace f4m_140bceed0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_b5de0529_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140bceed0
-
-// @f4 0x140bcef00
-// <lambda_515cab96af5abac769d67830fa9276c5>::operator()   aiprocess.h:1453
-namespace f4m_140bcef10 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_515cab96_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140bcef10
 
 // @f4 0x140bcef40
 // <lambda_8ca1b96e2a1cb43473b02f641bed68ba>::operator()   tesobjectrefr.h:1042
@@ -3434,34 +3144,6 @@ int lambda_4ef44d26_op_call(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_140bcf0a0
 
-// @f4 0x140bcf170
-// <lambda_e902a6b319690cac3f3beed3b166e19c>::operator()   aiprocess.h:1441
-namespace f4m_140bcf180 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_e902a6b3_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140bcf180
-
 // @f4 0x140bcf1d0
 // <lambda_9adff0596f5ec0793938b51355640afb>::operator()   extradataobjects.h:1304
 namespace f4m_140bcf1e0 {
@@ -3480,41 +3162,6 @@ void lambda_9adff059_op_call(char* arg0, char* arg1)
     lambda_8a3e806b_op_call(value6, value5, result4);
 }
 }   // namespace f4m_140bcf1e0
-
-// @f4 0x140bcf250
-// BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>::Add<BGSTerminal::MenuItem const &,BGSTerminal const *>   bstarray.inl:641
-namespace f4m_140bcf260 {
-// A pair of pointers, the item type of the array below.
-struct PointerPair_140bcf260 {
-    void* first;
-    void* second;
-};
-
-// A BSTArray of pointer pairs on the heap allocator.
-struct PointerPairArray_140bcf260 : BSTArrayHeapAllocator {
-    BSTArrayBase base;
-
-    uint32_t Add(const PointerPair_140bcf260& a_item)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t index = base.AddUninitialized(functor, capacity, sizeof(PointerPair_140bcf260));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<PointerPair_140bcf260*>(data)[index]) PointerPair_140bcf260(a_item);
-        return index;
-    }
-
-    uint32_t BSTArray_Add_4(void* a_first, void* a_second);
-};
-
-// Appends the pair (a_first, a_second); returns its index, or -1 when the array could not grow.
-uint32_t PointerPairArray_140bcf260::BSTArray_Add_4(void* a_first, void* a_second)
-{
-    PointerPair_140bcf260 item;
-    item.second = a_second;
-    item.first = a_first;
-    return Add(item);
-}
-}   // namespace f4m_140bcf260
 
 // @f4 0x140bcf2c0
 // BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::Add<unsigned __int64>   bstarray.inl:629
@@ -4974,83 +4621,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
 }
 }   // namespace f4m_140bd0a50
 
-// @f4 0x140bd0b70
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::BSTArray<BGSTerminal *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140bd0b80 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140bd0b80
-
-// @f4 0x140bd0b90
-// BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>::BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140bd0ba0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140bd0ba0
-
-// @f4 0x140bd0bb0
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140bd0bc0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_3(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140bd0bc0
-
-// @f4 0x140bd0c20
-// BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140bd0c30 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_6(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140bd0c30
-
-// @f4 0x140bd0da0
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::ConcreteEventCallbackFactory<TerminalRunResultsCallback>   tesobjectrefr_events.h:92
-namespace f4m_140bd0db0 {
-uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
-
-extern unsigned char DAT_142d26d30[];
-
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d26d30);
-    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
-    return arg1;
-}
-}   // namespace f4m_140bd0db0
-
 // @f4 0x140bd0e20
 // TMenuFactory<TerminalMenu,&g_pTerminalMenuNameA>::TMenuFactory<TerminalMenu,&g_pTerminalMenuNameA>   tmenufactory.h:39
 namespace f4m_140bd0e30 {
@@ -5190,23 +4760,6 @@ Object* HackingGame_WordBucket_ctor(Object* object, void* source)
 }
 }   // namespace f4m_140bd0fd0
 
-// @f4 0x140bd0ff0
-// HackingGame::WordMapping::WordMapping
-namespace f4m_140bd1000 {
-void BSFixedStringCS_ctor(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HackingGame_WordMapping_ctor(char* arg0, char* arg1)
-{
-    BSFixedStringCS_ctor(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC)) = value3;
-    return arg0;
-}
-}   // namespace f4m_140bd1000
-
 // @f4 0x140bd1020
 // HackingGame::WordMapping::WordMapping   terminalmenu.cpp:405
 namespace f4m_140bd1030 {
@@ -5232,116 +4785,6 @@ NamedEntry* HackingGame_WordMapping_ctor_2(NamedEntry* entry, const FixedString&
     return entry;
 }
 }   // namespace f4m_140bd1030
-
-// @f4 0x140bd1090
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::~BSTArray<BGSTerminal *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140bd10a0 {
-struct BGSTerminal;  // BGSTerminal
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSTerminalPtrArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140bd10a0
-
-// @f4 0x140bd10d0
-// BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>::~BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140bd10e0 {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TerminalMenu_ListItemArray::BSTArray_dtor_4()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140bd10e0
-
-// @f4 0x140bd1110
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::~BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140bd1120 {
-extern void BSFixedStringCS_dtor(void* elem);
-extern void BSTArrayBase_dtor(void* base);
-extern void BSTArrayHeapAllocator_dtor(void* alloc);
-
-void BSTArray_dtor_5(BSTArrayHeapAllocator* self)
-{
-    uint8_t* data = static_cast<uint8_t*>(self->data);
-    if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
-        if (count != 0) {
-            uint64_t n = count;
-            do {
-                BSFixedStringCS_dtor(data);
-                data += 0x10;
-                --n;
-            } while (n != 0);
-        }
-        self->Deallocate();
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = 0;
-    }
-    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace f4m_140bd1120
-
-// @f4 0x140bd11f0
-// BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::~BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140bd1200 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(unsigned char*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void BSTArray_dtor_7(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
-    BSTArrayHeapAllocator_dtor(apArg1);
-}
-}   // namespace f4m_140bd1200
-
-// @f4 0x140bd14a0
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::~ConcreteEventCallbackFactory<TerminalRunResultsCallback>   tesobjectrefr_events.h:96
-namespace f4m_140bd14b0 {
-extern void* DAT_142d26d30[];
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
-
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor(void** apThis)
-{
-	*apThis = DAT_142d26d30;
-	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
-	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
-}
-}   // namespace f4m_140bd14b0
 
 // @f4 0x140bd1500
 // TerminalMenuUtils::HolotapeSelectionCallback::~HolotapeSelectionCallback
@@ -5382,63 +4825,6 @@ _140bb4e30_ExtraObj_140bd1510::~_140bb4e30_ExtraObj_140bd1510() {
     vtbl = DAT_142c632f8;
 }
 }   // namespace f4m_140bd1510
-
-// @f4 0x140bd1570
-// HackingGame::WordBucket::~WordBucket
-namespace f4m_140bd1580 {
-struct BSFixedStringCS
-{
-    void* value;
-};
-
-void BSFixedStringCS_dtor(BSFixedStringCS*);
-void BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-struct WordBucketData
-{
-    BSFixedStringCS* data;
-    uint8_t pad08[8];
-    uint32_t size;
-};
-
-namespace HackingGame
-{
-    class WordBucket
-    {
-    public:
-        uint64_t uiID;
-        WordBucketData DataA;
-        ~WordBucket();
-    };
-}
-
-// src: PC_PDB_2019 0x140bd1580
-HackingGame::WordBucket::~WordBucket()
-{
-    WordBucketData* data = &DataA;
-    BSFixedStringCS* item = data->data;
-    if (item != 0)
-    {
-        uint32_t count = data->size;
-        if (count != 0)
-        {
-            uint64_t remaining = count;
-            do
-            {
-                BSFixedStringCS_dtor(item);
-                ++item;
-                --remaining;
-            } while (remaining != 0);
-        }
-        BSTArrayHeapAllocator_Deallocate(data);
-        data->size = 0;
-    }
-    BSTArrayBase_dtor(&data->size);
-    BSTArrayHeapAllocator_dtor(data);
-}
-}   // namespace f4m_140bd1580
 
 // @f4 0x140bd1600
 // HackingGame::WordMapping::operator=
@@ -5535,32 +4921,6 @@ void TerminalRunResultsCallback_op_call(char* arg0)
     TerminalRunResultsCallback_Run();
 }
 }   // namespace f4m_140bd17e0
-
-// @f4 0x140bd19f0
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::`scalar deleting destructor'
-namespace f4m_140bd1a00 {
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const DAT_142d26d30[];
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ConcreteEventCallbackFactoryOfTerminalRunResultsCallback; REASONED destroys the object and conditionally releases its storage.
-void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d26d30;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
-    REFREventCallbacks_IEventCallbackFactory_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bd1a00
 
 // @f4 0x140bd1a60
 // TESObjectREFRDef::NativeLinkFunctor<<lambda_8a3e806b19528292376bd8bea3d0ed45> >::`scalar deleting destructor'
@@ -5743,196 +5103,6 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 }
 }   // namespace f4m_140bd1bd0
 
-// @f4 0x140bd1c20
-// HackingGame::WordBucket::`scalar deleting destructor'
-namespace f4m_140bd1c30 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HackingGame_WordBucket_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HackingGame_WordBucket_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HackingGame_WordBucket_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140bd1c30
-
-// @f4 0x140bd1c80
-// HackingGame::WordMapping::`scalar deleting destructor'
-namespace f4m_140bd1c90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFixedStringCS_dtor(void*, int);
-
-void* HackingGame_WordMapping_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFixedStringCS_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140bd1c90
-
-// @f4 0x140bd1d20
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140bd1d30 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_6(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140bd1d30
-
-// @f4 0x140bd1d80
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_140bd1d90 {
-extern void* DAT_142c4a948;
-extern void* DAT_142c496c8;
-extern unsigned int BSTArrayBase_AddUninitialized(void* pThis, void* pFunctor, unsigned int uiCapacity, unsigned int uiElementSize);
-extern void BSFixedStringCS_ctor(void* pDst, void* pSrc);
-
-struct Elem_140bd1d90 {
-    void* m_o00;
-    unsigned int m_o08;
-    unsigned char m_o0c;
-};
-
-struct Struct_140bd1d90 {
-    Elem_140bd1d90* m_o00;
-    unsigned int m_o08;
-    unsigned int m_o0c;
-    char m_o10[1];
-};
-
-struct Functor_140bd1d90 {
-    void* vftable;
-    void* m_o08;
-};
-
-unsigned int BSTArray_Add_7(Struct_140bd1d90* pThis, Elem_140bd1d90* pSrc) {
-    Functor_140bd1d90 functor;
-    functor.vftable = &DAT_142c4a948;
-    functor.m_o08 = pThis;
-    unsigned int idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->m_o08, 0x10);
-    functor.vftable = &DAT_142c496c8;
-    Elem_140bd1d90* elem = pThis->m_o00 + idx;
-    if (elem) {
-        BSFixedStringCS_ctor(elem, pSrc);
-        elem->m_o08 = pSrc->m_o08;
-        elem->m_o0c = pSrc->m_o0c;
-    }
-    return idx;
-}
-}   // namespace f4m_140bd1d90
-
-// @f4 0x140bd1ed0
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bd1ee0 {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminalPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTerminal*));
-}
-}   // namespace f4m_140bd1ee0
-
-// @f4 0x140bd1f10
-// BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bd1f20 {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TerminalMenu_ListItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(TerminalMenu::ListItem) */);
-}
-}   // namespace f4m_140bd1f20
-
-// @f4 0x140bd1f50
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bd1f60 {
-struct HackingGame_WordMapping;  // HackingGame::WordMapping
-
-// BSTArray<HackingGame::WordMapping, BSTArrayHeapAllocator>
-struct HackingGame_WordMappingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordMappingArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(HackingGame::WordMapping) */);
-}
-}   // namespace f4m_140bd1f60
-
-// @f4 0x140bd1fd0
-// BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bd1fe0 {
-struct HackingGame_WordBucket;  // HackingGame::WordBucket
-
-// BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>
-struct HackingGame_WordBucketArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordBucketArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(HackingGame::WordBucket) */);
-}
-}   // namespace f4m_140bd1fe0
-
 // @f4 0x140bd20f0
 // HolotapeMenuItemHandler::CheckActivateOptionText   terminalmenu.cpp:110
 namespace f4m_140bd2100 {
@@ -5951,134 +5121,6 @@ bool HolotapeMenuItemHandler_CheckActivateOptionText(void* object)
     return false;
 }
 }   // namespace f4m_140bd2100
-
-// @f4 0x140bd2130
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140bd2140 {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTerminalPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140bd2140
-
-// @f4 0x140bd2160
-// BSTArray<TerminalMenu::ListItem,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140bd2170 {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TerminalMenu_ListItemArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140bd2170
-
-// @f4 0x140bd2190
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140bd21a0 {
-extern "C" void BSFixedStringCS_dtor(void*);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-struct Elem {
-    uint64_t v0;
-    uint64_t v1;
-};
-struct Arr {
-    Elem* data;
-    uint32_t cap;
-    uint32_t unk14;
-    uint32_t size;
-};
-void BSTArray_Clear_2(Arr* arr, bool freeMem) {
-    Elem* p = arr->data;
-    if (p) {
-        uint32_t n = arr->size;
-        if (n) {
-            uint64_t cnt = n;
-            do {
-                BSFixedStringCS_dtor(p);
-                ++p;
-                --cnt;
-            } while (cnt);
-        }
-        if (freeMem) {
-            BSTArrayHeapAllocator_Deallocate(arr);
-        }
-        arr->size = 0;
-    }
-}
-}   // namespace f4m_140bd21a0
-
-// @f4 0x140bd2270
-// BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140bd2280 {
-void BSFixedStringCS_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-void BSTArrayBase_dtor(uint64_t);
-void BSTArrayHeapAllocator_dtor(uint64_t);
-
-void BSTArray_Clear(int64_t *argument1,char argument2)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  uint64_t value3;
-  int64_t *value4;
-  
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value4 = (int64_t *)(*argument1 + 8);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        value1 = *value4;
-        if (value1 != 0) {
-          if (*(uint32_t *)(value4 + 2) != 0) {
-            value3 = (uint64_t)*(uint32_t *)(value4 + 2);
-            do {
-              BSFixedStringCS_dtor((uint64_t)(value1));
-              value1 = value1 + 8;
-              value3 = value3 - 1;
-            } while (value3 != 0);
-          }
-          BSTArrayHeapAllocator_Deallocate((uint64_t)(value4));
-          *(uint32_t *)(value4 + 2) = 0;
-        }
-        BSTArrayBase_dtor((uint64_t)(value4 + 2));
-        BSTArrayHeapAllocator_dtor((uint64_t)(value4));
-        value4 = value4 + 4;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    }
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  return;
-}
-}   // namespace f4m_140bd2280
 
 // @f4 0x140bd2530
 // REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::Create   tesobjectrefr_events.h:100
@@ -6230,95 +5272,6 @@ namespace TerminalMenuUtils
 }
 }   // namespace f4m_140bd26f0
 
-// @f4 0x140bd27e0
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140bd27f0 {
-void BSFixedStringCS_dtor(void* entry);
-
-struct Entry
-{
-    void* unk00;
-    void* unk08;
-};
-
-struct Owner
-{
-    Entry* entries;
-};
-
-void BSTArray_DestructItems(Owner* owner, uint32_t index, uint32_t count)
-{
-    Entry* entry = &owner->entries[index];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        BSFixedStringCS_dtor(entry);
-        ++entry;
-    }
-}
-}   // namespace f4m_140bd27f0
-
-// @f4 0x140bd2860
-// BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140bd2870 {
-class BSFixedStringCS;
-extern void BSFixedStringCS_dtor(BSFixedStringCS*);
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-
-class BSFixedStringCS {
-    const char* data;
-public:
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-public:
-    ~BSTArray() {
-        if (this->data) {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-class HackingGame {
-public:
-    class WordBucket {
-        unsigned __int64 uiID;
-        BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> DataA;
-    };
-};
-
-template<class T, class Allocator>
-// src: PC_PDB_2019 0x140bd2870
-void BSTArray<T, Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~T();
-}
-
-template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::DestructItems(unsigned, unsigned);
-}   // namespace f4m_140bd2870
-
-// @f4 0x140bd2a70
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::GetCallbackType   tesobjectrefr_events.h:104
-namespace f4m_140bd2a80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140bd2a80
-
 // @f4 0x140bd2a80
 // Scaleform::GFx::Value::GetDisplayInfo   gfx_player.h:1163
 namespace f4m_140bd2a90 {
@@ -6355,17 +5308,6 @@ uint64_t Object140bd2aa0::BGSTerminal_MenuItem_GetDisplayText()
 }
 }   // namespace f4m_140bd2aa0
 
-// @f4 0x140bd2ab0
-// BSTArray<BGSTerminal *,BSTArrayHeapAllocator>::GetLast   bstarray.inl:546
-namespace f4m_140bd2ac0 {
-uint64_t BSTArray_GetLast(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
-}
-}   // namespace f4m_140bd2ac0
-
 // @f4 0x140bd2ac0
 // HackingGame::GetLockedOut   terminalmenu.cpp:471
 namespace f4m_140bd2ad0 {
@@ -6380,29 +5322,6 @@ uint32_t HackingGame_GetLockedOut()
     return value3;
 }
 }   // namespace f4m_140bd2ad0
-
-// @f4 0x140bd2b30
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::GetNext   tesobjectrefr_events.h:108
-namespace f4m_140bd2b40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_140bd2b40
 
 // @f4 0x140bd2b40
 // HackingGame::GetNumCharsPerColumn   terminalmenu.cpp:476
@@ -6438,20 +5357,6 @@ uint32_t HackingGame_GetPositionDirty()
     return value3;
 }
 }   // namespace f4m_140bd2b70
-
-// @f4 0x140bd2b70
-// BSTSmartPointer<REFREventCallbacks::IEventCallback,BSTSmartPointerIntrusiveRefCount>::GetPtr   bstsmartpointer.h:76
-namespace f4m_140bd2b80 {
-// Stand-in for the object whose first pointer field at 0x00 is read.
-struct UnkObject_140bd2b80 {
-    void* unk00;
-};
-
-void* BSTSmartPointer_GetPtr(UnkObject_140bd2b80* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140bd2b80
 
 // @f4 0x140bd2b80
 // HackingGame::GetReplenishUsed   terminalmenu.cpp:472
@@ -6536,34 +5441,6 @@ bool Slot::TerminalRunResultsCallback_QActive()
 }
 }   // namespace f4m_140bd2d40
 
-// @f4 0x140bd2d50
-// BGSTerminal::BodyTextItem::QConditions   bgsterminal.h:88
-namespace f4m_140bd2d60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BGSTerminal_BodyTextItem_QConditions(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140bd2d60
-
-// @f4 0x140bd2d60
-// BGSTerminal::MenuItem::QConditions   bgsterminal.h:174
-namespace f4m_140bd2d70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* BGSTerminal_MenuItem_QConditions(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_140bd2d70
-
 // @f4 0x140bd2d80
 // TerminalRunResultsCallback::QExpired   terminalmenu.cpp:137
 namespace f4m_140bd2d90 {
@@ -6595,87 +5472,6 @@ void *HackingGame_WordBucket_QGroupID(void **object)
     return *object;
 }
 }   // namespace f4m_140bd2db0
-
-// @f4 0x140bd2db0
-// BGSTerminal::QHeaderTextOverride   bgsterminal.h:301
-namespace f4m_140bd2dc0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1d0];
-    unsigned char m8; // +0x8
-};
-
-void BGSLocalizedString_QString(void*);
-
-void BGSTerminal_QHeaderTextOverride(Object* apArg1)
-{
-    BGSLocalizedString_QString(&apArg1->m8);
-}
-}   // namespace f4m_140bd2dc0
-
-// @f4 0x140bd2dd0
-// BGSTerminal::BodyTextItem::QItemText   bgsterminal.h:87
-namespace f4m_140bd2de0 {
-// src: reasoned name: returns its pointer argument unchanged.
-void *ReturnInputPointer(void *value) { return value; }
-}   // namespace f4m_140bd2de0
-
-// @f4 0x140bd2de0
-// BGSTerminal::MenuItem::QItemText   bgsterminal.h:172
-namespace f4m_140bd2df0 {
-// src: reasoned name: passes a pointer through unchanged.
-void *PassThroughPointer(void *value) { return value; }
-}   // namespace f4m_140bd2df0
-
-// @f4 0x140bd2e50
-// BGSTerminal::MenuItem::QPapyrusID   bgsterminal.h:175
-namespace f4m_140bd2e60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
-};
-
-unsigned int BGSTerminal_MenuItem_QPapyrusID(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_140bd2e60
-
-// @f4 0x140bd2e60
-// BGSTerminal::MenuItem::QResponseText   bgsterminal.h:173
-namespace f4m_140bd2e70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BGSTerminal_MenuItem_QResponseText(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140bd2e70
-
-// @f4 0x140bd2ed0
-// BGSTerminal::QWelcomeText   bgsterminal.h:305
-namespace f4m_140bd2ee0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x1d8];
-    unsigned char m8; // +0x8
-};
-
-void BGSLocalizedString_QString(void*);
-
-void BGSTerminal_QWelcomeText(Object* apArg1)
-{
-    BGSLocalizedString_QString(&apArg1->m8);
-}
-}   // namespace f4m_140bd2ee0
 
 // @f4 0x140bd2ee0
 // HackingGame::WordBucket::QWord   terminalmenu.cpp:420
@@ -6783,86 +5579,6 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
 }
 }   // namespace f4m_140bd32f0
 
-// @f4 0x140bd35b0
-// REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::SetNext   tesobjectrefr_events.h:115
-namespace f4m_140bd35c0 {
-// Replaces the item held at +0x58; when one was held, the new item is first told about it (virtual slot 4).
-struct Item
-{
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void TakeOver(Item* a_previous);
-};
-
-struct ItemSlot
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	Item* item;
-
-	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Item* a_item);
-};
-
-void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Item* a_item)
-{
-	if (item)
-		a_item->TakeOver(item);
-	item = a_item;
-}
-}   // namespace f4m_140bd35c0
-
-// @f4 0x140bd3680
-// BSTArray<HackingGame::WordMapping,BSTArrayHeapAllocator>::Swap   bstarray.inl:1300
-namespace f4m_140bd3690 {
-struct Record16 {
-    uint8_t unknown000[0x10];
-};
-
-struct RecordArray {
-    Record16* elements;
-};
-
-void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
-
-void BSTArray_Swap(RecordArray* object, uint32_t firstIndex, uint32_t secondIndex)
-{
-    Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + firstIndex, object->elements + secondIndex, &result, sizeof(Record16));
-}
-}   // namespace f4m_140bd3690
-
-// @f4 0x140bd3700
-// BSTArrayInternal::SwapItems<HackingGame::WordMapping,16>::Swap   bstarray.inl:1231
-namespace f4m_140bd3710 {
-struct Arg;
-
-// The helper's scratch space.  src: reasoned name
-struct Scratch {
-    void* value;
-    void* extra;
-};
-
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
-
-// Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap(Arg* a, Arg* b)
-{
-    Scratch scratch;
-    BSTArrayInternal_SwapElements(a, b, &scratch, 16);
-}
-}   // namespace f4m_140bd3710
-
 // @f4 0x142a8c190
 // `dynamic initializer for 'TerminalRunResultsCallback::RunCallbackCS''   terminalmenu.cpp:180
 namespace f4m_142a8c1a0 {
@@ -6914,18 +5630,6 @@ void HackingGame_init_AllWordsMap()
     atexit_f(HackingGame_destroy_AllWordsMap);
 }
 }   // namespace f4m_142a8c200
-
-// @f4 0x142a8c260
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8c270 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8c270
 
 // @f4 0x142a8c270
 // HackingGame::`dynamic initializer for 'GameWordMap''   terminalmenu.cpp:437
@@ -7248,36 +5952,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145a68ef8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a8c580
-
-// @f4 0x142bd0d50
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd0d60 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd0d60() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd0d60
 
 // @f4 0x142bd0e10
 // `dynamic atexit destructor for 'TerminalRunResultsCallback::RunCallbackCS''

@@ -142,19 +142,6 @@ void NiStepBoolKey_Interpolate_2(float weight, const Entry_141c50450* left, cons
 }
 }   // namespace f4m_141c50450
 
-// @f4 0x141c50480
-// NiStepBoolKeyautoloader::NiStepBoolKeyautoloader   nistepboolkey.cpp:23
-namespace f4m_141c50490 {
-extern int NiStepBoolKeyautoloaderresult;
-int NiStepBoolKey_RegisterLoader(void*);
-
-void* NiStepBoolKeyautoloader_ctor(void* apArg1)
-{
-    NiStepBoolKeyautoloaderresult = NiStepBoolKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c50490
-
 // @f4 0x141c504b0
 // NiStepBoolKey::`vector deleting destructor'
 namespace f4m_141c504c0 {

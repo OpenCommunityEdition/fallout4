@@ -68,30 +68,6 @@ void NiFloatData_LoadBinary(Value_141c1d250* self, Stream_141c1d250* stream)
 }
 }   // namespace f4m_141c1d250
 
-// @f4 0x141c1d310
-// NiFloatData::LinkObject   nifloatdata.cpp:136
-namespace f4m_141c1d320 {
-void NiObject_LinkObject();
-
-void NiFloatData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1d320
-
-// @f4 0x141c1d320
-// NiFloatData::RegisterStreamables   nifloatdata.cpp:141
-namespace f4m_141c1d330 {
-void NiObject_RegisterStreamables();
-
-void NiFloatData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c1d330
-
 // @f4 0x141c1d330
 // NiFloatData::SaveBinary   nifloatdata.cpp:146
 namespace f4m_141c1d340 {
@@ -290,37 +266,6 @@ void NiFloatData_SetAnim(LumRecord* record, uint64_t value, uint32_t index, uint
 }
 }   // namespace f4m_141c1d640
 
-// @f4 0x141c1d680
-// NiFloatData::GuaranteeKeysAtStartAndEnd   nifloatdata.cpp:69
-namespace f4m_141c1d690 {
-// A released-entry queue: a count, a slot word and a flags word.
-struct ReleaseQueue
-{
-    uint32_t unk00;   // 0x00
-    uint32_t unk04;   // 0x04
-    uint32_t unk08;   // 0x08
-    uint32_t unk0c;   // 0x0c
-    uint32_t count;   // 0x10
-    uint32_t unk14;   // 0x14
-    uint64_t slot;    // 0x18
-    uint32_t flags;   // 0x20
-};
-
-// Rebuilds the queue payload; the two floats are passed on the stack.
-void NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t a1, uint32_t a2, uint64_t* slot, uint32_t* count, float f1, float f2);
-
-// Rewrites the queue slot when the queue still holds entries.
-void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float first, float second)
-{
-    if (queue->count > 0)
-    {
-        uint64_t slot = queue->slot;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, queue->flags, &slot, &queue->count, first, second);
-        queue->slot = slot;
-    }
-}
-}   // namespace f4m_141c1d690
-
 // @f4 0x141c1d6d0
 // NiFloatData::GetSequenceData   nifloatdata.cpp:80
 namespace f4m_141c1d6e0 {
@@ -427,19 +372,6 @@ void NiFloatData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
     }
 }
 }   // namespace f4m_141c1d6e0
-
-// @f4 0x141c1d800
-// CreateNS_NiFloatData::Create   nifloatdata.cpp:105
-namespace f4m_141c1d810 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiFloatData_CreateObject();
-
-void CreateNS_NiFloatData_Create(void)
-{
-    NiFloatData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c1d810
 
 // @f4 0x142af0a10
 // `dynamic initializer for 'NiFloatData::ms_RTTI''   nifloatdata.cpp:20

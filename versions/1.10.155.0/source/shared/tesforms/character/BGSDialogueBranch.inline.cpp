@@ -3,8 +3,11 @@
 class __declspec(dllexport) BGSDialogueBranch;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/testopic.h"
 

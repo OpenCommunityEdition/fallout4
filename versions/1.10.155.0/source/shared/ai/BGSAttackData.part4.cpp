@@ -1083,63 +1083,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
 }
 }   // namespace f4m_1406a5190
 
-// @f4 0x1406a52f0
-// TESFile::GetChunkDataStructStream<AttackData>   tesfile.h:638
-namespace f4m_1406a5300 {
-struct SaveReadBuffer;
-void BSStreamer_ScrapAllocator_Allocate(SaveReadBuffer* buffer);
-void BSStreamer_ScrapAllocator_Free(SaveReadBuffer* buffer);
-
-struct SaveReadBuffer
-{
-    uint8_t* data;
-    uint32_t size;
-    uint8_t* cursor;
-    uint16_t version;
-
-    void Allocate(uint32_t length)
-    {
-        size = length;
-        BSStreamer_ScrapAllocator_Allocate(this);
-    }
-};
-
-struct SaveRecord
-{
-    bool TESFile_GetChunkDataStructStream(void* destination);
-
-    uint16_t Version() const
-    {
-        const size_t versionOffset = 0x2b0;
-        return *reinterpret_cast<const uint16_t*>(reinterpret_cast<const uint8_t*>(this) + versionOffset);
-    }
-
-    uint32_t DataSize() const
-    {
-        const size_t sizeOffset = 0x2b8;
-        return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + sizeOffset);
-    }
-};
-
-bool TESFile_GetChunkData(SaveRecord* record, uint8_t* data, uint32_t size);
-void AttackData_LoadFrom(void* destination, SaveReadBuffer* buffer);
-
-bool SaveRecord::TESFile_GetChunkDataStructStream(void* destination)
-{
-    SaveReadBuffer buffer;
-    buffer.Allocate(DataSize());
-    buffer.cursor = buffer.data;
-    buffer.version = Version();
-    const bool read = TESFile_GetChunkData(this, buffer.data, buffer.size);
-    if (read)
-    {
-        AttackData_LoadFrom(destination, &buffer);
-    }
-    BSStreamer_ScrapAllocator_Free(&buffer);
-    return read;
-}
-}   // namespace f4m_1406a5300
-
 // @f4 0x1406a5d20
 // BGSAttackDataMap::`scalar deleting destructor'
 namespace f4m_1406a5d30 {

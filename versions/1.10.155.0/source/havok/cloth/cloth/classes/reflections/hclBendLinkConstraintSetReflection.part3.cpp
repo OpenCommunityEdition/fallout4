@@ -104,35 +104,6 @@ hclBendLinkConstraintSet::hclBendLinkConstraintSet()
 }
 }   // namespace f4m_141df4480
 
-// @f4 0x141df45e0
-// hclBendLinkConstraintSet::`scalar deleting destructor'
-namespace f4m_141df45f0 {
-// Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; own task0851 allocator/TLS helper. Target stride20, prefix20, base141f782c0 and fallbacksize30.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Entry {unsigned a,b,c,d,e;};
-struct Array {Entry* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*sizeof(Entry));data=0;capacity=0x80000000;}};
-extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void slot1();virtual void Notify(void*,unsigned);};
-struct ThreadData{
-void* field0;
-void* field8;
-void* field10;
-void* field18;
-void* field20;
-void* field28;
-void* field30;
-void* field38;
-void* field40;
-void* field48;
-void* field50;
-Callback* callback;};
-struct Owner {void* vtable;unsigned short field8,size;unsigned fieldc;
-void* field10;
-void* field18;
-Array array;void hclConstraintSet_dtor();Owner* hclBendLinkConstraintSet_scalar_deleting_destructor(unsigned);};
-Owner* Owner::hclBendLinkConstraintSet_scalar_deleting_destructor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
-}   // namespace f4m_141df45f0
-
 // @f4 0x142b0abe0
 // `dynamic initializer for 'hclBendLinkConstraintSetClass''   hclbendlinkconstraintsetreflection.cpp:110
 namespace f4m_142b0abf0 {

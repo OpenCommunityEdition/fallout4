@@ -1,0 +1,38 @@
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/nipsysinitialrotspeedvarctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
+
+NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
+}
+
+NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr() {
+}
+
+namespace CreateNS_NiPSysInitialRotSpeedVarCtlr {
+
+NiObject * Create() {
+    return NiPSysInitialRotSpeedVarCtlr::CreateObject();
+}
+
+}  // namespace CreateNS_NiPSysInitialRotSpeedVarCtlr
+
+void NiPSysInitialRotSpeedVarCtlr::LoadBinary(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
+}
+
+void NiPSysInitialRotSpeedVarCtlr::LinkObject(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
+}
+
+bool NiPSysInitialRotSpeedVarCtlr::RegisterStreamables(NiStream &kStream) {
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
+}
+
+void NiPSysInitialRotSpeedVarCtlr::SaveBinary(NiStream &kStream) {
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
+}
+
+bool NiPSysInitialRotSpeedVarCtlr::IsEqual(NiObject *pkObject) {
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
+}

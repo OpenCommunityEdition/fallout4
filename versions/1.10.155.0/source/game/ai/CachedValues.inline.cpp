@@ -4,6 +4,8 @@ class __declspec(dllexport) CachedValueData;
 class __declspec(dllexport) ActorValue;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/cachedvalues.h"
 #include "shared/ai/actorvalue.h"
 

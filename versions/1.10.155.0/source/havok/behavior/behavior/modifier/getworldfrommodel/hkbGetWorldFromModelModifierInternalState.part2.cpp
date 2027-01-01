@@ -120,24 +120,3 @@ void hkbGetWorldFromModelModifier::setInternalState(const hkReferencedObject& in
     m_rotationOut = internalState.m_rotationOut;
 }
 }   // namespace f4m_141fcbfc0
-
-// @f4 0x141fcbfd0
-// hkbGetWorldFromModelModifierInternalState::hkbGetWorldFromModelModifierInternalState   hkbgetworldfrommodelmodifierinternalstate.h:26
-namespace f4m_141fcbfe0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e54968[];
-
-Object* hkbGetWorldFromModelModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e54968;
-    return apArg1;
-}
-}   // namespace f4m_141fcbfe0

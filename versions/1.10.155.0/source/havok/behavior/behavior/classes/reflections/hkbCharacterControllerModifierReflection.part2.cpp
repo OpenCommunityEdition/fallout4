@@ -84,40 +84,6 @@ void cleanupLoadedObjecthkbCharacterControllerModifierControlData_f() {
 }
 }   // namespace f4m_141de0a60
 
-// @f4 0x141de0a60
-// hkbCharacterControllerModifierControlData::hkbCharacterControllerModifierControlData   hkbcharactercontrollermodifier.h:57
-namespace f4m_141de0a70 {
-// src: PC_PDB_2019 0x141de0a70  
-struct hkbCharacterControllerModifierControlData_ctor
-{
-    hkbCharacterControllerModifierControlData_ctor();
-};
-
-hkbCharacterControllerModifierControlData_ctor::hkbCharacterControllerModifierControlData_ctor()
-{
-}
-}   // namespace f4m_141de0a70
-
-// @f4 0x141de0a70
-// hkbCharacterControllerModifier::operator new   hkbcharactercontrollermodifier.h:67
-namespace f4m_141de0a80 {
-// src: PC_PDB_2019 0x141de0a80  static void* hkbCharacterControllerModifier::operator new(unsigned __int64, void* p)
-void* hkbCharacterControllerModifier_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141de0a80
-
-// @f4 0x141de0a80
-// hkbCharacterControllerModifierControlData::operator new   hkbcharactercontrollermodifier.h:17
-namespace f4m_141de0a90 {
-// src: PC_PDB_2019 0x141de0a90  static void* hkbCharacterControllerModifierControlData::operator new(unsigned __int64, void* p)
-void* hkbCharacterControllerModifierControlData_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141de0a90
-
 // @f4 0x142afa1f0
 // `dynamic initializer for 'hkbCharacterControllerModifier::Members''   hkbcharactercontrollermodifierreflection.cpp:160
 namespace f4m_142afa200 {

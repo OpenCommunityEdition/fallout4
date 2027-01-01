@@ -1,13 +1,8 @@
 {
 "2": {
 "??_7?$ConcreteFormFactory@VTESObjectSTAT@f4m_142b655d0@@$0CE@@f4m_142b655d0@@6B@": "??_7?$ConcreteFormFactory@VTESObjectSTAT@@$0CE@@@6B@",
-"?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_140346c00@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?BSStreamer_ScrapAllocator_Free@ScrapBuffer@f4m_140346c00@@QEAAXXZ": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?IFormFactory_UnregisterFormFactory@f4m_142b655d0@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
 "?IFormFactory_dtor@FormFactoryBase_142b655d0@f4m_142b655d0@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
-"?TESFile_GetChunkData@f4m_140346c00@@YA_NPEAUSaveSource_140346c00@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?TESFile_GetChunkDataStructStream@f4m_140346c00@@YA_NPEAUSaveSource_140346c00@1@PEAX@Z": "??$GetChunkDataStructStream@UTESObjectSTATData@@@TESFile@@QEAA_NAEAUTESObjectSTATData@@@Z",
-"?TESObjectSTATData_LoadFrom@f4m_140346c00@@YAXPEAXPEAUVersionedBuffer_140346c00@1@@Z": "?LoadFrom@TESObjectSTATData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
 "?destroy_sStaticFactory@f4m_142b655d0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sStaticFactory''",
 "?sStaticFactory_f@f4m_142b655d0@@3V?$ConcreteFormFactory@VTESObjectSTAT@f4m_142b655d0@@$0CE@@1@A": "sStaticFactory"
 },
@@ -84,7 +79,6 @@
 "?lambda_27d86ce5@f4m_140346b30@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_27d86ce5318aafacf0ea00daa5de8b9c>::<helper_func_cdecl>",
 "?lambda_27d86ce5_op_call@f4m_140346ae0@@YA_NPEAXPEAPEAURecord@1@@Z": "<lambda_27d86ce5318aafacf0ea00daa5de8b9c>::operator()",
 "?lambda_3d3fbd40_op_call@f4m_140346a50@@YA_NAEBIAEBQEAX@Z": "<lambda_3d3fbd40c2733dd173ae664fdffba4bc>::operator()",
-"?lambda_4865bca1_ctor@f4m_1403469c0@@YAPEAIPEAIPEBI@Z": "<lambda_4865bca178a5ffcadf827cd4aaaae7e5>::<lambda_4865bca178a5ffcadf827cd4aaaae7e5>",
 "?lambda_4865bca1_op_call@f4m_1403469d0@@YA_NAEBIAEBQEAX@Z": "<lambda_4865bca178a5ffcadf827cd4aaaae7e5>::operator()",
 "?lambda_cdbfddc7@f4m_140346bd0@@YA_NPEAPEAX@Z": "<lambda_cdbfddc7201725015d2263568eda1988>::<helper_func_cdecl>",
 "?lambda_cdbfddc7_op_call@f4m_140346bb0@@YA_NPEAX0@Z": "<lambda_cdbfddc7201725015d2263568eda1988>::operator()",

@@ -425,44 +425,6 @@ hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters() // src: PC_PDB_2019 0x1418fb64
 }
 }   // namespace f4m_1418fb640
 
-// @f4 0x1418fb780
-// hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::_reserve   hkarray.inl:76
-namespace f4m_1418fb790 {
-struct HashSlot_1418f6390;
-struct HashTable_1418f6390;
-
-struct HashSlot_1418fb790
-{
-    uint32_t value;
-};
-
-struct HashTable_1418fb790
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-void hkArrayUtil_reserve(HashSlot_1418f6390*,void*,HashTable_1418f6390*,int,int);
-
-HashSlot_1418fb790* hkArrayBase_reserve(HashTable_1418fb790* table, HashSlot_1418fb790* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1418f6390*)slot, key, (HashTable_1418f6390*)table, capacity, 0x20);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace f4m_1418fb790
-
 // @f4 0x1418fb820
 // hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::_setSize   hkarray.inl:310
 namespace f4m_1418fb830 {
@@ -1572,47 +1534,3 @@ void hknpNarrowPhaseTask::processNewPairSubTask(
     inactiveCacheRangeOut.setEndPoint(&writers.m_inactiveCacheWriter);
 }
 }   // namespace f4m_1418fc420
-
-// @f4 0x1418fc7a0
-// hkArray<hknpNarrowPhaseTask::ExistingPairsSubTask,hkContainerHeapAllocator>::reserve   hkarray.h:346
-namespace f4m_1418fc7b0 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_1418fc7b0 {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem_1418fc7b0 {
-    uint8_t unk00[32];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x1418fc7b0
-template <>
-hkResult hkArray<Elem_1418fc7b0, Alloc_1418fc7b0>::reserve(int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_1418fc7b0::get(), this, newCap, static_cast<int>(sizeof(Elem_1418fc7b0)));
-    }
-    return hkResult(0);
-}
-}   // namespace f4m_1418fc7b0

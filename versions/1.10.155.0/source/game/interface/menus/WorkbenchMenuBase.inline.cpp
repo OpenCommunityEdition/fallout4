@@ -1,12 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for WorkbenchMenuBase.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgsperk.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Add<NiPointer<PlayerCharacter>>(NiPointer<PlayerCharacter>);
 template void BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BGSPerk *, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<BGSPerk *, unsigned int> const &);
+template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<PlayerCharacter>>(unsigned int, unsigned int, NiPointer<PlayerCharacter>);
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::CopyTo<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator> &) const;
 template BGSPerk *&& std::move<BGSPerk *&>(BGSPerk *&);
 template BSTTuple<BGSPerk *, unsigned int> && std::move<BSTTuple<BGSPerk *, unsigned int> &>(BSTTuple<BGSPerk *, unsigned int> &);
@@ -31,3 +41,9 @@ template void BSTTuple<BGSPerk *, unsigned int>::Set(BSTTuple<BGSPerk *, unsigne
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template BSTArrayConstIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<NiPointer<TESObjectREFR>> BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::AppendTo<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>(BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> &) const;
+#endif

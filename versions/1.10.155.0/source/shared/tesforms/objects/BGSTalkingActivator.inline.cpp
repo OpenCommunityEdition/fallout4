@@ -7,10 +7,15 @@ class __declspec(dllexport) BGSOpenCloseForm;
 class __declspec(dllexport) TESBoundAnimObject;
 class __declspec(dllexport) MenuTopicManager;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/dialogue/menutopic.h"
 #include "shared/formcomponents/bgsopencloseform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/objects/bgstalkingactivator.h"
 #include "shared/tesforms/objects/tesobject.h"

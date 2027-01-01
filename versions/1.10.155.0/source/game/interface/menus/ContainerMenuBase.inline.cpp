@@ -1,18 +1,46 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ContainerMenuBase.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) Inventory3DManager;
+class __declspec(dllexport) InventoryUserUIInterface;
 class __declspec(dllexport) IMenu;
 
 #include <memory>
+#include <xmemory0>
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
+#include "game/interface/inventory3dmanager.h"
+#include "game/interface/inventoryuseruiinterface.h"
+#include "game/interface/menus/containermenubase.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<ContainerMenuBase::FXQuantityMenu *>(ContainerMenuBase::FXQuantityMenu *);
 template int BSCompare<float>(float, float);
+template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::ConstructItems<ContainerMenuBase::FXQuantityMenu *>(unsigned int, unsigned int, ContainerMenuBase::FXQuantityMenu *);
+template ContainerMenuBase::FXQuantityMenu * std::addressof<ContainerMenuBase::FXQuantityMenu>(ContainerMenuBase::FXQuantityMenu &);
+template std::default_delete<ContainerMenuBase::FXQuantityMenu> && std::forward<std::default_delete<ContainerMenuBase::FXQuantityMenu>>(std::default_delete<ContainerMenuBase::FXQuantityMenu> &);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[22]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[22]);
+template void BSGFxObject::make_unique_ptr<ContainerMenuBase::FXQuantityMenu, BSGFxShaderFXTarget, char const[24]>(std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>> &, BSGFxShaderFXTarget &, char const (&)[24]);
 template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::BSTArray();
+template std::_Unique_ptr_base<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>, 1>::_Unique_ptr_base(ContainerMenuBase::FXQuantityMenu *);
+template std::default_delete<ContainerMenuBase::FXQuantityMenu>::default_delete();
+template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::unique_ptr(ContainerMenuBase::FXQuantityMenu *);
+template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::unique_ptr();
 template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTEventSink<InvInterfaceStateChangeEvent>::~BSTEventSink();
+template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::~unique_ptr();
+template std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>> & std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::operator=(std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>> &&);
+template void std::default_delete<ContainerMenuBase::FXQuantityMenu>::operator()(ContainerMenuBase::FXQuantityMenu *) const;
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTEventSource<InvInterfaceStateChangeEvent>::RegisterSink(BSTEventSink<InvInterfaceStateChangeEvent> *);
+template void BSTEventSource<InvInterfaceStateChangeEvent>::UnregisterSink(BSTEventSink<InvInterfaceStateChangeEvent> *);
+template void std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::_Delete();
+template ContainerMenuBase::FXQuantityMenu * std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::get() const;
+template std::default_delete<ContainerMenuBase::FXQuantityMenu> & std::_Unique_ptr_base<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>, 1>::get_deleter();
+template ContainerMenuBase::FXQuantityMenu * std::pointer_traits<ContainerMenuBase::FXQuantityMenu *>::pointer_to(ContainerMenuBase::FXQuantityMenu &);
+template ContainerMenuBase::FXQuantityMenu * std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::release();
+template void std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu>>::reset(ContainerMenuBase::FXQuantityMenu *);

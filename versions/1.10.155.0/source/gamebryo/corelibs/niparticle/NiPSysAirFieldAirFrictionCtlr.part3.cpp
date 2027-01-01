@@ -56,66 +56,6 @@ NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtl
 }
 }   // namespace f4m_141c67a40
 
-// @f4 0x141c67b10
-// NiPSysAirFieldAirFrictionCtlr::LoadBinary   nipsysairfieldairfrictionctlr.cpp:77
-namespace f4m_141c67b20 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c67b20
-
-// @f4 0x141c67b20
-// NiPSysAirFieldAirFrictionCtlr::LinkObject   nipsysairfieldairfrictionctlr.cpp:82
-namespace f4m_141c67b30 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c67b30
-
-// @f4 0x141c67b30
-// NiPSysAirFieldAirFrictionCtlr::RegisterStreamables   nipsysairfieldairfrictionctlr.cpp:87
-namespace f4m_141c67b40 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c67b40
-
-// @f4 0x141c67b40
-// NiPSysAirFieldAirFrictionCtlr::SaveBinary   nipsysairfieldairfrictionctlr.cpp:92
-namespace f4m_141c67b50 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c67b50
-
-// @f4 0x141c67b50
-// NiPSysAirFieldAirFrictionCtlr::IsEqual   nipsysairfieldairfrictionctlr.cpp:97
-namespace f4m_141c67b60 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c67b60
-
 // @f4 0x141c67b60
 // NiPSysAirFieldAirFrictionCtlr::CreateObject   nipsysairfieldairfrictionctlr.cpp:74
 namespace f4m_141c67b70 {
@@ -178,52 +118,6 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_CreateObject()
     return NULL;
 }
 }   // namespace f4m_141c67b70
-
-// @f4 0x141c67c10
-// NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr   nipsysairfieldairfrictionctlr.cpp:26
-namespace f4m_141c67c20 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e27fc8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor();
-};
-// Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_2(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
-{
-    NiPSysModifierFloatCtlr_ctor_2(this);
-    vftable = DAT_142e27fc8;
-    return this;
-}
-}   // namespace f4m_141c67c20
-
-// @f4 0x141c67c40
-// NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr   nipsysairfieldairfrictionctlr.cpp:30
-namespace f4m_141c67c50 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e27fc8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor_2();
-};
-// Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_2()
-{
-    NiPSysModifierFloatCtlr_ctor(this);
-    vftable = DAT_142e27fc8;
-    return this;
-}
-}   // namespace f4m_141c67c50
 
 // @f4 0x141c67c70
 // NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType   nipsysairfieldairfrictionctlr.cpp:35
@@ -431,42 +325,6 @@ void NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr_GetTargetFloat
     value = static_cast<NiPSysAirFieldModifier*>(modifier)->airFriction;
 }
 }   // namespace f4m_141c67d20
-
-// @f4 0x141c67d50
-// CreateNS_NiPSysAirFieldAirFrictionCtlr::Create   nipsysairfieldairfrictionctlr.cpp:74
-namespace f4m_141c67d60 {
-void NiPSysAirFieldAirFrictionCtlr_CreateObject();
-
-void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
-{
-    NiPSysAirFieldAirFrictionCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c67d60
-
-// @f4 0x141c67d80
-// NiPSysAirFieldAirFrictionCtlr::`scalar deleting destructor'
-namespace f4m_141c67d90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c67d90
 
 // @f4 0x142af2d40
 // `dynamic initializer for 'NiPSysAirFieldAirFrictionCtlr::ms_RTTI''   nipsysairfieldairfrictionctlr.cpp:21

@@ -99,40 +99,6 @@ extern "C" bool NiStream_Save(Cls_141bb9640* self, const char* src)
 }
 }   // namespace f4m_141bb9640
 
-// @f4 0x141bb9720
-// NiStream::Load   nistream.cpp:1034
-namespace f4m_141bb9730 {
-// The memory stream the target fills.  src: reasoned name
-struct NiMemStream {
-    char bytes[0x38];
-};
-
-// The object whose first virtual consumes the stream.  src: reasoned name
-struct StreamConsumer {
-    virtual void Unused00();
-    virtual bool Consume(NiMemStream* stream);  // slot 1
-};
-
-// Initialises a memory stream over the given block.  src: reasoned name
-extern "C" void NiMemStream_ctor(NiMemStream* self, void* data, size_t size);
-
-// Destroys the memory stream.  src: reasoned name
-extern "C" void NiMemStream_dtor(NiMemStream* self);
-
-// Builds a stream over the arguments and hands it to the consumer.
-// src: reasoned name
-bool NiStream_Load(StreamConsumer* self, void* data, size_t size)
-{
-    NiMemStream stream;
-    NiMemStream_ctor(&stream, data, size);
-
-    bool result = self->Consume(&stream);
-
-    NiMemStream_dtor(&stream);
-    return result;
-}
-}   // namespace f4m_141bb9730
-
 // @f4 0x141bb97d0
 // NiStream::Load   nistream.cpp:1044
 namespace f4m_141bb97e0 {
@@ -279,46 +245,6 @@ bool NiStream::Save(NiBinaryStream* output)
     return result;
 }
 }   // namespace f4m_141bb9830
-
-// @f4 0x141bb9880
-// NiStream::GetVersionFromString   nistream.cpp:1612
-namespace f4m_141bb9890 {
-namespace crt {
-extern "C" __declspec(dllimport) int strcpy_s(char* dest, size_t size, const char* src);
-extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** context);
-extern "C" __declspec(dllimport) int atoi(const char* str);
-}
-
-extern "C" const char DAT_142c4bb84[];
-
-// Parses a dotted string such as "1.2.3.4" into one 32-bit value, first part in the top byte.
-unsigned int NiStream_GetVersionFromString(const char* text)
-{
-    char buffer[16];
-    char* context;
-    crt::strcpy_s(buffer, 16, text);
-    int shift = 0x18;
-    unsigned int result = 0;
-    char* token = crt::strtok_s(buffer, DAT_142c4bb84, &context);
-    while (token) {
-        result |= crt::atoi(token) << shift;
-        shift -= 8;
-        token = crt::strtok_s(0, DAT_142c4bb84, &context);
-    }
-    return result;
-}
-}   // namespace f4m_141bb9890
-
-// @f4 0x141bb9900
-// NiStream::SetLastError   nistream.cpp:361
-namespace f4m_141bb9910 {
-struct Obj {
-    char m_pad[0x4e8];
-    int m_value;
-};
-
-void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_141bb9910
 
 // @f4 0x141bb9910
 // NiStream::LoadCString   nistream.cpp:1498
@@ -1255,15 +1181,6 @@ void NiStream_GetTexture()
 	ITextureDB_pHandler->V2();
 }
 }   // namespace f4m_141bba360
-
-// @f4 0x141bba370
-// NiStream::SetSearchPath   nistream.cpp:1660
-namespace f4m_141bba380 {
-// Does nothing (an empty override or callback).
-void NiStream_SetSearchPath()
-{
-}
-}   // namespace f4m_141bba380
 
 // @f4 0x141bba380
 // NiStream::RegisterLoader   nistream.cpp:1063
@@ -2298,15 +2215,6 @@ void NiStream_FreeLoadData(Self* self)
 }
 }   // namespace f4m_141bbb870
 
-// @f4 0x141bbb8b0
-// NiStream::SetSelectiveUpdateFlagsForOldVersions   nistream.cpp:1132
-namespace f4m_141bbb8c0 {
-// Does nothing (an empty override or callback).
-void NiStream_SetSelectiveUpdateFlagsForOldVersions()
-{
-}
-}   // namespace f4m_141bbb8c0
-
 // @f4 0x141bbb8c0
 // NiStream::SetSelectiveUpdateFlagsTTTFRecursive   nistream.cpp:1110
 namespace f4m_141bbb8d0 {
@@ -2398,23 +2306,6 @@ uint32_t NiStream_LoadRTTIString(uint64_t arg1, uint64_t arg2)
     return value10;
 }
 }   // namespace f4m_141bbb960
-
-// @f4 0x141bbc230
-// NiStream::RTTIError   nistream.cpp:707
-namespace f4m_141bbc240 {
-struct ErrorReporter_141bbc240 {
-    uint8_t unk000[0x4e8];   
-    uint32_t errorCode;      
-    char message[0x104];     
-};
-
-void NiStream_RTTIError(ErrorReporter_141bbc240* reporter, const char* name)
-{
-    reporter->errorCode = 5;
-    strcpy_s(reporter->message, 0x104, name);
-    strcat_s(reporter->message, 0x104, ": cannot find create function.");
-}
-}   // namespace f4m_141bbc240
 
 // @f4 0x141bbc280
 // NiStream::GetStringID   nistream.cpp:434

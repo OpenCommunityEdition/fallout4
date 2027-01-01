@@ -24,7 +24,9 @@ class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSTriShape;
+class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) NiTransform;
+struct __declspec(dllexport) hknpRayCastQueryResult;
 
 #include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
@@ -33,8 +35,14 @@ class __declspec(dllexport) NiTransform;
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkworld.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundobb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentry.h"
@@ -58,13 +66,16 @@ class __declspec(dllexport) NiTransform;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bgsdecalnode.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bstempeffectgeometrydecal.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/decaldata.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -181,6 +192,7 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template unsigned int const & BSTArray<unsigned int, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<BSTempEffect> const & BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool NiTFlags<unsigned short, NiProperty>::GetBit(unsigned short) const;
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>::GetHandle();
 template unsigned int BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSDecalEmitter *>);
 template unsigned int BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<BGSDecalNode>>);
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<BSTempEffect>>);

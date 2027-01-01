@@ -8,7 +8,6 @@
 "?hkpLinearClearanceConstraintData_Atoms_ctor@f4m_141f730b0@@YAPEAUObj_141f730b0@1@PEAU21@H@Z": "??0Atoms@hkpLinearClearanceConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkpLinearClearanceConstraintData_Atoms_ctor_2@f4m_141f73900@@YAPEAUInitTarget@1@PEAU21@@Z": "??0Atoms@hkpLinearClearanceConstraintData@@QEAA@XZ",
 "?hkpLinearClearanceConstraintData_Atoms_getAtoms@f4m_141f73990@@YAPEAXPEAX@Z": "?getAtoms@Atoms@hkpLinearClearanceConstraintData@@QEBAPEBUhkpConstraintAtom@@XZ",
-"?hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms@f4m_141f739b0@@YAHXZ": "?getSizeOfAllAtoms@Atoms@hkpLinearClearanceConstraintData@@QEBAHXZ",
 "?hkpLinearClearanceConstraintData_ctor@hkpLinearClearanceConstraintData@f4m_141f730e0@@QEAAPEAU12@XZ": "??0hkpLinearClearanceConstraintData@@QEAA@XZ",
 "?hkpLinearClearanceConstraintData_getConstraintInfo@f4m_141f738d0@@YAXPEAXPEBX@Z": "?getConstraintInfo@hkpLinearClearanceConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpLinearClearanceConstraintData_getRuntime@f4m_141f739a0@@YAPEAXPEAX@Z": "?getRuntime@hkpLinearClearanceConstraintData@@SAPEAURuntime@1@PEAUhkpConstraintRuntime@@@Z",

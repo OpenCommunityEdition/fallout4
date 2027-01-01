@@ -14,19 +14,6 @@
 #include "BSTArray_inst.h"
 #include <atomic>
 
-// @f4 0x141b47ff0
-// BSSystemFileStreamer::Enable   bssystemfilestreamer.cpp:2690
-namespace f4m_141b48000 {
-void* BSTSingletonImplicit_QInstance();
-void BSSystemFileStreamer_Streamer_Enable(void* context, bool flag);
-
-// src: reasoned; BSSystemFileStreamer_Streamer_Enable on the current context (BSTSingletonImplicit_QInstance) with the flag. Name unknown.
-void BSSystemFileStreamer_Enable(bool flag)
-{
-    BSSystemFileStreamer_Streamer_Enable(BSTSingletonImplicit_QInstance(), flag);
-}
-}   // namespace f4m_141b48000
-
 // @f4 0x141b48020
 // BSSystemFileStreamer::QEnabled   bssystemfilestreamer.cpp:2695
 namespace f4m_141b48030 {
@@ -68,25 +55,6 @@ void BSSystemFileStreamer_Signal()
     }
 }
 }   // namespace f4m_141b48050
-
-// @f4 0x141b48080
-// BSSystemFileStreamer::UncacheAll   bssystemfilestreamer.cpp:2701
-namespace f4m_141b48090 {
-class BSSystemFileStreamerManager;
-
-BSSystemFileStreamerManager* BSTSingletonImplicit_QInstance();
-void BSSystemFileStreamer_Streamer_RequestUncache(BSSystemFileStreamerManager* streamer, bool block);
-
-namespace BSSystemFileStreamer {
-
-// Drops everything the file streamer has cached, waiting for it when asked to block.  src: modding community (CommonLibF4 + Address Library)
-void UncacheAll(bool block)
-{
-    BSSystemFileStreamer_Streamer_RequestUncache(BSTSingletonImplicit_QInstance(), block);
-}
-
-}
-}   // namespace f4m_141b48090
 
 // @f4 0x141b480b0
 // BSSystemFileStreamer::GetIDForPath   bssystemfilestreamer.cpp:2708
@@ -706,15 +674,6 @@ void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 }
 }   // namespace f4m_141b48700
 
-// @f4 0x141b48700
-// BSSystemFileStreamer::EnableBulkLoading   bssystemfilestreamer.cpp:2899
-namespace f4m_141b48710 {
-// Does nothing (an empty override or callback).
-void BSSystemFileStreamer_EnableBulkLoading()
-{
-}
-}   // namespace f4m_141b48710
-
 // @f4 0x141b48710
 // BSSystemFileStreamer::AsyncParams::~AsyncParams   bssystemfilestreamer.cpp:2683
 namespace f4m_141b48720 {
@@ -822,61 +781,6 @@ extern "C" Cls_141b487a0* BSSystemFileStreamer_AsyncParams_Reset(Cls_141b487a0* 
     return self;
 }
 }   // namespace f4m_141b487a0
-
-// @f4 0x141b487f0
-// BSSystemFileStreamer::ID::~ID   bssystemfilestreamer.cpp:2657
-namespace f4m_141b48800 {
-// Does nothing (an empty override or callback).
-void BSSystemFileStreamer_ID_dtor()
-{
-}
-}   // namespace f4m_141b48800
-
-// @f4 0x141b48800
-// BSSystemFileStreamer::Streamer::ControlThread::ThreadProc   bssystemfilestreamer.cpp:2631
-namespace f4m_141b48810 {
-void BSSystemFileStreamer_Streamer_RunControl(void* streamer);
-
-struct Thread_141b48810 {
-    char unk00[0x50];
-    void* streamer;  // 50
-    volatile bool running;  // 58
-};
-
-// src: reasoned; runs BSSystemFileStreamer_Streamer_RunControl on the streamer with the running flag set; returns 0 (a thread body). Name unknown.
-unsigned int Streamer_ControlThread_ThreadProc(Thread_141b48810* thread)
-{
-    if (thread->streamer) {
-        thread->running = true;
-        BSSystemFileStreamer_Streamer_RunControl(thread->streamer);
-        thread->running = false;
-    }
-    return 0;
-}
-}   // namespace f4m_141b48810
-
-// @f4 0x141b48830
-// BSSystemFileStreamer::Streamer::PhysicalReadThread::ThreadProc   bssystemfilestreamer.cpp:2644
-namespace f4m_141b48840 {
-void BSSystemFileStreamer_Streamer_RunPhysicalRead(void* streamer);
-
-struct Thread_141b48840 {
-    char unk00[0x50];
-    void* streamer;  // 50
-    volatile bool running;  // 58
-};
-
-// src: reasoned; runs BSSystemFileStreamer_Streamer_RunPhysicalRead on the streamer with the running flag set; returns 0 (a thread body). Name unknown.
-unsigned int Streamer_PhysicalReadThread_ThreadProc(Thread_141b48840* thread)
-{
-    if (thread->streamer) {
-        thread->running = true;
-        BSSystemFileStreamer_Streamer_RunPhysicalRead(thread->streamer);
-        thread->running = false;
-    }
-    return 0;
-}
-}   // namespace f4m_141b48840
 
 // @f4 0x141b488f0
 // <lambda_1892d44c4934bf64940081a8d05a126c>::operator()   bssystemfilestreamer.cpp:1995
@@ -2170,123 +2074,6 @@ void* BSTLocklessQueue_ObjSingleProdCons_ctor(void* apThis)
 }
 }   // namespace f4m_141b49fc0
 
-// @f4 0x141b4a0a0
-// BSSystemFileStreamer::Streamer::ControlThread::ControlThread   bssystemfilestreamer.cpp:602
-namespace f4m_141b4a0b0 {
-class BSThread {
-public:
-    BSThread();
-    virtual ~BSThread();
-    virtual unsigned ThreadProc();
-
-private:
-    CRITICAL_SECTION criticalSection;
-    HANDLE thread;
-    HANDLE creatorThread;
-    DWORD threadID;
-    DWORD creatorThreadID;
-    bool initialized;
-};
-
-static_assert(sizeof(BSThread) == 0x50, "thread base size");
-
-class BSSystemFileStreamer {
-public:
-    class Streamer {
-    public:
-        class StreamerThread : public BSThread {
-        public:
-            StreamerThread() : streamer(nullptr), running(false) {}
-            virtual ~StreamerThread();
-
-        private:
-            Streamer* streamer;
-            volatile bool running;
-        };
-
-        class ControlThread : public StreamerThread {
-        public:
-            ControlThread();
-            virtual ~ControlThread();
-            virtual unsigned ThreadProc();
-        };
-    };
-};
-
-// src: PC_PDB_2019 0x141b4a0b0
-BSSystemFileStreamer::Streamer::ControlThread::ControlThread() {}
-}   // namespace f4m_141b4a0b0
-
-// @f4 0x141b4a130
-// BSSystemFileStreamer::Streamer::PhysicalReadThread::PhysicalReadThread   bssystemfilestreamer.cpp:614
-namespace f4m_141b4a140 {
-class BSThread {
-public:
-    BSThread();
-    virtual ~BSThread();
-    virtual unsigned ThreadProc();
-
-private:
-    CRITICAL_SECTION criticalSection;
-    HANDLE thread;
-    HANDLE creatorThread;
-    DWORD threadID;
-    DWORD creatorThreadID;
-    bool initialized;
-};
-
-static_assert(sizeof(BSThread) == 0x50, "thread base size");
-
-class BSSystemFileStreamer {
-public:
-    class Streamer {
-    public:
-        class StreamerThread : public BSThread {
-        public:
-            StreamerThread() : streamer(nullptr), running(false) {}
-            virtual ~StreamerThread();
-
-        private:
-            Streamer* streamer;
-            volatile bool running;
-        };
-
-        class PhysicalReadThread : public StreamerThread {
-        public:
-            PhysicalReadThread();
-            virtual ~PhysicalReadThread();
-            virtual unsigned ThreadProc();
-        };
-    };
-};
-
-// src: PC_PDB_2019 0x141b4a140
-BSSystemFileStreamer::Streamer::PhysicalReadThread::PhysicalReadThread() {}
-}   // namespace f4m_141b4a140
-
-// @f4 0x141b4a390
-// BSSystemFileStreamer::Streamer::StreamerThread::StreamerThread   bssystemfilestreamer.cpp:583
-namespace f4m_141b4a3a0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	unsigned __int64 u50;
-	unsigned char u58;
-};
-extern void* DAT_142e0f600[];
-void BSThread_ctor(Object* apThis);
-
-Object* Streamer_StreamerThread_ctor(Object* apThis)
-{
-	BSThread_ctor(apThis);
-	apThis->pVtable = DAT_142e0f600;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	return apThis;
-}
-}   // namespace f4m_141b4a3a0
-
 // @f4 0x141b4a760
 // BSSystemFileStreamer::Entry::`vector deleting destructor'
 namespace f4m_141b4a770 {
@@ -2947,24 +2734,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     return result;
 }
 }   // namespace f4m_141b4bb10
-
-// @f4 0x141b4bb70
-// BSSystemFileStreamer::Streamer::GetThreadEventFlag   bssystemfilestreamer.cpp:799
-namespace f4m_141b4bb80 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-// src: reasoned layout: a TLS slot index at +0x26c
-struct Context_141b4bb80 {
-    char unk000[0x26c];
-    unsigned long tlsIndex;  // 26c
-};
-
-// src: Windows import (TlsGetValue); this thread value for the context TLS slot. Name unknown.
-void* BSSystemFileStreamer_Streamer_GetThreadEventFlag(const Context_141b4bb80* context)
-{
-    return TlsGetValue(context->tlsIndex);
-}
-}   // namespace f4m_141b4bb80
 
 // @f4 0x141b4bbd0
 // BSTIntrusiveRBTree<BSSystemFileStreamer::ControlRequest,BSSystemFileStreamer::ControlRequestTree::FileKey,BSSystemFileStreamer::ControlRequestTree::FileAccess>::Insert   bstintrusiverbtree.h:94
@@ -5360,25 +5129,6 @@ unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(FileStreamer
     return count;
 }
 }   // namespace f4m_141b4e220
-
-// @f4 0x141b4e760
-// BSSystemFileStreamer::Streamer::SetThreadEventFlag   bssystemfilestreamer.cpp:804
-namespace f4m_141b4e770 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" __declspec(dllimport) int __stdcall TlsSetValue(uint32_t dwTlsIndex, void* lpTlsValue);
-
-struct FUN_141b4e770_Struct {
-    uint8_t unk00[0x26c];
-    uint32_t tlsIndex;
-};
-
-extern "C" void* BSSystemFileStreamer_Streamer_SetThreadEventFlag(FUN_141b4e770_Struct* self, void* value)
-{
-    void* old = TlsGetValue(self->tlsIndex);
-    TlsSetValue(self->tlsIndex, value);
-    return old;
-}
-}   // namespace f4m_141b4e770
 
 // @f4 0x141b4e7f0
 // BSSystemFileStreamer::Streamer::Unschedule   bssystemfilestreamer.cpp:1583

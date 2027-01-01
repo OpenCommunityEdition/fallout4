@@ -8,66 +8,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x140833280
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140833290 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140833290
-
-// @f4 0x1408332d0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1408332e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1408332e0
-
 // @f4 0x140833320
 // BSAlignBoneModifierInterface::BSAlignBoneModifierInterface   bsalignbonemodifierinterface.cpp:76
 namespace f4m_140833330 {
@@ -105,36 +45,6 @@ LimbIKUtility_140833330* BSAlignBoneModifierInterface_ctor(LimbIKUtility_1408333
     return object;
 }
 }   // namespace f4m_140833330
-
-// @f4 0x140833b10
-// <lambda_22a7799a9f6c591e68bb35bab09db421>::operator()   aiprocess.h:1380
-namespace f4m_140833b20 {
-class VisitedItem;
-
-void BSTArray_Add(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_22a7799a_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add(item);
-    return 1;
-}
-}   // namespace f4m_140833b20
-
-// @f4 0x140833b40
-// <lambda_1c656b469fb8a76e1ec392397f872895>::operator()   aiprocess.h:1395
-namespace f4m_140833b50 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_1c656b46_op_call(VisitedItem* const& item)
-{
-    BSTArray_Add_2(item);
-    return 1;
-}
-}   // namespace f4m_140833b50
 
 // @f4 0x140833b60
 // `anonymous namespace'::MirrorTransform   bsalignbonemodifierinterface.cpp:34
@@ -302,78 +212,6 @@ bool lambda_4de0ea8d(void* const& item)
 }
 }   // namespace f4m_140833fc0
 
-// @f4 0x140834020
-// <lambda_f6f0d1511b0acf5067ff14939babba72>::operator()   aiprocess.h:1441
-namespace f4m_140834030 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_f6f0d151_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140834030
-
-// @f4 0x140834060
-// <lambda_55d5d40485e224d2b5a4ab93abf065f6>::operator()   aiprocess.h:1453
-namespace f4m_140834070 {
-class VisitedItem;
-
-void BSTArray_Add_2(VisitedItem* item);  // handles one item
-
-// src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
-// asks for the next.
-uint32_t lambda_55d5d404_op_call(VisitedItem* const* const& holder)
-{
-    BSTArray_Add_2(*holder);
-    return 1;
-}
-}   // namespace f4m_140834070
-
-// @f4 0x1408340a0
-// <lambda_fddc439a7c4fa8027898b2c0cf893625>::operator()   aiprocess.h:1441
-namespace f4m_1408340b0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_fddc439a_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_1408340b0
-
 // @f4 0x140834200
 // BSAlignBoneModifierInterface::`scalar deleting destructor'
 namespace f4m_140834210 {
@@ -465,59 +303,6 @@ QsTransformLayout& NI2HKNS_f(QsTransformLayout& arhkTran, NiTransform const& arN
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x140834420
-// hkVector4f::_setRotatedDir   hkvector4f.inl:10
-namespace f4m_140834430 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkVector4f::*force_emit)(hkQuaternionfParameter, hkVector4fParameter) = &hkVector4f::_setRotatedDir;
-}   // namespace f4m_140834430
-
-// @f4 0x140834560
-// hkQsTransformf::setMul   hkqstransformf.inl:261
-namespace f4m_140834570 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkQsTransformf::*force_emit)(const hkQsTransformf&, const hkQsTransformf&) = &hkQsTransformf::setMul;
-}   // namespace f4m_140834570
-
-// @f4 0x140834660
-// hkQuaternionf::setMul   hkquaternionf.inl:104
-namespace f4m_140834670 {
-// addr: 0x140834670
-// src: PC_PDB_2019 0x140834670
-// src: reasoned, Havok quaternion product of the first and second operand
-
-
-struct hkQuaternionf_140834670
-{
-    __m128 m_vec;    // 0x00
-};
-
-void hkQuaternionf_setMul(hkQuaternionf_140834670* self, const hkQuaternionf_140834670* q0, const hkQuaternionf_140834670* q1)
-{
-    const __m128 a = q0->m_vec;
-    const __m128 b = q1->m_vec;
-    const __m128 aw = _mm_shuffle_ps(a, a, 0xff);
-    const __m128 bw = _mm_shuffle_ps(b, b, 0xff);
-    const __m128 c0 = _mm_mul_ps(a, _mm_shuffle_ps(b, b, 0xc9));
-    const __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), b);
-    __m128 v = _mm_shuffle_ps(_mm_sub_ps(c0, c1), _mm_sub_ps(c0, c1), 0xc9);
-    v = _mm_add_ps(v, _mm_mul_ps(aw, b));
-    v = _mm_add_ps(v, _mm_mul_ps(bw, a));
-    const __m128 x2 = _mm_mul_ps(b, a);
-    const __m128 d = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(x2, x2, 0x55), _mm_shuffle_ps(x2, x2, 0)), _mm_shuffle_ps(x2, x2, 0xaa));
-    const __m128 w = _mm_sub_ps(_mm_mul_ps(bw, aw), d);
-    self->m_vec = _mm_shuffle_ps(v, _mm_unpackhi_ps(v, w), 0xc4);
-}
-}   // namespace f4m_140834670
-
 // @f4 0x142a6e0c0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a6e0d0 {
@@ -549,28 +334,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a6e100
-
-// @f4 0x142a6e100
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6e110 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6e110
-
-// @f4 0x142a6e110
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6e120 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a6e120
 
 // @f4 0x142a6e120
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -773,26 +536,6 @@ void destroy_HandleEntries()
     while (--remaining >= 0);
 }
 }   // namespace f4m_142bc3550
-
-// @f4 0x142bc35a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc35b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bc35b0
-
-// @f4 0x142bc35b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc35c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bc35c0
 
 // @f4 0x142bc35c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

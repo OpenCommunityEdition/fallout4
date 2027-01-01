@@ -9,86 +9,6 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14015fd10
-// TESModel::TESModel   tesmodel.cpp:67
-namespace f4m_14015fd20 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142c59fa8[];
-void BSFixedString_ctor(void* apThis);
-void TESModel_InitializeDataComponent(Object* apThis);
-
-Object* TESModel_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c59fa8;
-	BSFixedString_ctor(&apThis->k8);
-	TESModel_InitializeDataComponent(apThis);
-	return apThis;
-}
-}   // namespace f4m_14015fd20
-
-// @f4 0x14015fd50
-// TESModel::~TESModel   tesmodel.cpp:95
-namespace f4m_14015fd60 {
-// src: RTTI - the two addresses this stores into the object's first word are, by the
-// executable's own symbols, ??_7TESModel@@6B@ and ??_7BaseFormComponent@@6B@, and the function
-// it calls in between is a slot of the first of those. So this is the part of a TESModel that
-// belongs to TESModel: it runs while the object still answers as a TESModel, releases the
-// string the class owns, and ends by leaving the object answering as its base. Its callers are
-// the destructors of the forms that derive from it, which is why so many functions call it.
-//
-// The real name of this function is a destructor, and it cannot be spelled here: reproducing
-// the mangled name of a virtual destructor needs a polymorphic class, and a polymorphic class
-// owns its own vptr, so neither of the two vptr writes below could be written. It stays the
-// placeholder with its provenance.
-
-// A pooled string handle: one machine word, released through the shared five-byte destructor
-// thunk. The type is not in include/ yet (Q5).
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* text; // +0x00
-};
-
-// A vtable, insofar as this function knows about one: it only ever stores the address of one.
-struct Vftable
-{
-    const void* slot00; // +0x00
-};
-
-// src: RTTI (??_7TESModel@@6B@)
-extern const Vftable DAT_142c59fa8;
-// src: RTTI (??_7BaseFormComponent@@6B@)
-extern const Vftable DAT_142c4bf38;
-
-// What a TESModel gives up before the class is done with the object. Not in include/, and no
-// name for it here (Q5).
-struct TESModel
-{
-    const Vftable* vftable; // +0x00
-    BSFixedString modelPath; // +0x08
-};
-
-extern void TESModel_ClearDataComponent(TESModel* model);
-
-void TESModel_dtor(TESModel* model)
-{
-    model->vftable = &DAT_142c59fa8;
-    TESModel_ClearDataComponent(model);
-    model->modelPath.~BSFixedString();
-    model->vftable = &DAT_142c4bf38;
-}
-}   // namespace f4m_14015fd60
-
 // @f4 0x14015fd90
 // TESModel::InitializeDataComponent   tesmodel.cpp:72
 namespace f4m_14015fda0 {
@@ -350,21 +270,6 @@ void TESModel_GetDistantModelName(const ModelComponent* model, char* path)
         strcpy_s(extension, pathCapacity - (extension - path), "_far.NIF");
 }
 }   // namespace f4m_140160060
-
-// @f4 0x1401601d0
-// TESModel::LoadModelChildDataChunk   tesmodel.cpp:409
-namespace f4m_1401601e0 {
-extern "C" void TESModel_LoadModelChildDataChunkIntoArrays(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
-
-extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
-{
-    if (self == nullptr) {
-        return;
-    }
-    uint8_t* p = static_cast<uint8_t*>(self);
-    TESModel_LoadModelChildDataChunkIntoArrays(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, arg);
-}
-}   // namespace f4m_1401601e0
 
 // @f4 0x140160220
 // TESModel::LoadModelChildDataChunkIntoArrays   tesmodel.cpp:498
@@ -826,51 +731,6 @@ void TESModel_QueueMaterials(BuildOwner* self, BuildContext* ctx)
 }
 }   // namespace f4m_140160b60
 
-// @f4 0x140160da0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140160db0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140160db0
-
-// @f4 0x140160df0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140160e00 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140160e00
-
 // @f4 0x140160e50
 // <lambda_0bac997dfb855f81a71c336f44690f35>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140160e60 {
@@ -988,144 +848,6 @@ bool lambda_cb1b9868(void** handle)
 }
 }   // namespace f4m_140161060
 
-// @f4 0x140161080
-// AllocateSufficient<unsigned int,BSScrapArrayAllocator>   bstarrayalg.h:162
-#pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
-namespace f4m_140161090 {
-#ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
-#define F4_SCRAP_ARRAY_GROWTH_TYPES
-struct ScrapHeap;
-
-struct ScrapArray : BSScrapArrayAllocator {
-    uint32_t size;
-};
-
-struct ScrapAllocatorView {
-    const void* dispatch;
-    BSScrapArrayAllocator* allocator;
-};
-
-extern const void* const DAT_142c49db8[];
-bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
-                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
-
-#endif
-
-void AllocateSufficient_f(ScrapArray* array, uint32_t additional)
-{
-    const uint32_t elementSize = 4;
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        ScrapAllocatorView allocator = { DAT_142c49db8, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, elementSize);
-    }
-}
-}   // namespace f4m_140161090
-#pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
-
-// @f4 0x1401610c0
-// AllocateSufficient<unsigned int,BSTArrayHeapAllocator>   bstarrayalg.h:162
-namespace f4m_1401610d0 {
-struct WordArrayStorage {
-    uint32_t* data;
-    uint32_t capacity;
-};
-struct WordArray : WordArrayStorage {
-    uint32_t size;
-};
-struct HeapAllocatorView {
-    const void* dispatch;
-    WordArray* array;
-};
-extern "C" const void* const DAT_142c4a948[];
-extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
-                              uint32_t capacity, uint32_t requested, uint32_t elementSize);
-
-extern "C" void AllocateSufficient_2(WordArray* array, uint32_t additional)
-{
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        HeapAllocatorView allocator = { DAT_142c4a948, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint32_t));
-    }
-}
-}   // namespace f4m_1401610d0
-
-// @f4 0x140161100
-// AllocateSufficient<BSResource::ID,BSScrapArrayAllocator>   bstarrayalg.h:162
-#pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
-namespace f4m_140161110 {
-#ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
-#define F4_SCRAP_ARRAY_GROWTH_TYPES
-struct ScrapHeap;
-
-struct ScrapArray : BSScrapArrayAllocator {
-    uint32_t size;
-};
-
-struct ScrapAllocatorView {
-    const void* dispatch;
-    BSScrapArrayAllocator* allocator;
-};
-
-extern const void* const DAT_142c49db8[];
-bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
-                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
-
-#endif
-
-void AllocateSufficient_3(ScrapArray* array, uint32_t additional)
-{
-    const uint32_t elementSize = 12;
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        ScrapAllocatorView allocator = { DAT_142c49db8, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, elementSize);
-    }
-}
-}   // namespace f4m_140161110
-#pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
-
-// @f4 0x140161140
-// AllocateSufficient<BSResource::ID,BSTArrayHeapAllocator>   bstarrayalg.h:162
-namespace f4m_140161150 {
-struct BSTArrayBase {
-    struct IAllocatorFunctor {
-        const void* dispatch;
-    };
-
-    uint32_t size;
-    bool BSTArrayBase_SetAllocSize(IAllocatorFunctor& allocator, uint32_t capacity,
-                       uint32_t requested, uint32_t elementSize);
-};
-
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-};
-
-struct HeapArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-struct HeapArrayAllocatorFunctor {
-    BSTArrayBase::IAllocatorFunctor dispatch;
-    BSTArrayHeapAllocator* allocator;
-};
-
-extern "C" const void* const DAT_142c4a948[];
-
-extern "C" void AllocateSufficient_4(HeapArrayStorage& array, uint32_t additional)
-{
-    const uint32_t requested = array.elements.size + additional;
-    if (requested > array.allocator.capacity) {
-        HeapArrayAllocatorFunctor allocator = { { DAT_142c4a948 }, &array.allocator };
-        array.elements.BSTArrayBase_SetAllocSize(allocator.dispatch, array.allocator.capacity, requested, 12);
-    }
-}
-}   // namespace f4m_140161150
-
 // @f4 0x1401618b0
 // BSScrapArray<BSResource::ID>::~BSScrapArray<BSResource::ID>
 namespace f4m_1401618c0 {
@@ -1150,50 +872,6 @@ void BSResource_IDArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1401618c0
-
-// @f4 0x140161950
-// TESModel::`scalar deleting destructor'
-namespace f4m_140161960 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c59fa8[];
-extern uint8_t DAT_142c4bf38[];
-void TESModel_ClearDataComponent(void* ptr);
-void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* TESModel_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142c59fa8;
-    TESModel_ClearDataComponent(self);
-    BSFixedString_dtor(self + 1);
-    self[0] = DAT_142c4bf38;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140161960
-
-// @f4 0x1429ac860
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ac870 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ac870
 
 // @f4 0x1429ac870
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -1228,16 +906,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429ac8a0
-
-// @f4 0x142b58130
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b58140 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b58140
 
 // @f4 0x142b58140
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

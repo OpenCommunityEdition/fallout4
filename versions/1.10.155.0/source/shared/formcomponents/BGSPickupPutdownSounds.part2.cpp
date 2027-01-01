@@ -6,64 +6,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x140146de0
-// BGSPickupPutdownSounds::BGSPickupPutdownSounds   bgspickupputdownsounds.cpp:30
-namespace f4m_140146df0 {
-// Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
-// src: original RTTI ??_7BGSPickupPutdownSounds@@6B@. Explicit ABI storage view.
-extern const unsigned char DAT_142c58788[];
-struct Fields {void* first;void* second;};
-struct BGSPickupPutdownSounds {const void* vtable;Fields fields;BGSPickupPutdownSounds* BGSPickupPutdownSounds_ctor();};
-BGSPickupPutdownSounds* BGSPickupPutdownSounds::BGSPickupPutdownSounds_ctor(){vtable=DAT_142c58788;memset(&fields,0,sizeof(fields));return this;}
-}   // namespace f4m_140146df0
-
-// @f4 0x140146e00
-// BGSPickupPutdownSounds::~BGSPickupPutdownSounds   bgspickupputdownsounds.cpp:36
-namespace f4m_140146e10 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_140146e10(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140146e10
-
-// @f4 0x140146e20
-// BGSPickupPutdownSounds::InitializeDataComponent   bgspickupputdownsounds.cpp:44
-namespace f4m_140146e30 {
-struct Object_140146e30
-{
-    void BGSPickupPutdownSounds_InitializeDataComponent();
-
-    uint8_t unk00[0x8];
-    void* first; // 0x08
-    void* second; // 0x10
-};
-
-// Clears both pointers.
-void Object_140146e30::BGSPickupPutdownSounds_InitializeDataComponent()
-{
-    first = NULL;
-    second = NULL;
-}
-}   // namespace f4m_140146e30
-
-// @f4 0x140146e40
-// BGSPickupPutdownSounds::ClearDataComponent   bgspickupputdownsounds.cpp:53
-namespace f4m_140146e50 {
-// Does nothing (an empty override or callback).
-void BGSPickupPutdownSounds_ClearDataComponent()
-{
-}
-}   // namespace f4m_140146e50
-
 // @f4 0x140146e50
 // BGSPickupPutdownSounds::CopyComponent   bgspickupputdownsounds.cpp:75
 namespace f4m_140146e60 {

@@ -8,6 +8,8 @@ class __declspec(dllexport) DestructibleObjectStage;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSDestructibleObjectForm;
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) CFilter;
+class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) BSRangeNode;
 class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiAVObject;
@@ -20,22 +22,42 @@ class __declspec(dllexport) NiAVObject;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcollisionfilter.h"
 #include "bsmain/bsblastnode.h"
 #include "bsmain/bsdamagestage.h"
 #include "bsmain/bsdebrisnode.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsrangenode.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/combat/projectile.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitmap.h"
+#include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<BSTTuple<BGSExplosion *, float>, BSScrapArrayAllocator>::Add<BGSExplosion *, float>(BGSExplosion *, float);
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add<BSBlastNode *>(BSBlastNode *);
@@ -53,22 +75,33 @@ template BSTArray<NiNode *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::BSTArrayConstIterator(BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const *);
 template BSTTuple<BGSExplosion *, float>::BSTTuple(BGSExplosion *const &, float const &);
 template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>::BSTTuple(BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const &);
+template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NiTMap(unsigned int);
+template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NiTMapBase(unsigned int);
 template BSAutoLock<BSCriticalSection, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSCriticalSection>::~BSAutoLockDefaultPolicy();
 template BSTArray<NiNode *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::~BSTArrayConstIterator();
+template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMap();
+template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::~NiTMapBase();
 template bool BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>>::operator!=(BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> const &) const;
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add(NiNode *const &);
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<BGSExplosion *, float>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<NiNode *, BSTArrayHeapAllocator>::Clear(bool);
+template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::ClearValue(NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> *);
+template void DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>::Deallocate(void *);
+template void NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::DeleteItem(NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> *);
 template void BSTArray<NiNode *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template NiNode *const & BSTArray<NiNode *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiControllerSequence *, BSTDefaultScatterTable<BSFixedString, NiControllerSequence *>>>::GetAt(BSFixedString const &, NiControllerSequence *&) const;
 template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, NiControllerSequence *&) const;
+template void * NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::GetFirstPos() const;
+template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::GetNext(void *&, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &, unsigned int &) const;
 template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template bool NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::IsKeysEqual(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::KeyToHashIndex(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>) const;
 template void BSAutoLockDefaultPolicy<BSCriticalSection>::Lock(BSCriticalSection &);
 template CombatThreatMap & BSTSingletonSDM<CombatThreatMap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatThreatMap & BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::QInstance();
@@ -77,7 +110,12 @@ template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, Ni
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template NiControllerSequence *const & BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence *>::QValue() const;
 template NiControllerSequence *const & BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<const BGSObjectInstanceT<TESObjectWEAP> & (Projectile::*)() const, &Projectile::QWeaponSource>;
+template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::RemoveAll();
+template bool NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::RemoveAt(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>);
+template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::SetAt(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
 template void NiTFlags<unsigned short, NiTimeController>::SetBit(bool, unsigned short);
+template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::SetValue(NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
 template void BSAutoLockDefaultPolicy<BSCriticalSection>::Unlock(BSCriticalSection &);
 template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::end() const;

@@ -79,16 +79,6 @@ void NiColorKey_RegisterSupportedFunctions(int32_t row, int32_t column)
 }
 }   // namespace f4m_141c2d6d0
 
-// @f4 0x141c2d730
-// NiColorKey::CreateFromStream   nicolorkey.cpp:143
-namespace f4m_141c2d740 {
-// Returns zero.
-int NiColorKey_CreateFromStream_2()
-{
-    return 0;
-}
-}   // namespace f4m_141c2d740
-
 // @f4 0x141c2d740
 // NiColorKey::LoadBinary   nicolorkey.cpp:150
 namespace f4m_141c2d750 {
@@ -115,16 +105,6 @@ void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_141c2d750
 
-// @f4 0x141c2d780
-// NiColorKey::SaveToStream   nicolorkey.cpp:158
-namespace f4m_141c2d790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiColorKey_SaveToStream_2()
-{
-}
-}   // namespace f4m_141c2d790
-
 // @f4 0x141c2d790
 // NiColorKey::SaveBinary   nicolorkey.cpp:166
 namespace f4m_141c2d7a0 {
@@ -150,19 +130,6 @@ void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiColorA_SaveBinary(&apArg1->k4, auiArg0);
 }
 }   // namespace f4m_141c2d7a0
-
-// @f4 0x141c2db50
-// NiColorKeyautoloader::NiColorKeyautoloader   nicolorkey.cpp:22
-namespace f4m_141c2db60 {
-extern int NiColorKeyautoloaderresult;
-int NiColorKey_RegisterLoader(void*);
-
-void* NiColorKeyautoloader_ctor(void* apArg1)
-{
-    NiColorKeyautoloaderresult = NiColorKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c2db60
 
 // @f4 0x141c2dbb0
 // NiColorKey::Interpolate   nicolorkey.inl:64

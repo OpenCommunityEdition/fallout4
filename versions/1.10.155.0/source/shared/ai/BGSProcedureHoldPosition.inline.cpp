@@ -3,9 +3,13 @@
 class __declspec(dllexport) BGSProcedureHoldPosition;
 class __declspec(dllexport) BGSProcedureCleanUpContext;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedureholdposition.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/iprocedure.h"

@@ -66,66 +66,6 @@ void NiShadeProperty_CopyMembers(void)
 }
 }   // namespace f4m_141bcf410
 
-// @f4 0x141bcf410
-// NiShadeProperty::LoadBinary   nishadeproperty.cpp:42
-namespace f4m_141bcf420 {
-void NiProperty_LoadBinary();
-
-void NiShadeProperty_LoadBinary(void)
-{
-    NiProperty_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bcf420
-
-// @f4 0x141bcf420
-// NiShadeProperty::LinkObject   nishadeproperty.cpp:54
-namespace f4m_141bcf430 {
-void NiProperty_LinkObject();
-
-void NiShadeProperty_LinkObject(void)
-{
-    NiProperty_LinkObject();
-    return;
-}
-}   // namespace f4m_141bcf430
-
-// @f4 0x141bcf430
-// NiShadeProperty::RegisterStreamables   nishadeproperty.cpp:59
-namespace f4m_141bcf440 {
-void NiProperty_RegisterStreamables();
-
-void NiShadeProperty_RegisterStreamables(void)
-{
-    NiProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bcf440
-
-// @f4 0x141bcf440
-// NiShadeProperty::SaveBinary   nishadeproperty.cpp:64
-namespace f4m_141bcf450 {
-void NiProperty_SaveBinary();
-
-void NiShadeProperty_SaveBinary(void)
-{
-    NiProperty_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bcf450
-
-// @f4 0x141bcf450
-// NiShadeProperty::IsEqual   nishadeproperty.cpp:69
-namespace f4m_141bcf460 {
-void NiProperty_IsEqual();
-
-void NiShadeProperty_IsEqual(void)
-{
-    NiProperty_IsEqual();
-    return;
-}
-}   // namespace f4m_141bcf460
-
 // @f4 0x141bcf460
 // NiShadeProperty::CreateObject   nishadeproperty.cpp:39
 namespace f4m_141bcf470 {
@@ -184,17 +124,6 @@ ShadeProperty* NiShadeProperty_CreateObject()
     return property;
 }
 }   // namespace f4m_141bcf470
-
-// @f4 0x141bcf510
-// NiShadeProperty::SetupGeometry   nishadeproperty.cpp:83
-namespace f4m_141bcf520 {
-class NiShadeProperty;
-
-bool NiShadeProperty_SetupGeometry(const NiShadeProperty*)
-{
-    return true;
-}
-}   // namespace f4m_141bcf520
 
 // @f4 0x141bcf520
 // NiShadeProperty::_SDMInit   nishadeproperty.cpp:90
@@ -263,18 +192,6 @@ void NiShadeProperty_SDMShutdown()
 	}
 }
 }   // namespace f4m_141bcf5d0
-
-// @f4 0x141bcf5f0
-// CreateNS_NiShadeProperty::Create   nishadeproperty.cpp:39
-namespace f4m_141bcf600 {
-void NiShadeProperty_CreateObject();
-
-void CreateNS_NiShadeProperty_Create(void)
-{
-    NiShadeProperty_CreateObject();
-    return;
-}
-}   // namespace f4m_141bcf600
 
 // @f4 0x141bcf610
 // NiShadeProperty::NiShadeProperty   nishadeproperty.inl:22

@@ -68,24 +68,3 @@ void hkbTransformVectorModifier_setInternalState(Target_141fd4500* target, const
     target->value = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 }   // namespace f4m_141fd4500
-
-// @f4 0x141fd4500
-// hkbTransformVectorModifierInternalState::hkbTransformVectorModifierInternalState   hkbtransformvectormodifierinternalstate.h:26
-namespace f4m_141fd4510 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e5f490[];
-
-Object* hkbTransformVectorModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e5f490;
-    return apArg1;
-}
-}   // namespace f4m_141fd4510

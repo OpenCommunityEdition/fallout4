@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpEntityAabbUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
-#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/vector/hkintvector.h"
 #endif
 
 #ifdef BETAVERSION
-template unsigned int * hkFixedArray<unsigned int>::begin();
+template void hkIntVector::setComponent<3>(int);
 #endif

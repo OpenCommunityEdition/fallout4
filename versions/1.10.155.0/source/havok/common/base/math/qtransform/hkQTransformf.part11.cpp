@@ -147,33 +147,3 @@ bool hkQTransformf_isOk(hkQTransformf const* object)
     return false;
 }
 }   // namespace f4m_142006f30
-
-// @f4 0x142006fd0
-// hkQTransformf::_setMul   hkqtransformf.inl:154
-namespace f4m_142006fe0 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define g_vectorfConstants g_vectorfConstants_f
-// src: reasoned name (SDK member under its real name; public: void __cdecl hkQTransformf::_setMul(hkQTransformf const &,hkQTransformf const &))
-typedef void (hkQTransformf::*PF_)(hkQTransformf const &,hkQTransformf const &);
-PF_ volatile keep_fn = &hkQTransformf::_setMul;
-}   // namespace f4m_142006fe0
-
-// @f4 0x1420070c0
-// hkQTransformf::_setMulInverseMul   hkqtransformf.inl:126
-namespace f4m_1420070d0 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define g_vectorfConstants g_vectorfConstants_f
-// src: reasoned name (SDK member under its real name; public: void __cdecl hkQTransformf::_setMulInverseMul(hkQTransformf const &,hkQTransformf const &))
-typedef void (hkQTransformf::*PF_)(hkQTransformf const &,hkQTransformf const &);
-PF_ volatile keep_fn = &hkQTransformf::_setMulInverseMul;
-}   // namespace f4m_1420070d0
-
-// @f4 0x1420071d0
-// hkQTransformf::_setMulMulInverse   hkqtransformf.inl:140
-namespace f4m_1420071e0 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define g_vectorfConstants g_vectorfConstants_f
-// src: reasoned name (SDK member under its real name; public: void __cdecl hkQTransformf::_setMulMulInverse(hkQTransformf const &,hkQTransformf const &))
-typedef void (hkQTransformf::*PF_)(hkQTransformf const &,hkQTransformf const &);
-PF_ volatile keep_fn = &hkQTransformf::_setMulMulInverse;
-}   // namespace f4m_1420071e0

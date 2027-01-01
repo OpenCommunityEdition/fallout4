@@ -1,20 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpHeightFieldShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkVector4fComparison;
-class __declspec(dllexport) hkSimdFloat32;
-
 #include "havok/common/base/container/array/hkarrayutil.h"
-#include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/common/base/math/vector/hkvector4fcomparison.h"
-#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hkGeometry::Triangle>(hkGeometry::Triangle *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<unsigned int>(unsigned int *, int, unsigned int const &, hkTrait::TraitBool<1>);
-template hkGeometry::Triangle & hkArrayBase<hkGeometry::Triangle>::_expandOne(hkMemoryAllocator &);
-template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator &, unsigned int const &);
-template hkGeometry::Triangle & hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::expandOne();
-template void hkArray<unsigned int, hkContainerHeapAllocator>::pushBack(unsigned int const &);
+
+#ifdef BETAVERSION
+template struct Emit<int (*)(int), &hkMath::countLeadingZeros<int>>;
+template struct Emit<int (*)(unsigned int), &hkMath::countLeadingZeros<unsigned int>>;
+template int hkIntVector::getComponent<2>() const;
+template int hkIntVector::getComponent<0>() const;
+template hkVector4f const & hkVector4f::getConstant<42>();
+template hkSimdFloat32 const hkVector4f::horizontalMax<4>() const;
+template hkSimdFloat32 const hkVector4f::horizontalMin<4>() const;
+template void hkIntVector::loadNotAligned<4>(unsigned int const *);
+#endif

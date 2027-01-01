@@ -36,21 +36,6 @@
 "?setInWorldSpace@hkpLimitedHingeConstraintData@f4m_14192aa60@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z": "?setInWorldSpace@hkpLimitedHingeConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z",
 "?setInertiaStabilizationFactor@hkpLimitedHingeConstraintData@f4m_14192aee0@@UEAA?AUhkResult@@M@Z": "?setInertiaStabilizationFactor@hkpLimitedHingeConstraintData@@UEAA?AUhkResult@@M@Z",
 "?setSolvingMethod@hkpLimitedHingeConstraintData@f4m_14192ae90@@UEAAXW4SolvingMethod@hkpConstraintAtom@2@@Z": "?setSolvingMethod@hkpLimitedHingeConstraintData@@UEAAXW4SolvingMethod@hkpConstraintAtom@@@Z",
-"?target_14192b2f0@f4m_14192b2f0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpConstraintData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkpLimitedHingeConstraintData_dtor": "??1hkpLimitedHingeConstraintData@@UEAA@XZ"
-},
-"4": {
-"??0Obj_14192af60@f4m_14192af60@@QEAA@H@Z": "??0?$hkEnum@W4SolvingMethod@hkpConstraintAtom@@E@@QEAA@W4SolvingMethod@hkpConstraintAtom@@@Z",
-"??0hkEnum_ctor_2@f4m_14192af50@@QEAA@XZ": "??0?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QEAA@XZ",
-"??0hkEnum_ctor_3@f4m_14192af70@@QEAA@XZ": "??0?$hkEnum@W4SolvingMethod@hkpConstraintAtom@@E@@QEAA@XZ",
-"??3hkpConstraintData@f4m_14192b230@@SAXPEAX_K@Z": "??3hkpConstraintData@@SAXPEAX_K@Z",
-"?hkEnum_ctor@f4m_14192af40@@YAPEAGPEAGG@Z": "??0?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QEAA@W4AtomType@hkpConstraintAtom@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_14192b230@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_14192b280@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpLimitedHingeConstraintData_op_delete@f4m_14192b280@@YAXPEAUGameObject@1@_K@Z": "??3hkpLimitedHingeConstraintData@@SAXPEAX_K@Z",
-"?target_14192b350@f4m_14192b350@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpLimitedHingeConstraintData@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkpLimitedHingeConstraintData_dtor": "??1hkpLimitedHingeConstraintData@@UEAA@XZ"

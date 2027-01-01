@@ -735,49 +735,6 @@ bool BSTSetBase_RemoveElement(LookupContainer* self, const uint64_t* key)
 }
 }   // namespace f4m_14024aa30
 
-// @f4 0x14024aa70
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::RemoveEntryFromNonLeaf   bstbtree.h:767
-namespace f4m_14024aa80 {
-struct SearchTree;
-
-struct TreeEntry
-{
-    uint32_t key;
-    uint32_t value;
-};
-
-struct TreeNode
-{
-    TreeEntry entries[6];
-    TreeNode* children[7];
-    uint32_t count;
-};
-
-void BSTBTreePolicy_HandleUnderflow(SearchTree* tree, TreeNode* parent, TreeNode* child,
-                    uint32_t* underflow, uint32_t index);
-
-void BSTBTreePolicy_RemoveEntryFromNonLeaf(SearchTree* tree, TreeNode* parent, TreeNode* node,
-                    uint32_t* underflow, uint32_t index)
-{
-    const uint32_t newCount = node->count - 1;
-    TreeNode* child = node->children[newCount + 1];
-    if (child)
-    {
-        BSTBTreePolicy_RemoveEntryFromNonLeaf(tree, parent, child, underflow, index);
-        if (*underflow)
-            return BSTBTreePolicy_HandleUnderflow(tree, node, child, underflow, node->count);
-    }
-    else
-    {
-        node->children[newCount + 1] = parent->children[index + 1];
-        memcpy_s(&parent->entries[index], sizeof(TreeEntry), &node->entries[newCount], sizeof(TreeEntry));
-        memcpy_s(&parent->children[1] + index, sizeof(TreeNode*), &node->children[1] + newCount, sizeof(TreeNode*));
-        node->count = newCount;
-        *underflow = newCount < 3;
-    }
-}
-}   // namespace f4m_14024aa80
-
 // @f4 0x14024ab60
 // BSTArray<Workshop::DeletedItemInfo *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
 namespace f4m_14024ab70 {

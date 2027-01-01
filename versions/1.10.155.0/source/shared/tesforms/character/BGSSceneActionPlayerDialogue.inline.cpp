@@ -8,10 +8,15 @@ class __declspec(dllexport) TESTopicInfo;
 class __declspec(dllexport) BGSScene;
 
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/viewcaster.h"
 #include "game/dialogue/menutopic.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionplayerdialogue.h"
 #include "shared/tesforms/character/tesquest.h"

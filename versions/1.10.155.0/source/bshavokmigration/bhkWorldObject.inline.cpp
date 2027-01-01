@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkWorldObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+struct __declspec(dllexport) hkSimplePropertyValue;
+#endif
+
+#ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/source/common/base/container/array/hkarray.h"

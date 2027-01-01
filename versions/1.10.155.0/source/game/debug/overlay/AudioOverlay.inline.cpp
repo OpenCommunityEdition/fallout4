@@ -7,6 +7,8 @@ class __declspec(dllexport) BSIMusicType;
 #endif
 
 #ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmusic/bsimusictype.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
 #include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"

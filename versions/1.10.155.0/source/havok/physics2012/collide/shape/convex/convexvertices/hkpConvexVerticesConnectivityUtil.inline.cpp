@@ -5,6 +5,7 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -20,10 +21,12 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<8>();
 template hkArray<hkBool, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkBool>::hkArrayBase();
 template hkInplaceArray<int, 8, hkContainerHeapAllocator>::hkInplaceArray(int);
+template hkInplaceArray<hkVector4f, 32, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkPointerMap<unsigned int, unsigned int, hkContainerHeapAllocator>::hkPointerMap();
 template hkArray<hkBool, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkBool>::~hkArrayBase();
 template hkInplaceArray<int, 8, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkInplaceArray<hkVector4f, 32, hkContainerHeapAllocator>::~hkInplaceArray();
 template hkPointerMap<unsigned int, unsigned int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkBool & hkArrayBase<hkBool>::operator[](int);
 template void hkArrayBase<hkBool>::_clearAndDeallocate(hkMemoryAllocator &);

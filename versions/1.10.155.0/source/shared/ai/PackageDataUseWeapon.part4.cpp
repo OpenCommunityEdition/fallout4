@@ -11,65 +11,6 @@
 #include "BSSpinLock.h"
 #include <string.h>
 
-// @f4 0x140723fc0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140723fd0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140723fd0
-
-// @f4 0x140724010
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140724020 {
-struct Asset
-{
-    void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
-};
-
-struct AssetRegistry
-{
-    void* registryState;
-};
-
-struct AssetManager
-{
-    std::aligned_storage<0x100, 8>::type managerState;
-    AssetRegistry registry;
-};
-
-extern AssetManager* DAT_1458cd0a0;
-void BSResource_EntryDBBase_ForceLoadEntry(AssetRegistry* registry, Asset* asset);
-
-bool lambda_4b841932_op_call(const void*, Asset* const& entry)
-{
-    Asset* asset = entry;
-    AssetManager* manager = DAT_1458cd0a0;
-    const uint32_t kind = asset->referenceState & 0x70000000u;
-    if (kind == 0x10000000u || kind == 0x20000000u)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(&manager->registry, asset);
-        (void)asset->referenceState;
-    }
-    return true;
-}
-}   // namespace f4m_140724020
-
 // @f4 0x140724060
 // TESUseWeaponPackageData::TESUseWeaponPackageData   packagedatauseweapon.cpp:57
 namespace f4m_140724070 {
@@ -585,47 +526,6 @@ void DefaultedValue_140724b90::UseWeaponActorPackageData_InitLoadGame()
 }
 }   // namespace f4m_140724b90
 
-// @f4 0x140724b90
-// <lambda_32413bb19d99b569864514a3947f4bf0>::<lambda_32413bb19d99b569864514a3947f4bf0>   aiprocess.h:1380
-namespace f4m_140724ba0 {
-struct PointerAtStart {
-  void *pointer;
-};
-
-void *lambda_32413bb1_ctor(PointerAtStart *object, void *value) {
-  object->pointer = value;
-  return object;
-}
-}   // namespace f4m_140724ba0
-
-// @f4 0x140724ba0
-// <lambda_32413bb19d99b569864514a3947f4bf0>::operator()   aiprocess.h:1380
-namespace f4m_140724bb0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_32413bb1_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140724bb0
-
-// @f4 0x140724bd0
-// <lambda_374ded76fa0a01865ca0eda9ea7b1bb7>::operator()   aiprocess.h:1395
-namespace f4m_140724be0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_374ded76_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140724be0
-
 // @f4 0x140724c00
 // <lambda_dccd8acd06ce4c78372a57d8ba157956>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140724c10 {
@@ -758,75 +658,6 @@ bool lambda_ffe042d3(void* const& item)
 }
 }   // namespace f4m_140724e30
 
-// @f4 0x140724e70
-// <lambda_f5cd2171ae8a05009390a293919e2415>::operator()   aiprocess.h:1441
-namespace f4m_140724e80 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_f5cd2171_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140724e80
-
-// @f4 0x140724eb0
-// <lambda_54e3f174b6d06f955526b1d3c99a8553>::operator()   aiprocess.h:1453
-namespace f4m_140724ec0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_54e3f174_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140724ec0
-
-// @f4 0x140724ef0
-// <lambda_4a7745f2c708c6e7c46384573508c035>::operator()   aiprocess.h:1441
-namespace f4m_140724f00 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_4a7745f2_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140724f00
-
 // @f4 0x140724ff0
 // TESUseWeaponPackageData::`scalar deleting destructor'
 namespace f4m_140725000 {
@@ -918,32 +749,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a63120
 
-// @f4 0x142a63120
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a63130 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a63130
-
-// @f4 0x142a63130
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a63140 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a63140
-
 // @f4 0x142a63140
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a63150 {
@@ -1020,26 +825,6 @@ void DestroyNiPtrArray_142bbccd0() {
     }
 }
 }   // namespace f4m_142bbccd0
-
-// @f4 0x142bbcd20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbcd30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bbcd30
-
-// @f4 0x142bbcd30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbcd40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bbcd40
 
 // @f4 0x142bbcd40
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

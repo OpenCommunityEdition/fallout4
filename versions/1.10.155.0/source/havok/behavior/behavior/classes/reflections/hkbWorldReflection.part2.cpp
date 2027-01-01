@@ -19,20 +19,6 @@ void cleanupLoadedObjecthkbWorldEnums_f() {
 }
 }   // namespace f4m_141dea400
 
-// @f4 0x141dea400
-// hkbWorldEnums::hkbWorldEnums   hkbworld.h:37
-namespace f4m_141dea410 {
-struct Obj_141dea410
-{
-    void* hkbWorldEnums_ctor();
-};
-
-void* Obj_141dea410::hkbWorldEnums_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141dea410
-
 // @f4 0x142b02300
 // `dynamic initializer for 'hkbWorldEnumsClass''   hkbworldreflection.cpp:94
 namespace f4m_142b02310 {

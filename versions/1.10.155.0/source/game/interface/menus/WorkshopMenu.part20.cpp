@@ -2652,35 +2652,6 @@ uint32_t lambda_bce7471d_op_call(Lambda_140bf99e0* self, TESForm_140bf99e0* apFo
 }
 }   // namespace f4m_140bf99e0
 
-// @f4 0x140bf9aa0
-// <lambda_639634d0b98ca350e69f8ee43d8e07c2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bf9ab0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_639634d0_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140bf9ab0
-
 // @f4 0x140bf9ca0
 // <lambda_6eceace3bd3c93576ed3a977a158f2a6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bf9cb0 {
@@ -2694,62 +2665,6 @@ bool lambda_6eceace3_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140bf9cb0
-
-// @f4 0x140bf9d30
-// <lambda_5cc3d3e4f6b4804038a1456e86e67a2d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9d40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5cc3d3e4_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bf9d40
-
-// @f4 0x140bf9d80
-// <lambda_5cc3d3e4f6b4804038a1456e86e67a2d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9d90 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5cc3d3e4(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bf9d90
 
 // @f4 0x140bf9e90
 // <lambda_fe78ffa1954bb4eef129ee5a43e68bb8>::operator()   bsqueuedresourcecollection.h:251
@@ -3461,28 +3376,6 @@ int lambda_9ec0138a_op_call(Context* ctx, void* unused)
     return 1;
 }
 }   // namespace f4m_140bfaed0
-
-// @f4 0x140bfba20
-// BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator>::Add<WorkshopMenu::FXWorkshopMenu *>   bstarray.inl:629
-namespace f4m_140bfba30 {
-// An array of pointers grown on demand: the element count lives in its base.
-class PointerArray : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_2(PointerArray* array, void* value)
-{
-    const uint32_t available = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
-    return index;
-}
-}   // namespace f4m_140bfba30
 
 // @f4 0x140bfbb30
 // AddUnique<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,<lambda_b71821519e895cfb56f50548de25bcb5>,BSTArrayHeapAllocator>   bstarrayalg.h:381
@@ -5326,53 +5219,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_140bfd5b0* object, void* visitor
 }
 }   // namespace f4m_140bfd5b0
 
-// @f4 0x140bfe150
-// BSGFxObject::make_unique_ptr<WorkshopMenu::FXWorkshopMenu,Scaleform::GFx::Value>   bsgfxobject.h:85
-namespace f4m_140bfe160 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class Object_FUN_140bf66b0
-{
-public:
-    Object_FUN_140bf66b0(void* arg) throw();
-    virtual ~Object_FUN_140bf66b0() throw();
-    char body[0x1e8 - 8];
-};
-
-struct OwnedPtr_140bfe160
-{
-    Object_FUN_140bf66b0* p;
-
-    explicit OwnedPtr_140bfe160(Object_FUN_140bf66b0* object) throw() : p(object) {}
-    ~OwnedPtr_140bfe160() throw() { if (p) delete p; }
-    OwnedPtr_140bfe160& operator=(OwnedPtr_140bfe160& other) throw()
-    {
-        if (this != &other)
-        {
-            if (other.p != p)
-            {
-                if (p) delete p;
-                p = other.p;
-            }
-            other.p = 0;
-        }
-        return *this;
-    }
-};
-
-void BSGFxObject_make_unique_ptr(OwnedPtr_140bfe160* dst, void* arg)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = ((MemoryManager*)&DAT_1438cc980)->Allocate(0x1e8, 0, false);
-    OwnedPtr_140bfe160 made(memory ? new (memory) Object_FUN_140bf66b0(arg) : 0);
-    *dst = made;
-}
-}   // namespace f4m_140bfe160
-
 // @f4 0x140bfe260
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>   bstarray.inl:56
 namespace f4m_140bfe270 {
@@ -5418,56 +5264,6 @@ char* BSTSmartPointer_ctor(char* arg0, char* arg1)
     return arg0;
 }
 }   // namespace f4m_140bfe3b0
-
-// @f4 0x140bfe400
-// BSTTuple<DisplayItemModel,TESObjectREFR *>::BSTTuple<DisplayItemModel,TESObjectREFR *>   bsttuple.h:31
-namespace f4m_140bfe410 {
-void BaseLoadedInventoryModel_ctor_2(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_ctor(char* arg0, char* arg1)
-{
-    BaseLoadedInventoryModel_ctor_2(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x40));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x44));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arg1 + 0x48));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arg1 + 0x4A));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arg1 + 0x4C));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4C)) = value6;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x50));
-    *reinterpret_cast<char**>((arg0 + 0x50)) = value7;
-    return arg0;
-}
-}   // namespace f4m_140bfe410
-
-// @f4 0x140bfe450
-// BSTTuple<DisplayItemModel,TESObjectREFR *>::BSTTuple<DisplayItemModel,TESObjectREFR *>   bsttuple.h:30
-namespace f4m_140bfe460 {
-void BaseLoadedInventoryModel_ctor_2(char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_ctor_2(char* arg0, char* arg1, char* arg2)
-{
-    BaseLoadedInventoryModel_ctor_2(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x40));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x44));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arg1 + 0x48));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arg1 + 0x4A));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arg1 + 0x4C));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4C)) = value6;
-    char* value7 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0x50)) = value7;
-    return arg0;
-}
-}   // namespace f4m_140bfe460
 
 // @f4 0x140bfe580
 // TMenuFactory<WorkshopMenu,&g_pWorkshopMenuNameA>::TMenuFactory<WorkshopMenu,&g_pWorkshopMenuNameA>   tmenufactory.h:39
@@ -5544,32 +5340,6 @@ extern "C" Cls_140bfe630* BaseLoadedInventoryModel_ctor_2(Cls_140bfe630* self, C
     return self;
 }
 }   // namespace f4m_140bfe630
-
-// @f4 0x140bfe6d0
-// DisplayItemModel::DisplayItemModel
-namespace f4m_140bfe6e0 {
-extern "C" void BaseLoadedInventoryModel_ctor_2(void* self, void* other);
-
-struct Obj_140bfe6e0 {
-    uint8_t unk00[0x40];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint16_t unk48;
-    uint16_t unk4a;
-    uint16_t unk4c;
-};
-
-extern "C" Obj_140bfe6e0* DisplayItemModel_ctor(Obj_140bfe6e0* self, Obj_140bfe6e0* other)
-{
-    BaseLoadedInventoryModel_ctor_2(self, other);
-    self->unk40 = other->unk40;
-    self->unk44 = other->unk44;
-    self->unk48 = other->unk48;
-    self->unk4a = other->unk4a;
-    self->unk4c = other->unk4c;
-    return self;
-}
-}   // namespace f4m_140bfe6e0
 
 // @f4 0x140bfe730
 // `anonymous namespace'::HappinessBarData::HappinessBarData   workshopmenu.cpp:227
@@ -6300,168 +6070,6 @@ __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsi
 }
 }   // namespace f4m_140bff060
 
-// @f4 0x140bff0d0
-// WorkshopMenuGeometry::~WorkshopMenuGeometry
-namespace f4m_140bff0e0 {
-void SimpleAnimationGraphManagerHolder_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void WorkshopMenuGeometry_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
-    if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-        }
-    }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x20));
-    if (value5 != 0) {
-        long value6 = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
-        if (value6 == 0) {
-            char* value7 = *reinterpret_cast<char**>(value5);
-            (*reinterpret_cast<void (***)(char*)>(value5))[1](value5);
-        }
-    }
-    SimpleAnimationGraphManagerHolder_dtor(arg0);
-}
-}   // namespace f4m_140bff0e0
-
-// @f4 0x140bff140
-// BSTSmartPointer<WorkshopMenuGeometry,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140bff150 {
-// A reference-counted object with a virtual destructor; the count lives at +0x18.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x10];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_140bff150
-
-// @f4 0x140bff1c0
-// std::unique_ptr<WorkshopMenu::FXWorkshopMenu,std::default_delete<WorkshopMenu::FXWorkshopMenu> >::operator=   memory:1381
-namespace f4m_140bff1d0 {
-struct _140bff1d0_Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
-};
-
-struct _140bff1d0_Ptr {
-    _140bff1d0_Base* p;
-
-    // src: reasoned name
-    _140bff1d0_Ptr* __fastcall MoveAssign(_140bff1d0_Ptr* rhs);
-};
-
-_140bff1d0_Ptr* __fastcall _140bff1d0_Ptr::MoveAssign(_140bff1d0_Ptr* rhs) {
-    if (this != rhs) {
-        _140bff1d0_Base* np = rhs->p;
-        rhs->p = 0;
-        _140bff1d0_Base* cur = p;
-        if (np != cur) {
-            if (cur) {
-                cur->ScalarDtor(1);
-            }
-            p = np;
-        }
-    }
-    return this;
-}
-}   // namespace f4m_140bff1d0
-
-// @f4 0x140bff440
-// BSTEventSink<Workshop::BuildableAreaEvent>::`scalar deleting destructor'
-namespace f4m_140bff450 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace Workshop {
-    struct BuildableAreaEvent;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UBuildableAreaEvent@Workshop@@@@)
-template <>
-class BSTEventSink<Workshop::BuildableAreaEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<Workshop::BuildableAreaEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<Workshop::BuildableAreaEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<Workshop::BuildableAreaEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bff450
-
-// @f4 0x140bff490
-// BSTEventSink<Workshop::PlacementStatusEvent>::`scalar deleting destructor'
-namespace f4m_140bff4a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace Workshop {
-    struct PlacementStatusEvent;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UPlacementStatusEvent@Workshop@@@@)
-template <>
-class BSTEventSink<Workshop::PlacementStatusEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<Workshop::PlacementStatusEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<Workshop::PlacementStatusEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<Workshop::PlacementStatusEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bff4a0
-
 // @f4 0x140bff530
 // BSTTuple<DisplayItemModel,TESObjectREFR *>::`scalar deleting destructor'
 namespace f4m_140bff540 {
@@ -6686,26 +6294,6 @@ uint32_t BSTTupleDisplayItemModelTESObjectREFRArray::AddUninitialized()
 }
 }   // namespace f4m_140bffac0
 
-// @f4 0x140bffb30
-// WorkshopMenuGeometry::BackgroundTaskFinishedLoading   workshopmenu.h:250
-namespace f4m_140bffb40 {
-// Reasoned: hands the object at 0x20 to IAnimationGraphManagerHolder_SetAnimationGraphTargets (with the flag set) when there is one.
-struct FUN_140bffb40_Owner
-{
-    void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, bool flag);
-    void WorkshopMenuGeometry_BackgroundTaskFinishedLoading();
-
-    uint8_t unk00[0x20];
-    void*   object; // 0x20
-};
-
-void FUN_140bffb40_Owner::WorkshopMenuGeometry_BackgroundTaskFinishedLoading()
-{
-    if (object)
-        IAnimationGraphManagerHolder_SetAnimationGraphTargets(object, true);
-}
-}   // namespace f4m_140bffb40
-
 // @f4 0x140bffb80
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140bffb90 {
@@ -6882,20 +6470,6 @@ void BaseLoadedInventoryModel_dtor(Element96_140bffd50* e);
 struct Element96Array_140bffd50 { Element96_140bffd50* data; void DestroyRange(uint32_t index, uint32_t count); };
 void Element96Array_140bffd50::DestroyRange(uint32_t index, uint32_t count) { Element96_140bffd50* p = data + index; for (uint32_t i = 0; i < count; i++) BaseLoadedInventoryModel_dtor(&p[i]); }
 }   // namespace f4m_140bffd50
-
-// @f4 0x140bffdd0
-// BSTInterpolator<float,EaseOutInterpolator,GetCurrentPositionFunctor>::GetCurrent   bstinterpolator.inl:49
-namespace f4m_140bffde0 {
-extern "C" float BSTInterpolator_GetInterpolationValue(void* self);
-
-extern "C" void BSTInterpolator_GetCurrent(void* self, float* out)
-{
-    float t = BSTInterpolator_GetInterpolationValue(self);
-    float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 4);
-    float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
-    *out = lo + (hi - lo) * t;
-}
-}   // namespace f4m_140bffde0
 
 // @f4 0x140bffe50
 // BSTInterpolator<float,EaseOutInterpolator,GetCurrentPositionFunctor>::GetInterpolationValue   bstinterpolator.inl:81
@@ -7231,49 +6805,6 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex
 }
 }   // namespace f4m_140c00530
 
-// @f4 0x140c00700
-// WorkshopMenuGeometry::Update   workshopmenu.h:233
-namespace f4m_140c00710 {
-extern int64_t DAT_145b5b6d8;
-extern const float DAT_142c4b1ec;
-extern const float DAT_142c4b194;
-
-void* NiAVObject_Update(void*, void*);
-
-struct UpdateData
-{
-    float m0; // +0x0
-    uint64_t m8; // +0x8
-    uint64_t m10; // +0x10
-    uint32_t m18; // +0x18
-};
-
-class WorkshopMenuGeometry
-{
-public:
-    bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager(float a);
-    void WorkshopMenuGeometry_Update(float afDeltaTime);
-
-    bool pad0[0x20];
-    void* spdbGlass;
-    void* spDisplay3DRoot;
-};
-
-void WorkshopMenuGeometry::WorkshopMenuGeometry_Update(float afDeltaTime)
-{
-    IAnimationGraphManagerHolder_UpdateAnimationGraphManager(afDeltaTime);
-    UpdateData updateData;
-    updateData.m0 = (float)DAT_145b5b6d8;
-    if (DAT_145b5b6d8 < 0)
-        updateData.m0 += DAT_142c4b1ec;
-    updateData.m0 *= DAT_142c4b194;
-    updateData.m10 = 1;
-    updateData.m8 = 0;
-    updateData.m18 = 0;
-    NiAVObject_Update(spdbGlass, &updateData);
-}
-}   // namespace f4m_140c00710
-
 // @f4 0x140c008e0
 // nsWorkshopMenu::WorkshopMenuPromptRequest::onPromptPressed   workshopmenu.cpp:310
 namespace f4m_140c008f0 {
@@ -7304,31 +6835,6 @@ void nsWorkshopMenu_WorkshopMenuPromptRequest_onPromptPressed(void*)
     }
 }
 }   // namespace f4m_140c008f0
-
-// @f4 0x140c00950
-// std::unique_ptr<WorkshopMenu::FXWorkshopMenu,std::default_delete<WorkshopMenu::FXWorkshopMenu> >::reset   memory:1432
-namespace f4m_140c00960 {
-class Owned_140c00960
-{
-public:
-    virtual void* DeletingDtor(uint32_t flags);
-};
-
-struct Holder_140c00960
-{
-    Owned_140c00960* ptr;
-};
-
-void std_unique_ptr_reset(Holder_140c00960* self, Owned_140c00960* value)
-{
-    if (value != self->ptr)
-    {
-        if (self->ptr)
-            self->ptr->DeletingDtor(1);
-        self->ptr = value;
-    }
-}
-}   // namespace f4m_140c00960
 
 // @f4 0x142a8db80
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -7377,18 +6883,6 @@ void InitIdentityMatrix_142a8dbd0()
 }
 }   // namespace f4m_142a8dbd0
 
-// @f4 0x142a8dc40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142a8dc50 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a8dc50
-
 // @f4 0x142a8dc50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a8dc60 {
@@ -7412,18 +6906,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a8dc70
-
-// @f4 0x142a8dcb0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a8dcc0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a8dcc0
 
 // @f4 0x142a8dd20
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -7646,16 +7128,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bd1d90
-
-// @f4 0x142bd1e10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bd1e20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd1e20
 
 // @f4 0x142bd1e20
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

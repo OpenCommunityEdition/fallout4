@@ -4,7 +4,10 @@ class __declspec(dllexport) bhkCharacterCollisionHandler;
 
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkcharactercollisionhandler.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/movementmessage.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/charactercollisionhandler.h"
 #include "game/ai/movement/movementmessageactorcollision.h"

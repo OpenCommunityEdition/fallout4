@@ -168,26 +168,6 @@ int lambda_3d75c1ac_op_call(PathVisitor &visitor, const PathSpan &span) {
 }
 }   // namespace f4m_1411fc370
 
-// @f4 0x1411fd0e0
-// CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>,CombatHandlePtr<Actor> >   combatutilities.h:139
-namespace f4m_1411fd0f0 {
-float CombatUtilities_CalculateDistanceSquared(void* a, void* b); // squared distance
-
-// Reasoned: the distance between this object's position (0x08) and another's.
-struct FUN_1411fd0f0_Object
-{
-    float CombatUtilities_CalculateDistance(const FUN_1411fd0f0_Object* other) const;
-
-    uint64_t unk00;
-    void*    position; // 0x08
-};
-
-float FUN_1411fd0f0_Object::CombatUtilities_CalculateDistance(const FUN_1411fd0f0_Object* other) const
-{
-    return sqrtf(CombatUtilities_CalculateDistanceSquared(position, other->position));
-}
-}   // namespace f4m_1411fd0f0
-
 // @f4 0x14121b2e0
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFollow,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddGoalNode   combatpathbuilder.inl:266
 namespace f4m_14121b2f0 {

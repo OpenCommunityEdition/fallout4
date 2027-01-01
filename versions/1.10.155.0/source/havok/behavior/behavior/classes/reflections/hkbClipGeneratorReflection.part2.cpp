@@ -180,25 +180,6 @@ hkbClipGenerator_Echo_ctor::hkbClipGenerator_Echo_ctor()
 }
 }   // namespace f4m_1418e1dd0
 
-// @f4 0x1418e1dd0
-// hkbClipTriggerArray::hkbClipTriggerArray   hkbclipgenerator.h:101
-namespace f4m_1418e1de0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dce260[];
-
-Object* hkbClipTriggerArray_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dce260;
-    return apArg1;
-}
-}   // namespace f4m_1418e1de0
-
 // @f4 0x1418e1de0
 // hkbClipGenerator::Echo::operator new   hkbclipgenerator.h:177
 namespace f4m_1418e1df0 {
@@ -208,36 +189,6 @@ void* hkbClipGenerator_Echo_op_new(unsigned __int64 size, void* p)
     return p;
 }
 }   // namespace f4m_1418e1df0
-
-// @f4 0x1418e1df0
-// hkbClipGenerator::operator new   hkbclipgenerator.h:110
-namespace f4m_1418e1e00 {
-// src: PC_PDB_2019 0x1418e1e00  static void* hkbClipGenerator::operator new(unsigned __int64, void* p)
-void* hkbClipGenerator_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1418e1e00
-
-// @f4 0x1418e1e00
-// hkbClipTrigger::operator new   hkbclipgenerator.h:34
-namespace f4m_1418e1e10 {
-// src: PC_PDB_2019 0x1418e1e10  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
-void* hkbClipTrigger_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1418e1e10
-
-// @f4 0x1418e1e10
-// hkbClipTriggerArray::operator new   hkbclipgenerator.h:90
-namespace f4m_1418e1e20 {
-// src: PC_PDB_2019 0x1418e1e20  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
-void* hkbClipTriggerArray_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1418e1e20
 
 // @f4 0x142ae2b30
 // `dynamic initializer for 'hkbClipGenerator::Members''   hkbclipgeneratorreflection.cpp:159

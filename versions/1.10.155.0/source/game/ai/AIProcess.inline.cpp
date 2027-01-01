@@ -14,14 +14,20 @@ class __declspec(dllexport) Calendar;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/aiprocess.local.h"
+#include "game/ai/aiprocesspriv.h"
 #include "game/ai/custompackages/guardpackage.h"
 #include "game/misc/calendar.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -30,9 +36,14 @@ class __declspec(dllexport) Calendar;
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int ArrayPartitionRecursive<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *), unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *), unsigned int, unsigned int);
@@ -41,23 +52,41 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 template void BGSInventoryList::ForEach<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &) const;
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
 template void BGSInventoryList::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
+template void TESObjectREFR::ForEachInventoryItem<AIProcessPriv::AddIfHelper>(AIProcessPriv::AddIfHelper &, bool) const;
+template void TESObjectREFR::ForEachInventoryItem<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &, bool) const;
 template void QuickSort<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *));
 template unsigned int SortedInsert<EquippedItem, BSTArrayHeapAllocator>(BSTArray<EquippedItem, BSTArrayHeapAllocator> &, EquippedItem const &);
+template BSScrapArray<ObjectstoAcquire>::BSScrapArray();
+template BSSimpleList<ObjectstoAcquire *>::BSSimpleList(ObjectstoAcquire *const &);
+template BSSimpleList<ObjectstoAcquire *>::BSSimpleList();
+template BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::BSTArray();
 template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<EquippedItemData>::NiPointer(EquippedItemData *);
+template BSSimpleList<ObjectstoAcquire *>::~BSSimpleList();
 template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(EquippedItemData *);
 template TESPackage *& BSTArray<TESPackage *, BSScrapArrayAllocator>::operator[](unsigned int);
 template EquippedItem & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template void BSSimpleList<ObjectstoAcquire *>::AddHead(ObjectstoAcquire *const &, BSSimpleList<ObjectstoAcquire *> * (*)(ObjectstoAcquire *, void *), void *);
+template unsigned int BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template EquippedItem const & BSTArray<EquippedItem, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template ObjectstoAcquire *const & BSSimpleList<ObjectstoAcquire *>::GetItem() const;
+template BSSimpleList<ObjectstoAcquire *> * BSSimpleList<ObjectstoAcquire *>::GetNext() const;
 template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::Insert(unsigned int, EquippedItem const &);
 template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template bool BSSimpleList<ObjectstoAcquire *>::IsEmpty() const;
+template unsigned int BSSimpleList<ObjectstoAcquire *>::ItemsInList() const;
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPoint3, BSTDefaultScatterTable<BSFixedString, NiPoint3>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSSimpleList<ObjectstoAcquire *>::SetItem(ObjectstoAcquire *const &);
 template void BSTArray<TESPackage *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSScrapArray<ObjectstoAcquire>::~BSScrapArray();
+#endif

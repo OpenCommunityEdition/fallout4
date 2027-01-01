@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
 
 template bool RemoveFirstEqual<BSLight *, ArrayEqualFunctor<BSLight *, BSLight *>, BSTArrayHeapAllocator, BSLight *>(BSTArray<BSLight *, BSTArrayHeapAllocator> &, BSLight *const &, ArrayEqualFunctor<BSLight *, BSLight *> const &);

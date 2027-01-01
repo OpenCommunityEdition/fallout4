@@ -4,6 +4,8 @@ class __declspec(dllexport) TESIdleForm;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/tesidleform.h"

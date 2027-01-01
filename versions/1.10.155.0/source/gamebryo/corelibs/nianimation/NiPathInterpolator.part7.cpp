@@ -968,17 +968,6 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 }
 }   // namespace f4m_141c21b00
 
-// @f4 0x141c21dc0
-// NiPathInterpolator::IsTransformValueSupported   nipathinterpolator.cpp:330
-namespace f4m_141c21dd0 {
-class NiPathInterpolator;
-
-bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c21dd0
-
 // @f4 0x141c21f60
 // NiPathInterpolator::ReplacePctKeys   nipathinterpolator.cpp:227
 namespace f4m_141c21f70 {
@@ -1108,17 +1097,6 @@ float NiPathInterpolator::GetTotalPathLength() const
     return m_fTotalLength;
 }
 }   // namespace f4m_141c22060
-
-// @f4 0x141c22150
-// NiPathInterpolator::GetKeyChannelCount   nipathinterpolator.cpp:61
-namespace f4m_141c22160 {
-class NiPathInterpolator;
-
-unsigned int NiPathInterpolator_GetKeyChannelCount(const NiPathInterpolator*)
-{
-    return 2u;
-}
-}   // namespace f4m_141c22160
 
 // @f4 0x141c22160
 // NiPathInterpolator::GetKeyCount   nipathinterpolator.cpp:66
@@ -1256,38 +1234,6 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyType(uint16_t channel) con
 }
 }   // namespace f4m_141c221a0
 
-// @f4 0x141c221c0
-// NiPathInterpolator::GetKeyContent   nipathinterpolator.cpp:123
-namespace f4m_141c221d0 {
-// The kind of keys a path interpolator holds on a channel: position keys on channel 0 (the path), float keys on
-// channel 1 (the percentage along it), none on any other.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type.
-// src: RTTI (NiPathInterpolator)
-class NiPathInterpolator
-{
-public:
-    enum
-    {
-        kFloatKeys = 0,
-        kPositionKeys = 1,
-        kNoKeys = 6
-    };
-
-    virtual ~NiPathInterpolator();
-    uint32_t NiPathInterpolator_GetKeyContent(uint16_t channel) const;
-};
-
-uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyContent(uint16_t channel) const
-{
-    if (channel == 0)
-        return kPositionKeys;
-    return channel == 1 ? kFloatKeys : kNoKeys;
-}
-}   // namespace f4m_141c221d0
-
 // @f4 0x141c221e0
 // NiPathInterpolator::GetKeyArray   nipathinterpolator.cpp:135
 namespace f4m_141c221f0 {
@@ -1423,17 +1369,6 @@ uint8_t NiPathInterpolator::NiPathInterpolator_GetKeyStride(uint16_t channel) co
     return 0;
 }
 }   // namespace f4m_141c22220
-
-// @f4 0x141c22240
-// NiPathInterpolator::GetChannelPosed   nipathinterpolator.cpp:721
-namespace f4m_141c22250 {
-class NiPathInterpolator;
-
-bool NiPathInterpolator_GetChannelPosed(const NiPathInterpolator*)
-{
-    return false;
-}
-}   // namespace f4m_141c22250
 
 // @f4 0x141c22250
 // NiPathInterpolator::GuaranteeTimeRange   nipathinterpolator.cpp:728
@@ -1688,18 +1623,6 @@ namespace f4m_141c23490 {
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
 void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* b, float* c) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, b, c); }
 }   // namespace f4m_141c23490
-
-// @f4 0x141c234a0
-// CreateNS_NiPathInterpolator::Create   nipathinterpolator.cpp:832
-namespace f4m_141c234b0 {
-void NiPathInterpolator_CreateObject_f();
-
-void CreateNS_NiPathInterpolator_Create(void)
-{
-    NiPathInterpolator_CreateObject_f();
-    return;
-}
-}   // namespace f4m_141c234b0
 
 // @f4 0x141c236c0
 // NiPosData::NiPosData   niposdata.inl:17

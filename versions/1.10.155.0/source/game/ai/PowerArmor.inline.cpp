@@ -4,7 +4,11 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/queuedfiles.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/powerarmor.local.h"
@@ -17,6 +21,8 @@
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -59,6 +65,9 @@ template BSTArrayConstIterator<TESObjectARMO *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator();
+template BSTEventSink<TESTriggerEnterEvent>::~BSTEventSink();
+template BSTEventSink<TESTriggerLeaveEvent>::~BSTEventSink();
+template BSTEventSink<TESHitEvent>::~BSTEventSink();
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator==(ExtraDataList const *) const;
 template bool BSTArrayConstIterator<TESObjectARMO *>::operator!=(BSTArrayConstIterator<TESObjectARMO *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>> const &) const;
@@ -79,6 +88,8 @@ template bool BSTArray<TESForm *, BSScrapArrayAllocator>::InitialReserve(unsigne
 template bool BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::QSize() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template void BSTArray<float, BSScrapArrayAllocator>::SetAt(unsigned int, float const &);
 template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::begin();

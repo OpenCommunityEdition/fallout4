@@ -5271,51 +5271,6 @@ void AIProcess_ProcessAvoidArea_Low(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_140e310b0
 
-// @f4 0x140e31a10
-// <lambda_2620f1c66edab88264e65a8cb4dff3c8>::operator()   bgsbasealias.h:166
-namespace f4m_140e31a20 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_2620f1c6_op_call: notify the optional object, then report success.
-int lambda_2620f1c6_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140e31a20
-
-// @f4 0x140e31a40
-// <lambda_2620f1c66edab88264e65a8cb4dff3c8>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140e31a50 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_2620f1c6(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140e31a50
-
 // @f4 0x140e31cc0
 // <lambda_643ddb6fe58234b93605e161defd9e4b>::operator()   aiprocess.cpp:2219
 namespace f4m_140e31cd0 {
@@ -5722,35 +5677,6 @@ extern "C" int lambda_0eda5ac6_op_call(void* self, Cls_140e31e70* arg)
 }
 }   // namespace f4m_140e31e70
 
-// @f4 0x140e31ed0
-// <lambda_e5990f63fdb53e7d7de0c64f92056c88>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e31ee0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_e5990f63_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140e31ee0
-
 // @f4 0x140e31f50
 // <lambda_50ecf55356c2e6426d1a4fc555408bfe>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140e31f60 {
@@ -5764,62 +5690,6 @@ bool lambda_50ecf553_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140e31f60
-
-// @f4 0x140e32000
-// <lambda_7b11403af6fcb7ab1fefb41d14b922bf>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e32010 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7b11403a_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e32010
-
-// @f4 0x140e32050
-// <lambda_7b11403af6fcb7ab1fefb41d14b922bf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e32060 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7b11403a(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e32060
 
 // @f4 0x140e320d0
 // <lambda_633057867549006d7d75ec5fbbb22ca7>::operator()   bsqueuedresourcecollection.h:251
@@ -6564,46 +6434,6 @@ uint32_t TESContainer_ForEachContainerObject_3(RecordList* list, Holder* holder)
 }
 }   // namespace f4m_140e33040
 
-// @f4 0x140e33440
-// BSScrapArray<ObjectstoAcquire>::BSScrapArray<ObjectstoAcquire>   bsscraparray.inl:23
-namespace f4m_140e33450 {
-struct InitializedOwner140e33450 { void* first; void* second; uint32_t count; uintptr_t childStorage; };
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner140e33450* BSScrapArray_ctor(InitializedOwner140e33450* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace f4m_140e33450
-
-// @f4 0x140e334a0
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_140e334b0 {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct PointerListB {
-    void* unk00;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-PointerListB* BSTArray_ctor(PointerListB* self)
-{
-    self->unk00 = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140e334b0
-
 // @f4 0x140e335e0
 // EvaluateForAcquire_Results::EvaluateForAcquire_Results   aiprocesspriv.h:95
 namespace f4m_140e335f0 {
@@ -6698,38 +6528,6 @@ void BSScrapArray_dtor(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
 }
 }   // namespace f4m_140e33700
-
-// @f4 0x140e33710
-// BSSimpleList<ObjectstoAcquire *>::~BSSimpleList<ObjectstoAcquire *>   bssimplelist.inl:40
-namespace f4m_140e33720 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor_2(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor_2(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_140e33720
 
 // @f4 0x140e337b0
 // BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::~BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>   bstarray.inl:155
@@ -6983,45 +6781,6 @@ bool SearchEquippedItemsFunctor_op_call(void* unused, Entry* left, Entry* right)
 }
 }   // namespace f4m_140e33d20
 
-// @f4 0x140e33d60
-// BSSimpleList<ObjectstoAcquire *>::`scalar deleting destructor'
-namespace f4m_140e33d70 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-struct ReleasedObject;
-
-void BSSimpleList_RemoveAll(ReleasedObject* object, uint64_t first, uint64_t second);
-
-// Object whose teardown is one release call.
-struct ReleasedObject
-{
-    ReleasedObject* BSSimpleList_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Deleting destructor: releases the object's contents, then frees it when asked to.
-ReleasedObject* ReleasedObject::BSSimpleList_scalar_deleting_destructor(uint32_t flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace f4m_140e33d70
-
 // @f4 0x140e33dc0
 // BGSVisitProceduresInitActorAnimPose::`scalar deleting destructor'
 namespace f4m_140e33dd0 {
@@ -7150,74 +6909,6 @@ uint32_t BSTArray_Add_3(ScrapEntryArray* self, const ScrapEntry* entry) {
     return index;
 }
 }   // namespace f4m_140e33f10
-
-// @f4 0x140e33fb0
-// BSSimpleList<ObjectstoAcquire *>::AddHead   bssimplelist.inl:93
-namespace f4m_140e33fc0 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_140e33fc0
-
-// @f4 0x140e34060
-// BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140e34070 {
-struct ObjectstoAcquire;  // ObjectstoAcquire
-class ScrapHeap;
-
-// BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>
-struct ObjectstoAcquireArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ObjectstoAcquireArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ObjectstoAcquire) */);
-}
-}   // namespace f4m_140e34070
 
 // @f4 0x140e340a0
 // BSTArray<ObjectstoAcquire,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
@@ -7410,79 +7101,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
 }
 }   // namespace f4m_140e34610
 
-// @f4 0x140e34800
-// BSSimpleList<ObjectstoAcquire *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140e34810 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSSimpleList_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
-        void* next;
-        do {
-            void** node = static_cast<void**>(self[1]);
-            next = node[1];
-            node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
-            } else {
-                void* p = self[1];
-                if (p != nullptr) {
-                    BSSimpleList_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
-                    HeapFree(p);
-                }
-            }
-            self[1] = next;
-        } while (next != nullptr);
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_140e34810
-
-// @f4 0x142aa7cc0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142aa7cd0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142aa7cd0
-
-// @f4 0x142aa7cf0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142aa7d00 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142aa7d00
-
 // @f4 0x142aa7d00
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142aa7d10 {
@@ -7499,19 +7117,6 @@ void InitIdentityMatrix_142aa7d10()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142aa7d10
-
-// @f4 0x142aa7d70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aa7d80 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142aa7d80
 
 // @f4 0x142aa7d80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -7551,18 +7156,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142aa7db0
-
-// @f4 0x142aa7df0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142aa7e00 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142aa7e00
 
 // @f4 0x142aa7e00
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -7656,46 +7249,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145ac7428 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142aa7ee0
-
-// @f4 0x142bdf3a0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bdf3b0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bdf3b0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bdf3b0
-
-// @f4 0x142bdf420
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bdf430 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bdf430
 
 // @f4 0x142bdf430
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

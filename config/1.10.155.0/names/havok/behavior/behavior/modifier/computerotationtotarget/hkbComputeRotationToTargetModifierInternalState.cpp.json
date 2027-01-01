@@ -1,15 +1,9 @@
 {
 "2": {
 "??_7hkbComputeRotationToTargetModifierInternalState@f4m_141fcab50@@6B@": "??_7hkbComputeRotationToTargetModifierInternalState@@6B@",
-"?DAT_142e4d8e8@f4m_141fcabc0@@3PAEA": "??_7hkbComputeRotationToTargetModifierInternalState@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fcab50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbComputeRotationToTargetModifierInternalState_ctor@f4m_141fcabc0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbComputeRotationToTargetModifierInternalState@@QEAA@XZ",
 "?hkbComputeRotationToTargetModifier_createInternalState@f4m_141fcab50@@YAPEAVhkbComputeRotationToTargetModifierInternalState@1@XZ": "?createInternalState@hkbComputeRotationToTargetModifier@@UEAAPEAVhkReferencedObject@@XZ",
 "?hkbComputeRotationToTargetModifier_getInternalState@f4m_141fcaba0@@YAXPEAUSource_141fcaba0@1@PEAUDest_141fcaba0@1@@Z": "?getInternalState@hkbComputeRotationToTargetModifier@@UEBAXAEAVhkReferencedObject@@@Z",
 "?setInternalState@hkbComputeRotationToTargetModifier@f4m_141fcabb0@@UEAAXAEBVhkReferencedObject@2@@Z": "?setInternalState@hkbComputeRotationToTargetModifier@@UEAAXAEBVhkReferencedObject@@@Z"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141fcabe0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbComputeRotationToTargetModifierInternalState_op_new@f4m_141fcabe0@@YAX_K@Z": "??2hkbComputeRotationToTargetModifierInternalState@@SAPEAX_K@Z"
 }
 }

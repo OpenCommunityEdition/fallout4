@@ -621,54 +621,6 @@ struct Object{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,
 void Object::HelpMessageManager_Data_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadStringA(&p8);b->BGSLoadGameBuffer_LoadStringA(&p10);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadStringA(&p18);b->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(b);b->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
 }   // namespace f4m_1412777a0
 
-// @f4 0x1412778b0
-// <lambda_987a7f71d5cf4f734550bc1179d16fde>::operator()   bgsbasealias.h:166
-namespace f4m_1412778c0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_987a7f71_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412778c0
-
-// @f4 0x1412778e0
-// <lambda_987a7f71d5cf4f734550bc1179d16fde>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1412778f0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_987a7f71(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412778f0
-
 // @f4 0x141277920
 // <lambda_94bd1de932f707d9daa8c4a03bd20401>::operator()   helpmessagemanager.cpp:190
 namespace f4m_141277930 {

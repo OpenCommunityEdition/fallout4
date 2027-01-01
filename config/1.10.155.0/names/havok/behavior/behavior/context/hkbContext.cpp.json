@@ -27,20 +27,5 @@
 "hkbEventQueue_enqueueWithInternalId": "?enqueueWithInternalId@hkbEventQueue@@QEAAXVhkbEvent@@PEBVhkbSymbolIdMap@@@Z",
 "hkbSharedEventQueue_QueueEntry_ctor_2": "??0QueueEntry@hkbSharedEventQueue@@QEAA@XZ",
 "hkbSharedEventQueue_enqueue": "?enqueue@hkbSharedEventQueue@@QEAAXVhkbEvent@@PEAVhkbCharacter@@@Z"
-},
-"4": {
-"??0hkRefPtr_1417209b0@f4m_1417209b0@@QEAA@PEAVhkReferencedObject@1@@Z": "??0?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@PEAVhkbPhysicsInterface@@@Z",
-"?hkRefPtr_ctor@f4m_141720a00@@YAPEAUC141720a00@1@PEAU21@@Z": "??0?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@XZ",
-"?hkRefPtr_dtor@f4m_141720a60@@YAXPEAPEAUSharedObject@1@@Z": "??1?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@XZ",
-"?hkRefPtr_op_assign@f4m_141720ac0@@YAXPEAURefPtr_141720ac0@1@0@Z": "??4?$hkRefPtr@VhkbPhysicsInterface@@@@QEAAXAEBV0@@Z",
-"?hkRefPtr_op_assign_2@f4m_141720b60@@YAXPEAPEAUSharedObject@1@PEAU21@@Z": "??4?$hkRefPtr@VhkbPhysicsInterface@@@@QEAAXPEAVhkbPhysicsInterface@@@Z",
-"hkArrayBase_pushBack": "?_pushBack@?$hkArrayBase@UQueueEntry@hkbSharedEventQueue@@@@QEAAXAEAVhkMemoryAllocator@@AEBUQueueEntry@hkbSharedEventQueue@@@Z",
-"hkArrayUtil_reserveMore": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkQueue_enqueue": "?enqueue@?$hkQueue@VhkbEvent@@@@QEAAXAEBVhkbEvent@@@Z",
-"hkbContext_dtor": "??1hkbContext@@QEAA@XZ",
-"hkbEventQueue_enqueueWithInternalId": "?enqueueWithInternalId@hkbEventQueue@@QEAAXVhkbEvent@@PEBVhkbSymbolIdMap@@@Z",
-"hkbSharedEventQueue_QueueEntry_ctor_2": "??0QueueEntry@hkbSharedEventQueue@@QEAA@XZ",
-"hkbSharedEventQueue_enqueue": "?enqueue@hkbSharedEventQueue@@QEAAXVhkbEvent@@PEAVhkbCharacter@@@Z"
 }
 }

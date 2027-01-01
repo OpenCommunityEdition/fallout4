@@ -8,7 +8,10 @@ class __declspec(dllexport) TESGlobal;
 class __declspec(dllexport) ActorValueInfo;
 
 #include "bscore/bsstring.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"

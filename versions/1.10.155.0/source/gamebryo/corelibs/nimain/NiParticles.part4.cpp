@@ -784,17 +784,6 @@ void NiParticles_dtor(FUN_141bb6ff0_Object* object)
 }
 }   // namespace f4m_141bb6ff0
 
-// @f4 0x141bb7050
-// NiParticles::IsParticlesGeom   niparticles.cpp:236
-namespace f4m_141bb7060 {
-class NiParticles;
-
-NiParticles* NiParticles_IsParticlesGeom(NiParticles* self)
-{
-    return self;
-}
-}   // namespace f4m_141bb7060
-
 // @f4 0x141bb7060
 // NiParticles::ShouldSort   niparticles.cpp:180
 namespace f4m_141bb7070 {

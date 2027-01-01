@@ -133,18 +133,6 @@ void NiPSysFieldModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_141c80410
 
-// @f4 0x141c80440
-// NiPSysFieldModifier::RegisterStreamables   nipsysfieldmodifier.cpp:110
-namespace f4m_141c80450 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysFieldModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c80450
-
 // @f4 0x141c80450
 // NiPSysFieldModifier::SaveBinary   nipsysfieldmodifier.cpp:115
 namespace f4m_141c80460 {

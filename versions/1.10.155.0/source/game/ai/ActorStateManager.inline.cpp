@@ -4,6 +4,11 @@ class __declspec(dllexport) TESIdleForm;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
+#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/tesidleform.h"
 
 template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::ConstructItems<IDLE_REPLAY_DELAY const &>(unsigned int, unsigned int, IDLE_REPLAY_DELAY const &);

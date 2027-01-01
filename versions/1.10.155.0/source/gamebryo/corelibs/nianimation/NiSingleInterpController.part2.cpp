@@ -196,97 +196,6 @@ void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& str
 }
 }   // namespace f4m_141c1f850
 
-// @f4 0x141c1f8a0
-// NiSingleInterpController::LinkObject   nisingleinterpcontroller.cpp:133
-namespace f4m_141c1f8b0 {
-void NiInterpController_LinkObject();
-
-void NiSingleInterpController_LinkObject(void)
-{
-    NiInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1f8b0
-
-// @f4 0x141c1f8b0
-// NiSingleInterpController::RegisterStreamables   nisingleinterpcontroller.cpp:138
-namespace f4m_141c1f8c0 {
-struct SceneObject;
-struct UpdateContext;
-
-typedef void (*UpdateCallback)(SceneObject* object, UpdateContext* context);
-
-struct SceneDispatch
-{
-    void (*objectOperations[29])();
-    UpdateCallback update;
-};
-
-struct SceneObject
-{
-    const SceneDispatch* dispatch;
-    uint8_t objectState[0x40];
-    SceneObject* attachedObject;
-};
-
-bool NiInterpController_RegisterStreamables(SceneObject* object, UpdateContext* context);
-
-bool NiSingleInterpController_RegisterStreamables(SceneObject* object, UpdateContext* context)
-{
-    const bool updated = NiInterpController_RegisterStreamables(object, context);
-    if (!updated)
-    {
-        return updated;
-    }
-    SceneObject* attached = object->attachedObject;
-    if (attached)
-    {
-        attached->dispatch->update(attached, context);
-    }
-    return true;
-}
-}   // namespace f4m_141c1f8c0
-
-// @f4 0x141c1f900
-// NiSingleInterpController::SaveBinary   nisingleinterpcontroller.cpp:153
-namespace f4m_141c1f910 {
-class NiStream_141c1f910
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
-    virtual bool Process(void* object);   // 0x58
-};
-
-// src: RTTI (NiSingleInterpController, virtual slot 30)
-class NiSingleInterpController
-{
-public:
-    char pad00[0x48];
-    void* interpolator;   // 0x48
-
-    bool NiSingleInterpController_SaveBinary(NiStream_141c1f910* stream);
-};
-
-void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStream_141c1f910* stream);
-
-// Runs the base step for the stream, then hands the interpolator to the stream.
-bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream_141c1f910* stream)
-{
-    NiInterpController_SaveBinary(this, stream);
-    return stream->Process(interpolator);
-}
-}   // namespace f4m_141c1f910
-
 // @f4 0x141c1f940
 // NiSingleInterpController::IsEqual   nisingleinterpcontroller.cpp:160
 namespace f4m_141c1f950 {
@@ -362,33 +271,6 @@ bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* oth
 }
 }   // namespace f4m_141c1f950
 
-// @f4 0x141c1f9b0
-// NiSingleInterpController::GetInterpolatorCount   nisingleinterpcontroller.cpp:29
-namespace f4m_141c1f9c0 {
-// NiSingleInterpController virtual slot 50: reports a fixed affirmative result.
-int NiSingleInterpController_GetInterpolatorCount()
-{
-    return 1;
-}
-}   // namespace f4m_141c1f9c0
-
-// @f4 0x141c1f9c0
-// NiSingleInterpController::GetInterpolatorID   nisingleinterpcontroller.cpp:53
-namespace f4m_141c1f9d0 {
-// NiSingleInterpController virtual slot 51 (src: RTTI): default stub returning zero.
-int NiSingleInterpController_GetInterpolatorID()
-{
-    return 0;
-}
-}   // namespace f4m_141c1f9d0
-
-// @f4 0x141c1f9d0
-// NiSingleInterpController::GetInterpolatorIndex   nisingleinterpcontroller.cpp:60
-namespace f4m_141c1f9e0 {
-// src: RTTI — virtual slot 52 of NiSingleInterpController: returns 0.
-int NiSingleInterpController_GetInterpolatorIndex(void) { return 0; }
-}   // namespace f4m_141c1f9e0
-
 // @f4 0x141c1f9e0
 // NiSingleInterpController::GetInterpolatorIndexFx   nisingleinterpcontroller.cpp:207
 namespace f4m_141c1f9f0 {
@@ -437,34 +319,6 @@ uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndex
     return NiInterpController_INVALID_INDEX;
 }
 }   // namespace f4m_141c1f9f0
-
-// @f4 0x141c1fa00
-// NiSingleInterpController::GetInterpolator   nisingleinterpcontroller.cpp:35
-namespace f4m_141c1fa10 {
-// NiSingleInterpController virtual function slot 54; only the field read below is known.
-class NiSingleInterpController {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-
-    void* NiSingleInterpController_GetInterpolator();
-};
-
-static_assert(offsetof(NiSingleInterpController, unk48) == 0x48, "field offset");
-
-void* NiSingleInterpController::NiSingleInterpController_GetInterpolator()
-{
-    return unk48;
-}
-}   // namespace f4m_141c1fa10
 
 // @f4 0x141c1fa10
 // NiSingleInterpController::SetInterpolator   nisingleinterpcontroller.cpp:43
@@ -938,27 +792,6 @@ void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningPr
 }
 }   // namespace f4m_141c1fad0
 
-// @f4 0x141c1fb00
-// NiSingleInterpController::NiSingleInterpController   nisingleinterpcontroller.cpp:25
-namespace f4m_141c1fb10 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	volatile unsigned __int64 uiValue;
-};
-extern void* DAT_142e1d368[];
-void NiInterpController_ctor(Object* apThis);
-
-Object* NiSingleInterpController_ctor(Object* apThis)
-{
-	NiInterpController_ctor(apThis);
-	apThis->pVtable = DAT_142e1d368;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_141c1fb10
-
 // @f4 0x141c1fb30
 // NiSingleInterpController::TargetIsRequiredType   nisingleinterpcontroller.cpp:66
 namespace f4m_141c1fb40 {
@@ -1084,97 +917,6 @@ bool NiSingleInterpController::NiSingleInterpController_TargetIsRequiredType() c
     return unknown1F8(target);
 }
 }   // namespace f4m_141c1fb40
-
-// @f4 0x141c1fb70
-// NiSingleInterpController::`scalar deleting destructor'
-namespace f4m_141c1fb80 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual bool IsEqual(NiInterpolator* other);
-};
-
-// src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
-class NiSingleInterpController {
-public:
-    virtual ~NiSingleInterpController();
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    NiInterpolator* interpolator;  // 48
-};
-
-class NiInterpController;
-
-void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
-
-// src: modding community (NiRefObject: the reference count at +8)
-struct InterpolatorRefCount {
-    void* vtable;
-    volatile long refCount;  // 08
-};
-
-// src: RTTI (slot 0 of NiSingleInterpController's vtable: its scalar deleting destructor, written out). Releases the
-// interpolator (NiPointer at +0x48: DeleteThis, slot 1, at zero), runs NiInterpController's destructor, and returns
-// the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int flags)
-{
-    NiInterpolator* interpolator = object->interpolator;
-    if (interpolator && _InterlockedDecrement(&reinterpret_cast<InterpolatorRefCount*>(interpolator)->refCount) == 0) {
-        interpolator->Unk01();
-    }
-    NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141c1fb80
 
 // @f4 0x142af0a90
 // `dynamic initializer for 'NiSingleInterpController::ms_RTTI''   nisingleinterpcontroller.cpp:21

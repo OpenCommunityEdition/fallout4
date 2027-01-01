@@ -210,39 +210,6 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 }
 }   // namespace f4m_141c438b0
 
-// @f4 0x141c43b10
-// NiQuaternionInterpolator::GetChannelPosed   niquaternioninterpolator.cpp:107
-namespace f4m_141c43b20 {
-struct Object
-{
-    uint8_t unknown000[0x18];
-    float field018;
-    float field01c;
-    float field020;
-    float field024;
-    void* field028;
-};
-
-extern float NiInterpolator_INVALID_QUATERNION;
-extern float DAT_145c0aa4c;
-extern float DAT_145c0aa50;
-extern float DAT_145c0aa54;
-
-bool NiQuaternionInterpolator_GetChannelPosed(const Object* object)
-{
-    if (object->field028 != nullptr)
-        return false;
-
-    if (NiInterpolator_INVALID_QUATERNION != object->field018 ||
-        DAT_145c0aa4c != object->field01c ||
-        DAT_145c0aa50 != object->field020 ||
-        DAT_145c0aa54 != object->field024)
-        return true;
-
-    return false;
-}
-}   // namespace f4m_141c43b20
-
 // @f4 0x141c43b60
 // NiQuaternionInterpolator::Collapse   niquaternioninterpolator.cpp:117
 namespace f4m_141c43b70 {
@@ -501,44 +468,3 @@ void NiQuaternionInterpolator::Collapse()
     }
 }
 }   // namespace f4m_141c43b70
-
-// @f4 0x142af1b70
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142af1b80 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_ADDITIVE_CONSTANT_f;
-
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142d055b4;
-    
-    float sqrt_val = std::sqrt(val1);
-    float result = val2 / sqrt_val;
-
-    ISQRT_ADDITIVE_CONSTANT_f = result;
-}
-}   // namespace f4m_142af1b80
-
-// @f4 0x142af1b90
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142af1ba0 {
-extern "C" float DAT_142d055b0;
-extern "C" float DAT_142c5d278;
-extern "C" float DAT_142d055b4;
-extern "C" float ISQRT_FACTOR_f;
-
-void init_ISQRT_FACTOR()
-{
-    float val1 = DAT_142d055b0;
-    float val2 = DAT_142c5d278;
-    float val3 = DAT_142d055b4;
-
-    float sqrt_val = std::sqrt(val1);
-    float product = sqrt_val * val1;
-    float result = (val2 / product) * val3;
-
-    ISQRT_FACTOR_f = result;
-}
-}   // namespace f4m_142af1ba0

@@ -91,45 +91,6 @@ hknpFirstPersonGun::SweepSphereOut::SweepSphereOut() {
 }
 }   // namespace f4m_141f8b450
 
-// @f4 0x141f8b510
-// hknpBallGun::operator delete   hknpballgun.h:22
-namespace f4m_141f8b520 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hknpBallGun_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141f8b520
-
 // @f4 0x141f8b580
 // hkQueue<hknpBodyId>::`scalar deleting destructor'
 namespace f4m_141f8b590 {
@@ -193,19 +154,3 @@ hkObj* target_141f8b5e0(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141f8b5e0
-
-// @f4 0x141f8b700
-// hknpFirstPersonGun::initGun   hknpfirstpersongun.h:94
-namespace f4m_141f8b710 {
-// Empty stub: returns immediately without touching any state.
-void hknpFirstPersonGun_initGun() {
-}
-}   // namespace f4m_141f8b710
-
-// @f4 0x141f8b880
-// hknpFirstPersonGun::stepGun   hknpfirstpersongun.h:100
-namespace f4m_141f8b890 {
-// Empty stub: returns immediately without touching any state.
-void hknpFirstPersonGun_stepGun() {
-}
-}   // namespace f4m_141f8b890

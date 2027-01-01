@@ -3,6 +3,8 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstset.h"
 #include "bsshader/bspreculledobjects.h"
 #include "bsshader/visibility/bsdynamicobjectquerymanager.local.h"
 #include "sdk/umbra/interface/umbradefs.hpp"

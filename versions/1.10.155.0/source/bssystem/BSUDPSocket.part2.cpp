@@ -6,26 +6,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b673f0
-// BSUDPSocket::BSUDPSocket   bsudpsocket.cpp:31
-namespace f4m_141b67400 {
-extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, int protocol);
-extern "C" void BSUDPSocket_SetOptions(void* self);
-extern "C" void BSUDPSocket_Bind(void* self);
-
-struct Cls_141b67400 {
-    uintptr_t sock;
-};
-
-extern "C" Cls_141b67400* BSUDPSocket_ctor(Cls_141b67400* self)
-{
-    self->sock = socket(2, 2, 17);
-    BSUDPSocket_SetOptions(self);
-    BSUDPSocket_Bind(self);
-    return self;
-}
-}   // namespace f4m_141b67400
-
 // @f4 0x141b67430
 // BSUDPSocket::Receive   bsudpsocket.cpp:131
 namespace f4m_141b67440 {
@@ -81,56 +61,6 @@ Result_141b674c0 Socket_141b674c0::BSUDPSocket_Send(const char* buffer, int leng
     return result;
 }
 }   // namespace f4m_141b674c0
-
-// @f4 0x141b67500
-// BSUDPSocket::Initialize   bsudpsocket.cpp:37
-namespace f4m_141b67510 {
-extern "C" void BSUDPSocket_SetOptions(void* self);
-extern "C" void BSUDPSocket_Bind(void* self);
-extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, int protocol);
-extern "C" void* DAT_142c18398;
-
-struct Socket_141b67510 {
-    uintptr_t handle;
-};
-
-extern "C" void BSUDPSocket_Initialize(Socket_141b67510* self)
-{
-    self->handle = socket(2, 2, 17);
-    BSUDPSocket_SetOptions(self);
-    BSUDPSocket_Bind(self);
-}
-}   // namespace f4m_141b67510
-
-// @f4 0x141b67540
-// BSUDPSocket::Create   bsudpsocket.cpp:45
-namespace f4m_141b67550 {
-// BSUDPSocket_Create
-//
-// Makes an internet socket and hands the handle back through the caller's
-// storage.  Whatever the call gives back is stored as it is: nothing here
-// compares it against the value that marks a failed socket, so deciding whether
-// the socket came out usable is left to the caller.
-
-// Winsock's socket(), reached through the import table.  Its handle is a
-// pointer-sized value, which is how wide the caller's storage for it is.
-extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int family, int type,
-                                                            int protocol);
-
-// The socket asked for: an IPv4 internet socket, of stream type, for the UDP
-// protocol.
-enum
-{
-    internetFamily = 2,  // an IPv4 internet address
-    streamType     = 2,  // a connected byte stream
-    udpProtocol    = 17  // the user datagram protocol
-};
-
-void BSUDPSocket_Create(uintptr_t* handle)
-{
-    *handle = socket(internetFamily, streamType, udpProtocol);
-}
-}   // namespace f4m_141b67550
 
 // @f4 0x141b67570
 // BSUDPSocket::SetOptions   bsudpsocket.cpp:57

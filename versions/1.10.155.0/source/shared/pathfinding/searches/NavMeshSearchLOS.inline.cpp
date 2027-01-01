@@ -13,6 +13,10 @@ class __declspec(dllexport) PathingRequestLOS;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/pathfinding/searches/pathingrequestlos.h"
+#ifdef BETAVERSION
+#include "bscore/bstbtree.h"
+#include "bscore/bsthashmap.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

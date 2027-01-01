@@ -12,69 +12,6 @@
 #include <stdlib.h>
 #include <utility>
 
-// @f4 0x140c735a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c735b0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140c735b0
-
-// @f4 0x140c735f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c73600 {
-// Resource entry control word; its state is published asynchronously.
-struct ResourceEntryControl {
-    volatile unsigned int Value;
-};
-
-// Resource entry as seen by the lambda functor.
-struct ResourceEntry {
-    unsigned char reserved[0xC];
-    ResourceEntryControl Ctrl;
-};
-
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry(void* aDb, ResourceEntry* aEntry);
-
-extern unsigned __int64 DAT_1458cd0a0;
-
-// src: PDB 1.10.155 <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()
-char lambda_4b841932_op_call(void* aHandle, ResourceEntry** aEntries)
-{
-    ResourceEntry* entry = *aEntries;
-    char* dbBase = (char*)DAT_1458cd0a0;
-
-    unsigned int state = entry->Ctrl.Value & 0x70000000u;
-    state += 0xF0000000u;
-    if ((state & 0xEFFFFFFFu) == 0) {
-        BSResource_EntryDBBase_ForceLoadEntry(dbBase + 0x100, entry);
-        (void)entry->Ctrl.Value;
-    }
-    return 1;
-}
-}   // namespace f4m_140c73600
-
 // @f4 0x140c73640
 // MagicUtilities::GetAssociatedResource   magicutilities.cpp:90
 namespace f4m_140c73650 {
@@ -1473,34 +1410,6 @@ bool lambda_fea62d0c_op_call(void* context, Entry140c742a0** item)
 }
 }   // namespace f4m_140c742a0
 
-// @f4 0x140c742e0
-// <lambda_fea62d0c84c4730178c32ebe35eb6a0b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c742f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fea62d0c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c742f0
-
 // @f4 0x140c743a0
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::CountActorValueEffects>   bstarray.h:676
 namespace f4m_140c743b0 {
@@ -1915,19 +1824,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a96fa0
 
-// @f4 0x142a96fa0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a96fb0 {
-extern "C" void atexit_f(void *callback);
-extern "C" char destroy_MaxKeyValue;
-
-// src: reasoned name - registers the static callback with the global registrar.
-void RegisterStaticCallback()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a96fb0
-
 // @f4 0x142a96fb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a96fc0 {
@@ -2076,16 +1972,6 @@ void DestroyNiPtrArray_142bd5730() {
     }
 }
 }   // namespace f4m_142bd5730
-
-// @f4 0x142bd5780
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd5790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd5790
 
 // @f4 0x142bd5790
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

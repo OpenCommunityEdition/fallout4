@@ -6,45 +6,6 @@
 #include <windows.h>
 #include <stddef.h>
 
-// @f4 0x141b3fd60
-// NiSearchPath::NiSearchPath   nisearchpath.cpp:26
-namespace f4m_141b3fd70 {
-struct Object
-{
-	void** pVtable;
-	volatile unsigned int u8;
-	volatile unsigned char uc;
-	char pad0d[0x103];
-	volatile unsigned char u110;
-};
-extern void* DAT_142e0f270[];
-
-Object* NiSearchPath_ctor(Object* apThis)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = DAT_142e0f270;
-	apThis->uc = 0;
-	apThis->u110 = 0;
-	return apThis;
-}
-}   // namespace f4m_141b3fd70
-
-// @f4 0x141b3fd90
-// NiSearchPath::~NiSearchPath   nisearchpath.cpp:33
-namespace f4m_141b3fda0 {
-// The destructor of NiSearchPath: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
-
-// src: RTTI
-class NiSearchPath {
-public:
-    virtual ~NiSearchPath();
-};
-
-NiSearchPath::~NiSearchPath()
-{
-}
-}   // namespace f4m_141b3fda0
-
 // @f4 0x141b3fdb0
 // NiSearchPath::SetFilePath   nisearchpath.cpp:38
 namespace f4m_141b3fdc0 {
@@ -99,24 +60,6 @@ void NiSearchPath_SetReferencePath(Object* obj, const char* name)
     }
 }
 }   // namespace f4m_141b3fe10
-
-// @f4 0x141b3fea0
-// NiSearchPath::Reset   nisearchpath.cpp:68
-namespace f4m_141b3feb0 {
-// NiSearchPath_Reset: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct Object_141b3feb0 {
-    uint64_t unk00;  // 00
-    uint32_t value;  // 08
-
-    void NiSearchPath_Reset();
-};
-
-void Object_141b3feb0::NiSearchPath_Reset()
-{
-    value = 0;
-}
-}   // namespace f4m_141b3feb0
 
 // @f4 0x141b3feb0
 // NiSearchPath::GetNextSearchPath   nisearchpath.cpp:73

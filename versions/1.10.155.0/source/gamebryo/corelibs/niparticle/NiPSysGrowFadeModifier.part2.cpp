@@ -3,32 +3,6 @@
 #include <xmmintrin.h>
 #include <cmath>
 
-// @f4 0x141c73bc0
-// NiPSysGrowFadeModifier::IsEqual   nipsysgrowfademodifier.cpp:158
-namespace f4m_141c73bd0 {
-// NiPSysGrowFadeModifier::IsEqual (vtable slot 31): equal when the base
-// modifier data matches and the grow/fade times and generations are the same.
-
-struct NiPSysGrowFadeModifier
-{
-	char pad00[0x30];
-	float growTime;           // +0x30
-	uint16_t growGeneration;  // +0x34
-	char pad36[2];
-	float fadeTime;           // +0x38
-	uint16_t fadeGeneration;  // +0x3C
-	char pad3E[2];
-	float baseScale;          // +0x40
-};
-
-bool NiPSysModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* other);
-
-bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* other)
-{
-	return NiPSysModifier_IsEqual(self, other) && self->growTime == other->growTime && self->growGeneration == other->growGeneration && self->fadeTime == other->fadeTime && self->baseScale == other->baseScale && self->fadeGeneration == other->fadeGeneration;
-}
-}   // namespace f4m_141c73bd0
-
 // @f4 0x141c73d80
 // NiPSysGrowFadeModifier::Update   nipsysgrowfademodifier.cpp:49
 namespace f4m_141c73d90 {

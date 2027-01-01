@@ -8,8 +8,11 @@ class __declspec(dllexport) NiAlphaProperty;
 class __declspec(dllexport) NiProperty;
 #endif
 
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundshape.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION

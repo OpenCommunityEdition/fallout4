@@ -12,122 +12,6 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14064bd20
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14064bd30 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14064bd30
-
-// @f4 0x14064bd70
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14064bd80 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14064bd80
-
-// @f4 0x14064bde0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14064bdf0 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_14064bdf0
-
-// @f4 0x14064be40
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14064be50 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_14064be50
-
 // @f4 0x14064beb0
 // SkySound::HandleCheckTime   sky.cpp:206
 namespace f4m_14064bec0 {
@@ -4387,27 +4271,6 @@ void Sky::UpdateSkyStaticReferences()
 }
 }   // namespace f4m_140655ec0
 
-// @f4 0x140656540
-// <lambda_d5c65057e67d4d5998d3826ecd642c5f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140656550 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d5c65057_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140656550
-
 // @f4 0x1406565c0
 // <lambda_ebf81b65312ccfd11c402d3d13fb5830>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1406565d0 {
@@ -4424,72 +4287,6 @@ bool lambda_ebf81b65_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1406565d0
-
-// @f4 0x140656650
-// <lambda_ffb074e86ca7119e1e727fd471c5ca2f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140656660 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_ffb074e8_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140656660
-
-// @f4 0x1406566a0
-// <lambda_ffb074e86ca7119e1e727fd471c5ca2f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406566b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ffb074e8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406566b0
 
 // @f4 0x140656720
 // <lambda_d68f508c007dbe02c38285735c8ddba2>::operator()   bsqueuedresourcecollection.h:251
@@ -4639,44 +4436,6 @@ uint32_t EntryArray_140656970::Find(const Key_140656970* wanted) const
 }
 }   // namespace f4m_140656970
 
-// @f4 0x140656a20
-// BSTScatterTableKernel<BSTScatterTableTraits<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSMultiBoun   bstscattertable.h:342
-namespace f4m_140656a30 {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
-    uint32_t pad;
-    Entry* next;
-};
-struct Table {
-    uint32_t pad0;
-    uint32_t cap;
-    void* pad8;
-    Entry* sentinel;
-};
-bool BSTScatterTableKernel_GetAt(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
-    Entry* found = 0;
-    if (entries) {
-        Entry* e = &entries[hash & (t->cap - 1)];
-        if (e && e->next) {
-            uint64_t k = *keyPtr;
-            do {
-                if (e->key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->next;
-            } while (e && e != t->sentinel);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *outVal = found->value;
-    }
-    return ok;
-}
-}   // namespace f4m_140656a30
-
 // @f4 0x140656c40
 // BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>::BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140656c50 {
@@ -4750,38 +4509,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
     return object;
 }
 }   // namespace f4m_140656d30
-
-// @f4 0x140656d50
-// BSSimpleList<ReferenceEffect *>::~BSSimpleList<ReferenceEffect *>   bssimplelist.inl:40
-namespace f4m_140656d60 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor_2(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor_2(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_140656d60
 
 // @f4 0x140656df0
 // BSSimpleList<SkySound *>::~BSSimpleList<SkySound *>   bssimplelist.inl:40
@@ -4901,36 +4628,6 @@ namespace f4m_140657220 {
 struct Vector3 { float x,y,z; Vector3& NiColor_op_add(const Vector3& other); };
 Vector3& Vector3::NiColor_op_add(const Vector3& other) { x += other.x; y += other.y; z += other.z; return *this; }
 }   // namespace f4m_140657220
-
-// @f4 0x140657240
-// BSSimpleList<ReferenceEffect *>::`scalar deleting destructor'
-namespace f4m_140657250 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140657250 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls140657250* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls140657250* Cls140657250::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140657250
 
 // @f4 0x1406572a0
 // BSSimpleList<SkySound *>::`scalar deleting destructor'
@@ -5339,85 +5036,6 @@ void Buffer140657e40::BGSSaveLoadScrapBuffer_CopyBuffer(const void* source, uint
 }
 }   // namespace f4m_140657e40
 
-// @f4 0x140657f80
-// BSTScatterTableKernel<BSTScatterTableTraits<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSMultiBoun   bstscattertable.h:301
-namespace f4m_140657f90 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct ScatterTable24 {
-    uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
-{
-    return &entries[hash & (table->capacity - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
-{
-    ScatterEntry24* result = NULL;
-    if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140657f90
-
-// @f4 0x140657fe0
-// BSTScatterTableBase<BSTScatterTableTraits<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSMultiBoundN   bstscattertable.h:1133
-namespace f4m_140657ff0 {
-extern "C" {
-void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
-}   // namespace f4m_140657ff0
-
 // @f4 0x140658120
 // BGSSaveGameBuffer::GetBuffer   bgssavegamebuffer.h:52
 namespace f4m_140658130 {
@@ -5722,21 +5340,6 @@ void TESClimate_GetWeatherOfType(Object* apArg1)
 }
 }   // namespace f4m_140658560
 
-// @f4 0x140658560
-// BSTScatterTableKernel<BSTScatterTableTraits<BSMultiBoundNode *,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSMultiBoun   bstscattertable.h:215
-namespace f4m_140658570 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry(void* rcx, uint64_t rdx, uint32_t r8) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-    
-    uint64_t mask = static_cast<uint64_t>(r8);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-    
-    uint64_t offset = intermediate + (intermediate * 2);
-    
-    return rdx + (offset * 8);
-}
-}   // namespace f4m_140658570
-
 // @f4 0x140658580
 // SkySound::IsFlaggedToBeKilled   sky.h:140
 namespace f4m_140658590 {
@@ -5825,46 +5428,6 @@ extern "C" bool TESWeather_QAurora(void* param_rcx)
 }
 }   // namespace f4m_140658600
 
-// @f4 0x140658780
-// BSSimpleList<ReferenceEffect *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140658790 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSSimpleList_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
-        void* next;
-        do {
-            void** node = static_cast<void**>(self[1]);
-            next = node[1];
-            node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
-            } else {
-                void* p = self[1];
-                if (p != nullptr) {
-                    BSSimpleList_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
-                    HeapFree(p);
-                }
-            }
-            self[1] = next;
-        } while (next != nullptr);
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_140658790
-
 // @f4 0x140658850
 // BSSimpleList<SkySound *>::RemoveAll   bssimplelist.inl:19
 namespace f4m_140658860 {
@@ -5946,38 +5509,6 @@ extern "C" void BGSSaveLoadScrapBuffer_SetBufferSize(Container_140658980* self, 
 }
 }   // namespace f4m_140658980
 
-// @f4 0x1429da560
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429da570 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429da570
-
-// @f4 0x1429da590
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429da5a0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429da5a0
-
 // @f4 0x1429da5a0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_1429da5b0 {
@@ -5994,28 +5525,6 @@ void InitIdentityMatrix_1429da5b0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429da5b0
-
-// @f4 0x1429da5f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429da600 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429da600
-
-// @f4 0x1429da600
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429da610 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429da610
 
 // @f4 0x1429da610
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -6050,45 +5559,6 @@ void* init_MaxKeyValue_5(void) {
 }
 }   // namespace f4m_1429da640
 
-// @f4 0x1429da640
-// `dynamic initializer for 'Sky::fDaytimeColorExtension''   sky.cpp:125
-namespace f4m_1429da650 {
-class Setting;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void SettingT_InitCollection();
-
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-    static void Register(Setting* apSetting, float afDefault);
-};
-
-extern GameSettingCollection* SettingT_pCollection;
-
-inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(apSetting);
-    etMemContextS = uiSaved;
-}
-
-extern Setting Sky_fDaytimeColorExtension;
-void SettingDestructor_fDaytimeColorExtension();
-int atexit_f(void (*apFunc)());
-
-// src: STRING "fDaytimeColorExtension"
-void InitGameSetting_fDaytimeColorExtension()
-{
-    GameSettingCollection::Register(&Sky_fDaytimeColorExtension, 0.5f);
-    atexit_f(SettingDestructor_fDaytimeColorExtension);
-}
-}   // namespace f4m_1429da650
-
 // @f4 0x1429da6b0
 // BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
 namespace f4m_1429da6c0 {
@@ -6099,18 +5569,6 @@ void* BSAttachTechniques_init_AttachTechniqueM(void) {
     return atexit_f(&BSAttachTechniques_destroy_AttachTechniqueM);
 }
 }   // namespace f4m_1429da6c0
-
-// @f4 0x1429da700
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429da710 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429da710
 
 // @f4 0x1429da710
 // `dynamic initializer for 'VertibirdWeather_DO''   sky.cpp:168
@@ -6126,39 +5584,6 @@ void init_VertibirdWeather_DO()
     atexit_f(destroy_VertibirdWeather_DO);
 }
 }   // namespace f4m_1429da720
-
-// @f4 0x1429da810
-// `dynamic initializer for 'bPrecipitationOcclusion''   sky.cpp:143
-namespace f4m_1429da820 {
-class Setting;
-
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
-
-extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
-extern INIPrefSettingCollection* SettingT_pCollection_2;   // the INIPrefSettingCollection singleton
-extern Setting bPrecipitationOcclusion_f;   // INIPrefSetting "bPrecipitationOcclusion:Display"
-void SettingT_InitCollection_2();   // creates the INIPrefSettingCollection singleton on first use
-void destroy_bPrecipitationOcclusion();   // the setting's atexit destructor
-int atexit_f(void (*apFunc)());   // atexit
-
-// Dynamic initializer of the INIPrefSetting "bPrecipitationOcclusion:Display": registers it with the INIPrefSettingCollection.
-// src: STRING "bPrecipitationOcclusion:Display" (the key of the setting at bPrecipitationOcclusion_f)
-void InitINIPrefSetting_bPrecipitationOcclusion_Display()
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection_2();
-    SettingT_pCollection_2->Add(&bPrecipitationOcclusion_f);
-    etMemContextS = uiSaved;
-    atexit_f(destroy_bPrecipitationOcclusion);
-}
-}   // namespace f4m_1429da820
 
 // @f4 0x1429daa30
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -6197,84 +5622,6 @@ void Movement_Constants_init_fMaxAngleToConsiderForwardC()
     fMaxAngleToConsiderForwardC_f = DEG_15_f;
 }
 }   // namespace f4m_1429dad20
-
-// @f4 0x1429daf60
-// `dynamic initializer for 'fSecundaZOffset''   sky.cpp:105
-namespace f4m_1429daf70 {
-class Setting;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void SettingT_InitCollection();
-
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-    static void Register(Setting* apSetting, float afDefault);
-};
-
-extern GameSettingCollection* SettingT_pCollection;
-
-inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(apSetting);
-    etMemContextS = uiSaved;
-}
-
-extern Setting fSecundaZOffset_f;
-void SettingDestructor_fSecundaZOffset();
-int atexit_f(void (*apFunc)());
-
-// src: STRING "fSecundaZOffset"
-void InitGameSetting_fSecundaZOffset()
-{
-    GameSettingCollection::Register(&fSecundaZOffset_f, 50.0f);
-    atexit_f(SettingDestructor_fSecundaZOffset);
-}
-}   // namespace f4m_1429daf70
-
-// @f4 0x1429db040
-// `dynamic initializer for 'fSkyStaticFadeStart''   sky.cpp:139
-namespace f4m_1429db050 {
-class Setting;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void SettingT_InitCollection_3();
-
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-    static void Register(Setting* apSetting, float afDefault);
-};
-
-extern INISettingCollection* SettingT_pCollection_3;
-
-inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection_3();
-    SettingT_pCollection_3->Add(apSetting);
-    etMemContextS = uiSaved;
-}
-
-extern Setting fSkyStaticFadeStart_f;
-void DestroyINISetting_fSkyStaticFadeStart_Weather();
-int atexit_f(void (*apFunc)());
-
-// src: STRING "fSkyStaticFadeStart:Weather"
-void InitINISetting_fSkyStaticFadeStart_Weather()
-{
-    INISettingCollection::Register(&fSkyStaticFadeStart_f, 20000.0f);
-    atexit_f(DestroyINISetting_fSkyStaticFadeStart_Weather);
-}
-}   // namespace f4m_1429db050
 
 // @f4 0x1429db0b0
 // Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
@@ -6334,56 +5681,6 @@ void Globals_InitDefaultVector()
 }
 }   // namespace f4m_1429db880
 
-// @f4 0x142b70ab0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b70ac0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b70ac0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b70ac0
-
-// @f4 0x142b70b10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b70b20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b70b20
-
-// @f4 0x142b70b20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b70b30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b70b30
-
 // @f4 0x142b70b30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
 namespace f4m_142b70b40 {
@@ -6414,36 +5711,6 @@ void destroy_MaxKeyValue_10()
 }
 }   // namespace f4m_142b70b60
 
-// @f4 0x142b70b60
-// `dynamic atexit destructor for 'Sky::fDaytimeColorExtension''
-namespace f4m_142b70b70 {
-extern "C" void SettingT_InitCollection();
-extern "C" void Setting_dtor(void *setting);
-extern "C" char DAT_142c4a918;
-
-struct SettingCollection
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void Remove(void *setting);
-};
-extern "C" SettingCollection *SettingT_pCollection;
-
-// src: STRING "fDaytimeColorExtension" - the setting object's key; resets its vptr, removes it from its collection
-// and tail-calls the setting destructor.
-extern "C" void *Sky_fDaytimeColorExtension;
-
-void SettingDestructor_fDaytimeColorExtension()
-{
-    Sky_fDaytimeColorExtension = &DAT_142c4a918;
-
-    SettingT_InitCollection();
-    SettingT_pCollection->Remove(&Sky_fDaytimeColorExtension);
-
-    Setting_dtor(&Sky_fDaytimeColorExtension);
-}
-}   // namespace f4m_142b70b70
-
 // @f4 0x142b70ba0
 // BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
 namespace f4m_142b70bb0 {
@@ -6465,112 +5732,3 @@ void BGSDefaultObject_dtor(void *object);
 
 void destroy_VertibirdWeather_DO() { BGSDefaultObject_dtor(&VertibirdWeather_DO_f); }
 }   // namespace f4m_142b70bc0
-
-// @f4 0x142b70c40
-// `dynamic atexit destructor for 'bPrecipitationOcclusion''
-namespace f4m_142b70c50 {
-extern "C" void SettingT_InitCollection_2();
-extern "C" void Setting_dtor(void *setting);
-extern "C" char DAT_142c556f0;
-
-struct SettingCollection
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void Remove(void *setting);
-};
-extern "C" SettingCollection *SettingT_pCollection_2;
-
-// src: STRING "bPrecipitationOcclusion:Display" - the setting object's key; resets its vptr, removes it from its collection
-// and tail-calls the setting destructor.
-extern "C" void *bPrecipitationOcclusion_f;
-
-void SettingDestructor_bPrecipitationOcclusion_Display()
-{
-    bPrecipitationOcclusion_f = &DAT_142c556f0;
-
-    SettingT_InitCollection_2();
-    SettingT_pCollection_2->Remove(&bPrecipitationOcclusion_f);
-
-    Setting_dtor(&bPrecipitationOcclusion_f);
-}
-}   // namespace f4m_142b70c50
-
-// @f4 0x142b71040
-// `dynamic atexit destructor for 'fSecundaZOffset''
-namespace f4m_142b71050 {
-extern "C" void SettingT_InitCollection();
-extern "C" void Setting_dtor(void *setting);
-extern "C" char DAT_142c4a918;
-
-struct SettingCollection
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void Remove(void *setting);
-};
-extern "C" SettingCollection *SettingT_pCollection;
-
-// src: STRING "fSecundaZOffset" - the setting object's key; resets its vptr, removes it from its collection
-// and tail-calls the setting destructor.
-extern "C" void *fSecundaZOffset_f;
-
-void SettingDestructor_fSecundaZOffset()
-{
-    fSecundaZOffset_f = &DAT_142c4a918;
-
-    SettingT_InitCollection();
-    SettingT_pCollection->Remove(&fSecundaZOffset_f);
-
-    Setting_dtor(&fSecundaZOffset_f);
-}
-}   // namespace f4m_142b71050
-
-// @f4 0x142b710c0
-// `dynamic atexit destructor for 'fSkyStaticFadeStart''
-namespace f4m_142b710d0 {
-class Setting;
-
-void SettingT_InitCollection_3();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection INI settings register with.  src: RTTI; virtual order: modding community
-class INISettingCollection {
-public:
-    virtual ~INISettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern INISettingCollection* SettingT_pCollection_3;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection_3();
-        SettingT_pCollection_3->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The INI setting "fSkyStaticFadeStart:Weather".
-extern SettingT<INISettingCollection> fSkyStaticFadeStart_f;
-
-// Exit-time destructor of the INI setting "fSkyStaticFadeStart:Weather".  src: STRING "fSkyStaticFadeStart:Weather" (the setting's key)
-void DestroyINISetting_fSkyStaticFadeStart_Weather()
-{
-    fSkyStaticFadeStart_f.~SettingT();
-}
-}   // namespace f4m_142b710d0

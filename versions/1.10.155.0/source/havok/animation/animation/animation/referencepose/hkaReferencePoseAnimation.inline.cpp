@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkaAnimation;
 class __declspec(dllexport) hkaAnnotationTrack;
+class __declspec(dllexport) hkaReferencePoseAnimation;
 
+#include "havok/animation/animation/animation/referencepose/hkareferenceposeanimation.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -15,18 +17,23 @@ class __declspec(dllexport) hkaAnnotationTrack;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template void hkArrayUtil::destruct<hkaAnnotationTrack::Annotation>(hkaAnnotationTrack::Annotation *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkaAnnotationTrack>(hkaAnnotationTrack *, int, hkTrait::TraitBool<0>);
 template hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkaAnnotationTrack>::hkArrayBase();
 template hkEnum<hkaAnimation::AnimationType, int>::hkEnum(hkaAnimation::AnimationType);
 template hkRefPtr<hkaAnimatedReferenceFrame const>::hkRefPtr();
 template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkaAnnotationTrack::Annotation>::~hkArrayBase();
 template hkArrayBase<hkaAnnotationTrack>::~hkArrayBase();
 template hkRefPtr<hkaAnimatedReferenceFrame const>::~hkRefPtr();
 template void hkEnum<hkaAnimation::AnimationType, int>::operator=(hkaAnimation::AnimationType);
 template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(hkaAnimatedReferenceFrame const *);
 template void hkArrayBase<hkaAnnotationTrack::Annotation>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkaAnnotationTrack>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkaAnnotationTrack::Annotation>::clear();
+template void hkArrayBase<hkaAnnotationTrack>::clear();
 template void hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkaAnnotationTrack::Annotation>::getCapacity() const;
 template int hkArrayBase<hkaAnnotationTrack>::getCapacity() const;

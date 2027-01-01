@@ -157,18 +157,6 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
 }
 }   // namespace f4m_141c3e1e0
 
-// @f4 0x141c3e290
-// NiLookAtInterpolator::LinkObject   nilookatinterpolator.cpp:378
-namespace f4m_141c3e2a0 {
-void NiInterpolator_LinkObject();
-
-void NiLookAtInterpolator_LinkObject(void)
-{
-    NiInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3e2a0
-
 // @f4 0x141c3e2a0
 // NiLookAtInterpolator::RegisterStreamables   nilookatinterpolator.cpp:383
 namespace f4m_141c3e2b0 {
@@ -548,17 +536,6 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
     return true;
 }
 }   // namespace f4m_141c3e3e0
-
-// @f4 0x141c3f020
-// NiLookAtInterpolator::IsTransformValueSupported   nilookatinterpolator.cpp:44
-namespace f4m_141c3f030 {
-class NiLookAtInterpolator;
-
-bool NiLookAtInterpolator_IsTransformValueSupported(const NiLookAtInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c3f030
 
 // @f4 0x141c3f030
 // NiLookAtInterpolator::Collapse   nilookatinterpolator.cpp:49
@@ -1018,49 +995,6 @@ void* field48;
 Ptr children[3];Object* NiInterpolator_GetSequenceInterpolator(float,float);Object* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
 Object* Object::NiLookAtInterpolator_GetSequenceInterpolator(float start,float end){Object* result=NiInterpolator_GetSequenceInterpolator(start,end);if(result){for(int i=0;i<3;++i)if(children[i].data)result->children[i]=children[i].data->GetInterval(start,end);}return result;}
 }   // namespace f4m_141c3f2d0
-
-// @f4 0x141c3f370
-// NiLookAtInterpolator::AlwaysUpdate   nilookatinterpolator.cpp:304
-namespace f4m_141c3f380 {
-class NiLookAtInterpolator;
-
-bool NiLookAtInterpolator_AlwaysUpdate(const NiLookAtInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c3f380
-
-// @f4 0x141c3f380
-// NiLookAtInterpolator::SetLookAtName   nilookatinterpolator.cpp:264
-namespace f4m_141c3f390 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void BSFixedString_op_assign(void*);
-
-void NiLookAtInterpolator_SetLookAtName(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m28);
-}
-}   // namespace f4m_141c3f390
-
-// @f4 0x141c3f450
-// CreateNS_NiLookAtInterpolator::Create   nilookatinterpolator.cpp:359
-namespace f4m_141c3f460 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiLookAtInterpolator_CreateObject();
-
-void CreateNS_NiLookAtInterpolator_Create(void)
-{
-    NiLookAtInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3f460
 
 // @f4 0x141c3f520
 // NiLookAtInterpolator::`scalar deleting destructor'

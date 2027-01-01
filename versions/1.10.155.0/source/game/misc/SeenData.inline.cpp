@@ -2,5 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESObjectCELL;
 
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 

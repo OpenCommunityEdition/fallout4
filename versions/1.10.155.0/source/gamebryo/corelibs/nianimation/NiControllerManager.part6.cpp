@@ -3109,55 +3109,6 @@ bool NiControllerManager::BlendFromPose(const BSFixedString& kSequenceName, floa
 }
 }   // namespace f4m_141c0eb00
 
-// @f4 0x141c0ec60
-// NiControllerManager::BlendFromPose   nicontrollermanager.cpp:646
-namespace f4m_141c0ec70 {
-void* BSFixedString_QString(void*);  // BSFixedString::QString (src: PDB 1.10.155)
-void* NiControllerManager_CreateTempBlendSequence(void*, void*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
-bool NiControllerSequence_StartBlend_2(void*, void*, float, void*, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
-
-bool NiControllerManager_BlendFromPose(void* object, void* entry, void* node, float amount, int value, void* item)
-{
-    bool flag;
-    void* record;
-    void* element;
-
-    record = NiControllerManager_CreateTempBlendSequence(object, entry, item);
-    element = BSFixedString_QString(node);
-    flag = NiControllerSequence_StartBlend_2(record, entry, amount, element, value, 1.0, 1.0, NULL);
-    return flag;
-}
-}   // namespace f4m_141c0ec70
-
-// @f4 0x141c0ecf0
-// NiControllerManager::BlendFromPose   nicontrollermanager.cpp:662
-namespace f4m_141c0ed00 {
-struct Object;
-
-struct Object
-{
-    uint8_t unknown000[0x68];
-    int unknown068;
-};
-
-void* NiControllerManager_CreateTempBlendSequence(void*, Object*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
-bool NiControllerSequence_StartBlend(void*, Object*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
-
-bool NiControllerManager_BlendFromPose_2(void* object, Object* object2, float amount, float scale, int value, void* entry)
-{
-    bool flag;
-    void* node;
-
-    if (object2->unknown068 != 0)
-    {
-        return false;
-    }
-    node = NiControllerManager_CreateTempBlendSequence(object, object2, entry);
-    flag = NiControllerSequence_StartBlend(node, object2, scale, amount, value, 1.0, 1.0, NULL);
-    return flag;
-}
-}   // namespace f4m_141c0ed00
-
 // @f4 0x141c0ed80
 // NiControllerManager::StopBlendFromPose   nicontrollermanager.cpp:680
 namespace f4m_141c0ed90 {
@@ -3305,22 +3256,6 @@ bool NiControllerManager::Sum(const BSFixedString& kSourceSequenceName, const BS
     return Sum(pkSourceSequence, pkDestSequence, fWeight, iPriority, fEaseInTime);
 }
 }   // namespace f4m_141c0ee20
-
-// @f4 0x141c0ef70
-// NiControllerManager::Sum   nicontrollermanager.cpp:723
-namespace f4m_141c0ef80 {
-extern float DAT_142c48d60;
-
-bool NiControllerSequence_Activate(void* object, uint8_t flag, bool second, float weight, float scale, void* other, bool extra);
-
-bool NiControllerManager_Sum(void* unused, void* first, void* second, float weight, uint8_t flag, float scale)
-{
-    if (NiControllerSequence_Activate(first, flag, false, weight, scale, second, false)
-        && NiControllerSequence_Activate(second, flag, true, DAT_142c48d60 - weight, scale, 0, false))
-        return true;
-    return false;
-}
-}   // namespace f4m_141c0ef80
 
 // @f4 0x141c0f1b0
 // NiControllerManager::StopSum   nicontrollermanager.cpp:780
@@ -3536,38 +3471,6 @@ unsigned char NiControllerManager_StopSum(void*, Arg1* apArg1, Arg2* apArg2, flo
 	return 1;
 }
 }   // namespace f4m_141c0f320
-
-// @f4 0x141c0f5f0
-// NiControllerManager::PostLinkObject   nicontrollermanager.cpp:1043
-namespace f4m_141c0f600 {
-extern "C" void NiObject_PostLinkObject(void* self);
-extern "C" void NiControllerSequence_StoreTargets(void* item, void* arg);
-
-struct Cls_141c0f600 {
-    uint8_t unk00[0x38];
-    void* f38;
-    uint8_t unk40[0x10];
-    void** f50;
-    uint8_t unk58[0x2];
-    uint16_t f5a;
-};
-
-extern "C" void NiControllerManager_PostLinkObject(Cls_141c0f600* self)
-{
-    NiObject_PostLinkObject(self);
-    void* rsi = self->f38;
-    uint32_t i = 0;
-    if (i < self->f5a) {
-        do {
-            void* item = self->f50[i];
-            if (item != nullptr) {
-                NiControllerSequence_StoreTargets(item, rsi);
-            }
-            i = i + 1;
-        } while (i < self->f5a);
-    }
-}
-}   // namespace f4m_141c0f600
 
 // @f4 0x141c0f650
 // NiControllerManager::FindControllerSequence   nicontrollermanager.cpp:1112
@@ -3993,50 +3896,6 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
 }
 }   // namespace f4m_141c0f8a0
 
-// @f4 0x141c0f980
-// NiControllerManager::TargetIsRequiredType   nicontrollermanager.cpp:814
-namespace f4m_141c0f990 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiAVObject_ms_RTTI;
-
-bool NiControllerManager_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiAVObject_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_141c0f990
-
 // @f4 0x141c0f9d0
 // NiControllerManager::CreateTempBlendSequence   nicontrollermanager.cpp:821
 namespace f4m_141c0f9e0 {
@@ -4277,19 +4136,6 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
     return (__int64)(v1247);
 }
 }   // namespace f4m_141c0f9e0
-
-// @f4 0x141c0fbe0
-// CreateNS_NiControllerManager::Create   nicontrollermanager.cpp:1003
-namespace f4m_141c0fbf0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiControllerManager_CreateObject();
-
-void CreateNS_NiControllerManager_Create(void)
-{
-    NiControllerManager_CreateObject();
-    return;
-}
-}   // namespace f4m_141c0fbf0
 
 // @f4 0x141c10860
 // BSAnimNoteListener::`scalar deleting destructor'

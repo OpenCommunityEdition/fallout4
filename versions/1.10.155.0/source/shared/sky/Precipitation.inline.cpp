@@ -11,7 +11,13 @@ class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) Main;
 
 #include "bscore/bstobjectarena.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bscullingprocess.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"

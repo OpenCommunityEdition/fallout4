@@ -226,55 +226,6 @@ void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t destIndex, uint32_t srcInd
 }
 }   // namespace f4m_1402452c0
 
-// @f4 0x1402452e0
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::MoveLeft   bstbtree.h:934
-namespace f4m_1402452f0 {
-extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
-
-extern "C" void BSTBTreePolicy_MoveLeft(void* base, uint32_t dstIndex, uint32_t srcIndex, uint32_t count)
-{
-    if (srcIndex == dstIndex) {
-        return;
-    }
-    if (count == 0) {
-        return;
-    }
-    uint64_t byteCount = static_cast<uint64_t>(count) * 8;
-    memmove_s(static_cast<uint8_t*>(base) + static_cast<uint64_t>(dstIndex) * 8, byteCount,
-              static_cast<uint8_t*>(base) + static_cast<uint64_t>(srcIndex) * 8, byteCount);
-    memmove_s(static_cast<uint8_t*>(base) + (static_cast<uint64_t>(dstIndex) + 7) * 8, byteCount,
-              static_cast<uint8_t*>(base) + (static_cast<uint64_t>(srcIndex) + 7) * 8, byteCount);
-}
-}   // namespace f4m_1402452f0
-
-// @f4 0x140245360
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::MoveRight   bstbtree.h:916
-namespace f4m_140245370 {
-void BSTBTreePolicy_MoveRight(int64_t argument1,uint32_t argument2,uint32_t argument3,uint32_t argument4)
-
-
-
-{
-
-  int64_t value1;
-
-  
-
-  if ((argument3 != argument2) && (argument4 != 0)) {
-
-    value1 = (uint64_t)argument4 << 3;
-
-    memmove_s((void*)(argument1 + (uint64_t)argument3 * 8), (size_t)(value1), (const void*)(argument1 + (uint64_t)argument2 * 8), (size_t)(value1));
-
-    memmove_s((void*)(argument1 + ((uint64_t)argument3 + 7) * 8), (size_t)(value1), (const void*)(argument1 + ((uint64_t)argument2 + 7) * 8), (size_t)(value1));
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_140245370
-
 // @f4 0x140245780
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSet<PowerUtils::GridConnection,BSTScatterTableDefaultHashPolicy> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned   bstscattertable.h:148
 namespace f4m_140245790 {

@@ -1,0 +1,35 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hclVolumeConstraintMxCpu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hclVolumeConstraintMxInstanceData;
+class __declspec(dllexport) hkVector4f;
+
+#include "havok/cloth/cloth/constraint/volume/hclvolumeconstraintmx.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template hclVolumeConstraintMx::ApplyBatchData const * hkAddByteOffsetConst<hclVolumeConstraintMx::ApplyBatchData>(hclVolumeConstraintMx::ApplyBatchData const *, __int64);
+template hclVolumeConstraintMx::FrameBatchData const * hkAddByteOffsetConst<hclVolumeConstraintMx::FrameBatchData>(hclVolumeConstraintMx::FrameBatchData const *, __int64);
+template void hkMxVectorf<4>::setScalarBroadcast<1>(hkMxVectorf<4> const &);
+template void hkMxVectorf<4>::setScalarBroadcast<2>(hkMxVectorf<4> const &);
+template void hkMxVectorf<4>::setScalarBroadcast<0>(hkMxVectorf<4> const &);
+template hkArray<hclVolumeConstraintMx::ApplyBatchData, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclVolumeConstraintMx::ApplySingleData, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclVolumeConstraintMx::FrameBatchData, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclVolumeConstraintMx::FrameSingleData, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::hkArrayBase();
+template hkArrayBase<hclVolumeConstraintMx::ApplySingleData>::hkArrayBase();
+template hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::hkArrayBase();
+template hkArrayBase<hclVolumeConstraintMx::FrameSingleData>::hkArrayBase();
+template hclVolumeConstraintMx::ApplyBatchData const * hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::begin() const;
+template hclVolumeConstraintMx::FrameBatchData const * hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::begin() const;
+template int hkArrayBase<hclVolumeConstraintMx::ApplyBatchData>::getSize() const;
+template int hkArrayBase<hclVolumeConstraintMx::ApplySingleData>::getSize() const;
+template int hkArrayBase<hclVolumeConstraintMx::FrameBatchData>::getSize() const;
+template int hkArrayBase<hclVolumeConstraintMx::FrameSingleData>::getSize() const;
+
+#ifdef BETAVERSION
+template void hkMxVectorf_Implementation::setMulH<4>(hkVector4f *, hkVector4f const *, hkVector4f const *);
+template void hkMxVectorf<4>::setMul(hkMxVectorf<4> const &, hkMxVectorf<4> const &);
+#endif

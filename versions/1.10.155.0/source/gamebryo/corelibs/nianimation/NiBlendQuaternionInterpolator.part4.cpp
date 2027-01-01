@@ -77,78 +77,6 @@ void NiBlendQuaternionInterpolator_CopyMembers(const CopyableState* source, Copy
 }
 }   // namespace f4m_141c32c70
 
-// @f4 0x141c32ca0
-// NiBlendQuaternionInterpolator::LoadBinary   niblendquaternioninterpolator.cpp:188
-namespace f4m_141c32cb0 {
-struct Stream_141c32cb0;
-
-struct Member_141c32cb0
-{
-    void NiQuaternion_LoadBinary(Stream_141c32cb0* stream) throw();
-};
-
-class NiBlendQuaternionInterpolator
-{
-public:
-    void NiBlendQuaternionInterpolator_LoadBinary(Stream_141c32cb0* stream) throw();
-    void NiBlendInterpolator_LoadBinary(Stream_141c32cb0* stream) throw();
-
-    char pad[0x48];
-    Member_141c32cb0 member;    // 0x48
-};
-
-void NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_LoadBinary(Stream_141c32cb0* stream) throw()
-{
-    NiBlendInterpolator_LoadBinary(stream);
-    member.NiQuaternion_LoadBinary(stream);
-}
-}   // namespace f4m_141c32cb0
-
-// @f4 0x141c32ce0
-// NiBlendQuaternionInterpolator::LinkObject   niblendquaternioninterpolator.cpp:195
-namespace f4m_141c32cf0 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendQuaternionInterpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c32cf0
-
-// @f4 0x141c32cf0
-// NiBlendQuaternionInterpolator::RegisterStreamables   niblendquaternioninterpolator.cpp:200
-namespace f4m_141c32d00 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendQuaternionInterpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c32d00
-
-// @f4 0x141c32d00
-// NiBlendQuaternionInterpolator::SaveBinary   niblendquaternioninterpolator.cpp:205
-namespace f4m_141c32d10 {
-extern "C" {
-    void NiBlendInterpolator_SaveBinary(void* param1, void* param2);
-    void NiQuaternion_SaveBinary(void* param1, void* param2);
-}
-
-void NiBlendQuaternionInterpolator_SaveBinary(void* param_rcx, void* param_rdx) {
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
-
-    NiBlendInterpolator_SaveBinary(rbx, rdi);
-
-    void* arg_rcx = (uint8_t*)rbx + 0x48;
-    void* arg_rdx = rdi;
-
-    NiQuaternion_SaveBinary(arg_rcx, arg_rdx);
-}
-}   // namespace f4m_141c32d10
-
 // @f4 0x141c32e80
 // NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator   niblendquaternioninterpolator.cpp:27
 namespace f4m_141c32e90 {
@@ -179,54 +107,6 @@ extern "C" NiBlendQuaternionInterpolator_141c32e90* NiBlendQuaternionInterpolato
     return self;
 }
 }   // namespace f4m_141c32e90
-
-// @f4 0x141c32ed0
-// NiBlendQuaternionInterpolator::Update   niblendquaternioninterpolator.cpp:145
-namespace f4m_141c32ee0 {
-class NiObjectNET;
-struct NiQuaternion;
-
-// src: RTTI (.?AVNiBlendQuaternionInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendQuaternionInterpolatorUpdateView {
-    void* vtable;
-    void* unk08;
-    float lastTime;          // 10
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t interpCount;     // 1A
-};
-
-bool NiBlendQuaternionInterpolator_StoreSingleValue(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendQuaternionInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // BlendValues
-
-// src: modding community (NiInterpolator::Update, slot 43, overridden by NiBlendQuaternionInterpolator) and RTTI. One interpolator
-// stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value)
-{
-    bool result = false;
-    if (interpolator->interpCount == 1) {
-        result = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
-        NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendQuaternionInterpolator_BlendValues(interpolator, time, target, value);
-    }
-    interpolator->lastTime = time;
-    return result;
-}
-}   // namespace f4m_141c32ee0
-
-// @f4 0x141c32f50
-// NiBlendQuaternionInterpolator::IsQuaternionValueSupported   niblendquaternioninterpolator.cpp:36
-namespace f4m_141c32f60 {
-class NiBlendQuaternionInterpolator;
-
-bool NiBlendQuaternionInterpolator_IsQuaternionValueSupported(const NiBlendQuaternionInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c32f60
 
 // @f4 0x141c32f60
 // NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator   niblendquaternioninterpolator.cpp:32
@@ -328,19 +208,6 @@ void Object_141c32fc0::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(I
     a_object->Unk30();
 }
 }   // namespace f4m_141c32fc0
-
-// @f4 0x141c33410
-// CreateNS_NiBlendQuaternionInterpolator::Create   niblendquaternioninterpolator.cpp:184
-namespace f4m_141c33420 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendQuaternionInterpolator_CreateObject();
-
-void CreateNS_NiBlendQuaternionInterpolator_Create(void)
-{
-    NiBlendQuaternionInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c33420
 
 // @f4 0x141c33430
 // NiBlendQuaternionInterpolator::`scalar deleting destructor'

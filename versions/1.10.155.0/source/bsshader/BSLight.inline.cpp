@@ -8,6 +8,8 @@ class __declspec(dllexport) BSLight;
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportal.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

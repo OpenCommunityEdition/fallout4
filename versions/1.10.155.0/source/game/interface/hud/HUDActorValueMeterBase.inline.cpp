@@ -4,7 +4,10 @@ class __declspec(dllexport) HUDDataBase;
 
 #include <memory>
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudactorvaluemeterbase.h"
 #include "game/interface/uimessagedata.h"

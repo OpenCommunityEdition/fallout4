@@ -53,66 +53,6 @@ void* CreateGuardedProperty_141c3c920(void* self, void* arg) {
 }
 }   // namespace f4m_141c3c920
 
-// @f4 0x141c3c9f0
-// NiLightDimmerController::LoadBinary   nilightdimmercontroller.cpp:96
-namespace f4m_141c3ca00 {
-void NiFloatInterpController_LoadBinary();
-
-void NiLightDimmerController_LoadBinary(void)
-{
-    NiFloatInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c3ca00
-
-// @f4 0x141c3ca00
-// NiLightDimmerController::LinkObject   nilightdimmercontroller.cpp:101
-namespace f4m_141c3ca10 {
-void NiFloatInterpController_LinkObject();
-
-void NiLightDimmerController_LinkObject(void)
-{
-    NiFloatInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c3ca10
-
-// @f4 0x141c3ca10
-// NiLightDimmerController::RegisterStreamables   nilightdimmercontroller.cpp:106
-namespace f4m_141c3ca20 {
-unsigned char NiFloatInterpController_RegisterStreamables();
-
-bool NiLightDimmerController_RegisterStreamables()
-{
-    unsigned char result = NiFloatInterpController_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c3ca20
-
-// @f4 0x141c3ca30
-// NiLightDimmerController::SaveBinary   nilightdimmercontroller.cpp:114
-namespace f4m_141c3ca40 {
-void NiFloatInterpController_SaveBinary();
-
-void NiLightDimmerController_SaveBinary(void)
-{
-    NiFloatInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c3ca40
-
-// @f4 0x141c3ca40
-// NiLightDimmerController::IsEqual   nilightdimmercontroller.cpp:120
-namespace f4m_141c3ca50 {
-unsigned char NiFloatInterpController_IsEqual();
-
-bool NiLightDimmerController_IsEqual()
-{
-    unsigned char result = NiFloatInterpController_IsEqual();
-    return result != 0;
-}
-}   // namespace f4m_141c3ca50
-
 // @f4 0x141c3ca60
 // NiLightDimmerController::CreateObject   nilightdimmercontroller.cpp:93
 namespace f4m_141c3ca70 {
@@ -161,29 +101,6 @@ void* Create_NiLightDimmerController_141c3ca70()
 }
 }   // namespace f4m_141c3ca70
 
-// @f4 0x141c3cb10
-// NiLightDimmerController::NiLightDimmerController   nilightdimmercontroller.cpp:25
-namespace f4m_141c3cb20 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e22788[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiLightDimmerController_ctor();
-};
-// Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiLightDimmerController_ctor()
-{
-    NiFloatInterpController_ctor(this);
-    vftable = DAT_142e22788;
-    return this;
-}
-}   // namespace f4m_141c3cb20
-
 // @f4 0x141c3cb40
 // NiLightDimmerController::~NiLightDimmerController   nilightdimmercontroller.cpp:30
 namespace f4m_141c3cb50 {
@@ -220,40 +137,6 @@ void NiLightDimmerController_dtor(Object* apThis)
 namespace f4m_141c3cb90 {
 extern float NiInterpController_INVALID_TIME;extern float DAT_142c75d78;struct Data{unsigned field000;unsigned field004;unsigned field008;unsigned field00c;unsigned field010;unsigned field014;unsigned field018;unsigned field01c;unsigned field020;unsigned field024;unsigned field028;unsigned field02c;unsigned field030;unsigned field034;unsigned field038;unsigned field03c;unsigned field040;unsigned field044;unsigned field048;unsigned field04c;unsigned field050;unsigned field054;unsigned field058;unsigned field05c;unsigned field060;unsigned field064;unsigned field068;unsigned field06c;unsigned field070;unsigned field074;unsigned field078;unsigned field07c;unsigned field080;unsigned field084;unsigned field088;unsigned field08c;unsigned field090;unsigned field094;unsigned field098;unsigned field09c;unsigned field0a0;unsigned field0a4;unsigned field0a8;unsigned field0ac;unsigned field0b0;unsigned field0b4;unsigned field0b8;unsigned field0bc;unsigned field0c0;unsigned field0c4;unsigned field0c8;unsigned field0cc;unsigned field0d0;unsigned field0d4;unsigned field0d8;unsigned field0dc;unsigned field0e0;unsigned field0e4;unsigned field0e8;unsigned field0ec;unsigned field0f0;unsigned field0f4;unsigned field0f8;unsigned field0fc;unsigned field100;unsigned field104;unsigned field108;unsigned field10c;unsigned field110;unsigned field114;unsigned field118;unsigned field11c;unsigned field120;unsigned field124;unsigned field128;unsigned field12c;unsigned field130;unsigned field134;unsigned field138;unsigned field13c;unsigned field140;float value;};struct Target{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual Data* GetData();};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Controller{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void NiLightDimmerController_Update(float&);};void Controller::NiLightDimmerController_Update(float& input){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float value;if(interpolator->Update(time,target,value)){if(target)target->GetData()->value=value;}}}
 }   // namespace f4m_141c3cb90
-
-// @f4 0x141c3cc20
-// NiLightDimmerController::InterpTargetIsCorrectType   nilightdimmercontroller.cpp:35
-namespace f4m_141c3cc30 {
-struct TypeInfo { const char* name; const TypeInfo* base; };
-extern TypeInfo NiLight_ms_RTTI;
-struct Object
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual TypeInfo* GetType();
-};
-struct Controller
-{
-    bool NiLightDimmerController_InterpTargetIsCorrectType(Object* target) const;
-};
-bool Controller::NiLightDimmerController_InterpTargetIsCorrectType(Object* target) const
-{
-    if (target)
-    {
-        const TypeInfo* type = target->GetType();
-        if (type)
-        {
-            do
-            {
-                if (type == &NiLight_ms_RTTI)
-                    return true;
-                type = type->base;
-            } while (type);
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141c3cc30
 
 // @f4 0x141c3cc70
 // NiLightDimmerController::GetTargetFloatValue   nilightdimmercontroller.cpp:68
@@ -301,63 +184,6 @@ void NiLightDimmerController::NiLightDimmerController_GetTargetFloatValue(float&
         value = static_cast<NiLight*>(target)->dimmer;
 }
 }   // namespace f4m_141c3cc80
-
-// @f4 0x141c3cc90
-// CreateNS_NiLightDimmerController::Create   nilightdimmercontroller.cpp:93
-namespace f4m_141c3cca0 {
-void NiLightDimmerController_CreateObject();
-
-void CreateNS_NiLightDimmerController_Create(void)
-{
-    NiLightDimmerController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3cca0
-
-// @f4 0x141c3cca0
-// NiFloatInterpController::~NiFloatInterpController
-namespace f4m_141c3ccb0 {
-struct RefCounted
-{
-	virtual ~RefCounted() {}
-	virtual void DeleteThis() {}
-	long refCount;
-
-	void DecRef()
-	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
-		{
-			DeleteThis();
-		}
-	}
-};
-
-struct Container
-{
-	uint64_t unk_field_1;
-	uint64_t unk_field_2;
-	uint64_t unk_field_3;
-	uint64_t unk_field_4;
-	uint64_t unk_field_5;
-	uint64_t unk_field_6;
-	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
-};
-
-extern "C" void NiTimeController_dtor(void* param);
-
-void NiFloatInterpController_dtor(Container* container)
-{
-	RefCounted* ptr = container->refCountedPtr;
-	if ( ptr )
-	{
-		ptr->DecRef();
-	}
-	NiTimeController_dtor(container);
-}
-}   // namespace f4m_141c3ccb0
 
 // @f4 0x141c3ccd0
 // NiLightDimmerController::`scalar deleting destructor'

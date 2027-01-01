@@ -274,29 +274,6 @@ float NiBezFloatKey_Interpolate(float scale, const Float4 *a, const Float4 *b, f
 }
 }   // namespace f4m_141c4b3b0
 
-// @f4 0x141c4b440
-// NiBezFloatKey::FillDerivedVals   nibezfloatkey.cpp:40
-namespace f4m_141c4b450 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiBezFloatKey_FillDerivedVals_2()
-{
-}
-}   // namespace f4m_141c4b450
-
-// @f4 0x141c4b460
-// NiBezFloatKeyautoloader::NiBezFloatKeyautoloader   nibezfloatkey.cpp:23
-namespace f4m_141c4b470 {
-extern int NiBezFloatKeyautoloaderresult;
-int NiBezFloatKey_RegisterLoader(void*);
-
-void* NiBezFloatKeyautoloader_ctor(void* apArg1)
-{
-    NiBezFloatKeyautoloaderresult = NiBezFloatKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4b470
-
 // @f4 0x141c4b490
 // NiBezFloatKey::`vector deleting destructor'
 namespace f4m_141c4b4a0 {

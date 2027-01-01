@@ -46,15 +46,5 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaDefaultAnimationControlMapperData_dtor": "??1hkaDefaultAnimationControlMapperData@@UEAA@XZ",
 "hkaDefaultAnimationControl_dtor": "??1hkaDefaultAnimationControl@@UEAA@XZ"
-},
-"6": {
-"?hkMemoryRouter_s_memoryRouter@f4m_1418e0570@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418e05c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaDefaultAnimationControlMapperData_op_delete@f4m_1418e05c0@@YAXPEAUGameObject@1@_K@Z": "??3hkaDefaultAnimationControlMapperData@@SAXPEAX_K@Z",
-"?hkaDefaultAnimationControl_op_delete@f4m_1418e0570@@YAXPEAUGameObject@1@_K@Z": "??3hkaDefaultAnimationControl@@SAXPEAX_K@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkaDefaultAnimationControlMapperData_dtor": "??1hkaDefaultAnimationControlMapperData@@UEAA@XZ",
-"hkaDefaultAnimationControl_dtor": "??1hkaDefaultAnimationControl@@UEAA@XZ"
 }
 }

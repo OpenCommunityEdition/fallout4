@@ -21,66 +21,6 @@ void NiProperty_CopyMembers(void)
 }
 }   // namespace f4m_141baaee0
 
-// @f4 0x141baaee0
-// NiProperty::LoadBinary   niproperty.cpp:45
-namespace f4m_141baaef0 {
-void NiObjectNET_LoadBinary();
-
-void NiProperty_LoadBinary(void)
-{
-    NiObjectNET_LoadBinary();
-    return;
-}
-}   // namespace f4m_141baaef0
-
-// @f4 0x141baaef0
-// NiProperty::LinkObject   niproperty.cpp:50
-namespace f4m_141baaf00 {
-void NiObjectNET_LinkObject();
-
-void NiProperty_LinkObject(void)
-{
-    NiObjectNET_LinkObject();
-    return;
-}
-}   // namespace f4m_141baaf00
-
-// @f4 0x141baaf00
-// NiProperty::RegisterStreamables   niproperty.cpp:55
-namespace f4m_141baaf10 {
-void NiObjectNET_RegisterStreamables();
-
-void NiProperty_RegisterStreamables(void)
-{
-    NiObjectNET_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141baaf10
-
-// @f4 0x141baaf10
-// NiProperty::SaveBinary   niproperty.cpp:60
-namespace f4m_141baaf20 {
-void NiObjectNET_SaveBinary();
-
-void NiProperty_SaveBinary(void)
-{
-    NiObjectNET_SaveBinary();
-    return;
-}
-}   // namespace f4m_141baaf20
-
-// @f4 0x141baaf20
-// NiProperty::IsEqual   niproperty.cpp:65
-namespace f4m_141baaf30 {
-void NiObjectNET_IsEqual();
-
-void NiProperty_IsEqual(void)
-{
-    NiObjectNET_IsEqual();
-    return;
-}
-}   // namespace f4m_141baaf30
-
 // @f4 0x141baaf30
 // NiProperty::Update   niproperty.cpp:24
 namespace f4m_141baaf40 {

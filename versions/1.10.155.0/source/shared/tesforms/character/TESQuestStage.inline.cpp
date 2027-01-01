@@ -6,8 +6,12 @@ class __declspec(dllexport) TESQuestStageItem;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsstorage.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesqueststage.h"
 #ifdef BETAVERSION

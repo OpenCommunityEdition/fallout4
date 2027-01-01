@@ -147,51 +147,6 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* s
 }
 }   // namespace f4m_141c69ff0
 
-// @f4 0x141c6a050
-// NiPSysAgeDeathModifier::LinkObject   nipsysagedeathmodifier.cpp:155
-namespace f4m_141c6a060 {
-struct ObjectStream;
-struct ParticleSystem;
-struct NiPSysSpawnModifier;
-
-struct ParticleModifier
-{
-    void* dispatch;
-    uint32_t references;
-    const char* name;
-    uint32_t order;
-    ParticleSystem* target;
-    bool active;
-};
-
-struct AgeDeathModifier : ParticleModifier
-{
-    bool spawnOnDeath;
-    NiPSysSpawnModifier* spawnModifier;
-};
-
-void NiPSysModifier_LinkObject(ParticleModifier* modifier, ObjectStream* stream);
-NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(ObjectStream* stream);
-
-void NiPSysAgeDeathModifier_LinkObject(AgeDeathModifier* modifier, ObjectStream* stream)
-{
-    NiPSysModifier_LinkObject(modifier, stream);
-    modifier->spawnModifier = NiStream_GetObjectFromLinkID(stream);
-}
-}   // namespace f4m_141c6a060
-
-// @f4 0x141c6a090
-// NiPSysAgeDeathModifier::RegisterStreamables   nipsysagedeathmodifier.cpp:162
-namespace f4m_141c6a0a0 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysAgeDeathModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6a0a0
-
 // @f4 0x141c6a0a0
 // NiPSysAgeDeathModifier::SaveBinary   nipsysagedeathmodifier.cpp:167
 namespace f4m_141c6a0b0 {
@@ -250,36 +205,6 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     context->WriteObject(child);
 }
 }   // namespace f4m_141c6a0b0
-
-// @f4 0x141c6a110
-// NiPSysAgeDeathModifier::IsEqual   nipsysagedeathmodifier.cpp:175
-namespace f4m_141c6a120 {
-// NiPSysAgeDeathModifier::IsEqual (vtable slot 31): equal when the base
-// modifier data matches, the spawn-on-death flag is the same and both spawn
-// modifiers are equal (or both missing).
-struct NiPSysAgeDeathModifier
-{
-	char pad00[0x30];
-	bool spawnOnDeath;        // +0x30
-	char pad31[7];
-	NiObject* spawnModifier;  // +0x38
-};
-
-bool NiPSysModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeathModifier* other);
-
-bool NiPSysAgeDeathModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeathModifier* other)
-{
-	if (!NiPSysModifier_IsEqual(self, other))
-		return false;
-	if (other->spawnOnDeath != self->spawnOnDeath)
-		return false;
-	if (other->spawnModifier && !self->spawnModifier || !other->spawnModifier && self->spawnModifier)
-		return false;
-	if (other->spawnModifier && self->spawnModifier && !other->spawnModifier->IsEqual(self->spawnModifier))
-		return false;
-	return true;
-}
-}   // namespace f4m_141c6a120
 
 // @f4 0x141c6a190
 // NiPSysAgeDeathModifier::CreateObject   nipsysagedeathmodifier.cpp:141
@@ -434,67 +359,6 @@ void NiPSysAgeDeathModifier_ProcessClone(Owner_141c6a460* self, NiCloningProcess
     }
 }
 }   // namespace f4m_141c6a460
-
-// @f4 0x141c6a560
-// NiPSysAgeDeathModifier::NiPSysAgeDeathModifier   nipsysagedeathmodifier.cpp:34
-namespace f4m_141c6a570 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned char u30;
-	char pad31[0x7];
-	unsigned __int64 u38;
-};
-extern void* DAT_142e28818[];
-void NiPSysModifier_ctor(Object* apThis);
-
-Object* NiPSysAgeDeathModifier_ctor_2(Object* apThis)
-{
-	NiPSysModifier_ctor(apThis);
-	apThis->pVtable = DAT_142e28818;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c6a570
-
-// @f4 0x141c6a5a0
-// CreateNS_NiPSysAgeDeathModifier::Create   nipsysagedeathmodifier.cpp:141
-namespace f4m_141c6a5b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysAgeDeathModifier_CreateObject();
-
-void CreateNS_NiPSysAgeDeathModifier_Create(void)
-{
-    NiPSysAgeDeathModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6a5b0
-
-// @f4 0x141c6a5c0
-// NiPSysAgeDeathModifier::`scalar deleting destructor'
-namespace f4m_141c6a5d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysAgeDeathModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c6a5d0
 
 // @f4 0x142af2f00
 // `dynamic initializer for 'NiPSysAgeDeathModifier::ms_RTTI''   nipsysagedeathmodifier.cpp:22

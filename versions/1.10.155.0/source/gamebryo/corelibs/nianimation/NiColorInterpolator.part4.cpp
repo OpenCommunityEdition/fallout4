@@ -293,18 +293,6 @@ void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141c1ed90
 
-// @f4 0x141c1edf0
-// NiColorInterpolator::LinkObject   nicolorinterpolator.cpp:254
-namespace f4m_141c1ee00 {
-void NiKeyBasedInterpolator_LinkObject();
-
-void NiColorInterpolator_LinkObject(void)
-{
-    NiKeyBasedInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1ee00
-
 // @f4 0x141c1ee00
 // NiColorInterpolator::RegisterStreamables   nicolorinterpolator.cpp:259
 namespace f4m_141c1ee10 {
@@ -755,16 +743,6 @@ void* NiColorInterpolatorCtor(void* self, NiColorSource* src)
 }
 }   // namespace f4m_141c1f090
 
-// @f4 0x141c1f240
-// NiColorInterpolator::IsColorAValueSupported   nicolorinterpolator.cpp:36
-namespace f4m_141c1f250 {
-// Always true (a trivial override).
-bool NiColorInterpolator_IsColorAValueSupported()
-{
-    return true;
-}
-}   // namespace f4m_141c1f250
-
 // @f4 0x141c1f250
 // NiColorInterpolator::SetPoseValue   nicolorinterpolator.cpp:158
 namespace f4m_141c1f260 {
@@ -800,68 +778,6 @@ uint32_t NiColorInterpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
     return value621;
 }
 }   // namespace f4m_141c1f260
-
-// @f4 0x141c1f2b0
-// NiColorInterpolator::GetKeyChannelCount   nicolorinterpolator.cpp:41
-namespace f4m_141c1f2c0 {
-// NiColorInterpolator is not yet in the shared headers; declare only what this
-// function needs. RTTI places this member at virtual slot 60.
-class NiColorInterpolator {
-public:
-    virtual int NiColorInterpolator_GetKeyChannelCount();
-};
-
-// Constant predicate: always reports true.
-int NiColorInterpolator::NiColorInterpolator_GetKeyChannelCount()
-{
-    return 1;
-}
-}   // namespace f4m_141c1f2c0
-
-// @f4 0x141c1f2c0
-// NiColorInterpolator::GetKeyCount   nicolorinterpolator.cpp:46
-namespace f4m_141c1f2d0 {
-// Returns the key count of the interpolator's data (any channel), or 0 when it has no data.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
-// Interpolation, Keys).
-class NiColorData : public NiObject
-{
-public:
-    uint32_t numKeys;
-    unsigned char unknown014[0x4];
-    void* keys;
-    uint32_t interpolation;
-};
-
-// src: RTTI (NiColorInterpolator); the data field as the NIF format names it (src: nif.xml (NifTools)).
-class NiColorInterpolator : public NiObject
-{
-public:
-    uint32_t NiColorInterpolator_GetKeyCount(uint16_t channel) const;
-
-    unsigned char unknown010[0x18];
-    NiColorData* data;
-};
-
-uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyCount(uint16_t channel) const
-{
-    if (data == NULL)
-        return 0;
-    return data->numKeys;
-}
-}   // namespace f4m_141c1f2d0
 
 // @f4 0x141c1f2e0
 // NiColorInterpolator::GetKeyType   nicolorinterpolator.cpp:56
@@ -908,16 +824,6 @@ uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t channel) c
     return data->interpolation;
 }
 }   // namespace f4m_141c1f2f0
-
-// @f4 0x141c1f300
-// NiColorInterpolator::GetKeyContent   nicolorinterpolator.cpp:70
-namespace f4m_141c1f310 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int NiColorInterpolator_GetKeyContent()
-{
-    return 3;
-}
-}   // namespace f4m_141c1f310
 
 // @f4 0x141c1f310
 // NiColorInterpolator::GetKeyArray   nicolorinterpolator.cpp:77

@@ -43,26 +43,6 @@ void Array::BSTArray_SetAllocSize_2(uint32_t count)
 }
 }   // namespace f4m_14024c100
 
-// @f4 0x14024c130
-// BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_14024c140 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_3(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_3(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_14024c140
-
 // @f4 0x14024c170
 // BSTArray<bhkNPCollisionObject *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
 namespace f4m_14024c180 {
@@ -469,42 +449,6 @@ void BSTScatterTableBase_SetAtImpl_3(HashMap_14024c8b0* map, void** key, void** 
 }
 }   // namespace f4m_14024c8b0
 
-// @f4 0x14024cb00
-// BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_14024cb10 {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray_14024cb10 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize(PointerArray_14024cb10* array, uint32_t count)
-{
-    bool ok = true;
-    if (count == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (count == array->base.size) {
-        ok = true;
-    } else if (count > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
-        } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
-        }
-    }
-    if (ok) {
-        array->base.size = count;
-    }
-    return ok;
-}
-}   // namespace f4m_14024cb10
-
 // @f4 0x14024cb90
 // BSTArray<bhkNPCollisionObject *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
 namespace f4m_14024cba0 {
@@ -600,29 +544,3 @@ bool Arr_14024cd50::SetSize(uint32_t auiNewSize) {
     return bResult;
 }
 }   // namespace f4m_14024cd50
-
-// @f4 0x14024cec0
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::ShiftLeft   bstbtree.h:898
-namespace f4m_14024ced0 {
-// Removes slot a_index from two parallel seven-entry pointer arrays by shifting the slots after it (up to a_count)
-// down by one.
-
-struct PairedSlots
-{
-	void BSTBTreePolicy_ShiftLeft(uint32_t a_index, uint32_t a_count);
-
-	void* first[7];   // 00
-	void* second[7];  // 38
-};
-
-void PairedSlots::BSTBTreePolicy_ShiftLeft(uint32_t a_index, uint32_t a_count)
-{
-	uint32_t moved = a_count - a_index;
-	if (moved) {
-		uint64_t index = a_index;
-		size_t bytes = (size_t)moved * sizeof(void*);
-		memmove_s(&first[index], bytes, &first[index + 1], bytes);
-		memmove_s(&second[index], bytes, &second[index + 1], bytes);
-	}
-}
-}   // namespace f4m_14024ced0

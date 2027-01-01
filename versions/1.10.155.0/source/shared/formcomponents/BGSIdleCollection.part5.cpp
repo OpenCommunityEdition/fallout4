@@ -11,51 +11,6 @@
 #include "IKeywordFormBase.h"
 #include <intrin.h>
 
-// @f4 0x14013fda0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14013fdb0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14013fdb0
-
-// @f4 0x14013fdf0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14013fe00 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14013fe00
-
 // @f4 0x14013fe40
 // BGSIdleCollection::BGSIdleCollection   bgsidlecollection.cpp:54
 namespace f4m_14013fe50 {
@@ -105,36 +60,6 @@ BGSIdleCollection::BGSIdleCollection() :
 }
 }   // namespace f4m_14013fe50
 
-// @f4 0x14013fe70
-// BGSIdleCollection::~BGSIdleCollection   bgsidlecollection.cpp:60
-namespace f4m_14013fe80 {
-// BGSIdleCollection destructor: 40 bytes.
-// Class and base names are the game's own (src: RTTI): the destructor
-// installs this class's vtable, runs its cleanup call, and the base
-// destructor then installs BaseFormComponent's vtable. The shared
-// headers do not define either class yet, so only what this function
-// needs is declared here.
-
-struct BGSIdleCollection;
-
-void BGSIdleCollection_ClearDataComponent(BGSIdleCollection* self) throw();
-
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-};
-
-struct BGSIdleCollection : BaseFormComponent
-{
-    ~BGSIdleCollection();
-};
-
-BGSIdleCollection::~BGSIdleCollection()
-{
-    BGSIdleCollection_ClearDataComponent(this);
-}
-}   // namespace f4m_14013fe80
-
 // @f4 0x14013fea0
 // BGSIdleCollection::InitializeDataComponent   bgsidlecollection.cpp:66
 namespace f4m_14013feb0 {
@@ -159,24 +84,6 @@ void BGSIdleCollection::Unk10()
     extra = 0;
 }
 }   // namespace f4m_14013feb0
-
-// @f4 0x140140510
-// BGSIdleCollection::GetPickType   bgsidlecollection.cpp:256
-namespace f4m_140140520 {
-struct Object_140140520
-{
-    bool BGSIdleCollection_GetPickType() const;
-
-    uint8_t unk00[0x8];
-    uint8_t flags; // 0x08
-};
-
-// Whether flag bit 0 is set.
-bool Object_140140520::BGSIdleCollection_GetPickType() const
-{
-    return (flags & 1) != 0;
-}
-}   // namespace f4m_140140520
 
 // @f4 0x140140520
 // BGSIdleCollection::SetPickType   bgsidlecollection.cpp:265
@@ -511,40 +418,6 @@ bool lambda_b04e91e7(ManagedObject* const& object)
 }
 }   // namespace f4m_140140d40
 
-// @f4 0x140140dc0
-// BGSIdleCollection::`scalar deleting destructor'
-namespace f4m_140140dd0 {
-// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
-
-extern "C" {
-    extern char DAT_142c581d8[];
-    extern char DAT_142c4bf38[];
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980[];
-    void BGSIdleCollection_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
-}
-
-struct BGSIdleCollection_scalar_deleting_destructor {
-    void* vptr;
-
-    BGSIdleCollection_scalar_deleting_destructor(int flag);
-};
-
-BGSIdleCollection_scalar_deleting_destructor::BGSIdleCollection_scalar_deleting_destructor(int flag)
-{
-    vptr = DAT_142c581d8;
-    BGSIdleCollection_ClearDataComponent(this);
-    vptr = DAT_142c4bf38;
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-}
-}   // namespace f4m_140140dd0
-
 // @f4 0x1429aab60
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429aab70 {
@@ -576,17 +449,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429aaba0
-
-// @f4 0x1429aaba0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429aabb0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429aabb0
 
 // @f4 0x1429aabb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -740,16 +602,6 @@ void ReleaseObjectHandleTable_142b572d0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b572d0
-
-// @f4 0x142b57320
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b57330 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b57330
 
 // @f4 0x142b57330
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -104,22 +104,6 @@ Object* hkpCogWheelConstraintData_Atoms_ctor(Object* apThis)
 }
 }   // namespace f4m_141f715e0
 
-// @f4 0x141f715f0
-// hkpCogWheelConstraintAtom::hkpCogWheelConstraintAtom   hkpconstraintatom.h:1308
-namespace f4m_141f71600 {
-struct Object
-{
-	unsigned short u0;
-};
-
-
-Object* hkpCogWheelConstraintAtom_ctor(Object* apThis)
-{
-	apThis->u0 = 0x16;
-	return apThis;
-}
-}   // namespace f4m_141f71600
-
 // @f4 0x141f71600
 // hkpCogWheelConstraintData::Atoms::getAtoms   hkpcogwheelconstraintdata.h:66
 namespace f4m_141f71610 {
@@ -129,13 +113,3 @@ void* hkpCogWheelConstraintData_Atoms_getAtoms(void* object)
     return object;
 }
 }   // namespace f4m_141f71610
-
-// @f4 0x141f71610
-// hkpCogWheelConstraintData::Atoms::getSizeOfAllAtoms   hkpcogwheelconstraintdata.h:69
-namespace f4m_141f71620 {
-// src: reasoned - constant getter
-int hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms()
-{
-    return 0xa0;
-}
-}   // namespace f4m_141f71620

@@ -116,6 +116,7 @@ template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Inst
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl::XMLElement>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLElement> const &);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl::XMLList>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> const &);
 template unsigned __int64 Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64>>::CalcHash<unsigned __int64>(unsigned __int64 const &);
+template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl::RegExp>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::RegExp> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::Convert<int, Scaleform::GFx::AS3::Value>(int &, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::Convert<long, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, long &, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::Convert<unsigned long, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, unsigned long &, Scaleform::GFx::AS3::Value const &);
@@ -595,6 +596,13 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList>:
 template Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value const *, unsigned long>::~Triple();
 template Scaleform::GFx::AS3::UnboxArgV0<unsigned long>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV0<double>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Domain>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::QName>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV0<bool>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Value const &>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::ASString const &>::~UnboxArgV1();

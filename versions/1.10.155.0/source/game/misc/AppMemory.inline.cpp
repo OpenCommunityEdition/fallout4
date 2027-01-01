@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMemoryRouter;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceentryqueue.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 

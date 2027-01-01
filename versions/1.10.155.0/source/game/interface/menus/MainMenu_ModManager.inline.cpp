@@ -13,8 +13,12 @@ namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsplatform/bsplatformenums.h"
 #include "bsplatform/bsusercontent.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bssystemdir.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/mainmenu_modmanager.local.h"
 

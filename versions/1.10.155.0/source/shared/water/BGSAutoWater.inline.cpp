@@ -2,7 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/water/bgsautowater.h"
 

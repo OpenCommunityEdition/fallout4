@@ -66,30 +66,6 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 }
 }   // namespace f4m_141c483f0
 
-// @f4 0x141c48470
-// BSGrabIKNote::LinkObject   bsgrabiknote.cpp:101
-namespace f4m_141c48480 {
-void BSAnimNote_LinkObject();
-
-void BSGrabIKNote_LinkObject(void)
-{
-    BSAnimNote_LinkObject();
-    return;
-}
-}   // namespace f4m_141c48480
-
-// @f4 0x141c48480
-// BSGrabIKNote::RegisterStreamables   bsgrabiknote.cpp:113
-namespace f4m_141c48490 {
-unsigned char BSAnimNote_RegisterStreamables();
-
-bool BSGrabIKNote_RegisterStreamables()
-{
-    unsigned char result = BSAnimNote_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c48490
-
 // @f4 0x141c484a0
 // BSGrabIKNote::SaveBinary   bsgrabiknote.cpp:127
 namespace f4m_141c484b0 {
@@ -358,19 +334,6 @@ BSGrabIKNote::BSGrabIKNote()
     this->m20 = 0;
 }
 }   // namespace f4m_141c48810
-
-// @f4 0x141c489a0
-// CreateNS_BSGrabIKNote::Create   bsgrabiknote.cpp:51
-namespace f4m_141c489b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSGrabIKNote_CreateObject();
-
-void CreateNS_BSGrabIKNote_Create(void)
-{
-    BSGrabIKNote_CreateObject();
-    return;
-}
-}   // namespace f4m_141c489b0
 
 // @f4 0x141c48b10
 // BSAnimNote::BSAnimNote   bsanimnote.h:67

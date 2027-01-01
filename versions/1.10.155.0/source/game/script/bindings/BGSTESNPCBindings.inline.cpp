@@ -3,6 +3,9 @@
 class __declspec(dllexport) TESNPC;
 class __declspec(dllexport) TESActorBaseData;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/tesforms/character/tesfaction.h"

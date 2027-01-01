@@ -72,81 +72,6 @@ void hknpCollisionQueryCollector_op_delete(Obj* self)
 }
 }   // namespace f4m_1400204e0
 
-// @f4 0x140021080
-// NiPointer<NiAVObject>::`vector deleting destructor'
-namespace f4m_140021080 {
-// src: PC_PDB_2019 0x140021080
-
-extern "C" char DAT_1438cc980[];        // cbuffer
-extern unsigned int DAT_1438cce00;      // uiinitFence
-
-struct NiAVObject
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-struct NiPointerArrayCookie
-{
-    int count;
-    uint32_t alignment;
-};
-
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* buf, unsigned int* fence);
-
-public:
-    void Deallocate(void* p, bool b);
-
-    static void FreeBlock(void* block)
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)DAT_1438cc980)->Deallocate(block, false);
-    }
-};
-
-static inline void Release(NiAVObject* o)
-{
-    if (o)
-    {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiAVObject*))vt[1])(o);
-        }
-    }
-}
-
-void* DestroyNiAVObjectPointers(NiPointer<NiAVObject>* self, unsigned int flags)
-{
-    if (flags & 2)
-    {
-        NiPointerArrayCookie* header = reinterpret_cast<NiPointerArrayCookie*>(self) - 1;
-        int count = header->count;
-        NiPointer<NiAVObject>* p = self + count;
-        while (--count >= 0)
-            Release((--p)->m_pObject);
-        if (flags & 1)
-            MemoryManager::FreeBlock(header);
-        return header;
-    }
-    Release(self->m_pObject);
-    if (flags & 1)
-        MemoryManager::FreeBlock(self);
-    return self;
-}
-}   // namespace f4m_140021080
-
 // @f4 0x140021b40
 // hkBaseObject::`scalar deleting destructor'
 namespace f4m_140021b40 {
@@ -165,26 +90,6 @@ Object* hkBaseObject_scalar_deleting_destructor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_140021b40
-
-// @f4 0x140021bd0
-// operator delete[]   newoverloads.inl:125
-namespace f4m_140021bd0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void op_delete_array(void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_140021bd0
 
 // @f4 0x140022d50
 // NiPoint3A::Dot   nipoint3.h:302
@@ -257,26 +162,6 @@ bool TESForm_GetDisabledOrDeleted(const TESForm* form)
     return (disabled & 1) || (deleted & 1);
 }
 }   // namespace f4m_140023470
-
-// @f4 0x1400234c0
-// TESForm::GetFormID   tesform.h:903
-namespace f4m_1400234c0 {
-// Object read by this accessor: the word of interest sits at 0x14.
-struct Source14
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-uint32_t TESForm_GetFormID(Source14* self)
-{
-    return self->unk14;
-}
-}   // namespace f4m_1400234c0
 
 // @f4 0x140023560
 // MovementParameters::GetMaxSpeed   movementparameters.h:90
@@ -520,39 +405,3 @@ hkMemoryAllocator& hkMemoryRouter::heap() {
     return *m_heap;
 }
 }   // namespace f4m_140027270
-
-// @f4 0x1429a0e00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a0e10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a0e10
-
-// @f4 0x1429a15b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a15c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a15c0
-
-// @f4 0x1429a15d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a15e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a15e0

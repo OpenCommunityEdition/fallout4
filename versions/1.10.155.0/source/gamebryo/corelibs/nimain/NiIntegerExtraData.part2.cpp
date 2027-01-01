@@ -260,30 +260,6 @@ void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& stream) throw()
 }
 }   // namespace f4m_141bb5570
 
-// @f4 0x141bb55b0
-// NiIntegerExtraData::LinkObject   niintegerextradata.cpp:47
-namespace f4m_141bb55c0 {
-void NiExtraData_LinkObject();
-
-void NiIntegerExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bb55c0
-
-// @f4 0x141bb55c0
-// NiIntegerExtraData::RegisterStreamables   niintegerextradata.cpp:52
-namespace f4m_141bb55d0 {
-void NiExtraData_RegisterStreamables();
-
-void NiIntegerExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bb55d0
-
 // @f4 0x141bb55d0
 // NiIntegerExtraData::SaveBinary   niintegerextradata.cpp:57
 namespace f4m_141bb55e0 {
@@ -308,41 +284,6 @@ uint64_t NiIntegerExtraData_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_141bb55e0
-
-// @f4 0x141bb5620
-// NiIntegerExtraData::IsEqual   niintegerextradata.cpp:63
-namespace f4m_141bb5630 {
-// Whether another object holds the same value (no object: no).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
-
-// src: RTTI (NiIntegerExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Integer Data).
-class NiIntegerExtraData : public NiExtraData
-{
-public:
-    bool NiIntegerExtraData_IsEqual(NiObject* object);
-
-    uint32_t integerData;   // 018
-};
-
-bool NiIntegerExtraData::NiIntegerExtraData_IsEqual(NiObject* object)
-{
-    if (!object)
-        return false;
-    if (integerData != static_cast<NiIntegerExtraData*>(object)->integerData)
-        return false;
-    return true;
-}
-}   // namespace f4m_141bb5630
 
 // @f4 0x141bb5640
 // NiIntegerExtraData::CreateObject   niintegerextradata.cpp:38

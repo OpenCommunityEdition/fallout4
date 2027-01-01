@@ -17,9 +17,14 @@ class __declspec(dllexport) IMovementQueryPathFollowing;
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/ipathfollowerstate.h"
+#include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementagentpathfollowerstandard.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/pathfollowerstateplayidle.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -36,12 +41,23 @@ template unsigned int Find<ICheckEndReachedFunctor const *, BSScrapArrayAllocato
 template IMovementQueryState * IMovementControllerRegisterInterface::GetInterface<IMovementQueryState>();
 template bool BSPathingStreamRead::Read<BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSPathingStreamRead::Read<NiPoint3A>(NiPoint3A &);
+template bool BSPathingStreamRead::ReadEnum<MovementAgentPathFollowerStandard::CANNED_TURN_STATE>(MovementAgentPathFollowerStandard::CANNED_TURN_STATE &);
+template bool BSPathingStreamRead::ReadEnum<MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE &);
 template bool BSPathingStreamWrite::Write<BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSPathingStreamWrite::Write<NiPoint3A>(NiPoint3A const &);
+template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE);
+template AutoRegisterCreator<MovementAgentPathFollowerStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSScrapArray<ICheckEndReachedFunctor const *>::BSScrapArray(unsigned int);
 template BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>::BSTDerivedCreator();
 template BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template AutoRegisterCreator<MovementAgentPathFollowerStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
+template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>::~AutoRegisterMovementAgentCreator();
 template BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::~BSTArray();
+template BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>::~BSTDerivedCreator();
 template BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::operator=(PathIdleData *);
 template bool BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::operator==(MovementMessage const *) const;
@@ -54,6 +70,8 @@ template PathIdleData * BSTSmartPointerIntrusiveRefCount<PathIdleData>::Acquire(
 template unsigned int BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::Add(ICheckEndReachedFunctor const *const &);
 template unsigned int BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::Clear(bool);
+template MovementAgent * BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>::Create() const;
+template void BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>::Destroy(MovementAgent const *) const;
 template void BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template IMovementFormIDManager & BSTSingletonExplicit<IMovementFormIDManager>::QInstance();

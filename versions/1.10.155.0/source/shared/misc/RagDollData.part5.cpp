@@ -1067,23 +1067,6 @@ int lambda_10e70517()
 }
 }   // namespace f4m_1401e4170
 
-// @f4 0x1401e41a0
-// <lambda_b724e61f80e60542127eb3d77372008a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401e41b0 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b724e61f_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401e41b0
-
 // @f4 0x1401e4220
 // <lambda_494d5d2835c01d516f9d0105f47137f6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1401e4230 {
@@ -1100,62 +1083,6 @@ bool lambda_494d5d28_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1401e4230
-
-// @f4 0x1401e42f0
-// <lambda_5ecd2605cfbf80b26c0ca4a07ab9dc6b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401e4300 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5ecd2605_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401e4300
-
-// @f4 0x1401e4340
-// <lambda_5ecd2605cfbf80b26c0ca4a07ab9dc6b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1401e4350 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5ecd2605(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401e4350
 
 // @f4 0x1401e43c0
 // <lambda_f74a081b5062a5ff32c0cd643aaaf95a>::operator()   bsqueuedresourcecollection.h:251
@@ -1183,120 +1110,6 @@ bool lambda_f74a081b(void** handle)
     return true;
 }
 }   // namespace f4m_1401e43f0
-
-// @f4 0x1401e44f0
-// IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::HasRagdollFunctor>   ianimationgraphmanagerholder.h:98
-namespace f4m_1401e4500 {
-struct RefCountedObject {
-    virtual void Destroy(uint32_t mode);
-    int32_t refCount;
-};
-
-struct ObjectSource {
-    virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual bool TakeObject(RefCountedObject** object);
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph(RefCountedObject* object, void* context);
-
-// Takes a reference to an object from the source, passes it on with the context, and releases the reference.
-void IAnimationGraphManagerHolder_ForEachAnimationGraph(ObjectSource* source, void* context)
-{
-    RefCountedObject* object = nullptr;
-    if (source->TakeObject(&object)) {
-        BSAnimationGraphManager_ForEachAnimationGraph(object, context);
-    }
-    if (object != nullptr) {
-        RefCountedObject* held = object;
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
-            held->Destroy(1);
-        }
-    }
-}
-}   // namespace f4m_1401e4500
-
-// @f4 0x1401e4620
-// IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::InitRagdollFunctor>   ianimationgraphmanagerholder.h:98
-namespace f4m_1401e4630 {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_2: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_2, then drops the reference (deleting the result at zero).
-// src: reasoned (the shape of a smart pointer local; name unknown)
-
-class Result_1401e4630 {
-public:
-    virtual ~Result_1401e4630();
-
-    volatile long refCount;  // 08
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph_2(Result_1401e4630* a_result, void* a_arg);
-
-class Object_1401e4630 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result_1401e4630** a_result);  // 20
-
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_2(void* a_arg);
-};
-
-void Object_1401e4630::IAnimationGraphManagerHolder_ForEachAnimationGraph_2(void* a_arg)
-{
-    Result_1401e4630* result = 0;
-    if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_2(result, a_arg);
-    }
-    Result_1401e4630* held = result;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
-        delete held;
-    }
-}
-}   // namespace f4m_1401e4630
-
-// @f4 0x1401e4750
-// IAnimationGraphManagerHolder::ForEachAnimationGraph<AnimationSystemUtils::SyncFromTargetFunctor>   ianimationgraphmanagerholder.h:98
-namespace f4m_1401e4760 {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_3: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_3, then drops the reference (deleting the result at zero).
-// src: reasoned (the shape of a smart pointer local; name unknown)
-
-class Result_1401e4760 {
-public:
-    virtual ~Result_1401e4760();
-
-    volatile long refCount;  // 08
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph_3(Result_1401e4760* a_result, void* a_arg);
-
-class Object_1401e4760 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result_1401e4760** a_result);  // 20
-
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_3(void* a_arg);
-};
-
-void Object_1401e4760::IAnimationGraphManagerHolder_ForEachAnimationGraph_3(void* a_arg)
-{
-    Result_1401e4760* result = 0;
-    if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_3(result, a_arg);
-    }
-    Result_1401e4760* held = result;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
-        delete held;
-    }
-}
-}   // namespace f4m_1401e4760
 
 // @f4 0x1401e47a0
 // BSVisit::TraverseScenegraphNPCollision<<lambda_10e7051753dd422ef460698c15e9bac6> >   bsnodevisitation.h:241
@@ -1404,18 +1217,6 @@ VisitResult BSVisit_TraverseScenegraphNPCollision(SceneObject* object, const Col
     return result;
 }
 }   // namespace f4m_1401e47b0
-
-// @f4 0x1429b37e0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429b37f0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429b37f0
 
 // @f4 0x1429b37f0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

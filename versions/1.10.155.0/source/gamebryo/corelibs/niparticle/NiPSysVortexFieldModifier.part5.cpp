@@ -87,42 +87,6 @@ extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
 }
 }   // namespace f4m_141c7bc00
 
-// @f4 0x141c7bc30
-// NiPSysVortexFieldModifier::LoadBinary   nipsysvortexfieldmodifier.cpp:241
-namespace f4m_141c7bc40 {
-// NiPSysVortexFieldModifier::LoadBinary (vtable slot 27): loads the base
-// field-modifier data, then the vortex direction.
-
-struct NiStream;
-
-struct NiPSysVortexFieldModifier
-{
-	char pad00[0x50];
-	NiPoint3 direction;  // +0x50
-};
-
-void NiPSysFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream);
-void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-
-void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream)
-{
-	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary(&self->direction, stream);
-}
-}   // namespace f4m_141c7bc40
-
-// @f4 0x141c7bc70
-// NiPSysVortexFieldModifier::LinkObject   nipsysvortexfieldmodifier.cpp:249
-namespace f4m_141c7bc80 {
-void NiPSysFieldModifier_LinkObject();
-
-void NiPSysVortexFieldModifier_LinkObject(void)
-{
-    NiPSysFieldModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c7bc80
-
 // @f4 0x141c7bc80
 // NiPSysVortexFieldModifier::RegisterStreamables   nipsysvortexfieldmodifier.cpp:254
 namespace f4m_141c7bc90 {
@@ -134,35 +98,6 @@ void NiPSysVortexFieldModifier_RegisterStreamables(void)
     return;
 }
 }   // namespace f4m_141c7bc90
-
-// @f4 0x141c7bc90
-// NiPSysVortexFieldModifier::SaveBinary   nipsysvortexfieldmodifier.cpp:259
-namespace f4m_141c7bca0 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x50.  src: reasoned name
-struct Owner {
-    char unknown000[0x50];
-    Member member;
-
-    void NiPSysVortexFieldModifier_SaveBinary(Arg* arg);
-};
-
-void NiPSysFieldModifier_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
-{
-    NiPSysFieldModifier_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&member, arg);
-}
-}   // namespace f4m_141c7bca0
 
 // @f4 0x141c7be00
 // NiPSysVortexFieldModifier::NiPSysVortexFieldModifier   nipsysvortexfieldmodifier.cpp:29
@@ -256,67 +191,6 @@ void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiC
     }
 }
 }   // namespace f4m_141c7c3b0
-
-// @f4 0x141c7c4b0
-// NiPSysVortexFieldModifier::NiPSysVortexFieldModifier   nipsysvortexfieldmodifier.cpp:35
-namespace f4m_141c7c4c0 {
-uint64_t NiPSysFieldModifier_ctor();
-
-extern unsigned char DAT_142e2cbe8[];
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-uint64_t NiPSysVortexFieldModifier_ctor_2(uint64_t arg1)
-{
-    NiPSysFieldModifier_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e2cbe8);
-    const float value3 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg1 + 0x50) = value3;
-    const float value5 = DAT_145c08da4;
-    *reinterpret_cast<float*>(arg1 + 0x54) = value5;
-    const float value7 = DAT_145c08da8;
-    *reinterpret_cast<float*>(arg1 + 0x58) = value7;
-    return arg1;
-}
-}   // namespace f4m_141c7c4c0
-
-// @f4 0x141c7cee0
-// CreateNS_NiPSysVortexFieldModifier::Create   nipsysvortexfieldmodifier.cpp:238
-namespace f4m_141c7cef0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysVortexFieldModifier_CreateObject();
-
-void CreateNS_NiPSysVortexFieldModifier_Create(void)
-{
-    NiPSysVortexFieldModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c7cef0
-
-// @f4 0x141c7cf00
-// NiPSysVortexFieldModifier::`scalar deleting destructor'
-namespace f4m_141c7cf10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysVortexFieldModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c7cf10
 
 // @f4 0x142af3e70
 // `dynamic initializer for 'NiPSysVortexFieldModifier::ms_RTTI''   nipsysvortexfieldmodifier.cpp:21

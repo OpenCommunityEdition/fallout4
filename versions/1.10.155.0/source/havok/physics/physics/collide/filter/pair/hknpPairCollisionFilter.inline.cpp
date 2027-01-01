@@ -1,0 +1,37 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpPairCollisionFilter.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpPairCollisionFilter;
+
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/collide/filter/pair/hknppaircollisionfilter.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+
+template hkEnum<hknpCollisionFilter::Type, unsigned char>::hkEnum();
+template hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::hkMap(int);
+template hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::hkMapBase(hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::InternalInitializer);
+template hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::hkMapBase();
+template hkRefPtr<hknpCollisionFilter const>::hkRefPtr(hknpCollisionFilter const *);
+template hkRefPtr<hknpCollisionFilter const>::hkRefPtr(hkFinishLoadedObjectFlag);
+template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator new(unsigned __int64);
+template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator new(unsigned __int64, void *);
+template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete(void *, void *);
+template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete(void *, unsigned __int64);
+template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator new[](unsigned __int64, void *);
+template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::operator delete[](void *, void *);
+template int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getCapacity() const;
+template hknpPairCollisionFilter::Key hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getKey(Dummy *) const;
+template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getMemStart() const;
+template int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getSize() const;
+template unsigned int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getValue(Dummy *) const;
+template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::hasKey(hknpPairCollisionFilter::Key) const;
+template unsigned int hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::insert(hknpPairCollisionFilter::Key, unsigned int);
+template unsigned int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::isPower2(unsigned int);
+template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::isValid(Dummy *) const;
+template void hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::reserve(int);
+template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::setValue(Dummy *, unsigned int);
+template hknpCollisionFilter const * hkRefPtr<hknpCollisionFilter const>::val() const;
+template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::wasReallocated() const;

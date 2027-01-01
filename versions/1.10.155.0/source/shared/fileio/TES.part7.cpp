@@ -470,48 +470,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1401088a0
 
-// @f4 0x140108ad0
-// NiPointer<TESObjectREFR>::`scalar deleting destructor'
-namespace f4m_140108ae0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-typedef void (*FUN_VTABLE_DTOR_140108ae0)(void*);
-
-struct RefCounted_140108ae0 {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct FUN_140108ae0_Struct {
-    RefCounted_140108ae0* ptr;
-};
-
-extern "C" FUN_140108ae0_Struct* NiPointer_scalar_deleting_destructor(FUN_140108ae0_Struct* self, int flags)
-{
-    RefCounted_140108ae0* obj = self->ptr;
-    if (obj != nullptr) {
-        RefCounted_140108ae0* base = reinterpret_cast<RefCounted_140108ae0*>(
-            reinterpret_cast<uint8_t*>(obj) + 0x20);
-        long prev = _InterlockedExchangeAdd(&base->refCount, -1);
-        if (((prev - 1) & 0x3ff) == 0) {
-            FUN_VTABLE_DTOR_140108ae0 dtor =
-                reinterpret_cast<FUN_VTABLE_DTOR_140108ae0>(base->vtable[1]);
-            dtor(base);
-        }
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140108ae0
-
 // @f4 0x140108bd0
 // AddCellGrassTask::`scalar deleting destructor'
 namespace f4m_140108be0 {

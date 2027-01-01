@@ -8,8 +8,6 @@
 "3": {
 "?GetPoint@NiBox@f4m_141bfb430@@QEBAXAEAVNiPoint3@2@MMM@Z": "?GetPoint@NiBox@@QEBAXAEAVNiPoint3@@MMM@Z",
 "?NiBox_SaveBinary@Box@f4m_141bfbb90@@QEAAXPEAUStream@2@@Z": "?SaveBinary@NiBox@@QEAAXAEAVNiStream@@@Z",
-"?NiBox_op_differs@f4m_141bfb570@@YA_NXZ": "??9NiBox@@QEBA_NAEBV0@@Z",
-"?NiBox_op_equals@f4m_141bfb570@@YAEXZ": "??8NiBox@@QEBA_NAEBV0@@Z",
 "?NiPoint3_SaveBinary@Point@f4m_141bfbb90@@QEAAXPEAUStream@2@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
 "NiBox_LoadBinary": "?LoadBinary@NiBox@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"

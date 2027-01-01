@@ -11,53 +11,6 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 
-// @f4 0x140c57070
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c57080 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c57080
-
-// @f4 0x140c570c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c570d0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c570d0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c570d0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c570d0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140c570d0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140c570d0** item)
-{
-    EntryManager140c570d0* manager = DAT_1458cd0a0;
-    Entry140c570d0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c570d0
-
 // @f4 0x140c57110
 // CloakEffect::CloakEffect   cloakeffect.cpp:44
 namespace f4m_140c57120 {
@@ -179,20 +132,6 @@ bool lambda_e91a370d_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140c57690
 
-// @f4 0x140c57700
-// <lambda_177cc764d782d9280dff788bd6ee241b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c57710 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_177cc764_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c57710
-
 // @f4 0x140c57780
 // <lambda_adf91ab5738386da839d4593378ff81d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c57790 {
@@ -234,67 +173,6 @@ bool lambda_ec34e0b9(void* apArg)
 }
 }   // namespace f4m_140c57840
 
-// @f4 0x140c57880
-// <lambda_77f1fb5440d4c8dcdb78aded153ffcb7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c57890 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c57890 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c57890 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c57890* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140c57890* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_77f1fb54_op_call(void* context, Entry140c57890** item)
-{
-    EntryManager140c57890* manager = DAT_1438ccfd0;
-    Entry140c57890* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c57890
-
-// @f4 0x140c578d0
-// <lambda_77f1fb5440d4c8dcdb78aded153ffcb7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c578e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_77f1fb54(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c578e0
-
 // @f4 0x140c57930
 // <lambda_27489beb0928a4b209b4ecf3c22a0910>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140c57940 {
@@ -322,168 +200,6 @@ bool lambda_27489beb_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c57940
-
-// @f4 0x140c57980
-// <lambda_27489beb0928a4b209b4ecf3c22a0910>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c57990 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_27489beb(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c57990
-
-// @f4 0x140c579e0
-// BSScrapArray<NiPointer<Actor> >::BSScrapArray<NiPointer<Actor> >   bsscraparray.inl:35
-namespace f4m_140c579f0 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<NiPointer<Actor>>: a BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>.
-class NiPointerActorScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    NiPointerActorScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
-    return this;
-}
-}   // namespace f4m_140c579f0
-
-// @f4 0x140c57a50
-// BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>::BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>   bstarray.inl:56
-namespace f4m_140c57a60 {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>
-class NiPointerActorScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    NiPointerActorScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(NiPointer<Actor>) */);
-    return this;
-}
-}   // namespace f4m_140c57a60
-
-// @f4 0x140c57b70
-// BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>::~BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140c57b80 {
-// src: PC_PDB_2019 0x140c57b80
-// BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::~BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>()
-// Original source file: Game/Magic/CloakEffect.cpp
-
-class BSReferredObject
-{
-public:
-	virtual ~BSReferredObject();
-	virtual void Destroy();
-
-	unsigned int uiReferenceCount;
-};
-
-class Actor
-{
-public:
-	virtual void Function0();
-
-	void* pPad[3];
-
-	BSReferredObject referred;
-};
-
-class BSTArrayScrapBase
-{
-public:
-	unsigned int uiSize;
-};
-
-class BSScrapArrayAllocator
-{
-public:
-	void* pPad0;
-	void* pData;
-	void* pPad1;
-
-	void Deallocate();
-};
-
-extern "C" void BSTArrayBase_dtor(void* pBase);
-
-class BSTArray : public BSScrapArrayAllocator, public BSTArrayScrapBase
-{
-public:
-	~BSTArray();
-};
-
-BSTArray::~BSTArray()
-{
-	if (pData) {
-		
-		if (uiSize) {
-			Actor** iter = (Actor**)pData;
-			for (size_t i = uiSize; i > 0; --i) {
-				Actor* pObj = *iter;
-				if (pObj) {
-					BSReferredObject* pRef = &pObj->referred;
-					if ((_InterlockedDecrement((long*)&pRef->uiReferenceCount) & 0x3ff) == 0) {
-						pRef->Destroy();
-					}
-				}
-				++iter;
-			}
-		}
-		Deallocate();
-		uiSize = 0;
-	}
-	BSTArrayBase_dtor(&uiSize);
-}
-}   // namespace f4m_140c57b80
 
 // @f4 0x140c57c20
 // CloakEffect::`scalar deleting destructor'
@@ -563,124 +279,6 @@ void* MagicTarget_IPostCreationModification_scalar_deleting_destructor(void* apA
 }
 }   // namespace f4m_140c57cf0
 
-// @f4 0x140c57d40
-// BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140c57d50 {
-struct RefCountedObject {
-    virtual void vslot_0();
-    virtual void vslot_1();
-    uint32_t refCount;
-};
-
-struct ContainedItem {
-    uint8_t field_000[0x20];
-    RefCountedObject ref;
-};
-
-struct ItemContainer {
-    uint8_t field_000[8];
-    ContainedItem** items;
-    uint8_t field_010[8];
-    uint32_t count;
-};
-
-void BSScrapArrayAllocator_Deallocate(ItemContainer* container);
-
-void BSTArray_Clear(ItemContainer* container, bool releaseContainer) {
-    if (container->items != nullptr) {
-        if (container->count != 0) {
-            ContainedItem** item = container->items;
-            for (uint64_t remaining = container->count; remaining != 0; --remaining, ++item) {
-                ContainedItem* contained = *item;
-                if (contained != nullptr) {
-                    RefCountedObject* ref = &contained->ref;
-                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->refCount), -1)) - 1;
-                    if ((remainingReferences & 0x3ff) == 0) {
-                        ref->vslot_1();
-                    }
-                }
-            }
-        }
-        if (releaseContainer) {
-            BSScrapArrayAllocator_Deallocate(container);
-        }
-        container->count = 0;
-    }
-}
-}   // namespace f4m_140c57d50
-
-// @f4 0x140c57dd0
-// BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140c57de0 {
-// src: PC_PDB_2019 0x140c57de0
-// void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-// (Game/Magic/CloakEffect.cpp): releases aiCount actor references starting at aiStartIndex.
-
-class Actor : public TESObjectREFR
-{
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (BSScrapArrayAllocator, reduced)
-class BSScrapArrayAllocator
-{
-public:
-    void* pAllocator;        // 00
-    void* pBuffer;           // 08
-    unsigned int uiBufferSize;   // 10
-};
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-    {
-        T* pItems = (T*)this->pBuffer + aiStartIndex;
-        for (unsigned int i = 0; i < aiCount; ++i)
-            pItems[i].~T();
-    }
-};
-
-template void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-}   // namespace f4m_140c57de0
-
-// @f4 0x140c57e30
-// BSTArray<NiPointer<Actor>,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_140c57e40 {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray140c57e40 {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray140c57e40::BSTArray_InitialReserve(uint32_t capacity)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
-}
-}   // namespace f4m_140c57e40
-
 // @f4 0x140c57e70
 // `anonymous namespace'::CloakEffectCallbackFunctor::ModifyActiveEffect   cloakeffect.cpp:80
 namespace f4m_140c57e80 {
@@ -703,65 +301,6 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* arg0, char* arg1)
 }
 }   // namespace f4m_140c57e80
 
-// @f4 0x142a948d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a948e0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a948e0
-
-// @f4 0x142a94900
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a94910 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a94910
-
-// @f4 0x142a94910
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a94920 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a94920
-
-// @f4 0x142a94920
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a94930 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a94930
-
 // @f4 0x142a94930
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a94940 {
@@ -774,18 +313,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a94940
-
-// @f4 0x142a94980
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a94990 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a94990
 
 // @f4 0x142a94990
 // `anonymous namespace'::`dynamic initializer for 'cloakRegistrar''   cloakeffect.cpp:36
@@ -813,42 +340,6 @@ float bhkConvert_init_fBS2HkScaleSC()
     return 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142a949d0
-
-// @f4 0x142a94a50
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a94a60 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a94a60
-
-// @f4 0x142a94a70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a94a80 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94a80
-
-// @f4 0x142a94a90
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a94aa0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a94aa0
 
 // @f4 0x142a94ab0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -881,62 +372,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a69fd8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a94af0
-
-// @f4 0x142bd4a00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd4a10 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd4a10
-
-// @f4 0x142bd4a60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd4a70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd4a70
-
-// @f4 0x142bd4a70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd4a80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd4a80
 
 // @f4 0x142bd4a80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

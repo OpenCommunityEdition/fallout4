@@ -94,16 +94,6 @@ void NiBoolKey_RegisterSupportedFunctions(int first, int second)
 }
 }   // namespace f4m_141c4d000
 
-// @f4 0x141c4d080
-// NiBoolKey::CreateFromStream   niboolkey.cpp:149
-namespace f4m_141c4d090 {
-// Returns a null pointer; nothing to look up yet.
-void *NiBoolKey_CreateFromStream()
-{
-    return 0;
-}
-}   // namespace f4m_141c4d090
-
 // @f4 0x141c4d090
 // NiBoolKey::LoadBinary   niboolkey.cpp:166
 namespace f4m_141c4d0a0 {
@@ -140,16 +130,6 @@ void NiBoolKey_LoadBinary(uint64_t arg1, uint64_t arg2)
     return;
 }
 }   // namespace f4m_141c4d0a0
-
-// @f4 0x141c4d110
-// NiBoolKey::SaveToStream   niboolkey.cpp:157
-namespace f4m_141c4d120 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiBoolKey_SaveToStream_2()
-{
-}
-}   // namespace f4m_141c4d120
 
 // @f4 0x141c4d120
 // NiBoolKey::SaveBinary   niboolkey.cpp:176
@@ -247,19 +227,6 @@ bool NiBoolKey_GenInterpDefault(float a_time, BoolKey* a_keys, uint32_t a_keyTyp
     return NiBoolKey_ms_bDefault;
 }
 }   // namespace f4m_141c4d3b0
-
-// @f4 0x141c4d410
-// NiBoolKeyautoloader::NiBoolKeyautoloader   niboolkey.cpp:23
-namespace f4m_141c4d420 {
-extern int NiBoolKeyautoloaderresult;
-int NiBoolKey_RegisterLoader(void*);
-
-void* NiBoolKeyautoloader_ctor(void* apArg1)
-{
-    NiBoolKeyautoloaderresult = NiBoolKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4d420
 
 // @f4 0x141c4d430
 // NiBoolKey::ComputeMaxCurvature   niboolkey.inl:72

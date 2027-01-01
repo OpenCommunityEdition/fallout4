@@ -13,9 +13,5 @@
 "?target_141dea390@f4m_141dea390@@YAPEAXPEAXI@Z": "??_GhkcdAdf@@QEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkcdAdf_dtor": "??1hkcdAdf@@QEAA@XZ"
-},
-"2": {
-"??1hkcdAdf@f4m_141dea2b0@@QEAA@XZ": "??1hkcdAdf@@QEAA@XZ",
-"?hkContainerHeapAllocator_s_alloc@f4m_141dea2b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

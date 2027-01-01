@@ -55,16 +55,6 @@ NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 }
 }   // namespace f4m_141bf3500
 
-// @f4 0x141bf3560
-// NiBoundingVolume::LoadBinary   niboundingvolume.cpp:158
-namespace f4m_141bf3570 {
-class NiBoundingVolume;
-
-void NiBoundingVolume_LoadBinary(NiBoundingVolume*)
-{
-}
-}   // namespace f4m_141bf3570
-
 // @f4 0x141bf3570
 // NiBoundingVolume::SaveBinary   niboundingvolume.cpp:163
 namespace f4m_141bf3580 {

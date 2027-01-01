@@ -109,24 +109,6 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* strea
 }
 }   // namespace f4m_141c75390
 
-// @f4 0x141c75410
-// NiPSysPlanarCollider::LinkObject   nipsysplanarcollider.cpp:292
-namespace f4m_141c75420 {
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
-}   // namespace f4m_141c75420
-
-// @f4 0x141c75450
-// NiPSysPlanarCollider::RegisterStreamables   nipsysplanarcollider.cpp:299
-namespace f4m_141c75460 {
-void NiPSysCollider_RegisterStreamables();
-
-void NiPSysPlanarCollider_RegisterStreamables(void)
-{
-    NiPSysCollider_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c75460
-
 // @f4 0x141c75460
 // NiPSysPlanarCollider::SaveBinary   nipsysplanarcollider.cpp:304
 namespace f4m_141c75470 {
@@ -359,19 +341,6 @@ void NiPSysPlanarCollider_ProcessClone(Owner_141c76a30* self, NiCloningProcess* 
     }
 }
 }   // namespace f4m_141c76a30
-
-// @f4 0x141c76b30
-// CreateNS_NiPSysPlanarCollider::Create   nipsysplanarcollider.cpp:278
-namespace f4m_141c76b40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysPlanarCollider_CreateObject();
-
-void CreateNS_NiPSysPlanarCollider_Create(void)
-{
-    NiPSysPlanarCollider_CreateObject();
-    return;
-}
-}   // namespace f4m_141c76b40
 
 // @f4 0x141c76c50
 // NiPSysPlanarCollider::`scalar deleting destructor'

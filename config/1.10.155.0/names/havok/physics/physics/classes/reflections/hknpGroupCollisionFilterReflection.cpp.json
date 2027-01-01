@@ -47,9 +47,5 @@
 "?init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo@f4m_142b10db0@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo''",
 "?init_hknpGroupCollisionFilterClass@f4m_142b10e10@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterClass''",
 "?init_hknpGroupCollisionFilterTypeInfo@f4m_142b10e70@@YAXXZ": "`dynamic initializer for 'hknpGroupCollisionFilterTypeInfo''"
-},
-"3": {
-"??2hknpGroupCollisionFilter@f4m_141e06390@@SAPEAX_KPEAX@Z": "??2?$hknpGroupCollisionFilterBase@U?$Config@$04$04$04$0BA@@hknpGroupCollisionFilterTypes@@@@SAPEAX_KPEAX@Z",
-"?hknpGroupCollisionFilter_op_new@f4m_141e063a0@@YAPEAX_JPEAX@Z": "??2hknpGroupCollisionFilter@@SAPEAX_KPEAX@Z"
 }
 }

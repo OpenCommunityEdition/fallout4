@@ -2,26 +2,6 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x14115cc30
-// CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float (__cdecl*)(TESObjectREFR const *,TESObjectREFR const *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>,fl   combatbehaviorexpression.h:37
-namespace f4m_14115cc40 {
-typedef float (*Callback2R)(uint64_t, uint64_t);
-extern uint64_t CombatBehaviorTree_CombatBehaviorAttacker_op_convert(uint64_t);
-extern uint64_t CombatBehaviorTree_CombatBehaviorTarget_op_convert(uint64_t);
-
-unsigned int CombatBehaviorBinaryExpression_op_lessunsigned(uint64_t *argument1)
-{
-  uint64_t value1;
-  uint64_t value2;
-  float value3;
-
-  value1 = CombatBehaviorTree_CombatBehaviorTarget_op_convert((uint64_t)((int64_t)argument1 + 9));
-  value2 = CombatBehaviorTree_CombatBehaviorAttacker_op_convert((uint64_t)(argument1 + 1));
-  value3 = ((Callback2R)(*argument1))((uint64_t)(value2), (uint64_t)(value1));
-  return value3 < *(float *)(argument1 + 2);
-}
-}   // namespace f4m_14115cc40
-
 // @f4 0x14115cc70
 // CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot>,CombatBehaviorExpression<CombatBehaviorBinaryExpressi   combatbehaviorexpression.h:37
 namespace f4m_14115cc80 {
@@ -233,26 +213,6 @@ unsigned int LowCombatExpression_14115cd20::CombatBehaviorExpression_op_lessunsi
     return Evaluate();
 }
 }   // namespace f4m_14115cd20
-
-// @f4 0x14115d5d0
-// OpLessThan::Apply<unsigned int,CombatBehaviorFunc2<float (__cdecl*)(TESObjectREFR const *,TESObjectREFR const *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>,fl   combatbehaviorexpression.h:24
-namespace f4m_14115d5e0 {
-extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_op_convert(void* self);
-extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_op_convert(void* self);
-
-struct Cls_14115d5e0 {
-    void* vtable;
-    uint8_t unk08[8];
-};
-
-extern "C" bool OpLessThan_Apply(Cls_14115d5e0* self, float* value)
-{
-    void* a = CombatBehaviorTree_CombatBehaviorTarget_op_convert(reinterpret_cast<uint8_t*>(self) + 9);
-    void* b = CombatBehaviorTree_CombatBehaviorAttacker_op_convert(&self->unk08[0]);
-    float result = reinterpret_cast<float (*)(void*, void*)>(self->vtable)(b, a);
-    return result < *value;
-}
-}   // namespace f4m_14115d5e0
 
 // @f4 0x14115d620
 // OpAnd::Apply<unsigned int,CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot>,CombatBehaviorExpression<CombatBehaviorBinaryExpression<Co   combatbehaviorexpression.h:26

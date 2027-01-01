@@ -84,24 +84,3 @@ void hkbCombineTransformsModifier_setInternalState(hkbCombineTransformsModifier 
     object->m_rotationOut = *(__m128 *)((const uint8_t *)&internalStateIn + 0x20);
 }
 }   // namespace f4m_141fca130
-
-// @f4 0x141fca140
-// hkbCombineTransformsModifierInternalState::hkbCombineTransformsModifierInternalState   hkbcombinetransformsmodifierinternalstate.h:26
-namespace f4m_141fca150 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e4ba18[];
-
-Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e4ba18;
-    return apArg1;
-}
-}   // namespace f4m_141fca150

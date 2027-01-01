@@ -5,6 +5,8 @@ class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSShaderPropertyLightData;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshaderproperty.h"

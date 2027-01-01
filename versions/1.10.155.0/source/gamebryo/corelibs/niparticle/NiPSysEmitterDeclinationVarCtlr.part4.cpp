@@ -53,96 +53,6 @@ NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVa
 }
 }   // namespace f4m_141c70640
 
-// @f4 0x141c70710
-// NiPSysEmitterDeclinationVarCtlr::LoadBinary   nipsysemitterdeclinationvarctlr.cpp:76
-namespace f4m_141c70720 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysEmitterDeclinationVarCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c70720
-
-// @f4 0x141c70720
-// NiPSysEmitterDeclinationVarCtlr::LinkObject   nipsysemitterdeclinationvarctlr.cpp:81
-namespace f4m_141c70730 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysEmitterDeclinationVarCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c70730
-
-// @f4 0x141c70730
-// NiPSysEmitterDeclinationVarCtlr::RegisterStreamables   nipsysemitterdeclinationvarctlr.cpp:86
-namespace f4m_141c70740 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysEmitterDeclinationVarCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c70740
-
-// @f4 0x141c70740
-// NiPSysEmitterDeclinationVarCtlr::SaveBinary   nipsysemitterdeclinationvarctlr.cpp:91
-namespace f4m_141c70750 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysEmitterDeclinationVarCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c70750
-
-// @f4 0x141c70750
-// NiPSysEmitterDeclinationVarCtlr::IsEqual   nipsysemitterdeclinationvarctlr.cpp:96
-namespace f4m_141c70760 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c70760
-
-// @f4 0x141c70810
-// NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr   nipsysemitterdeclinationvarctlr.cpp:25
-namespace f4m_141c70820 {
-struct DispatchObject141c70820 { const void* dispatch; };
-extern const char DAT_142e29868[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c70820* self);
-
-DispatchObject141c70820* NiPSysEmitterDeclinationVarCtlr_ctor(DispatchObject141c70820* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e29868;
-    return self;
-}
-}   // namespace f4m_141c70820
-
-// @f4 0x141c70840
-// NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr   nipsysemitterdeclinationvarctlr.cpp:29
-namespace f4m_141c70850 {
-struct DispatchObject141c70850 { const void* dispatch; };
-extern const char DAT_142e29868[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c70850* self);
-
-DispatchObject141c70850* NiPSysEmitterDeclinationVarCtlr_ctor_2(DispatchObject141c70850* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e29868;
-    return self;
-}
-}   // namespace f4m_141c70850
-
 // @f4 0x141c70870
 // NiPSysEmitterDeclinationVarCtlr::InterpTargetIsCorrectType   nipsysemitterdeclinationvarctlr.cpp:34
 namespace f4m_141c70880 {
@@ -263,42 +173,6 @@ void Object_141c70930::NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float
     inner->value = a_value;
 }
 }   // namespace f4m_141c70930
-
-// @f4 0x141c70930
-// CreateNS_NiPSysEmitterDeclinationVarCtlr::Create   nipsysemitterdeclinationvarctlr.cpp:73
-namespace f4m_141c70940 {
-void NiPSysEmitterDeclinationVarCtlr_CreateObject();
-
-void CreateNS_NiPSysEmitterDeclinationVarCtlr_Create(void)
-{
-    NiPSysEmitterDeclinationVarCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c70940
-
-// @f4 0x141c70950
-// NiPSysEmitterDeclinationVarCtlr::`scalar deleting destructor'
-namespace f4m_141c70960 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysEmitterDeclinationVarCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c70960
 
 // @f4 0x142af3310
 // `dynamic initializer for 'NiPSysEmitterDeclinationVarCtlr::ms_RTTI''   nipsysemitterdeclinationvarctlr.cpp:20

@@ -13,7 +13,9 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bsscript/bsscripterrorlogger.h"
@@ -57,6 +59,7 @@ template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsig
 template BSTScrapHashMap<BSFixedString, unsigned int>::~BSTScrapHashMap();
 template BSTSmartPointer<BSScript::Internal::CodeTasklet, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSScript::MemoryPage, ::BSTSmartPointerAutoPtr>::~BSTSmartPointer();
+template BSTThreadScrapFunction<bool (BSFixedString const &, BSScript::TypeInfo &)>::~BSTThreadScrapFunction();
 template BSTTuple<BSFixedString, BSScript::TypeInfo>::~BSTTuple();
 template std::_Func_base<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_class<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();

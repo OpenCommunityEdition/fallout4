@@ -5,73 +5,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x141c56a90
-// NiTextKey::NiTextKey   nitextkey.cpp:24
-namespace f4m_141c56aa0 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	float f0;
-	char pad04[0x4];
-	Member8_Object k8;
-};
-
-void BSFixedString_ctor(void*);
-void BSFixedString_op_assign(void*, unsigned __int64);
-
-Object* NiTextKey_ctor(Object* apThis, float afArg1, unsigned __int64 auiArg2)
-{
-	BSFixedString_ctor(&apThis->k8);
-	apThis->f0 = afArg1;
-	BSFixedString_op_assign(&apThis->k8, auiArg2);
-	return apThis;
-}
-}   // namespace f4m_141c56aa0
-
-// @f4 0x141c56af0
-// NiTextKey::~NiTextKey   nitextkey.cpp:30
-namespace f4m_141c56b00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSFixedString_dtor(void*);
-
-void NiTextKey_dtor(Object* apArg1)
-{
-    BSFixedString_dtor(&apArg1->m8);
-}
-}   // namespace f4m_141c56b00
-
-// @f4 0x141c56b00
-// NiTextKey::SetText   nitextkey.cpp:34
-namespace f4m_141c56b10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSFixedString_op_assign(void*);
-
-void NiTextKey_SetText(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m8);
-}
-}   // namespace f4m_141c56b10
-
 // @f4 0x141c56b10
 // NiTextKey::Copy   nitextkey.cpp:39
 namespace f4m_141c56b20 {
@@ -200,31 +133,3 @@ void NiTextKey_SaveBinary(Result* result, Source* source)
     NiStream_SaveFixedString(source, &result->unknown008);
 }
 }   // namespace f4m_141c56c00
-
-// @f4 0x141c56c50
-// NiTextKey::RegisterStreamables   nitextkey.cpp:63
-namespace f4m_141c56c60 {
-class Object
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038(uint8_t* value);
-};
-
-struct Source
-{
-    uint8_t unknown000[0x8];
-    uint8_t unknown008;
-};
-
-void NiTextKey_RegisterStreamables(Source* source, Object* object)
-{
-    object->unknown038(&source->unknown008);
-}
-}   // namespace f4m_141c56c60

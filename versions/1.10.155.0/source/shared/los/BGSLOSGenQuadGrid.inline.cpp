@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif

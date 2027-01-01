@@ -4,61 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1401420e0
-// BGSMenuDisplayObject::BGSMenuDisplayObject   bgsmenudisplayobject.cpp:29
-namespace f4m_1401420f0 {
-extern void* DAT_142c582e8[];
-
-void** BGSMenuDisplayObject_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142c582e8;
-	return apThis;
-}
-}   // namespace f4m_1401420f0
-
-// @f4 0x140142100
-// BGSMenuDisplayObject::~BGSMenuDisplayObject   bgsmenudisplayobject.cpp:37
-namespace f4m_140142110 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140142110
-
-// @f4 0x140142120
-// BGSMenuDisplayObject::InitializeDataComponent   bgsmenudisplayobject.cpp:45
-namespace f4m_140142130 {
-struct Self140142130 {
-    long long unk00;
-    long long field08;
-};
-
-// src: reasoned — clear a qword field at offset 8
-void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
-{
-    self->field08 = 0;
-}
-}   // namespace f4m_140142130
-
-// @f4 0x140142130
-// BGSMenuDisplayObject::ClearDataComponent   bgsmenudisplayobject.cpp:53
-namespace f4m_140142140 {
-// Does nothing (an empty override or callback).
-void BGSMenuDisplayObject_ClearDataComponent()
-{
-}
-}   // namespace f4m_140142140
-
 // @f4 0x140142140
 // BGSMenuDisplayObject::CopyComponent   bgsmenudisplayobject.cpp:103
 namespace f4m_140142150 {

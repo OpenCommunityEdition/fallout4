@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSCraftingUseSound;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgscraftingusesound.h"
 #include "shared/formcomponents/tesform.h"

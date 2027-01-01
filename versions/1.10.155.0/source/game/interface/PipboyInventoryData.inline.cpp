@@ -14,8 +14,15 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "bscore/bstlist.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/ai/actorequipmanager.h"
+#include "game/interface/menus/favoritesmenu.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboyinventorydata.h"
 #include "game/interface/pipboyobject.h"
@@ -23,15 +30,24 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "game/interface/pipboyvalue.h"
 #include "sdk/jsoncpp/include/json/json.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/formcomponents/tesenchantableform.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/magic/magicitem.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -50,7 +66,9 @@ template unsigned int BSCRC32::CRC<ENUM_FORM_ID>(ENUM_FORM_ID const &, unsigned 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, int const &, BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSComponent const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::ConstructItems<PipboyInventoryData::StackEntry *const &>(unsigned int, unsigned int, PipboyInventoryData::StackEntry *const &);
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &>(unsigned int, unsigned int, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &);
 template void BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ActorEquipManagerEvent::Event> *const &>(unsigned int, unsigned int, BSTEventSink<ActorEquipManagerEvent::Event> *const &);
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
 template void BSTArray<PipboyObject *, BSTArrayHeapAllocator>::ConstructItems<PipboyObject *const &>(unsigned int, unsigned int, PipboyObject *const &);
 template PipboyPrimitiveValue<unsigned int> & PipboyArray::CreateElement<unsigned int>(unsigned int);
 template PipboyObject & PipboyArray::CreateElement<PipboyObject>();
@@ -61,8 +79,12 @@ template PipboyPrimitiveValue<unsigned int> & PipboyObject::CreateMember<unsigne
 template PipboyPrimitiveValue<float> & PipboyObject::CreateMember<float>(BSFixedString const &, float const &);
 template PipboyPrimitiveValue<BSFixedStringCS> & PipboyObject::CreateMember<BSFixedStringCS>(BSFixedString const &, BSFixedStringCS const &);
 template PipboyPrimitiveValue<bool> & PipboyObject::CreateMember<bool>(BSFixedString const &, bool const &);
+template unsigned int Find<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>, BSTArrayHeapAllocator, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>(BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *> const &);
+template unsigned int Find<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>(BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &);
 template unsigned int Find<BSTEventSink<ActorEquipManagerEvent::Event> *, ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTEventSink<ActorEquipManagerEvent::Event> *>, BSTArrayHeapAllocator, BSTEventSink<ActorEquipManagerEvent::Event> *>(BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTEventSink<ActorEquipManagerEvent::Event> *> const &);
 template unsigned int Find<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<ActorEquipManagerEvent::Event> *>(BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &);
+template unsigned int Find<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *> const &);
+template unsigned int Find<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyInventoryData::ItemEntry *>(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, int const &, PipboyInventoryData::ItemEntry *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyObject *>(BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSComponent const *const &, PipboyObject *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::GetAt<BGSInventoryItem::Stack const *>(BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy> const *, unsigned int, BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *&) const;
@@ -72,8 +94,12 @@ template PipboyPrimitiveValue<int> * PipboyObject::GetMember<PipboyPrimitiveValu
 template PipboyPrimitiveValue<unsigned int> * PipboyObject::GetMember<PipboyPrimitiveValue<unsigned int>>(BSFixedString const &);
 template PipboyPrimitiveValue<BSFixedStringCS> * PipboyObject::GetMember<PipboyPrimitiveValue<BSFixedStringCS>>(BSFixedString const &);
 template PipboyPrimitiveValue<bool> * PipboyObject::GetMember<PipboyPrimitiveValue<bool>>(BSFixedString const &);
+template bool IsInArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>, BSTArrayHeapAllocator, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>(BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &, ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *> const &);
+template bool IsInArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>(BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &);
 template bool IsInArray<BSTEventSink<ActorEquipManagerEvent::Event> *, ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTEventSink<ActorEquipManagerEvent::Event> *>, BSTArrayHeapAllocator, BSTEventSink<ActorEquipManagerEvent::Event> *>(BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &, ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTEventSink<ActorEquipManagerEvent::Event> *> const &);
 template bool IsInArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<ActorEquipManagerEvent::Event> *>(BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &);
+template bool IsInArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &, ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *> const &);
+template bool IsInArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>(BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &)>(void (&)(BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &), bool);
 template TESObjectWEAP * BGSDefaultObject::QFormT<TESObjectWEAP>() const;
 template unsigned __int64 BSBinarySerializer::Serialize<int>(int const &);
@@ -181,19 +207,27 @@ template bool BSTListConstIterator<PipboyInventoryData::StackEntry *>::operator!
 template bool BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template PipboyInventoryData::StackEntry *& BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const & BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<ActorEquipManagerEvent::Event> *const & BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const & BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template PipboyObject *& BSTArray<PipboyObject *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template PipboyObject *const & BSTArray<PipboyObject *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template bool ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::operator()(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &, BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTEventSink<ActorEquipManagerEvent::Event> *>::operator()(BSTEventSink<ActorEquipManagerEvent::Event> *const &, BSTEventSink<ActorEquipManagerEvent::Event> *const &) const;
+template bool ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *>::operator()(BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &, BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(int const &, PipboyInventoryData::ItemEntry *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BGSComponent const *const &, PipboyObject *const &) const;
 template unsigned int BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::Add(PipboyInventoryData::StackEntry *const &);
+template unsigned int BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ActorEquipManagerEvent::Event> *const &);
+template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *const &);
 template void BSTList<PipboyInventoryData::StackEntry *, ::BSTListHeapAllocator>::AddBack(BSTListNode<PipboyInventoryData::StackEntry *> *);
 template bool BSTSetBase<BSTSetTraits<BGSInventoryItem::Stack const *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElement(BGSInventoryItem::Stack const *const &);
 template bool BSTSetBase<BSTSetTraits<ENUM_FORM_ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::AddElementUnique(ENUM_FORM_ID const &);
 template unsigned int BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTListNode<PipboyInventoryData::StackEntry *> * BSTListHeapAllocator<PipboyInventoryData::StackEntry *>::Allocate();
 template BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -226,7 +260,9 @@ template void BSTList<PipboyInventoryData::StackEntry *, ::BSTListHeapAllocator>
 template void BSTListNode<PipboyInventoryData::StackEntry *>::DestroyT();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy> *);
 template void BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable<int, PipboyInventoryData::ItemEntry *>>>::End();
 template BSTListIterator<PipboyInventoryData::StackEntry *> BSTList<PipboyInventoryData::StackEntry *, ::BSTListHeapAllocator>::End();
 template BSTListConstIterator<PipboyInventoryData::StackEntry *> BSTList<PipboyInventoryData::StackEntry *, ::BSTListHeapAllocator>::End() const;
@@ -270,7 +306,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stac
 template void BSTScatterTableKernel<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::InitializeTable(BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> *);
 template bool BSTArray<PipboyObject *, BSTArrayHeapAllocator>::Insert(unsigned int, PipboyObject *const &);
 template bool BSTArray<PipboyObject *, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<PipboyObject *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpFunctor(BGSInventoryItem::Stack const *const &, BGSInventoryItem::Stack const *const &);
 template void PipboyPrimitiveValue<int>::OnValueChanged();
@@ -281,6 +319,7 @@ template void PipboyPrimitiveValue<bool>::OnValueChanged();
 template bool BSTHashMapBase<BSTHashMapTraits<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable<int, PipboyInventoryData::ItemEntry *>>>::QContainsKey(int const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(int const &) const;
+template bool BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::QInitialized();
 template BGSInventoryItem::Stack const *const & BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>::QKey() const;
 template BGSInventoryItem::Stack const *const & BSTSetKeyValuePolicy<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *>::QKey() const;
 template unsigned int BSTSetBase<BSTSetTraits<ENUM_FORM_ID, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::QSize() const;
@@ -291,8 +330,12 @@ template BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem:
 template BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::QTerminatorAddr();
 template BGSInventoryItem::Stack const *const & BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>::QValue() const;
 template BGSInventoryItem::Stack const *const & BSTSetKeyValuePolicy<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *>::QValue() const;
+template void BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::RegisterSink(BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *);
+template void BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::RegisterSink(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *);
 template void BSTEventSource<ActorEquipManagerEvent::Event>::RegisterSink(BSTEventSink<ActorEquipManagerEvent::Event> *);
 template void BSTEventSource<InventoryInterface::FavoriteChangedEvent>::RegisterSink(BSTEventSink<InventoryInterface::FavoriteChangedEvent> *);
+template void BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>::RegisterSink(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *);
+template void BSTEventSource<PerkValueEvents::PerkValueChangedEvent>::RegisterSink(BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *);
 template void BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>>, 8>>::Rehash();
@@ -303,7 +346,9 @@ template bool BSTHashMapBase<BSTHashMapTraits<BGSComponent const *, PipboyObject
 template bool BSTScatterTableKernel<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, int const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSComponent const *const &);
 template BSTArrayIterator<PipboyObject *> BSTArray<PipboyObject *, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<PipboyObject *>);
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(int const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSComponent const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(BGSComponent const *const &);
 template void PipboyPrimitiveValue<BSFixedStringCS>::SerialiseString(BSBinarySerializer &) const;
@@ -343,8 +388,12 @@ template void BSTScatterTableEntry<BGSComponent const *, PipboyObject *, ::BSTSc
 template void BSTScatterTableEntry<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *, ::BSTSetKeyValuePolicy>::SetValue(BGSInventoryItem::Stack const *const &);
 template void BSTSetKeyValuePolicy<BGSInventoryItem::Stack const *, BGSInventoryItem::Stack const *>::SetValue(BGSInventoryItem::Stack const *const &);
 template void BSTArray<PipboyObject *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::UnregisterSink(BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *);
+template void BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::UnregisterSink(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *);
 template void BSTEventSource<ActorEquipManagerEvent::Event>::UnregisterSink(BSTEventSink<ActorEquipManagerEvent::Event> *);
 template void BSTEventSource<InventoryInterface::FavoriteChangedEvent>::UnregisterSink(BSTEventSink<InventoryInterface::FavoriteChangedEvent> *);
+template void BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>::UnregisterSink(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> *);
+template void BSTEventSource<PerkValueEvents::PerkValueChangedEvent>::UnregisterSink(BSTEventSink<PerkValueEvents::PerkValueChangedEvent> *);
 template BSTArrayIterator<PipboyInventoryData::StackEntry *> BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<PipboyObject *> BSTArray<PipboyObject *, BSTArrayHeapAllocator>::begin();
 template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable<int, PipboyInventoryData::ItemEntry *>>>::begin();

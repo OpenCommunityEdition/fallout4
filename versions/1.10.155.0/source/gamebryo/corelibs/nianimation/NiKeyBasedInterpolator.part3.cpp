@@ -13,92 +13,6 @@ void NiKeyBasedInterpolator_CopyMembers(void)
 }
 }   // namespace f4m_141c2c970
 
-// @f4 0x141c2c970
-// NiKeyBasedInterpolator::LoadBinary   nikeybasedinterpolator.cpp:109
-namespace f4m_141c2c980 {
-void NiInterpolator_LoadBinary();
-
-void NiKeyBasedInterpolator_LoadBinary(void)
-{
-    NiInterpolator_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c2c980
-
-// @f4 0x141c2c980
-// NiKeyBasedInterpolator::LinkObject   nikeybasedinterpolator.cpp:114
-namespace f4m_141c2c990 {
-// src: PC_PDB_2019 0x141c2c990
-class NiStream;
-
-// src: PC_PDB_2019 0x141c2bce0
-class NiInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream);
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream) override;
-};
-
-// src: PC_PDB_2019 0x141c2c990
-void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
-{
-    NiInterpolator::LinkObject(kStream);
-}
-}   // namespace f4m_141c2c990
-
-// @f4 0x141c2c990
-// NiKeyBasedInterpolator::RegisterStreamables   nikeybasedinterpolator.cpp:119
-namespace f4m_141c2c9a0 {
-void NiInterpolator_RegisterStreamables();
-
-void NiKeyBasedInterpolator_RegisterStreamables(void)
-{
-    NiInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c2c9a0
-
-// @f4 0x141c2c9a0
-// NiKeyBasedInterpolator::SaveBinary   nikeybasedinterpolator.cpp:124
-namespace f4m_141c2c9b0 {
-void NiInterpolator_SaveBinary();
-
-void NiKeyBasedInterpolator_SaveBinary(void)
-{
-    NiInterpolator_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c2c9b0
-
-// @f4 0x141c2c9b0
-// NiKeyBasedInterpolator::IsEqual   nikeybasedinterpolator.cpp:129
-namespace f4m_141c2c9c0 {
-void NiInterpolator_IsEqual();
-
-void NiKeyBasedInterpolator_IsEqual(void)
-{
-    NiInterpolator_IsEqual();
-    return;
-}
-}   // namespace f4m_141c2c9c0
-
-// @f4 0x141c2c9c0
-// NiKeyBasedInterpolator::~NiKeyBasedInterpolator   nikeybasedinterpolator.cpp:30
-namespace f4m_141c2c9d0 {
-struct Obj {
-    void* m_value;
-};
-
-extern "C" char DAT_142e1f558;
-extern "C" void NiInterpolator_dtor(Obj*);
-void NiKeyBasedInterpolator_dtor(Obj* self) { self->m_value = &DAT_142e1f558; NiInterpolator_dtor(self); }
-}   // namespace f4m_141c2c9d0
-
 // @f4 0x141c2c9e0
 // NiKeyBasedInterpolator::GetAllocatedSize   nikeybasedinterpolator.cpp:35
 namespace f4m_141c2c9f0 {
@@ -387,50 +301,6 @@ int Obj_141c2cb00::NiKeyBasedInterpolator_FillDerivedValues(uint16_t k)
 }
 }   // namespace f4m_141c2cb00
 
-// @f4 0x141c2cbb0
-// NiKeyBasedInterpolator::GetAnim   nikeybasedinterpolator.cpp:67
-namespace f4m_141c2cbc0 {
-struct Iface_141c2cbc0 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
-    virtual uint32_t Get1e8(uint16_t id);
-    virtual uint32_t Get1f0(uint16_t id);
-    virtual void v63a();
-    virtual uint32_t Get200(uint16_t id);
-    virtual uint8_t Get208(uint16_t id);
-};
-
-uint32_t NiKeyBasedInterpolator_GetAnim(Iface_141c2cbc0* self, uint32_t* a, uint32_t* b, uint8_t* c, uint16_t id)
-{
-    *a = self->Get1e8(id);
-    *b = self->Get1f0(id);
-    *c = self->Get208(id);
-    return self->Get200(id);
-}
-}   // namespace f4m_141c2cbc0
-
-// @f4 0x141c2cc40
-// NiKeyBasedInterpolator::NiKeyBasedInterpolator   nikeybasedinterpolator.cpp:26
-namespace f4m_141c2cc50 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e1f558[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiKeyBasedInterpolator_ctor();
-};
-// Base class constructor.
-void NiInterpolator_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiKeyBasedInterpolator_ctor()
-{
-    NiInterpolator_ctor(this);
-    vftable = DAT_142e1f558;
-    return this;
-}
-}   // namespace f4m_141c2cc50
-
 // @f4 0x141c2cc70
 // NiKeyBasedInterpolator::GetChannelTimeRange   nikeybasedinterpolator.cpp:150
 namespace f4m_141c2cc80 {
@@ -542,43 +412,6 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
     }
 }
 }   // namespace f4m_141c2cc80
-
-// @f4 0x141c2cee0
-// NiKeyBasedInterpolator::`scalar deleting destructor'
-namespace f4m_141c2cef0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-inline void FreeAllocation(void* allocation)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, allocation, false);
-}
-
-extern const void* DAT_142e1f558[];
-
-struct NiKeyBasedInterpolator
-{
-    const void* dispatch;
-    NiKeyBasedInterpolator* NiKeyBasedInterpolator_scalar_deleting_destructor(uint32_t flags);
-};
-
-void NiInterpolator_dtor(NiKeyBasedInterpolator* interpolator);
-
-NiKeyBasedInterpolator* NiKeyBasedInterpolator::NiKeyBasedInterpolator_scalar_deleting_destructor(uint32_t flags)
-{
-    dispatch = DAT_142e1f558;
-    NiInterpolator_dtor(this);
-    if (flags & 1)
-        FreeAllocation(this);
-    return this;
-}
-}   // namespace f4m_141c2cef0
 
 // @f4 0x142af1190
 // `dynamic initializer for 'NiKeyBasedInterpolator::ms_RTTI''   nikeybasedinterpolator.cpp:22

@@ -33,13 +33,6 @@
 "?init_hkpRotationalConstraintDataAtomsClass@f4m_142b09470@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''",
 "?init_hkpRotationalConstraintDataClass@f4m_142b094d0@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataClass''",
 "?init_hkpRotationalConstraintDataTypeInfo@f4m_142b09540@@YAXXZ": "`dynamic initializer for 'hkpRotationalConstraintDataTypeInfo''",
-"?target_141df32a0@f4m_141df32a0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpRotationalConstraintData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141df3250@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpRotationalConstraintData_op_delete@f4m_141df3250@@YAXPEAUGameObject@1@_K@Z": "??3hkpRotationalConstraintData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

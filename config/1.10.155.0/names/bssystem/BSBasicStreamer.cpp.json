@@ -1,11 +1,5 @@
 {
 "2": {
-"?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_141b47f50@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?DAT_1438cc980@f4m_141b47f50@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b47f50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_GetThreadScrapHeap@MemoryManager@f4m_141b47f50@@QEAAPEAUScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
-"?MemoryManager_UpdateInitState@f4m_141b47f50@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScrapHeap_Allocate@f4m_141b47f50@@YAPEAXPEAUScrapHeap@1@II@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "BSStreamer_ScrapAllocator_Free": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

@@ -158,18 +158,6 @@ void NiPSysEmitter_LinkObject(void)
 }
 }   // namespace f4m_141c62e90
 
-// @f4 0x141c62e90
-// NiPSysEmitter::RegisterStreamables   nipsysemitter.cpp:233
-namespace f4m_141c62ea0 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysEmitter_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c62ea0
-
 // @f4 0x141c62ea0
 // NiPSysEmitter::SaveBinary   nipsysemitter.cpp:238
 namespace f4m_141c62eb0 {
@@ -313,62 +301,6 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult12;
 }
 }   // namespace f4m_141c62eb0
-
-// @f4 0x141c630d0
-// NiPSysEmitter::Update   nipsysemitter.cpp:71
-namespace f4m_141c630e0 {
-class FUN_141c630e0_Object
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual uint16_t unknown148();
-};
-
-bool NiPSysEmitter_Update(void* source, void* target, FUN_141c630e0_Object* object)
-{
-    return object->unknown148() != 0;
-}
-}   // namespace f4m_141c630e0
 
 // @f4 0x141c63530
 // NiPSysEmitter::NiPSysEmitter   nipsysemitter.cpp:42

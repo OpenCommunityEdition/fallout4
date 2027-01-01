@@ -65,17 +65,6 @@ void BGSRetargetOnDeleteExtraData_SkipRetarget(UnkObject* self) {
 }
 }   // namespace f4m_140037290
 
-// @f4 0x1400372a0
-// <lambda_2e980f48073e521cd1e9b0575326aa97>::<lambda_2e980f48073e521cd1e9b0575326aa97>   bsqueuedresourcecollection.h:216
-namespace f4m_1400372a0 {
-// Copies one 32-bit value into another and hands back the destination.
-uint32_t* lambda_2e980f48_ctor(uint32_t* destination, const uint32_t* source)
-{
-    *destination = *source;
-    return destination;
-}
-}   // namespace f4m_1400372a0
-
 // @f4 0x1400372b0
 // <lambda_2e980f48073e521cd1e9b0575326aa97>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1400372b0 {
@@ -241,19 +230,6 @@ int init_HandleEntries() {
 }
 }   // namespace f4m_1429a2290
 
-// @f4 0x1429a22b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a22c0 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a22c0
-
 // @f4 0x1429a22c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429a22d0 {
@@ -341,16 +317,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b52510
-
-// @f4 0x142b52560
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b52570 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b52570
 
 // @f4 0x142b52570
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

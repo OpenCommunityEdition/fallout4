@@ -16,11 +16,8 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MakeIdentity@NiTransform@f4m_141bf3980@@QEAAXXZ": "?MakeIdentity@NiTransform@@QEAAXXZ",
 "?MemoryManager_UpdateInitState@f4m_141bf3cf0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiOBBRoot_FindCollisions@NiOBBRoot@f4m_141bf3c50@@UEAAHPEAV12@PEAVNiAVObject@2@111HHPEA_N@Z": "?FindCollisions@NiOBBRoot@@UEAAHPEAV1@PEAVNiAVObject@@111HHAEA_N@Z",
-"?NiOBBRoot_FindIntersections@FUN_141bf3ce0_Forwarder@f4m_141bf3ce0@@QEAAPEAXPEAX000@Z": "?FindIntersections@NiOBBRoot@@UEAAHAEBVNiPoint3@@0AEAVNiPick@@AEA_NPEAVNiAVObject@@I@Z",
 "?NiOBBRoot_scalar_deleting_destructor@Owner@f4m_141bf3cf0@@QEAAPEAU12@I@Z": "??_ENiOBBRoot@@UEAAPEAXI@Z",
 "?NiPoint3_ZERO@f4m_141bf3980@@3MB": "?ZERO@NiPoint3@@2V1@B",
-"?TestCollision@NiOBBRoot@f4m_141bf3bf0@@UEAA_NPEAV12@PEAX1II@Z": "?TestCollision@NiOBBRoot@@UEAA_NPEAV1@PEAVNiAVObject@@1HH@Z",
 "?Transform@NiOBBRoot@f4m_141bf3b20@@QEAAXAEBVNiTransform@2@@Z": "?Transform@NiOBBRoot@@QEAAXAEBVNiTransform@@@Z",
 "?UpdateInitState@MemoryManager@f4m_141bf3980@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }

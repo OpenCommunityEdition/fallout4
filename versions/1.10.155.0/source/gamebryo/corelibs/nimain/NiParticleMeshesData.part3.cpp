@@ -11,19 +11,6 @@
 #include <string.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bd3ab0
-// NiParticleMeshesData::LoadBinary   niparticlemeshesdata.cpp:107
-namespace f4m_141bd3ac0 {
-void NiStream_ReadLinkID(void*);
-void NiParticlesData_LoadBinary(void*, void*);
-
-void NiParticleMeshesData_LoadBinary(void* apArg1, void* apArg2)
-{
-    NiParticlesData_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
-}
-}   // namespace f4m_141bd3ac0
-
 // @f4 0x141bd3ae0
 // NiParticleMeshesData::LinkObject   niparticlemeshesdata.cpp:114
 namespace f4m_141bd3af0 {
@@ -128,77 +115,6 @@ unsigned char NiParticleMeshesData_RegisterStreamables(Object* apThis, unsigned 
 	return 1;
 }
 }   // namespace f4m_141bd3b50
-
-// @f4 0x141bd3b90
-// NiParticleMeshesData::SaveBinary   niparticlemeshesdata.cpp:133
-namespace f4m_141bd3ba0 {
-class BinaryStream {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void WriteMeshesData(const void* data);
-};
-
-struct ParticleMeshesData {
-    char base[0x90];
-    const void* meshesData;
-};
-
-extern void NiParticlesData_SaveBinary(ParticleMeshesData* particles, BinaryStream* stream);
-
-void NiParticleMeshesData_SaveBinary(ParticleMeshesData* particles, BinaryStream* stream)
-{
-    NiParticlesData_SaveBinary(particles, stream);
-    stream->WriteMeshesData(particles->meshesData);
-}
-}   // namespace f4m_141bd3ba0
-
-// @f4 0x141bd3bd0
-// NiParticleMeshesData::IsEqual   niparticlemeshesdata.cpp:141
-namespace f4m_141bd3be0 {
-// Sub-object reached through the mesh pointer; only its vtable is needed here.
-struct NiAVObject;
-
-typedef bool (*IsEqualFn)(const NiAVObject* object, const NiAVObject* other);
-
-// The vtable slot the comparison calls: entry 31 at offset 0xf8.
-struct NiAVObjectVtbl
-{
-    void* reserved[31];
-    IsEqualFn IsEqual;
-};
-
-struct NiAVObject
-{
-    NiAVObjectVtbl* vtable;
-};
-
-// The compared particle data; the mesh pointer sits at offset 0x90.
-struct NiParticleMeshesData
-{
-    char reserved[0x90];
-    NiAVObject* mesh;
-};
-
-bool NiParticlesData_IsEqual(const NiParticleMeshesData* object, const NiParticleMeshesData* other);
-
-bool NiParticleMeshesData_IsEqual(const NiParticleMeshesData* object, const NiParticleMeshesData* other)
-{
-    if (!NiParticlesData_IsEqual(object, other))
-        return false;
-
-    return object->mesh->vtable->IsEqual(object->mesh, other->mesh) != 0;
-}
-}   // namespace f4m_141bd3be0
 
 // @f4 0x141bd3c30
 // NiParticleMeshesData::CreateObject   niparticlemeshesdata.cpp:89

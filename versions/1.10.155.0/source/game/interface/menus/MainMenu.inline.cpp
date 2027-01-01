@@ -9,12 +9,16 @@ class __declspec(dllexport) LoadingMenu;
 #include <xmemory0>
 #include <xrefwrap>
 #include <xtr1common>
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsplatform/bsplatformdefs.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/startmenubase.h"
 #include "game/misc/main.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Func_impl(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &), 0> &, std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);

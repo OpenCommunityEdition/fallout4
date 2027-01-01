@@ -33,34 +33,6 @@ bool NiPoint3::IsOk() const
 }
 }   // namespace f4m_141b8f6d0
 
-// @f4 0x141b8f770
-// NiPoint3::GetZAngleFromVector   nipoint3.cpp:99
-namespace f4m_141b8f780 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-extern float DEG_360;
-
-class NiPoint3
-{
-public:
-    float unknown000;
-    float unknown004;
-
-    float GetUnclampedZAngleFromVector(void) const;
-};
-
-float NiPoint3_GetZAngleFromVector(NiPoint3* object)
-{
-    float angle = object->GetUnclampedZAngleFromVector();
-    if (object->unknown000 != 0.0f || object->unknown004 != 0.0f) {
-        angle = fmodf(angle, DEG_360);
-        if (angle < 0.0f)
-            angle += DEG_360;
-    }
-    return angle;
-}
-}   // namespace f4m_141b8f780
-
 // @f4 0x141b8f7c0
 // NiPoint3::GetUnclampedZAngleFromVector   nipoint3.cpp:113
 namespace f4m_141b8f7d0 {

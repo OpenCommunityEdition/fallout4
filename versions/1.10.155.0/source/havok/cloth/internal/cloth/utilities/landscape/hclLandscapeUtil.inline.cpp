@@ -1,11 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclLandscapeUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkSimdFloat32;
+class __declspec(dllexport) hkVector4f;
 
+#include "havok/cloth/cloth/constraint/standardlink/hclstandardlinkconstraintsetmx.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/mx/hkmxsinglef.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<void (*)(hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::setWMXV_MXV_MXV<1>>;
+template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<2>(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<3>(hkVector4f *, hkVector4f const *);
+template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<4>(hkVector4f *, hkVector4f const *);
 template hkFixedArray<unsigned short>::hkFixedArray();
 template hkLocalBuffer<unsigned short>::hkLocalBuffer(int, char const *);
 template hkPadSpu<unsigned short *>::hkPadSpu();
@@ -13,5 +30,9 @@ template hkLocalBuffer<unsigned short>::~hkLocalBuffer();
 template void hkPadSpu<unsigned short *>::operator=(unsigned short *);
 template unsigned short & hkFixedArray<unsigned short>::operator[](int);
 template hkPadSpu<unsigned short *>::operator unsigned short *() const;
+template hclStandardLinkConstraintSetMx::Single const * hkArrayBase<hclStandardLinkConstraintSetMx::Single>::begin() const;
 template unsigned short * hkFixedArray<unsigned short>::begin();
+template int hkArrayBase<hclStandardLinkConstraintSetMx::Single>::getSize() const;
+template void hkMxVectorf<4>::setW(hkMxVectorf<4> const &);
+template void hkMxSinglef<4>::setZero();
 template unsigned short * hkPadSpu<unsigned short *>::val() const;

@@ -604,96 +604,6 @@ void hkSignal2_MemberSlot_op_delete(void* p)
 }
 }   // namespace f4m_141db4ea0
 
-// @f4 0x141db4ed0
-// hknpClosestUniqueBodyIdHitCollector::operator delete   hknpuniquebodyidhitcollector.h:51
-namespace f4m_141db4ee0 {
-// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
-// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
-// code needs; offsets as in the x64 build.
-typedef unsigned char hkUint8;
-typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
-typedef unsigned long long hkUlong;
-typedef unsigned long long hk_size_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
-// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
-void hknpClosestUniqueBodyIdHitCollector_op_delete(void* p)
-{
-    if (p)
-    {
-        hkMemoryRouter::getInstance().heap().blockFree(p, 0x410);
-    }
-}
-}   // namespace f4m_141db4ee0
-
 // @f4 0x141db4f20
 // hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpUniqueBodyIdHitCollector,void (__cdecl hknpUniqueBodyIdHitCollector::*)(hknpWorld *,hknpBodyId)>::`scalar deleting destructor'
 namespace f4m_141db4f30 {
@@ -792,40 +702,6 @@ void* hkSignal2_MemberSlot_scalar_deleting_destructor(hkSlot* self, unsigned int
     return self;
 }
 }   // namespace f4m_141db4f30
-
-// @f4 0x141db4f60
-// hknpClosestUniqueBodyIdHitCollector::`scalar deleting destructor'
-namespace f4m_141db4f70 {
-struct Object_141db4f70;
-struct Object2_141db4f70;
-
-struct Object_141db4f70
-{
-    uint8_t pad0[0x58];
-    Object2_141db4f70* m58; // +0x58
-};
-
-struct Object2_141db4f70
-{
-    virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*, int);
-};
-
-extern int hkMemoryRouter_s_memoryRouter;
-void* hknpUniqueBodyIdHitCollector_dtor(void*, int);
-
-void* hknpClosestUniqueBodyIdHitCollector_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    hknpUniqueBodyIdHitCollector_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0 && apArg1 != 0)
-    {
-        Object_141db4f70* result2 = (Object_141db4f70*)((Object_141db4f70*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, 0x410);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141db4f70
 
 // @f4 0x141db4fb0
 // hkSignal2<hknpWorld *,hknpBodyId>::MemberSlot<hknpUniqueBodyIdHitCollector,void (__cdecl hknpUniqueBodyIdHitCollector::*)(hknpWorld *,hknpBodyId)>::call   hksignalslots.hxx:58

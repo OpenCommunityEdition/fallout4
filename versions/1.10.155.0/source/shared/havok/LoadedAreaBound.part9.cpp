@@ -1242,26 +1242,6 @@ void** std_find_if(void** first, void** last, MatchId_140639d00 pred)
 }
 }   // namespace f4m_140639d00
 
-// @f4 0x14063a100
-// LoadedAreaBound::operator delete   loadedareabound.h:55
-namespace f4m_14063a110 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void LoadedAreaBound_op_delete(void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, true);
-}
-}   // namespace f4m_14063a110
-
 // @f4 0x14063a2c0
 // LoadedAreaBound::`scalar deleting destructor'
 namespace f4m_14063a2d0 {

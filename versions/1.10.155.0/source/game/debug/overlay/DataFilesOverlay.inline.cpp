@@ -9,7 +9,10 @@ class __declspec(dllexport) MenuCursor;
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/menucursor.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bssystemdir.h"
 #include "shared/fileio/tesfile.h"
 #endif
 

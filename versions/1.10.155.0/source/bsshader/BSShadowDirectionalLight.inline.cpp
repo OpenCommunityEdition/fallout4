@@ -5,6 +5,8 @@ class __declspec(dllexport) NiCullingProcess;
 
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 

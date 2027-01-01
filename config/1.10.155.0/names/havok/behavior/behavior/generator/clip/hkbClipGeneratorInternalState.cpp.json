@@ -18,11 +18,5 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_1419ac6d0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419ac2c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbClipGeneratorInternalState_dtor@f4m_1419ac5f0@@YAXPEAUPairBuffer_1419ac5f0@1@@Z": "??1hkbClipGeneratorInternalState@@UEAA@XZ"
-},
-"5": {
-"?hkMemoryRouter_s_memoryRouter@f4m_1419ac650@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419ac680@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbClipGeneratorInternalState_op_delete@f4m_1419ac680@@YAXPEAUGameObject@1@_K@Z": "??3hkbClipGeneratorInternalState@@SAXPEAX_K@Z",
-"?hkbClipGeneratorInternalState_op_new@f4m_1419ac650@@YAX_K@Z": "??2hkbClipGeneratorInternalState@@SAPEAX_K@Z"
 }
 }

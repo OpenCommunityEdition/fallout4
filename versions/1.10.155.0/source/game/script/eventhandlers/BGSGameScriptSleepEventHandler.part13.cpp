@@ -1961,15 +1961,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 }
 }   // namespace f4m_142ad4690
 
-// @f4 0x142bf79e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bf79f0 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bf79f0
-
 // @f4 0x142bf79f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
 namespace f4m_142bf7a00 {

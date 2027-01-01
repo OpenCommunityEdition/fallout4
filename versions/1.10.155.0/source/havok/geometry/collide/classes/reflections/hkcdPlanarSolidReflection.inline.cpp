@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarSolidReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkcdPlanarSolid;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 

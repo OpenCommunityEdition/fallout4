@@ -177,19 +177,6 @@ TimedFloat4* TimedFloat4::NiStepRotKey_ctor()
 }
 }   // namespace f4m_141c52100
 
-// @f4 0x141c52120
-// NiStepRotKeyautoloader::NiStepRotKeyautoloader   nisteprotkey.cpp:20
-namespace f4m_141c52130 {
-extern int NiStepRotKeyautoloaderresult;
-int NiStepRotKey_RegisterLoader(void*);
-
-void* NiStepRotKeyautoloader_ctor(void* apArg1)
-{
-    NiStepRotKeyautoloaderresult = NiStepRotKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c52130
-
 // @f4 0x141c52150
 // NiStepRotKey::`vector deleting destructor'
 namespace f4m_141c52160 {

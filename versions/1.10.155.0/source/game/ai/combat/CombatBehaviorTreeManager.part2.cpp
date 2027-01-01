@@ -10,48 +10,6 @@
 #include <atomic>
 #include <intrin.h>
 
-// @f4 0x1410c9ed0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410c9ee0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1410c9ee0
-
-// @f4 0x1410c9f20
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1410c9f30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1410c9f30
-
 // @f4 0x1410c9f70
 // CombatBehaviorTreeManager::RegisterBehaviorTree   combatbehaviortreemanager.cpp:18
 namespace f4m_1410c9f80 {
@@ -1033,94 +991,6 @@ bool lambda_2a619663(ManagedObject* const& object)
 }
 }   // namespace f4m_1410ca6f0
 
-// @f4 0x1410ca740
-// CombatBehaviorStack::Allocate<CombatBehaviorParallel>   combatbehaviorstack.inl:74
-namespace f4m_1410ca750 {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();  // BSTArrayHeapAllocator ctor
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base) throw();                         // BSTArrayBase ctor
-
-struct OffsetBuffer;
-
-struct OffsetBufferRef {
-    OffsetBuffer* buffer;  // 00
-    uint32_t offset;       // 08
-};
-
-// One 0x20-byte entry: an array and a counter.
-struct OffsetBufferArrayEntry {
-    struct Array {
-        BSTArrayHeapAllocator allocator;  // 00
-        BSTArrayBase base;                // 10
-    };
-
-    OffsetBufferArrayEntry()
-    {
-        BSTArrayHeapAllocator_ctor(&items.allocator);
-        BSTArrayBase_ctor(&items.base);
-        count = 0;
-    }
-
-    Array items;     // 00
-    uint32_t count;  // 18
-};
-
-// A growable byte buffer that hands out entries by offset (offsets stay valid when the block moves).
-struct OffsetBuffer {
-    OffsetBufferRef CombatBehaviorStack_Allocate();
-
-    char* data;         // 00
-    uint32_t capacity;  // 08
-    uint32_t size;      // 0C
-};
-
-void CombatBehaviorStack_CheckBuffer(OffsetBuffer* buffer, uint32_t minCapacity) throw();  // grows the block to hold minCapacity bytes
-
-// src: reasoned; no name is known, so the placeholder stays.
-// Appends a default-constructed entry to the buffer and returns its reference.
-OffsetBufferRef OffsetBuffer::CombatBehaviorStack_Allocate()
-{
-    uint32_t newSize = size + sizeof(OffsetBufferArrayEntry);
-    CombatBehaviorStack_CheckBuffer(this, newSize);
-    uint32_t offset = size;
-    size = newSize;
-    OffsetBufferRef ref;
-    ref.buffer = this;
-    ref.offset = offset;
-    new (data + offset) OffsetBufferArrayEntry;
-    return ref;
-}
-}   // namespace f4m_1410ca750
-
-// @f4 0x1410cabb0
-// CombatBehaviorParallel::CombatBehaviorParallel   combatbehaviorflowcontrol.h:246
-namespace f4m_1410cabc0 {
-// The storage and count constructors are bound to their addresses in the shared symbol map; call them by their
-// placeholder names until the BSTArray template declares them.
-extern "C" void BSTArrayHeapAllocator_ctor(void* storage);
-extern "C" void BSTArrayBase_ctor(void* count);
-
-// A four-byte value passed by value to the constructor.
-struct TagValue {
-    uint32_t value;
-};
-
-// An owning array: heap storage, the element count, and a tag supplied at construction.
-struct TaggedArray {
-    BSTArrayHeapAllocator allocator; // 0x00 (12 bytes plus tail padding)
-    BSTArrayBase base;               // 0x10
-    uint32_t reserved;               // 0x14
-    uint32_t tag;                    // 0x18
-};
-
-extern "C" TaggedArray* CombatBehaviorParallel_ctor(TaggedArray* self, TagValue value)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    self->tag = value.value;
-    return self;
-}
-}   // namespace f4m_1410cabc0
-
 // @f4 0x1410cabe0
 // CombatBehaviorTreeCombat::CombatBehaviorTreeCombat   combatbehaviortreemanager.cpp:119
 namespace f4m_1410cabf0 {
@@ -1143,73 +1013,6 @@ CombatBehaviorTreeCombat* ConstructCombatBehaviorTreeCombat(CombatBehaviorTreeCo
     return tree;
 }
 }   // namespace f4m_1410cabf0
-
-// @f4 0x1410cb070
-// CombatBehaviorTreeNodeObject<CombatBehaviorParallel>::Enter   combatbehaviortreenode.inl:95
-namespace f4m_1410cb080 {
-extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void CombatBehaviorParallel_Enter(void* self);
-
-struct Cls_1410cb080 {
-    void* data;
-    uint8_t unk08[0x4];
-    uint32_t count;
-    uint8_t unk10[0x110];
-    uint32_t offset120;
-};
-
-extern "C" void CombatBehaviorTreeNodeObject_Enter(Cls_1410cb080* self, Cls_1410cb080* other)
-{
-    uint32_t oldCount = other->count;
-    uint32_t newCount = oldCount + 0x20;
-    CombatBehaviorStack_CheckBuffer(other, newCount);
-    uint32_t prev = other->count;
-    other->count = newCount;
-    uint8_t* p = static_cast<uint8_t*>(other->data) + prev;
-    if (p != nullptr) {
-        BSTArrayHeapAllocator_ctor(p);
-        BSTArrayBase_ctor(p + 0x10);
-        *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
-    }
-    uint8_t* q = static_cast<uint8_t*>(other->data) + other->offset120;
-    CombatBehaviorParallel_Enter(q);
-}
-}   // namespace f4m_1410cb080
-
-// @f4 0x1410cb400
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>::LoadGame   combatbehaviortreenode.inl:70
-namespace f4m_1410cb410 {
-extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void CombatBehaviorParallel_LoadGame(void* self, void* arg);
-
-struct Cls_1410cb410 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint8_t unk10[0x110];
-    uint32_t unk120;
-};
-
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame(Cls_1410cb410* self, Cls_1410cb410* other, void* arg)
-{
-    uint32_t ebx = other->unk0c + 0x20;
-    CombatBehaviorStack_CheckBuffer(other, ebx);
-    uint32_t eax = other->unk0c;
-    other->unk0c = ebx;
-    uint8_t* rbx = static_cast<uint8_t*>(other->unk00) + eax;
-    if (rbx != nullptr) {
-        BSTArrayHeapAllocator_ctor(rbx);
-        BSTArrayBase_ctor(rbx + 0x10);
-        *reinterpret_cast<uint32_t*>(rbx + 0x18) = 0;
-    }
-    void* rcx = static_cast<uint8_t*>(other->unk00) + other->unk120;
-    CombatBehaviorParallel_LoadGame(rcx, arg);
-}
-}   // namespace f4m_1410cb410
 
 // @f4 0x142abc1c0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -1243,18 +1046,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142abc200
-
-// @f4 0x142abc200
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142abc210 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142abc210
 
 // @f4 0x142abc210
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -1430,16 +1221,6 @@ void DestroyNiPtrArray_142beb630() {
     }
 }
 }   // namespace f4m_142beb630
-
-// @f4 0x142beb680
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142beb690 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142beb690
 
 // @f4 0x142beb690
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

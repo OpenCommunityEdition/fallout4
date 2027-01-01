@@ -1,25 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMotionPropertiesLibrary.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#ifdef BETAVERSION
 class __declspec(dllexport) hknpMotionPropertiesLibrary;
 class __declspec(dllexport) hknpMotionProperties;
-#endif
+class __declspec(dllexport) hknpMotion;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
+#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
-#ifdef BETAVERSION
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#endif
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -52,6 +58,7 @@ template void hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::_clearA
 template unsigned int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::_isAllocated(hknpMotionPropertiesId, hkTrait::TraitBool<1>) const;
 template hkResult hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::assignAll(int);
+template hknpMotion const * hkArrayBase<hknpMotion>::begin() const;
 template void hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::clear();
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::clear();
 template void hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::clearAndDeallocate();

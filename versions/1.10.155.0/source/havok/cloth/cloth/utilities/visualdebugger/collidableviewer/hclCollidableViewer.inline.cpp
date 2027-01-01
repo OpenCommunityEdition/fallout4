@@ -3,9 +3,13 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) hclCollidableViewer;
 class __declspec(dllexport) hclClothContextWorldListener;
+class __declspec(dllexport) hclConvexHeightFieldShape;
+class __declspec(dllexport) hclCollidable;
 #endif
 
 #ifdef BETAVERSION
+#include "havok/cloth/cloth/collide/shape/convexheightfield/hclconvexheightfieldshape.h"
+#include "havok/source/cloth/cloth/collide/hclcollidable.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/collidableviewer/hclcollidableviewer.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/hclclothcontext.h"
 #endif

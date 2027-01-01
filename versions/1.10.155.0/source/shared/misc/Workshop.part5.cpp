@@ -334,56 +334,6 @@ bool PointerKeyMap::BSTScatterTableBase_RemoveImpl_2(void** a_key)
 }
 }   // namespace f4m_14024b420
 
-// @f4 0x14024b460
-// BSTObjectArena<TESObjectREFR *,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
-namespace f4m_14024b470 {
-struct PoolBlock_14024b470
-{
-    void* items[32];
-    PoolBlock_14024b470* next;
-};
-
-struct BlockPool_14024b470
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock_14024b470** tailLink;
-    PoolBlock_14024b470* current;
-    PoolBlock_14024b470* freeList;
-    void** cursor;
-    PoolBlock_14024b470* first;
-    uint32_t count;
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool_14024b470* pool, size_t size);
-
-void** BSTObjectArena_Reserve(BlockPool_14024b470* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock_14024b470* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock_14024b470*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock_14024b470));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace f4m_14024b470
-
 // @f4 0x14024b4f0
 // BSTObjectArena<PowerUtils::GridSaveLoadData,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
 namespace f4m_14024b500 {

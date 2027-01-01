@@ -23,7 +23,9 @@ class __declspec(dllexport) ClipGeneratorData;
 class __declspec(dllexport) BSFaceGenPendingHeadData;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSAttractionRule;
+class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) DialoguePackage;
+class __declspec(dllexport) Actor;
 class __declspec(dllexport) TESRace;
 namespace Movement { struct __declspec(dllexport) TypeData; }
 class __declspec(dllexport) PathingRequestCover;
@@ -38,13 +40,19 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -54,9 +62,13 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/aiprocesspriv.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/ai/combat/projectile.h"
 #include "game/ai/custompackages/alarmpackage.h"
 #include "game/ai/custompackages/dialoguepackage.h"
 #include "game/ai/custompackages/fleepackage.h"
@@ -68,6 +80,8 @@ class __declspec(dllexport) BSPathingGoal;
 #include "game/ai/detection/detectionstate.h"
 #include "game/ai/movement/actormover.h"
 #include "game/ai/nonmorphfacemanagement.h"
+#include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
 #include "game/dialogue/dialogueitem.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -76,10 +90,12 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/ai/packagedatauseweapon.h"
+#include "shared/animation/animationsystemutils.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/formcomponents/tesspelllist.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/misc/lipsynchanim.h"
@@ -89,6 +105,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/pathfinding/searches/pathingrequestflee.h"
 #include "shared/pathfinding/searches/pathingrequestflyland.h"
 #include "shared/tesforms/character/bgsattractionrule.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesrace.h"
@@ -96,6 +113,11 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bsanimation/bsanimationgraphevent.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -119,6 +141,7 @@ template void BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::Cons
 template void BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::ConstructItems<DEFAULT_OBJECT const &>(unsigned int, unsigned int, DEFAULT_OBJECT const &);
 template bool BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::CopyTo<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>(BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> &) const;
 template unsigned int Find<AnimationSpeedInformationTypes::AnimationStateAdjustment, ArrayEqualFunctor<AnimationSpeedInformationTypes::AnimationStateAdjustment, AnimationSpeedInformationTypes::AnimationStateAdjustment>, BSTArrayHeapAllocator, AnimationSpeedInformationTypes::AnimationStateAdjustment>(BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> const &, AnimationSpeedInformationTypes::AnimationStateAdjustment const &, unsigned int, ArrayEqualFunctor<AnimationSpeedInformationTypes::AnimationStateAdjustment, AnimationSpeedInformationTypes::AnimationStateAdjustment> const &);
+template unsigned int Find<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int FindFirstGreaterEqualSorted<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, TupleUtils::FirstObjectSortingFunctor<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator, BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>(BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator> const &, BSTTuple<unsigned int, NiPointer<ActorKnowledge>> const &, TupleUtils::FirstObjectSortingFunctor<unsigned int, NiPointer<ActorKnowledge>> const &);
 template unsigned int FindFirstGreaterEqualSorted<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, TupleUtils::FirstObjectSortingFunctor<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator, BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>(BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator> const &, BSTTuple<unsigned int, NiPointer<ActorKnowledge>> const &, TupleUtils::FirstObjectSortingFunctor<unsigned int, NiPointer<ActorKnowledge>> const &, bool &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<AITimeStamp>(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword const *const &, AITimeStamp &) const;
@@ -142,8 +165,10 @@ template BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 template BSTArrayConstIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>> const &);
 template BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::BSTArrayConstIterator(AnimationSpeedInformationTypes::AnimationStateAdjustment const *);
+template BSTArrayConstIterator<AnimationSystemUtils::UtilsClipData>::BSTArrayConstIterator(AnimationSystemUtils::UtilsClipData const *);
 template BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>::BSTArrayIterator(BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>> const &);
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::BSTArrayIterator(AnimationSpeedInformationTypes::AnimationStateAdjustment *);
+template BSTArrayIterator<AnimationSystemUtils::UtilsClipData>::BSTArrayIterator(AnimationSystemUtils::UtilsClipData *);
 template BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>::BSTDefaultScatterTable();
 template BSTHashMap<BGSKeyword const *, AITimeStamp, ::BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword const *, AITimeStamp, BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>>>::BSTHashMapBase();
@@ -174,8 +199,12 @@ template BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::~BSTArray(
 template BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::~BSTArray();
 template BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<AnimationSystemUtils::UtilsClipData>::~BSTArrayConstIterator();
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::~BSTArrayIterator();
+template BSTArrayIterator<AnimationSystemUtils::UtilsClipData>::~BSTArrayIterator();
 template BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>::~BSTDefaultScatterTable();
+template BSTEventSink<BGSEventProcessedEvent>::~BSTEventSink();
+template BSTEventSink<FirstThirdPersonSwitch::Event>::~BSTEventSink();
 template BSTHashMap<BGSKeyword const *, AITimeStamp, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword const *, AITimeStamp, BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>>>::~BSTHashMapBase();
 template BSTScatterTable<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
@@ -193,12 +222,14 @@ template NiPointer<ActorKnowledge> & NiPointer<ActorKnowledge>::operator=(ActorK
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(AITimeStamp const &);
 template bool BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator::operator==(BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator const &) const;
 template bool BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::operator!=(BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> const &) const;
+template bool BSTArrayConstIterator<AnimationSystemUtils::UtilsClipData>::operator!=(BSTArrayConstIterator<AnimationSystemUtils::UtilsClipData> const &) const;
 template bool BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator!=(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> const &);
 template bool BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator::operator!=(BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator const &) const;
 template BSTTuple<unsigned int, NiPointer<ActorKnowledge>> & BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<unsigned int, NiPointer<ActorKnowledge>> const & BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template AnimationSpeedInformationTypes::AnimationStateAdjustment const & BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template InteractionUtils::MarkerData const & BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template ObjectstoAcquire & BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::operator[](unsigned int);
 template SubgraphIdentifier & BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::operator[](unsigned int);
 template SubgraphIdentifier const & BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::operator[](unsigned int) const;
 template PathingCoverLocation & BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -212,6 +243,7 @@ template unsigned int BSTArray<AnimationSpeedInformationTypes::AnimationStateAdj
 template unsigned int BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::Add(SubgraphIdentifier const &);
 template unsigned int BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::Add(DEFAULT_OBJECT const &);
 template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Add(AnimationSpeedInformationTypes::AnimationStateAdjustment const &);
+template void BSSimpleList<ObjectstoAcquire *>::AddTail(ObjectstoAcquire *const &, BSSimpleList<ObjectstoAcquire *> * (*)(ObjectstoAcquire *, void *), void *);
 template unsigned int BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::AddUninitialized();
 template unsigned int BSTArray<DEFAULT_OBJECT, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
@@ -249,6 +281,7 @@ template bool BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::Ini
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::Insert(unsigned int, BSTTuple<unsigned int, NiPointer<ActorKnowledge>> const &);
 template bool BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template bool BSSimpleList<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::IsInList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &) const;
 template void BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSKeyword const *const &, AITimeStamp const &);
 template char const * BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::PageEnd(BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Page const *);
@@ -256,6 +289,7 @@ template AnimationSpeedInformationTypes::AnimationStateAdjustment const * BSTObj
 template unsigned int BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::QAllocSize() const;
 template bool BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::QEmpty() const;
+template bool BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::QInitialized();
 template BGSKeyword const *const & BSTScatterTableDefaultKVStorage<BGSKeyword const *, AITimeStamp>::QKey() const;
 template BGSKeyword const *const & BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::QSize() const;
@@ -288,8 +322,16 @@ template void BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment,
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<SubgraphIdentifier> BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::begin() const;
+template BSTArrayIterator<AnimationSystemUtils::UtilsClipData> BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::begin();
 template BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::begin() const;
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment> BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<SubgraphIdentifier> BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::end() const;
+template BSTArrayIterator<AnimationSystemUtils::UtilsClipData> BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::end();
 template BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::end() const;
+
+#ifdef BETAVERSION
+template BSTArray<BSTEventSink<BSAnimationGraphEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTEventSource<BSAnimationGraphEvent>::BSTEventSource();
+template BSTArray<BSTEventSink<BSAnimationGraphEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+#endif

@@ -1,15 +1,9 @@
 {
 "2": {
-"??$constructWithArray@UhkxAttribute@f4m_141a99f30@@@hkArrayUtil@f4m_141a99f30@@SAXPEAUhkxAttribute@1@HPEBU21@U?$TraitBool@$0A@@hkTrait@1@@Z": "??$constructWithArray@UhkxAttribute@@@hkArrayUtil@@SAXPEAUhkxAttribute@@HPEBU1@U?$TraitBool@$0A@@hkTrait@@@Z",
 "??0hkErrStream@f4m_141a99930@@QEAA@PEAXH@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
-"??0hkStringPtr@f4m_141a99f30@@QEAA@AEBV01@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
-"??0hkStringPtr@f4m_141a9a1c0@@QEAA@AEBV01@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
 "??1hkErrStream@f4m_141a99930@@UEAA@XZ": "??1hkErrStream@@UEAA@XZ",
-"??1hkStringPtr@f4m_141a9a1c0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "??6hkOstream@f4m_141a99930@@QEAAAEAV01@AEBVhkStringPtr@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkStringPtr@@@Z",
 "??6hkOstream@f4m_141a99930@@QEAAAEAV01@PEBD@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
-"?_reserve@hkArrayUtil@f4m_141a9a1c0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"?_spliceInto@?$hkArrayBase@UhkxAttribute@f4m_141a9a1c0@@@f4m_141a9a1c0@@QEAAXAEAVhkMemoryAllocator@2@HHPEBUhkxAttribute@2@H@Z": "?_spliceInto@?$hkArrayBase@UhkxAttribute@@@@QEAAXAEAVhkMemoryAllocator@@HHPEBUhkxAttribute@@H@Z",
 "?findAttributeIndexByName@hkxAttributeGroup@f4m_141a99cb0@@QEBAHPEBD@Z": "?findAttributeIndexByName@hkxAttributeGroup@@QEBAHPEBD@Z",
 "?findAttributeVariantByName@hkxAttributeGroup@f4m_141a99cb0@@QEBA?AVhkRefVariant@@PEBD@Z": "?findAttributeVariantByName@hkxAttributeGroup@@QEBA?AVhkRefVariant@@PEBD@Z",
 "?getIntValue@hkxAttributeGroup@f4m_141a99480@@QEBA?AUhkResult@@PEBD_NAEAH@Z": "?getIntValue@hkxAttributeGroup@@QEBA?AUhkResult@@PEBD_NAEAH@Z",
@@ -24,8 +18,7 @@
 "?hkxAttributeGroup_findEnumAttributeByName@hkxAttributeGroup@f4m_141a995f0@@QEBAPEBVhkxSparselyAnimatedEnum@2@PEBD@Z": "?findEnumAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxSparselyAnimatedEnum@@PEBD@Z",
 "?hkxAttributeGroup_findIntAttributeByName@hkxAttributeGroup@f4m_141a99480@@QEBAPEBVhkxSparselyAnimatedInt@2@PEBD@Z": "?findIntAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxSparselyAnimatedInt@@PEBD@Z",
 "?hkxAttributeGroup_findQuaternionAttributeByName@f4m_141a99930@@YAPEBVhkxAnimatedQuaternion@1@PEBUhkxAttributeGroup@1@PEBD@Z": "?findQuaternionAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxAnimatedQuaternion@@PEBD@Z",
-"?hkxAttributeGroup_findStringAttributeByName@hkxAttributeGroup@f4m_141a995f0@@QEBAPEBVhkxSparselyAnimatedString@2@PEBD@Z": "?findStringAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxSparselyAnimatedString@@PEBD@Z",
-"?memMove@hkMemUtil@f4m_141a9a1c0@@YAXPEAXPEBXH@Z": "?memMove@hkMemUtil@@YAXPEAXPEBXH@Z"
+"?hkxAttributeGroup_findStringAttributeByName@hkxAttributeGroup@f4m_141a995f0@@QEBAPEBVhkxSparselyAnimatedString@2@PEBD@Z": "?findStringAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxSparselyAnimatedString@@PEBD@Z"
 },
 "3": {
 "??0hkErrStream@f4m_141a99730@@QEAA@PEAXH@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
@@ -63,7 +56,6 @@
 "?hkOstream_op_shift_left@f4m_141a99a30@@YAPEAXPEAXPEBD@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "?hkOstream_op_shift_left_2@f4m_141a99350@@YAPEAUMessageBuilder_141a99a30@1@PEAU21@PEAX@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkStringPtr@@@Z",
 "?hkOstream_op_shift_left_2@f4m_141a99a30@@YAPEAUMessageBuilder_141a99a30@1@PEAU21@PEAX@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkStringPtr@@@Z",
-"?hkStringPtr_ctor@f4m_141a99fc0@@YAXPEAUResult_141a99fc0@1@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
 "?hkString_strCasecmp@f4m_141a99c30@@YA_K_K0@Z": "?strCasecmp@hkString@@YAHPEBD0@Z",
 "?hkxAnimatedFloatClass@f4m_141a99bb0@@3PAEA": "?hkxAnimatedFloatClass@@3VhkClass@@B",
 "?hkxAnimatedMatrixClass@f4m_141a99c10@@3PAEA": "?hkxAnimatedMatrixClass@@3VhkClass@@B",
@@ -91,7 +83,6 @@
 "?hkxAttributeGroup_findVectorAttributeByName@f4m_141a99bd0@@YAXPEAX0@Z": "?findVectorAttributeByName@hkxAttributeGroup@@QEBAPEAVhkxAnimatedVector@@PEBD@Z",
 "?hkxAttributeGroup_getBoolValue@f4m_141a99350@@YAPEAHPEAUAttributeGroup_141a99350@1@PEAHPEBD_NPEA_N@Z": "?getBoolValue@hkxAttributeGroup@@QEBA?AUhkResult@@PEBD_NAEAVhkBool@@@Z",
 "?hkxAttributeGroup_getMatrixValue@f4m_141a99a30@@YAPEAHPEAXPEAHPEBD_N0@Z": "?getMatrixValue@hkxAttributeGroup@@QEBA?AUhkResult@@PEBD_NAEAVhkMatrix4f@@@Z",
-"?hkxAttribute_ctor_2@f4m_141a99fc0@@YAPEAUResult_141a99fc0@1@PEAU21@PEAUSource_141a99fc0@1@@Z": "??0hkxAttribute@@QEAA@AEBU0@@Z",
 "?hkxSparselyAnimatedBoolClass@f4m_141a99b30@@3PAEA": "?hkxSparselyAnimatedBoolClass@@3VhkClass@@B",
 "?hkxSparselyAnimatedEnumClass@f4m_141a99b70@@3PAEA": "?hkxSparselyAnimatedEnumClass@@3VhkClass@@B",
 "?hkxSparselyAnimatedIntClass@f4m_141a99b50@@3PAEA": "?hkxSparselyAnimatedIntClass@@3VhkClass@@B",

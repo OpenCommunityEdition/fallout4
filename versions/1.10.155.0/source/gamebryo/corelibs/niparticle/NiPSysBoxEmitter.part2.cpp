@@ -6,28 +6,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c6cbf0
-// NiPSysBoxEmitter::IsEqual   nipsysboxemitter.cpp:116
-namespace f4m_141c6cc00 {
-// NiPSysBoxEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
-// the NiPSysBoxEmitter fields are the same.
-
-struct NiPSysBoxEmitter
-{
-	char pad00[0x78];
-	float field78;  // +0x78
-	float field7C;  // +0x7C
-	float field80;  // +0x80
-};
-
-bool NiPSysVolumeEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other);
-
-bool NiPSysBoxEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other)
-{
-	return NiPSysVolumeEmitter_IsEqual(self, other) && self->field78 == other->field78 && self->field7C == other->field7C && self->field80 == other->field80;
-}
-}   // namespace f4m_141c6cc00
-
 // @f4 0x142af3070
 // `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
 namespace f4m_142af3080 {

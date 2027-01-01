@@ -2,10 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSBodyPart;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
 template ConcreteFormFactory<BGSBodyPartData, 96>::ConcreteFormFactory(char const *);

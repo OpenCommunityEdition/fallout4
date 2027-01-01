@@ -10,6 +10,7 @@ struct __declspec(dllexport) hknpIdxRange;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpsolvertask.h"
+#include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverstepinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
@@ -18,6 +19,7 @@ struct __declspec(dllexport) hknpIdxRange;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
@@ -26,8 +28,10 @@ struct __declspec(dllexport) hknpIdxRange;
 
 template void hkArrayUtil::destruct<hknpIdxRange>(hknpIdxRange *, int, hkTrait::TraitBool<0>);
 template unsigned int * hkAllocateChunk<unsigned int>(int, int);
+template hknpSpaceSplitterData * hkAllocateChunk<hknpSpaceSplitterData>(int, int);
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> * hkAllocateStack<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(int, char const *);
 template void hkDeallocateChunk<unsigned int>(unsigned int *, int, int);
+template void hkDeallocateChunk<hknpSpaceSplitterData>(hknpSpaceSplitterData *, int, int);
 template void hkDeallocateStack<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int);
 template hkArray<hknpIdxRange, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>::hkArray();
@@ -45,6 +49,7 @@ template void hkPadSpu<hknpCsAbstractJacGrid *>::operator=(hknpCsAbstractJacGrid
 template void hkPadSpu<hknpDeactivationStepInfo *>::operator=(hknpDeactivationStepInfo *);
 template void hkPadSpu<hknpSolverStepInfo *>::operator=(hknpSolverStepInfo *);
 template void hkPadSpu<hknpBodyId const *>::operator=(hknpBodyId const *);
+template void hkPadSpu<hknpConstraint const *>::operator=(hknpConstraint const *);
 template void hkArrayBase<hknpIdxRange>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hknpIdxRange>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_setSize(hkMemoryAllocator &, int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);

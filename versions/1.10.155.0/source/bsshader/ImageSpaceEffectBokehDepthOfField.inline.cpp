@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceEffectBokehDepthOfField.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiColorA;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) ImageSpaceManager;
 
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsshader/imagespacemanager.h"
 #include "bsshader/imagespacetexture.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 

@@ -6,48 +6,6 @@
 #include <stdint.h>
 #include <float.h>
 
-// @f4 0x140007240
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140007240 {
-struct PointerPair
-{
-    void *first;
-    void *second;
-};
-
-// Fills both slots of the pair and hands the pair back.
-PointerPair *lambda_3763db3e_ctor(PointerPair *pPair, void *pFirst, void *pSecond)
-{
-    pPair->first = pFirst;
-    pPair->second = pSecond;
-    return pPair;
-}
-}   // namespace f4m_140007240
-
-// @f4 0x140007260
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140007260 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct SomeObj {
-    void* type;
-};
-
-struct Holder {
-    SomeObj* obj;
-    SomeObj** slot;
-};
-
-bool lambda_3763db3e_op_call(Holder* self, SomeObj* item)
-{
-    void* ca = (self->obj->type == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
-    void* cb = (item->type == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
-    if (cb == ca)
-        *self->slot = item;
-    return *self->slot == nullptr;
-}
-}   // namespace f4m_140007260
-
 // @f4 0x1400072a0
 // BGSAIWorldLocationInteriorCell::BGSAIWorldLocationInteriorCell   bgsaiworldlocationcell.cpp:35
 namespace f4m_1400072a0 {
@@ -483,19 +441,6 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_destructor(void* object, ui
 }
 }   // namespace f4m_140007ac0
 
-// @f4 0x14299fde0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_14299fdf0 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_14299fdf0
-
 // @f4 0x14299fdf0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_14299fe00 {
@@ -549,15 +494,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
     SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_14299fe50
-
-// @f4 0x142b515d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b515e0 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b515e0
 
 // @f4 0x142b515e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

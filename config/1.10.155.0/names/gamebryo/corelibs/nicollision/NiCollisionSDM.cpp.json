@@ -40,10 +40,7 @@
 "?NiCollisionConvert_ConvertToSphereBV_Fast@f4m_141bdfa90@@YAXXZ": "?ConvertToSphereBV_Fast@NiCollisionConvert@@SAPEAVNiBoundingVolume@@MAEBVNiPoint3@@@Z",
 "?NiCollisionConvert_ConvertToSphereBV_Safe@f4m_141bdfa90@@YAXXZ": "?ConvertToSphereBV_Safe@NiCollisionConvert@@SAPEAVNiBoundingVolume@@MAEBVNiPoint3@@@Z",
 "?NiCollisionData_CreateObject@f4m_141bdfa90@@YAXXZ": "?CreateObject@NiCollisionData@@SAPEAVNiObject@@XZ",
-"?NiCollisionSDM_Init@f4m_141bdfa50@@YAXXZ": "?Init@NiCollisionSDM@@SAXXZ",
-"?NiCollisionSDM_Shutdown@f4m_141bdfa50@@YAXXZ": "?Shutdown@NiCollisionSDM@@SAXXZ",
 "?NiCollisionSDM_Shutdown@f4m_141bdfe00@@YAXXZ": "?Shutdown@NiCollisionSDM@@SAXXZ",
-"?NiCollisionSDM_ctor@f4m_141bdfa50@@YAPEAXPEAX@Z": "??0NiCollisionSDM@@QEAA@XZ",
 "?NiCollisionSDM_ms_bInitialized@f4m_141bdfa90@@3_NA": "?ms_bInitialized@NiCollisionSDM@@1_NA",
 "?NiCollisionSDM_ms_bInitialized@f4m_141bdfe00@@3EA": "?ms_bInitialized@NiCollisionSDM@@1_NA",
 "?NiFree@f4m_141bdfe00@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
@@ -59,13 +56,11 @@
 "?NiSphereBV_SphereSphereFindIntersect@f4m_141bdfa90@@YAXXZ": "?SphereSphereFindIntersect@NiSphereBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
 "?NiSphereBV_SphereSphereTestIntersect@f4m_141bdfa90@@YAXXZ": "?SphereSphereTestIntersect@NiSphereBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
 "?NiSphereBV_SphereTriTestIntersect@f4m_141bdfa90@@YAXXZ": "?SphereTriTestIntersect@NiSphereBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111@Z",
-"?NiStaticDataManager_AddLibrary@f4m_141bdfa50@@YAXP6AXXZ0@Z": "?AddLibrary@NiStaticDataManager@@SAXP6AXXZ0@Z",
 "?NiStream_RegisterLoader@f4m_141bdfa90@@YAXPEBDP6AXXZ@Z": "?RegisterLoader@NiStream@@SAHPEBDP6APEAVNiObject@@XZ@Z",
 "?NiStream_UnregisterLoader@f4m_141bdfe00@@YAXPEBD@Z": "?UnregisterLoader@NiStream@@SAXPEBD@Z",
 "?NiUnionBV_CreateFromStream@f4m_141bdfa90@@YAXXZ": "?CreateFromStream@NiUnionBV@@SAPEAVNiBoundingVolume@@AEAVNiStream@@@Z",
 "?NiUnionBV_UnionOtherTestIntersect@f4m_141bdfa90@@YAXXZ": "?UnionOtherTestIntersect@NiUnionBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
 "?NiUnionBV_UnionTriTestIntersect@f4m_141bdfa90@@YAXXZ": "?UnionTriTestIntersect@NiUnionBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111@Z",
-"?NiUnionBV_UnionUnionTestIntersect@f4m_141bdfa90@@YAXXZ": "?UnionUnionTestIntersect@NiUnionBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
-"?siCounter@f4m_141bdfa50@@3HA": "siCounter"
+"?NiUnionBV_UnionUnionTestIntersect@f4m_141bdfa90@@YAXXZ": "?UnionUnionTestIntersect@NiUnionBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z"
 }
 }

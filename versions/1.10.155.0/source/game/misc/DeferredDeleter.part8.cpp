@@ -1154,20 +1154,6 @@ uint32_t DDQueueCollection_ProcessEvent(char* arg0, char* arg1)
 }
 }   // namespace f4m_140d24f80
 
-// @f4 0x140d24fa0
-// <lambda_aa039f3fba7edb112c3a54390c6129ab>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d24fb0 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_aa039f3f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d24fb0
-
 // @f4 0x140d25020
 // <lambda_e8cc98c1993ed710c6ef0b3b2d8a563e>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d25030 {
@@ -1181,62 +1167,6 @@ bool lambda_e8cc98c1_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d25030
-
-// @f4 0x140d250b0
-// <lambda_97444ade7cba9442b473cbde7391cb17>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d250c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_97444ade_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d250c0
-
-// @f4 0x140d25100
-// <lambda_97444ade7cba9442b473cbde7391cb17>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d25110 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_97444ade(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d25110
 
 // @f4 0x140d25180
 // <lambda_a92efc63d74a460bc578abf73f48cb85>::operator()   bsqueuedresourcecollection.h:251
@@ -2392,30 +2322,6 @@ void* CleanupQueue_ctor_3(void* self)
 }
 }   // namespace f4m_140d266d0
 
-// @f4 0x140d26950
-// BSTLocklessQueue::ObjMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64,0>::ObjMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64,0>
-namespace f4m_140d26960 {
-void BSTLocklessQueue_ObjQueueBase_ctor_7(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_4(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor_7(apThis);
-	return apThis;
-}
-}   // namespace f4m_140d26960
-
-// @f4 0x140d26970
-// BSTLocklessQueue::ObjMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048,0>::ObjMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048,0>
-namespace f4m_140d26980 {
-void BSTLocklessQueue_ObjQueueBase_ctor_10(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_5(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor_10(apThis);
-	return apThis;
-}
-}   // namespace f4m_140d26980
-
 // @f4 0x140d26a70
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *,128,0>,TESBoundObject *,64,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *,128,0>,TESBoundObject   bstlocklessqueue.h:386
 namespace f4m_140d26a80 {
@@ -3198,51 +3104,6 @@ ProcessQueuePolicyBase<T>::ProcessQueuePolicyBase() throw() : vtable(&DAT_142d3b
 template ProcessQueuePolicyBase<TempEffectQueuePolicy>::ProcessQueuePolicyBase() throw();
 }   // namespace f4m_140d282b0
 
-// @f4 0x140d283d0
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>   bstlocklessqueue.h:193
-namespace f4m_140d283e0 {
-// A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x8000];
-    uint32_t count8000;
-    char unknown8004[0x7c];
-    uint32_t count8080;
-    char unknown8084[0x7c];
-    uint32_t count8100;
-    char unknown8104[0x7c];
-    uint32_t count8180;
-
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_3();
-};
-
-// Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_3()
-{
-    memset(data, 0, sizeof(data));
-    count8000 = 0;
-    count8100 = 0;
-    count8080 = 0;
-    count8180 = 0;
-    return this;
-}
-}   // namespace f4m_140d283e0
-
-// @f4 0x140d28410
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>   bstlocklessqueue.h:193
-namespace f4m_140d28420 {
-extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
-
-void* BSTLocklessQueue_PtrMultiProdCons_ctor_4(void* apArg1)
-{
-    memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
-    return apArg1;
-}
-}   // namespace f4m_140d28420
-
 // @f4 0x140d28610
 // `anonymous namespace'::QueuePostCleanupPolicy<`anonymous namespace'::MovieResourceQueuePolicy>::QueuePostCleanupPolicy<`anonymous namespace'::MovieResourceQueuePolicy>   deferreddeleter.cpp:469
 namespace f4m_140d28620 {
@@ -3326,90 +3187,6 @@ private:
 // Initializes base state, lock header, and intrusive sub-table.
 _140d28670_Cls::_140d28670_Cls() : _140d28670_Base(), lock_(), sub_() {}
 }   // namespace f4m_140d28670
-
-// @f4 0x140d287a0
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>::QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>   ideferreddeleter.h:261
-namespace f4m_140d287b0 {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_7(void* self);
-
-struct _140d287b0_Base {
-    _140d287b0_Base() { BSTLocklessQueue_ObjQueueBase_ctor_7(this); }
-    uint8_t pad[0xd00];
-};
-
-struct _140d287b0_Lock {
-    volatile uint32_t threadId;
-    volatile uint32_t lockCount;
-    _140d287b0_Lock() : threadId(0), lockCount(0) {}
-};
-
-struct _140d287b0_Sub {
-    uint64_t f0;
-    void* f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    _140d287b0_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-
-class _140d287b0_Cls : public _140d287b0_Base {
-public:
-    // src: reasoned name
-    _140d287b0_Cls();
-private:
-    _140d287b0_Lock lock_;
-    _140d287b0_Sub sub_;
-};
-
-
-// Initializes base state, lock header, and intrusive sub-table.
-_140d287b0_Cls::_140d287b0_Cls() : _140d287b0_Base(), lock_(), sub_() {}
-}   // namespace f4m_140d287b0
-
-// @f4 0x140d287f0
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048>::QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048>   ideferreddeleter.h:261
-namespace f4m_140d28800 {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_10(void* self);
-
-struct _140d28800_Base {
-    _140d28800_Base() { BSTLocklessQueue_ObjQueueBase_ctor_10(this); }
-    uint8_t pad[0x12400];
-};
-
-struct _140d28800_Lock {
-    volatile uint32_t threadId;
-    volatile uint32_t lockCount;
-    _140d28800_Lock() : threadId(0), lockCount(0) {}
-};
-
-struct _140d28800_Sub {
-    uint64_t f0;
-    void* f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    _140d28800_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-
-class _140d28800_Cls : public _140d28800_Base {
-public:
-    // src: reasoned name
-    _140d28800_Cls();
-private:
-    _140d28800_Lock lock_;
-    _140d28800_Sub sub_;
-};
-
-
-// Initializes base state, lock header, and intrusive sub-table.
-_140d28800_Cls::_140d28800_Cls() : _140d28800_Base(), lock_(), sub_() {}
-}   // namespace f4m_140d28800
 
 // @f4 0x140d28a70
 // `anonymous namespace'::ReferenceHandleProcessPolicy<`anonymous namespace'::ReferenceQueuePolicy>::ReferenceHandleProcessPolicy<`anonymous namespace'::ReferenceQueuePolicy>   deferreddeleter.cpp:356
@@ -3625,71 +3402,6 @@ void BSTEventSource_dtor(Object* object) {
     }
 }
 }   // namespace f4m_140d28e90
-
-// @f4 0x140d29220
-// BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHeapAlloc,256>::~BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHea   bstobjectarena.h:149
-namespace f4m_140d29230 {
-struct QueuePage_140d29230 {
-    uint32_t items[256];
-    QueuePage_140d29230* next;
-};
-
-struct PagedQueue_140d29230 {
-    QueuePage_140d29230* headPage;
-    QueuePage_140d29230** tailNextPtr;
-    QueuePage_140d29230* tailPage;
-    QueuePage_140d29230* freePages;
-    uint32_t* writePtr;
-    uint32_t* readPtr;
-    uint32_t count;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue_140d29230* queue, QueuePage_140d29230* page);
-
-inline void PagedQueue_140d29230::ReleaseHeadPage(bool freeMem) {
-    QueuePage_140d29230* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
-    } else {
-        readPtr = next->items;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
-    } else {
-        headPage->next = freePages;
-        freePages = headPage;
-    }
-    headPage = next;
-}
-
-// src: reasoned name (destroy POD paged queue entries and release all pages)
-void DestroyPagedQueue_140d29230(PagedQueue_140d29230* q) {
-    while (q->count != 0) {
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(true);
-        }
-        --q->count;
-    }
-    while (q->headPage != 0) {
-        q->ReleaseHeadPage(true);
-    }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
-    while (q->freePages != 0) {
-        QueuePage_140d29230* next = q->freePages->next;
-        BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-        q->freePages = next;
-    }
-}
-}   // namespace f4m_140d29230
 
 // @f4 0x140d298c0
 // BSTObjectArena<NiPointer<QueuedFile>,BSTObjectArenaHeapAlloc,256>::~BSTObjectArena<NiPointer<QueuedFile>,BSTObjectArenaHeapAlloc,256>   bstobjectarena.h:149
@@ -5200,25 +4912,6 @@ void* MuzzleFlash_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140d2b620
 
-// @f4 0x140d2b780
-// BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHeapAlloc,256>::Add   bstobjectarena.h:176
-namespace f4m_140d2b790 {
-char* BSTObjectArena_Reserve_4();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_4(char* arg0, char* arg1)
-{
-    char* result1 = BSTObjectArena_Reserve_4();
-    if (result1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
-        *reinterpret_cast<uint32_t*>(result1) = value2;
-    }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
-    uint32_t value4 = value3 - 1;
-    return value4;
-}
-}   // namespace f4m_140d2b790
-
 // @f4 0x140d2b930
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
 namespace f4m_140d2b940 {
@@ -5497,224 +5190,6 @@ void Owner_140d2bc10::CleanupQueue_Add_10(void* arg)
     etMemContextS = saved;
 }
 }   // namespace f4m_140d2bc10
-
-// @f4 0x140d2be90
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>::Add   bstlocklessqueue.h:218
-namespace f4m_140d2bea0 {
-struct LockFreeQueue_140d2bea0 {
-    void* items[0x1000];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeTail;
-    uint32_t pad02;
-    uint64_t gap3_00;
-    uint64_t gap3_01;
-    uint64_t gap3_02;
-    uint64_t gap3_03;
-    uint64_t gap3_04;
-    uint64_t gap3_05;
-    uint64_t gap3_06;
-    uint64_t gap3_07;
-    uint64_t gap3_08;
-    uint64_t gap3_09;
-    uint64_t gap3_10;
-    uint64_t gap3_11;
-    uint64_t gap3_12;
-    uint64_t gap3_13;
-    uint64_t gap3_14;
-    volatile long writeHead;
-
-    void BSTLocklessQueue_PtrMultiProdCons_Add_9(void* item);
-};
-
-// Pushes an item into a lock-free ring buffer and advances the write tail.
-// src: reasoned name
-void LockFreeQueue_140d2bea0::BSTLocklessQueue_PtrMultiProdCons_Add_9(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0xfff) == 0) {
-            Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
-            break;
-        }
-    }
-    items[head & 0xfff] = item;
-    long tail = writeTail;
-    if (items[tail & 0xfff]) {
-        do {
-            if (writeTail == writeHead) {
-                break;
-            }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
-                break;
-            }
-            tail = writeTail;
-        } while (items[tail & 0xfff]);
-    }
-}
-}   // namespace f4m_140d2bea0
-
-// @f4 0x140d2bf60
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>::Add   bstlocklessqueue.h:218
-namespace f4m_140d2bf70 {
-struct LockFreeQueue_140d2bf70 {
-    void* items[0x80];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeTail;
-    uint32_t pad02;
-    uint64_t gap3_00;
-    uint64_t gap3_01;
-    uint64_t gap3_02;
-    uint64_t gap3_03;
-    uint64_t gap3_04;
-    uint64_t gap3_05;
-    uint64_t gap3_06;
-    uint64_t gap3_07;
-    uint64_t gap3_08;
-    uint64_t gap3_09;
-    uint64_t gap3_10;
-    uint64_t gap3_11;
-    uint64_t gap3_12;
-    uint64_t gap3_13;
-    uint64_t gap3_14;
-    volatile long writeHead;
-
-    void BSTLocklessQueue_PtrMultiProdCons_Add_2(void* item);
-};
-
-// Pushes an item into a lock-free ring buffer and advances the write tail.
-// src: reasoned name
-void LockFreeQueue_140d2bf70::BSTLocklessQueue_PtrMultiProdCons_Add_2(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x7f) == 0) {
-            Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
-            break;
-        }
-    }
-    items[head & 0x7f] = item;
-    long tail = writeTail;
-    if (items[tail & 0x7f]) {
-        do {
-            if (writeTail == writeHead) {
-                break;
-            }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
-                break;
-            }
-            tail = writeTail;
-        } while (items[tail & 0x7f]);
-    }
-}
-}   // namespace f4m_140d2bf70
-
-// @f4 0x140d2c6b0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048   bstlocklessqueue.h:358
-namespace f4m_140d2c6c0 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_4(void* self);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_9(void* self, void* param);
-
-extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_3(void* self, uint32_t* param)
-{
-    void* result = BSTLocklessQueue_PtrMultiProdCons_Next_4((uint8_t*)self + 0xa200);
-    if (result == nullptr) {
-        return false;
-    }
-    *(uint32_t*)result = *param;
-    BSTLocklessQueue_PtrMultiProdCons_Add_9((uint8_t*)self + 0x2000, result);
-    return true;
-}
-}   // namespace f4m_140d2c6c0
-
-// @f4 0x140d2c700
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64,0>   bstlocklessqueue.h:358
-namespace f4m_140d2c710 {
-struct ValueQueueOwner {
-    uint8_t unknown000[0x100];
-    uint8_t queue[0x600];  // 0x100
-    uint8_t pool[0x100];   // 0x700
-};
-
-uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_5(void* pool);
-void BSTLocklessQueue_PtrMultiProdCons_Add_2(void* queue, uint32_t* node);
-
-// src: reasoned name (takes a node from the pool, stores the value in it and queues it; false when the pool is empty)
-bool QueueValue(ValueQueueOwner* owner, const uint32_t* value)
-{
-    uint32_t* node = BSTLocklessQueue_PtrMultiProdCons_Next_5(owner->pool);
-    if (!node)
-        return false;
-    *node = *value;
-    BSTLocklessQueue_PtrMultiProdCons_Add_2(owner->queue, node);
-    return true;
-}
-}   // namespace f4m_140d2c710
 
 // @f4 0x140d2ca90
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>,128,0>,NiPointer<QueuedFile>,64,0>::AllocAndProduce   bstlocklessqueue.h:358
@@ -6568,73 +6043,6 @@ void MuzzleFlashCleanupQueue::CleanupQueue_CleanupNow_2(const MuzzleFlash* const
 }
 }   // namespace f4m_140d2d4b0
 
-// @f4 0x140d2da80
-// BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHeapAlloc,256>::Clear   bstobjectarena.h:367
-namespace f4m_140d2da90 {
-struct QueuePage_140d2da90 {
-    uint32_t items[256];
-    QueuePage_140d2da90* next;
-};
-
-struct PagedQueue_140d2da90 {
-    QueuePage_140d2da90* headPage;
-    QueuePage_140d2da90** tailNextPtr;
-    QueuePage_140d2da90* tailPage;
-    QueuePage_140d2da90* freePages;
-    uint32_t* writePtr;
-    uint32_t* readPtr;
-    uint32_t count;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue_140d2da90* queue, QueuePage_140d2da90* page);
-
-inline void PagedQueue_140d2da90::ReleaseHeadPage(bool freeMem) {
-    QueuePage_140d2da90* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
-    } else {
-        readPtr = next->items;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
-    } else {
-        headPage->next = freePages;
-        freePages = headPage;
-    }
-    headPage = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue_140d2da90(PagedQueue_140d2da90* q, bool freeAll) {
-    while (q->count != 0) {
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 256) {
-            q->ReleaseHeadPage(freeAll);
-        }
-        --q->count;
-    }
-    while (q->headPage != 0) {
-        q->ReleaseHeadPage(freeAll);
-    }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
-    if (freeAll) {
-        while (q->freePages != 0) {
-            QueuePage_140d2da90* next = q->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-            q->freePages = next;
-        }
-    }
-}
-}   // namespace f4m_140d2da90
-
 // @f4 0x140d2e280
 // BSTObjectArena<NiPointer<QueuedFile>,BSTObjectArenaHeapAlloc,256>::Clear   bstobjectarena.h:367
 namespace f4m_140d2e290 {
@@ -6723,49 +6131,6 @@ void ClearPagedQueue_140d2e290(PagedQueue_140d2e290* q, bool freeAll) {
     }
 }
 }   // namespace f4m_140d2e290
-
-// @f4 0x140d2e490
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>::Clear   bstlocklessqueue.h:202
-namespace f4m_140d2e4a0 {
-// BSTLocklessQueue_PtrMultiProdCons_Clear_3: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
-// src: reasoned (name unknown)
-
-struct Bucket_140d2e4a0 {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
-struct Object_140d2e4a0 {
-    void BSTLocklessQueue_PtrMultiProdCons_Clear_3();
-
-    uint64_t       table[0x1000];  // 0
-    Bucket_140d2e4a0 buckets[4];    // 8000
-};
-
-void Object_140d2e4a0::BSTLocklessQueue_PtrMultiProdCons_Clear_3()
-{
-    memset(table, 0, sizeof(table));
-    buckets[0].count = 0;
-    buckets[2].count = 0;
-    buckets[1].count = 0;
-    buckets[3].count = 0;
-}
-}   // namespace f4m_140d2e4a0
-
-// @f4 0x140d2e4d0
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>::Clear   bstlocklessqueue.h:202
-namespace f4m_140d2e4e0 {
-extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
-
-void BSTLocklessQueue_PtrMultiProdCons_Clear_4(void* apArg1)
-{
-    memset(apArg1, 0, 0x400);
-    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
-    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
-}
-}   // namespace f4m_140d2e4e0
 
 // @f4 0x140d2e6d0
 // BSTObjectArena<TESBoundObject *,BSTObjectArenaHeapAlloc,256>::ClearFront   bstobjectarena.h:346
@@ -7197,62 +6562,6 @@ void* CleanupQueue_GetName_10()
     return DAT_142d3b510;
 }
 }   // namespace f4m_140d2ef30
-
-// @f4 0x140d2ef90
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>::GetNumElements   bstlocklessqueue.h:211
-namespace f4m_140d2efa0 {
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance4096At8000And8100(const int* fields) {
-    const int to = fields[8256];
-    const int from = fields[8192];
-    if ((to & 4095) >= (from & 4095)) {
-        return (to & 4095) - (from & 4095);
-    }
-    return (to & 4095) - (from & 4095) + 4096;
-}
-}   // namespace f4m_140d2efa0
-
-// @f4 0x140d2efc0
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>::GetNumElements   bstlocklessqueue.h:211
-namespace f4m_140d2efd0 {
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500_140d2efd0(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
-    if ((to & 127) >= (from & 127)) {
-        return (to & 127) - (from & 127);
-    }
-    return (to & 127) - (from & 127) + 128;
-}
-}   // namespace f4m_140d2efd0
-
-// @f4 0x140d2f130
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048   bstlocklessqueue.h:373
-namespace f4m_140d2f140 {
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance4096AtA000AndA100(const int* fields) {
-    const int to = fields[10304];
-    const int from = fields[10240];
-    if ((to & 4095) >= (from & 4095)) {
-        return (to & 4095) - (from & 4095);
-    }
-    return (to & 4095) - (from & 4095) + 4096;
-}
-}   // namespace f4m_140d2f140
-
-// @f4 0x140d2f160
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64,0>   bstlocklessqueue.h:373
-namespace f4m_140d2f170 {
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At500And600(const int* fields) {
-    const int to = fields[384];
-    const int from = fields[320];
-    if ((to & 127) >= (from & 127)) {
-        return (to & 127) - (from & 127);
-    }
-    return (to & 127) - (from & 127) + 128;
-}
-}   // namespace f4m_140d2f170
 
 // @f4 0x140d2f270
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
@@ -7793,54 +7102,6 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
     return present;
 }
 }   // namespace f4m_140d2f640
-
-// @f4 0x140d2f730
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f740 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtD38(const int* fields) {
-    const int to = fields[384];
-    const int from = fields[320];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[846] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f740
-
-// @f4 0x140d2f770
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f780 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries4096WithPendingAt12438(const int* fields) {
-    const int to = fields[10304];
-    const int from = fields[10240];
-    const int count = (to & 4095) >= (from & 4095) ? ((to & 4095) - (from & 4095)) : ((to & 4095) - (from & 4095) + 4096);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[18702] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f780
-
-// @f4 0x140d2f7b0
-// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f7c0 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_140d2f7c0(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f7c0
 
 // @f4 0x140d2f970
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -8817,84 +8078,6 @@ extern "C" int32_t ProcessQueuePolicyBase_ItemCount_2(const Queue* self) {
 }
 }   // namespace f4m_140d300f0
 
-// @f4 0x140d301b0
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>::ItemCount   ideferreddeleter.h:338
-namespace f4m_140d301c0 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x500];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    int QueueWithOverflow_ItemCount_4() const;
-};
-
-int Owner::QueueWithOverflow_ItemCount_4() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_140d301c0
-
-// @f4 0x140d301e0
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,2048>::ItemCount   ideferreddeleter.h:338
-namespace f4m_140d301f0 {
-// Fixed ring of 4096 pending entries; the three cursors sit on their own cache lines.
-struct PendingRing
-{
-    void* slots[0x1000];
-    volatile uint32_t readIndex;
-    uint8_t pad8004[0x7c];
-    volatile uint32_t reserveIndex;
-    uint8_t pad8084[0x7c];
-    volatile uint32_t writeIndex;
-    uint8_t pad8104[0x7c];
-};
-
-// Block-linked overflow queue used once the ring is full.
-struct OverflowQueue
-{
-    void* allocator;
-    void* head;
-    void* tailLink;
-    void* tail;
-    void* freeBlocks;
-    void* writePos;
-    uint32_t count;
-};
-
-struct PendingQueue
-{
-    uint8_t unk0000[0x2000];
-    PendingRing ring;
-    uint8_t unka180[0x8280];
-    BSSpinLock overflowLock;
-    OverflowQueue overflow;
-
-    int GetRingCount() const
-    {
-        int write = static_cast<int>(ring.writeIndex & 0xfff);
-        int read = static_cast<int>(ring.readIndex & 0xfff);
-        if (write >= read)
-            return write - read;
-        return write - read + 0x1000;
-    }
-
-    int QueueWithOverflow_ItemCount_5() const;
-};
-
-// Number of queued entries: those in the ring plus those in the overflow queue.
-int PendingQueue::QueueWithOverflow_ItemCount_5() const
-{
-    return overflow.count + GetRingCount();
-}
-}   // namespace f4m_140d301f0
-
 // @f4 0x140d30380
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140d30390 {
@@ -9479,125 +8662,6 @@ void Anonymous_namespace_DDQueueCollectionSDMBase::KillSDM()
     }
 }
 }   // namespace f4m_140d30780
-
-// @f4 0x140d309e0
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,4096,0>::Next   bstlocklessqueue.h:289
-namespace f4m_140d309f0 {
-struct LockFreeQueue_140d309f0 {
-    void* items[0x1000];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeHead;
-
-    void* BSTLocklessQueue_PtrMultiProdCons_Next_4();
-};
-
-// Pops the next item from a lock-free ring buffer and advances the read tail.
-// src: reasoned name
-void* LockFreeQueue_140d309f0::BSTLocklessQueue_PtrMultiProdCons_Next_4() {
-    for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
-            return nullptr;
-        }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0xfff];
-            items[head & 0xfff] = nullptr;
-            long tail = readTail;
-            if (!items[readTail & 0xfff]) {
-                do {
-                    if (readTail == readHead) {
-                        break;
-                    }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
-                        break;
-                    }
-                    tail = readTail;
-                } while (!items[readTail & 0xfff]);
-            }
-            return item;
-        }
-    }
-}
-}   // namespace f4m_140d309f0
-
-// @f4 0x140d30aa0
-// BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,128,0>::Next   bstlocklessqueue.h:289
-namespace f4m_140d30ab0 {
-// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
-// detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
-struct DshRing_140d30ab0 {
-    void* slots[128];
-    volatile long head;
-    char pad1[124];
-    volatile long reclaim;
-    char pad2[124];
-    volatile long tail;
-};
-
-void* RingQueuePop_140d30ab0(DshRing_140d30ab0* q)
-{
-    long head = q->head;
-    long tail = q->tail;
-    for (;;) {
-        if (head == tail)
-            return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
-            break;
-        head = q->head;
-        tail = q->tail;
-    }
-
-    void** slot = q->slots + ((unsigned long)head & 0x7f);
-    void* item = *slot;
-    *slot = nullptr;
-
-    long n = q->reclaim;
-    for (;;) {
-        if (q->slots[q->reclaim & 0x7f] != nullptr)
-            break;
-        if (q->reclaim == q->head)
-            break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
-            break;
-        n = q->reclaim;
-    }
-    return item;
-}
-}   // namespace f4m_140d30ab0
 
 // @f4 0x140d32590
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::PopProcessedItem   deferreddeleter.cpp:69
@@ -10270,82 +9334,6 @@ bool QueuePostCleanupPolicy_Push_2()
 }
 }   // namespace f4m_140d33890
 
-// @f4 0x140d33ab0
-// QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>::Push   ideferreddeleter.h:275
-namespace f4m_140d33ac0 {
-// One pool slot.  src: reasoned name
-struct Slot
-{
-    uint32_t m_uiValue;  // 0x00
-};
-
-// A pool of slots.  src: reasoned name
-struct SlotPool
-{
-    uint8_t m_auUnk000[0x10];
-};
-
-// The queue the slots are pushed onto.  src: reasoned name
-struct SlotQueue
-{
-    uint8_t m_auUnk000[0x10];
-};
-
-// The owner of the pools, the queue and the lock.  src: reasoned name
-struct Owner
-{
-    uint8_t m_auUnk000[0x100];
-    SlotQueue m_kQueue;      // 0x100
-    uint8_t m_auUnk110[0x5f0];
-    SlotPool m_kPoolA;       // 0x700
-    uint8_t m_auUnk710[0x5f0];
-    BSSpinLock m_kLock;      // 0xd00
-    SlotPool m_kPoolB;       // 0xd08
-};
-
-extern "C" Slot* BSTLocklessQueue_PtrMultiProdCons_Next_5(SlotPool* pPool);
-extern "C" Slot* BSTObjectArena_Reserve_4(SlotPool* pPool);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_2(SlotQueue* pQueue, Slot* pSlot);
-extern "C" void BSSpinLock_Lock(BSSpinLock* pLock, uint32_t uiFlags);
-
-// Releases one level of the recursive lock.  src: reasoned name
-static __forceinline void Unlock(BSSpinLock* pLock)
-{
-    uint32_t uiOldCount = pLock->lockCount;
-    uint32_t uiNewCount = uiOldCount - 1;
-    if (uiNewCount == 0)
-    {
-        pLock->owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&pLock->lockCount, uiNewCount, uiOldCount);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&pLock->lockCount);
-    }
-}
-
-// Pushes a value onto the queue, or stores it into a fresh pool slot.  src: reasoned name
-void QueueWithOverflow_Push_11(Owner* pOwner, const uint32_t* puiValue)
-{
-    Slot* pSlot = BSTLocklessQueue_PtrMultiProdCons_Next_5(&pOwner->m_kPoolA);
-    if (pSlot != NULL)
-    {
-        pSlot->m_uiValue = *puiValue;
-        BSTLocklessQueue_PtrMultiProdCons_Add_2(&pOwner->m_kQueue, pSlot);
-        return;
-    }
-
-    BSSpinLock* pLock = &pOwner->m_kLock;
-    BSSpinLock_Lock(pLock, 0);
-    Slot* pOther = BSTObjectArena_Reserve_4(&pOwner->m_kPoolB);
-    if (pOther != NULL)
-        pOther->m_uiValue = *puiValue;
-    if (pLock != NULL)
-        Unlock(pLock);
-}
-}   // namespace f4m_140d33ac0
-
 // @f4 0x140d34620
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
 namespace f4m_140d34630 {
@@ -10522,88 +9510,6 @@ int ProcessQueuePolicyBase_QueueSize_2()
 }
 }   // namespace f4m_140d34760
 
-// @f4 0x140d34b10
-// BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHeapAlloc,256>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_140d34b20 {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct Block {
-    char data[0x400];
-    Block* next;
-};
-struct Queue {
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-};
-void BSTObjectArena_RemoveHeadPage_9(Queue* q, bool freeBlk) {
-    Block* h = q->head;
-    Block* next = h->next;
-    if (h == q->tail) {
-        q->tailLink = &q->head;
-        q->cur = 0;
-        q->first = 0;
-        q->tail = 0;
-    } else {
-        q->first = (char*)next;
-    }
-    if (freeBlk) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = next;
-    } else {
-        h->next = q->freeList;
-        q->freeList = q->head;
-        q->head = next;
-    }
-}
-}   // namespace f4m_140d34b20
-
-// @f4 0x140d35040
-// BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaHeapAlloc,256>::Reserve   bstobjectarena.h:72
-namespace f4m_140d35050 {
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x400];
-    Block* next;
-};
-struct Queue {
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
-};
-void* BSTObjectArena_Reserve_4(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x400) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
-        } else {
-            blk = (Block*)BSTObjectArenaHeapAlloc_Allocate(q, 0x408);
-        }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
-        }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
-        }
-    }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x4;
-    return slot;
-}
-}   // namespace f4m_140d35050
-
 // @f4 0x142a9efd0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a9efe0 {
@@ -10636,19 +9542,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a9f010
-
-// @f4 0x142a9f020
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a9f030 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a9f030
 
 // @f4 0x142a9f030
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -10701,18 +9594,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a9f070
-
-// @f4 0x142a9f0b0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a9f0c0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a9f0c0
 
 // @f4 0x142a9f0c0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -10824,16 +9705,6 @@ void DestroyNiPtrArray_142bd95b0() {
     }
 }
 }   // namespace f4m_142bd95b0
-
-// @f4 0x142bd9610
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd9620 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd9620
 
 // @f4 0x142bd9620
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

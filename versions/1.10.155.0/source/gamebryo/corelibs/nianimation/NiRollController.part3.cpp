@@ -113,66 +113,6 @@ NiRollController* NiRollController::NiRollController_CreateClone(NiCloningProces
 }
 }   // namespace f4m_141c44060
 
-// @f4 0x141c44140
-// NiRollController::LoadBinary   nirollcontroller.cpp:64
-namespace f4m_141c44150 {
-void NiFloatController_LoadBinary();
-
-void NiRollController_LoadBinary(void)
-{
-    NiFloatController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c44150
-
-// @f4 0x141c44150
-// NiRollController::LinkObject   nirollcontroller.cpp:69
-namespace f4m_141c44160 {
-void NiFloatController_LinkObject();
-
-void NiRollController_LinkObject(void)
-{
-    NiFloatController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c44160
-
-// @f4 0x141c44160
-// NiRollController::RegisterStreamables   nirollcontroller.cpp:74
-namespace f4m_141c44170 {
-void NiFloatController_RegisterStreamables();
-
-void NiRollController_RegisterStreamables(void)
-{
-    NiFloatController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c44170
-
-// @f4 0x141c44170
-// NiRollController::SaveBinary   nirollcontroller.cpp:79
-namespace f4m_141c44180 {
-void NiFloatController_SaveBinary();
-
-void NiRollController_SaveBinary(void)
-{
-    NiFloatController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c44180
-
-// @f4 0x141c44180
-// NiRollController::IsEqual   nirollcontroller.cpp:84
-namespace f4m_141c44190 {
-void NiFloatController_IsEqual();
-
-void NiRollController_IsEqual(void)
-{
-    NiFloatController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c44190
-
 // @f4 0x141c44190
 // NiRollController::CreateObject   nirollcontroller.cpp:61
 namespace f4m_141c441a0 {
@@ -390,19 +330,6 @@ void NiRollController::Update(NiUpdateData& UpdateData)
     pkTarget->m_kRotate.m_pEntry[2][3] = DirectX::XMVectorGetW(kRow2);
 }
 }   // namespace f4m_141c44260
-
-// @f4 0x141c44400
-// CreateNS_NiRollController::Create   nirollcontroller.cpp:61
-namespace f4m_141c44410 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiRollController_CreateObject();
-
-void CreateNS_NiRollController_Create(void)
-{
-    NiRollController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c44410
 
 // @f4 0x141c44410
 // NiFloatController::NiFloatController   nifloatcontroller.inl:19

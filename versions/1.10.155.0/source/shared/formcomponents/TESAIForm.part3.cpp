@@ -9,81 +9,6 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x14014c800
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::<lambda_b4f61d57904c0ffecd01dc78c216c0cd>   setting.h:704
-namespace f4m_14014c810 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14014c810
-
-// @f4 0x14014c820
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14014c830 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_14014c830
-
-// @f4 0x14014c880
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14014c890 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_14014c890
-
 // @f4 0x14014c8c0
 // TESAIForm::TESAIForm   tesaiform.cpp:50
 namespace f4m_14014c8d0 {
@@ -114,37 +39,6 @@ TESAIForm::TESAIForm()
     m_w10 = 0;
 }
 }   // namespace f4m_14014c8d0
-
-// @f4 0x14014c910
-// TESAIForm::~TESAIForm   tesaiform.cpp:60
-namespace f4m_14014c920 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18_Object k18;
-};
-
-extern void* DAT_142c58bb8[];
-extern void* DAT_142c4bf38[];
-void PackageList_FreePackageList(void*);
-void PackageList_dtor(void*);
-
-void TESAIForm_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c58bb8;
-	PackageList_FreePackageList(&apThis->k18);
-	PackageList_dtor(&apThis->k18);
-	apThis->pVtable = DAT_142c4bf38;
-}
-}   // namespace f4m_14014c920
 
 // @f4 0x14014c960
 // TESAIForm::InitializeDataComponent   tesaiform.cpp:68
@@ -191,25 +85,6 @@ void TESAIForm::TESAIForm_InitializeDataComponent()
     aiData.aggroRadius[2] = 0;
 }
 }   // namespace f4m_14014c970
-
-// @f4 0x14014c980
-// TESAIForm::ClearDataComponent   tesaiform.cpp:85
-namespace f4m_14014c990 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PackageList_FreePackageList(void*);
-
-void TESAIForm_ClearDataComponent(Object* apArg1)
-{
-    PackageList_FreePackageList(&apArg1->m18);
-}
-}   // namespace f4m_14014c990
 
 // @f4 0x14014c990
 // TESAIForm::CopyComponent   tesaiform.cpp:333
@@ -273,50 +148,6 @@ void TESAIForm::CopyComponent(BaseFormComponent* copy)
 }
 }   // namespace f4m_14014c9a0
 
-// @f4 0x14014ca00
-// TESAIForm::InitComponent   tesaiform.cpp:424
-namespace f4m_14014ca10 {
-// Clears the AI form's package list unless the global switch at DAT_1436d6620 is set.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-extern bool DAT_1436d6620;
-
-// src: CommonLibF4 FormComponents.h (PackageList, a list of packages)
-class PackageList
-{
-public:
-    void PackageList_InitItem();
-
-    unsigned char unknown000[0x10];
-};
-
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-// src: RTTI (TESAIForm), members after CommonLibF4 FormComponents.h
-class TESAIForm : public BaseFormComponent
-{
-public:
-    void TESAIForm_InitComponent();   // BaseFormComponent slot 04 of the symbol map's TESAIForm vtable
-
-    unsigned char unknown008[0x10];   // aiData (AIDATA_GAME)
-    PackageList aiPackList;           // 18
-};
-
-void TESAIForm::TESAIForm_InitComponent()
-{
-    if (!DAT_1436d6620)
-        aiPackList.PackageList_InitItem();
-}
-}   // namespace f4m_14014ca10
-
 // @f4 0x14014ca20
 // TESAIForm::CopyAIData   tesaiform.cpp:345
 namespace f4m_14014ca30 {
@@ -337,19 +168,6 @@ extern "C" void TESAIForm_CopyAIData(void* rcx, void* rdx, void* r8, uint32_t r9
     memcpy_s(dest, destSize, src, count);
 }
 }   // namespace f4m_14014ca30
-
-// @f4 0x14014ca40
-// TESAIForm::CopyAIPackageList   tesaiform.cpp:351
-namespace f4m_14014ca50 {
-// src: reasoned name
-
-void* PackageList_Copy(void*, void*);
-
-void* TESAIForm_CopyAIPackageList(char* rcx, char* rdx)
-{
-    return PackageList_Copy(rcx + 24, rdx + 24);
-}
-}   // namespace f4m_14014ca50
 
 // @f4 0x14014ca60
 // TESAIForm::GetAggression   tesaiform.cpp:95
@@ -468,66 +286,6 @@ float TESAIForm_GetConfidenceLevel(void* rcx) {
     return target->val;
 }
 }   // namespace f4m_14014caf0
-
-// @f4 0x14014cb10
-// TESAIForm::GetConfidenceLevel   tesaiform.cpp:206
-namespace f4m_14014cb20 {
-// The confidence setting's value for a level below 5 (the settings at pConfidenceLevelsA); 0 for any other level.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: CommonLibF4 Settings.h (SETTING_VALUE)
-union SETTING_VALUE
-{
-    int8_t c;
-    bool b;
-    float f;
-    uint8_t h;
-    int32_t i;
-    char* s;
-    uint32_t u;
-    uint32_t r;
-    uint32_t a;
-};
-
-// src: RTTI (Setting), members and getters after CommonLibF4 Settings.h
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return _value.f; }
-    uint32_t GetUInt() const { return _value.u; }
-
-    SETTING_VALUE _value;   // 08
-    const char* _key;       // 10
-};
-
-extern Setting* pConfidenceLevelsA[5];
-
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-// src: RTTI (TESAIForm; BaseFormComponent first)
-class TESAIForm : public BaseFormComponent
-{
-public:
-    static float TESAIForm_GetConfidenceLevel_2(uint8_t level);
-};
-
-float TESAIForm::TESAIForm_GetConfidenceLevel_2(uint8_t level)
-{
-    if (level >= 5)
-        return 0.0f;
-    return pConfidenceLevelsA[level]->GetFloat();
-}
-}   // namespace f4m_14014cb20
 
 // @f4 0x14014cb40
 // TESAIForm::GetConfidenceLevel   tesaiform.cpp:216
@@ -919,17 +677,6 @@ void TESAIForm_SetNoSlowApproachAggroRadius(Object* apThis, unsigned char auiArg
 }
 }   // namespace f4m_14014cec0
 
-// @f4 0x14014ced0
-// TESAIForm::GetAggroRadius   tesaiform.cpp:170
-namespace f4m_14014cee0 {
-uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t index)
-{
-    const char* data = static_cast<const char*>(table);
-    const uint16_t* entries = reinterpret_cast<const uint16_t*>(data + 12);
-    return entries[index];
-}
-}   // namespace f4m_14014cee0
-
 // @f4 0x14014cee0
 // TESAIForm::SetAggroRadius   tesaiform.cpp:178
 namespace f4m_14014cef0 {
@@ -951,97 +698,6 @@ extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t index, uint32_t va
     }
 }
 }   // namespace f4m_14014cef0
-
-// @f4 0x14014cf20
-// TESAIForm::HasPackage   tesaiform.cpp:435
-namespace f4m_14014cf30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PackageList_HasPackage(void*);
-
-void TESAIForm_HasPackage(Object* apArg1)
-{
-    PackageList_HasPackage(&apArg1->m18);
-}
-}   // namespace f4m_14014cf30
-
-// @f4 0x14014cf30
-// TESAIForm::AddPackage   tesaiform.cpp:445
-namespace f4m_14014cf40 {
-class EntryList;
-
-extern void PackageList_AddPackage(EntryList* entries, void* item);
-
-void TESAIForm_AddPackage(void* record, void* item)
-{
-    char* data = static_cast<char*>(record);
-    EntryList* entries = reinterpret_cast<EntryList*>(data + 0x18);
-    PackageList_AddPackage(entries, item);
-}
-}   // namespace f4m_14014cf40
-
-// @f4 0x14014cf40
-// TESAIForm::MovePackage   tesaiform.cpp:456
-namespace f4m_14014cf50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PackageList_MovePackage(void*);
-
-void TESAIForm_MovePackage(Object* apArg1)
-{
-    PackageList_MovePackage(&apArg1->m18);
-}
-}   // namespace f4m_14014cf50
-
-// @f4 0x14014cf50
-// TESAIForm::InsertPackageAt   tesaiform.cpp:472
-namespace f4m_14014cf60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PackageList_InsertPackageAt(void*);
-
-void TESAIForm_InsertPackageAt(Object* apArg1)
-{
-    PackageList_InsertPackageAt(&apArg1->m18);
-}
-}   // namespace f4m_14014cf60
-
-// @f4 0x14014cf60
-// TESAIForm::DeletePackage   tesaiform.cpp:483
-namespace f4m_14014cf70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void PackageList_RemovePackage(void*);
-
-void TESAIForm_DeletePackage(Object* apArg1)
-{
-    PackageList_RemovePackage(&apArg1->m18);
-}
-}   // namespace f4m_14014cf70
 
 // @f4 0x14014cf70
 // TESAIForm::AddFormChange   tesaiform.cpp:1110
@@ -1270,53 +926,6 @@ bool lambda_62660755(void* const& item)
     return true;
 }
 }   // namespace f4m_14014d180
-
-// @f4 0x14014d1a0
-// TESAIForm::`scalar deleting destructor'
-namespace f4m_14014d1b0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-extern const void* const DAT_142c58bb8[];
-extern const void* const DAT_142c4bf38[];
-
-struct PackageList;
-void PackageList_FreePackageList(PackageList* packages);
-void PackageList_dtor(PackageList* packages);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct PackageList
-{
-    void* tail;
-    void* head;
-};
-
-struct TESAIForm
-{
-    const void* dispatch;
-    uint64_t behaviorSettings;
-    uint64_t combatSettings;
-    PackageList packages;
-
-    TESAIForm* TESAIForm_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-TESAIForm* TESAIForm::TESAIForm_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    dispatch = DAT_142c58bb8;
-    PackageList_FreePackageList(&packages);
-    PackageList_dtor(&packages);
-    dispatch = DAT_142c4bf38;
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14014d1b0
 
 // @f4 0x1429ab7a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162

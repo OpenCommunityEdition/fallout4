@@ -18,13 +18,18 @@ class __declspec(dllexport) hkxAttributeHolder;
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
 
 template void hkArrayUtil::destruct<hkxAttribute>(hkxAttribute *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkxAttributeGroup>(hkxAttributeGroup *, int, hkTrait::TraitBool<0>);
 template hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkxAttributeGroup>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArray<hkxAttribute, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkxAttribute>::~hkArrayBase();
 template hkArrayBase<hkxAttributeGroup>::~hkArrayBase();
 template void hkArrayBase<hkxAttribute>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkxAttributeGroup>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkxAttribute>::clear();
+template void hkArrayBase<hkxAttributeGroup>::clear();
 template void hkArray<hkxAttribute, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkxAttribute>::getCapacity() const;
 template int hkArrayBase<hkxAttributeGroup>::getCapacity() const;

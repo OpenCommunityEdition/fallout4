@@ -158,22 +158,6 @@ bool Filter_Reader_HasData(BoundedCount* self)
 }
 }   // namespace f4m_14004f1e0
 
-// @f4 0x14004f200
-// BGSMod::Filter::Reader::Init   bgsmod_filter.cpp:800
-namespace f4m_14004f200 {
-struct Object
-{
-	void* pValue;
-	unsigned int uiValue;
-};
-
-void Filter_Reader_Init(Object* apThis, void* apValue)
-{
-	apThis->pValue = apValue;
-	apThis->uiValue = 0;
-}
-}   // namespace f4m_14004f200
-
 // @f4 0x14004f210
 // BGSMod::Filter::Stack<BGSMod::Filter::Value,4>::Pop   bgsmod_filter.cpp:78
 namespace f4m_14004f210 {

@@ -3,4 +3,6 @@
 class __declspec(dllexport) TESPackage;
 
 #include "shared/ai/package.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 

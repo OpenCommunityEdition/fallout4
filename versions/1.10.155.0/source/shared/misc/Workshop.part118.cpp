@@ -1655,18 +1655,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429baf10
 
-// @f4 0x1429bb1c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429bb1d0 {
-extern float DEG_15;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15;
-}
-}   // namespace f4m_1429bb1d0
-
 // @f4 0x1429bb1e0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429bb1f0 {
@@ -1678,30 +1666,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15;
 }
 }   // namespace f4m_1429bb1f0
-
-// @f4 0x1429bb430
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429bb440 {
-extern float DEG_1;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1;
-}
-}   // namespace f4m_1429bb440
-
-// @f4 0x1429bb450
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429bb460 {
-extern float DEG_1;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1;
-}
-}   // namespace f4m_1429bb460
 
 // @f4 0x1429bd0e0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

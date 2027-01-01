@@ -14,7 +14,9 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bsportal.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shadowscenenode.h"
@@ -26,6 +28,9 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#ifdef BETAVERSION
+#include "bsmain/bsmodeldb.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

@@ -12,51 +12,6 @@
 #include <string.h>
 #include <stdio.h>
 
-// @f4 0x140a0e4c0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140a0e4d0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140a0e4d0
-
-// @f4 0x140a0e4e0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140a0e4f0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140a0e4f0
-
 // @f4 0x140a0e690
 // HUDAmmoCounter::UpdateDisplayObject   hudammocounter.cpp:60
 namespace f4m_140a0e6a0 {
@@ -534,12 +489,6 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(Object* apThis, Arg1* apArg1)
 	return 0;
 }
 }   // namespace f4m_140a0ed60
-
-// @f4 0x140a0ed70
-// <lambda_31be82fb1fd5889771efb5dfd72fa91e>::<lambda_31be82fb1fd5889771efb5dfd72fa91e>   hudammocounter.cpp:61
-namespace f4m_140a0ed80 {
-void* lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140a0ed80
 
 // @f4 0x140a0ed80
 // <lambda_31be82fb1fd5889771efb5dfd72fa91e>::operator()   hudammocounter.cpp:61
@@ -3887,18 +3836,6 @@ void InitIdentityMatrix_142a784e0()
 }
 }   // namespace f4m_142a784e0
 
-// @f4 0x142a78520
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a78530 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a78530
-
 // @f4 0x142a78530
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a78540 {
@@ -3952,16 +3889,6 @@ void DestroyNiPtrArray_142bc8030() {
     }
 }
 }   // namespace f4m_142bc8030
-
-// @f4 0x142bc8080
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc8090 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bc8090
 
 // @f4 0x142bc8090
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -4,7 +4,11 @@ class __declspec(dllexport) BGSAddonNode;
 class __declspec(dllexport) BGSAddonNodeSoundHandleExtra;
 
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"

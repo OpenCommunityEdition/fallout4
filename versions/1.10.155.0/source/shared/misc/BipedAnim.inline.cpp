@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BipedAnim.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSModelDB { class __declspec(dllexport) HandleListHead; }
+class __declspec(dllexport) OwnedController;
 class __declspec(dllexport) NiNode;
 class __declspec(dllexport) BSFlattenedBoneRef;
+class __declspec(dllexport) WeaponAnimationGraphManagerHolder;
 class __declspec(dllexport) NiObject;
 class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) BipedAnim;
@@ -13,6 +15,7 @@ class __declspec(dllexport) NiStringExtraData;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) TESObjectARMA;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) BSClothExtraData;
 class __declspec(dllexport) BGSTextureSet;
 class __declspec(dllexport) BGSEquipIndex;
 class __declspec(dllexport) NiAVObject;
@@ -22,13 +25,20 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkworld.h"
+#include "bshavok/bsclothextradata.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
+#include "game/magic/modelreferenceeffect.h"
+#include "game/magic/referenceeffectcontrollers.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
@@ -41,6 +51,9 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "shared/animation/weaponanimationgraphmanagerholder.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
@@ -57,6 +70,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "shared/tesforms/objects/tesobjectarma.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "bscore/bstarrayalg.h"
 #endif
@@ -85,8 +99,12 @@ template BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::BSTArray(unsign
 template BSTArrayConstIterator<NiAVObject const *>::BSTArrayConstIterator(NiAVObject const *const *);
 template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BipedAnim *);
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(WeaponAnimationGraphManagerHolder *);
+template BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template NiPointer<BSClothExtraData>::NiPointer(BSClothExtraData *);
 template NiPointer<BSFaceGenNiNode>::NiPointer(BSFaceGenNiNode *);
 template NiPointer<BSLight>::NiPointer();
+template NiPointer<ModelReferenceEffect>::NiPointer();
 template NiPointer<NiLight>::NiPointer(NiLight *);
 template NiPointer<NiLight>::NiPointer();
 template NiPointer<NiObject>::NiPointer(NiObject *);
@@ -94,16 +112,30 @@ template NiPointer<NiObject>::NiPointer();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::RHandleType(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &);
 template BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<NiAVObject const *>::~BSTArrayConstIterator();
+template BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template NiPointer<BSClothExtraData>::~NiPointer();
+template NiPointer<ModelReferenceEffect>::~NiPointer();
 template NiPointer<NiObject>::~NiPointer();
+template BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::operator=(WeaponAnimationGraphManagerHolder *);
+template NiPointer<ModelReferenceEffect> & NiPointer<ModelReferenceEffect>::operator=(NiPointer<ModelReferenceEffect> const &);
+template NiPointer<ModelReferenceEffect> & NiPointer<ModelReferenceEffect>::operator=(ModelReferenceEffect *);
 template NiPointer<NiNode> & NiPointer<NiNode>::operator=(NiPointer<NiNode> const &);
 template NiPointer<NiObject> & NiPointer<NiObject>::operator=(NiObject *);
 template NiPointer<NiTexture> & NiPointer<NiTexture>::operator=(NiPointer<NiTexture> const &);
+template bool BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::operator==(WeaponAnimationGraphManagerHolder const *) const;
+template bool NiPointer<TESObjectREFR>::operator==(TESObjectREFR *) const;
 template bool BSTArrayConstIterator<NiAVObject const *>::operator!=(BSTArrayConstIterator<NiAVObject const *> const &) const;
+template bool BSTSmartPointer<WeaponAnimationGraphManagerHolder, ::BSTSmartPointerIntrusiveRefCount>::operator!=(WeaponAnimationGraphManagerHolder const *) const;
+template bool NiPointer<BSClothExtraData>::operator!=(BSClothExtraData *) const;
 template bool NiPointer<NiAVObject>::operator!=(NiPointer<NiAVObject> const &) const;
 template bool NiPointer<NiNode>::operator!=(NiNode *) const;
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSConnectPoint::Parent * BSTSmartPointerIntrusiveRefCount<BSConnectPoint::Parent>::Acquire(BSConnectPoint::Parent *);
+template WeaponAnimationGraphManagerHolder * BSTSmartPointerIntrusiveRefCount<WeaponAnimationGraphManagerHolder>::Acquire(WeaponAnimationGraphManagerHolder *);
+template BSClothExtraData * NiPointer<BSClothExtraData>::Acquire(BSClothExtraData *);
 template BSFaceGenNiNode * NiPointer<BSFaceGenNiNode>::Acquire(BSFaceGenNiNode *);
+template ModelReferenceEffect * NiPointer<ModelReferenceEffect>::Acquire(ModelReferenceEffect *);
 template NiObject * NiPointer<NiObject>::Acquire(NiObject *);
 template unsigned int BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(BGSObjectInstance const &);
@@ -123,11 +155,15 @@ template BGSDismembermentManager & BSTSingletonSDMBase<BSTSDMTraits<BGSDismember
 template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::QInstanceData() const;
 template BGSDismembermentManager *& BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInstancePtr();
 template TESObjectARMO * BGSObjectInstanceT<TESObjectARMO>::QObject() const;
+template void BSTSmartPointerIntrusiveRefCount<WeaponAnimationGraphManagerHolder>::Release(WeaponAnimationGraphManagerHolder *);
+template void NiPointer<BSClothExtraData>::Release(BSClothExtraData *);
+template void NiPointer<ModelReferenceEffect>::Release(ModelReferenceEffect *);
 template void NiPointer<NiObject>::Release(NiObject *);
 template bool BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::UpdateSize();
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::end() const;
+template hclBSWorld * hkRefPtr<hclBSWorld>::val() const;
 
 #ifdef BETAVERSION
 template bool IsInArray<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance>, BSTArrayHeapAllocator, BGSObjectInstance>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BGSObjectInstance const &, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance> const &);

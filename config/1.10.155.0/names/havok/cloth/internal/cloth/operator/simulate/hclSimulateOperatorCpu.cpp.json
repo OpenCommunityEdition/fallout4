@@ -82,23 +82,5 @@
 "hclProcessFlyingColors_f": "hclProcessFlyingColors",
 "hkLifoAllocator_allocateFromNewSlab": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"8": {
-"??0?$hkLocalBuffer@UParticleInterpolation@hclSimulateOperator@f4m_141ec0100@@@f4m_141ec0100@@QEAA@HPEBD@Z": "??0?$hkLocalBuffer@UParticleInterpolation@hclSimulateOperator@@@@QEAA@HPEBD@Z",
-"??1?$hkLocalBuffer@UParticleInterpolation@hclSimulateOperator@f4m_141ec0170@@@f4m_141ec0170@@QEAA@XZ": "??1?$hkLocalBuffer@UParticleInterpolation@hclSimulateOperator@@@@QEAA@XZ",
-"?hkAllocateStack_f@f4m_141ec0030@@YAPEAUElem@1@H@Z": "??$hkAllocateStack@UParticleInterpolation@hclSimulateOperator@@@@YAPEAUParticleInterpolation@hclSimulateOperator@@HPEBD@Z",
-"?hkAllocate_f@f4m_141ec0000@@YAPEAXH@Z": "??$hkAllocate@VhclCollidable@@@@YAPEAVhclCollidable@@HH@Z",
-"?hkDeallocateStack_f@f4m_141ec0080@@YAXPEAUEntry20@1@H@Z": "??$hkDeallocateStack@UParticleInterpolation@hclSimulateOperator@@@@YAXPEAUParticleInterpolation@hclSimulateOperator@@H@Z",
-"?hkLifoAllocator_allocateFromNewSlab@hkLifoAllocator@f4m_141ec0100@@QEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?hkLifoAllocator_slowBlockFree@f4m_141ec0080@@YAXPEAUScrapHeap@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?hkLifoAllocator_slowBlockFree@hkLifoAllocator@f4m_141ec0170@@QEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"?hkMemoryRouter_easyAlloc@f4m_141ec0000@@YAPEAXPEAXH@Z": "?easyAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@H@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ec0000@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ec0080@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ec0100@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ec0170@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hclProcessFlyingColors_f": "hclProcessFlyingColors",
-"hkLifoAllocator_allocateFromNewSlab": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

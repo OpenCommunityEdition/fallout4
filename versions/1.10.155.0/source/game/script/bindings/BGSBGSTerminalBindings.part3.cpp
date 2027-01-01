@@ -6,43 +6,6 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b84c0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1413b84d0 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
-{
-    ptr->first = first;
-    ptr->second = second;
-    return ptr;
-}
-}   // namespace f4m_1413b84d0
-
-// @f4 0x1413b84e0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1413b84f0 {
-void BSTSmartPointerPrivate_IfHelperDummy();
-
-typedef void (*BoolType)();
-
-static inline BoolType ToBool(void* const* handle)
-{
-    return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
-}
-
-bool lambda_3763db3e_op_call(void*** self, void** other)
-{
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
-    }
-    return *self[1] == 0;
-}
-}   // namespace f4m_1413b84f0
-
 // @f4 0x1413b8520
 // GameScript::`anonymous namespace'::mem_Terminal_ShowOnPipboy   bgsbgsterminalbindings.cpp:28
 namespace f4m_1413b8530 {
@@ -67,20 +30,6 @@ void GameScript_BindBGSTerminalTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x37, "Terminal");
 }
 }   // namespace f4m_1413b8550
-
-// @f4 0x1413b8670
-// <lambda_945513ed98fe878bbde6257e37297368>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1413b8680 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_945513ed_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1413b8680
 
 // @f4 0x1413b86f0
 // <lambda_69a3c76d8f1bcdd2c1fc7a9332b3b4fa>::operator()   bsqueuedresourcecollection.h:216
@@ -110,20 +59,6 @@ bool lambda_d6e678bb_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_1413b8780
 
-// @f4 0x1413b87f0
-// <lambda_1ed15f1a34dde17603cb8761add619a8>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1413b8800 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1ed15f1a_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1413b8800
-
 // @f4 0x1413b8870
 // <lambda_13efb57716e090dcbc225ae103cd1f73>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1413b8880 {
@@ -137,62 +72,6 @@ bool lambda_13efb577_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_1413b8880
-
-// @f4 0x1413b88e0
-// <lambda_6255d55002adc3382806c5e6149c3f3f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1413b88f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6255d550_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1413b88f0
-
-// @f4 0x1413b8930
-// <lambda_6255d55002adc3382806c5e6149c3f3f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1413b8940 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6255d550(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1413b8940
 
 // @f4 0x1413b8990
 // <lambda_dd4e0f8afcc50ae62df0d599e09891ba>::operator()   bsqueuedresourcecollection.h:251
@@ -253,62 +132,6 @@ bool lambda_7b7ed15f(void* item)
     return true;
 }
 }   // namespace f4m_1413b8a10
-
-// @f4 0x1413b8a50
-// <lambda_6f9d85a08876e5ccb033390788d3ea87>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1413b8a60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6f9d85a0_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1413b8a60
-
-// @f4 0x1413b8aa0
-// <lambda_6f9d85a08876e5ccb033390788d3ea87>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1413b8ab0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6f9d85a0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1413b8ab0
 
 // @f4 0x1413b8b20
 // <lambda_4afb12c024e71668f7c8a21c5e6defb1>::operator()   bsqueuedresourcecollection.h:251
@@ -551,22 +374,6 @@ bool BSScript_NativeFunction0_HasStub(Attached12ed* self)
 }
 }   // namespace f4m_1413b8e30
 
-// @f4 0x1413b8e30
-// BSScript::SelfTraits<BGSTerminal>::IsValid   bsscripttypetraits.h:94
-namespace f4m_1413b8e40 {
-class NiObject {
-public:
-    bool BSScript_SelfTraits_IsValid();
-
-    void* vtable;
-};
-
-bool NiObject::BSScript_SelfTraits_IsValid()
-{
-    return vtable != 0;
-}
-}   // namespace f4m_1413b8e40
-
 // @f4 0x1413b8e40
 // BSScript::NativeFunction0<BGSTerminal,void>::MarshallAndDispatch   bsscriptnativefunctionimpl.inl:149
 namespace f4m_1413b8e50 {
@@ -665,183 +472,3 @@ bool __fastcall CheckSlot_1413b8eb0(void* obj) {
     return false;
 }
 }   // namespace f4m_1413b8eb0
-
-// @f4 0x142ad8420
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad8430 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad8430
-
-// @f4 0x142ad8430
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad8440 {
-class BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad8440
-
-// @f4 0x142ad8460
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad8470 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad8470
-
-// @f4 0x142ad8490
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad84a0 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad84a0
-
-// @f4 0x142ad84c0
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad84d0 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad84d0
-
-// @f4 0x142ad84f0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad8500 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad8500
-
-// @f4 0x142bf91c0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bf91d0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bf91d0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bf91d0
-
-// @f4 0x142bf9280
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf9290 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bf9290
-
-// @f4 0x142bf9290
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf92a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bf92a0
-
-// @f4 0x142bf92a0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf92b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bf92b0
-
-// @f4 0x142bf92b0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf92c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bf92c0
-
-// @f4 0x142bf92c0
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf92d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bf92d0

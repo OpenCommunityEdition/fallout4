@@ -16,8 +16,11 @@ class __declspec(dllexport) NiBound;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundaabb.h"
 #include "bsmain/bsmultiboundnode.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -28,7 +31,9 @@ class __declspec(dllexport) NiBound;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/custom/collide/shape/material/hknpbsmaterial.h"
+#include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/formcomponents/teschildcell.h"
@@ -55,6 +60,7 @@ template BSScrapArray<BGSTextureSet *>::BSScrapArray();
 template BSScrapArray<TESGrass *>::BSScrapArray();
 template BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<TESGrass *, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::BSTArray();
 template BSTTuple<void (*)(void *, bool), void *>::BSTTuple(void (*const &)(void *, bool), void *const &);
 template ConcreteFormFactory<TESObjectLAND, 75>::ConcreteFormFactory(char const *);
 template NiPointer<BGSQueuedGrassModelHandles>::NiPointer(BGSQueuedGrassModelHandles *);
@@ -63,11 +69,13 @@ template hkArray<hknpBSMaterial, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpBSMaterial>::hkArrayBase();
 template BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<TESGrass *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::~BSTArray();
 template ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory();
 template NiPointer<BGSQueuedGrassModelHandles>::~NiPointer();
 template NiPointer<NiAlphaProperty>::~NiPointer();
 template hkArray<hknpBSMaterial, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpBSMaterial>::~hkArrayBase();
+template void hkRefPtr<hknpShape const>::operator delete(void *, unsigned __int64);
 template bool NiPointer<NiTexture>::operator==(NiPointer<NiTexture> const &) const;
 template BGSTextureSet *const & BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESGrass *& BSTArray<TESGrass *, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -83,9 +91,11 @@ template unsigned int BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::AddUnini
 template unsigned int BSTArray<TESGrass *, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<TESGrass *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::Clear(bool);
 template TESForm * ConcreteFormFactory<TESObjectLAND, 75>::Create();
 template void BSTArray<BGSTextureSet *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<TESGrass *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectLAND, 75>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectLAND, 75>::GetFormName() const;
 template TESGrass *const & BSSimpleList<TESGrass *>::GetItem() const;

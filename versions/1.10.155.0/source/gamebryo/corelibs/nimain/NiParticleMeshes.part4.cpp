@@ -89,89 +89,6 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace f4m_141bd40b0
 
-// @f4 0x141bd4190
-// NiParticleMeshes::LoadBinary   niparticlemeshes.cpp:143
-namespace f4m_141bd41a0 {
-void NiParticles_LoadBinary();
-
-void NiParticleMeshes_LoadBinary(void)
-{
-    NiParticles_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bd41a0
-
-// @f4 0x141bd41a0
-// NiParticleMeshes::LinkObject   niparticlemeshes.cpp:148
-namespace f4m_141bd41b0 {
-void NiParticles_LinkObject();
-
-void NiParticleMeshes_LinkObject(void)
-{
-    NiParticles_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd41b0
-
-// @f4 0x141bd41b0
-// NiParticleMeshes::RegisterStreamables   niparticlemeshes.cpp:153
-namespace f4m_141bd41c0 {
-void NiParticles_RegisterStreamables();
-
-void NiParticleMeshes_RegisterStreamables(void)
-{
-    NiParticles_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd41c0
-
-// @f4 0x141bd41c0
-// NiParticleMeshes::SaveBinary   niparticlemeshes.cpp:158
-namespace f4m_141bd41d0 {
-void NiParticles_SaveBinary();
-
-void NiParticleMeshes_SaveBinary(void)
-{
-    NiParticles_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bd41d0
-
-// @f4 0x141bd41d0
-// NiParticleMeshes::IsEqual   niparticlemeshes.cpp:163
-namespace f4m_141bd41e0 {
-void NiParticles_IsEqual();
-
-void NiParticleMeshes_IsEqual(void)
-{
-    NiParticles_IsEqual();
-    return;
-}
-}   // namespace f4m_141bd41e0
-
-// @f4 0x141bd42a0
-// NiParticleMeshes::NiParticleMeshes   niparticlemeshes.cpp:24
-namespace f4m_141bd42b0 {
-extern "C" void NiParticles_ctor(void* self);
-extern "C" void* DAT_142e1a618;
-
-struct NiParticleMeshes_141bd42b0 {
-    void* vtable;
-    uint8_t unk08[0x168];
-    uint32_t unk170;
-    uint8_t unk174;
-};
-
-extern "C" NiParticleMeshes_141bd42b0* NiParticleMeshes_ctor(NiParticleMeshes_141bd42b0* self)
-{
-    NiParticles_ctor(self);
-    self->vtable = &DAT_142e1a618;
-    self->unk174 = 1;
-    self->unk170 = 0;
-    return self;
-}
-}   // namespace f4m_141bd42b0
-
 // @f4 0x141bd42e0
 // NiParticleMeshes::UpdateDownwardPass   niparticlemeshes.cpp:68
 namespace f4m_141bd42f0 {
@@ -194,24 +111,6 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
     BSGeometry_UpdateDownwardPass(rcx, rdx);
 }
 }   // namespace f4m_141bd42f0
-
-// @f4 0x141bd4300
-// NiParticleMeshes::UpdateSelectedDownwardPass   niparticlemeshes.cpp:79
-namespace f4m_141bd4310 {
-void BSGeometry_UpdateSelectedDownwardPass();
-
-struct Mesh
-{
-    uint8_t unknown000[0x170];
-    uint32_t flags;
-};
-
-void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& flags)
-{
-    object->flags = flags;
-    BSGeometry_UpdateSelectedDownwardPass();
-}
-}   // namespace f4m_141bd4310
 
 // @f4 0x141bd4320
 // NiParticleMeshes::UpdateRigidDownwardPass   niparticlemeshes.cpp:90
@@ -568,53 +467,6 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	v0->u108 = v0->u108 & 0xffffffffffffffef;
 }
 }   // namespace f4m_141bd4490
-
-// @f4 0x141bd44f0
-// NiParticleMeshes::NiParticleMeshes   niparticlemeshes.cpp:32
-namespace f4m_141bd4500 {
-extern "C" void NiParticles_ctor_2(void* self);
-extern "C" void* DAT_142e1a618;
-
-struct NiParticleMeshes_141bd42b0 {
-    void* vtable;
-    uint8_t unk08[0x168];
-    uint32_t unk170;
-    uint8_t unk174;
-};
-
-extern "C" NiParticleMeshes_141bd42b0* NiParticleMeshes_ctor_2(NiParticleMeshes_141bd42b0* self)
-{
-    NiParticles_ctor_2(self);
-    self->vtable = &DAT_142e1a618;
-    self->unk174 = 1;
-    self->unk170 = 0;
-    return self;
-}
-}   // namespace f4m_141bd4500
-
-// @f4 0x141bd4550
-// NiParticleMeshes::`scalar deleting destructor'
-namespace f4m_141bd4560 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiParticles_dtor(void*, int);
-
-void* NiParticleMeshes_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiParticles_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bd4560
 
 // @f4 0x142af0040
 // `dynamic initializer for 'NiParticleMeshes::ms_RTTI''   niparticlemeshes.cpp:19

@@ -7,14 +7,21 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #endif
 
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/movement/staticavoidnodemanager.h"
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #endif

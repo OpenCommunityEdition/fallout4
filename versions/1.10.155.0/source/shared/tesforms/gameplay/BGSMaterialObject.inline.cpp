@@ -4,6 +4,8 @@ class __declspec(dllexport) NiStream;
 
 #include "bscore/bstarray.h"
 #include "bsmain/bsmaterialobject.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"

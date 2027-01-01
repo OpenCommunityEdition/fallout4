@@ -2403,65 +2403,6 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* self)
 }
 }   // namespace f4m_140661eb0
 
-// @f4 0x140661f50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140661f60 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140661f60
-
-// @f4 0x140661fa0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140661fb0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140661fb0
-
 // @f4 0x140662110
 // GetUnarmedWeapon   combatformulas.cpp:1288
 namespace f4m_140662120 {
@@ -2767,18 +2708,6 @@ void init_DeathclawAOEAttackExplosion()
     atexit_f(destroy_DeathclawAOEAttackExplosion);
 }
 }   // namespace f4m_142a14bd0
-
-// @f4 0x142a14c00
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a14c10 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a14c10
 
 // @f4 0x142a14c10
 // `dynamic initializer for 'FailSafeCameraPath_DO''   combatformulas.cpp:233
@@ -3119,18 +3048,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a17a00
 
-// @f4 0x142a20990
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a209a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a209a0
-
 // @f4 0x142a209b0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a209c0 {
@@ -3142,30 +3059,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a209c0
-
-// @f4 0x142a23de0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a23df0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a23df0
-
-// @f4 0x142a23e00
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a23e10 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a23e10
 
 // @f4 0x142a29770
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -3206,44 +3099,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459dc2b8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a297b0
-
-// @f4 0x142b92280
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b92290 {
-struct HandleObject {
-    virtual void Destroy();
-    virtual void DeleteThis();
-
-    long referenceState;
-
-    void Release() {
-        const uint32_t remaining = _InterlockedExchangeAdd(&referenceState, -1) - 1;
-        if (!(remaining & 0x3ff)) {
-            DeleteThis();
-        }
-    }
-};
-
-struct ObjectHandleSlot {
-    HandleObject* object;
-    uint32_t generation;
-    uint32_t nextFreeSlot;
-};
-
-const int32_t HandleSlotCount = 1 << 21;
-extern ObjectHandleSlot DAT_1438cd038[HandleSlotCount];
-
-void destroy_HandleEntries() {
-    int32_t index = HandleSlotCount - 1;
-    ObjectHandleSlot* slot = DAT_1438cd038 + HandleSlotCount;
-    do {
-        HandleObject* object = (--slot)->object;
-        if (object) {
-            object->Release();
-        }
-    } while (--index >= 0);
-}
-}   // namespace f4m_142b92290
 
 // @f4 0x142b92320
 // `dynamic atexit destructor for 'ActionAttackMissed''

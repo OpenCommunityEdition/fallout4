@@ -4,23 +4,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141bc5e90
-// NiMainSDM::NiMainSDM   nimainsdm.cpp:41
-namespace f4m_141bc5ea0 {
-extern uint32_t siCounter;
-
-void ShutdownSceneObjectTypes();
-void NiMainSDM_Init();
-void NiStaticDataManager_SetRootLibrary(void (*initializer)(), void (*shutdown)());
-
-void* NiMainSDM_ctor(void* object)
-{
-    if (siCounter++ == 0)
-        NiStaticDataManager_SetRootLibrary(NiMainSDM_Init, ShutdownSceneObjectTypes);
-    return object;
-}
-}   // namespace f4m_141bc5ea0
-
 // @f4 0x141bc5ed0
 // NiMainSDM::Init   nimainsdm.cpp:69
 namespace f4m_141bc5ee0 {

@@ -1,12 +1,4 @@
 {
-"2": {
-"?ComputeParticleDistanceFadeSettings@NiParticles@f4m_141bb7110@@QEBAMAEBVNiPoint3@@0@Z": "?ComputeParticleDistanceFadeSettings@NiParticles@@QEBAMAEBVNiPoint3@@0@Z",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "??0BSGeometry@f4m_141bb6900@@QEAA@XZ": "??0BSGeometry@@QEAA@XZ",
 "??0BSGeometry@f4m_141bb6f50@@QEAA@XZ": "??0BSGeometry@@QEAA@XZ",
@@ -66,7 +58,6 @@
 "?NiObjectNET_SetName@f4m_141bb6ac0@@YAXPEAUObject_141bb6ac0@1@PEAX@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
 "?NiParticles_CopyMembers@f4m_141bb6a10@@YAX_K0@Z": "?CopyMembers@NiParticles@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiParticles_IsEqual@f4m_141bb6e50@@YAXXZ": "?IsEqual@NiParticles@@UEAA_NPEAVNiObject@@@Z",
-"?NiParticles_IsParticlesGeom@f4m_141bb7060@@YAPEAVNiParticles@1@PEAV21@@Z": "?IsParticlesGeom@NiParticles@@UEAAPEAV1@XZ",
 "?NiParticles_LoadBinary@f4m_141bb6ac0@@YAXPEAUObject_141bb6ac0@1@PEAUSaveData_141bb6ac0@1@@Z": "?LoadBinary@NiParticles@@UEAAXAEAVNiStream@@@Z",
 "?NiParticles_RecordParticleUpdate@f4m_141bb70f0@@YAXH@Z": "?RecordParticleUpdate@NiParticles@@SAXI@Z",
 "?NiParticles_RegisterStreamables@NiParticles@f4m_141bb6d40@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiParticles@@UEAA_NAEAVNiStream@@@Z",

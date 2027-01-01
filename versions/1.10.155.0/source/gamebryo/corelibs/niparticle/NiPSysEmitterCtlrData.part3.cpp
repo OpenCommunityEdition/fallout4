@@ -82,30 +82,6 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c6fac0
 
-// @f4 0x141c6fc30
-// NiPSysEmitterCtlrData::LinkObject   nipsysemitterctlrdata.cpp:136
-namespace f4m_141c6fc40 {
-void NiObject_LinkObject();
-
-void NiPSysEmitterCtlrData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c6fc40
-
-// @f4 0x141c6fc40
-// NiPSysEmitterCtlrData::RegisterStreamables   nipsysemitterctlrdata.cpp:141
-namespace f4m_141c6fc50 {
-void NiObject_RegisterStreamables();
-
-void NiPSysEmitterCtlrData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6fc50
-
 // @f4 0x141c6fc50
 // NiPSysEmitterCtlrData::SaveBinary   nipsysemitterctlrdata.cpp:146
 namespace f4m_141c6fc60 {
@@ -244,89 +220,6 @@ bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtl
 	return true;
 }
 }   // namespace f4m_141c6fd80
-
-// @f4 0x141c6ffa0
-// NiPSysEmitterCtlrData::GuaranteeKeysAtStartAndEnd   nipsysemitterctlrdata.cpp:58
-namespace f4m_141c6ffb0 {
-// One dynamic array: element count followed by its heap block.
-struct Array {
-    BSTArrayBase base;
-    BSTArrayHeapAllocator alloc;
-};
-
-struct Owner {
-    uint8_t pad0[0x10];
-    Array a;
-    Array b;
-};
-
-void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int group, uint32_t column, void* item, uint32_t* count, float f1, float f2);
-
-// NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd: runs the shared dispatcher over both arrays of the object.
-void NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd(Owner* obj, float f1, float f2)
-{
-    if (obj->a.base.size > 0) {
-        void* item = obj->a.alloc.data;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, obj->a.alloc.capacity, &item, &obj->a.base.size, f1, f2);
-        obj->a.alloc.data = item;
-    }
-    if (obj->b.base.size > 0) {
-        void* item = obj->b.alloc.data;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(5, obj->b.alloc.capacity, &item, &obj->b.base.size, f1, f2);
-    }
-}
-}   // namespace f4m_141c6ffb0
-
-// @f4 0x141c70040
-// NiPSysEmitterCtlrData::NiPSysEmitterCtlrData   nipsysemitterctlrdata.cpp:34
-namespace f4m_141c70050 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
-	char pad25[0x3];
-	unsigned int u28;
-	char pad2c[0x4];
-	unsigned __int64 u30;
-	unsigned int u38;
-	unsigned char u3c;
-};
-extern void* DAT_142e294b8[];
-void NiObject_ctor(Object* apThis);
-
-Object* NiPSysEmitterCtlrData_ctor(Object* apThis)
-{
-	NiObject_ctor(apThis);
-	apThis->pVtable = DAT_142e294b8;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u3c = 0;
-	return apThis;
-}
-}   // namespace f4m_141c70050
-
-// @f4 0x141c70090
-// CreateNS_NiPSysEmitterCtlrData::Create   nipsysemitterctlrdata.cpp:81
-namespace f4m_141c700a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysEmitterCtlrData_CreateObject();
-
-void CreateNS_NiPSysEmitterCtlrData_Create(void)
-{
-    NiPSysEmitterCtlrData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c700a0
 
 // @f4 0x141c700a0
 // NiPSysEmitterCtlrData::`scalar deleting destructor'

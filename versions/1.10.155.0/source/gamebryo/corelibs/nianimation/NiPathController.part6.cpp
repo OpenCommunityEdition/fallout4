@@ -1757,19 +1757,6 @@ void NiPathController_SetConstantVelocityData(Self* self)
 }
 }   // namespace f4m_141c42250
 
-// @f4 0x141c42400
-// CreateNS_NiPathController::Create   nipathcontroller.cpp:653
-namespace f4m_141c42410 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPathController_CreateObject();
-
-void CreateNS_NiPathController_Create(void)
-{
-    NiPathController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c42410
-
 // @f4 0x141c42570
 // NiPathController::`scalar deleting destructor'
 namespace f4m_141c42580 {

@@ -186,18 +186,6 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* a1)
 }
 }   // namespace f4m_141c559a0
 
-// @f4 0x141c55a60
-// NiBSplineInterpolator::LinkObject   nibsplineinterpolator.cpp:149
-namespace f4m_141c55a70 {
-void NiInterpolator_LinkObject();
-
-void NiBSplineInterpolator_LinkObject(void)
-{
-    NiInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c55a70
-
 // @f4 0x141c55a70
 // NiBSplineInterpolator::RegisterStreamables   nibsplineinterpolator.cpp:154
 namespace f4m_141c55a80 {
@@ -454,17 +442,6 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *argument1,uint16_t 
 }
 }   // namespace f4m_141c55ca0
 
-// @f4 0x141c55d00
-// NiBSplineInterpolator::UsesCompressedControlPoints   nibsplineinterpolator.cpp:74
-namespace f4m_141c55d10 {
-class NiBSplineColorInterpolator;
-
-bool NiBSplineInterpolator_UsesCompressedControlPoints(const NiBSplineColorInterpolator*)
-{
-    return false;
-}
-}   // namespace f4m_141c55d10
-
 // @f4 0x141c55d10
 // NiBSplineInterpolator::GetAllocatedSize   nibsplineinterpolator.cpp:80
 namespace f4m_141c55d20 {
@@ -560,16 +537,6 @@ unsigned int NiBSplineInterpolator::GetAllocatedSize(unsigned short usChannel) c
     return static_cast<unsigned int>(sizeof(float) * (GetControlPointCount(usChannel) * GetControlPointDimension(usChannel)));
 }
 }   // namespace f4m_141c55d20
-
-// @f4 0x141c55db0
-// NiBSplineInterpolator::Collapse   nibsplineinterpolator.cpp:34
-namespace f4m_141c55dc0 {
-class NiBSplineColorInterpolator;
-
-void NiBSplineInterpolator_Collapse(NiBSplineColorInterpolator*)
-{
-}
-}   // namespace f4m_141c55dc0
 
 // @f4 0x141c55dc0
 // NiBSplineInterpolator::GetData   nibsplineinterpolator.cpp:57
@@ -691,27 +658,6 @@ void NiBSplineInterpolator::SetData(NiBSplineData* data, NiBSplineBasisData* bas
     this->m_spBasisData = basisData;
 }
 }   // namespace f4m_141c55de0
-
-// @f4 0x141c55e80
-// NiBSplineInterpolator::GuaranteeTimeRange   nibsplineinterpolator.cpp:39
-namespace f4m_141c55e90 {
-class NiBSplineColorInterpolator;
-
-void NiBSplineInterpolator_GuaranteeTimeRange(NiBSplineColorInterpolator*)
-{
-}
-}   // namespace f4m_141c55e90
-
-// @f4 0x141c55e90
-// NiBSplineInterpolator::GetSequenceInterpolator   nibsplineinterpolator.cpp:45
-namespace f4m_141c55ea0 {
-class NiBSplineColorInterpolator;
-
-int NiBSplineInterpolator_GetSequenceInterpolator(const NiBSplineColorInterpolator*)
-{
-    return 0;
-}
-}   // namespace f4m_141c55ea0
 
 // @f4 0x141c55ea0
 // NiBSplineInterpolator::NiBSplineInterpolator   nibsplineinterpolator.cpp:26

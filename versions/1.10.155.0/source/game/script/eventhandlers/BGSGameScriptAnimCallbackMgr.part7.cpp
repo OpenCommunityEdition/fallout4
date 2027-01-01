@@ -4645,18 +4645,6 @@ void BSTThreadScrapSTLAllocator_deallocate(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_1412d4520
 
-// @f4 0x142ad2340
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad2350 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad2350
-
 // @f4 0x142ad23b0
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sOnAnimationEventC''   bgsgamescriptanimcallbackmgr.cpp:26
 namespace f4m_142ad23c0 {

@@ -6,6 +6,8 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add<char *>(char *);

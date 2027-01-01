@@ -4,14 +4,21 @@ class __declspec(dllexport) NiPSysModifier;
 class __declspec(dllexport) BSTerrainEffect;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) ITweenerNodeFollowerSetup;
+class __declspec(dllexport) hkVector4f;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrycache.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/movement/itweenernodefollowersetup.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bsterraineffect.h"
 

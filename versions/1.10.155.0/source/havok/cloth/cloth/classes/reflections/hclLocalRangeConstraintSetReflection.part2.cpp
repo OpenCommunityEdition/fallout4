@@ -129,29 +129,6 @@ hclLocalRangeConstraintSet::hclLocalRangeConstraintSet()
 }
 }   // namespace f4m_141dfc0a0
 
-// @f4 0x141dfc1a0
-// hclLocalRangeConstraintSet::`scalar deleting destructor'
-namespace f4m_141dfc1b0 {
-void hclLocalRangeConstraintSet_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclLocalRangeConstraintSet; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclLocalRangeConstraintSet(void* object, uint32_t flags) {
-    hclLocalRangeConstraintSet_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 64 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dfc1b0
-
 // @f4 0x142b0c8f0
 // `dynamic initializer for 'hclLocalRangeConstraintSetClass''   hcllocalrangeconstraintsetreflection.cpp:137
 namespace f4m_142b0c900 {

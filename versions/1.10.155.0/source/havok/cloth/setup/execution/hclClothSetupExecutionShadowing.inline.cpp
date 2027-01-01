@@ -4,10 +4,12 @@
 class __declspec(dllexport) hclInputConvertOperator;
 class __declspec(dllexport) hclOutputConvertOperator;
 class __declspec(dllexport) hclShadowBufferDefinition;
+class __declspec(dllexport) hclStaticShadowBufferDefinition;
 #endif
 
 #ifdef BETAVERSION
 #include "havok/cloth/cloth/buffer/shadow/hclshadowbufferdefinition.h"
+#include "havok/cloth/cloth/buffer/staticshadow/hclstaticshadowbufferdefinition.h"
 #include "havok/cloth/cloth/operator/convert/hclinputconvertoperator.h"
 #include "havok/cloth/cloth/operator/convert/hcloutputconvertoperator.h"
 #include "havok/common/base/container/array/hkarrayutil.h"

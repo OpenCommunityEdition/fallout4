@@ -93,30 +93,6 @@ void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream)
 }
 }   // namespace f4m_141c6cac0
 
-// @f4 0x141c6cb40
-// NiPSysBoxEmitter::LinkObject   nipsysboxemitter.cpp:97
-namespace f4m_141c6cb50 {
-void NiPSysVolumeEmitter_LinkObject();
-
-void NiPSysBoxEmitter_LinkObject(void)
-{
-    NiPSysVolumeEmitter_LinkObject();
-    return;
-}
-}   // namespace f4m_141c6cb50
-
-// @f4 0x141c6cb50
-// NiPSysBoxEmitter::RegisterStreamables   nipsysboxemitter.cpp:102
-namespace f4m_141c6cb60 {
-void NiPSysVolumeEmitter_RegisterStreamables();
-
-void NiPSysBoxEmitter_RegisterStreamables(void)
-{
-    NiPSysVolumeEmitter_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6cb60
-
 // @f4 0x141c6cb60
 // NiPSysBoxEmitter::SaveBinary   nipsysboxemitter.cpp:107
 namespace f4m_141c6cb70 {
@@ -260,18 +236,6 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
 }
 }   // namespace f4m_141c6cd10
 
-// @f4 0x141c6ce10
-// NiPSysBoxEmitter::ProcessClone   nipsysboxemitter.cpp:76
-namespace f4m_141c6ce20 {
-void NiPSysVolumeEmitter_ProcessClone();
-
-void NiPSysBoxEmitter_ProcessClone(void)
-{
-    NiPSysVolumeEmitter_ProcessClone();
-    return;
-}
-}   // namespace f4m_141c6ce20
-
 // @f4 0x141c6ce20
 // NiPSysBoxEmitter::NiPSysBoxEmitter   nipsysboxemitter.cpp:39
 namespace f4m_141c6ce30 {
@@ -294,19 +258,6 @@ Object* NiPSysBoxEmitter_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c6ce30
-
-// @f4 0x141c6d030
-// CreateNS_NiPSysBoxEmitter::Create   nipsysboxemitter.cpp:85
-namespace f4m_141c6d040 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysBoxEmitter_CreateObject();
-
-void CreateNS_NiPSysBoxEmitter_Create(void)
-{
-    NiPSysBoxEmitter_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6d040
 
 // @f4 0x141c6d050
 // NiPSysBoxEmitter::`scalar deleting destructor'

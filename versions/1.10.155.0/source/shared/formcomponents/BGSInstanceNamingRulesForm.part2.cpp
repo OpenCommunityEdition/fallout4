@@ -17,34 +17,6 @@ S* BGSInstanceNamingRulesForm_ctor(S* self) {
 }
 }   // namespace f4m_140049fc0
 
-// @f4 0x140049ff0
-// BGSInstanceNamingRulesForm::InitializeDataComponent   bgsinstancenamingrulesform.cpp:34
-namespace f4m_140049ff0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-};
-
-
-void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
-    return;
-}
-}   // namespace f4m_140049ff0
-
-// @f4 0x14004a000
-// BGSInstanceNamingRulesForm::ClearDataComponent   bgsinstancenamingrulesform.cpp:42
-namespace f4m_14004a000 {
-void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_14004a000
-
 // @f4 0x14004a010
 // BGSInstanceNamingRulesForm::InitComponent   bgsinstancenamingrulesform.cpp:49
 namespace f4m_14004a010 {

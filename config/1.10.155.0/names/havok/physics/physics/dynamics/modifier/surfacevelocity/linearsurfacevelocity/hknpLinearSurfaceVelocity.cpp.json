@@ -5,13 +5,6 @@
 "3": {
 "??0hknpLinearSurfaceVelocity@f4m_1414b9c20@@QEAA@AEBVhkVector4f@@W4Space@hknpSurfaceVelocity@1@W4ProjectMethod@01@@Z": "??0hknpLinearSurfaceVelocity@@QEAA@AEBVhkVector4f@@W4Space@hknpSurfaceVelocity@@W4ProjectMethod@0@@Z",
 "??_7hknpLinearSurfaceVelocity@f4m_1414b9c20@@6B@": "??_7hknpLinearSurfaceVelocity@@6B@",
-"?target_1414b9f20@f4m_1414b9f20@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpLinearSurfaceVelocity@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"4": {
-"?hkMemoryRouter_s_memoryRouter@f4m_1414b9e50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpLinearSurfaceVelocity_op_delete@f4m_1414b9e50@@YAXPEAUGameObject@1@_K@Z": "??3hknpLinearSurfaceVelocity@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

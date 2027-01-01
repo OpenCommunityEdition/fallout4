@@ -3,30 +3,6 @@
 #include <intrin.h>
 #include <float.h>
 
-// @f4 0x141c23cf0
-// NiAnimationSDM::NiAnimationSDM   nianimationsdm.cpp:24
-namespace f4m_141c23d00 {
-extern int siCounter;
-
-void NiAnimationSDM_Init();
-void NiAnimationSDM_Shutdown();
-void NiStaticDataManager_AddLibrary(void (*initialize)(), void (*shutdown)());
-
-// One of the objects that share a reference count over a subsystem's start-up and shut-down routines.
-struct SubsystemUser_141c23d00
-{
-    SubsystemUser_141c23d00* NiAnimationSDM_ctor();
-};
-
-// Registers the subsystem's routines for the first user only.
-SubsystemUser_141c23d00* SubsystemUser_141c23d00::NiAnimationSDM_ctor()
-{
-    if (siCounter++ == 0)
-        NiStaticDataManager_AddLibrary(NiAnimationSDM_Init, NiAnimationSDM_Shutdown);
-    return this;
-}
-}   // namespace f4m_141c23d00
-
 // @f4 0x141c23d30
 // NiAnimationSDM::Init   nianimationsdm.cpp:123
 namespace f4m_141c23d40 {

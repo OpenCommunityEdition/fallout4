@@ -297,6 +297,10 @@ template Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Sc
 template Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>::~Pair();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::~SPtr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>>::~UnboxArgV0();
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>>::~UnboxArgV0();
 template Scaleform::GFx::AS3::UnboxArgV1<long, Scaleform::GFx::ASString const &>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<long, unsigned long>::~UnboxArgV1();
 template Scaleform::GFx::AS3::UnboxArgV1<long, double>::~UnboxArgV1();

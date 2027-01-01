@@ -7,51 +7,6 @@
 #include "TESForm.h"
 #include <new>
 
-// @f4 0x1413b58f0
-// <lambda_df608cef0ca25deb588a8c4d86477174>::operator()   bgsbasealias.h:166
-namespace f4m_1413b5900 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_df608cef_op_call: notify the optional object, then report success.
-int lambda_df608cef_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_1413b5900
-
-// @f4 0x1413b5920
-// <lambda_df608cef0ca25deb588a8c4d86477174>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1413b5930 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_df608cef(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1413b5930
-
 // @f4 0x1413b5950
 // GameScript::`anonymous namespace'::mem_Scene_ForceStart   bgsbgsscenebindings.cpp:26
 namespace f4m_1413b5960 {

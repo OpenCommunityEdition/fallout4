@@ -76,32 +76,6 @@ BSSystemFileStorage::BSSystemFileStorage(const char* path, uint32_t accessMode, 
 }
 }   // namespace f4m_141b62a60
 
-// @f4 0x141b62ad0
-// BSSystemFileStorage::~BSSystemFileStorage   bssystemfilestorage.cpp:39
-namespace f4m_141b62ae0 {
-struct Member20
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	Member20 k20;
-};
-extern void* DAT_142e10490[];
-void BSSystemFile_dtor(void* apThis);
-void BSStorage_dtor(Object* apThis);
-
-void BSSystemFileStorage_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142e10490;
-	BSSystemFile_dtor(&apThis->k20);
-	BSStorage_dtor(apThis);
-}
-}   // namespace f4m_141b62ae0
-
 // @f4 0x141b62b00
 // BSSystemFileStorage::IsGood   bssystemfilestorage.cpp:46
 namespace f4m_141b62b10 {
@@ -305,34 +279,3 @@ uint32_t FileStorage_141b62c80::Write(uint64_t size, const void* buf)
     return 2;
 }
 }   // namespace f4m_141b62c80
-
-// @f4 0x141b62de0
-// BSSystemFileStorage::`scalar deleting destructor'
-namespace f4m_141b62df0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e10490[];
-void BSSystemFile_dtor(void* ptr);
-void BSStorage_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSSystemFileStorage_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142e10490;
-    BSSystemFile_dtor(reinterpret_cast<uint8_t*>(self) + 32);
-    BSStorage_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141b62df0

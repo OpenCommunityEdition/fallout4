@@ -5,6 +5,10 @@ class __declspec(dllexport) BGSProcedureUnlock;
 namespace LockUtils { struct __declspec(dllexport) FindActorToWarn; }
 class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"

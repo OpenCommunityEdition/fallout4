@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESProduceForm;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesproduceform.h"

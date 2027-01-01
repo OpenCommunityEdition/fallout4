@@ -35,41 +35,6 @@ extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_
 }
 }   // namespace f4m_141c7eba0
 
-// @f4 0x141c7ebe0
-// BSPSysRecycleBoundModifier::LoadBinary   bspsysrecycleboundmodifier.cpp:132
-namespace f4m_141c7ebf0 {
-struct Object;
-
-struct Member30_Object
-{
-	char data[0xc];
-};
-
-struct Member3c_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x30];
-	Member30_Object k30;
-	Member3c_Object k3c;
-};
-
-void NiPSysModifier_LoadBinary();
-void NiPoint3_LoadBinary(void*, unsigned __int64);
-void NiStream_ReadLinkID(unsigned __int64);
-
-void BSPSysRecycleBoundModifier_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
-{
-	NiPSysModifier_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->k30, auiArg1);
-	NiPoint3_LoadBinary(&apThis->k3c, auiArg1);
-	NiStream_ReadLinkID(auiArg1);
-}
-}   // namespace f4m_141c7ebf0
-
 // @f4 0x141c7ec30
 // BSPSysRecycleBoundModifier::LinkObject   bspsysrecycleboundmodifier.cpp:143
 namespace f4m_141c7ec40 {
@@ -179,60 +144,6 @@ extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* se
     return result;
 }
 }   // namespace f4m_141c7eca0
-
-// @f4 0x141c7ece0
-// BSPSysRecycleBoundModifier::SaveBinary   bspsysrecycleboundmodifier.cpp:121
-namespace f4m_141c7ecf0 {
-struct Object;
-class Arg1;
-
-struct Member30_Object
-{
-	char data[0xc];
-};
-
-struct Member3c_Object
-{
-	char data[0xc];
-};
-
-struct Object
-{
-	char pad00[0x30];
-	Member30_Object k30;
-	Member3c_Object k3c;
-	unsigned __int64 u48;
-};
-
-class Arg1
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
-};
-
-void NiPSysModifier_SaveBinary();
-void NiPoint3_SaveBinary(void*, Arg1*);
-
-void BSPSysRecycleBoundModifier_SaveBinary(Object* apThis, Arg1* apArg1)
-{
-	NiPSysModifier_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->k30, apArg1);
-	NiPoint3_SaveBinary(&apThis->k3c, apArg1);
-	apArg1->V11(apThis->u48);
-}
-}   // namespace f4m_141c7ecf0
 
 // @f4 0x141c7edb0
 // BSPSysRecycleBoundModifier::CreateObject   bspsysrecycleboundmodifier.cpp:116
@@ -508,19 +419,6 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
     static_cast<BSPSysRecycleBoundModifier*>(clone)->m_spBoundObject = static_cast<NiAVObject*>(boundClone);
 }
 }   // namespace f4m_141c7f450
-
-// @f4 0x141c7f550
-// CreateNS_BSPSysRecycleBoundModifier::Create   bspsysrecycleboundmodifier.cpp:116
-namespace f4m_141c7f560 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysRecycleBoundModifier_CreateObject();
-
-void CreateNS_BSPSysRecycleBoundModifier_Create(void)
-{
-    BSPSysRecycleBoundModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c7f560
 
 // @f4 0x141c7f560
 // BSPSysRecycleBoundModifier::`scalar deleting destructor'

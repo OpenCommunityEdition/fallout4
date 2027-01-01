@@ -28,10 +28,5 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141e03940@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?init_hclTaperedCapsuleShapeClass@f4m_142b0f690@@YAXXZ": "`dynamic initializer for 'hclTaperedCapsuleShapeClass''",
 "?init_hclTaperedCapsuleShapeTypeInfo@f4m_142b0f700@@YAXXZ": "`dynamic initializer for 'hclTaperedCapsuleShapeTypeInfo''"
-},
-"3": {
-"?hclTaperedCapsuleShape_op_delete@f4m_141e038f0@@YAXPEAX_K@Z": "??3hclTaperedCapsuleShape@@SAXPEAX_K@Z",
-"?hclTaperedCapsuleShape_op_new@f4m_141e038e0@@YAPEAXPEBXPEAX@Z": "??2hclTaperedCapsuleShape@@SAPEAX_KPEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e038f0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e038f0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

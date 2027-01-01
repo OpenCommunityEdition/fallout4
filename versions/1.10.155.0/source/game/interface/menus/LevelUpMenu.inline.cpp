@@ -1,15 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for LevelUpMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) BGSPerk;
 class __declspec(dllexport) UIMessage;
+class __declspec(dllexport) PlayerCharacter;
 
 #include <memory>
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/uimessage.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/menus/levelupmenu.h"
+#include "game/interface/pipboymanager.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"

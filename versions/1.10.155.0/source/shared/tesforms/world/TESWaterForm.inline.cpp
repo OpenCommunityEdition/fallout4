@@ -4,6 +4,9 @@ class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) TESObjectACTI;
 
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"

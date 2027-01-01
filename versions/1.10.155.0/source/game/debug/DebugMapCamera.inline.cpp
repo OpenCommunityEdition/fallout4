@@ -9,6 +9,9 @@ class __declspec(dllexport) BSInputEventUser;
 #ifdef BETAVERSION
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/movement/playercontrols.h"
 #endif
 

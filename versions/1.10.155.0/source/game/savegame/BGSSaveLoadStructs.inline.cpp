@@ -12,6 +12,9 @@ struct __declspec(dllexport) MiscSaveStat;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgssaveloadchangesmap.h"
 #include "game/savegame/bgssaveloadformidmap.h"
 #include "game/savegame/bgssaveloadgame.h"
@@ -24,6 +27,7 @@ struct __declspec(dllexport) MiscSaveStat;
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template <class Function, Function pFunction>
 struct Emit {

@@ -117,30 +117,6 @@ void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream* stream)
 }
 }   // namespace f4m_141c78e50
 
-// @f4 0x141c78f60
-// NiPSysSpawnModifier::LinkObject   nipsysspawnmodifier.cpp:287
-namespace f4m_141c78f70 {
-void NiPSysModifier_LinkObject();
-
-void NiPSysSpawnModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c78f70
-
-// @f4 0x141c78f70
-// NiPSysSpawnModifier::RegisterStreamables   nipsysspawnmodifier.cpp:292
-namespace f4m_141c78f80 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysSpawnModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c78f80
-
 // @f4 0x141c78f80
 // NiPSysSpawnModifier::SaveBinary   nipsysspawnmodifier.cpp:297
 namespace f4m_141c78f90 {
@@ -371,17 +347,6 @@ NiPSysSpawnModifier::NiPSysSpawnModifier(const char* pcName, unsigned short usNu
 }
 }   // namespace f4m_141c79210
 
-// @f4 0x141c792b0
-// NiPSysSpawnModifier::Update   nipsysspawnmodifier.cpp:50
-namespace f4m_141c792c0 {
-class NiPSysSpawnModifier;
-
-bool NiPSysSpawnModifier_Update(const NiPSysSpawnModifier*)
-{
-    return true;
-}
-}   // namespace f4m_141c792c0
-
 // @f4 0x141c79320
 // NiPSysSpawnModifier::NiPSysSpawnModifier   nipsysspawnmodifier.cpp:40
 namespace f4m_141c79330 {
@@ -417,19 +382,6 @@ extern "C" NiPSysSpawnModifier_141c79330* NiPSysSpawnModifier_ctor(NiPSysSpawnMo
     return self;
 }
 }   // namespace f4m_141c79330
-
-// @f4 0x141c79370
-// CreateNS_NiPSysSpawnModifier::Create   nipsysspawnmodifier.cpp:270
-namespace f4m_141c79380 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysSpawnModifier_CreateObject();
-
-void CreateNS_NiPSysSpawnModifier_Create(void)
-{
-    NiPSysSpawnModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c79380
 
 // @f4 0x141c79390
 // NiPSysSpawnModifier::`scalar deleting destructor'

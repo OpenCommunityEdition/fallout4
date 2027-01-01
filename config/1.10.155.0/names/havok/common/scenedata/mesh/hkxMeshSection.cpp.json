@@ -27,8 +27,5 @@
 "?hkxIndexBuffer_getNumTriangles@f4m_141a9a8e0@@YAHPEAX@Z": "?getNumTriangles@hkxIndexBuffer@@QEBAHXZ",
 "?hkxMeshSection_getNumTriangles@f4m_141a9a8e0@@YAHPEAUItemList_141a9a8e0@1@@Z": "?getNumTriangles@hkxMeshSection@@QEBAIXZ",
 "?setSize@?$hkArray@UhkMeshBoneIndexMapping@f4m_141a9b4f0@@UhkContainerHeapAllocator@2@@f4m_141a9b4f0@@QEAAXH@Z": "?setSize@?$hkArray@UhkMeshBoneIndexMapping@@UhkContainerHeapAllocator@@@@QEAAXH@Z"
-},
-"4": {
-"?hkRefPtr_op_assign@hkRefPtr_141a9af70@f4m_141a9af70@@QEAAXAEBU12@@Z": "??4?$hkRefPtr@VhkxMaterial@@@@QEAAXAEBV0@@Z"
 }
 }

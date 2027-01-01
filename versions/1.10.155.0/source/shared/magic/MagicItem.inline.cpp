@@ -27,6 +27,7 @@ class __declspec(dllexport) EffectSetting;
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/fileio/tesmodeldb.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
@@ -52,18 +53,22 @@ template BSTArrayConstIterator<EffectItem *>::BSTArrayConstIterator(EffectItem *
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry, 2>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<48>::BSTSmallArrayHeapAllocator();
 template BSTSmartPointer<QueuedFile, ::BSTSmartPointerGamebryoRefCount>::BSTSmartPointer();
+template BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::~BSAutoQueuedResourceCollection();
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::~BSQueuedResourceCollection();
 template BSTArray<EffectItem *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
 template BSTArrayConstIterator<EffectItem *>::~BSTArrayConstIterator();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry, 2>::~BSTSmallArray();
 template BSTSmartPointer<QueuedFile, ::BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles, ::BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry::~HandleEntry();
 template BSTSmartPointer<QueuedFile, ::BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<QueuedFile, ::BSTSmartPointerGamebryoRefCount>::operator=(QueuedFile *);
+template BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles, ::BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<AnimationSystemUtils::TESModelAndAnimationHandles, ::BSTSmartPointerGamebryoRefCount>::operator=(AnimationSystemUtils::TESModelAndAnimationHandles *);
 template bool BSTArrayConstIterator<EffectItem *>::operator!=(BSTArrayConstIterator<EffectItem *> const &) const;
 template EffectItem *& BSTArray<EffectItem *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry & BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int);
 template QueuedFile * BSTSmartPointerGamebryoRefCount<QueuedFile>::Acquire(QueuedFile *);
+template AnimationSystemUtils::TESModelAndAnimationHandles * BSTSmartPointerGamebryoRefCount<AnimationSystemUtils::TESModelAndAnimationHandles>::Acquire(AnimationSystemUtils::TESModelAndAnimationHandles *);
 template unsigned int BSTArray<EffectItem *, BSTArrayHeapAllocator>::Add(EffectItem *const &);
 template unsigned int BSTArray<EffectItem *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<EffectItem *, BSTArrayHeapAllocator>::Clear(bool);
@@ -82,6 +87,7 @@ template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits
 template void * BSTSmallArrayHeapAllocator<48>::QBuffer();
 template struct Emit<int (MagicItem::Data::*)() const, &MagicItem::Data::QCostOverride>;
 template void BSTSmartPointerGamebryoRefCount<QueuedFile>::Release(QueuedFile *);
+template void BSTSmartPointerGamebryoRefCount<AnimationSystemUtils::TESModelAndAnimationHandles>::Release(AnimationSystemUtils::TESModelAndAnimationHandles *);
 template void BSTArray<EffectItem *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayConstIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::end() const;

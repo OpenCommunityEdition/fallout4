@@ -364,94 +364,6 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object* apArg1)
 }
 }   // namespace f4m_140821c20
 
-// @f4 0x140821cc0
-// <lambda_add39a4f5632da4f540e80adbdb792b4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140821cd0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_add39a4f_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140821cd0
-
-// @f4 0x140821d50
-// <lambda_16bc7d47edbffecb5d7d3a6fb185c823>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140821d60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_16bc7d47_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140821d60
-
-// @f4 0x140821da0
-// <lambda_16bc7d47edbffecb5d7d3a6fb185c823>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140821db0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_16bc7d47(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140821db0
-
 // @f4 0x140821e00
 // BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::ProcessBusyHandles<<lambda_16bc7d47edbffecb5d7d3a6fb185c823> >   bsqueuedresourcecollection.h:192
 namespace f4m_140821e10 {
@@ -639,31 +551,6 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
 }
 }   // namespace f4m_140822150
 
-// @f4 0x140822180
-// NiPointer<SimpleAnimationGraphManagerLoadingTask>::operator=   nismartpointer.h:155
-namespace f4m_140822190 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (pOld != apObject)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_140822190
-
 // @f4 0x1408221f0
 // SimpleAnimationGraphManagerHolder::`scalar deleting destructor'
 namespace f4m_140822200 {
@@ -748,46 +635,6 @@ void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHo
 }
 }   // namespace f4m_1408222f0
 
-// @f4 0x140822300
-// IAnimationGraphManagerLoadingTask::QAborted   ianimationgraphmanagerholder.h:283
-namespace f4m_140822310 {
-bool IAnimationGraphManagerLoadingTask_QAborted(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x4u;
-}
-}   // namespace f4m_140822310
-
-// @f4 0x140822310
-// IAnimationGraphManagerLoadingTask::QCompleted   ianimationgraphmanagerholder.h:282
-namespace f4m_140822320 {
-bool IAnimationGraphManagerLoadingTask_QCompleted(const void* self)
-{
-    return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x3u;
-}
-}   // namespace f4m_140822320
-
-// @f4 0x140822320
-// NiPointer<SimpleAnimationGraphManagerLoadingTask>::Release   nismartpointer.h:82
-namespace f4m_140822330 {
-// src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
-class CountedAt30 {
-public:
-    virtual ~CountedAt30();
-
-    char unk08[0x28];  // 08
-    long refCount;     // 30
-};
-
-// src: reasoned name (one instance of a release template; the first parameter is the unused owner). Drops one
-// reference and deletes the object at zero.
-void NiPointer_Release(void* owner, CountedAt30* object)
-{
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
-        delete object;
-    }
-}
-}   // namespace f4m_140822330
-
 // @f4 0x140822340
 // SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished   simpleanimationgraphmanagerholder.cpp:53
 namespace f4m_140822350 {
@@ -810,36 +657,3 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished(Cls_14
     reinterpret_cast<void(*)(void*)>(vt[0x1a])(p);
 }
 }   // namespace f4m_140822350
-
-// @f4 0x142a6ca90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6caa0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6caa0
-
-// @f4 0x142a6caa0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a6cab0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a6cab0
-
-// @f4 0x142bc2b10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bc2b20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bc2b20

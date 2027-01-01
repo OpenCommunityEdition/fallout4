@@ -4,6 +4,12 @@ class __declspec(dllexport) CExpression;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/expression.h"
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptcompiler.h"

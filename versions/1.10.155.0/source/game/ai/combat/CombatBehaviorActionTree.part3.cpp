@@ -10,104 +10,6 @@
 #include <windows.h>
 #include <emmintrin.h>
 
-// @f4 0x1410d9580
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1410d9590 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1410d9590
-
-// @f4 0x1410d95a0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1410d95b0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_1410d95b0
-
-// @f4 0x1410d95e0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_1410d95f0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1410d95f0
-
-// @f4 0x1410d95f0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410d9600 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1410d9600
-
-// @f4 0x1410d9640
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1410d9650 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1410d9650
-
 // @f4 0x1410d9690
 // CombatBehaviorTreeAction::Initialize   combatbehavioractiontree.cpp:31
 namespace f4m_1410d96a0 {
@@ -948,137 +850,6 @@ NodeEntry_FUN_1410c95a0 CombatBehaviorTree_AddValueNodeT_5(const char* name, con
 }
 }   // namespace f4m_1410dc450
 
-// @f4 0x1410dc5d0
-// CombatBehaviorStack::Allocate<CombatBehaviorEquipContext>   combatbehaviorstack.inl:74
-namespace f4m_1410dc5e0 {
-uint64_t BSTSingletonImplicit_QInstance();
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
-uint64_t CombatStaticBlackboard_ctor(uint64_t);
-
-uint64_t CombatBehaviorStack_Allocate_2(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t callResult1 = BSTSingletonImplicit_QInstance();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 0x18) & 0xfffffffcu) + value3));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (((((value2 + 3) & 0xfffffffcu) + 0x18) & 0xfffffffcu) + value3);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
-    if ((static_cast<uint64_t>(value5) + value9) == 0) {
-        return arg2;
-    }
-    CombatStaticBlackboard_ctor((static_cast<uint64_t>(value5) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9) + 0x8) = 0;
-    return arg2;
-}
-}   // namespace f4m_1410dc5e0
-
-// @f4 0x1410dc820
-// CombatBehaviorStack::Allocate<CombatBehaviorSpawnParallel>   combatbehaviorstack.inl:74
-namespace f4m_1410dc830 {
-uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
-uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
-uint64_t BSTArrayBase_ctor(uint64_t);
-
-uint64_t CombatBehaviorStack_Allocate_8(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x28));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
-        return arg2;
-    }
-    BSTArrayHeapAllocator_ctor((static_cast<uint64_t>(value3) + value7));
-    BSTArrayBase_ctor((static_cast<uint64_t>(value3) + value7) + 0x10);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x20) = 2;
-    return arg2;
-}
-}   // namespace f4m_1410dc830
-
-// @f4 0x1410dc890
-// CombatBehaviorStack::Allocate<CombatBehaviorSpawnParallel,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory,unsigned int (__cdecl CombatInventory::*)(void)const> >,enum CombatBehaviorP   combatbehaviorstack.inl:99
-namespace f4m_1410dc8a0 {
-struct Array_1410dc8a0
-{
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-struct Element_1410dc8a0
-{
-    Array_1410dc8a0 firstArray;
-    void* unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-
-    void Init(uint32_t value, uint32_t callbackResult);
-};
-
-struct U32_1410dc8a0 { uint32_t v; };
-
-typedef uint32_t (*CallbackFunc_1410dc8a0)(void*);
-
-struct Builder_1410dc8a0;
-
-struct Result_1410dc8a0
-{
-    Builder_1410dc8a0* builder;
-    uint32_t used;
-    Result_1410dc8a0(Builder_1410dc8a0* b, uint32_t u) : builder(b), used(u) {}
-};
-
-struct Builder_1410dc8a0
-{
-    uint8_t* buffer;
-    uint32_t unk08;
-    uint32_t used;
-
-    Result_1410dc8a0 CombatBehaviorStack_Allocate_9(CallbackFunc_1410dc8a0* callback, uint32_t* value);
-};
-
-extern "C" void CombatBehaviorStack_CheckBuffer(Builder_1410dc8a0* builder, uint32_t count);
-extern "C" void* CombatBehaviorController_GetCurrentCombatInventory();
-extern "C" void BSTArrayHeapAllocator_ctor(void* array);
-extern "C" void BSTArrayBase_ctor(void* array);
-
-inline void Element_1410dc8a0::Init(uint32_t value, uint32_t callbackResult)
-{
-    BSTArrayHeapAllocator_ctor(&firstArray);
-    BSTArrayBase_ctor(&unk10);
-    unk18 = value;
-    unk20 = callbackResult;
-}
-
-Result_1410dc8a0 Builder_1410dc8a0::CombatBehaviorStack_Allocate_9(CallbackFunc_1410dc8a0* callback, uint32_t* value)
-{
-    uint32_t grown = used + 0x28;
-    CombatBehaviorStack_CheckBuffer(this, grown);
-
-    Result_1410dc8a0 result(this, used);
-    used = grown;
-
-    Element_1410dc8a0* element = (Element_1410dc8a0*)(buffer + result.used);
-    if (element != 0)
-    {
-        U32_1410dc8a0 flags;
-        flags.v = *value;
-        uint32_t callbackResult = (*callback)(CombatBehaviorController_GetCurrentCombatInventory());
-        element->Init(flags.v, callbackResult);
-    }
-    return result;
-}
-}   // namespace f4m_1410dc8a0
-
 // @f4 0x1410dd7b0
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,   combatblackboard.inl:580
 namespace f4m_1410dd7c0 {
@@ -1127,56 +898,6 @@ LayoutData18* CombatStaticBlackboard_ctor(LayoutData18* object)
     return object;
 }
 }   // namespace f4m_1410dd7c0
-
-// @f4 0x1410dd850
-// CombatBehaviorEquipContext::CombatBehaviorEquipContext   combatbehaviorequip.h:28
-namespace f4m_1410dd860 {
-void CombatStaticBlackboard_ctor(void*);
-
-void* CombatBehaviorEquipContext_ctor_2(void* apArg1)
-{
-    CombatStaticBlackboard_ctor(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
-    return apArg1;
-}
-}   // namespace f4m_1410dd860
-
-// @f4 0x1410dd870
-// CombatBehaviorSpawnParallel::CombatBehaviorSpawnParallel   combatbehaviorflowcontrol.h:271
-namespace f4m_1410dd880 {
-// The allocator constructor.  src: traced callee
-extern "C" void BSTArrayHeapAllocator_ctor(void* pAllocator);
-
-// The array base constructor.  src: traced callee
-extern "C" void BSTArrayBase_ctor(void* pBase);
-
-// The second constructor argument.  src: reasoned name
-struct ArrayInit {
-    uint32_t m_uValue;   // +0x00
-};
-
-// The array object.  src: reasoned name
-struct ArrayObject {
-    BSTArrayHeapAllocator m_allocator;   // +0x00
-    BSTArrayBase m_base;                 // +0x10
-    uint8_t m_pad14[4];
-    uint32_t m_uField18;                 // +0x18
-    uint32_t m_pad1c;
-    uint32_t m_uField20;                 // +0x20
-};
-
-// Constructs the array and stores the two counts.  src: reasoned name
-ArrayObject* CombatBehaviorSpawnParallel_ctor(ArrayObject* self, uint32_t uField20,
-                           ArrayInit field18)
-{
-    BSTArrayHeapAllocator_ctor(&self->m_allocator);
-    BSTArrayBase_ctor(&self->m_base);
-
-    self->m_uField20 = uField20;
-    self->m_uField18 = field18.m_uValue;
-    return self;
-}
-}   // namespace f4m_1410dd880
 
 // @f4 0x1410dd8b0
 // CombatBehaviorTreeAction::CombatBehaviorTreeAction   combatbehavioractiontree.cpp:25
@@ -1299,54 +1020,6 @@ void CombatBehaviorTreeConditionalNode_Enter(int64_t a1,int64_t a2)
   return;
 }
 }   // namespace f4m_1410de890
-
-// @f4 0x1410deac0
-// CombatBehaviorTreeNodeObject2<CombatBehaviorSpawnParallel,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatInventory,unsigned int (__cdecl CombatInventory::*)(void)const> >,enum CombatBehaviorP   combatbehaviortreenode.inl:119
-namespace f4m_1410dead0 {
-class CombatBehaviorSpawnParallel;
-class CombatBehaviorStack;
-void CombatBehaviorTreeNodeObject2_Enter(uint8_t *self,uint8_t *a1);
-class CombatBehaviorSpawnParallel {
-public:
-    void Enter();
-};
-class CombatBehaviorStack {
-public:
-    void CheckBuffer(unsigned int);
-};
-
-uint64_t CombatBehaviorController_GetCurrentCombatInventory();
-
-uint8_t BSTArrayBase_ctor(uint8_t *);
-uint8_t BSTArrayHeapAllocator_ctor(uint8_t *);
-
-void CombatBehaviorTreeNodeObject2_Enter(uint8_t *self,uint8_t *a1)
-{
-    int v1;
-    uint32_t v2;
-    struct { uint32_t v; } w_v3;
-    uint64_t v4;
-    uint32_t v5;
-    uint8_t *this_00;
-
-    v1 = *(int *)(a1 + 0xc);
-    ((CombatBehaviorStack *)((uint8_t *)a1))->CheckBuffer(v1 + 0x28U);
-    v2 = *(uint32_t *)(a1 + 0xc);
-    *(uint32_t *)(a1 + 0xc) = v1 + 0x28U;
-    this_00 = (uint8_t *)((uint64_t)v2 + *(int64_t *)a1);
-    if (this_00 != (uint8_t *)0x0) {
-        w_v3.v = *(uint32_t *)(self + 0x30);
-        v4 = CombatBehaviorController_GetCurrentCombatInventory();
-        v5 = (*(uint32_t (**)(uint64_t))(self + 0x28))(v4);
-        BSTArrayHeapAllocator_ctor(this_00);
-        BSTArrayBase_ctor((uint8_t *)(this_00 + 0x10));
-        *(uint32_t *)(this_00 + 0x18) = w_v3.v;
-        *(uint32_t *)(this_00 + 0x20) = v5;
-    }
-    ((CombatBehaviorSpawnParallel *)((uint8_t *)((uint64_t)*(uint32_t *)(a1 + 0x120) + *(int64_t *)a1)))->Enter();
-    return;
-}
-}   // namespace f4m_1410dead0
 
 // @f4 0x1410def60
 // CombatBehaviorThread::GetChildIndex   combatbehaviorthread.h:103
@@ -1675,59 +1348,6 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_1410df900
 
-// @f4 0x1410dfa40
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::LoadGame   combatbehaviortreenode.inl:70
-namespace f4m_1410dfa50 {
-struct Arg1;
-struct Blob1;
-struct Blob2;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	char pad08[0x4];
-	unsigned int uc;
-	char pad10[0x110];
-	unsigned int u120;
-};
-
-struct Member10_Blob1
-{
-	char data[0x8];
-};
-
-struct Blob1
-{
-	char pad00[0x10];
-	Member10_Blob1 k10;
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned int u20;
-};
-
-void CombatBehaviorStack_CheckBuffer(Arg1*, unsigned int);
-void BSTArrayHeapAllocator_ctor(Blob1*);
-void BSTArrayBase_ctor(void*);
-void CombatBehaviorSpawnParallel_LoadGame(Blob2*, unsigned __int64);
-
-void CombatBehaviorTreeNodeObjectBase_LoadGame_7(void*, Arg1* apArg1, unsigned __int64 auiArg2)
-{
-	unsigned int v0 = apArg1->uc + 0x28;
-	CombatBehaviorStack_CheckBuffer(apArg1, v0);
-	unsigned int v1 = apArg1->uc;
-	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
-	if (v2)
-	{
-	BSTArrayHeapAllocator_ctor(v2);
-	BSTArrayBase_ctor(&v2->k10);
-	v2->u18 = 0;
-	v2->u20 = 2;
-	}
-	CombatBehaviorSpawnParallel_LoadGame((Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120), auiArg2);
-}
-}   // namespace f4m_1410dfa50
-
 // @f4 0x1410dfbd0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector> >::SaveGame   combatbehaviortreenode.inl:59
 namespace f4m_1410dfbe0 {
@@ -1929,18 +1549,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142abc830
-
-// @f4 0x142abc830
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142abc840 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142abc840
 
 // @f4 0x142abc840
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -2162,16 +1770,6 @@ void DestroyNiPtrArray_142beb940() {
     }
 }
 }   // namespace f4m_142beb940
-
-// @f4 0x142beb990
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142beb9a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142beb9a0
 
 // @f4 0x142beb9a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

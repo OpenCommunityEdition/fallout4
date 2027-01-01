@@ -232,5 +232,27 @@
 "hknpClosestPointFuncs_compoundVsShape": "?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "hknpHeightFieldShapeUtils_HeightCacheT_put": "?put@?$HeightCacheT@$02@hknpHeightFieldShapeUtils@@QEAAXHHAEBVhkVector4f@@GI@Z",
 "hknpShapeKeyPath_usedBitsMaskTable": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB"
+},
+"15": {
+"?_reserveMore@hkArrayUtil@f4m_1414faa30@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?expandOne@?$hkArray@UTriangle@hkGeometry@f4m_1414faa30@@UhkContainerHeapAllocator@3@@f4m_1414faa30@@QEAAAEAUTriangle@hkGeometry@2@XZ": "?expandOne@?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QEAAAEAUTriangle@hkGeometry@@XZ",
+"?hkArrayBase_expandOne@f4m_1414f8f20@@YAAEAUhkVector4f1414f8f70@1@PEAUhkArrayBase1414f8f70@1@AEAVhkMemoryAllocator@1@@Z": "?_expandOne@?$hkArrayBase@UTriangle@hkGeometry@@@@QEAAAEAUTriangle@hkGeometry@@AEAVhkMemoryAllocator@@@Z",
+"?hkArrayUtil_reserveMore@f4m_1414f8f20@@YAXAEAVhkMemoryAllocator@1@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1414faa30@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"DAT_142c4cfe0": "__real@3fb33333",
+"DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"DAT_143828660": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
+"DAT_143828670": "?g_vectorfConstants@@3QBT__m128@@B+0x220",
+"DAT_1438286b0": "?g_vectorfConstants@@3QBT__m128@@B+0x260",
+"QuadTreeWalker_ctor": "??0?$QuadTreeWalker@$00$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
+"__ImageBase": "_sub_140000000",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison",
+"hknpClosestPointFuncs_compoundVsShape": "?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
+"hknpHeightFieldShapeUtils_HeightCacheT_put": "?put@?$HeightCacheT@$02@hknpHeightFieldShapeUtils@@QEAAXHHAEBVhkVector4f@@GI@Z",
+"hknpShapeKeyPath_usedBitsMaskTable": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB"
 }
 }

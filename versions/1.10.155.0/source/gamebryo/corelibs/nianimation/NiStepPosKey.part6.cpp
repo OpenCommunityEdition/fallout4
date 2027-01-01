@@ -157,29 +157,6 @@ void NiStepPosKey_DeleteArray(void* apArg1)
 }
 }   // namespace f4m_141c51670
 
-// @f4 0x141c51890
-// NiStepPosKey::ComputeMaxCurvature   nistepposkey.cpp:36
-namespace f4m_141c518a0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float NiStepPosKey_ComputeMaxCurvature_2()
-{
-    return 0.0f;
-}
-}   // namespace f4m_141c518a0
-
-// @f4 0x141c51960
-// NiStepPosKeyautoloader::NiStepPosKeyautoloader   nistepposkey.cpp:20
-namespace f4m_141c51970 {
-extern int NiStepPosKeyautoloaderresult;
-int NiStepPosKey_RegisterLoader(void*);
-
-void* NiStepPosKeyautoloader_ctor(void* apArg1)
-{
-    NiStepPosKeyautoloaderresult = NiStepPosKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c51970
-
 // @f4 0x141c51990
 // NiStepPosKey::`vector deleting destructor'
 namespace f4m_141c519a0 {

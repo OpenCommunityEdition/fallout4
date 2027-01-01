@@ -12,53 +12,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140f4fe90
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f4fea0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f4fea0
-
-// @f4 0x140f4fee0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f4fef0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140f4fef0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140f4fef0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140f4fef0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140f4fef0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140f4fef0** item)
-{
-    EntryManager140f4fef0* manager = DAT_1458cd0a0;
-    Entry140f4fef0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140f4fef0
-
 // @f4 0x140f4ff30
 // Crime::Crime   alarmpackage.cpp:46
 namespace f4m_140f4ff40 {
@@ -1498,40 +1451,6 @@ void AlarmPackage_InitLoadGame(void)
 }
 }   // namespace f4m_140f516d0
 
-// @f4 0x140f516d0
-// <lambda_b807a286c057509305dbff5b49cbeec4>::<lambda_b807a286c057509305dbff5b49cbeec4>   aiprocess.h:1380
-namespace f4m_140f516e0 {
-void* lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140f516e0
-
-// @f4 0x140f516e0
-// <lambda_b807a286c057509305dbff5b49cbeec4>::operator()   aiprocess.h:1380
-namespace f4m_140f516f0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b807a286_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140f516f0
-
-// @f4 0x140f51710
-// <lambda_cff21b6287f1c6bf2c822fb224d9812d>::operator()   aiprocess.h:1395
-namespace f4m_140f51720 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_cff21b62_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140f51720
-
 // @f4 0x140f51740
 // <lambda_5bd19d545cd99f9ebf0e897b2860a800>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f51750 {
@@ -1657,85 +1576,6 @@ bool lambda_470832f2(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140f51940
-
-// @f4 0x140f519b0
-// <lambda_3e5c5e4ed51c5f4f260899ee22ed329a>::operator()   aiprocess.h:1441
-namespace f4m_140f519c0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_3e5c5e4e_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140f519c0
-
-// @f4 0x140f519f0
-// <lambda_f94c386785f985d7cad752782eba467d>::operator()   aiprocess.h:1453
-namespace f4m_140f51a00 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_f94c3867_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140f51a00
-
-// @f4 0x140f51a30
-// <lambda_085aacb3c1771aab3879ff85ab65ab6e>::operator()   aiprocess.h:1441
-namespace f4m_140f51a40 {
-struct Form_140f51a40
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140f51a40
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140f51a40** form);
-
-struct Functor_140f51a40
-{
-    const uint8_t* formType;
-    Collector_140f51a40** collector;
-
-    uint32_t operator()(Form_140f51a40** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_085aacb3_op_call(Functor_140f51a40* self, Form_140f51a40** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140f51a40
 
 // @f4 0x140f51a70
 // ProcessLists::ForAllProcessArrays<StopActorsRespondingToCrimeVisitor>   processlists.h:397

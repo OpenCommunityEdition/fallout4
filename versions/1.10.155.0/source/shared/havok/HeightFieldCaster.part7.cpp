@@ -1262,35 +1262,6 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
 } // namespace
 }   // namespace f4m_1400630a0
 
-// @f4 0x140063200
-// <lambda_ac4f495cb6337a32b6c2639c75ab92d9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140063200 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ac4f495c_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140063200
-
 // @f4 0x140063280
 // <lambda_f505e3606b021daa746af9ca727f2abb>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140063280 {
@@ -1323,68 +1294,6 @@ bool HFC_Reschedule::lambda_f505e360_op_call(HFC_Handle& aHandle) const
 }
 }   // namespace f4m_140063280
 
-// @f4 0x140063350
-// <lambda_dae7bd69e6018c7e4b3bbf607f62ffec>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140063350 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_dae7bd69_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140063350
-
-// @f4 0x1400633a0
-// <lambda_dae7bd69e6018c7e4b3bbf607f62ffec>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1400633a0 {
-// src: PC_PDB_2019 0x1400633a0
-
-// One entry in the Havok animation database's entry table. The state word is
-// published by the database thread, so it is read back after a load request.
-struct Entry
-{
-    int unk00;                      // +0x00
-    int unk04;                      // +0x04
-    int unk08;                      // +0x08
-    volatile unsigned int m_flags;  // +0x0C
-};
-
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry(void *self, Entry *entry);
-
-// Pointer to the database singleton; its entry-table base object sits at +0x100.
-extern "C" char *DAT_1438ccfd0;
-
-bool lambda_dae7bd69(Entry **aHandle)
-{
-    char *db = DAT_1438ccfd0;
-    Entry *entry = *aHandle;
-    unsigned int state = entry->m_flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(db + 0x100, entry);
-        (void)entry->m_flags;
-    }
-    return true;
-}
-}   // namespace f4m_1400633a0
-
 // @f4 0x140063420
 // <lambda_9a0403343f086a9dd896ce4a6556c90a>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140063420 {
@@ -1415,154 +1324,6 @@ bool lambda_9a040334(void* item)
     return true;
 }
 }   // namespace f4m_140063440
-
-// @f4 0x1400634b0
-// BSCRC32::CRC<TESObjectREFR *>   bscrc32.h:107
-namespace f4m_1400634b0 {
-class TESObjectREFR;
-
-namespace BSCRC32
-{
-
-void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int initialValue);
-
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue);
-
-// src: PC_PDB_2019 0x1400634b0
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue)
-{
-    unsigned int result;
-    GenerateCRC(result, (unsigned __int64)aData, aInitialValue);
-    return result;
-}
-
-template unsigned int CRC<TESObjectREFR*>(TESObjectREFR* const& aData, unsigned int aInitialValue);
-
-}
-}   // namespace f4m_1400634b0
-
-// @f4 0x1400634d0
-// BSCRC32::CRC<TESObjectREFR *>   bscrc32.h:96
-namespace f4m_1400634d0 {
-void BSCRC32_GenerateCRC(uint32_t*, uint64_t, uint32_t);
-
-// Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC(uint64_t* source, uint32_t scale, uint32_t count)
-{
-    uint32_t value;
-    BSCRC32_GenerateCRC(&value, *source, scale);
-    return value;
-}
-}   // namespace f4m_1400634d0
-
-// @f4 0x140063530
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::ClearEachImpl<BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectRE   bstbtree.h:359
-namespace f4m_140063530 {
-// addr: 0x140063530
-// src: public symbol PC_PDB_2019 0x140063530
-// BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<NoOpFunctor>
-
-struct Node140063530 {
-    char pad[0x30];
-    Node140063530* next;
-};
-
-struct Policy140063530 {
-    void* arena;
-    unsigned int size;
-    unsigned int pad0C;
-    Node140063530* root;
-    Node140063530* nodes;
-};
-
-// ClearNode<NoOpFunctor>(apNode, arFunctor, abFreeMemory)
-extern "C" void BSTBTreePolicy_ClearNode(Policy140063530* self, Node140063530** node, void* functor, bool freeMemory);
-// BSTObjectArenaScrapAlloc::Deallocate
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Policy140063530* self, void* p);
-
-void BSTBTreePolicy_ClearEachImpl(Policy140063530* self, void* functor, bool freeMemory)
-{
-    BSTBTreePolicy_ClearNode(self, &self->root, functor, freeMemory);
-    if (freeMemory) {
-        Node140063530* node = self->nodes;
-        while (node) {
-            Node140063530* current = node;
-            node = node->next;
-            BSTObjectArenaScrapAlloc_Deallocate(self, current);
-        }
-    }
-    self->size = 0;
-}
-}   // namespace f4m_140063530
-
-// @f4 0x140063590
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::ClearNode<BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *   bstbtree.h:1145
-namespace f4m_140063590 {
-class TESObjectREFR;
-
-struct BSTObjectArenaScrapAlloc
-{
-    uint32_t uiPageSize;
-    uint32_t uiElementSize;
-    uint32_t uiNumPages;
-    uint32_t uiAllocatedCount;
-    void* pFirstPage;
-    void* pFreeList;
-};
-
-extern void BSTObjectArenaScrapAlloc_Deallocate(const BSTObjectArenaScrapAlloc* allocator, void* memory);
-
-struct BSTBTreePolicy : public BSTObjectArenaScrapAlloc
-{
-    struct Node
-    {
-        TESObjectREFR* entries[6];
-        Node* pChildren[7];
-        uint32_t uiEntryCount;
-    };
-
-    struct NoOpFunctor
-    {
-    };
-
-    void BSTBTreePolicy_ClearNode(Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
-};
-
-// src: PC_PDB_2019 0x140063590
-void BSTBTreePolicy::BSTBTreePolicy_ClearNode(Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory)
-{
-    Node* pNode = *appNode;
-    if (pNode)
-    {
-        uint32_t uiCount = pNode->uiEntryCount;
-        if (uiCount)
-        {
-            Node** ppChild = pNode->pChildren;
-            do
-            {
-                BSTBTreePolicy_ClearNode(ppChild, arFunctor, abFreeMemory);
-                ++ppChild;
-                --uiCount;
-            } while (uiCount);
-            BSTBTreePolicy_ClearNode(ppChild, arFunctor, abFreeMemory);
-        }
-        if (abFreeMemory)
-        {
-            BSTObjectArenaScrapAlloc_Deallocate(this, pNode);
-            uiAllocatedCount -= 6;
-        }
-        else
-        {
-            pNode->pChildren[0] = static_cast<Node*>(pFreeList);
-            pNode->uiEntryCount = 0;
-            pFreeList = pNode;
-        }
-    }
-    *appNode = 0;
-}
-}   // namespace f4m_140063590
 
 // @f4 0x140063670
 // BSTScatterTableKernel<BSTScatterTableTraits<int,TESObjectCELL *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<int,TESObjectCEL   bstscattertable.h:342
@@ -2952,28 +2713,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor(Object* apArg1, unsigned c
 }
 }   // namespace f4m_1400661b0
 
-// @f4 0x140066200
-// BSTScrapSet<TESObjectREFR *>::Entry::`scalar deleting destructor'
-namespace f4m_140066200 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSTScrapSet_Entry_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140066200
-
 // @f4 0x140066250
 // hknpAllHitsCollector::`scalar deleting destructor'
 namespace f4m_140066250 {
@@ -3311,24 +3050,6 @@ void BSTScatterTableHeapAllocator_Deallocate_2(void* apArg1, void* apArg2)
     MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
 }
 }   // namespace f4m_140066640
-
-// @f4 0x140066680
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::DeleteNode   bstbtree.h:1122
-namespace f4m_140066680 {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void*, void*);
-void BSTBTreePolicy_DeleteNode(void* self, void* other, bool freeMem) {
-
-    if (freeMem) {
-        BSTObjectArenaScrapAlloc_Deallocate(self, other);
-        *(int*)((char*)self + 0xc) -= 6;
-        return;
-    }
-    void* n = *(void**)((char*)self + 0x18);
-    *(unsigned int*)((char*)other + 0x68) = 0;
-    *(void**)((char*)other + 0x30) = n;
-    *(void**)((char*)self + 0x18) = other;
-}
-}   // namespace f4m_140066680
 
 // @f4 0x140066750
 // BSTScatterTableKernel<BSTScatterTableTraits<int,TESObjectCELL *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<int,TESObjectCEL   bstscattertable.h:301
@@ -5852,32 +5573,6 @@ void hkVector4f_setAll(__m128* destination, const __m128* source)
 }
 }   // namespace f4m_1400696f0
 
-// @f4 0x1429a2e80
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a2e90 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a2e90
-
-// @f4 0x1429a2e90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429a2ea0 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429a2ea0
-
 // @f4 0x1429a2ea0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429a2eb0 {
@@ -5916,18 +5611,6 @@ int init_CellsWithHiRes()
     return atexit_f(destroy_CellsWithHiRes);
 }
 }   // namespace f4m_1429a2ed0
-
-// @f4 0x1429a2ed0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429a2ee0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429a2ee0
 
 // @f4 0x1429a2ee0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -5990,26 +5673,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458cf1b8 = v;
 }
 }   // namespace f4m_1429a2f60
-
-// @f4 0x142b52a00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b52a10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b52a10
-
-// @f4 0x142b52a10
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b52a20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b52a20
 
 // @f4 0x142b52a20
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

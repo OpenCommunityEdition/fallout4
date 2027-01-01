@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSSaveLoadInitialData;
 class __declspec(dllexport) BGSLoadFormData;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgssaveloadformidmap.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/bgssaveloadinitialdata.h"

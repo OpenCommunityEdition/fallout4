@@ -47,9 +47,7 @@
 "?NiFogProperty_SDMShutdown@f4m_141bc6310@@YAXXZ": "?_SDMShutdown@NiFogProperty@@SAXXZ",
 "?NiIntegerExtraData_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiIntegerExtraData@@SAPEAVNiObject@@XZ",
 "?NiIntegersExtraData_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiIntegersExtraData@@SAPEAVNiObject@@XZ",
-"?NiMainSDM_Init@f4m_141bc5ea0@@YAXXZ": "?Init@NiMainSDM@@SAXXZ",
 "?NiMainSDM_Init@f4m_141bc5ee0@@YAXXZ": "?Init@NiMainSDM@@SAXXZ",
-"?NiMainSDM_ctor@f4m_141bc5ea0@@YAPEAXPEAX@Z": "??0NiMainSDM@@QEAA@XZ",
 "?NiMainSDM_ms_bInitialized@f4m_141bc5ee0@@3_NA": "?ms_bInitialized@NiMainSDM@@1_NA",
 "?NiMainSDM_ms_bInitialized@f4m_141bc6310@@3_NA": "?ms_bInitialized@NiMainSDM@@1_NA",
 "?NiNode_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiNode@@SAPEAVNiObject@@XZ",
@@ -69,7 +67,6 @@
 "?NiSkinInstance_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiSkinInstance@@SAPEAVNiObject@@XZ",
 "?NiSkinPartition_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiSkinPartition@@SAPEAVNiObject@@XZ",
 "?NiSpotLight_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiSpotLight@@SAPEAVNiObject@@XZ",
-"?NiStaticDataManager_SetRootLibrary@f4m_141bc5ea0@@YAXP6AXXZ0@Z": "?SetRootLibrary@NiStaticDataManager@@SAXP6AXXZ0@Z",
 "?NiStream_RegisterLoader@f4m_141bc5ee0@@YAXPEBDP6APEAVNiObject@1@XZ@Z": "?RegisterLoader@NiStream@@SAHPEBDP6APEAVNiObject@@XZ@Z",
 "?NiStream_SDMInit@f4m_141bc5ee0@@YAXXZ": "?_SDMInit@NiStream@@SAXXZ",
 "?NiStream_SDMShutdown@f4m_141bc6310@@YAXXZ": "?_SDMShutdown@NiStream@@SAXXZ",
@@ -90,9 +87,7 @@
 "?NiTriStripsData_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiTriStripsData@@SAPEAVNiObject@@XZ",
 "?NiTriStrips_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiTriStrips@@SAPEAVNiObject@@XZ",
 "?NiVectorExtraData_CreateObject@f4m_141bc5ee0@@YAPEAVNiObject@1@XZ": "?CreateObject@NiVectorExtraData@@SAPEAVNiObject@@XZ",
-"?ShutdownSceneObjectTypes@f4m_141bc5ea0@@YAXXZ": "?Shutdown@NiMainSDM@@SAXXZ",
 "?ShutdownSceneObjectTypes@f4m_141bc6310@@YAXXZ": "?Shutdown@NiMainSDM@@SAXXZ",
-"?_SDMShutdown@?$NiTAbstractPoolAllocator@_K@f4m_141bc66a0@@SAXXZ": "?_SDMShutdown@?$NiTAbstractPoolAllocator@_K@@SAXXZ",
-"?siCounter@f4m_141bc5ea0@@3IA": "siCounter"
+"?_SDMShutdown@?$NiTAbstractPoolAllocator@_K@f4m_141bc66a0@@SAXXZ": "?_SDMShutdown@?$NiTAbstractPoolAllocator@_K@@SAXXZ"
 }
 }

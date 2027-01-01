@@ -6,51 +6,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1402abb80
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1402abb90 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1402abb90
-
-// @f4 0x1402abba0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_1402abbb0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_1402abbb0
-
 // @f4 0x1402abc40
 // BGSRefCollectionAlias::BGSRefCollectionAlias   bgsrefcollectionalias.cpp:26
 namespace f4m_1402abc50 {
@@ -205,23 +160,6 @@ extern "C" uint32_t lambda_d437f942_op_call(Holder* self, uint32_t* value)
 }
 }   // namespace f4m_1402ac0e0
 
-// @f4 0x1402ac280
-// <lambda_fc95495037e0e5e5ed871c6072aa076c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402ac290 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fc954950_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402ac290
-
 // @f4 0x1402ac300
 // <lambda_adbc509b500ee896c19cb03bc9c31e29>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1402ac310 {
@@ -238,62 +176,6 @@ bool lambda_adbc509b_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1402ac310
-
-// @f4 0x1402ac390
-// <lambda_a6711633dbdb362211e666021d878796>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402ac3a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a6711633_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ac3a0
-
-// @f4 0x1402ac3e0
-// <lambda_a6711633dbdb362211e666021d878796>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402ac3f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a6711633(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402ac3f0
 
 // @f4 0x1402ac460
 // <lambda_5d6c2aef9fe868e7ca344c11d3bc891d>::operator()   bsqueuedresourcecollection.h:251
@@ -321,63 +203,6 @@ bool lambda_5d6c2aef(void** handle)
     return true;
 }
 }   // namespace f4m_1402ac490
-
-// @f4 0x1402ac4b0
-// Find<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21   bstarrayalg.h:197
-namespace f4m_1402ac4c0 {
-struct SearchArray
-{
-    uint8_t unknown000[0x8];
-    uint32_t* entries;
-    uint8_t unknown010[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    uint32_t value;
-};
-
-int Find_f(SearchArray* object, SearchValue* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    for (; startIndex < count; ++startIndex)
-    {
-        if (result != -1)
-            break;
-        if (object->entries[startIndex] == target->value)
-            result = (int)startIndex;
-    }
-    return result;
-}
-}   // namespace f4m_1402ac4c0
-
-// @f4 0x1402ac500
-// Find<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:220
-namespace f4m_1402ac510 {
-struct ScrapHeap;
-
-struct IdArray
-{
-    ScrapHeap* heap;
-    uint32_t* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-int32_t Find_2(const IdArray* array, const uint32_t* id)
-{
-    int32_t found = -1;
-    for (uint32_t index = 0; index < array->count && found == -1; ++index)
-    {
-        if (array->entries[index] == *id)
-            found = index;
-    }
-    return found;
-}
-}   // namespace f4m_1402ac510
 
 // @f4 0x1402ac550
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::ForEach<<lambda_1a7bc838b5939b7a77752ed2eebda932> >   bstarray.h:712
@@ -695,86 +520,6 @@ void TESQuest_ForEachRefInCollection_2(Object* apThis, unsigned __int64 auiArg1,
 }
 }   // namespace f4m_1402ac750
 
-// @f4 0x1402ac7b0
-// BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::BSScrapArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bsscraparray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace f4m_1402ac7c0 {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
-    return storage;
-}
-}   // namespace f4m_1402ac7c0
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-
-// @f4 0x1402ac820
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>   bstarray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace f4m_1402ac830 {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 4);
-    return storage;
-}
-}   // namespace f4m_1402ac830
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-
 // @f4 0x1402ac8c0
 // BGSRefCollectionAlias::`scalar deleting destructor'
 namespace f4m_1402ac8d0 {
@@ -809,36 +554,6 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_destructor(un
 }
 }   // namespace f4m_1402ac8d0
 
-// @f4 0x1402ac940
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_1402ac950 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 4);
-}
-}   // namespace f4m_1402ac950
-
 // @f4 0x1402ac980
 // BGSRefCollectionAlias::IsRefCollectionAlias   bgsrefcollectionalias.h:36
 namespace f4m_1402ac990 {
@@ -868,43 +583,6 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(Object_1402ac990* ob
 }
 }   // namespace f4m_1402ac990
 
-// @f4 0x1402ac9c0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_1402ac9d0 {
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x4);
-}
-}   // namespace f4m_1402ac9d0
-
-// @f4 0x1402aca70
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::Remove   bstarray.inl:1040
-namespace f4m_1402aca80 {
-class IntArray_1402aca80
-{
-public:
-    uint64_t pad00;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad14;
-    BSTArrayBase base;
-
-    void BSTArray_Remove(uint32_t index, uint32_t count);
-};
-
-void IntArray_1402aca80::BSTArray_Remove(uint32_t index, uint32_t count)
-{
-    if (count == base.size)
-    {
-        if (data)
-            base.size = 0;
-        return;
-    }
-    base.MoveItems(data, index, index + count, base.size - index - count, 4);
-    base.size -= count;
-}
-}   // namespace f4m_1402aca80
-
 // @f4 0x1429bfa30
 // `dynamic initializer for 'BGSRefAlias::CollType''   bgsrefcollectionalias.cpp:20
 namespace f4m_1429bfa40 {
@@ -921,18 +599,6 @@ void init_CollType()
     atexit_f(destroy_CollType);
 }
 }   // namespace f4m_1429bfa40
-
-// @f4 0x1429bfab0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429bfac0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429bfac0
 
 // @f4 0x142b61ea0
 // `dynamic atexit destructor for 'BGSRefAlias::CollType''

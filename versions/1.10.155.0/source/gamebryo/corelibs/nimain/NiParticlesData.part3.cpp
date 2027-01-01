@@ -7,29 +7,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bd2b20
-// NiParticlesData::LinkObject   niparticlesdata.cpp:473
-namespace f4m_141bd2b30 {
-extern void NiStream_GetObjectFromLinkID(void* value);
-
-void NiParticlesData_LinkObject(void*, void* value)
-{
-    NiStream_GetObjectFromLinkID(value);
-}
-}   // namespace f4m_141bd2b30
-
-// @f4 0x141bd2b30
-// NiParticlesData::RegisterStreamables   niparticlesdata.cpp:480
-namespace f4m_141bd2b40 {
-void NiObject_RegisterStreamables();
-
-void NiParticlesData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd2b40
-
 // @f4 0x141bd2b40
 // NiParticlesData::SaveBinary   niparticlesdata.cpp:485
 namespace f4m_141bd2b50 {
@@ -151,17 +128,6 @@ void NiParticlesData::SaveBinary(NiStream& stream)
     stream.output->Write(speed2);
 }
 }   // namespace f4m_141bd2b50
-
-// @f4 0x141bd2e90
-// NiParticlesData::IsEqual   niparticlesdata.cpp:559
-namespace f4m_141bd2ea0 {
-class NiParticlesData;
-
-bool NiParticlesData_IsEqual(const NiParticlesData*)
-{
-    return false;
-}
-}   // namespace f4m_141bd2ea0
 
 // @f4 0x141bd2ea0
 // NiParticlesData::CreateObject   niparticlesdata.cpp:235
@@ -541,42 +507,6 @@ void NiParticlesData::SortData::Sort(unsigned int auiActive, const NiPoint3* apV
 }
 }   // namespace f4m_141bd3270
 
-// @f4 0x141bd3570
-// NiParticlesData::ReplaceRadii   niparticlesdata.cpp:126
-namespace f4m_141bd3580 {
-void NiFree_f(void* memory);  // NiFree
-
-struct Object_141bd3580 {
-    char unk00[0x48];
-    void* buffer;  // 48
-};
-
-// src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceRadii(Object_141bd3580* object, void* buffer)
-{
-    NiFree_f(object->buffer);
-    object->buffer = buffer;
-}
-}   // namespace f4m_141bd3580
-
-// @f4 0x141bd35a0
-// NiParticlesData::ReplaceSizes   niparticlesdata.cpp:136
-namespace f4m_141bd35b0 {
-void NiFree_f(void* memory);  // NiFree
-
-struct Object_141bd35b0 {
-    char unk00[0x50];
-    void* buffer;  // 50
-};
-
-// src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceSizes(Object_141bd35b0* object, void* buffer)
-{
-    NiFree_f(object->buffer);
-    object->buffer = buffer;
-}
-}   // namespace f4m_141bd35b0
-
 // @f4 0x141bd35d0
 // NiParticlesData::ReplaceRotations   niparticlesdata.cpp:146
 namespace f4m_141bd35e0 {
@@ -600,24 +530,6 @@ extern "C" void NiParticlesData_ReplaceRotations(Cls_141bd35e0* self, void* valu
     self->ptr30 = value;
 }
 }   // namespace f4m_141bd35e0
-
-// @f4 0x141bd3640
-// NiParticlesData::ReplaceRotationAngles   niparticlesdata.cpp:152
-namespace f4m_141bd3650 {
-void NiFree_f(void* memory);  // NiFree
-
-struct Object_141bd3650 {
-    char unk00[0x58];
-    void* buffer;  // 58
-};
-
-// src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceRotationAngles(Object_141bd3650* object, void* buffer)
-{
-    NiFree_f(object->buffer);
-    object->buffer = buffer;
-}
-}   // namespace f4m_141bd3650
 
 // @f4 0x141bd3670
 // NiParticlesData::ReplaceRotationAxes   niparticlesdata.cpp:162
@@ -645,45 +557,6 @@ void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg
 	apThis->u60 = auiArg1;
 }
 }   // namespace f4m_141bd3680
-
-// @f4 0x141bd36e0
-// NiParticlesData::ReplaceTextureIndices   niparticlesdata.cpp:169
-namespace f4m_141bd36f0 {
-void NiFree_f(void* memory);  // NiFree
-
-struct Object_141bd36f0 {
-    char unk00[0x70];
-    void* buffer;  // 70
-};
-
-// src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceTextureIndices(Object_141bd36f0* object, void* buffer)
-{
-    NiFree_f(object->buffer);
-    object->buffer = buffer;
-}
-}   // namespace f4m_141bd36f0
-
-// @f4 0x141bd3710
-// NiParticlesData::ReplaceSubTextureOffsets   niparticlesdata.cpp:179
-namespace f4m_141bd3720 {
-void NiFree(void* pointer);
-
-struct Object
-{
-    uint8_t unknown000[0x68];
-    void* unknown068;
-    uint8_t unknown070[0x8];
-    uint32_t unknown078;
-};
-
-void NiParticlesData_ReplaceSubTextureOffsets(Object* object, void* replacement, uint32_t count)
-{
-    NiFree(object->unknown068);
-    object->unknown068 = replacement;
-    object->unknown078 = count < 0x100 ? count : 0x100;
-}
-}   // namespace f4m_141bd3720
 
 // @f4 0x141bd3760
 // NiParticlesData::RemoveParticle   niparticlesdata.cpp:189

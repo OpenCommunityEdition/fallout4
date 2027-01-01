@@ -3,7 +3,6 @@
 "??0hkbClipGenerator_Echo_ctor@f4m_1418e1dd0@@QEAA@XZ": "??0Echo@hkbClipGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142dce260@f4m_1418e1d70@@3EA": "??_7hkbClipTriggerArray@@6B@",
 "?DAT_142dce260@f4m_1418e1da0@@3PAEA": "??_7hkbClipTriggerArray@@6B@",
-"?DAT_142dce260@f4m_1418e1de0@@3PAEA": "??_7hkbClipTriggerArray@@6B@",
 "?DAT_1438335a8@f4m_142ae2b40@@3_KA": "?Members@hkbClipGenerator@@2QBUhkInternalClassMember@@B+0x1c8",
 "?DAT_145b07918@f4m_142ae2c30@@3PEBDEB": "?hkbClipGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_145b07920@f4m_142ae2c30@@3PEAXEA": "?hkbClipGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
@@ -46,17 +45,13 @@
 "?hkbClipGenerator_Members@f4m_142ae2b50@@3PAEA": "?Members@hkbClipGenerator@@2QBUhkInternalClassMember@@B",
 "?hkbClipGenerator_ctor@f4m_1418e1c80@@YAXPEAX@Z": "??0hkbClipGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbClipGenerator_ctor@f4m_1418e1cb0@@YAXPEAXH@Z": "??0hkbClipGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbClipGenerator_op_new@f4m_1418e1e00@@YAPEAX_KPEAX@Z": "??2hkbClipGenerator@@SAPEAX_KPEAX@Z",
 "?hkbClipTriggerArrayClass_Members@f4m_142ae2c90@@3PAEA": "hkbClipTriggerArrayClass_Members",
 "?hkbClipTriggerArrayClass_f@f4m_142ae2c90@@3PAEA": "?hkbClipTriggerArrayClass@@3VhkClass@@B",
 "?hkbClipTriggerArrayTypeInfo_f@f4m_142ae2d00@@3PEBDEB": "?hkbClipTriggerArrayTypeInfo@@3VhkTypeInfo@@B",
-"?hkbClipTriggerArray_ctor@f4m_1418e1de0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbClipTriggerArray@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbClipTriggerArray_op_new@f4m_1418e1e20@@YAPEAX_KPEAX@Z": "??2hkbClipTriggerArray@@SAPEAX_KPEAX@Z",
 "?hkbClipTriggerClass_Members@f4m_142ae2d60@@3PAEA": "hkbClipTriggerClass_Members",
 "?hkbClipTriggerClass_f@f4m_142ae2d60@@3PAEA": "?hkbClipTriggerClass@@3VhkClass@@B",
 "?hkbClipTrigger_Default@f4m_142ae2d60@@3PAEA": "hkbClipTrigger_Default",
 "?hkbClipTrigger_ctor@f4m_1418e1ce0@@YAXPEAX@Z": "??0hkbClipTrigger@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbClipTrigger_op_new@f4m_1418e1e10@@YAPEAX_KPEAX@Z": "??2hkbClipTrigger@@SAPEAX_KPEAX@Z",
 "?hkbGeneratorClass@f4m_142ae2b50@@3UhkClassRecord@1@A": "?hkbGeneratorClass@@3VhkClass@@B",
 "?init_Members@f4m_142ae2b40@@YAXXZ": "`dynamic initializer for 'hkbClipGenerator::Members''",
 "?init_hkbClipGeneratorClass@f4m_142ae2b50@@YAXXZ": "`dynamic initializer for 'hkbClipGeneratorClass''",
@@ -66,9 +61,5 @@
 "?init_hkbClipTriggerArrayTypeInfo@f4m_142ae2d00@@YAXXZ": "`dynamic initializer for 'hkbClipTriggerArrayTypeInfo''",
 "?init_hkbClipTriggerClass@f4m_142ae2d60@@YAXXZ": "`dynamic initializer for 'hkbClipTriggerClass''",
 "?target_1418e1d00@f4m_1418e1d00@@YAXPEAUhkbClipTrigger_1418e1d00@1@@Z": "cleanupLoadedObjecthkbClipTrigger"
-},
-"3": {
-"??0hkArrayBase_ctor@f4m_1418e1dc0@@QEAA@XZ": "??0?$hkArrayBase@VhkbClipTrigger@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkArray_ctor@f4m_1418e1db0@@QEAA@XZ": "??0?$hkArray@VhkbClipTrigger@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

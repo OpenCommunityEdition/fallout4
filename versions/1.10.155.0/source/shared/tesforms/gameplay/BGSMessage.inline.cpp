@@ -5,8 +5,10 @@ class __declspec(dllexport) BGSMessage;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
+#include "bsmain/setting.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgsmenuicon.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"

@@ -3,13 +3,9 @@
 "??0BSHash@f4m_141b69580@@QEAA@PEBDW4HASHPROCESS@01@@Z": "??0BSHash@@QEAA@PEBDW4HASHPROCESS@0@@Z",
 "?BSArchiveHeader_ArchiveFlag_ctor@f4m_141b69ad0@@YAPEAUInteger@1@PEAU21@@Z": "??0ArchiveFlag@BSArchiveHeader@@QEAA@XZ",
 "?BSArchiveHeader_ctor@f4m_141b69a30@@YAPEAUObject@1@PEAU21@@Z": "??0BSArchiveHeader@@QEAA@XZ",
-"?BSDirectoryEntry_IsFileEntryInDirectory@f4m_141b69a60@@YA_NPEBUTable_141b69a60@1@PEBUEntry_141b69a60@1@@Z": "?IsFileEntryInDirectory@BSDirectoryEntry@@QEBA_NPEAVBSFileEntry@@@Z",
 "?BSHash_Create@f4m_141b696a0@@YAXPEBE0PEAUFileNameHash@1@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",
-"?BSHash_MakeHashString@f4m_141b699d0@@YAX_K0@Z": "?MakeHashString@BSHash@@QEAAXPEAD@Z",
-"?BSsprintf@f4m_141b699d0@@YA_K_KI0IIIII@Z": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?Create@BSHash@f4m_141b69580@@SAXPEBD0AEAV12@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",
 "?Create@BSHash@f4m_141b69800@@SAXPEBD0AEAV12@@Z": "?Create@BSHash@@SAXPEBD0AEAV1@@Z",
-"?DAT_142e12860@f4m_141b699d0@@3PAEA": "??_C@_0P@CHJIBMKG@?$CFc?$CF02X?$CFc?$CFc?$CF08X?$AA@",
 "?HashFileExtensionStrings@f4m_141b696a0@@3PAY09DA": "?HashFileExtensionStrings@@3PAY09EA",
 "?IsFileEntryInArchive@BSArchive@f4m_141b69a90@@QEBA_NPEAVBSFileEntry@2@@Z": "?IsFileEntryInArchive@BSArchive@@QEBA_NPEAVBSFileEntry@@@Z",
 "?MakeDirAndFile@BSHash@f4m_141b69800@@SAXPEBDAEAV12@1@Z": "?MakeDirAndFile@BSHash@@SAXPEBDAEAV1@1@Z"

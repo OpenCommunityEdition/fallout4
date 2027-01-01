@@ -12,6 +12,7 @@ class __declspec(dllexport) BGSTerrainNode;
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceentryqueue.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainnode.h"

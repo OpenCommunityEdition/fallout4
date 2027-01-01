@@ -9,8 +9,11 @@ class __declspec(dllexport) Setting;
 #include <iosfwd>
 #include <xmemory0>
 #include <xstring>
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "sdk/jsoncpp/include/json/json.h"
 #endif
 

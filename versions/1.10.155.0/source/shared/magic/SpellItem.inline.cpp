@@ -3,6 +3,11 @@
 class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) BGSEquipSlot;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicsystemdefs.h"
@@ -18,6 +23,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template bool TESFile::GetChunkDataStructStream<SpellItem::Data>(SpellItem::Data &);
 template ConcreteFormFactory<SpellItem, 25>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();

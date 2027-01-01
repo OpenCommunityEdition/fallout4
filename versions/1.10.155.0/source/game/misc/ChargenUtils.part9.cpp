@@ -6686,34 +6686,6 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
 }
 }   // namespace f4m_140cb1420
 
-// @f4 0x140cb1830
-// <lambda_4e3f47fa3b747ce768e021529a9ec3da>::operator()   aiprocess.h:1380
-namespace f4m_140cb1840 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_4e3f47fa_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140cb1840
-
-// @f4 0x140cb1860
-// <lambda_ee98ac1f09bf759349161131b058e17e>::operator()   aiprocess.h:1395
-namespace f4m_140cb1870 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_ee98ac1f_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140cb1870
-
 // @f4 0x140cb18a0
 // `anonymous namespace'::CopyNPCFaceData   chargenutils.cpp:171
 namespace f4m_140cb18b0 {
@@ -7630,85 +7602,6 @@ bool lambda_972f113a(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140cb27f0
-
-// @f4 0x140cb2880
-// <lambda_c9d60f976d0847dc20be40a90ce4b43f>::operator()   aiprocess.h:1441
-namespace f4m_140cb2890 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_c9d60f97_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140cb2890
-
-// @f4 0x140cb28c0
-// <lambda_2eb2466705c27b448a0854e5f08e590f>::operator()   aiprocess.h:1453
-namespace f4m_140cb28d0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_2eb24667_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140cb28d0
-
-// @f4 0x140cb29e0
-// <lambda_00ef01cef188a1d6402347c97cb57fea>::operator()   aiprocess.h:1441
-namespace f4m_140cb29f0 {
-struct Form_140cb29f0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140cb29f0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140cb29f0** form);
-
-struct Functor_140cb29f0
-{
-    const uint8_t* formType;
-    Collector_140cb29f0** collector;
-
-    uint32_t operator()(Form_140cb29f0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_00ef01ce_op_call(Functor_140cb29f0* self, Form_140cb29f0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140cb29f0
 
 // @f4 0x140cb2a10
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acq   bsresourceentrycache.h:415
@@ -9931,18 +9824,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a9b170
 
-// @f4 0x142a9b180
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a9b190 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a9b190
-
 // @f4 0x142a9b1a0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a9b1b0 {
@@ -9954,30 +9835,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a9b1b0
-
-// @f4 0x142a9b1c0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a9b1d0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9b1d0
-
-// @f4 0x142a9b1e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a9b1f0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9b1f0
 
 // @f4 0x142a9b260
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

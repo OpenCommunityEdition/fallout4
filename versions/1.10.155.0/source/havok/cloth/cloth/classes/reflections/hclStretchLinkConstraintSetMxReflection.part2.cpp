@@ -146,29 +146,6 @@ hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx()
 }
 }   // namespace f4m_141e033d0
 
-// @f4 0x141e035d0
-// hclStretchLinkConstraintSetMx::`scalar deleting destructor'
-namespace f4m_141e035e0 {
-void hclStretchLinkConstraintSetMx_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclStretchLinkConstraintSetMx; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclStretchLinkConstraintSetMx(void* object, uint32_t flags) {
-    hclStretchLinkConstraintSetMx_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 64 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141e035e0
-
 // @f4 0x142b0f420
 // `dynamic initializer for 'hclStretchLinkConstraintSetMxBatchClass''   hclstretchlinkconstraintsetmxreflection.cpp:61
 namespace f4m_142b0f430 {

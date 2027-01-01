@@ -60,96 +60,6 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProce
 }
 }   // namespace f4m_141c73f40
 
-// @f4 0x141c74010
-// NiPSysInitialRotAngleCtlr::LoadBinary   nipsysinitialrotanglectlr.cpp:76
-namespace f4m_141c74020 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysInitialRotAngleCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c74020
-
-// @f4 0x141c74020
-// NiPSysInitialRotAngleCtlr::LinkObject   nipsysinitialrotanglectlr.cpp:81
-namespace f4m_141c74030 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysInitialRotAngleCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c74030
-
-// @f4 0x141c74030
-// NiPSysInitialRotAngleCtlr::RegisterStreamables   nipsysinitialrotanglectlr.cpp:86
-namespace f4m_141c74040 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c74040
-
-// @f4 0x141c74040
-// NiPSysInitialRotAngleCtlr::SaveBinary   nipsysinitialrotanglectlr.cpp:91
-namespace f4m_141c74050 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysInitialRotAngleCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c74050
-
-// @f4 0x141c74050
-// NiPSysInitialRotAngleCtlr::IsEqual   nipsysinitialrotanglectlr.cpp:96
-namespace f4m_141c74060 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysInitialRotAngleCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c74060
-
-// @f4 0x141c74110
-// NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr   nipsysinitialrotanglectlr.cpp:25
-namespace f4m_141c74120 {
-struct DispatchObject141c74120 { const void* dispatch; };
-extern const char DAT_142e2b208[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c74120* self);
-
-DispatchObject141c74120* NiPSysInitialRotAngleCtlr_ctor(DispatchObject141c74120* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e2b208;
-    return self;
-}
-}   // namespace f4m_141c74120
-
-// @f4 0x141c74140
-// NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr   nipsysinitialrotanglectlr.cpp:29
-namespace f4m_141c74150 {
-struct DispatchObject141c74150 { const void* dispatch; };
-extern const char DAT_142e2b208[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c74150* self);
-
-DispatchObject141c74150* NiPSysInitialRotAngleCtlr_ctor_2(DispatchObject141c74150* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e2b208;
-    return self;
-}
-}   // namespace f4m_141c74150
-
 // @f4 0x141c74170
 // NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType   nipsysinitialrotanglectlr.cpp:34
 namespace f4m_141c74180 {
@@ -269,42 +179,6 @@ void Object_141c74230::NiPSysInitialRotAngleCtlr_SetTargetFloatValue(float a_val
     inner->value = a_value;
 }
 }   // namespace f4m_141c74230
-
-// @f4 0x141c74230
-// CreateNS_NiPSysInitialRotAngleCtlr::Create   nipsysinitialrotanglectlr.cpp:73
-namespace f4m_141c74240 {
-void NiPSysInitialRotAngleCtlr_CreateObject();
-
-void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
-{
-    NiPSysInitialRotAngleCtlr_CreateObject();
-    return;
-}
-}   // namespace f4m_141c74240
-
-// @f4 0x141c74250
-// NiPSysInitialRotAngleCtlr::`scalar deleting destructor'
-namespace f4m_141c74260 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysInitialRotAngleCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c74260
 
 // @f4 0x142af3850
 // `dynamic initializer for 'NiPSysInitialRotAngleCtlr::ms_RTTI''   nipsysinitialrotanglectlr.cpp:20

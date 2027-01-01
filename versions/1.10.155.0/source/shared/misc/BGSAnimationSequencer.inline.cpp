@@ -5,6 +5,9 @@ class __declspec(dllexport) BGSAnimationSequencer;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/misc/bgsanimationsequencer.h"

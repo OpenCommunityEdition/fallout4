@@ -10,17 +10,6 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x141b94980
-// NiObject::CreateClone   niobject.cpp:150
-namespace f4m_141b94990 {
-class BGSRetargetOnDeleteExtraData;
-
-BGSRetargetOnDeleteExtraData* NiObject_CreateClone(BGSRetargetOnDeleteExtraData* self)
-{
-    return self;
-}
-}   // namespace f4m_141b94990
-
 // @f4 0x141b94990
 // NiObject::CopyMembers   niobject.cpp:174
 namespace f4m_141b949a0 {
@@ -61,28 +50,6 @@ void NiObject_CopyMembers(void* apArg1, void* apArg2, Object* apArg3)
     }
 }
 }   // namespace f4m_141b949a0
-
-// @f4 0x141b94a30
-// NiObject::LoadBinary   niobject.cpp:251
-namespace f4m_141b94a40 {
-class BSPortal;
-
-// src: RTTI (slot 27 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void NiObject_LoadBinary(BSPortal* object)
-{
-}
-}   // namespace f4m_141b94a40
-
-// @f4 0x141b94a40
-// NiObject::LinkObject   niobject.cpp:255
-namespace f4m_141b94a50 {
-class BSPortal;
-
-// src: RTTI (slot 28 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void NiObject_LinkObject(BSPortal* object)
-{
-}
-}   // namespace f4m_141b94a50
 
 // @f4 0x141b94a50
 // NiObject::RegisterStreamables   niobject.cpp:263
@@ -149,17 +116,6 @@ bool NiObject::NiObject_RegisterStreamables(NiStream& stream)
     return stream.RegisterSaveObject(this);
 }
 }   // namespace f4m_141b94a60
-
-// @f4 0x141b94a70
-// NiObject::SaveBinary   niobject.cpp:271
-namespace f4m_141b94a80 {
-class BSPortal;
-
-// src: RTTI (slot 30 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void NiObject_SaveBinary(BSPortal* object)
-{
-}
-}   // namespace f4m_141b94a80
 
 // @f4 0x141b94a80
 // NiObject::IsEqual   niobject.cpp:285
@@ -521,88 +477,6 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
     NiStream_dtor(&stream);
 }
 }   // namespace f4m_141b94d80
-
-// @f4 0x141b94e60
-// NiObject::PostLinkObject   niobject.cpp:259
-namespace f4m_141b94e70 {
-class BGSRetargetOnDeleteExtraData;
-
-void NiObject_PostLinkObject(BGSRetargetOnDeleteExtraData*)
-{
-}
-}   // namespace f4m_141b94e70
-
-// @f4 0x141b94e70
-// NiObject::StreamCanSkip   niobject.cpp:275
-namespace f4m_141b94e80 {
-class BGSRetargetOnDeleteExtraData;
-
-bool NiObject_StreamCanSkip(const BGSRetargetOnDeleteExtraData*)
-{
-    return false;
-}
-}   // namespace f4m_141b94e80
-
-// @f4 0x141b94e80
-// NiObject::GetStreamableRTTI   niobject.cpp:280
-namespace f4m_141b94e90 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
-
-
-void NiObject_GetStreamableRTTI(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
-    return;
-}
-}   // namespace f4m_141b94e90
-
-// @f4 0x141b94e90
-// NiObject::GetBlockAllocationSize   niobject.cpp:107
-namespace f4m_141b94ea0 {
-class BGSRetargetOnDeleteExtraData;
-
-int NiObject_GetBlockAllocationSize(const BGSRetargetOnDeleteExtraData*)
-{
-    return 0;
-}
-}   // namespace f4m_141b94ea0
-
-// @f4 0x141b94ea0
-// NiObject::GetGroup   niobject.cpp:112
-namespace f4m_141b94eb0 {
-class BGSRetargetOnDeleteExtraData;
-
-int NiObject_GetGroup(const BGSRetargetOnDeleteExtraData*)
-{
-    return 0;
-}
-}   // namespace f4m_141b94eb0
-
-// @f4 0x141b94eb0
-// NiObject::SetGroup   niobject.cpp:117
-namespace f4m_141b94ec0 {
-class BGSRetargetOnDeleteExtraData;
-
-void NiObject_SetGroup(BGSRetargetOnDeleteExtraData*)
-{
-}
-}   // namespace f4m_141b94ec0
-
-// @f4 0x141b94ec0
-// NiObject::IsNiControllerManager   niobject.cpp:123
-namespace f4m_141b94ed0 {
-class BGSRetargetOnDeleteExtraData;
-
-int NiObject_IsNiControllerManager(const BGSRetargetOnDeleteExtraData*)
-{
-    return 0;
-}
-}   // namespace f4m_141b94ed0
 
 // @f4 0x141b94ed0
 // NiObject::NiObject   niobject.cpp:97

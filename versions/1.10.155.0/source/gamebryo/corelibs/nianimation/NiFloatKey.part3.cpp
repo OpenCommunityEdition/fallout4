@@ -77,15 +77,6 @@ void NiFloatKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int au
 }
 }   // namespace f4m_141c2d030
 
-// @f4 0x141c2d090
-// NiFloatKey::CreateFromStream   nifloatkey.cpp:154
-namespace f4m_141c2d0a0 {
-int NiFloatKey_CreateFromStream_2()
-{
-    return 0;
-}
-}   // namespace f4m_141c2d0a0
-
 // @f4 0x141c2d0a0
 // NiFloatKey::LoadBinary   nifloatkey.cpp:161
 namespace f4m_141c2d0b0 {
@@ -109,16 +100,6 @@ uint64_t NiFloatKey_LoadBinary(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_141c2d0b0
-
-// @f4 0x141c2d0f0
-// NiFloatKey::SaveToStream   nifloatkey.cpp:169
-namespace f4m_141c2d100 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiFloatKey_SaveToStream_2()
-{
-}
-}   // namespace f4m_141c2d100
 
 // @f4 0x141c2d100
 // NiFloatKey::SaveBinary   nifloatkey.cpp:177
@@ -144,29 +125,6 @@ uint64_t NiFloatKey_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_141c2d110
-
-// @f4 0x141c2d150
-// NiFloatKey::Interpolate   nifloatkey.cpp:116
-namespace f4m_141c2d160 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiFloatKey_Interpolate_2()
-{
-}
-}   // namespace f4m_141c2d160
-
-// @f4 0x141c2d400
-// NiFloatKeyautoloader::NiFloatKeyautoloader   nifloatkey.cpp:22
-namespace f4m_141c2d410 {
-int NiFloatKey_RegisterLoader(void* object);
-extern int NiFloatKeyautoloaderresult;
-
-void* NiFloatKeyautoloader_ctor(void* object)
-{
-    NiFloatKeyautoloaderresult = NiFloatKey_RegisterLoader(object);
-    return object;
-}
-}   // namespace f4m_141c2d410
 
 // @f4 0x142af1200
 // `dynamic initializer for 'theNiFloatKeyautoloader''   nifloatkey.cpp:22

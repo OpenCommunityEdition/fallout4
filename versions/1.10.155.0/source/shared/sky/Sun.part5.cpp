@@ -488,17 +488,6 @@ void Holder::Sun_SetAccumulator(RefObject* other)
 }
 }   // namespace f4m_14065bb70
 
-// @f4 0x14065bba0
-// <lambda_0588c63f850719324a0bca8d7218544b>::<lambda_0588c63f850719324a0bca8d7218544b>   bsqueuedresourcecollection.h:216
-namespace f4m_14065bbb0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14065bbb0
-
 // @f4 0x14065bbb0
 // <lambda_0588c63f850719324a0bca8d7218544b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14065bbc0 {
@@ -688,17 +677,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429dbb20
 
-// @f4 0x1429dbb20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429dbb30 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429dbb30
-
 // @f4 0x1429dbb30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_1429dbb40 {
@@ -780,16 +758,6 @@ void destroy_HandleEntries()
     while (--index >= 0);
 }
 }   // namespace f4m_142b71730
-
-// @f4 0x142b71780
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b71790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142b71790
 
 // @f4 0x142b71790
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

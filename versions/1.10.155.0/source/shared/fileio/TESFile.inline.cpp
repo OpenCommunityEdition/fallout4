@@ -14,6 +14,8 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"

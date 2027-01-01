@@ -1,0 +1,6 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hknpContactImpulseClippedEventCreator.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpSimulationThreadContext;
+
+#include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
+

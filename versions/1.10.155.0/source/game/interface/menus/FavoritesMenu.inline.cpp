@@ -1,15 +1,30 @@
 // The inline functions and templates of headers that the original's compiler wrote out for FavoritesMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace FavoriteMgr_Events { struct __declspec(dllexport) ComponentFavoriteEvent; }
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
+#include "game/interface/menus/favoritesmenu.h"
+#include "game/interface/pipboyinventorydata.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template unsigned int BSCRC32::CRC<TESBoundObject const *>(TESBoundObject const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESBoundObject const *>(TESBoundObject const *const &, unsigned int, BSIntToType<8>);
@@ -26,9 +41,13 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(BGSConstructibleObject const *const &, BGSConstructibleObject const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(TESBoundObject const *const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template BSTArray<int, BSTSmallArrayHeapAllocator<48>>::BSTArray(unsigned int, unsigned int);
+template BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<int>::BSTArrayConstIterator(int const *);
+template BSTArrayConstIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::BSTArrayConstIterator(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *const *);
 template BSTArrayIterator<int>::BSTArrayIterator(int *);
+template BSTArrayIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::BSTArrayIterator(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> **);
 template BSTDefaultScatterTable<TESBoundObject const *, unsigned int>::BSTDefaultScatterTable();
+template BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::BSTEventSource();
 template BSTHashMap<TESBoundObject const *, unsigned int, ::BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<TESBoundObject const *, unsigned int, BSTDefaultScatterTable<TESBoundObject const *, unsigned int>>>::BSTHashMapBase();
 template BSTScatterTable<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
@@ -46,12 +65,18 @@ template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, uns
 template BSTSet<BGSConstructibleObject const *, ::BSTScatterTableDefaultHashPolicy>::BSTSet();
 template BSTSetBase<BSTSetTraits<BGSConstructibleObject const *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::BSTSetBase();
 template BSTSetKeyValuePolicy<BGSConstructibleObject const *, BGSConstructibleObject const *>::BSTSetKeyValuePolicy(BGSConstructibleObject const *const &, BGSConstructibleObject const *const &);
+template BSTSingletonSDM<FavoritesManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<FavoritesManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<int, 12>::BSTSmallArray(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTArray<int, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
+template BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<int>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<int>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::~BSTArrayIterator();
 template BSTDefaultScatterTable<TESBoundObject const *, unsigned int>::~BSTDefaultScatterTable();
 template BSTHashMap<TESBoundObject const *, unsigned int, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<TESBoundObject const *, unsigned int, BSTDefaultScatterTable<TESBoundObject const *, unsigned int>>>::~BSTHashMapBase();
@@ -68,11 +93,15 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject cons
 template BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTSetBase<BSTSetTraits<BGSConstructibleObject const *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::~BSTSetBase();
 template BSTSetKeyValuePolicy<BGSConstructibleObject const *, BGSConstructibleObject const *>::~BSTSetKeyValuePolicy();
+template BSTSingletonSDM<FavoritesManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpStaticBuffer<FavoritesManager>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<FavoritesManager>::~BSTSingletonSDMOpStaticBuffer();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(BGSConstructibleObject const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
 template bool BSTArrayConstIterator<int>::operator!=(BSTArrayConstIterator<int> const &) const;
+template bool BSTArrayConstIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template int & BSTArray<int, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int);
@@ -84,6 +113,7 @@ template BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatter
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template void BSTArray<int, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<TESBoundObject const *, unsigned int, BSTDefaultScatterTable<TESBoundObject const *, unsigned int>>>::Clear(bool);
 template void BSTSetBase<BSTSetTraits<BGSConstructibleObject const *, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ClearImpl(bool);
@@ -121,6 +151,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::NoOpFunctor(BGSConstructibleObject const *const &, BGSConstructibleObject const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(TESBoundObject const *const &, unsigned int const &);
+template void BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::Notify(FavoriteMgr_Events::ComponentFavoriteEvent const &);
 template TESBoundObject const *const & BSTScatterTableDefaultKVStorage<TESBoundObject const *, unsigned int>::QKey() const;
 template BGSConstructibleObject const *const & BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>::QKey() const;
 template TESBoundObject const *const & BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -154,7 +185,9 @@ template void BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructi
 template void BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
 template void BSTSetKeyValuePolicy<BGSConstructibleObject const *, BGSConstructibleObject const *>::SetValue(BGSConstructibleObject const *const &);
 template BSTArrayIterator<int> BSTArray<int, BSTSmallArrayHeapAllocator<48>>::begin();
+template BSTArrayIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *> BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<int> BSTArray<int, BSTSmallArrayHeapAllocator<48>>::end();
+template BSTArrayIterator<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *> BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> const *, unsigned int);

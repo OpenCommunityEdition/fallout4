@@ -138,30 +138,6 @@ void NiAdditionalGeometryData::LoadBinary(NiStream& kStream) {
 }
 }   // namespace f4m_141bd8de0
 
-// @f4 0x141bd8f80
-// NiAdditionalGeometryData::LinkObject   niadditionalgeometrydata.cpp:965
-namespace f4m_141bd8f90 {
-void NiObject_LinkObject();
-
-void NiAdditionalGeometryData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd8f90
-
-// @f4 0x141bd8f90
-// NiAdditionalGeometryData::RegisterStreamables   niadditionalgeometrydata.cpp:970
-namespace f4m_141bd8fa0 {
-void NiObject_RegisterStreamables();
-
-void NiAdditionalGeometryData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd8fa0
-
 // @f4 0x141bd8fa0
 // NiAdditionalGeometryData::SaveBinary   niadditionalgeometrydata.cpp:975
 namespace f4m_141bd8fb0 {
@@ -352,53 +328,6 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
     }
 }
 }   // namespace f4m_141bd9280
-
-// @f4 0x141bd9350
-// NiAdditionalGeometryData::SetDataBlock   niadditionalgeometrydata.cpp:682
-namespace f4m_141bd9360 {
-void NiFree(void* memory);
-void* NiMalloc_f(size_t size);
-
-struct DataBuffer {
-    bool NiAdditionalGeometryData_SetDataBlock(const void* source, uint32_t length, bool copy);
-
-    uint8_t unk00[0x20];
-    uint32_t size;
-    uint32_t unk24;
-    void* data;
-    bool owned;
-    bool unk31;
-    bool unk32;
-};
-
-// Points the buffer at source (copying it when asked).
-bool DataBuffer::NiAdditionalGeometryData_SetDataBlock(const void* source, uint32_t length, bool copy) {
-    if (size != length) {
-        if (data && owned) {
-            NiFree(data);
-        }
-        data = 0;
-        size = 0;
-        unk31 = false;
-        unk32 = false;
-        owned = false;
-    }
-    if (!data) {
-        if (copy) {
-            unk31 = false;
-            void* buffer = NiMalloc_f(length);
-            if (source) {
-                memcpy(buffer, source, length);
-            }
-            source = buffer;
-        }
-        size = length;
-        data = const_cast<void*>(source);
-    }
-    owned = copy;
-    return true;
-}
-}   // namespace f4m_141bd9360
 
 // @f4 0x141bd9430
 // NiAdditionalGeometryData::RemoveDataBlock   niadditionalgeometrydata.cpp:736
@@ -657,58 +586,6 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(Cls_141bd992
     w->unk08 += n;
 }
 }   // namespace f4m_141bd9920
-
-// @f4 0x141bd9a70
-// NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray   niadditionalgeometrydata.cpp:42
-namespace f4m_141bd9a80 {
-// src: PC_PDB_2019 0x141bd9a80
-// src: PC_PDB_2019 0x141bd9a80
-
-struct NiAGDDataStream_141bd9a80 {
-    uint8_t m_flags;
-    uint8_t m_type;
-
-    void FillInByteSizeArray(uint32_t* sizeArray, uint32_t& index) const;
-};
-
-void NiAGDDataStream_141bd9a80::FillInByteSizeArray(uint32_t* sizeArray, uint32_t& index) const {
-    switch (m_type) {
-        case 4:  sizeArray[index++] = 4;
-        case 3:  sizeArray[index++] = 4;
-        case 2:  sizeArray[index++] = 4;
-        case 1:  sizeArray[index++] = 4; break;
-        case 8:  sizeArray[index++] = 4;
-        case 7:  sizeArray[index++] = 4;
-        case 6:  sizeArray[index++] = 4;
-        case 5:  sizeArray[index++] = 4; break;
-        case 12: sizeArray[index++] = 4;
-        case 11: sizeArray[index++] = 4;
-        case 10: sizeArray[index++] = 4;
-        case 9:  sizeArray[index++] = 4; break;
-        case 16: sizeArray[index++] = 2;
-        case 15: sizeArray[index++] = 2;
-        case 14: sizeArray[index++] = 2;
-        case 13: sizeArray[index++] = 2; break;
-        case 20: sizeArray[index++] = 2;
-        case 19: sizeArray[index++] = 2;
-        case 18: sizeArray[index++] = 2;
-        case 17: sizeArray[index++] = 2; break;
-        case 24: sizeArray[index++] = 1;
-        case 23: sizeArray[index++] = 1;
-        case 22: sizeArray[index++] = 1;
-        case 21: sizeArray[index++] = 1; break;
-        case 28: sizeArray[index++] = 1;
-        case 27: sizeArray[index++] = 1;
-        case 26: sizeArray[index++] = 1;
-        case 25: sizeArray[index++] = 1; break;
-        case 32: sizeArray[index++] = 1;
-        case 31: sizeArray[index++] = 1;
-        case 30: sizeArray[index++] = 1;
-        case 29: sizeArray[index++] = 1; break;
-        default: break;
-    }
-}
-}   // namespace f4m_141bd9a80
 
 // @f4 0x141bd9bc0
 // NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary   niadditionalgeometrydata.cpp:395
@@ -1006,52 +883,6 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 }
 }   // namespace f4m_141bd9d90
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
-
-// @f4 0x141bda080
-// NiAdditionalGeometryData::NiAGDDataBlock::IsEqual   niadditionalgeometrydata.cpp:554
-namespace f4m_141bda090 {
-struct SizedData {
-  uint32_t size;
-  const void *data;
-};
-
-// src: reasoned name: compares byte buffers with 32-bit lengths.
-bool EqualSizedData(const SizedData *left, const SizedData *right) {
-  if (left->size != right->size) {
-    return false;
-  }
-  return memcmp(left->data, right->data, left->size) == 0;
-}
-}   // namespace f4m_141bda090
-
-// @f4 0x141bda0d0
-// NiAdditionalGeometryData::NiAGDDataBlock::FreeBuffer   niadditionalgeometrydata.cpp:602
-namespace f4m_141bda0e0 {
-extern "C" void NiFree_f(void* ptr);
-
-struct FUN_141bda0e0_Struct {
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
-    uint8_t unk13;
-};
-
-extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(FUN_141bda0e0_Struct* self)
-{
-    void* ptr = self->unk08;
-    if (ptr != nullptr && self->unk10 != 0) {
-        NiFree_f(ptr);
-    }
-    self->unk08 = nullptr;
-    self->unk00 = 0;
-    self->unk11 = 0;
-    self->unk12 = 0;
-    self->unk10 = 0;
-}
-}   // namespace f4m_141bda0e0
 
 // @f4 0x141bda420
 // NiBinaryStreamSave   nibinaryloadsave.h:106

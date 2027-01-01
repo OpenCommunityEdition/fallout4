@@ -10,8 +10,12 @@ class __declspec(dllexport) BSSubIndexTriShape;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsscenegraph.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceentryqueue.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/distantterrain/bgsterrainupdatemanager.h"

@@ -4,6 +4,9 @@ class __declspec(dllexport) GridArray;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/misc/gridarray.h"
 #include "shared/misc/gridcell.h"
 #include "shared/tesforms/world/tesobjectcell.h"

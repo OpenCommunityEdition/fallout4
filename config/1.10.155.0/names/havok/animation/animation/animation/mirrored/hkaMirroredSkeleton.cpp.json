@@ -74,17 +74,5 @@
 "hkMemoryRouter_alignedAlloc": "?alignedAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@HH@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaMirroredSkeleton_dtor": "??1hkaMirroredSkeleton@@UEAA@XZ"
-},
-"6": {
-"?hkAlignedAllocate_2@f4m_141988230@@YAPEAXHHH@Z": "??$hkAlignedAllocate@VhkQuaternionf@@@@YAPEAVhkQuaternionf@@HHH@Z",
-"?hkAlignedDeallocate_2@f4m_1419882a0@@YAX_K@Z": "??$hkAlignedDeallocate@VhkQuaternionf@@@@YAXPEAVhkQuaternionf@@@Z",
-"?hkMemoryRouter_alignedFree@f4m_1419882a0@@YAX_K0@Z": "?alignedFree@hkMemoryRouter@@SAXAEAVhkMemoryAllocator@@PEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419882a0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419885c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaMirroredSkeleton_op_delete@f4m_1419885c0@@YAXPEAUGameObject@1@_K@Z": "??3hkaMirroredSkeleton@@SAXPEAX_K@Z",
-"?target_141988610@f4m_141988610@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaMirroredSkeleton@@UEAAPEAXI@Z",
-"hkMemoryRouter_alignedAlloc": "?alignedAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@HH@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkaMirroredSkeleton_dtor": "??1hkaMirroredSkeleton@@UEAA@XZ"
 }
 }

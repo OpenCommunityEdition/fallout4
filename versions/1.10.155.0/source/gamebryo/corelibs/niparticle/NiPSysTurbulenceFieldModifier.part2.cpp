@@ -30,30 +30,6 @@ extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls_141c7ae20* self, C
 }
 }   // namespace f4m_141c7ae20
 
-// @f4 0x141c7af70
-// NiPSysTurbulenceFieldModifier::IsEqual   nipsysturbulencefieldmodifier.cpp:276
-namespace f4m_141c7af80 {
-// NiPSysTurbulenceFieldModifier::IsEqual (vtable slot 31): equal when the base
-// field-modifier data matches and both have the same frequency.
-
-struct NiPSysTurbulenceFieldModifier
-{
-    char pad00[0x50];
-    float frequency;  // +0x50
-};
-
-bool NiPSysFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, NiPSysTurbulenceFieldModifier* other);
-
-bool NiPSysTurbulenceFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, NiPSysTurbulenceFieldModifier* other)
-{
-    if (!NiPSysFieldModifier_IsEqual(self, other))
-        return false;
-    if (other->frequency != self->frequency)
-        return false;
-    return true;
-}
-}   // namespace f4m_141c7af80
-
 // @f4 0x141c7b110
 // NiPSysTurbulenceFieldModifier::Update   nipsysturbulencefieldmodifier.cpp:63
 namespace f4m_141c7b120 {

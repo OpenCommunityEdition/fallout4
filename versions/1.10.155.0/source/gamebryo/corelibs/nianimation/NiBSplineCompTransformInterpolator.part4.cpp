@@ -67,36 +67,6 @@ void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, Transf
 }
 }   // namespace f4m_141c37e20
 
-// @f4 0x141c37e60
-// NiBSplineCompTransformInterpolator::LinkObject   nibsplinecomptransforminterpolator.cpp:213
-namespace f4m_141c37e70 {
-void NiBSplineTransformInterpolator_LinkObject();
-
-void NiBSplineCompTransformInterpolator_LinkObject(void)
-{
-    NiBSplineTransformInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c37e70
-
-// @f4 0x141c37e70
-// NiBSplineCompTransformInterpolator::RegisterStreamables   nibsplinecomptransforminterpolator.cpp:218
-namespace f4m_141c37e80 {
-// Virtual slot 29: forwards to NiBSplineTransformInterpolator_RegisterStreamables and returns its byte result as a bool.
-
-class NiBSplineCompTransformInterpolator  // src: RTTI
-{
-public:
-	uint8_t NiBSplineTransformInterpolator_RegisterStreamables();
-	bool NiBSplineCompTransformInterpolator_RegisterStreamables();
-};
-
-bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_RegisterStreamables()
-{
-	return NiBSplineTransformInterpolator_RegisterStreamables() != 0;
-}
-}   // namespace f4m_141c37e80
-
 // @f4 0x141c37e90
 // NiBSplineCompTransformInterpolator::SaveBinary   nibsplinecomptransforminterpolator.cpp:227
 namespace f4m_141c37ea0 {
@@ -230,29 +200,6 @@ NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator(NiQuatTra
     }
 }
 }   // namespace f4m_141c38080
-
-// @f4 0x141c38440
-// NiBSplineCompTransformInterpolator::UsesCompressedControlPoints   nibsplinecomptransforminterpolator.cpp:177
-namespace f4m_141c38450 {
-class NiBSplineCompTransformInterpolator;
-
-bool NiBSplineCompTransformInterpolator_UsesCompressedControlPoints(const NiBSplineCompTransformInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c38450
-
-// @f4 0x141c38450
-// CreateNS_NiBSplineCompTransformInterpolator::Create   nibsplinecomptransforminterpolator.cpp:203
-namespace f4m_141c38460 {
-void NiBSplineCompTransformInterpolator_CreateObject();
-
-void CreateNS_NiBSplineCompTransformInterpolator_Create(void)
-{
-    NiBSplineCompTransformInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c38460
 
 // @f4 0x141c38480
 // NiBSplineCompTransformInterpolator::`scalar deleting destructor'

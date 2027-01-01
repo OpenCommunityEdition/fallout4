@@ -11,6 +11,8 @@ class __declspec(dllexport) BGSReferenceEffect;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"

@@ -5,6 +5,8 @@ struct __declspec(dllexport) BGSDebrisData;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "shared/formcomponents/bgspreloadable.h"
 #include "shared/formcomponents/tesform.h"

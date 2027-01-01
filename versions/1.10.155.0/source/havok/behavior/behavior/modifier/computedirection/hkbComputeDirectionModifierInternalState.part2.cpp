@@ -135,24 +135,3 @@ void hkbComputeDirectionModifier_setInternalState(Dest_141fca3f0* dest, Source_1
     dest->unk91 = src->unk28;
 }
 }   // namespace f4m_141fca3f0
-
-// @f4 0x141fca410
-// hkbComputeDirectionModifierInternalState::hkbComputeDirectionModifierInternalState   hkbcomputedirectionmodifierinternalstate.h:26
-namespace f4m_141fca420 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e4d008[];
-
-Object* hkbComputeDirectionModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e4d008;
-    return apArg1;
-}
-}   // namespace f4m_141fca420

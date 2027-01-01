@@ -4,11 +4,6 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkxMeshSection_dtor": "??1hkxMeshSection@@UEAA@XZ"
 },
-"3": {
-"??1hkxMeshSection@f4m_141a86aa0@@UEAA@XZ": "??1hkxMeshSection@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141a86aa0@@6B@": "??_7hkBaseObject@@6B@",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "4": {
 "?DAT_142e01cc0@f4m_141a863e0@@3EA": "??_7hkxMeshSection@@6B@",
 "?DAT_142e01cc0@f4m_141a86410@@3PAEA": "??_7hkxMeshSection@@6B@",
@@ -30,10 +25,5 @@
 "?hkxMeshSectionTypeInfo_f@f4m_142ae9000@@3PEBDEB": "?hkxMeshSectionTypeInfo@@3VhkTypeInfo@@B",
 "?init_hkxMeshSectionClass@f4m_142ae8f90@@YAXXZ": "`dynamic initializer for 'hkxMeshSectionClass''",
 "?init_hkxMeshSectionTypeInfo@f4m_142ae9000@@YAXXZ": "`dynamic initializer for 'hkxMeshSectionTypeInfo''"
-},
-"5": {
-"??1hkRefPtr_141a86920@f4m_141a86920@@QEAA@XZ": "??1?$hkRefPtr@VhkxMaterial@@@@QEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141a86e70@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkxMeshSection_op_delete@f4m_141a86e70@@YAXPEAUGameObject@1@_K@Z": "??3hkxMeshSection@@SAXPEAX_K@Z"
 }
 }

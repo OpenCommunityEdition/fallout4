@@ -55,66 +55,6 @@ void* CreateGuardedProperty_141c39d70(void* self, void* arg) {
 }
 }   // namespace f4m_141c39d70
 
-// @f4 0x141c39e40
-// NiColorExtraDataController::LoadBinary   nicolorextradatacontroller.cpp:126
-namespace f4m_141c39e50 {
-void NiExtraDataController_LoadBinary();
-
-void NiColorExtraDataController_LoadBinary(void)
-{
-    NiExtraDataController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c39e50
-
-// @f4 0x141c39e50
-// NiColorExtraDataController::LinkObject   nicolorextradatacontroller.cpp:131
-namespace f4m_141c39e60 {
-void NiExtraDataController_LinkObject();
-
-void NiColorExtraDataController_LinkObject(void)
-{
-    NiExtraDataController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c39e60
-
-// @f4 0x141c39e60
-// NiColorExtraDataController::RegisterStreamables   nicolorextradatacontroller.cpp:136
-namespace f4m_141c39e70 {
-void NiExtraDataController_RegisterStreamables();
-
-void NiColorExtraDataController_RegisterStreamables(void)
-{
-    NiExtraDataController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c39e70
-
-// @f4 0x141c39e70
-// NiColorExtraDataController::SaveBinary   nicolorextradatacontroller.cpp:141
-namespace f4m_141c39e80 {
-void NiExtraDataController_SaveBinary();
-
-void NiColorExtraDataController_SaveBinary(void)
-{
-    NiExtraDataController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c39e80
-
-// @f4 0x141c39e80
-// NiColorExtraDataController::IsEqual   nicolorextradatacontroller.cpp:146
-namespace f4m_141c39e90 {
-void NiExtraDataController_IsEqual();
-
-void NiColorExtraDataController_IsEqual(void)
-{
-    NiExtraDataController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c39e90
-
 // @f4 0x141c39e90
 // NiColorExtraDataController::CreateObject   nicolorextradatacontroller.cpp:122
 namespace f4m_141c39ea0 {
@@ -162,29 +102,6 @@ void* Create_NiColorExtraDataController_141c39ea0()
     return 0;
 }
 }   // namespace f4m_141c39ea0
-
-// @f4 0x141c39f40
-// NiColorExtraDataController::NiColorExtraDataController   nicolorextradatacontroller.cpp:30
-namespace f4m_141c39f50 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void NiExtraDataController_ctor_2(ConstructedObject* object);
-
-extern const char DAT_142e21c28;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiColorExtraDataController_ctor(ConstructedObject* object)
-{
-    NiExtraDataController_ctor_2(object);
-    object->vtable = &DAT_142e21c28;
-    return object;
-}
-}   // namespace f4m_141c39f50
 
 // @f4 0x141c39f70
 // NiColorExtraDataController::Update   nicolorextradatacontroller.cpp:72
@@ -409,29 +326,6 @@ ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtra
 }
 }   // namespace f4m_141c3a120
 
-// @f4 0x141c3a180
-// NiColorExtraDataController::NiColorExtraDataController   nicolorextradatacontroller.cpp:34
-namespace f4m_141c3a190 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e21c28[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* NiColorExtraDataController_ctor_2();
-};
-// Base class constructor.
-void NiExtraDataController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor_2()
-{
-    NiExtraDataController_ctor(this);
-    vftable = DAT_142e21c28;
-    return this;
-}
-}   // namespace f4m_141c3a190
-
 // @f4 0x141c3a1b0
 // NiColorExtraDataController::InterpolatorIsCorrectType   nicolorextradatacontroller.cpp:100
 namespace f4m_141c3a1c0 {
@@ -503,42 +397,6 @@ void Object_141c3a1c0::NiColorExtraDataController_InterpolatorIsCorrectType(Inne
     a_object->Unk32();
 }
 }   // namespace f4m_141c3a1c0
-
-// @f4 0x141c3a1d0
-// CreateNS_NiColorExtraDataController::Create   nicolorextradatacontroller.cpp:122
-namespace f4m_141c3a1e0 {
-void NiColorExtraDataController_CreateObject();
-
-void CreateNS_NiColorExtraDataController_Create(void)
-{
-    NiColorExtraDataController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c3a1e0
-
-// @f4 0x141c3a1f0
-// NiColorExtraDataController::`scalar deleting destructor'
-namespace f4m_141c3a200 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraDataController_dtor(void*, int);
-
-void* NiColorExtraDataController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiExtraDataController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c3a200
 
 // @f4 0x141c3a260
 // NiColorExtraData::GetValue   nicolorextradata.inl:27

@@ -12,6 +12,10 @@ class __declspec(dllexport) BSPathingSearchParameters;
 #include "bspathfinding/bspathingsearchparameters.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
+#ifdef BETAVERSION
+#include "bscore/bstbtree.h"
+#include "bscore/bsthashmap.h"
+#endif
 
 template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount> const &);

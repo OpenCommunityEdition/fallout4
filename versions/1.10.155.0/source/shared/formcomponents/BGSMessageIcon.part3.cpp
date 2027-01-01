@@ -147,25 +147,6 @@ void BGSMessageIcon::BGSMessageIcon_ClearDataComponent()
 }
 }   // namespace f4m_1401425f0
 
-// @f4 0x140142600
-// BGSMessageIcon::LoadMessageIcon   bgsmessageicon.cpp:67
-namespace f4m_140142610 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void TESTexture_LoadTextureChunk(void*);
-
-void BGSMessageIcon_LoadMessageIcon(Object* apArg1)
-{
-    TESTexture_LoadTextureChunk(&apArg1->m8);
-}
-}   // namespace f4m_140142610
-
 // @f4 0x140142610
 // BGSMessageIcon::CopyComponent   bgsmessageicon.cpp:74
 namespace f4m_140142620 {

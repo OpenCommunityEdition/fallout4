@@ -73,56 +73,6 @@ TESReactionForm* TESReactionForm_ctor(TESReactionForm* p)
 }
 }   // namespace f4m_140165250
 
-// @f4 0x140165270
-// TESReactionForm::~TESReactionForm   tesreactionform.cpp:57
-namespace f4m_140165280 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-};
-extern void* DAT_142c5a278[];
-void TESReactionForm_FreeReactionList(Object* apThis);
-void BSSimpleList_dtor(void* apThis);
-extern void* DAT_142c4bf38[];
-
-void TESReactionForm_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c5a278;
-	TESReactionForm_FreeReactionList(apThis);
-	BSSimpleList_dtor(&apThis->k8);
-	apThis->pVtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140165280
-
-// @f4 0x1401652b0
-// TESReactionForm::InitializeDataComponent   tesreactionform.cpp:65
-namespace f4m_1401652c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void TESReactionForm_InitializeDataComponent(UnkObject* self) {
-    self->unk18 = 14;
-}
-}   // namespace f4m_1401652c0
-
-// @f4 0x1401652c0
-// TESReactionForm::ClearDataComponent   tesreactionform.cpp:74
-namespace f4m_1401652d0 {
-extern "C" void TESReactionForm_FreeReactionList(void* self);
-// src: PC_PDB_2019 0x1401652d0
-void TESReactionForm_ClearDataComponent(void* self) { TESReactionForm_FreeReactionList(self); }
-}   // namespace f4m_1401652d0
-
 // @f4 0x1401652d0
 // TESReactionForm::CopyComponent   tesreactionform.cpp:176
 namespace f4m_1401652e0 {
@@ -1011,78 +961,6 @@ void List_140165fd0::TESReactionForm_RemoveReactionItem(void* key)
     }
 }
 }   // namespace f4m_140165fd0
-
-// @f4 0x1401661e0
-// TESReactionForm::`scalar deleting destructor'
-namespace f4m_1401661f0 {
-// TESReactionForm_scalar_deleting_destructor: TESReactionForm, virtual function slot 0 (the deleting destructor). Clears
-// the reactions, destroys the reaction list, unwinds to BaseFormComponent, then returns the
-// object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-struct ReactionList;
-
-void BSSimpleList_dtor(ReactionList* a_list) throw();
-
-struct ReactionList
-{
-    ~ReactionList() throw()
-    {
-        BSSimpleList_dtor(this);
-    }
-
-    void* head;
-    void* next;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() throw() {}
-};
-
-class TESReactionForm : public BaseFormComponent
-{
-public:
-    virtual ~TESReactionForm() throw()
-    {
-        TESReactionForm_FreeReactionList();
-    }
-
-    void TESReactionForm_FreeReactionList() throw();
-
-    TESReactionForm* TESReactionForm_scalar_deleting_destructor(unsigned int a_flags);
-
-    ReactionList reactions;
-};
-
-TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->TESReactionForm::~TESReactionForm();
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1401661f0
 
 // @f4 0x140166420
 // BSSimpleList<GROUP_REACTION *>::Remove   bssimplelist.inl:125

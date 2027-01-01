@@ -5,7 +5,10 @@ class __declspec(dllexport) BSIMusicType;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmusic/bsimusictype.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/playerregionstate.h"
 #include "shared/regions/tesregion.h"
 #include "shared/regions/tesregiondatasound.h"

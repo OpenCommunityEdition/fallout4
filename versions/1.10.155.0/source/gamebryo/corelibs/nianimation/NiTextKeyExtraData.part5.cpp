@@ -4,51 +4,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x141c46ae0
-// NiTextKeyExtraData::LinkObject   nitextkeyextradata.cpp:74
-namespace f4m_141c46af0 {
-void NiExtraData_LinkObject();
-
-void NiTextKeyExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141c46af0
-
-// @f4 0x141c46af0
-// NiTextKeyExtraData::RegisterStreamables   nitextkeyextradata.cpp:79
-namespace f4m_141c46b00 {
-// Validates the owner before iterating.  src: reasoned name
-extern "C" bool NiExtraData_RegisterStreamables(void* self, void* arg2);
-// Applies arg2 to one element.  src: reasoned name
-extern "C" void NiTextKey_RegisterStreamables(void* element, void* arg2);
-
-// One 0x10-byte element.  src: reasoned name
-struct Element {
-    char pad000[0x10];
-};
-
-// Owner of the element block.  src: reasoned name
-struct Obj {
-    char pad000[0x18];
-    uint32_t count;     // +0x18
-    char pad01c[4];
-    Element* data;      // +0x20
-};
-
-// Applies the argument to every element of the block.  src: reasoned name
-bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* arg2)
-{
-    if (!NiExtraData_RegisterStreamables(self, arg2))
-        return false;
-
-    for (uint32_t i = 0; i < self->count; ++i)
-        NiTextKey_RegisterStreamables(&self->data[i], arg2);
-    return true;
-}
-}   // namespace f4m_141c46b00
-
 // @f4 0x141c46b60
 // NiTextKeyExtraData::SaveBinary   nitextkeyextradata.cpp:90
 namespace f4m_141c46b70 {
@@ -120,19 +75,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
     }
 }
 }   // namespace f4m_141c46b70
-
-// @f4 0x141c46d40
-// CreateNS_NiTextKeyExtraData::Create   nitextkeyextradata.cpp:53
-namespace f4m_141c46d50 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiTextKeyExtraData_CreateObject();
-
-void CreateNS_NiTextKeyExtraData_Create(void)
-{
-    NiTextKeyExtraData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c46d50
 
 // @f4 0x141c46d50
 // NiTextKey::NiTextKey   nitextkey.inl:17

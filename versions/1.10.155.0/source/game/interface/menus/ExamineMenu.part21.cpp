@@ -5303,27 +5303,6 @@ int lambda_72e8bcd3_op_call(void* sortFunctor, const WorkbenchMenuBase::ModChoic
 }
 }   // namespace f4m_140b27aa0
 
-// @f4 0x140b27c50
-// <lambda_c852bc8b518aba6212e63a251f000ab9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b27c60 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c852bc8b_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b27c60
-
 // @f4 0x140b27e50
 // <lambda_72f604ab213d86ca08853a3e850fcfec>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b27e60 {
@@ -5344,70 +5323,6 @@ bool lambda_72f604ab_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_140b27e60
-
-// @f4 0x140b27ee0
-// <lambda_c53d70e7e5fb9b72e0822d1be6be7db2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b27ef0 {
-// The global table that owns object registrations.  src: modding community
-extern "C" void* DAT_1438ccfd0;
-
-// Adds an object to one of the table's sub-tables.  src: reasoned name from the call site
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_2(void* table, void* object);
-
-struct TrackedObject {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-struct TrackedObjectHandle {
-    TrackedObject* object;
-};
-
-// Registers the object when its category bits name one of the two tracked groups.
-// src: no RTTI descriptor or string binds to this address; placeholder name.
-bool lambda_c53d70e7_op_call(void* unused, TrackedObjectHandle* handle)
-{
-    TrackedObject* object = handle->object;
-    void* table = DAT_1438ccfd0;
-    uint32_t flags = object->flags;
-    uint32_t category = flags & 0x70000000u;
-    if (category == 0x10000000u || category == 0x20000000u) {
-        BSResource_EntryDBBase_ForceLoadEntry_2((char*)table + 0x100, object);
-        return object->flags || true;
-    }
-    return true;
-}
-}   // namespace f4m_140b27ef0
-
-// @f4 0x140b27f30
-// <lambda_c53d70e7e5fb9b72e0822d1be6be7db2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b27f40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c53d70e7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b27f40
 
 // @f4 0x140b28040
 // <lambda_12cfeae7d068c45e4c4628a81d3a72a6>::operator()   bsqueuedresourcecollection.h:251
@@ -6574,53 +6489,6 @@ int Handler_140b29820::lambda_dd739411_op_call(Event_140b29820* event)
 }
 }   // namespace f4m_140b29820
 
-// @f4 0x140b298d0
-// std::unique_ptr<BSGFxShaderFXTarget,std::default_delete<BSGFxShaderFXTarget> >::operator=<ExamineMenu::FXExamineMenu,std::default_delete<ExamineMenu::FXExamineMenu> >   memory:1369
-namespace f4m_140b298e0 {
-struct FUN_140b298e0_Struct {
-    void* unk00;
-};
-
-extern "C" FUN_140b298e0_Struct* std_unique_ptr_op_assign(FUN_140b298e0_Struct* self, void** other)
-{
-    void* incoming = *other;
-    *other = nullptr;
-    void* current = self->unk00;
-    if (incoming != current) {
-        if (current != nullptr) {
-            void** vtable = *reinterpret_cast<void***>(current);
-            typedef void (*ReleaseFunc)(void*, int);
-            ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0]);
-            release(current, 1);
-        }
-        self->unk00 = incoming;
-    }
-    return self;
-}
-}   // namespace f4m_140b298e0
-
-// @f4 0x140b29b20
-// BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator>::Add<ExamineMenu::FXExamineMenu::FXExamineSubMenu *>   bstarray.inl:629
-namespace f4m_140b29b30 {
-// An array of pointers grown on demand: the element count lives in its base.
-class PointerArray : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_7(PointerArray* array, void* value)
-{
-    const uint32_t available = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
-    return index;
-}
-}   // namespace f4m_140b29b30
-
 // @f4 0x140b29ce0
 // ArrayPartitionRecursive<WorkbenchMenuBase::ModChoiceData,<lambda_72e8bcd3f2faee638d84e855b2ad6856>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
 namespace f4m_140b29cf0 {
@@ -6691,49 +6559,6 @@ void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low
     }
 }
 }   // namespace f4m_140b29de0
-
-// @f4 0x140b2a080
-// BSTArray<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>,BSScrapArrayAllocator>::ConstructItems<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu:   bstarray.inl:1352
-namespace f4m_140b2a090 {
-class DynamicMemoryManagementPol;
-template<class Char, int MaxLength, class Policy> class BSStringT {
-    Char* pString;
-    unsigned short sLen, sMaxLen;
-    void BSStringT_Set(const Char*, unsigned) throw();
-public:
-    BSStringT(const BSStringT& other) : pString(0), sLen(0), sMaxLen(0) {
-        BSStringT_Set(other.pString ? other.pString : "", 0);
-    }
-};
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
-
-class ExamineMenu {
-public:
-    struct PropertyModInfo {
-        unsigned char properties[48];
-        void ExamineMenu_PropertyModInfo_ctor(const PropertyModInfo&) throw();
-        PropertyModInfo(const PropertyModInfo& other) { ExamineMenu_PropertyModInfo_ctor(other); }
-    };
-};
-
-template<class A, class B> struct BSTTuple { A first; B second; };
-typedef BSTTuple<String, ExamineMenu::PropertyModInfo> Item;
-
-class ScrapHeap;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140b2a090
-void BSTArray<Item, BSScrapArrayAllocator>::ConstructItems<const Item&>(
-    unsigned aiStartIndex, unsigned aiCount, const Item& aP0)
-{
-    Item* next = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Item(aP0);
-}
-}   // namespace f4m_140b2a090
 
 // @f4 0x140b2a480
 // Find<BSTTuple<TESForm *,unsigned int>,<lambda_b4b60dbe6a9fb03220b0748bea6105dd>,BSTArrayHeapAllocator,TESForm *>   bstarrayalg.h:197
@@ -12393,83 +12218,6 @@ void EntryState::InventoryUserUIInterface_UpdateInventory_Full(EntryOwner* owner
 }
 }   // namespace f4m_140b2e780
 
-// @f4 0x140b2e930
-// BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>::BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>   bsttuple.h:31
-namespace f4m_140b2e940 {
-void BSStringT_Set(char*, char*, uint32_t);
-void ExamineMenu_PropertyModInfo_ctor(char*, char*);
-extern char DAT_142c4bb83[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_ctor_2(char* arg0, char* arg1)
-{
-    *reinterpret_cast<char**>(arg0) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0;
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = value1 != 0 ? value1 : DAT_142c4bb83;
-    BSStringT_Set(arg0, value2, 0);
-    ExamineMenu_PropertyModInfo_ctor((arg0 + 0x10), (arg1 + 0x10));
-    return arg0;
-}
-}   // namespace f4m_140b2e940
-
-// @f4 0x140b2e980
-// BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>::BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>   bsttuple.h:29
-namespace f4m_140b2e990 {
-extern "C" char DAT_142c4bb83;
-
-class DynamicMemoryManagementPol
-{
-};
-
-template <class T, int N, class Policy>
-class BSStringT
-{
-public:
-    BSStringT() : m_data(0), m_size(0) {}
-    BSStringT(const char* apText) : m_data(0), m_size(0) { Set(apText, 0); }
-
-    bool Set(const char* apText, unsigned long long auiLength);
-
-    unsigned long long m_data;              // +0x00
-    unsigned int m_size;                    // +0x08
-};
-
-namespace ExamineMenu
-{
-struct PropertyModInfo
-{
-    BSStringT<char, -1, DynamicMemoryManagementPol> m_name;     // +0x00
-    BSStringT<char, -1, DynamicMemoryManagementPol> m_value;    // +0x10
-    int m_first;                            // +0x20
-    float m_second;                         // +0x24
-    float m_third;                          // +0x28
-    bool m_flag;                            // +0x2c
-
-    PropertyModInfo()
-        : m_name(&DAT_142c4bb83)
-        , m_value(&DAT_142c4bb83)
-        , m_first(0x7fffffff)
-        , m_second(FLT_MAX)
-        , m_third(FLT_MAX)
-        , m_flag(false)
-    {
-    }
-};
-}
-
-template <class A, class B>
-struct BSTTuple
-{
-    A First;                                // +0x00
-    B Second;                               // +0x10
-
-    BSTTuple() : First(), Second() {}
-};
-
-template struct BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>;
-}   // namespace f4m_140b2e990
-
 // @f4 0x140b2ea70
 // TMenuFactory<ExamineMenu,&g_pExamineMenuNameA>::TMenuFactory<ExamineMenu,&g_pExamineMenuNameA>   tmenufactory.h:39
 namespace f4m_140b2ea80 {
@@ -12550,110 +12298,6 @@ Holder_140b2ee50* MiscItemFinder_ctor(Holder_140b2ee50* self, void* a, void* b, 
     return self;
 }
 }   // namespace f4m_140b2ee50
-
-// @f4 0x140b2ef00
-// ExamineMenu::PropertyModInfo::PropertyModInfo
-namespace f4m_140b2ef10 {
-extern "C" void BSStringT_Set(void* self, const char* str, uint32_t a);
-extern "C" char DAT_142c4bb83;
-
-struct Cls_140b2ef10 {
-    uint8_t unk00[0x10];
-    uint8_t unk10[0x10];
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint8_t unk2c;
-};
-
-extern "C" Cls_140b2ef10* ExamineMenu_PropertyModInfo_ctor(Cls_140b2ef10* self, Cls_140b2ef10* src)
-{
-    Cls_140b2ef10* rsi = self;
-    char* rbx = &DAT_142c4bb83;
-    *reinterpret_cast<uint64_t*>(self->unk00) = 0;
-    *reinterpret_cast<uint32_t*>(self->unk00 + 8) = 0;
-    char* rax = *reinterpret_cast<char**>(src->unk00);
-    char* rdx = rbx;
-    if (rax != nullptr) {
-        rdx = rax;
-    }
-    BSStringT_Set(rsi, rdx, 0);
-    uint8_t* p = rsi->unk10;
-    *reinterpret_cast<uint64_t*>(p) = 0;
-    *reinterpret_cast<uint32_t*>(p + 8) = 0;
-    char* rax2 = *reinterpret_cast<char**>(src->unk10);
-    if (rax2 != nullptr) {
-        rbx = rax2;
-    }
-    BSStringT_Set(p, rbx, 0);
-    rsi->unk20 = src->unk20;
-    rsi->unk24 = src->unk24;
-    rsi->unk28 = src->unk28;
-    rsi->unk2c = src->unk2c;
-    return rsi;
-}
-}   // namespace f4m_140b2ef10
-
-// @f4 0x140b2ef90
-// ExamineMenu::PropertyModInfo::PropertyModInfo   examinemenu.h:183
-namespace f4m_140b2efa0 {
-// String storage policy for BSStringT: the string owns the buffer it points at,
-// so it is allocated and released by the string itself.
-class DynamicMemoryManagementPol
-{
-};
-
-// BSStringT: a counted string. The buffer pointer sits at +0x00 and the length at
-// +0x08, so an empty string is a null pointer paired with a zero length.
-template <typename CharT, int StrLen = -1, typename MemPolicy = DynamicMemoryManagementPol>
-class BSStringT
-{
-public:
-	bool Set(const CharT* a_str, std::uint64_t a_length);
-
-	CharT* m_data;
-	std::uint32_t m_dataSize;
-};
-
-// src: PC_PDB_2019 0x140b2efa0
-class ExamineMenu
-{
-public:
-	// One label/value row of the Examine menu's list of modifier properties.
-	class PropertyModInfo
-	{
-	public:
-		PropertyModInfo();
-
-		BSStringT<char, -1, DynamicMemoryManagementPol> Label;
-		BSStringT<char, -1, DynamicMemoryManagementPol> Value;
-		int iValue;
-		float fValue;
-		float fMultBy;
-		bool bMult;
-	};
-};
-
-// A blank row: neither column has any text, and the numeric fields start at their
-// widest range with no multiplier applied.
-ExamineMenu::PropertyModInfo::PropertyModInfo()
-{
-	BSStringT<char, -1, DynamicMemoryManagementPol>* label = &Label;
-	label->m_data = nullptr;
-	label->m_dataSize = 0;
-	label->Set("", 0);
-
-	BSStringT<char, -1, DynamicMemoryManagementPol>* value = &Value;
-	value->m_data = nullptr;
-	value->m_dataSize = 0;
-	value->Set("", 0);
-
-	iValue = 0x7FFFFFFF;
-	fValue = 3.402823466e+38f;
-	fMultBy = 3.402823466e+38f;
-	bMult = false;
-}
-}   // namespace f4m_140b2efa0
 
 // @f4 0x140b2f2a0
 // BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>::~BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>
@@ -12856,38 +12500,6 @@ void MiscItemFinder_dtor(char* arg0)
     BSTArrayBase_dtor((arg0 + 0x18));
 }
 }   // namespace f4m_140b2f600
-
-// @f4 0x140b2f640
-// ExamineMenu::PropertyModInfo::~PropertyModInfo
-namespace f4m_140b2f650 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ExamineMenu_PropertyModInfo_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    if (value1 != 0) {
-        int value2 = DAT_1438cce00;
-        if (value2 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
-    }
-    char* value5 = *reinterpret_cast<char**>(arg0);
-    if (value5 != 0) {
-        int value6 = DAT_1438cce00;
-        if (value6 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value5, false);
-        *reinterpret_cast<char**>(arg0) = 0;
-    }
-}
-}   // namespace f4m_140b2f650
 
 // @f4 0x140b2f6e0
 // `anonymous namespace'::RemoveUsedCountFunc::~RemoveUsedCountFunc
@@ -13435,26 +13047,6 @@ void VatsEffectControl_AddEffectOccluder(const SmartPointer_140b30580* item)
 }
 }   // namespace f4m_140b30580
 
-// @f4 0x140b30670
-// BSTArray<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140b30680 {
-struct BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyModInfo;  // BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>, BSScrapArrayAllocator>
-struct BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyModInfoArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyModInfoArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>) */);
-}
-}   // namespace f4m_140b30680
-
 // @f4 0x140b30ed0
 // `anonymous namespace'::ExitCallback::OnAccept   examinemenu.cpp:389
 namespace f4m_140b30ee0 {
@@ -13519,33 +13111,6 @@ void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uin
     InventoryInterface_Handle_dtor(&newTarget);
 }
 }   // namespace f4m_140b31440
-
-// @f4 0x140b31480
-// ExamineMenu::ComponentBuilderFunctor::ResetItems   examinemenu.h:154
-namespace f4m_140b31490 {
-// The object being reset.  src: reasoned name
-struct Self
-{
-    BSTArrayHeapAllocator alloc;  // 0x00
-    BSTArrayBase base;            // 0x10
-    void* m_p18;                  // 0x18
-    unsigned int m_u20;           // 0x20
-};
-
-// Resets the array and stores the new value.
-// src: reasoned name
-void ExamineMenu_ComponentBuilderFunctor_ResetItems(Self* self, void* a2)
-{
-    self->m_p18 = a2;
-    self->m_u20 = 0;
-    BSTArrayHeapAllocator* alloc = &self->alloc;
-    if (alloc->data != NULL)
-    {
-        alloc->Deallocate();
-        self->base.size = 0;
-    }
-}
-}   // namespace f4m_140b31490
 
 // @f4 0x140b316e0
 // `anonymous namespace'::InspectModeRepeatHandler::ShouldHandleEvent   examinemenu.cpp:301
@@ -13882,18 +13447,6 @@ void GFx_Value_VisitElements_2(char* p0, void* p1, uint32_t p2, uint32_t p3)
     Value_ObjectInterface_VisitElements(v2, v1, p1, p2, p3);
 }
 }   // namespace f4m_140b32210
-
-// @f4 0x142a837d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a837e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a837e0
 
 // @f4 0x142a837e0
 // `anonymous namespace'::`dynamic initializer for 'InputRepeatHandler''   examinemenu.cpp:358

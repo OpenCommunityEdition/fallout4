@@ -1,14 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for JobListManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) RunAnimationsParams;
+class __declspec(dllexport) Main;
 class __declspec(dllexport) BSSystemUtility;
+class __declspec(dllexport) bhkWorld;
 class __declspec(dllexport) PipboyDataManager;
 
 #include <memory>
 #include <xmemory0>
+#include "bsanimation/animationfilemanagersingleton.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkworld.h"
 #include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrycache.h"
@@ -19,9 +25,12 @@ class __declspec(dllexport) PipboyDataManager;
 #include "bssystem/bsthreadstages.h"
 #include "bssystemutilities/bssystemutility.h"
 #include "game/ai/attractionobjectlos.h"
+#include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/hazard.h"
 #include "game/ai/movement/movementavoidancemanager.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/misc/joblistmanager.local.h"
+#include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tempeffects/bsdismember.h"
@@ -73,17 +82,22 @@ template void * BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::QB
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInitialized();
+template AnimationFileManagerSingleton & BSTSingletonSDM<AnimationFileManagerSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template AttractionObjectLOSManager & BSTSingletonSDM<AttractionObjectLOSManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSThreadStagesManager & BSTSingletonSDM<BSThreadStagesManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template Hazard::Manager & BSTSingletonSDM<Hazard::Manager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MovementAvoidBoxManager & BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MovementAvoidanceManager & BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template JobListManager::ServingThread & BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template AnimationFileManagerSingleton & BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInstance();
 template AttractionObjectLOSManager & BSTSingletonSDMBase<BSTSDMTraits<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>>>::QInstance();
 template BSThreadStagesManager & BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::QInstance();
+template Hazard::Manager & BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::QInstance();
 template MovementAvoidBoxManager & BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInstance();
 template MovementAvoidanceManager & BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::QInstance();
 template JobListManager::ServingThread & BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInstance();
 template BSThreadStagesManager *& BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::QInstancePtr();
+template Hazard::Manager *& BSTSingletonSDMBase<BSTSDMTraits<Hazard::Manager, BSTSingletonSDMOpStaticBuffer<Hazard::Manager>>>::QInstancePtr();
 template MovementAvoidBoxManager *& BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInstancePtr();
 template MovementAvoidanceManager *& BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::QInstancePtr();
 template JobListManager::ServingThread *& BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInstancePtr();

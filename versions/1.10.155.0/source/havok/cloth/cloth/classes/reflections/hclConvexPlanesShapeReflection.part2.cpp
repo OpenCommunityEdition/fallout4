@@ -97,29 +97,6 @@ ConvexPlanesShape* hclConvexPlanesShape_ctor(ConvexPlanesShape* self)
 }
 }   // namespace f4m_141dfb270
 
-// @f4 0x141dfb2e0
-// hclConvexPlanesShape::`scalar deleting destructor'
-namespace f4m_141dfb2f0 {
-void hclConvexPlanesShape_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclConvexPlanesShape; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclConvexPlanesShape(void* object, uint32_t flags) {
-    hclConvexPlanesShape_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 224 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dfb2f0
-
 // @f4 0x141dfb340
 // hclConvexPlanesShape::createTransformedShapeVirtual   hclconvexplanesshape.h:55
 namespace f4m_141dfb350 {

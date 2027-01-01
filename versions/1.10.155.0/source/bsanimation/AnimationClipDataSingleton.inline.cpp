@@ -28,6 +28,8 @@ class __declspec(dllexport) BoundAnimationData;
 #ifdef BETAVERSION
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #endif
 
 template <class Function, Function pFunction>

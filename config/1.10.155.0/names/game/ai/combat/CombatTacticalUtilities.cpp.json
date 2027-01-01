@@ -302,7 +302,6 @@
 "?CombatSuppressiveFireBehavior_ClearSuppressor@f4m_1409b8e60@@YAXPEAVCombatSuppressiveFireBehavior@1@@Z": "?ClearSuppressor@CombatSuppressiveFireBehavior@@QEAAXXZ",
 "?CombatSuppressiveFireBehavior_GetObjectType@f4m_1409b5510@@YAIXZ": "?GetObjectType@CombatSuppressiveFireBehavior@@UEBAIXZ",
 "?CombatSuppressiveFireBehavior_LoadGame@f4m_1409b5490@@YA_K_K0@Z": "?LoadGame@CombatSuppressiveFireBehavior@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?CombatSuppressiveFireBehavior_QFlag@f4m_1409b9210@@YA_NPEAII@Z": "?QFlag@CombatSuppressiveFireBehavior@@QEBA_NH@Z",
 "?CombatSuppressiveFireBehavior_QRequester@Object_1409b9220@f4m_1409b9220@@QEAA?AUHandle_1409b9220@2@XZ": "?QRequester@CombatSuppressiveFireBehavior@@QEBA?AV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?CombatSuppressiveFireBehavior_QSuppressor@Object_1409b9240@f4m_1409b9240@@QEAA?AUHandle_1409b9240@2@XZ": "?QSuppressor@CombatSuppressiveFireBehavior@@QEBA?AV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?CombatSuppressiveFireBehavior_QUseDialogue@f4m_1409b9270@@YA_NPEBURecord_1409b9270@1@@Z": "?QUseDialogue@CombatSuppressiveFireBehavior@@QEBA_NXZ",

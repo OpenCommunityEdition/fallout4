@@ -18,31 +18,6 @@ void NiPSysModifierFloatCtlr_CopyMembers(void)
 }
 }   // namespace f4m_141c7fec0
 
-// @f4 0x141c7fec0
-// NiPSysModifierFloatCtlr::LoadBinary   nipsysmodifierfloatctlr.cpp:119
-namespace f4m_141c7fed0 {
-// NiPSysModifierFloatCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller
-// data; files older than 10.1.0.104 also carry an interpolator link id.
-
-struct NiPSysModifierFloatCtlr;
-
-struct NiStream
-{
-	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
-};
-
-void NiPSysModifierCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream* stream);
-void NiStream_ReadLinkID(NiStream* stream);
-
-void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream* stream)
-{
-	NiPSysModifierCtlr_LoadBinary(self, stream);
-	if (stream->fileVersion < 0x0A010068)
-		NiStream_ReadLinkID(stream);
-}
-}   // namespace f4m_141c7fed0
-
 // @f4 0x141c7ff00
 // NiPSysModifierFloatCtlr::LinkObject   nipsysmodifierfloatctlr.cpp:129
 namespace f4m_141c7ff10 {
@@ -73,18 +48,6 @@ void NiPSysModifierFloatCtlr_SaveBinary(void)
     return;
 }
 }   // namespace f4m_141c7ffd0
-
-// @f4 0x141c7ffd0
-// NiPSysModifierFloatCtlr::IsEqual   nipsysmodifierfloatctlr.cpp:151
-namespace f4m_141c7ffe0 {
-void NiPSysModifierCtlr_IsEqual();
-
-void NiPSysModifierFloatCtlr_IsEqual(void)
-{
-    NiPSysModifierCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c7ffe0
 
 // @f4 0x141c7ffe0
 // NiPSysModifierFloatCtlr::Update   nipsysmodifierfloatctlr.cpp:74

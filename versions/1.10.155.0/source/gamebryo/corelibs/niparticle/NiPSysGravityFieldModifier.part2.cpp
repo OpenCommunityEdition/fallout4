@@ -6,28 +6,6 @@
 #include <xmmintrin.h>
 #include <cmath>
 
-// @f4 0x141c72910
-// NiPSysGravityFieldModifier::IsEqual   nipsysgravityfieldmodifier.cpp:233
-namespace f4m_141c72920 {
-// NiPSysGravityFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
-// the NiPSysGravityFieldModifier fields are the same.
-
-struct NiPSysGravityFieldModifier
-{
-	char pad00[0x50];
-	float field50;  // +0x50
-	float field54;  // +0x54
-	float field58;  // +0x58
-};
-
-bool NiPSysFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSysGravityFieldModifier* other);
-
-bool NiPSysGravityFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSysGravityFieldModifier* other)
-{
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field50 == self->field50 && other->field54 == self->field54 && other->field58 == self->field58;
-}
-}   // namespace f4m_141c72920
-
 // @f4 0x141c72a60
 // NiPSysGravityFieldModifier::Update   nipsysgravityfieldmodifier.cpp:47
 namespace f4m_141c72a70 {

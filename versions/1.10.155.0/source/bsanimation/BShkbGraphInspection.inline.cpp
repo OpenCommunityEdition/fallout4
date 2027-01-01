@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BShkbGraphInspection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbBlendingTransitionEffect;
 class __declspec(dllexport) hkbStateMachine;
 class __declspec(dllexport) hkbModifierGenerator;
 class __declspec(dllexport) hkbBehaviorGraph;
@@ -16,8 +17,11 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergeneratorchild.h"
+#include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
@@ -34,6 +38,7 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template void AllocateSufficient<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>(BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator> &, unsigned int);
 template BSScrapArray<BShkbUtils::StateRecursionData>::BSScrapArray(unsigned int);
 template BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
@@ -54,6 +59,7 @@ template void BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::D
 template bool BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template unsigned int BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::QAllocSize() const;
 template int const * hkArrayBase<int>::begin() const;
+template unsigned short hkFlags<hkbBlendingTransitionEffect::FlagBits, unsigned short>::get() const;
 template int hkArrayBase<BSBoneSwitchGeneratorBoneData *>::getSize() const;
 template int hkArrayBase<hkbBlenderGeneratorChild *>::getSize() const;
 template int hkArrayBase<hkbGenerator *>::getSize() const;

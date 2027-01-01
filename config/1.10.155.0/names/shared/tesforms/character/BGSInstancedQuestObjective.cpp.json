@@ -20,8 +20,6 @@
 "?SaveFormID@BGSSaveGameBuffer@f4m_140568540@@QEAAXPEBVTESForm@2@I@Z": "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
 "?SaveGame@BGSInstancedQuestObjective@f4m_140568540@@QEBAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@BGSInstancedQuestObjective@@QEBAXPEAVBGSSaveFormBuffer@@@Z",
 "?TESForm_GetFormByNumericID@f4m_1405685f0@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?TESQuest_GetObjective@f4m_1405685f0@@YA_K_KI@Z": "?GetObjective@TESQuest@@QEAAPEAVBGSQuestObjective@@I@Z",
-"?lambda_2a618bcc@f4m_1405686f0@@YAHPEAUClosable221@1@@Z": "<lambda_2a618bcc4bb1ce66c2c80c703565f1a6>::<helper_func_cdecl>",
-"?lambda_2a618bcc_op_call@f4m_1405686c0@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_2a618bcc4bb1ce66c2c80c703565f1a6>::operator()"
+"?TESQuest_GetObjective@f4m_1405685f0@@YA_K_KI@Z": "?GetObjective@TESQuest@@QEAAPEAVBGSQuestObjective@@I@Z"
 }
 }

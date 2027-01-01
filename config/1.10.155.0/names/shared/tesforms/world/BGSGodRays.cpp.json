@@ -1,13 +1,8 @@
 {
 "2": {
 "??_7?$ConcreteFormFactory@VBGSGodRays@f4m_142b68000@@$0JN@@f4m_142b68000@@6B@": "??_7?$ConcreteFormFactory@VBGSGodRays@@$0JN@@@6B@",
-"?BGSGodRays_GodRaysData_LoadFrom@f4m_140373fc0@@YAXPEAXPEAUVersionedBuffer_140373fc0@1@@Z": "?LoadFrom@GodRaysData@BGSGodRays@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
-"?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_140373fc0@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?BSStreamer_ScrapAllocator_Free@ScrapBuffer@f4m_140373fc0@@QEAAXXZ": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?IFormFactory_UnregisterFormFactory@f4m_142b68000@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
 "?IFormFactory_dtor@FormFactoryBase_142b68000@f4m_142b68000@@QEAAXXZ": "??1IFormFactory@@UEAA@XZ",
-"?TESFile_GetChunkData@f4m_140373fc0@@YA_NPEAUSaveSource_140373fc0@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?TESFile_GetChunkDataStructStream@f4m_140373fc0@@YA_NPEAUSaveSource_140373fc0@1@PEAX@Z": "??$GetChunkDataStructStream@UGodRaysData@BGSGodRays@@@TESFile@@QEAA_NAEAUGodRaysData@BGSGodRays@@@Z",
 "?destroy_sGodRaysFactory@f4m_142b68000@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sGodRaysFactory''",
 "?sGodRaysFactory_f@f4m_142b68000@@3V?$ConcreteFormFactory@VBGSGodRays@f4m_142b68000@@$0JN@@1@A": "sGodRaysFactory"
 },

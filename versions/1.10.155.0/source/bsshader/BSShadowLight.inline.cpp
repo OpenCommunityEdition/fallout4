@@ -3,6 +3,8 @@
 class __declspec(dllexport) BSShadowLight;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowlight.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"

@@ -3,6 +3,7 @@
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscripttypetraits.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
 
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[34]>(char const (&)[34], unsigned int, BSScript::ErrorLogger::Severity) const;

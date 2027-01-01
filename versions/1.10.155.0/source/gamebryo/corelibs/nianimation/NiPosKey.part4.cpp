@@ -85,16 +85,6 @@ void NiPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiA
 }
 }   // namespace f4m_141c2e550
 
-// @f4 0x141c2e5d0
-// NiPosKey::CreateFromStream   niposkey.cpp:202
-namespace f4m_141c2e5e0 {
-// Reports that no special handling is requested.
-int NiPosKey_CreateFromStream()
-{
-    return 0;
-}
-}   // namespace f4m_141c2e5e0
-
 // @f4 0x141c2e5e0
 // NiPosKey::LoadBinary   niposkey.cpp:209
 namespace f4m_141c2e5f0 {
@@ -120,16 +110,6 @@ void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiPoint3_LoadBinary(&apThis->k4, auiArg1);
 }
 }   // namespace f4m_141c2e5f0
-
-// @f4 0x141c2e620
-// NiPosKey::SaveToStream   niposkey.cpp:217
-namespace f4m_141c2e630 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiPosKey_SaveToStream_2()
-{
-}
-}   // namespace f4m_141c2e630
 
 // @f4 0x141c2e630
 // NiPosKey::SaveBinary   niposkey.cpp:225
@@ -207,19 +187,6 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float t, const ch
     return out;
 }
 }   // namespace f4m_141c2ebf0
-
-// @f4 0x141c2ecc0
-// NiPosKeyautoloader::NiPosKeyautoloader   niposkey.cpp:21
-namespace f4m_141c2ecd0 {
-extern int NiPosKeyautoloaderresult;
-int NiPosKey_RegisterLoader(void*);
-
-void* NiPosKeyautoloader_ctor(void* apArg1)
-{
-    NiPosKeyautoloaderresult = NiPosKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c2ecd0
 
 // @f4 0x142af1330
 // `dynamic initializer for 'NiPosKey::ms_fSampleDelta''   niposkey.cpp:25

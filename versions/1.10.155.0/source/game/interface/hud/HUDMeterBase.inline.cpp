@@ -2,7 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #include <memory>
 #include "bscore/bstoptional.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 
 template std::default_delete<BSGFxShaderFXTarget> && std::forward<std::default_delete<BSGFxShaderFXTarget>>(std::default_delete<BSGFxShaderFXTarget> &);

@@ -10,6 +10,8 @@ class __declspec(dllexport) TESObjectWEAP;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"

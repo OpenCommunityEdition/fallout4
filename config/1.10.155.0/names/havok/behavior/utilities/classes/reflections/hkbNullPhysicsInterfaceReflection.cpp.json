@@ -6,9 +6,7 @@
 "?DAT_142d056f8@f4m_141dee880@@3PAEA": "??_7hkaRaycastInterface@@6B@",
 "?DAT_142e6e7f8@f4m_141dee780@@3PAEA": "??_7hkbNullPhysicsInterface@@6BhkReferencedObject@@@",
 "?DAT_142e6e7f8@f4m_141dee7c0@@3PAEA": "??_7hkbNullPhysicsInterface@@6BhkReferencedObject@@@",
-"?DAT_142e6e7f8@f4m_141dee7d0@@3PAEA": "??_7hkbNullPhysicsInterface@@6BhkReferencedObject@@@",
 "?DAT_142e6e8f0@f4m_141dee780@@3PAEA": "??_7hkbNullPhysicsInterface@@6BhkbSpatialQueryInterface@@@",
-"?DAT_142e6e8f0@f4m_141dee7d0@@3PAEA": "??_7hkbNullPhysicsInterface@@6BhkbSpatialQueryInterface@@@",
 "?DAT_14656cc18@f4m_142b04c80@@3PEBDEB": "?hkbNullPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_14656cc20@f4m_142b04c80@@3PEAXEA": "?hkbNullPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x10",
 "?DAT_14656cc28@f4m_142b04c80@@3PEAXEA": "?hkbNullPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x18",
@@ -24,16 +22,10 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141dee880@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbNullPhysicsInterfaceClass_f@f4m_142b04c20@@3PAEA": "?hkbNullPhysicsInterfaceClass@@3VhkClass@@B",
 "?hkbNullPhysicsInterfaceTypeInfo_f@f4m_142b04c80@@3PEBDEB": "?hkbNullPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B",
-"?hkbNullPhysicsInterface_ctor@f4m_141dee7d0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbNullPhysicsInterface@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbNullPhysicsInterface_dtor@f4m_141dee7f0@@YAPEAXPEAUObject@1@@Z": "??1hkbNullPhysicsInterface@@UEAA@XZ",
 "?hkbNullPhysicsInterface_scalar_deleting_destructor@f4m_141dee880@@YAPEAXPEAUObject@1@E@Z": "??_EhkbNullPhysicsInterface@@UEAAPEAXI@Z",
 "?hkbPhysicsInterfaceClass@f4m_142b04c20@@3PAEA": "?hkbPhysicsInterfaceClass@@3VhkClass@@B",
 "?init_hkbNullPhysicsInterfaceClass@f4m_142b04c20@@YAXXZ": "`dynamic initializer for 'hkbNullPhysicsInterfaceClass''",
 "?init_hkbNullPhysicsInterfaceTypeInfo@f4m_142b04c80@@YAXXZ": "`dynamic initializer for 'hkbNullPhysicsInterfaceTypeInfo''"
-},
-"3": {
-"??2hkbNullPhysicsInterface@f4m_141dee810@@SAPEAX_KPEAX@Z": "??2hkbNullPhysicsInterface@@SAPEAX_KPEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141dee820@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbNullPhysicsInterface_op_delete@f4m_141dee820@@YAXPEAUGameObject@1@_K@Z": "??3hkbNullPhysicsInterface@@SAXPEAX_K@Z"
 }
 }

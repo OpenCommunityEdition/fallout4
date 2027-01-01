@@ -35,65 +35,6 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 
-// @f4 0x1405d3f30
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405d3f40 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1405d3f40
-
-// @f4 0x1405d3f80
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405d3f90 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1405d3f90
-
 // @f4 0x1405d40f0
 // QuestStatus::RegisterSink   tesquest.cpp:134
 namespace f4m_1405d4100 {
@@ -9930,34 +9871,6 @@ uint32_t TESQuest_ClearArraysFunctor_op_call(void* unused, E2D30Holder* holder, 
 }
 }   // namespace f4m_1405e2d30
 
-// @f4 0x1405e2ed0
-// <lambda_6cb16139da9c46cb1badafdf8a6f295f>::operator()   aiprocess.h:1380
-namespace f4m_1405e2ee0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_6cb16139_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1405e2ee0
-
-// @f4 0x1405e2f00
-// <lambda_8a185714ff8a55582405ecb1b92c1b0a>::operator()   aiprocess.h:1395
-namespace f4m_1405e2f10 {
-struct Target;
-void BSTArray_Add_3(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_8a185714_op_call(Target** slot)
-{
-    BSTArray_Add_3(*slot);
-    return 1;
-}
-}   // namespace f4m_1405e2f10
-
 // @f4 0x1405e2f20
 // QuestStatus::`anonymous namespace'::QEventSource   tesquest.cpp:127
 namespace f4m_1405e2f30 {
@@ -11424,27 +11337,6 @@ bool lambda_aeacf5cd_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_1405e49a0
 
-// @f4 0x1405e4a10
-// <lambda_2969ffcb99e6db3fd51ba90ef5718e05>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405e4a20 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2969ffcb_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1405e4a20
-
 // @f4 0x1405e4aa0
 // <lambda_a43c9fcf9fcdff8fffb947c68b48fada>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1405e4ab0 {
@@ -11472,114 +11364,6 @@ bool lambda_a43c9fcf(void* const& item)
     return true;
 }
 }   // namespace f4m_1405e4ad0
-
-// @f4 0x1405e4b10
-// <lambda_24378ab729d72e9163cedd68715f991e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405e4b20 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_24378ab7_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1405e4b20
-
-// @f4 0x1405e4b60
-// <lambda_24378ab729d72e9163cedd68715f991e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1405e4b70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_24378ab7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1405e4b70
-
-// @f4 0x1405e4c40
-// <lambda_d04e885fff61592607bea83af7096f86>::operator()   aiprocess.h:1441
-namespace f4m_1405e4c50 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry1405e4c50 {
-    TESForm* form;
-};
-
-struct FormTypeCollector1405e4c50 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add_2(FormEntryArray* output, const FormEntry1405e4c50* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1405e4c50(FormTypeCollector1405e4c50* collector, const FormEntry1405e4c50& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add_2(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_1405e4c50
-
-// @f4 0x1405e4c80
-// <lambda_43fb9fa4e039d2e0ced452287ab7ffa5>::operator()   aiprocess.h:1453
-namespace f4m_1405e4c90 {
-void BSTArray_Add_3(void* apArg1);
-
-int lambda_43fb9fa4_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_3(apArg1);
-    return 1;
-}
-}   // namespace f4m_1405e4c90
 
 // @f4 0x1405e4d40
 // <lambda_2b5bf754f1aac2003c8fe0510ae5ab09>::operator()   bgslocation.h:376
@@ -11991,34 +11775,6 @@ int Owner_1405e5220::lambda_32645187_op_call(Source_1405e5220* source)
 }
 }   // namespace f4m_1405e5220
 
-// @f4 0x1405e5290
-// <lambda_47dff08e568e5b02e1472ffffce13d2b>::operator()   aiprocess.h:1441
-namespace f4m_1405e52a0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_3(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_47dff08e_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_3(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_1405e52a0
-
 // @f4 0x1405e52f0
 // <lambda_662347f50b0d2ac87b23623ee2afca83>::operator()   extradataobjects.h:1304
 namespace f4m_1405e5300 {
@@ -12040,40 +11796,6 @@ void lambda_662347f5_op_call(uint64_t arg1, uint64_t arg2)
     return;
 }
 }   // namespace f4m_1405e5300
-
-// @f4 0x1405e5780
-// AllocateSufficient<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >   bstarrayalg.h:162
-namespace f4m_1405e5790 {
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacity;          // 0x00: high bit set = stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-struct SmallArray_1405e5790 : public BSTSmallArrayHeapAllocator<4>
-{
-    BSTArrayBase base;          // 0x10
-};
-
-void AllocateSufficient_f(SmallArray_1405e5790* self, uint32_t count)
-{
-    uint32_t newSize = self->base.size + count;
-    uint32_t capacity = self->capacity & ~0x80000000;
-    if (newSize > capacity)
-    {
-        BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(self);
-        BSTArrayBase_SetAllocSize(&self->base, functor, capacity, newSize, 4);
-    }
-}
-}   // namespace f4m_1405e5790
 
 // @f4 0x1405e57d0
 // ArrayPartitionRecursive<BGSLocation *,<lambda_650bd8fc7b32e307cfc118e0a7c78de9>,BSScrapArrayAllocator>   bstarrayalg.inl:49
@@ -12574,55 +12296,6 @@ bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::CopyTo<UNLOADED_NPC_DAT
     return bResult;
 }
 }   // namespace f4m_1405e6930
-
-// @f4 0x1405e6e50
-// Find<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21   bstarrayalg.h:197
-namespace f4m_1405e6e60 {
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? reinterpret_cast<const uint32_t*>(fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1405e6e60
-
-// @f4 0x1405e6eb0
-// Find<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:220
-namespace f4m_1405e6ec0 {
-struct SearchArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t count;
-};
-
-int Find_13(SearchArray* object, const uint32_t& target)
-{
-    uint32_t count = object->count;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (object->flags & 0x80000000u)
-            entries = object->localEntries;
-        else
-            entries = object->heapEntries;
-        if (entries[i] == target)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace f4m_1405e6ec0
 
 // @f4 0x1405e6ff0
 // FindFirstGreaterEqualSorted<BGSQuestObjective *,<lambda_c44eb92ca7317294ec3e591982e405d4>,BSTArrayHeapAllocator,BGSQuestObjective *>   bstarrayalg.inl:262
@@ -19583,82 +19256,6 @@ void QuickSort_3(CountedList* list, void* key) {
 }
 }   // namespace f4m_1405ec290
 
-// @f4 0x1405ec300
-// RandomElement<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarrayalg.inl:487
-namespace f4m_1405ec310 {
-uint64_t BSRandom_UnsignedInt(uint32_t);
-
-uint64_t RandomElement_f(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = BSRandom_UnsignedInt(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    return value3 + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
-}
-}   // namespace f4m_1405ec310
-
-// @f4 0x1405ec320
-// RemoveFirstEqual<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPoin   bstarrayalg.h:409
-namespace f4m_1405ec330 {
-struct Array_1405ec330 {
-    uint32_t m_o00;
-    uint32_t m_o04;
-    union {
-        uint32_t* m_o08_ptr;
-        uint32_t m_o08_inline[2];
-    };
-    uint32_t m_o10;
-};
-
-extern void BSTArray_Remove_2(Array_1405ec330* arr, uint32_t index, uint32_t count);
-
-bool RemoveFirstEqual_2(Array_1405ec330* arr, const uint32_t* val) {
-    int32_t idx = -1;
-    uint32_t count = arr->m_o10;
-    for (uint32_t i = 0; i < count && idx == -1; ++i) {
-        const uint32_t* data = (arr->m_o00 & 0x80000000) ? arr->m_o08_inline : arr->m_o08_ptr;
-        if (data[i] == *val) {
-            idx = static_cast<int32_t>(i);
-        }
-    }
-    if (idx != -1) {
-        BSTArray_Remove_2(arr, static_cast<uint32_t>(idx), 1);
-    }
-    return idx != -1;
-}
-}   // namespace f4m_1405ec330
-
-// @f4 0x1405ec390
-// RemoveFirstEqual<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4>,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstarrayalg.h:417
-namespace f4m_1405ec3a0 {
-struct Array_1405ec330 {
-    uint32_t m_o00;
-    uint32_t m_o04;
-    union {
-        uint32_t* m_o08_ptr;
-        uint32_t m_o08_inline[2];
-    };
-    uint32_t m_o10;
-};
-
-extern void BSTArray_Remove_2(Array_1405ec330* arr, uint32_t index, uint32_t count);
-
-bool RemoveFirstEqual_f(Array_1405ec330* arr, const uint32_t* val) {
-    int32_t idx = -1;
-    uint32_t count = arr->m_o10;
-    for (uint32_t i = 0; i < count && idx == -1; ++i) {
-        const uint32_t* data = (arr->m_o00 & 0x80000000) ? arr->m_o08_inline : arr->m_o08_ptr;
-        if (data[i] == *val) {
-            idx = static_cast<int32_t>(i);
-        }
-    }
-    if (idx != -1) {
-        BSTArray_Remove_2(arr, static_cast<uint32_t>(idx), 1);
-    }
-    return idx != -1;
-}
-}   // namespace f4m_1405ec3a0
-
 // @f4 0x1405eca40
 // SortedInsert<BGSQuestObjective *,<lambda_c44eb92ca7317294ec3e591982e405d4>,BSTArrayHeapAllocator>   bstarrayalg.inl:336
 namespace f4m_1405eca50 {
@@ -20241,219 +19838,6 @@ Obj* BSTArray_ctor_17(Obj* self)
 }
 }   // namespace f4m_1405ed550
 
-// @f4 0x1405ed560
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<   bstarray.inl:43
-namespace f4m_1405ed570 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_18(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace f4m_1405ed570
-
-// @f4 0x1405ed590
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BSTArrayHeapAllocator>::BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BS   bstarray.inl:43
-namespace f4m_1405ed5a0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_19(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1405ed5a0
-
-// @f4 0x1405ed7b0
-// BSTBTree<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5   bstbtree.h:1214
-namespace f4m_1405ed7c0 {
-struct BlockAllocatorBase;
-
-void BSTObjectArenaScrapAllocBase_ctor(BlockAllocatorBase* allocator);
-
-// Node handed out by the allocator (0x80 bytes).
-struct ListNode
-{
-    uint8_t pad00[0x20];
-    ListNode* next;      // 0x20
-    uint8_t pad28[0x68 - 0x28];
-    uint32_t count;      // 0x68
-    uint8_t pad6c[0x80 - 0x6c];
-};
-
-// Fixed-size block allocator (initialised by BSTObjectArenaScrapAllocBase_ctor).
-struct BlockAllocatorBase
-{
-    BlockAllocatorBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
-
-    uint8_t data[8];
-};
-
-ListNode* BSTObjectArenaScrapAlloc_Allocate(BlockAllocatorBase* allocator, uint32_t size);
-
-// List whose nodes come from its own block allocator; starts with one empty node.
-struct NodeList : BlockAllocatorBase
-{
-    uint32_t used;      // 0x08
-    uint32_t pageSize;  // 0x0c
-    ListNode* head;     // 0x10
-    ListNode* tail;     // 0x18
-
-    NodeList() : used(0), pageSize(8), head(0), tail(0)
-    {
-        ListNode* node = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(ListNode));
-        node->count = 0;
-        node->next = 0;
-        head = node;
-    }
-
-    NodeList* BSTBTree_ctor_2();
-};
-
-// Constructor.
-NodeList* NodeList::BSTBTree_ctor_2()
-{
-    this->NodeList::NodeList();
-    return this;
-}
-}   // namespace f4m_1405ed7c0
-
-// @f4 0x1405ed850
-// BSTBTreePolicy<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandl   bstbtree.h:227
-namespace f4m_1405ed860 {
-struct Result
-{
-    uint8_t unknown000[0x20];
-    void* unknown020;
-    uint8_t unknown028[0x40];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTBTreePolicy_ctor_2(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 8;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown020 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace f4m_1405ed860
-
-// @f4 0x1405eda90
-// BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTBTreePolicy<BSPointerHandle<TESObjectREFR,B   bsthashmap.h:153
-namespace f4m_1405edaa0 {
-struct ScratchHeap;
-
-struct PoolBlock {
-    std::aligned_storage<0x20, 8>::type header;
-    PoolBlock* next;
-    std::aligned_storage<0x40, 8>::type records;
-    uint32_t count;
-    std::aligned_storage<0x14, 4>::type allocationState;
-};
-
-struct PoolAllocator {
-    ScratchHeap* heap;
-    void BSTObjectArenaScrapAllocBase_ctor();
-    PoolBlock* BSTObjectArenaScrapAlloc_Allocate(uint32_t bytes);
-};
-
-struct BlockPool : PoolAllocator {
-    uint32_t count;
-    uint32_t blockCapacity;
-    PoolBlock* first;
-    PoolBlock* freeBlocks;
-
-    BlockPool* BSTHashMapBase_ctor_2();
-};
-
-BlockPool* BlockPool::BSTHashMapBase_ctor_2() {
-    BSTObjectArenaScrapAllocBase_ctor();
-    blockCapacity = 8;
-    count = 0;
-    first = 0;
-    freeBlocks = 0;
-    PoolBlock* block = BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock));
-    block->count = 0;
-    block->next = 0;
-    first = block;
-    return this;
-}
-}   // namespace f4m_1405edaa0
-
-// @f4 0x1405edd30
-// BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >::BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >   bstscrapset.h:49
-namespace f4m_1405edd40 {
-struct Result
-{
-    uint8_t unknown000[0x20];
-    void* unknown020;
-    uint8_t unknown028[0x40];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTScrapSet_ctor_2(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 8;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown020 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace f4m_1405edd40
-
-// @f4 0x1405edd80
-// BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>::BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>   bstsmallarray.inl:129
-namespace f4m_1405edd90 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTSmallArray_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace f4m_1405edd90
-
 // @f4 0x1405ee030
 // BGSLocationReferenceIDArray::BGSLocationReferenceIDArray
 namespace f4m_1405ee040 {
@@ -20797,143 +20181,6 @@ void Anonymous_namespace_UNLOADED_NPC_DATAArray::BSTArray_dtor_14()
 }
 }   // namespace f4m_1405eeaa0
 
-// @f4 0x1405eead0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::~BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator   bstarray.inl:155
-namespace f4m_1405eeae0 {
-// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
-struct SmallArray {
-    uint32_t capacity;
-    uint32_t unknown004;
-    union {
-        void* heap;
-        char local[8];
-    } storage;
-    BSTArrayBase base;
-
-    void BSTArray_dtor_15();
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
-// The count's destructor.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// Frees the storage if there is any, empties the array and destroys the count.
-void SmallArray::BSTArray_dtor_15()
-{
-    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
-    if (data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_1405eeae0
-
-// @f4 0x1405eeb10
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BSTArrayHeapAllocator>::~BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,B   bstarray.inl:155
-namespace f4m_1405eeb20 {
-// src: PC_PDB_2019 0x1405eeb20
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR>,1>, BSTArrayHeapAllocator>::~BSTArray()
-// (Shared/TESForms/Character/TESQuest.cpp): destroys the inner handle arrays, frees the heap block, then the
-// BSTArrayBase and BSTArrayHeapAllocator parts.
-
-// BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };                               // 08
-};
-
-// Storage access and allocator teardown for each allocator kind.
-inline void* GetArrayBuffer(const BSTArrayHeapAllocator& arAllocator)
-{
-    return arAllocator.data;
-}
-
-template <unsigned int N>
-inline void* GetArrayBuffer(const BSTSmallArrayHeapAllocator<N>& arAllocator)
-{
-    return arAllocator.GetBuffer();
-}
-
-inline void DestroyAllocator(BSTArrayHeapAllocator* apAllocator)
-{
-    BSTArrayHeapAllocator_dtor(apAllocator);
-}
-
-template <unsigned int N>
-inline void DestroyAllocator(BSTSmallArrayHeapAllocator<N>*)
-{
-}
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (GetArrayBuffer(*this)) {
-            unsigned int count = this->size;
-            T* items = (T*)GetArrayBuffer(*this);
-            for (unsigned int i = 0; i < count; ++i) {
-                items->~T();
-                ++items;
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        DestroyAllocator(this);
-    }
-};
-
-// src: PC_PDB_2019 (BSTSmallArray<T, N>)
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
-{
-};
-
-class TESObjectREFR;
-
-// src: PC_PDB_2019 (BSUntypedPointerHandle<IndexBits, AgeBits>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
-
-// src: PC_PDB_2019 (BSPointerHandle<T, Handle>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
-
-template class BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>, BSTArrayHeapAllocator>;
-}   // namespace f4m_1405eeb20
-
 // @f4 0x1405eee20
 // BSTEventSource<QuestStatus::Event>::~BSTEventSource<QuestStatus::Event>
 namespace f4m_1405eee30 {
@@ -21017,35 +20264,6 @@ void ObjectStub::BSTEventSource_dtor_2()
     DestroyOne(&this->first);
 }
 }   // namespace f4m_1405eeed0
-
-// @f4 0x1405ef300
-// BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>::~BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>
-namespace f4m_1405ef310 {
-// src: Fallout 4 BSTArray allocator helper; the high bit of the size dword marks
-// an inline (non-heap) buffer, in which case data points at the inline storage.
-extern "C" {
-    void BSTArrayBase_dtor(void* p);
-    void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);
-}
-
-struct SmallBuffer {
-    uint32_t flags;     // 0x00 - high bit selects inline storage
-    uint32_t pad04;     // 0x04
-    void*    data;      // 0x08 - heap pointer or inline storage
-    uint32_t count;     // 0x10
-};
-
-void BSTSmallArray_dtor(SmallBuffer* a)
-{
-    void* p = (a->flags & 0x80000000u) ? (void*)&a->data : a->data;
-    if (p)
-    {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(a);
-        a->count = 0;
-    }
-    BSTArrayBase_dtor(&a->count);
-}
-}   // namespace f4m_1405ef310
 
 // @f4 0x1405ef490
 // `anonymous namespace'::FindRefConditionalStateData::~FindRefConditionalStateData
@@ -22566,68 +21784,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
 }
 }   // namespace f4m_1405f0db0
 
-// @f4 0x1405f0f10
-// BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>::`scalar deleting destructor'
-namespace f4m_1405f0f20 {
-// src: PC_PDB_2019 0x1405f0f20
-// BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>::`scalar deleting destructor'
-// Shared/TESForms/Character/TESQuest.cpp
-
-extern "C" {
-    extern char DAT_1438cc980[];        // cbuffer
-    extern unsigned int DAT_1438cce00;  // uiinitFence
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
-    void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
-}
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-};
-
-// The allocator subobject of BSTSmallArray<T,1>: a capacity word whose top bit
-// says the elements live in the inline buffer, then the storage itself.
-class SmallAllocator
-{
-public:
-    unsigned int m_uiCapacity;
-    union {
-        void* m_pHeap;
-        char  m_pInline[8];
-    };
-
-    __forceinline void* Data() const
-    {
-        return (m_uiCapacity & 0x80000000u) ? (void*)m_pInline : m_pHeap;
-    }
-};
-
-// The array object: the allocator sits at offset 0 and the element count follows it.
-class SmallArrayOfHandle : public SmallAllocator
-{
-public:
-    unsigned int m_uiSize;
-};
-
-extern "C" void* BSTSmallArray_scalar_deleting_destructor(SmallArrayOfHandle* pArray, unsigned int uiFlags)
-{
-    if (pArray->Data() != 0) {
-        ((BSTSmallArrayHeapAllocatorCore*)pArray)->Deallocate();
-        pArray->m_uiSize = 0;
-    }
-    BSTArrayBase_dtor(&pArray->m_uiSize);
-
-    if (uiFlags & 1) {
-        MemoryManager* pManager = (MemoryManager*)DAT_1438cc980;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        pManager->Deallocate(pArray, false);
-    }
-    return pArray;
-}
-}   // namespace f4m_1405f0f20
-
 // @f4 0x1405f11c0
 // `anonymous namespace'::CheckRefAgainstConditionsFunc::`scalar deleting destructor'
 namespace f4m_1405f11d0 {
@@ -22805,44 +21961,6 @@ uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::Add(const Anonymous_namespa
 }
 }   // namespace f4m_1405f18c0
 
-// @f4 0x1405f1930
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::Add   bstarray.inl:584
-namespace f4m_1405f1940 {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray1405f1940 {
-    BSTSmallArrayHeapAllocator<4> allocator;  // 00
-    BSTArrayBase base;                        // 10
-
-    uint32_t BSTArray_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray1405f1940::BSTArray_Add(const uint32_t& item)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(item);
-    }
-    return index;
-}
-}   // namespace f4m_1405f1940
-
 // @f4 0x1405f1a10
 // TESQuest::AddAliasedRefAt   tesquest.cpp:623
 namespace f4m_1405f1a20 {
@@ -22904,20 +22022,6 @@ uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
 }
 }   // namespace f4m_1405f20b0
-
-// @f4 0x1405f20e0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::AddUninitialized   bstarray.inl:731
-namespace f4m_1405f20f0 {
-extern const void* const DAT_142cbbb98[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {DAT_142cbbb98, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
-}
-}   // namespace f4m_1405f20f0
 
 // @f4 0x1405f2120
 // TESQuest::AddUniqueAliasedRefAt   tesquest.cpp:638
@@ -23091,87 +22195,6 @@ void Anonymous_namespace_UNLOADED_NPC_DATAArray::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_1405f2be0
-
-// @f4 0x1405f2c00
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::Clear   bstarray.inl:1188
-namespace f4m_1405f2c10 {
-// BSTArray_Clear_6: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_1405f2c10 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct SmallArray_1405f2c10 {
-    void BSTArray_Clear_6(bool a_freeMemory);
-
-    SmallArrayAllocator_1405f2c10 allocator;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void SmallArray_1405f2c10::BSTArray_Clear_6(bool a_freeMemory)
-{
-    if (allocator.Data()) {
-        if (a_freeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace f4m_1405f2c10
-
-// @f4 0x1405f2c40
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1405f2c50 {
-struct Elem {
-    uint32_t flags;
-    uint8_t pad4[0x4];
-    void* ptr;
-    uint32_t len;
-};
-
-class ElemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void Clear(bool freeMem);
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);
-void BSTArrayBase_dtor(void* p);
-
-void ElemArray::Clear(bool freeMem)
-{
-    Elem* e = (Elem*)data;
-    if (e) {
-        uint32_t count = size;
-        if (count) {
-            uint64_t n = count;
-            do {
-                void* p = (e->flags & 0x80000000) ? (void*)&e->ptr : e->ptr;
-                if (p) {
-                    BSTSmallArrayHeapAllocatorCore_Deallocate(e);
-                    e->len = 0;
-                }
-                BSTArrayBase_dtor(&e->len);
-                ++e;
-                --n;
-            } while (n != 0);
-        }
-        if (freeMem) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1405f2c50
 
 // @f4 0x1405f2fc0
 // `anonymous namespace'::CheckRefAgainstConditionsFunc::Clear   tesquest.cpp:2499
@@ -23481,142 +22504,6 @@ void BSTArray_ConstructDefaultItems(Container_1405f3330* container, uint32_t ind
 }
 }   // namespace f4m_1405f3330
 
-// @f4 0x1405f3360
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1405f3370 {
-class TESObjectREFR;
-template <unsigned int FreeListBits, unsigned int AgeShift>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
-
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array) throw();
-
-template <class T, unsigned int N> class BSTSmallArray {
-    unsigned int capacityAndLocalFlag;
-    union {
-        T* heapStorage;
-        unsigned char localStorage[sizeof(T) * N];
-    };
-    BSTArrayBase array;
-
-public:
-    BSTSmallArray() : capacityAndLocalFlag(0x80000000u) {
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x1405f3370
-void BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1> Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++item)
-        new (item) Item;
-}
-}   // namespace f4m_1405f3370
-
-// @f4 0x1405f3540
-// BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::Destroy   bspointerhandlemanager.h:383
-namespace f4m_1405f3550 {
-// Handle table entry: 16 bytes. The first word chains the free entries in bits 0-20, holds
-// the generation of the handle that owns the entry in bits 21-25 and an in-use bit.
-struct HandleEntry
-{
-    union
-    {
-        struct
-        {
-            uint32_t index : 21;
-            uint32_t generation : 5;
-            uint32_t allocated : 1;
-            uint32_t reserved : 5;
-        };
-        uint32_t packed;
-    };
-    uint32_t unk04;     // 04
-    void* object;       // 08
-};
-
-// Object a handle refers to: a virtual interface and a reference count word.
-class HandleObject
-{
-public:
-    virtual void Unused();
-    virtual void DeleteThis();
-
-    long refcount;  // 08
-};
-
-// The table the handles index into.
-struct HandleTable
-{
-    volatile uint32_t lastFreed;        // 00
-    volatile uint32_t freeListHead;     // 04
-    BSSpinLock lock;            // 08
-    HandleEntry entries[1];     // 10
-};
-
-extern HandleTable BSPointerHandleManager_iFreeListHead;
-
-void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
-void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
-extern "C" long _InterlockedDecrement(long* value);
-
-void BSPointerHandleManagerInterface_Destroy(uint32_t* handle)
-{
-    if (*handle == 0)
-        return;
-
-    BSReadWriteLock_LockForWrite(&BSPointerHandleManager_iFreeListHead.lock);
-
-    uint32_t id = *handle;
-    uint32_t index = id & 0x1FFFFF;
-    HandleEntry* entry = &BSPointerHandleManager_iFreeListHead.entries[index];
-
-    if ((entry->packed & 0x04000000) != 0 && ((entry->packed ^ id) & 0x03E00000) == 0)
-    {
-        ((HandleObject*)entry->object)->refcount &= 0x3FF;
-
-        HandleObject* object = (HandleObject*)entry->object;
-        if (object != 0)
-        {
-            entry->object = 0;
-            if ((_InterlockedDecrement(&object->refcount) & 0x3FF) == 0)
-                object->DeleteThis();
-        }
-
-        uint32_t head = BSPointerHandleManager_iFreeListHead.freeListHead;
-        entry->allocated = 0;
-        if (head == 0xFFFFFFFF)
-        {
-            BSPointerHandleManager_iFreeListHead.lastFreed = index;
-        }
-        else
-        {
-            BSPointerHandleManager_iFreeListHead.entries[BSPointerHandleManager_iFreeListHead.freeListHead].index = index;
-        }
-
-        entry->index = index;
-        BSPointerHandleManager_iFreeListHead.freeListHead = index;
-    }
-
-    *handle = 0;
-    BSReadWriteLock_UnlockWrite(&BSPointerHandleManager_iFreeListHead.lock);
-}
-}   // namespace f4m_1405f3550
-
 // @f4 0x1405f3660
 // BSTArray<`anonymous namespace'::SharedConditionCache *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_1405f3670 {
@@ -23625,48 +22512,6 @@ void BSTArray_DestructItems()
 {
 }
 }   // namespace f4m_1405f3670
-
-// @f4 0x1405f37b0
-// BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,1>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1405f37c0 {
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArrayBase_dtor(void* arrayBase);
-
-struct ArrayItem_1405f37c0
-{
-    uint32_t flags;          
-    uint32_t unk04;          
-    void* data;              
-    uint32_t size;           
-    uint32_t unk14;          
-};
-
-struct ArrayOwner_1405f37c0
-{
-    ArrayItem_1405f37c0* items;  
-};
-
-void BSTArray_DestructItems_13(ArrayOwner_1405f37c0* owner, uint32_t index, uint32_t count)
-{
-    ArrayItem_1405f37c0* item = &owner->items[index];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        void* data;
-        if (item->flags & 0x80000000)
-            data = &item->data;
-        else
-            data = item->data;
-
-        if (data != 0)
-        {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(item);
-            item->size = 0;
-        }
-        BSTArrayBase_dtor(&item->size);
-        ++item;
-    }
-}
-}   // namespace f4m_1405f37c0
 
 // @f4 0x1405f3830
 // TESQuest::DoGetAliasedRef   tesquest.cpp:516
@@ -23796,13 +22641,6 @@ uint64_t TESQuest_GetFormEditorIDLength(Object* object)
     return character;
 }
 }   // namespace f4m_1405f3ec0
-
-// @f4 0x1405f40f0
-// PlayerCharacter::GetQuestLog   playercharacter.h:755
-namespace f4m_1405f4100 {
-struct Obj { char m_pad[1]; };
-Obj* PlayerCharacter_GetQuestLog(Obj* self) { return (Obj*)((char*)self + 0x7c8); }
-}   // namespace f4m_1405f4100
 
 // @f4 0x1405f4100
 // TESQuest::GetRefAliasAt   tesquest.cpp:542
@@ -23943,30 +22781,6 @@ void Anonymous_namespace_UNLOADED_NPC_DATAArray::MoveItems(uint32_t destIndex, u
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 32  /* sizeof(`anonymous_namespace'::UNLOADED_NPC_DATA) */);
 }
 }   // namespace f4m_1405f4cb0
-
-// @f4 0x1405f4cd0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::MoveItems   bstarray.inl:1478
-namespace f4m_1405f4ce0 {
-extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array_1405f4ce0 {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    BSTArrayBase base;
-};
-
-extern "C" void BSTArray_MoveItems_2(Array_1405f4ce0* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->base, items, destIndex, srcIndex, count, 4);
-}
-}   // namespace f4m_1405f4ce0
 
 // @f4 0x1405f5400
 // TESQuest::OnLocAliasRemoved   tesquest.cpp:690
@@ -24171,15 +22985,6 @@ struct Owner_1405f5680 {
 int BSTArray_QAllocSize(Owner_1405f5680* p) { return p->value; }
 }   // namespace f4m_1405f5680
 
-// @f4 0x1405f5680
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::QAllocSize   bstarray.inl:367
-namespace f4m_1405f5690 {
-unsigned int BSTArray_QAllocSize_2(const unsigned int* value)
-{
-    return *value & 0x7fffffff;
-}
-}   // namespace f4m_1405f5690
-
 // @f4 0x1405f58f0
 // TESTopic::QDialogueType   testopic.h:225
 namespace f4m_1405f5900 {
@@ -24268,46 +23073,6 @@ void ReferenceResolver::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(Reference
     cached = result.reference;
 }
 }   // namespace f4m_1405f5d90
-
-// @f4 0x1405f66a0
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::Remove   bstarray.inl:1040
-namespace f4m_1405f66b0 {
-extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array_1405f66b0 {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    uint32_t size;
-};
-
-extern "C" void BSTArray_Remove_2(Array_1405f66b0* self, uint32_t destIndex, uint32_t count)
-{
-    uint32_t size = self->size;
-    if (count == size) {
-        void* data;
-        if ((self->flags & 0x80000000U) != 0) {
-            data = &self->data;
-        } else {
-            data = self->data;
-        }
-        if (data != nullptr) {
-            self->size = 0;
-        }
-        return;
-    }
-
-    uint32_t remaining = size - destIndex - count;
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->size, items, destIndex, destIndex + count, remaining, 4);
-    self->size -= count;
-}
-}   // namespace f4m_1405f66b0
 
 // @f4 0x1405f67e0
 // TESQuest::RemoveAliasedRefAt   tesquest.cpp:580
@@ -24427,37 +23192,6 @@ void BSTArray_RemoveFast_9(void* storage, uint32_t first, uint32_t count)
 }
 }   // namespace f4m_1405f6de0
 
-// @f4 0x1405f6e30
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::RemoveFast   bstarray.inl:1146
-namespace f4m_1405f6e40 {
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x4);
-    entries->size -= count;
-}
-}   // namespace f4m_1405f6e40
-
-// @f4 0x1405f6e90
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_1405f6ea0 {
-void BSTArray_RemoveFast_10(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x4);
-    base->size -= count;
-}
-}   // namespace f4m_1405f6ea0
-
 // @f4 0x1405f7150
 // `anonymous namespace'::FindRefConditionalStateData::Reset   tesquest.cpp:2547
 namespace f4m_1405f7160 {
@@ -24524,41 +23258,6 @@ void Array::BSTArray_SetAllocSize(uint32_t count)
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 32);
 }
 }   // namespace f4m_1405f7450
-
-// @f4 0x1405f7480
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmallArrayHeapAllocator<4> >::SetAllocSize   bstarray.inl:451
-namespace f4m_1405f7490 {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTSmallArrayHeapAllocator<4>>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArraySmall4 : BSTSmallArrayHeapAllocator<4>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArraySmall4::SetAllocSize(uint32_t newSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace f4m_1405f7490
 
 // @f4 0x1405f7900
 // BSTBTreePolicy<TESQuest const *,TESQuest const *,BSTScrapSet<TESQuest const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
@@ -24671,17 +23370,6 @@ void CheckRefAgainstConditionsFunc_SetEvalData(Object* apThis, unsigned __int64 
 	ConditionCheckParams_InitFromForm(&apThis->k8, auiArg2);
 }
 }   // namespace f4m_1405f7c10
-
-// @f4 0x1405f7cd0
-// TESObjectREFR::SetLocationOnReferenceSimple   tesobjectrefr.h:1867
-namespace f4m_1405f7ce0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
-    dest[52] = src[0];
-    dest[53] = src[1];
-    dest[54] = src[2];
-}
-}   // namespace f4m_1405f7ce0
 
 // @f4 0x1405f7cf0
 // TESObjectREFR::SetLocationOnReferenceSimple   tesobjectrefr.h:1866
@@ -24817,38 +23505,6 @@ void TESQuest::SwapAliasedRefsAt(unsigned int auiAliasIndex, const ObjectRefHand
 }
 }   // namespace f4m_1405f81a0
 
-// @f4 0x1429d7020
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429d7030 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429d7030
-
-// @f4 0x1429d7050
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429d7060 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429d7060
-
 // @f4 0x1429d7060
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstscattertable.h:163
 namespace f4m_1429d7070 {
@@ -24865,39 +23521,6 @@ void InitIdentityMatrix_1429d7070()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429d7070
-
-// @f4 0x1429d70b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d70c0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d70c0
-
-// @f4 0x1429d70c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429d70d0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429d70d0
-
-// @f4 0x1429d70d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429d70e0 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429d70e0
 
 // @f4 0x1429d70e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -24994,18 +23617,6 @@ void init_ConditionCacheA()
     atexit_f(destroy_ConditionCacheA);
 }
 }   // namespace f4m_1429d7160
-
-// @f4 0x1429d71c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429d71d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429d71d0
 
 // @f4 0x1429d71d0
 // `dynamic initializer for 'HelloTopicSubtypeKeyword_DO''   tesquest.cpp:118
@@ -25153,18 +23764,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429d73b0
 
-// @f4 0x1429d73c0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429d73d0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429d73d0
-
 // @f4 0x1429d73e0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429d73f0 {
@@ -25176,30 +23775,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429d73f0
-
-// @f4 0x1429d7400
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429d7410 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d7410
-
-// @f4 0x1429d7420
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429d7430 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429d7430
 
 // @f4 0x1429d74a0
 // `anonymous namespace'::`dynamic initializer for 'sQuestFactory''   tesquest.cpp:189
@@ -25253,66 +23828,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459db088 = fHk2BSScaleSC;
 }
 }   // namespace f4m_1429d7510
-
-// @f4 0x142b6ee30
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b6ee40 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b6ee40() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b6ee40
-
-// @f4 0x142b6ee90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6eea0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b6eea0
-
-// @f4 0x142b6eea0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b6eeb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b6eeb0
-
-// @f4 0x142b6eeb0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b6eec0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b6eec0
 
 // @f4 0x142b6eec0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

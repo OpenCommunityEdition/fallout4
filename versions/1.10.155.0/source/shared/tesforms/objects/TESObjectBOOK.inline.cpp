@@ -7,6 +7,9 @@ struct __declspec(dllexport) OBJ_BOOK;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -14,10 +17,14 @@ struct __declspec(dllexport) OBJ_BOOK;
 #include "shared/tesforms/objects/tesobjectbook.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/objects/tesobjectbook.local.h"
+#endif
 
 template void BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BooksRead::Event> *const &>(unsigned int, unsigned int, BSTEventSink<BooksRead::Event> *const &);
 template unsigned int Find<BSTEventSink<BooksRead::Event> *, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BooksRead::Event> *>(BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BooksRead::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BooksRead::Event> *, BSTEventSink<BooksRead::Event> *> const &);
 template unsigned int Find<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator, BSTEventSink<BooksRead::Event> *>(BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BooksRead::Event> *const &);
+template bool TESFile::GetChunkDataStructStream<OBJ_BOOK>(OBJ_BOOK &);
 template bool TESFile::GetChunkFormID<BGSMessage>(BGSMessage *&);
 template bool TESForm::InitItemT<TESObjectSTAT>(TESObjectSTAT *&, unsigned int &);
 template bool TESForm::InitItemT<TESObjectSTAT>(TESObjectSTAT *&, unsigned int &, TESForm *);
@@ -56,3 +63,7 @@ template void BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>:
 template void BSTEventSource<BooksRead::Event>::UnregisterSink(BSTEventSink<BooksRead::Event> *);
 template BSTArrayIterator<BSTEventSink<BooksRead::Event> *> BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BooksRead::Event> *> BSTArray<BSTEventSink<BooksRead::Event> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool TESFile::GetChunkDataStructStream<OLD_DATA>(OLD_DATA &);
+#endif

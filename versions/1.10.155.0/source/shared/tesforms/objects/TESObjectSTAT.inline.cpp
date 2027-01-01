@@ -3,12 +3,17 @@
 class __declspec(dllexport) TESObjectSTAT;
 class __declspec(dllexport) BSLeafAnimNode;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsleafanimnode.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
 
+template bool TESFile::GetChunkDataStructStream<TESObjectSTATData>(TESObjectSTATData &);
 template ConcreteFormFactory<TESObjectSTAT, 36>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory();

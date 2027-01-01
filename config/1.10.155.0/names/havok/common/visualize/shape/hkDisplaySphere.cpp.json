@@ -25,19 +25,5 @@
 "hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkRotationf_set": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z"
-},
-"5": {
-"?hkDisplaySphere_op_delete@f4m_141928db0@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplaySphere@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141928db0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?target_141928e00@f4m_141928e00@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplaySphere@@UEAAPEAXI@Z",
-"DAT_142dd50d8": "??_7hkDisplayGeometry@@6B@",
-"DAT_142dd5110": "??_7hkDisplaySphere@@6B@",
-"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
-"DAT_143828650": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
-"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkRotationf_set": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z"
 }
 }

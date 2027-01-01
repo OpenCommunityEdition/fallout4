@@ -206,19 +206,6 @@ void hkCompressedMassProperties::unpack(hkMassProperties& props) const // src: P
 }
 }   // namespace f4m_14174e640
 
-// @f4 0x14174e820
-// hkIntVector::setBroadcast<3>   hksseintvector.inl:1119
-namespace f4m_14174e830 {
-// src: PC_PDB_2019 0x14174e830
-// The helper has no name in the development build's symbols; it stores the
-// fourth component of a four-float vector into every lane of another.
-
-extern "C" void hkIntVector_setBroadcast(__m128i* out, const __m128i* a)
-{
-    *out = _mm_shuffle_epi32(*a, 0xFF);
-}
-}   // namespace f4m_14174e830
-
 // @f4 0x14174e830
 // hkMatrix3UtilImpl<float>::_getDiagonal   hkmatrix3util.inl:154
 namespace f4m_14174e840 {
@@ -243,28 +230,6 @@ void hkMatrix3UtilImpl_getDiagonal(const __m128* src, __m128* dst)
     dst[0] = v2;
 }
 }   // namespace f4m_14174e840
-
-// @f4 0x14174e870
-// hkIntVector::storeAsFloat32BitRepresentation   hksseintvector.inl:54
-namespace f4m_14174e880 {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
-
-struct hkIntVector
-{
-    __m128i m_quad;
-
-    void storeAsFloat32BitRepresentation(hkVector4f& out) const;
-};
-
-// src: PC_PDB_2019 0x14174e880
-void hkIntVector::storeAsFloat32BitRepresentation(hkVector4f& out) const
-{
-    out.m_quad = *reinterpret_cast<__m128 const*>(&m_quad);
-}
-}   // namespace f4m_14174e880
 
 // @f4 0x14174e880
 // hkPackedVector3::unpack   hkpackedvector3.h:39

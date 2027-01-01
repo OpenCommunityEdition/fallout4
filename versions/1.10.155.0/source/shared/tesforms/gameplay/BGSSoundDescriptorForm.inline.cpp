@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSSoundDescriptor;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
 #include "bssystem/bstcreatefactory.h"

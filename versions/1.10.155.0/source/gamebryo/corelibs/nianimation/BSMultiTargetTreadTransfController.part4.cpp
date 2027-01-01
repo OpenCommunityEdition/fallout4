@@ -6,66 +6,6 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x141c1a720
-// BSMultiTargetTreadTransfController::LoadBinary   bsmultitargettreadtransfcontroller.cpp:73
-namespace f4m_141c1a730 {
-void NiInterpController_LoadBinary();
-
-void BSMultiTargetTreadTransfController_LoadBinary(void)
-{
-    NiInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c1a730
-
-// @f4 0x141c1a730
-// BSMultiTargetTreadTransfController::LinkObject   bsmultitargettreadtransfcontroller.cpp:82
-namespace f4m_141c1a740 {
-void NiInterpController_LinkObject();
-
-void BSMultiTargetTreadTransfController_LinkObject(void)
-{
-    NiInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c1a740
-
-// @f4 0x141c1a740
-// BSMultiTargetTreadTransfController::RegisterStreamables   bsmultitargettreadtransfcontroller.cpp:92
-namespace f4m_141c1a750 {
-void NiInterpController_RegisterStreamables();
-
-void BSMultiTargetTreadTransfController_RegisterStreamables(void)
-{
-    NiInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c1a750
-
-// @f4 0x141c1a750
-// BSMultiTargetTreadTransfController::SaveBinary   bsmultitargettreadtransfcontroller.cpp:103
-namespace f4m_141c1a760 {
-void NiInterpController_SaveBinary();
-
-void BSMultiTargetTreadTransfController_SaveBinary(void)
-{
-    NiInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c1a760
-
-// @f4 0x141c1a760
-// BSMultiTargetTreadTransfController::IsEqual   bsmultitargettreadtransfcontroller.cpp:113
-namespace f4m_141c1a770 {
-void NiInterpController_IsEqual();
-
-void BSMultiTargetTreadTransfController_IsEqual(void)
-{
-    NiInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c1a770
-
 // @f4 0x141c1a830
 // BSMultiTargetTreadTransfController::CreateClone   bsmultitargettreadtransfcontroller.cpp:124
 namespace f4m_141c1a840 {
@@ -126,66 +66,6 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClo
     return clone;
 }
 }   // namespace f4m_141c1a840
-
-// @f4 0x141c1a920
-// BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController   bsmultitargettreadtransfcontroller.cpp:34
-namespace f4m_141c1a930 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned __int64 u48;
-	unsigned short u50;
-	char pad52[0x6];
-	unsigned __int64 u58;
-	unsigned short u60;
-};
-extern void* DAT_142e1c9e8[];
-void NiInterpController_ctor(Object* apThis);
-
-Object* BSMultiTargetTreadTransfController_ctor(Object* apThis)
-{
-	NiInterpController_ctor(apThis);
-	apThis->pVtable = DAT_142e1c9e8;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c1a930
-
-// @f4 0x141c1a960
-// BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController   bsmultitargettreadtransfcontroller.cpp:39
-namespace f4m_141c1a970 {
-struct Object2_141c18e30;
-
-struct Object_141c1a970 {
-    void* vtable;
-    uint8_t unk08[0x48 - 0x08];
-    void* unk48;
-    uint16_t unk50;
-    uint8_t unk52[0x58 - 0x52];
-    void* unk58;
-    uint16_t unk60;
-};
-void NiInterpController_ctor(Object2_141c18e30*);
-void BSMultiTargetTreadTransfController_AllocateStorage(Object_141c1a970* self, uint16_t a, uint16_t b);
-
-extern char DAT_142e1c9e8;
-
-Object_141c1a970* BSMultiTargetTreadTransfController_ctor_2(Object_141c1a970* self, uint16_t first, uint16_t second, uint16_t third)
-{
-    NiInterpController_ctor((Object2_141c18e30*)self);
-    self->vtable = &DAT_142e1c9e8;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    BSMultiTargetTreadTransfController_AllocateStorage(self, first, second);
-    return self;
-}
-}   // namespace f4m_141c1a970
 
 // @f4 0x141c1a9d0
 // BSMultiTargetTreadTransfController::~BSMultiTargetTreadTransfController   bsmultitargettreadtransfcontroller.cpp:47
@@ -348,37 +228,6 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget_2(uint64_t arg1, u
 }
 }   // namespace f4m_141c1ab50
 
-// @f4 0x141c1ab70
-// BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex   bsmultitargettreadtransfcontroller.cpp:455
-namespace f4m_141c1ab80 {
-struct Entry
-{
-    uint8_t m_auGap00[8];
-    void*   m_pField8;
-};
-
-struct Self
-{
-    uint8_t m_auGap00[0x58];
-    Entry** m_pArray58;
-    uint16_t m_uCount60;
-};
-
-extern "C" uint16_t NiInterpController_INVALID_INDEX;
-
-uint16_t BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(Self* self, void* key)
-{
-    for (uint16_t i = 0; i < self->m_uCount60; ++i)
-    {
-        Entry** arr = self->m_pArray58;
-        Entry* e = arr[i];
-        if (e->m_pField8 == key)
-            return i;
-    }
-    return NiInterpController_INVALID_INDEX;
-}
-}   // namespace f4m_141c1ab80
-
 // @f4 0x141c1abb0
 // BSMultiTargetTreadTransfController::AddInterpolatorTarget   bsmultitargettreadtransfcontroller.cpp:475
 namespace f4m_141c1abc0 {
@@ -540,25 +389,6 @@ void BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_Upda
 }
 }   // namespace f4m_141c1ac70
 
-// @f4 0x141c1af20
-// BSMultiTargetTreadTransfController::GetInterpolatorCount   bsmultitargettreadtransfcontroller.cpp:228
-namespace f4m_141c1af30 {
-// BSMultiTargetTreadTransfController::GetInterpolatorCount  // src: PDB 1.10.155
-// Only the fields needed by this accessor are declared; the NiInterpController
-// base occupies the first 0x48 bytes.
-struct BSMultiTargetTreadTransfController
-{
-    char base[0x48];              // NiInterpController base subobject
-    void* BlendInterpsA;          // 0x48
-    unsigned short usNumInterps;  // 0x50
-};
-
-unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTargetTreadTransfController* self)
-{
-    return self->usNumInterps;
-}
-}   // namespace f4m_141c1af30
-
 // @f4 0x141c1af30
 // BSMultiTargetTreadTransfController::GetInterpolatorID   bsmultitargettreadtransfcontroller.cpp:238
 namespace f4m_141c1af40 {
@@ -702,15 +532,6 @@ Entry_141c1b080* BSMultiTargetTreadTransfController_GetInterpolator(const EntryT
 }
 }   // namespace f4m_141c1b080
 
-// @f4 0x141c1b090
-// BSMultiTargetTreadTransfController::SetInterpolator   bsmultitargettreadtransfcontroller.cpp:296
-namespace f4m_141c1b0a0 {
-// Does nothing (an empty override or callback).
-void BSMultiTargetTreadTransfController_SetInterpolator()
-{
-}
-}   // namespace f4m_141c1b0a0
-
 // @f4 0x141c1b0a0
 // BSMultiTargetTreadTransfController::GuaranteeTimeRange   bsmultitargettreadtransfcontroller.cpp:319
 namespace f4m_141c1b0b0 {
@@ -840,121 +661,6 @@ Entry_141c1b130* BSMultiTargetTreadTransfController_CreateBlendInterpolator(cons
 }
 }   // namespace f4m_141c1b130
 
-// @f4 0x141c1b140
-// BSMultiTargetTreadTransfController::SynchronizePoseInterpolator   bsmultitargettreadtransfcontroller.cpp:344
-namespace f4m_141c1b150 {
-// Does nothing (an empty override or callback).
-void BSMultiTargetTreadTransfController_SynchronizePoseInterpolator()
-{
-}
-}   // namespace f4m_141c1b150
-
-// @f4 0x141c1b150
-// BSMultiTargetTreadTransfController::CreatePoseInterpolator   bsmultitargettreadtransfcontroller.cpp:356
-namespace f4m_141c1b160 {
-// Virtual slot 58 of BSMultiTargetTreadTransfController: a stub that always
-// reports zero. It reads no state and takes no effective argument.
-int BSMultiTargetTreadTransfController_CreatePoseInterpolator()
-{
-    return 0;
-}
-}   // namespace f4m_141c1b160
-
-// @f4 0x141c1b160
-// BSMultiTargetTreadTransfController::ReAllocateStorage   bsmultitargettreadtransfcontroller.cpp:366
-namespace f4m_141c1b170 {
-// src: PC_PDB_2019 (Gamebryo memory)
-void NiFree(void* apMemory);
-
-// src: PC_PDB_2019 (BSBlendTreadTransfInterpolator)
-class BSBlendTreadTransfInterpolator
-{
-public:
-    virtual ~BSBlendTreadTransfInterpolator();
-
-    static void operator delete[](void* apMemory) { ::operator delete[](apMemory); }
-};
-
-// src: PC_PDB_2019 (BSMultiTargetTreadTransfController : NiInterpController)
-class BSMultiTargetTreadTransfController
-{
-public:
-    class LinkAVObj;
-
-    void ReAllocateStorage(unsigned short ausCount, unsigned short ausLinkCount);
-
-protected:
-    void AllocateStorage(unsigned short ausCount, unsigned short ausLinkCount);
-
-public:
-    char unk00[0x48];
-    BSBlendTreadTransfInterpolator* BlendInterpsA;      // 48
-    unsigned short usNumInterps;                        // 50
-    LinkAVObj** pLinksA;                                // 58
-    unsigned short usNumLinks;                          // 60
-};
-
-// src: PC_PDB_2019 0x141c1b170
-void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCount, unsigned short ausLinkCount)
-{
-    unsigned short usOldCount = usNumInterps;
-    if (usOldCount < ausCount) {
-        LinkAVObj** pOldLinks = pLinksA;
-        delete[] BlendInterpsA;
-        BlendInterpsA = 0;
-        pLinksA = 0;
-        AllocateStorage(ausCount, ausLinkCount);
-        for (unsigned short i = 0; i < usOldCount; ++i)
-            pLinksA[i] = pOldLinks[i];
-        NiFree(pOldLinks);
-    }
-}
-}   // namespace f4m_141c1b170
-
-// @f4 0x141c1b3d0
-// BSMultiTargetTreadTransfController::TargetIsRequiredType   bsmultitargettreadtransfcontroller.cpp:219
-namespace f4m_141c1b3e0 {
-struct Node;
-
-struct Child
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-};
-
-struct Object
-{
-    uint8_t unknown000[0x38];
-    Child* unknown038;
-};
-
-struct Node
-{
-    uint8_t unknown000[0x08];
-    Node* unknown008;
-};
-
-extern Node NiAVObject_ms_RTTI;
-
-bool BSMultiTargetTreadTransfController_TargetIsRequiredType(Object* object)
-{
-    Child* child = object->unknown038;
-    if (child == nullptr)
-        return false;
-    Node* node = child->unknown010();
-    if (node == nullptr)
-        return false;
-    do
-    {
-        if (node == &NiAVObject_ms_RTTI)
-            return true;
-        node = node->unknown008;
-    } while (node != nullptr);
-    return false;
-}
-}   // namespace f4m_141c1b3e0
-
 // @f4 0x141c1b420
 // BSMultiTargetTreadTransfController::InterpolatorIsCorrectType   bsmultitargettreadtransfcontroller.cpp:309
 namespace f4m_141c1b430 {
@@ -1028,18 +734,6 @@ void Object_141c1b430::BSMultiTargetTreadTransfController_InterpolatorIsCorrectT
 }
 }   // namespace f4m_141c1b430
 
-// @f4 0x141c1b440
-// CreateNS_BSMultiTargetTreadTransfController::Create   bsmultitargettreadtransfcontroller.cpp:66
-namespace f4m_141c1b450 {
-void BSMultiTargetTreadTransfController_CreateObject();
-
-void CreateNS_BSMultiTargetTreadTransfController_Create(void)
-{
-    BSMultiTargetTreadTransfController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c1b450
-
 // @f4 0x141c1b450
 // BSMultiTargetTreadTransfController::LinkAVObj::LinkAVObj   bsmultitargettreadtransfcontroller.h:88
 namespace f4m_141c1b460 {
@@ -1104,30 +798,6 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_destructor(void *a1,uint32
   return a1;
 }
 }   // namespace f4m_141c1b480
-
-// @f4 0x141c1b560
-// BSMultiTargetTreadTransfController::`scalar deleting destructor'
-namespace f4m_141c1b570 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiTargetTreadTransfController_dtor(void*, int);
-
-void* BSMultiTargetTreadTransfController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSMultiTargetTreadTransfController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c1b570
 
 // @f4 0x142af0840
 // `dynamic initializer for 'BSMultiTargetTreadTransfController::ms_RTTI''   bsmultitargettreadtransfcontroller.cpp:26

@@ -18,20 +18,15 @@
 "?samplePartialTracks@hkaLosslessCompressedAnimation@f4m_141fa2ad0@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z": "?samplePartialTracks@hkaLosslessCompressedAnimation@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z"
 },
 "4": {
-"??$constructWithCopy@VhkQuaternionf@f4m_141fa37e0@@@hkArrayUtil@f4m_141fa37e0@@SAXPEAVhkQuaternionf@1@HAEBV21@U?$TraitBool@$00@hkTrait@1@@Z": "??$constructWithCopy@VhkQuaternionf@@@hkArrayUtil@@SAXPEAVhkQuaternionf@@HAEBV1@U?$TraitBool@$00@hkTrait@@@Z",
 "??$getOffset@G@hkaLosslessCompressedAnimation@f4m_141fa34e0@@AEBAGPEBGHE@Z": "??$getOffset@G@hkaLosslessCompressedAnimation@@AEBAGPEBGHE@Z",
 "??$getOffset@_K@hkaLosslessCompressedAnimation@f4m_141fa34e0@@AEBAGPEB_KHE@Z": "??$getOffset@_K@hkaLosslessCompressedAnimation@@AEBAGPEB_KHE@Z",
 "??$setOffset@G@hkaLosslessCompressedAnimation@f4m_141fa3890@@AEAAXPEAGHEG@Z": "??$setOffset@G@hkaLosslessCompressedAnimation@@AEAAXPEAGHEG@Z",
 "??$setType@G@hkaLosslessCompressedAnimation@f4m_141fa3910@@AEAAXPEAGHEW4LosslessTrackType@01@@Z": "??$setType@G@hkaLosslessCompressedAnimation@@AEAAXPEAGHEW4LosslessTrackType@0@@Z",
 "?DAT_143828480@f4m_141fa34e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828650@f4m_141fa34e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
-"?_reserveMore@hkArrayUtil@f4m_141fa39e0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?compare@hkaLosslessCompressedAnimation@f4m_141fa36f0@@AEAA?AW4LosslessTrackType@12@AEBVhkVector4f@2@00HM@Z": "?compare@hkaLosslessCompressedAnimation@@AEAA?AW4LosslessTrackType@1@AEBVhkVector4f@@00HM@Z",
 "?getFrameTransform@hkaLosslessCompressedAnimation@f4m_141fa2ef0@@AEBAXHHAEAVhkQsTransformf@@@Z": "?getFrameTransform@hkaLosslessCompressedAnimation@@AEBAXHHAEAVhkQsTransformf@@@Z",
 "?getFrameTransform@hkaLosslessCompressedAnimation@f4m_141fa34e0@@AEBAXHHAEAVhkQsTransformf@2@@Z": "?getFrameTransform@hkaLosslessCompressedAnimation@@AEBAXHHAEAVhkQsTransformf@@@Z",
-"?hkArrayBase_pushBack@f4m_141fa3980@@YAXPEAUObject@1@PEAXT__m128@@@Z": "?_pushBack@?$hkArrayBase@VhkQuaternionf@@@@QEAAXAEAVhkMemoryAllocator@@AEBVhkQuaternionf@@@Z",
-"?hkArrayUtil_reserveMore@f4m_141fa3980@@YAXPEAXPEAUObject@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141fa39e0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkaLosslessCompressedAnimation_compare@f4m_141fa3790@@YA?AW4LosslessTrackType@hkaLosslessCompressedAnimation@1@QEAV31@AEBUhkQuaternionf@1@11M@Z": "?compare@hkaLosslessCompressedAnimation@@AEAA?AW4LosslessTrackType@1@AEBVhkQuaternionf@@00M@Z",
 "?hkaLosslessCompressedAnimation_getNumOriginalFrames@f4m_141fa34d0@@YAHPEBURecord_141fa34d0@1@@Z": "?getNumOriginalFrames@hkaLosslessCompressedAnimation@@UEBAHXZ",
 "?hkaLosslessCompressedAnimation_getOffset@hkaLosslessCompressedAnimation@f4m_141fa3810@@QEBAGPEBGHE@Z": "??$getOffset@G@hkaLosslessCompressedAnimation@@AEBAGPEBGHE@Z",
@@ -41,17 +36,11 @@
 "?hkaLosslessCompressedAnimation_getType_2@hkaLosslessCompressedAnimation@f4m_141fa3870@@QEBA?AW4LosslessTrackType@12@PEB_KHE@Z": "??$getType@_K@hkaLosslessCompressedAnimation@@AEBA?AW4LosslessTrackType@0@PEB_KHE@Z",
 "?hkaLosslessCompressedAnimation_setOffset@hkaLosslessCompressedAnimation@f4m_141fa38d0@@QEAAXPEA_KHEG@Z": "??$setOffset@_K@hkaLosslessCompressedAnimation@@AEAAXPEA_KHEG@Z",
 "?hkaLosslessCompressedAnimation_setType@hkaLosslessCompressedAnimation@f4m_141fa3940@@QEAAXPEA_KHEW4LosslessTrackType@12@@Z": "??$setType@_K@hkaLosslessCompressedAnimation@@AEAAXPEA_KHEW4LosslessTrackType@0@@Z",
-"?pushBack@?$hkArray@VhkQuaternionf@f4m_141fa39e0@@VhkContainerHeapAllocator@2@@f4m_141fa39e0@@QEAAXAEBVhkQuaternionf@2@@Z": "?pushBack@?$hkArray@VhkQuaternionf@@UhkContainerHeapAllocator@@@@QEAAXAEBVhkQuaternionf@@@Z",
 "?sampleIndividualFloatTracks@hkaLosslessCompressedAnimation@f4m_141fa3170@@UEBAXMPEBFIPEAM@Z": "?sampleIndividualFloatTracks@hkaLosslessCompressedAnimation@@UEBAXMPEBFIPEAM@Z",
 "?sampleIndividualTransformTracks@hkaLosslessCompressedAnimation@f4m_141fa2ef0@@UEBAXMPEBFIPEAVhkQsTransformf@@@Z": "?sampleIndividualTransformTracks@hkaLosslessCompressedAnimation@@UEBAXMPEBFIPEAVhkQsTransformf@@@Z",
 "?sampleTracks@hkaLosslessCompressedAnimation@f4m_141fa2aa0@@UEBAXMPEAVhkQsTransformf@2@PEAM@Z": "?sampleTracks@hkaLosslessCompressedAnimation@@UEBAXMPEAVhkQsTransformf@@PEAM@Z",
 "?two23_f@f4m_141fa2ef0@@3T__m128@@B": "two23",
 "?two23_f@f4m_141fa3170@@3T__m128@@B": "two23",
-"hkaLosslessCompressedAnimation_getType": "??$getType@G@hkaLosslessCompressedAnimation@@AEBA?AW4LosslessTrackType@0@PEBGHE@Z",
-"hkaLosslessCompressedAnimation_getType_2": "??$getType@_K@hkaLosslessCompressedAnimation@@AEBA?AW4LosslessTrackType@0@PEB_KHE@Z"
-},
-"5": {
-"?hkArrayBase_op_at@f4m_141fa3970@@YAPEAXPEAUTable_141fa3970@1@H@Z": "??A?$hkArrayBase@VhkQuaternionf@@@@QEBAAEBVhkQuaternionf@@H@Z",
 "hkaLosslessCompressedAnimation_getType": "??$getType@G@hkaLosslessCompressedAnimation@@AEBA?AW4LosslessTrackType@0@PEBGHE@Z",
 "hkaLosslessCompressedAnimation_getType_2": "??$getType@_K@hkaLosslessCompressedAnimation@@AEBA?AW4LosslessTrackType@0@PEB_KHE@Z"
 }

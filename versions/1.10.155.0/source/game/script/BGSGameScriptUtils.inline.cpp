@@ -10,10 +10,14 @@ class __declspec(dllexport) BGSPlayerGetsFavorEvent;
 
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "shared/events/bgsmiscevents.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 
 template void BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::ConstructItems<GameScript::SuspendedScript const &>(unsigned int, unsigned int, GameScript::SuspendedScript const &);
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[49]>(char const (&)[49], unsigned int, BSScript::ErrorLogger::Severity) const;

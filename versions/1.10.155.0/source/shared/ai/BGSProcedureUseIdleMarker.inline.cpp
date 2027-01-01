@@ -6,9 +6,13 @@ class __declspec(dllexport) AITimeStamp;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/bgsprocedureuseidlemarker.h"

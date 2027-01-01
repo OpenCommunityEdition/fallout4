@@ -1,17 +1,8 @@
 {
 "2": {
-"?DAT_142e4d308@f4m_141fcab00@@3PAEA": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
 "?createInternalState@hkbComputeRotationFromAxisAngleModifier@f4m_141fcaa90@@UEAAPEAXXZ": "?createInternalState@hkbComputeRotationFromAxisAngleModifier@@UEAAPEAVhkReferencedObject@@XZ",
-"?hkbComputeRotationFromAxisAngleModifierInternalState_ctor@f4m_141fcab00@@YAPEAUObject@1@PEAU21@@Z": "??0hkbComputeRotationFromAxisAngleModifierInternalState@@QEAA@XZ",
 "?hkbComputeRotationFromAxisAngleModifier_getInternalState@f4m_141fcaae0@@YAXPEAUSource_141fcaae0@1@PEAUDest_141fcaae0@1@@Z": "?getInternalState@hkbComputeRotationFromAxisAngleModifier@@UEBAXAEAVhkReferencedObject@@@Z",
 "?hkbComputeRotationFromAxisAngleModifier_setInternalState@f4m_141fcaaf0@@YAXPEAUTarget_141fcaaf0@1@PEBE@Z": "?setInternalState@hkbComputeRotationFromAxisAngleModifier@@UEAAXAEBVhkReferencedObject@@@Z",
-"DAT_142e4d308": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"imp_TlsGetValue": "__imp_TlsGetValue"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141fcab20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbComputeRotationFromAxisAngleModifierInternalState_op_new@f4m_141fcab20@@YAX_K@Z": "??2hkbComputeRotationFromAxisAngleModifierInternalState@@SAPEAX_K@Z",
 "DAT_142e4d308": "??_7hkbComputeRotationFromAxisAngleModifierInternalState@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "imp_TlsGetValue": "__imp_TlsGetValue"

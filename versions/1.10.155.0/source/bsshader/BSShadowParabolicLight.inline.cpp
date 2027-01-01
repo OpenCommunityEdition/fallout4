@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShadowParabolicLight;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowparaboliclight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

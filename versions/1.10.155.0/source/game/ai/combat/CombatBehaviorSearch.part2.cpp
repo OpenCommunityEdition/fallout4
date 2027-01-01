@@ -2848,55 +2848,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace f4m_14119cb90
 
-// @f4 0x14119cbf0
-// CombatBehaviorStack::Allocate<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc2<float (__cdecl*)(Actor *,Actor *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBeh   combatbehaviorstack.inl:86
-namespace f4m_14119cc00 {
-struct Stack_14119cc00;
-struct ObjPtr_14119cc00 {
-    Stack_14119cc00* stack;
-    uint32_t offset;
-    ObjPtr_14119cc00(Stack_14119cc00* s, uint32_t off) : stack(s), offset(off) {}
-};
-extern "C" {
-void CombatBehaviorStack_CheckBuffer(Stack_14119cc00* self, uint32_t newSize);
-void* CombatBehaviorTree_CombatBehaviorTarget_op_convert(const uint8_t* target);
-void* CombatBehaviorTree_CombatBehaviorAttacker_op_convert(const uint8_t* attacker);
-void CombatBehaviorIdle_ctor(void* dst, float val);
-}
-struct Expr_14119cc00 {
-    float (*fn)(void*, void*);
-    uint8_t attacker;
-    uint8_t target;
-    operator float() const {
-        return fn(CombatBehaviorTree_CombatBehaviorAttacker_op_convert(&attacker), CombatBehaviorTree_CombatBehaviorTarget_op_convert(&target));
-    }
-};
-struct Idle_14119cc00 {
-    uint64_t dummy;
-    Idle_14119cc00(float v) { CombatBehaviorIdle_ctor(this, v); }
-};
-struct Stack_14119cc00 {
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-
-    ObjPtr_14119cc00 Allocate(const Expr_14119cc00& expr);
-};
-// src: PC_PDB_2019 0x14119cc00
-ObjPtr_14119cc00 Stack_14119cc00::Allocate(const Expr_14119cc00& expr) {
-    uint32_t newSize = size + 8;
-    CombatBehaviorStack_CheckBuffer(this, newSize);
-    uint32_t oldSize = size;
-    ObjPtr_14119cc00 res(this, oldSize);
-    size = newSize;
-    void* p = buffer + oldSize;
-    if (p) {
-        new (p) Idle_14119cc00(expr);
-    }
-    return res;
-}
-}   // namespace f4m_14119cc00
-
 // @f4 0x14119cce0
 // CombatBehaviorStack::Allocate<CombatBehaviorSearch,enum CombatSearchLocation::PRIORITY>   combatbehaviorstack.inl:86
 namespace f4m_14119ccf0 {

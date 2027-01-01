@@ -7,6 +7,8 @@ class __declspec(dllexport) FutBinaryFileC;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
 #include "facegen/binaryfile.hpp"

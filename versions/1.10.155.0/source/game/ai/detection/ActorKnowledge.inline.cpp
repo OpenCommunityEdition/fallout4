@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionlistener.h"
 #include "game/ai/detection/detectionstate.h"

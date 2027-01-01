@@ -3,9 +3,15 @@
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSMultiBoundSphere;
 
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundsphere.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/bgsloadedreferencecollection.h"
 
 template NiPointer<BSMultiBoundSphere>::NiPointer();
 template NiPointer<BSMultiBoundSphere>::~NiPointer();

@@ -15,6 +15,10 @@ class __declspec(dllexport) BSSystemMonitorMessageMemOps;
 #include "bscore/bstevent.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrycache.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystemmonitor/bssystemmonitor.h"
 #include "bssystemmonitor/bssystemmonitormessage.h"
 #ifdef BETAVERSION

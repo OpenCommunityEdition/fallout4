@@ -116,30 +116,6 @@ void NiTransformData::LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141c2ee00
 
-// @f4 0x141c2efd0
-// NiTransformData::LinkObject   nitransformdata.cpp:375
-namespace f4m_141c2efe0 {
-void NiObject_LinkObject();
-
-void NiTransformData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c2efe0
-
-// @f4 0x141c2efe0
-// NiTransformData::RegisterStreamables   nitransformdata.cpp:380
-namespace f4m_141c2eff0 {
-void NiObject_RegisterStreamables();
-
-void NiTransformData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c2eff0
-
 // @f4 0x141c2eff0
 // NiTransformData::SaveBinary   nitransformdata.cpp:385
 namespace f4m_141c2f000 {
@@ -826,19 +802,6 @@ void NiTransformData_CleanRotAnim(int64_t argument1,int64_t argument2,uint64_t a
 
 }
 }   // namespace f4m_141c2fa20
-
-// @f4 0x141c2fa60
-// CreateNS_NiTransformData::Create   nitransformdata.cpp:290
-namespace f4m_141c2fa70 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiTransformData_CreateObject();
-
-void CreateNS_NiTransformData_Create(void)
-{
-    NiTransformData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c2fa70
 
 // @f4 0x141c2fa70
 // NiTransformData::`scalar deleting destructor'

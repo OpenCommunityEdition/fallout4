@@ -144,7 +144,6 @@
 "?BSTSingletonSDM_InitSDM@f4m_140d0f950@@YAXXZ": "?InitSDM@?$BSTSingletonSDM@VManager@?A0x3b5d64e6@AppResourceCaching@@UBSTSingletonSDMOpStaticBuffer@@@@SAXXZ",
 "?BSTSingletonSDM_KillSDM@f4m_140d0fa10@@YAXXZ": "?KillSDM@?$BSTSingletonSDM@VManager@?A0x3b5d64e6@AppResourceCaching@@UBSTSingletonSDMOpStaticBuffer@@@@SAXXZ",
 "?BSTSingletonSDM_QInstance@f4m_140d0ffd0@@YAPEAXXZ": "?QInstance@?$BSTSingletonSDM@VManager@?A0x3b5d64e6@AppResourceCaching@@UBSTSingletonSDMOpStaticBuffer@@@@SAAEAVManager@?A0x3b5d64e6@AppResourceCaching@@XZ",
-"?BSTSmartPointer_op_assign@RefPtr@f4m_140d0e660@@QEAAPEAU12@PEAURefObject@2@@Z": "??4?$BSTSmartPointer@VTask@CacheDrive@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAVTask@CacheDrive@BSResource@@@Z",
 "?CacheDrive_Op_OnComplete@f4m_140d0fab0@@YAXXZ": "?OnComplete@Op@CacheDrive@BSResource@@EEAAXAEAV23@@Z",
 "?CacheDrive_Op_OnError@f4m_140d0fac0@@YAXXZ": "?OnError@Op@CacheDrive@BSResource@@EEAAXAEAV23@@Z",
 "?CacheDrive_Op_OnInit@f4m_140d0fad0@@YAXXZ": "?OnInit@Op@CacheDrive@BSResource@@EEAAXAEAV23@@Z",

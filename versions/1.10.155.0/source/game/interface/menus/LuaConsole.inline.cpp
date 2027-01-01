@@ -6,7 +6,11 @@
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bssystemdir.h"
 #include "game/interface/menus/consolelog.h"
 #include "shared/formcomponents/tesform.h"
 #endif

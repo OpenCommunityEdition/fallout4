@@ -22,11 +22,19 @@ class __declspec(dllexport) BSFaceGenModel;
 #include <xutility>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturearray.h"
+#include "bsresource/bsresourceentrycache.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
 #include "facegen/matrixvt.hpp"
+#include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -42,6 +50,7 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/facegen/bsfacegenutils.h"
 #include "shared/facegen/bsfacegenutils.local.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
 #include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgsheadpart.h"
@@ -50,8 +59,6 @@ class __declspec(dllexport) BSFaceGenModel;
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #ifdef BETAVERSION
-#include "bscore/bsthashmap.h"
-#include "bscore/bstscattertable.h"
 #include "shared/tesforms/character/bgscharactertintdef.h"
 #endif
 

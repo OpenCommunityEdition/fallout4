@@ -423,17 +423,6 @@ uint64_t BSGeometry_SaveBinary(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141bb0b20
 
-// @f4 0x141bb0ba0
-// BSGeometry::IsEqual   bsgeometry.cpp:430
-namespace f4m_141bb0bb0 {
-class BSGeometry;
-
-bool BSGeometry_IsEqual(const BSGeometry*)
-{
-    return false;
-}
-}   // namespace f4m_141bb0bb0
-
 // @f4 0x141bb0bb0
 // BSGeometry::BSGeometry   bsgeometry.cpp:61
 namespace f4m_141bb0bc0 {
@@ -1502,39 +1491,6 @@ void BSGeometry_UpdateWorldData(uint64_t arg1)
     return;
 }
 }   // namespace f4m_141bb1450
-
-// @f4 0x141bb1480
-// BSGeometry::IsGeometry   bsgeometry.cpp:513
-namespace f4m_141bb1490 {
-class BSGeometry;
-
-BSGeometry* BSGeometry_IsGeometry(BSGeometry* self)
-{
-    return self;
-}
-}   // namespace f4m_141bb1490
-
-// @f4 0x141bb1490
-// BSGeometry::IsBSCombinedTriShape   bsgeometry.cpp:517
-namespace f4m_141bb14a0 {
-class BSGeometry;
-
-int BSGeometry_IsBSCombinedTriShape(const BSGeometry*)
-{
-    return 0;
-}
-}   // namespace f4m_141bb14a0
-
-// @f4 0x141bb14a0
-// BSGeometry::IsBSMergeInstancedTriShape   bsgeometry.cpp:521
-namespace f4m_141bb14b0 {
-class BSGeometry;
-
-int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
-{
-    return 0;
-}
-}   // namespace f4m_141bb14b0
 
 // @f4 0x141bb14b0
 // BSGeometry::SetSkinInstance   bsgeometry.cpp:90

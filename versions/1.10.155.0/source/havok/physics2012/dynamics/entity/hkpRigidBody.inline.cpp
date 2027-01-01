@@ -8,11 +8,14 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #endif
 
@@ -20,10 +23,12 @@ class __declspec(dllexport) hkReferencedObject;
 template void hkArrayUtil::constructWithArray<hkSimpleProperty>(hkSimpleProperty *, int, hkSimpleProperty const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkSimpleProperty>(hkSimpleProperty *, int, hkTrait::TraitBool<0>);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<21>();
+template hkVector4f * hkAllocateChunk<hkVector4f>(int, int);
 template hkArray<hkSimpleProperty, hkContainerHeapAllocator> & hkArray<hkSimpleProperty, hkContainerHeapAllocator>::operator=(hkArray<hkSimpleProperty, hkContainerHeapAllocator> const &);
 template hkResult hkArrayBase<hkSimpleProperty>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkSimpleProperty>::copy(hkSimpleProperty *, hkSimpleProperty const *, int);
 template hkArrayBase<hkSimpleProperty> & hkArrayBase<hkSimpleProperty>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkSimpleProperty> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkSimpleProperty>::getCapacity() const;
 template int hkArrayBase<hkSimpleProperty>::getSize() const;
+template hkLocalFrame * hkRefPtr<hkLocalFrame>::val() const;
 #endif

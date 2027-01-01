@@ -11,17 +11,6 @@
 #include <intrin.h>
 #include "Setting.h"
 
-// @f4 0x141baa220
-// BSPositionData::CreateClone   bspositiondata.cpp:56
-namespace f4m_141baa230 {
-class BSPositionData;
-
-BSPositionData* BSPositionData_CreateClone(BSPositionData* self)
-{
-    return self;
-}
-}   // namespace f4m_141baa230
-
 // @f4 0x141baa230
 // BSPositionData::LoadBinary   bspositiondata.cpp:80
 namespace f4m_141baa240 {
@@ -62,18 +51,6 @@ void BSPositionData_LinkObject(void)
     return;
 }
 }   // namespace f4m_141baa2b0
-
-// @f4 0x141baa2b0
-// BSPositionData::RegisterStreamables   bspositiondata.cpp:107
-namespace f4m_141baa2c0 {
-void NiExtraData_RegisterStreamables();
-
-void BSPositionData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141baa2c0
 
 // @f4 0x141baa2c0
 // BSPositionData::SaveBinary   bspositiondata.cpp:116
@@ -126,18 +103,6 @@ void BSPositionData::BSPositionData_SaveBinary(NiStream& stream)
     }
 }
 }   // namespace f4m_141baa2d0
-
-// @f4 0x141baa340
-// BSPositionData::IsEqual   bspositiondata.cpp:134
-namespace f4m_141baa350 {
-void NiExtraData_IsEqual();
-
-void BSPositionData_IsEqual(void)
-{
-    NiExtraData_IsEqual();
-    return;
-}
-}   // namespace f4m_141baa350
 
 // @f4 0x141baa350
 // BSPositionData::CreateObject   bspositiondata.cpp:143

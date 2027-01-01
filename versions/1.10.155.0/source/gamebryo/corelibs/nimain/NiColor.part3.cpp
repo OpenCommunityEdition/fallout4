@@ -6,35 +6,6 @@
 #include "NiObject.h"
 #include <stddef.h>
 
-// @f4 0x141ba9910
-// NiColor::Scale   nicolor.cpp:61
-namespace f4m_141ba9920 {
-extern float DAT_142c48d60;
-
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
-void NiColor_Scale(Vector3* vector)
-{
-    float maxComponent = vector->x;
-    if (vector->y > maxComponent)
-        maxComponent = vector->y;
-    if (vector->z > maxComponent)
-        maxComponent = vector->z;
-    if (maxComponent > DAT_142c48d60)
-    {
-        float scale = DAT_142c48d60 / maxComponent;
-        vector->x *= scale;
-        vector->y *= scale;
-        vector->z *= scale;
-    }
-}
-}   // namespace f4m_141ba9920
-
 // @f4 0x141ba9970
 // NiColor::LoadBinary   nicolor.cpp:121
 namespace f4m_141ba9980 {

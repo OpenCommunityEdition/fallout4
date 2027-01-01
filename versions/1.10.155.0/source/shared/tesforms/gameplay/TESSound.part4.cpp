@@ -8,51 +8,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1405597e0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1405597f0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1405597f0
-
-// @f4 0x140559800
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140559810 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140559810
-
 // @f4 0x140559840
 // TESSoundDefs::RepeaterData::LoadFrom   tessound.cpp:183
 namespace f4m_140559850 {
@@ -825,17 +780,6 @@ void TESSound_UnClone3D(void)
     return;
 }
 }   // namespace f4m_140559f80
-
-// @f4 0x140559f80
-// <lambda_69ec7c0310bf61514ffb577b6512ac60>::<lambda_69ec7c0310bf61514ffb577b6512ac60>   bsqueuedresourcecollection.h:216
-namespace f4m_140559f90 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_69ec7c03_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140559f90
 
 // @f4 0x140559f90
 // <lambda_69ec7c0310bf61514ffb577b6512ac60>::operator()   bsqueuedresourcecollection.h:216

@@ -891,35 +891,6 @@ namespace GameScript
 }
 }   // namespace f4m_14134cc90
 
-// @f4 0x14134cff0
-// <lambda_bf6898640acfb3cc76795292f1f020e5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14134d000 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_bf689864_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_14134d000
-
 // @f4 0x14134d070
 // <lambda_405f8d89f302295612634b468f1e6bc3>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14134d080 {
@@ -954,62 +925,6 @@ bool lambda_405f8d89_op_call(const Event_14134d080* event, Object_14134d080* con
     return false;
 }
 }   // namespace f4m_14134d080
-
-// @f4 0x14134d100
-// <lambda_a426612e2509f6c0c9f35730a3cb57dd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14134d110 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a426612e_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14134d110
-
-// @f4 0x14134d150
-// <lambda_a426612e2509f6c0c9f35730a3cb57dd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14134d160 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a426612e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14134d160
 
 // @f4 0x14134d1d0
 // <lambda_e8a07b939371dc1c9ec55bfcc9190b81>::operator()   bsqueuedresourcecollection.h:251
@@ -2963,41 +2878,6 @@ uint32_t Condition::GameScript_WriteScriptsWithStageFunctor_op_call(void* argume
 }
 }   // namespace f4m_141350b50
 
-// @f4 0x141350ba0
-// BSTEventSink<TESQuestStartStopEvent>::`scalar deleting destructor'
-namespace f4m_141350bb0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESQuestStartStopEvent;
-
-// src: RTTI (BSTEventSink<TESQuestStartStopEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESQuestStartStopEvent>::BSTEventSink_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141350bb0
-
 // @f4 0x141350ca0
 // BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::`anonymous namespace'::WaitingOnQuestStageItemScripts,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>::`scalar deleting
 namespace f4m_141350cb0 {
@@ -4019,18 +3899,6 @@ void BSTScatterTableBase_SetAtImpl_6(HashMap_1413537b0* map, const uint32_t* key
 }
 }   // namespace f4m_1413537b0
 
-// @f4 0x142ad41b0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad41c0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad41c0
-
 // @f4 0x142ad41c0
 // GameScript::`anonymous namespace'::`dynamic initializer for 'OnAliasShutdownEventC''   bgsgamescriptquestcallbackmgr.cpp:24
 namespace f4m_142ad41d0 {
@@ -4110,24 +3978,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145adcfd8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142ad43a0
-
-// @f4 0x142bf78f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bf7900 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bf7900
-
-// @f4 0x142bf7900
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf7910 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf7910
 
 // @f4 0x142bf7910
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'OnAliasShutdownEventC''

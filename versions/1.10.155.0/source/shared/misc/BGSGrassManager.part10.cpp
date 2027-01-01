@@ -676,23 +676,6 @@ bool lambda_e7c8f72a_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_140193410
 
-// @f4 0x140193480
-// <lambda_ac16a980c6e93d50aa346ee45e5114be>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140193490 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ac16a980_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140193490
-
 // @f4 0x140193550
 // <lambda_37513625fb3207750a0e03ad25c18d9c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140193560 {
@@ -719,62 +702,6 @@ bool lambda_37513625(void** handle)
     return true;
 }
 }   // namespace f4m_140193580
-
-// @f4 0x1401935e0
-// <lambda_ab5d7a4dedb79428a4ebd478fdb72280>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1401935f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ab5d7a4d_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1401935f0
-
-// @f4 0x140193630
-// <lambda_ab5d7a4dedb79428a4ebd478fdb72280>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140193640 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ab5d7a4d(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140193640
 
 // @f4 0x1401936b0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire<vo   bsresourceentrycache.h:415
@@ -1229,34 +1156,6 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
 } // namespace BSResource
 }   // namespace f4m_140193a50
 
-// @f4 0x140193e60
-// AllocateSufficient<CellGrassData *,BSTArrayHeapAllocator>   bstarrayalg.h:162
-namespace f4m_140193e70 {
-struct EightByteArrayStorage {
-    uint64_t* data;
-    uint32_t capacity;
-};
-struct EightByteArray : EightByteArrayStorage {
-    uint32_t size;
-};
-struct HeapAllocatorView {
-    const void* dispatch;
-    EightByteArray* array;
-};
-extern "C" const void* const DAT_142c4a948[];
-extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
-                              uint32_t capacity, uint32_t requested, uint32_t elementSize);
-
-extern "C" void AllocateSufficient_f(EightByteArray* array, uint32_t additional)
-{
-    const uint32_t requested = array->size + additional;
-    if (requested > array->capacity) {
-        HeapAllocatorView allocator = { DAT_142c4a948, array };
-        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint64_t));
-    }
-}
-}   // namespace f4m_140193e70
-
 // @f4 0x140194d00
 // CellGrassData::CellGrassData
 namespace f4m_140194d10 {
@@ -1681,47 +1580,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl(void* a_map, const Key* a_key)
 }
 }   // namespace f4m_1401960b0
 
-// @f4 0x1401962c0
-// BSTArray<CellGrassData *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1401962d0 {
-struct CellGrassData;  // CellGrassData
-
-// BSTArray<CellGrassData*, BSTArrayHeapAllocator>
-struct CellGrassDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_2(CellGrassData* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CellGrassDataPtrArray::BSTArray_Add_2(CellGrassData* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(CellGrassData*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<CellGrassData**>(data)[index]) CellGrassData*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1401962d0
-
-// @f4 0x140196440
-// BSTArray<CellGrassData *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140196450 {
-struct CellGrassData;  // CellGrassData
-
-// BSTArray<CellGrassData*, BSTArrayHeapAllocator>
-struct CellGrassDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CellGrassDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CellGrassData*));
-}
-}   // namespace f4m_140196450
-
 // @f4 0x140196580
 // BSGeometry::AttachProperty   bsgeometry.h:121
 namespace f4m_140196590 {
@@ -1932,257 +1790,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_1401968a0
-
-// @f4 0x140197510
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BS   bsresourcestreamer.h:626
-namespace f4m_140197520 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct CacheObject;
-struct ObjectHandle { CacheObject* object; };
-
-struct CacheEntry
-{
-    uint64_t priorityKey;
-    CacheEntry* root;
-    CacheEntry* left;
-    CacheEntry* right;
-    CacheEntry* sibling;
-    uintptr_t parentAndMark;
-    CacheEntry** lookupSlot;
-    CacheObject* object;
-
-    CacheEntry* Parent() const
-    {
-        return reinterpret_cast<CacheEntry*>(parentAndMark & ~uintptr_t(1));
-    }
-
-    CacheEntry* Predecessor()
-    {
-        CacheEntry* child = this;
-        CacheEntry* result = 0;
-        if (right)
-        {
-            result = right;
-            while (result->left)
-                result = result->left;
-        }
-        else
-        {
-            for (CacheEntry* parent = Parent(); parent && !result;)
-            {
-                if (parent->left == child)
-                    result = parent;
-                else
-                {
-                    child = parent;
-                    parent = parent->Parent();
-                }
-            }
-        }
-        return result;
-    }
-};
-
-struct EntryProperties
-{
-    uint32_t key;
-    uint32_t options;
-    uint8_t enabled : 1;
-    uint8_t persistent : 1;
-    uint8_t requested : 1;
-    uint8_t ready : 1;
-    uint8_t resident : 1;
-    uint8_t retained : 1;
-    ObjectHandle attachment;
-};
-
-ObjectHandle* BSFixedString_op_assign(ObjectHandle* target, const ObjectHandle* source);
-
-inline void CopyProperties(EntryProperties& target, const EntryProperties& source)
-{
-    target.key = source.key;
-    target.options = source.options;
-    target.enabled = source.enabled;
-    target.persistent = source.persistent;
-    target.requested = source.requested;
-    target.ready = source.ready;
-    target.resident = source.resident;
-    target.retained = source.retained;
-    BSFixedString_op_assign(&target.attachment, &source.attachment);
-}
-
-struct CacheLock
-{
-    long state;
-
-    void Acquire()
-    {
-        unsigned int waits = 0;
-        while (_InterlockedCompareExchange(&state, 1, 0))
-        {
-            if (waits < 10000)
-            {
-                ++waits;
-                Sleep(0);
-            }
-            else
-                Sleep(1);
-        }
-        _mm_mfence();
-    }
-
-    void Release()
-    {
-        _mm_mfence();
-        _InterlockedExchange(&state, 0);
-    }
-};
-
-struct ObjectCache
-{
-    CacheEntry* lookup[8192];
-    CacheEntry entries[4096];
-    unsigned char pendingQueue[0x10200];
-    unsigned char freeQueue[0x10200];
-    EntryProperties properties[4096];
-    CacheLock lock;
-    unsigned char treeState[0x8c];
-    CacheEntry* firstEntry;
-    CacheEntry* vacantSlot;
-    uint32_t entryCount;
-};
-
-bool BSResource_Streamer_ConsumeToSchedule(ObjectCache* cache, CacheEntry** discarded);
-CacheEntry* BSResource_Streamer_PruneHeadProcessed(ObjectCache* cache, CacheEntry** discarded);
-void BSTIntrusiveRBTree_Remove(CacheEntry* entry);
-void BSResource_Streamer_ReleaseRequestList(ObjectCache* cache, CacheEntry** discarded);
-
-struct CacheLockScope
-{
-    CacheLock* lock;
-
-    void Enter(CacheLock* target)
-    {
-        lock = target;
-        lock->Acquire();
-    }
-
-    void Leave()
-    {
-        if (lock)
-            lock->Release();
-    }
-};
-
-CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter(ObjectCache* cache, uint32_t cutoff, EntryProperties* properties)
-{
-    CacheObject* object = 0;
-    CacheEntry* discarded = 0;
-    BSResource_Streamer_ConsumeToSchedule(cache, &discarded);
-    CacheLock* lock = &cache->lock;
-    do
-    {
-        lock->Acquire();
-        CacheEntry* entry = BSResource_Streamer_PruneHeadProcessed(cache, &discarded);
-        if (entry && uint32_t(entry->priorityKey >> 32) <= cutoff)
-        {
-            object = entry->object;
-            uint32_t index = uint32_t(entry - cache->entries);
-            CopyProperties(*properties, cache->properties[index]);
-            entry->object = 0;
-            if (entry == cache->firstEntry)
-                cache->firstEntry = entry->Predecessor();
-            BSTIntrusiveRBTree_Remove(entry);
-            *entry->lookupSlot = (&cache->vacantSlot)[0];
-            CacheEntry* previous = discarded;
-            entry->lookupSlot = 0;
-            --cache->entryCount;
-            discarded = entry;
-            entry->right = previous;
-        }
-        if (lock)
-            lock->Release();
-    } while (!object && BSResource_Streamer_ConsumeToSchedule(cache, &discarded));
-    BSResource_Streamer_ReleaseRequestList(cache, &discarded);
-    return object;
-}
-}   // namespace f4m_140197520
-
-// @f4 0x140197770
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BS   bsresourcestreamer.h:273
-namespace f4m_140197780 {
-struct TrackedTreeObj_140197780 {
-    uint32_t fields0[3];
-    uint32_t flags;
-};
-
-struct TaggedRBNode_140197780 {
-    uint64_t fields0[2];
-    TaggedRBNode_140197780* left;
-    TaggedRBNode_140197780* right;
-    uint64_t keyValue;
-    uintptr_t parentAndColor;
-    void** backPtr;
-    TrackedTreeObj_140197780* obj;
-
-    TaggedRBNode_140197780* GetParent() const {
-        return reinterpret_cast<TaggedRBNode_140197780*>(parentAndColor & ~static_cast<uintptr_t>(1));
-    }
-};
-
-struct RBTreeOwner_140197780 {
-    uint8_t headerData[0x88490];
-    TaggedRBNode_140197780* minNode;
-    void* sentinel;
-    uint32_t count;
-};
-
-extern void BSTIntrusiveRBTree_Remove(TaggedRBNode_140197780* node);
-
-// src: reasoned name (prune expired RB-tree front entries onto free list)
-TaggedRBNode_140197780* PruneExpiredTreeNodes_140197780(RBTreeOwner_140197780* owner, TaggedRBNode_140197780** freeList) {
-    TaggedRBNode_140197780* cur = owner->minNode;
-    while (cur != 0) {
-        TrackedTreeObj_140197780* obj = cur->obj;
-        if (obj != 0) {
-            uint32_t st = obj->flags & 0x70000000u;
-            if (st != 0x30000000u && st != 0x40000000u && st != 0x50000000u) {
-                break;
-            }
-        }
-        TaggedRBNode_140197780* child = cur;
-        TaggedRBNode_140197780* next = 0;
-        if (cur->right != 0) {
-            next = cur->right;
-            while (next->left != 0) {
-                next = next->left;
-            }
-        } else {
-            TaggedRBNode_140197780* parent = cur->GetParent();
-            while (parent != 0 && next == 0) {
-                if (parent->left == child) {
-                    next = parent;
-                } else {
-                    child = parent;
-                    parent = parent->GetParent();
-                }
-            }
-        }
-        if (cur == owner->minNode) {
-            owner->minNode = next;
-        }
-        BSTIntrusiveRBTree_Remove(cur);
-        *cur->backPtr = owner->sentinel;
-        cur->backPtr = 0;
-        --owner->count;
-        cur->right = *freeList;
-        *freeList = cur;
-        cur = next;
-    }
-    return cur;
-}
-}   // namespace f4m_140197780
 
 // @f4 0x140198010
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::RemoveTomb   bsresourceentrycache.h:881
@@ -2420,26 +2027,6 @@ EntryKey** EntryTable::BSResource_REntryCache_Search(const EntryKey& key, const 
 }
 }   // namespace f4m_140198660
 
-// @f4 0x140198710
-// BSTArray<CellGrassData *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140198720 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_140198720
-
 // @f4 0x140198970
 // BSLightingShaderProperty::SetDiffuseTexture   bslightingshaderproperty.h:319
 namespace f4m_140198980 {
@@ -2509,49 +2096,6 @@ void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t arg1, uint64_t arg2, uint6
 }
 }   // namespace f4m_140198aa0
 
-// @f4 0x1429ae300
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429ae310 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429ae310
-
-// @f4 0x1429ae330
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429ae340 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429ae340
-
-// @f4 0x1429ae350
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429ae360 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429ae360
-
 // @f4 0x1429ae360
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429ae370 {
@@ -2610,18 +2154,6 @@ void* init_CellGrassDir()
 }
 }   // namespace f4m_1429ae3b0
 
-// @f4 0x1429ae3c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429ae3d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429ae3d0
-
 // @f4 0x1429ae770
 // `dynamic initializer for 'fGrassStartFadeDistance''   bgsgrassmanager.cpp:51
 namespace f4m_1429ae780 {
@@ -2653,50 +2185,6 @@ void init_fGrassStartFadeDistance()
     atexit_f(destroy_fGrassStartFadeDistance);
 }
 }   // namespace f4m_1429ae780
-
-// @f4 0x142b58f00
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b58f10 {
-class BSHandleRefObject142b58f10 {
-public:
-    virtual ~BSHandleRefObject142b58f10();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b58f10 {
-    BSHandleRefObject142b58f10* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b58f10 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b58f10()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b58f10* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b58f10* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b58f10
-
-// @f4 0x142b58f70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b58f80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142b58f80
 
 // @f4 0x142b58f80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

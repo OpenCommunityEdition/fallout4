@@ -1,0 +1,20 @@
+#include "gamebryo/corelibs/nimain/nibooleanextradata.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+void NiBooleanExtraData::LinkObject(NiStream &kStream) {
+    NiExtraData::LinkObject(kStream);
+}
+
+bool NiBooleanExtraData::RegisterStreamables(NiStream &kStream) {
+    return NiExtraData::RegisterStreamables(kStream);
+}
+
+bool NiBooleanExtraData::IsEqual(NiObject *pObject) {
+    if (!pObject)
+        return false;
+    if (m_bValue != static_cast<NiBooleanExtraData *>(pObject)->m_bValue)
+        return false;
+    return true;
+}

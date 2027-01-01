@@ -781,34 +781,6 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
 }
 }   // namespace f4m_140669050
 
-// @f4 0x140669480
-// <lambda_5e1bb7e9ca8ff29354b6b9ad65e943ed>::operator()   aiprocess.h:1380
-namespace f4m_140669490 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5e1bb7e9_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140669490
-
-// @f4 0x1406694b0
-// <lambda_7e4e145ab8f247faed83a370dea99c3a>::operator()   aiprocess.h:1395
-namespace f4m_1406694c0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7e4e145a_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1406694c0
-
 // @f4 0x140669650
 // `anonymous namespace'::UpdateBlendInTimeRecip   bsfacegenanimationdata.cpp:226
 namespace f4m_140669660 {
@@ -994,87 +966,6 @@ bool lambda_10572e4a(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140669b20
-
-// @f4 0x140669b90
-// <lambda_178738e0cee0e1d58cc66fef8ec8abd5>::operator()   aiprocess.h:1441
-namespace f4m_140669ba0 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry140669ba0 {
-    TESForm* form;
-};
-
-struct FormTypeCollector140669ba0 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry140669ba0* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_140669ba0(FormTypeCollector140669ba0* collector, const FormEntry140669ba0& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140669ba0
-
-// @f4 0x140669bd0
-// <lambda_0aceac51fefa965c5441d62e0811dcb4>::operator()   aiprocess.h:1453
-namespace f4m_140669be0 {
-// The item appended by the shared array-append routine.
-struct AppendedItem;
-
-// Appends an item to a dynamic array; the second argument is the source item.
-extern "C" void BSTArray_Add_2(void* array, const AppendedItem* item);
-
-struct OwnerHolder {
-    void* array;          // +0x00
-};
-
-struct OwnerRoot {
-    OwnerHolder* holder;  // +0x00
-};
-
-// src: reasoned name -- forwards an item to the array held by a nested owner.
-int AppendViaOwner(OwnerRoot* root, const AppendedItem* item) {
-    BSTArray_Add_2(root->holder->array, item);
-    return 1;
-}
-}   // namespace f4m_140669be0
-
-// @f4 0x140669c10
-// <lambda_3cef1b2899c3eb2bd3f668a474d02457>::operator()   aiprocess.h:1441
-namespace f4m_140669c20 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_3cef1b28_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140669c20
 
 // @f4 0x140669c80
 // BSFaceGenAnimationData::`scalar deleting destructor'

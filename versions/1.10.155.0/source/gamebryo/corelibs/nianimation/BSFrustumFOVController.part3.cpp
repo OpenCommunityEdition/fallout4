@@ -53,80 +53,6 @@ void* CreateGuardedProperty_141c4a720(void* self, void* arg) {
 }
 }   // namespace f4m_141c4a720
 
-// @f4 0x141c4a7f0
-// BSFrustumFOVController::LoadBinary   bsfrustumfovcontroller.cpp:86
-namespace f4m_141c4a800 {
-// src: PC_PDB_2019 0x141c4a800
-class NiStream;
-
-// src: PC_PDB_2019 0x141c56420
-class NiFloatInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);
-};
-
-class BSFrustumFOVController : public NiFloatInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream) override;
-};
-
-// src: PC_PDB_2019 0x141c4a800
-void BSFrustumFOVController::LoadBinary(NiStream& kStream)
-{
-    NiFloatInterpController::LoadBinary(kStream);
-}
-}   // namespace f4m_141c4a800
-
-// @f4 0x141c4a800
-// BSFrustumFOVController::LinkObject   bsfrustumfovcontroller.cpp:91
-namespace f4m_141c4a810 {
-void NiFloatInterpController_LinkObject();
-
-void BSFrustumFOVController_LinkObject(void)
-{
-    NiFloatInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c4a810
-
-// @f4 0x141c4a810
-// BSFrustumFOVController::RegisterStreamables   bsfrustumfovcontroller.cpp:96
-namespace f4m_141c4a820 {
-void NiFloatInterpController_RegisterStreamables();
-
-void BSFrustumFOVController_RegisterStreamables(void)
-{
-    NiFloatInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c4a820
-
-// @f4 0x141c4a820
-// BSFrustumFOVController::SaveBinary   bsfrustumfovcontroller.cpp:101
-namespace f4m_141c4a830 {
-void NiFloatInterpController_SaveBinary();
-
-void BSFrustumFOVController_SaveBinary(void)
-{
-    NiFloatInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c4a830
-
-// @f4 0x141c4a830
-// BSFrustumFOVController::IsEqual   bsfrustumfovcontroller.cpp:106
-namespace f4m_141c4a840 {
-void NiFloatInterpController_IsEqual();
-
-void BSFrustumFOVController_IsEqual(void)
-{
-    NiFloatInterpController_IsEqual();
-    return;
-}
-}   // namespace f4m_141c4a840
-
 // @f4 0x141c4a840
 // BSFrustumFOVController::CreateObject   bsfrustumfovcontroller.cpp:82
 namespace f4m_141c4a850 {
@@ -174,29 +100,6 @@ void* Create_BSFrustumFOVController_141c4a850()
     return 0;
 }
 }   // namespace f4m_141c4a850
-
-// @f4 0x141c4a8f0
-// BSFrustumFOVController::BSFrustumFOVController   bsfrustumfovcontroller.cpp:24
-namespace f4m_141c4a900 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142e24cf8[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* BSFrustumFOVController_ctor();
-};
-// Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSFrustumFOVController_ctor()
-{
-    NiFloatInterpController_ctor(this);
-    vftable = DAT_142e24cf8;
-    return this;
-}
-}   // namespace f4m_141c4a900
 
 // @f4 0x141c4a920
 // BSFrustumFOVController::Update   bsfrustumfovcontroller.cpp:39
@@ -266,39 +169,6 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace f4m_141c4a930
 
-// @f4 0x141c4aa60
-// BSFrustumFOVController::InterpTargetIsCorrectType   bsfrustumfovcontroller.cpp:28
-namespace f4m_141c4aa70 {
-// addr: 0x141c4aa70
-// src: reasoned from disassembly - RTTI base-class chain membership test
-
-struct Rtti141c4aa70 {
-    void* name;
-    Rtti141c4aa70* base;
-};
-
-struct Obj141c4aa70 {
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual Rtti141c4aa70* rtti() = 0;
-};
-
-extern Rtti141c4aa70 NiCamera_ms_RTTI;
-
-bool BSFrustumFOVController_InterpTargetIsCorrectType(void* a1, Obj141c4aa70* obj)
-{
-    if (!obj)
-        return false;
-    Rtti141c4aa70* t = obj->rtti();
-    while (t) {
-        if (t == &NiCamera_ms_RTTI)
-            return true;
-        t = t->base;
-    }
-    return false;
-}
-}   // namespace f4m_141c4aa70
-
 // @f4 0x141c4aab0
 // BSFrustumFOVController::GetTargetFloatValue   bsfrustumfovcontroller.cpp:33
 namespace f4m_141c4aac0 {
@@ -325,73 +195,6 @@ void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, fl
     *pResult = atanf(pCamera->m_fField164) * DAT_142c49180;
 }
 }   // namespace f4m_141c4aac0
-
-// @f4 0x141c4aaf0
-// CreateNS_BSFrustumFOVController::Create   bsfrustumfovcontroller.cpp:82
-namespace f4m_141c4ab00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSFrustumFOVController_CreateObject();
-
-void CreateNS_BSFrustumFOVController_Create(void)
-{
-    BSFrustumFOVController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c4ab00
-
-// @f4 0x141c4ab30
-// BSFrustumFOVController::`scalar deleting destructor'
-namespace f4m_141c4ab40 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiInterpController;
-
-void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
-
-// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class BSFrustumFOVControllerMemberRef {
-public:
-    virtual ~BSFrustumFOVControllerMemberRef();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
-// src: RTTI (.?AVBSFrustumFOVController@@); the reference it holds at +0x48
-struct BSFrustumFOVControllerDtorView {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    BSFrustumFOVControllerMemberRef* member;  // 48
-};
-
-// src: RTTI (slot 0 of BSFrustumFOVController's vtable: its scalar deleting destructor, written out). Releases the reference at
-// +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned int flags)
-{
-    BSFrustumFOVControllerMemberRef* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
-        member->DeleteThis();
-    }
-    NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141c4ab40
 
 // @f4 0x142af1ea0
 // `dynamic initializer for 'BSFrustumFOVController::ms_RTTI''   bsfrustumfovcontroller.cpp:16

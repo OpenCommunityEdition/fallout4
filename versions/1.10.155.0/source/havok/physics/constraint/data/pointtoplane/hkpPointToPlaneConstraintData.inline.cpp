@@ -1,0 +1,6 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpPointToPlaneConstraintData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpPointToPlaneConstraintData;
+
+#include "havok/physics/constraint/data/pointtoplane/hkppointtoplaneconstraintdata.h"
+

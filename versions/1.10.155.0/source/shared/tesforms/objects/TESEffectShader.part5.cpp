@@ -5,33 +5,6 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x14030fe50
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14030fe60 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_14030fe60
-
 // @f4 0x14030ff70
 // EffectShaderData::LoadFrom   teseffectshader.cpp:759
 namespace f4m_14030ff80 {
@@ -1196,17 +1169,6 @@ extern "C" uint8_t CheckNodeFilter_f(FUN_1403126d0_Object* rcx, void* rdx)
 }
 }   // namespace f4m_1403126d0
 
-// @f4 0x1403126e0
-// <lambda_af771232347587a9f5926d3e90b515a1>::<lambda_af771232347587a9f5926d3e90b515a1>   bsqueuedresourcecollection.h:216
-namespace f4m_1403126f0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_af771232_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1403126f0
-
 // @f4 0x1403126f0
 // <lambda_af771232347587a9f5926d3e90b515a1>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140312700 {
@@ -1323,34 +1285,6 @@ bool lambda_e833d366(void** handle)
     return true;
 }
 }   // namespace f4m_140312900
-
-// @f4 0x140312e60
-// NiColorA::operator/   nicolor.inl:223
-namespace f4m_140312ec8 {
-struct TESEffectShaderPrimaryBase_140312ec8 {
-    virtual ~TESEffectShaderPrimaryBase_140312ec8();
-    char pad[0x18];
-};
-
-struct TESEffectShaderSecondaryBase_140312ec8 {
-    virtual ~TESEffectShaderSecondaryBase_140312ec8();
-};
-
-class TESEffectShader : public TESEffectShaderPrimaryBase_140312ec8, public TESEffectShaderSecondaryBase_140312ec8 {
-public:
-    // src: RTTI 0x140312ec8
-    virtual ~TESEffectShader();
-};
-
-
-template <class T>
-void InstantiateVtable_140312ec8() {
-    T obj;
-    (void)&obj;
-}
-
-template void InstantiateVtable_140312ec8<TESEffectShader>();
-}   // namespace f4m_140312ec8
 
 // @f4 0x140312fb0
 // TESEffectShader::`scalar deleting destructor'

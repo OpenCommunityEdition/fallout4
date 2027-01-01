@@ -9,6 +9,7 @@
 #include "shared/formcomponents/bgssoundtagcomponent.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesleveledlist.h"
 
 template BGSFeaturedItemMessage * TESForm::GetFormComponentT<BGSFeaturedItemMessage>();
 template BGSForcedLocRefType * TESForm::GetFormComponentT<BGSForcedLocRefType>();

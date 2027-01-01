@@ -4313,15 +4313,6 @@ uint32_t BSTArray_QAllocSize(const FieldHolder_u32_8* holder)
 }
 }   // namespace f4m_1409b91e0
 
-// @f4 0x1409b9200
-// CombatSuppressiveFireBehavior::QFlag   combattacticalutilities.h:43
-namespace f4m_1409b9210 {
-bool CombatSuppressiveFireBehavior_QFlag(unsigned* flags, uint32_t mask)
-{
-    return (flags[12] & mask) != 0;
-}
-}   // namespace f4m_1409b9210
-
 // @f4 0x1409b9210
 // CombatSuppressiveFireBehavior::QRequester   combattacticalutilities.h:51
 namespace f4m_1409b9220 {

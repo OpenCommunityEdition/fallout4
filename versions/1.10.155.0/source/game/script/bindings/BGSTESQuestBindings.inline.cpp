@@ -5,8 +5,12 @@ namespace GameScript { class __declspec(dllexport) QuestCallbackMgr; }
 
 #include <limits>
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 
 template <class Function, Function pFunction>

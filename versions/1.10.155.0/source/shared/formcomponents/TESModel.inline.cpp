@@ -8,11 +8,18 @@ class __declspec(dllexport) TESModel;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "gamebryo/corelibs/nisystem/nifilename.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
 
+template void AllocateSufficient<unsigned int, BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> &, unsigned int);
+template void AllocateSufficient<unsigned int, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, unsigned int);
+template void AllocateSufficient<BSResource::ID, BSScrapArrayAllocator>(BSTArray<BSResource::ID, BSScrapArrayAllocator> &, unsigned int);
+template void AllocateSufficient<BSResource::ID, BSTArrayHeapAllocator>(BSTArray<BSResource::ID, BSTArrayHeapAllocator> &, unsigned int);
 template void BSTArray<BSResource::ID, BSScrapArrayAllocator>::ConstructItems<BSResource::ID const &>(unsigned int, unsigned int, BSResource::ID const &);
 template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::ConstructItems<BSResource::ID const &>(unsigned int, unsigned int, BSResource::ID const &);
 template BSScrapArray<BSResource::ID>::BSScrapArray();

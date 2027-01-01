@@ -8,6 +8,8 @@ namespace BSProceduralGeometry { namespace Lightning { class __declspec(dllexpor
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsproceduralgeometry.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"

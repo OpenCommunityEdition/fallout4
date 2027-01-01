@@ -3,6 +3,8 @@
 class __declspec(dllexport) NiColor;
 class __declspec(dllexport) BSLight;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 

@@ -3,6 +3,8 @@
 class __declspec(dllexport) TESRegionObject;
 class __declspec(dllexport) TESRegionDataObjects;
 
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/regions/tesregiondataobjects.h"
 #include "shared/regions/tesregionobject.h"
 

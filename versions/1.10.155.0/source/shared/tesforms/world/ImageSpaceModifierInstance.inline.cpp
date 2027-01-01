@@ -6,6 +6,8 @@ class __declspec(dllexport) NiObject;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"

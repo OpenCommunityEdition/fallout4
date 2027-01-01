@@ -5,10 +5,15 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/extensions/vehicle/hknpvehicledata.h"
+#include "havok/physics/physics/extensions/vehicle/suspension/hknpvehiclesuspension.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::construct<signed char>(signed char *, int, hkTrait::TraitBool<1>);
+template hkArray<hknpVehicleData::WheelComponentParams, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpVehicleData::WheelComponentParams>::hkArrayBase();
 template signed char & hkArrayBase<signed char>::operator[](int);
+template hknpVehicleSuspension::SuspensionWheelParameters const & hkArrayBase<hknpVehicleSuspension::SuspensionWheelParameters>::operator[](int) const;
 template hkResult hkArrayBase<signed char>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<signed char>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<signed char, hkContainerHeapAllocator>::setSize(int);

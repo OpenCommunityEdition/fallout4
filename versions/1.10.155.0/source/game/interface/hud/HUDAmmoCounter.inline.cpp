@@ -3,14 +3,21 @@
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstcachedcalculation.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 #include "shared/misc/enums.h"
+#ifdef BETAVERSION
+#include "bsmenu/uidebug.h"
+#endif
 
 template void BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDExplosiveAmmoCounterData> *const &>(unsigned int, unsigned int, BSTEventSink<HUDExplosiveAmmoCounterData> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>> *const &);

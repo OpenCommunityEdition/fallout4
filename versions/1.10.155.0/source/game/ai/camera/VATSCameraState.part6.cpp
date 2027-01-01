@@ -9,48 +9,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x141256340
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141256350 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_141256350
-
-// @f4 0x141256390
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412563a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412563a0
-
 // @f4 0x141256520
 // VATSCameraState::~VATSCameraState   vatscamerastate.cpp:36
 namespace f4m_141256530 {
@@ -158,40 +116,6 @@ void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
     dest[17] = src[2];
 }
 }   // namespace f4m_1412571f0
-
-// @f4 0x141257200
-// <lambda_41e5d599985e22cc15ca0c35546844d7>::<lambda_41e5d599985e22cc15ca0c35546844d7>   aiprocess.h:1380
-namespace f4m_141257210 {
-void* lambda_41e5d599_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_141257210
-
-// @f4 0x141257210
-// <lambda_41e5d599985e22cc15ca0c35546844d7>::operator()   aiprocess.h:1380
-namespace f4m_141257220 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_41e5d599_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_141257220
-
-// @f4 0x141257240
-// <lambda_5e67d8cbf2fd684281d7e915140c4505>::operator()   aiprocess.h:1395
-namespace f4m_141257250 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5e67d8cb_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_141257250
 
 // @f4 0x141257270
 // <lambda_13c7e1dc612f7147538a586e2c6a0318>::operator()   bsqueuedresourcecollection.h:216
@@ -303,89 +227,6 @@ bool lambda_222f37c0(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_141257470
-
-// @f4 0x1412574e0
-// <lambda_05b15e94381db670246b09ff381a33cc>::operator()   aiprocess.h:1441
-namespace f4m_1412574f0 {
-struct EntryFilter1412574f0 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_05b15e94_op_call(const EntryFilter1412574f0* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_1412574f0
-
-// @f4 0x141257520
-// <lambda_9c27e9957ac350796709950b89adcf31>::operator()   aiprocess.h:1453
-namespace f4m_141257530 {
-struct EntryArray;
-struct ArrayEntry;
-
-uint32_t BSTArray_Add_2(EntryArray* array, const ArrayEntry& entry);
-
-struct EntryDestination
-{
-    EntryArray* array;
-};
-
-struct AppendEntryVisitor
-{
-    EntryDestination* destination;
-
-    int32_t lambda_9c27e995_op_call(const ArrayEntry& entry);
-};
-
-int32_t AppendEntryVisitor::lambda_9c27e995_op_call(const ArrayEntry& entry)
-{
-    BSTArray_Add_2(destination->array, entry);
-    return 1;
-}
-}   // namespace f4m_141257530
-
-// @f4 0x141257560
-// <lambda_553c362ccdd206f3cac1c83dfed80839>::operator()   aiprocess.h:1441
-namespace f4m_141257570 {
-struct Form_141257570
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_141257570
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_141257570** form);
-
-struct Functor_141257570
-{
-    const uint8_t* formType;
-    Collector_141257570** collector;
-
-    uint32_t operator()(Form_141257570** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_553c362c_op_call(Functor_141257570* self, Form_141257570** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_141257570
 
 // @f4 0x141257590
 // VATSCameraState::`scalar deleting destructor'

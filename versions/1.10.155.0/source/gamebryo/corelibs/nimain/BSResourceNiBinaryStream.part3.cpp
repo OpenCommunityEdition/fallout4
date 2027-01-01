@@ -107,26 +107,6 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
 }
 }   // namespace f4m_141b93740
 
-// @f4 0x141b93b10
-// BSResourceNiBinaryStream::operator bool   bsresourcenibinarystream.cpp:186
-namespace f4m_141b93b20 {
-// A binary stream over a resource file: the open stream at 0x10.  src: modding community (F4SE BSResourceNiBinaryStream)
-class BSResourceNiBinaryStream {
-public:
-    bool IsValid();
-
-    void* vtable;
-    void* unk08;
-    void* stream;
-};
-
-// True while the stream has an open file behind it.  src: modding community (F4SE 0.6.23)
-bool BSResourceNiBinaryStream::IsValid()
-{
-    return stream != 0;
-}
-}   // namespace f4m_141b93b20
-
 // @f4 0x141b93b20
 // BSResourceNiBinaryStream::Seek   bsresourcenibinarystream.cpp:192
 namespace f4m_141b93b30 {
@@ -186,22 +166,6 @@ void BSResourceNiBinaryStream::Seek(int64_t delta)
     }
 }
 }   // namespace f4m_141b93b30
-
-// @f4 0x141b93b80
-// BSResourceNiBinaryStream::GetPosition   bsresourcenibinarystream.cpp:209
-namespace f4m_141b93b90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* BSResourceNiBinaryStream_GetPosition(UnkObject* self) {
-    return self->unk20;
-}
-}   // namespace f4m_141b93b90
 
 // @f4 0x141b93b90
 // BSResourceNiBinaryStream::GetBufferInfo   bsresourcenibinarystream.cpp:269
@@ -306,17 +270,6 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls_141b93c40* self, char* 
     return written;
 }
 }   // namespace f4m_141b93c40
-
-// @f4 0x141b93cd0
-// BSResourceNiBinaryStream::GetSize   bsresourcenibinarystream.cpp:429
-namespace f4m_141b93ce0 {
-struct Obj {
-    char m_pad_0x0[0x10];
-    char* m_value;
-};
-
-int BSResourceNiBinaryStream_GetSize(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x8) : 0; }
-}   // namespace f4m_141b93ce0
 
 // @f4 0x141b93cf0
 // BSResourceNiBinaryStream::DoRead   bsresourcenibinarystream.cpp:220

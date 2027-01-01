@@ -162,23 +162,6 @@ bool lambda_7eb145ea_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14021c380
 
-// @f4 0x14021c3f0
-// <lambda_0bc194854c9e21154a3a8a40333d7cd0>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14021c400 {
-extern void* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0bc19485_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14021c400
-
 // @f4 0x14021c470
 // <lambda_8d6556a1f119cab713f4f12448643cd8>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14021c480 {
@@ -241,34 +224,6 @@ bool lambda_3f23b66f_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14021c570
 
-// @f4 0x14021c5b0
-// <lambda_3f23b66fc23b9e1d8388cf719c26a03a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14021c5c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3f23b66f(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14021c5c0
-
 // @f4 0x14021c630
 // <lambda_c65fb5ce85b4250d0e774f9116fb2b86>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14021c640 {
@@ -295,62 +250,6 @@ bool lambda_c65fb5ce(void** handle)
     return true;
 }
 }   // namespace f4m_14021c660
-
-// @f4 0x14021c6c0
-// <lambda_156586a5787e8e7af4253acb06bf1779>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14021c6d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_156586a5_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14021c6d0
-
-// @f4 0x14021c710
-// <lambda_156586a5787e8e7af4253acb06bf1779>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14021c720 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_156586a5(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14021c720
 
 // @f4 0x14021c7b0
 // <lambda_10b961a48509a86f74cf7de7b84a5364>::operator()   bsqueuedresourcecollection.h:251

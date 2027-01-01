@@ -16,6 +16,7 @@ class __declspec(dllexport) ImageSpaceEffectHUDGlass;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsshader/bsdistantobjectinstancerenderer.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/debrisinstancegroup.h"
 #include "bsshader/imagespaceeffecthudglass.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"

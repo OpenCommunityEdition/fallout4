@@ -8,11 +8,17 @@ class __declspec(dllexport) TESCondition;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/ai/tescondition.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -25,9 +31,12 @@ template unsigned int Find<BSTTuple<TESBoundObject *, unsigned int>, TupleUtils:
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSArtObject *>(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSConstructibleObject const *const &, BGSArtObject *&) const;
 template bool TESFile::GetChunkDataStruct<BGSConstructibleObject::ConstructibleObjectData>(BGSConstructibleObject::ConstructibleObjectData &);
 template bool TESFile::GetChunkFormID<BGSArtObject>(BGSArtObject *&);
+template bool TESForm::InitItemT<BGSKeyword>(BGSKeyword *&, unsigned int &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSConstructibleObject const *const &, BGSArtObject *const &)>(void (&)(BGSConstructibleObject const *const &, BGSArtObject *const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSConstructibleObject const *const &, BGSArtObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BGSConstructibleObject const *const &, BGSArtObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template BGSTypedKeywordValue<9>::BGSTypedKeywordValue();
+template BGSTypedKeywordValueArray<9>::BGSTypedKeywordValueArray();
 template BSScrapArray<CALCED_OBJECT>::BSScrapArray();
 template BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<CALCED_OBJECT>::BSTArrayConstIterator(CALCED_OBJECT const *);
@@ -45,6 +54,7 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject cons
 template ConcreteFormFactory<BGSConstructibleObject, 143>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSConstructibleObject, 143, 63, 1>::ConcreteObjectFormFactory(char const *);
 template TupleUtils::FirstObjectComparisonFunctor<TESBoundObject *, unsigned int>::FirstObjectComparisonFunctor();
+template BGSTypedKeywordValueArray<9>::~BGSTypedKeywordValueArray();
 template BSTArrayConstIterator<CALCED_OBJECT>::~BSTArrayConstIterator();
 template BSTArrayIterator<CALCED_OBJECT>::~BSTArrayIterator();
 template BSTDefaultScatterTable<BGSConstructibleObject const *, BGSArtObject *>::~BSTDefaultScatterTable();
@@ -64,6 +74,8 @@ template BSTTuple<TESBoundObject *, unsigned int> const & BSTArray<BSTTuple<TESB
 template bool TupleUtils::FirstObjectComparisonFunctor<TESBoundObject *, unsigned int>::operator()(BSTTuple<TESBoundObject *, unsigned int> const &, TESBoundObject *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BGSConstructibleObject const *const &, BGSArtObject *const &) const;
 template BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void BGSTypedKeywordValue<9>::Clear();
+template void BGSTypedKeywordValueArray<9>::Clear();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *, BGSConstructibleObject const *const &, BGSArtObject *const &);
 template TESForm * ConcreteFormFactory<BGSConstructibleObject, 143>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *) const;
@@ -83,6 +95,8 @@ template BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::
 template BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage> *);
+template void BGSTypedKeywordValue<9>::Load(unsigned int, TESForm *);
+template void BGSTypedKeywordValueArray<9>::LoadData(TESFile *, TESForm *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSConstructibleObject const *const &, BGSArtObject *const &);
 template BGSConstructibleObject const *const & BSTScatterTableDefaultKVStorage<BGSConstructibleObject const *, BGSArtObject *>::QKey() const;
 template BGSConstructibleObject const *const & BSTScatterTableEntry<BGSConstructibleObject const *, BGSArtObject *, ::BSTScatterTableDefaultKVStorage>::QKey() const;

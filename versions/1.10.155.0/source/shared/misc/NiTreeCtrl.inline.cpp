@@ -7,6 +7,10 @@ class __declspec(dllexport) NiExtraDataContainer;
 #endif
 
 #ifdef BETAVERSION
+#include "bshavok/bhkphysicssystem.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -16,10 +20,35 @@ class __declspec(dllexport) NiExtraDataContainer;
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/source/common/base/container/relarray/hkrelarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/geometry/internal/types/hkcdvertex.h"
+#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
+#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template NiTArray<char const *, NiTMallocInterface<char const *>>::NiTArray(unsigned int, unsigned int);
@@ -27,11 +56,17 @@ template NiTPrimitiveArray<char const *>::NiTPrimitiveArray(unsigned int, unsign
 template NiTArray<char const *, NiTMallocInterface<char const *>>::~NiTArray();
 template NiTPrimitiveArray<char const *>::~NiTPrimitiveArray();
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
+template hkcdVertex const & hkRelArray<hkcdVertex>::operator[](int) const;
 template char const *const & NiTArray<char const *, NiTMallocInterface<char const *>>::GetAt(unsigned int) const;
 template unsigned int NiTArray<char const *, NiTMallocInterface<char const *>>::GetSize() const;
 template unsigned int NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::GetSize() const;
 template void NiTArray<char const *, NiTMallocInterface<char const *>>::RemoveAll();
+template struct Emit<const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & (hknpPhysicsSystem::*)() const, &hknpPhysicsSystem::getConstraints>;
 template int hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::getSize() const;
+template unsigned short hkRelArray<hkVector4f>::getSize() const;
 template bool hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::isValid() const;
+template hknpPhysicsSystem * hkRefPtr<hknpPhysicsSystem>::val() const;
+template hknpWorld * hkRefPtr<hknpWorld>::val() const;
+template hkpConstraintData * hkRefPtr<hkpConstraintData>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::value() const;
 #endif

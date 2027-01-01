@@ -7110,35 +7110,6 @@ void lambda_499c699e(void* source, void* destination)
 }
 }   // namespace f4m_140d42580
 
-// @f4 0x140d425c0
-// <lambda_238b831309829a0ff20abda34a31cc2a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d425d0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_238b8313_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140d425d0
-
 // @f4 0x140d42640
 // <lambda_27bec282a8b983c03e42e348e2d810ca>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d42650 {
@@ -7180,62 +7151,6 @@ bool lambda_15a9bc91_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d427d0
-
-// @f4 0x140d42950
-// <lambda_0a80aee67505eeb9f1ca7e743bf67178>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d42960 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0a80aee6_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d42960
-
-// @f4 0x140d429a0
-// <lambda_0a80aee67505eeb9f1ca7e743bf67178>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d429b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0a80aee6(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d429b0
 
 // @f4 0x140d42a20
 // <lambda_39a1ae92319441b60930946d9c21a64e>::operator()   bsqueuedresourcecollection.h:251
@@ -7487,176 +7402,6 @@ uint32_t lambda_466bf4bc_op_call(Functor_140d42f10* self, Form_140d42f10** form)
 }
 }   // namespace f4m_140d42f10
 
-// @f4 0x140d42f30
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::Add<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >   bstarray.inl:641
-namespace f4m_140d42f40 {
-// src: PC_PDB_2019 0x140d42f40
-
-class Actor;
-
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    uint32_t uiHandle;
-};
-
-// A typed handle to a game object.  src: PC_PDB_2019 (BSPointerHandle<T, Handle> : Handle)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
-
-// A plain pair.  src: PC_PDB_2019 (BSTTuple<T1,T2>)
-template <class T1, class T2>
-struct BSTTuple {
-    BSTTuple(const T1& aFirst, const T2& aSecond) : first(aFirst), second(aSecond) {}
-    T1 first;
-    T2 second;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-
-    template <class P0, class P1>
-    unsigned int Add(P0 aP0, P1 aP1);
-
-private:
-    template <class P0, class P1>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0, P1 aP1) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0, aP1);
-        }
-    }
-};
-
-// Appends a pair built in place from aP0, aP1; returns its index, or -1.  src: PC_PDB_2019 0x140d42f40
-template <>
-template <>
-unsigned int BSTArray<BSTTuple<float, BSPointerHandle<Actor> >, BSTArrayHeapAllocator>::Add<float, BSPointerHandle<Actor> >(float aP0, BSPointerHandle<Actor> aP1)
-{
-    unsigned int uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSTTuple<float, BSPointerHandle<Actor> >));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<float, BSPointerHandle<Actor> >(uiIndex, 1, aP0, aP1);
-    }
-    return uiIndex;
-}
-}   // namespace f4m_140d42f40
-
-// @f4 0x140d42fa0
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::Add<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >   bstobjectarena.h:207
-namespace f4m_140d42fb0 {
-struct Arg2;
-struct Result0;
-struct Object;
-
-struct Arg2
-{
-	unsigned int u0;
-};
-
-struct Result0
-{
-	float f0;
-	unsigned int u4;
-};
-
-struct Object
-{
-	char pad00[0x38];
-	unsigned int u38;
-};
-
-Result0* BSTObjectArena_Reserve();
-
-unsigned int BSTObjectArena_Add(Object* apThis, float afArg1, Arg2* apArg2)
-{
-	Result0* r0 = BSTObjectArena_Reserve();
-	Result0* v0 = r0;
-	if (v0)
-	{
-	unsigned int v1 = apArg2->u0;
-	v0->f0 = afArg1;
-	v0->u4 = v1;
-	}
-	return apThis->u38 - 1;
-}
-}   // namespace f4m_140d42fb0
-
-// @f4 0x140d43160
-// ArrayQuickSortRecursive<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,TupleUtils::FirstObjectSortingFunctor<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArra   bstarrayalg.inl:75
-namespace f4m_140d43170 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
-unsigned int ArrayPartitionRecursive(SortedRange* range, void* items, unsigned int low, unsigned int high);
-
-void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low, unsigned int high)
-{
-    while (low < high) {
-        unsigned int split = ArrayPartitionRecursive(range, items, low, high);
-        if (split != 0) {
-            ArrayQuickSortRecursive_f(range, items, low, split - 1);
-        }
-        if (split >= range->count - 1) {
-            break;
-        }
-        low = split + 1;
-    }
-}
-}   // namespace f4m_140d43170
-
-// @f4 0x140d43430
-// BSTSingletonSDMOpStaticBuffer<PlayerRegionState>::Create<NiPointer<PlayerCharacter> >   bstsingleton.h:220
-namespace f4m_140d43440 {
-extern "C" void* PlayerRegionState_ctor(void* a, void* b);
-extern "C" char DAT_145ac6370;
-
-struct Cls_140d43440 {
-    void* unk00;
-};
-
-struct RefCounted_140d43440 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" void* BSTSingletonSDMOpStaticBuffer_Create_3(Cls_140d43440* self)
-{
-    void* rax = self->unk00;
-    void* rdx;
-    if (rax != nullptr) {
-        rdx = reinterpret_cast<uint8_t*>(rax) + 0x4c8;
-    } else {
-        rdx = nullptr;
-    }
-    void* rbx = PlayerRegionState_ctor(&DAT_145ac6370, rdx);
-    void* rcx = self->unk00;
-    if (rcx != nullptr) {
-        RefCounted_140d43440* rc = reinterpret_cast<RefCounted_140d43440*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
-    }
-    return rbx;
-}
-}   // namespace f4m_140d43440
-
 // @f4 0x140d436c0
 // BSTArray<BSFixedString,BSTArrayHeapAllocator>::ForEach<<lambda_18b5f3b710a1f71a9ba7258b056b9e7f> >   bstarray.h:700
 namespace f4m_140d436d0 {
@@ -7829,80 +7574,6 @@ extern "C" int TES_ForEachBufferedCell(Cls_140d43890* self, int** out)
 }
 }   // namespace f4m_140d43890
 
-// @f4 0x140d439e0
-// ProcessLists::ForHighProcessArray<PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor>   processlists.h:413
-namespace f4m_140d439f0 {
-class Sink
-{
-public:
-    virtual bool unknown000(uint32_t* value);
-};
-
-struct Source
-{
-    uint8_t unknown000[0x40];
-    uint32_t* values;
-    uint8_t unknown048[0x8];
-    uint32_t count;
-};
-
-void ProcessLists_ForHighProcessArray(Source* object, Sink* sink)
-{
-    bool keepGoing = true;
-    for (uint32_t index = 0; index < object->count && keepGoing; ++index)
-    {
-        uint32_t value = object->values[index];
-        keepGoing = sink->unknown000(&value);
-    }
-}
-}   // namespace f4m_140d439f0
-
-// @f4 0x140d43ae0
-// BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState,BSTSingletonSDMOpStaticBuffer<PlayerRegionState> > >::InitSDM<NiPointer<PlayerCharacter> >   bstsingleton.h:111
-namespace f4m_140d43af0 {
-struct HandleRef_140d43af0
-{
-    virtual void Reserved();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-
-struct Object_140d43af0
-{
-    char pad00[0x20];
-    HandleRef_140d43af0 handleRef;      // 0x20
-};
-
-struct Smart_140d43af0
-{
-    Object_140d43af0* ptr;
-};
-
-extern void* DAT_1458d3300;
-
-void* BSTSingletonSDMOpStaticBuffer_Create_3(Smart_140d43af0* arg);
-
-void BSTSingletonSDMBase_InitSDM(Smart_140d43af0* self)
-{
-    if (!DAT_1458d3300)
-    {
-        Object_140d43af0* obj = self->ptr;
-        if (obj)
-            _InterlockedIncrement(&obj->handleRef.refCount);
-        Smart_140d43af0 copy;
-        copy.ptr = obj;
-        DAT_1458d3300 = BSTSingletonSDMOpStaticBuffer_Create_3(&copy);
-    }
-    Object_140d43af0* obj = self->ptr;
-    if (obj)
-    {
-        HandleRef_140d43af0* ref = &obj->handleRef;
-        if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
-            ref->DeleteThis();
-    }
-}
-}   // namespace f4m_140d43af0
-
 // @f4 0x140d43e50
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:962
 namespace f4m_140d43e60 {
@@ -8019,51 +7690,6 @@ void BSTScatterTableBase_KillTable_2(Table* table, void (*callback)(uint32_t* ke
 }
 }   // namespace f4m_140d43f20
 
-// @f4 0x140d440c0
-// QuickSort<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,TupleUtils::FirstObjectSortingFunctor<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator   bstarrayalg.inl:99
-namespace f4m_140d440d0 {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-
-void QuickSort_f(CountedList* list, void* key) {
-    uint32_t count = list->count;
-    if (count > 1) {
-        uint32_t last = count - 1;
-        if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive(list, key, 0, last);
-            if (found != 0) {
-                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
-            }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_f(list, key, found + 1, last);
-            }
-        }
-    }
-}
-}   // namespace f4m_140d440d0
-
-// @f4 0x140d442d0
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAlloca   bstarray.inl:43
-namespace f4m_140d442e0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_7(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140d442e0
-
 // @f4 0x140d44350
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140d44360 {
@@ -8093,161 +7719,6 @@ Obj* BSTArray_ctor_12(Obj* self)
     return self;
 }
 }   // namespace f4m_140d44380
-
-// @f4 0x140d44900
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerH   bstobjectarena.h:145
-namespace f4m_140d44910 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_140d44910
-
-// @f4 0x140d44940
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>   bstobjectarena.h:145
-namespace f4m_140d44950 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_2(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_140d44950
-
-// @f4 0x140d45350
-// BGSRangeFormationsSingleton::BGSRangeFormationsSingleton
-namespace f4m_140d45360 {
-// src: PC_PDB_2019 0x140d45360
-// BGSRangeFormationsSingleton::BGSRangeFormationsSingleton (Game/Misc/Main.cpp): registers the singleton, then
-// constructs the maps lock and the two empty handle -> follower/leader info maps.
-
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();
-
-    unsigned int uiWriterThread;   // 00
-    volatile unsigned int uiLock;  // 04
-};
-
-class Actor;
-struct RangeFollowerInfo;
-struct RangeLeaderInfo;
-
-// src: PC_PDB_2019 (BSPointerHandle<Actor>, reduced)
-class ActorHandle
-{
-public:
-    unsigned int uiHandle;
-};
-
-extern const unsigned int DAT_14378f314;   // 0xdeadbeef: end-of-chain sentinel of the follower map type
-extern const unsigned int DAT_14378f318;   // 0xdeadbeef: end-of-chain sentinel of the leader map type
-
-// the per-type sentinel of a BSTScatterTable instantiation
-template <class V>
-struct ScatterTableSentinel;
-
-template <>
-struct ScatterTableSentinel<RangeFollowerInfo*>
-{
-    static const void* Get() { return &DAT_14378f314; }
-};
-
-template <>
-struct ScatterTableSentinel<RangeLeaderInfo*>
-{
-    static const void* Get() { return &DAT_14378f318; }
-};
-
-// src: PC_PDB_2019 (BSTHashMap<K, V, BSTDefaultScatterTable>, reduced to its empty construction)
-template <class K, class V>
-class BSTHashMap
-{
-public:
-    BSTHashMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(ScatterTableSentinel<V>::Get()), pEntries(0) {}
-
-    char pad00[0x0c];
-    unsigned int uiCapacity;   // 0c
-    unsigned int uiFree;       // 10
-    unsigned int uiLastFree;   // 14
-    const void* pSentinel;     // 18
-    char pad20[0x28 - 0x20];
-    void* pEntries;            // 28
-};
-
-class BGSRangeFormationsSingleton;
-extern BGSRangeFormationsSingleton* DAT_1458ceb20;   // BSTSingletonSDM<BGSRangeFormationsSingleton>::pinstanceS
-
-// src: PC_PDB_2019 (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>, reduced)
-template <class T>
-class BSTSingletonSDM
-{
-public:
-    BSTSingletonSDM() { DAT_1458ceb20 = static_cast<T*>(this); }
-
-    char bInitialized;   // 00
-};
-
-class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton>
-{
-public:
-    BGSRangeFormationsSingleton();
-
-    BSReadWriteLock MapsLock;                                // 04
-    BSTHashMap<ActorHandle, RangeFollowerInfo*> FollowerInfoMap;   // 10
-    BSTHashMap<ActorHandle, RangeLeaderInfo*> LeaderInfoMap;       // 40
-};
-
-BGSRangeFormationsSingleton::BGSRangeFormationsSingleton()
-{
-}
-}   // namespace f4m_140d45360
 
 // @f4 0x140d45410
 // BSAudioInit::BSAudioInit   bsaudiodefines.h:87
@@ -8824,32 +8295,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_140d45f70
 
-// @f4 0x140d461e0
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::~BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAlloc   bstarray.inl:155
-namespace f4m_140d461f0 {
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_11();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_11()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140d461f0
-
 // @f4 0x140d46430
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::~BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_140d46440 {
@@ -9052,138 +8497,6 @@ void BSTEventSource_dtor_6(Object* object) {
 }
 }   // namespace f4m_140d46b80
 
-// @f4 0x140d46f40
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::~BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointer   bstobjectarena.h:149
-namespace f4m_140d46f50 {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace f4m_140d46f50
-
-// @f4 0x140d47060
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::~BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>   bstobjectarena.h:149
-namespace f4m_140d47070 {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Page_140d47070 {
-    uint32_t items[32];
-    Page_140d47070* next;
-};
-
-struct ChunkQueue_140d47070 {
-    uint64_t unk00;
-    Page_140d47070* head;
-    Page_140d47070** tailNext;
-    Page_140d47070* tail;
-    Page_140d47070* freeList;
-    uint32_t* headPtr;
-    uint32_t* curItem;
-    uint32_t count;
-
-    void PopFrontPage(Page_140d47070* cur, Page_140d47070* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
-        } else {
-            curItem = next->items;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
-    }
-
-    ~ChunkQueue_140d47070();
-};
-
-// Drains remaining uint32 items and releases all active and free-list pages.
-// src: reasoned name
-ChunkQueue_140d47070::~ChunkQueue_140d47070() {
-    while (count != 0) {
-        Page_140d47070* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
-        }
-        --count;
-    }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
-    }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page_140d47070* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace f4m_140d47070
-
 // @f4 0x140d471a0
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:1024
 namespace f4m_140d471b0 {
@@ -9295,35 +8608,6 @@ void BSTScatterTableBase_dtor_2(EntryTable* table)
     }
 }
 }   // namespace f4m_140d47280
-
-// @f4 0x140d47ea0
-// BGSRangeFormationsSingleton::~BGSRangeFormationsSingleton
-namespace f4m_140d47eb0 {
-struct Part18_140d47eb0 { char data[0x30]; };
-struct Part48_140d47eb0 { char data[8]; };
-
-void BSTScatterTableBase_dtor_2(Part48_140d47eb0* part) throw();
-void BSTScatterTableBase_dtor(Part18_140d47eb0* part) throw();
-
-struct Manager_140d47eb0
-{
-    void BGSRangeFormationsSingleton_dtor();
-
-    char pad00[0x18];
-    Part18_140d47eb0 part18;    // 0x18
-    Part48_140d47eb0 part48;    // 0x48
-};
-
-extern Manager_140d47eb0* DAT_1458ceb20;
-
-// Shuts the manager down and clears the global instance pointer.
-void Manager_140d47eb0::BGSRangeFormationsSingleton_dtor()
-{
-    BSTScatterTableBase_dtor_2(&part48);
-    BSTScatterTableBase_dtor(&part18);
-    DAT_1458ceb20 = 0;
-}
-}   // namespace f4m_140d47eb0
 
 // @f4 0x140d47f20
 // BSAudioInit::~BSAudioInit
@@ -9456,49 +8740,6 @@ void Hazard_Manager_dtor(ItemRegistry* registry)
     DAT_145a6bd90 = 0;
 }
 }   // namespace f4m_140d48400
-
-// @f4 0x140d48440
-// NonActorMagicCaster::Manager::~Manager   nonactormagiccaster.h:64
-namespace f4m_140d48450 {
-// NonActorMagicCaster_Manager_dtor: tears down the given object, the one DAT_145a6ab60 points to: destroys it in place (its array's block
-// goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
-// destructors (0x141b10fc0, 0x141b11250 in BSTArray.h's list) are called as placeholders; the object is a private
-// stand-in in own words.
-
-void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
-
-struct HeapArray
-{
-    ~HeapArray()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ItemRegistry
-{
-    uint8_t unknown000[0x8];
-    HeapArray items;
-};
-
-extern ItemRegistry* DAT_145a6ab60;
-
-void NonActorMagicCaster_Manager_dtor(ItemRegistry* registry)
-{
-    registry->~ItemRegistry();
-    DAT_145a6ab60 = 0;
-}
-}   // namespace f4m_140d48450
 
 // @f4 0x140d48d00
 // `anonymous namespace'::FindStartingWorld::operator()   main.cpp:7914
@@ -9694,221 +8935,6 @@ void InitializeFields4And0And8AndCAnd10And14(uint8_t* fields) {
     fields[20] = 0;
 }
 }   // namespace f4m_140d48f30
-
-// @f4 0x140d49130
-// BSTEventSink<TESSleepStartEvent>::`scalar deleting destructor'
-namespace f4m_140d49140 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESSleepStartEvent;
-
-// src: RTTI (BSTEventSink<TESSleepStartEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_4(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESSleepStartEvent>::BSTEventSink_scalar_deleting_destructor_4(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140d49140
-
-// @f4 0x140d49180
-// BSTEventSink<TESSleepStopEvent>::`scalar deleting destructor'
-namespace f4m_140d49190 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESSleepStopEvent;
-
-// src: RTTI (BSTEventSink<TESSleepStopEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_5(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESSleepStopEvent>::BSTEventSink_scalar_deleting_destructor_5(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140d49190
-
-// @f4 0x140d491d0
-// BSTEventSink<TESWaitStartEvent>::`scalar deleting destructor'
-namespace f4m_140d491e0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESWaitStartEvent;
-
-// src: RTTI (BSTEventSink<TESWaitStartEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_6(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESWaitStartEvent>::BSTEventSink_scalar_deleting_destructor_6(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140d491e0
-
-// @f4 0x140d49220
-// BSTEventSink<TESWaitStopEvent>::`scalar deleting destructor'
-namespace f4m_140d49230 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESWaitStopEvent;
-
-// src: RTTI (BSTEventSink<TESWaitStopEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_7(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESWaitStopEvent>::BSTEventSink_scalar_deleting_destructor_7(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140d49230
-
-// @f4 0x140d49500
-// AnimationObjects::`scalar deleting destructor'
-namespace f4m_140d49510 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void AnimationObjects_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* AnimationObjects_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    AnimationObjects_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d49510
-
-// @f4 0x140d49610
-// BGSDecalManager::`scalar deleting destructor'
-namespace f4m_140d49620 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSDecalManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSDecalManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSDecalManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d49620
-
-// @f4 0x140d497f0
-// BGSRangeFormationsSingleton::`scalar deleting destructor'
-namespace f4m_140d49800 {
-extern "C" void BSTScatterTableBase_dtor_2(void* self);
-extern "C" void BSTScatterTableBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* DAT_1458ceb20;
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-extern "C" void* BGSRangeFormationsSingleton_scalar_deleting_destructor(void* self, int flags)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSTScatterTableBase_dtor_2(p + 0x48);
-    BSTScatterTableBase_dtor(p + 0x18);
-    DAT_1458ceb20 = nullptr;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140d49800
 
 // @f4 0x140d49ca0
 // CharacterCollisionMessagePlayerAdapter::`scalar deleting destructor'
@@ -10215,78 +9241,6 @@ Object_140d4a330* Hazard_Manager_scalar_deleting_destructor(Object_140d4a330* ob
     return object;
 }
 }   // namespace f4m_140d4a330
-
-// @f4 0x140d4a3b0
-// NonActorMagicCaster::Manager::`scalar deleting destructor'
-namespace f4m_140d4a3c0 {
-extern uint64_t DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void* DAT_145a6ab60;
-
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* allocator);
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
-struct ArrayHolder_140d4a3c0 : BSTArrayHeapAllocator {
-    BSTArrayBase items;
-
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            items.size = 0;
-        }
-        BSTArrayBase_dtor(&items);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-struct Owner_140d4a3c0 {
-    void* unk00;
-    ArrayHolder_140d4a3c0 array;
-};
-
-Owner_140d4a3c0* NonActorMagicCaster_Manager_scalar_deleting_destructor(Owner_140d4a3c0* owner, int flags)
-{
-    owner->array.Destroy();
-
-    DAT_145a6ab60 = 0;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(owner, false);
-    }
-
-    return owner;
-}
-}   // namespace f4m_140d4a3c0
-
-// @f4 0x140d4a440
-// Projectile::Manager::`scalar deleting destructor'
-namespace f4m_140d4a450 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void Projectile_Manager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* Projectile_Manager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Projectile_Manager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d4a450
 
 // @f4 0x140d4a500
 // `anonymous namespace'::MessageMenuCallback::`scalar deleting destructor'
@@ -10738,61 +9692,6 @@ WorkerThread* VMInitThread_scalar_deleting_destructor(WorkerThread* worker, uint
 }
 }   // namespace f4m_140d4ac50
 
-// @f4 0x140d4ae00
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:185
-namespace f4m_140d4ae10 {
-void* BSTObjectArena_Reserve_2(void*, void*);
-
-int BSTObjectArena_Add_2(void* apArg1, void* apArg2)
-{
-    void* result = BSTObjectArena_Reserve_2(apArg1, apArg2);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)apArg2;
-    }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
-    value--;
-    return value;
-}
-}   // namespace f4m_140d4ae10
-
-// @f4 0x140d4ae30
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
-namespace f4m_140d4ae40 {
-void* BSTObjectArena_Reserve_2(void*, void*);
-
-int BSTObjectArena_Add_3(void* apArg1, void* apArg2)
-{
-    void* result = BSTObjectArena_Reserve_2(apArg1, apArg2);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)apArg2;
-    }
-    int value = *(int*)((uint8_t*)apArg1 + 0x38);
-    value--;
-    return value;
-}
-}   // namespace f4m_140d4ae40
-
-// @f4 0x140d4af00
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140d4af10 {
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>) */);
-}
-}   // namespace f4m_140d4af10
-
 // @f4 0x140d4aff0
 // BSCopyFile   bscoreutils_win32.inl:397
 namespace f4m_140d4b000 {
@@ -10854,108 +9753,6 @@ bool BSIsDebuggerPresent()
 }
 }   // namespace f4m_140d4b040
 
-// @f4 0x140d4b060
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_140d4b070 {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->field_28;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin(Container* container, Cursor* result)
-{
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace f4m_140d4b070
-
-// @f4 0x140d4b0d0
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_140d4b0e0 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80_140d4b0e0(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_140d4b0e0
-
-// @f4 0x140d4b3a0
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140d4b3b0 {
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140d4b3b0
-
 // @f4 0x140d4b560
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140d4b570 {
@@ -10999,152 +9796,6 @@ void BSPointerHandleExplosionBSUntypedPointerHandle215Array::Clear(bool freeMemo
     }
 }
 }   // namespace f4m_140d4b5a0
-
-// @f4 0x140d4b950
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
-namespace f4m_140d4b960 {
-struct Block {
-    void* items[32];
-    Block* next;
-};
-
-struct BlockList {
-    uint64_t field_00;
-    Block* head;
-    Block** headSlot;
-    Block* current;
-    Block* freeList;
-    void** field_28;
-    void** cursor;
-    uint32_t count;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, Block* block);
-
-inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool release)
-{
-    if (block == list->current) {
-        list->field_28 = 0;
-        list->cursor = 0;
-        list->headSlot = &list->head;
-        list->current = 0;
-    } else {
-        list->cursor = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->next = list->freeList;
-        list->freeList = list->head;
-    }
-    list->head = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_Clear(BlockList* list, bool release)
-{
-    if (list->count != 0) {
-        do {
-            Block* block = list->head;
-            list->cursor += 1;
-            if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, release);
-            --list->count;
-        } while (list->count != 0);
-    }
-    if (list->head != 0) {
-        do {
-            DiscardBlock(list, list->head, list->head->next, release);
-        } while (list->head != 0);
-    }
-    list->current = 0;
-    list->field_28 = 0;
-    list->cursor = 0;
-    list->headSlot = &list->head;
-    if (release) {
-        while (list->freeList != 0) {
-            Block* next = list->freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
-            list->freeList = next;
-        }
-    }
-}
-}   // namespace f4m_140d4b960
-
-// @f4 0x140d4baa0
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
-namespace f4m_140d4bab0 {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    ArenaSlot slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    ArenaSlot* writePos;        // 28
-    ArenaSlot* readPos;         // 30
-    uint32_t count;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
-    }
-    arena->head = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_2(ObjectArena* arena, bool release)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, release);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, release);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    if (release) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    }
-}
-}   // namespace f4m_140d4bab0
 
 // @f4 0x140d4bcc0
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -11416,49 +10067,6 @@ void BSTSingletonSDMOpStaticBuffer_Destroy_5(ArrayOwner* self)
 }
 }   // namespace f4m_140d4c8b0
 
-// @f4 0x140d4c8f0
-// BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager>::Destroy   bstsingleton.h:225
-namespace f4m_140d4c900 {
-// BSTSingletonSDMOpStaticBuffer_Destroy_6: tears down the given object, the one DAT_145a6ab60 points to: destroys it in place (its array's block
-// goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
-// destructors (0x141b10fc0, 0x141b11250 in BSTArray.h's list) are called as placeholders; the object is a private
-// stand-in in own words.
-
-void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
-
-struct HeapArray
-{
-    ~HeapArray()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ItemRegistry
-{
-    uint8_t unknown000[0x8];
-    HeapArray items;
-};
-
-extern ItemRegistry* DAT_145a6ab60;
-
-void BSTSingletonSDMOpStaticBuffer_Destroy_6(ItemRegistry* registry)
-{
-    registry->~ItemRegistry();
-    DAT_145a6ab60 = 0;
-}
-}   // namespace f4m_140d4c900
-
 // @f4 0x140d4ce80
 // BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop   bstmessagequeue.h:655
 namespace f4m_140d4ce90 {
@@ -11665,40 +10273,6 @@ void BSSearchPath_InitCallback()
 }
 }   // namespace f4m_140d4d280
 
-// @f4 0x140d4d410
-// BSTSingletonSDM<AnimationObjects,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d420 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1459d75c0;
-extern SingletonSource DAT_145ab3950;
-Singleton* AnimationObjects_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_6()
-{
-    if (!DAT_1459d75c0)
-        DAT_1459d75c0 = AnimationObjects_ctor(&DAT_145ab3950);
-}
-}   // namespace f4m_140d4d420
-
-// @f4 0x140d4d990
-// BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d9a0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a5fc90;
-extern SingletonSource DAT_145abc3e0;
-Singleton* FavoritesManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_34()
-{
-    if (!DAT_145a5fc90)
-        DAT_145a5fc90 = FavoritesManager_ctor(&DAT_145abc3e0);
-}
-}   // namespace f4m_140d4d9a0
-
 // @f4 0x140d4d9f0
 // BSTSingletonSDM<GameUIModel,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d4da00 {
@@ -11716,23 +10290,6 @@ void BSTSingletonSDM_InitSDM_36()
     }
 }
 }   // namespace f4m_140d4da00
-
-// @f4 0x140d4da20
-// BSTSingletonSDM<GameVM,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4da30 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d3308;
-extern SingletonSource DAT_145abd8f0;
-Singleton* GameVM_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_37()
-{
-    if (!DAT_1458d3308)
-        DAT_1458d3308 = GameVM_ctor(&DAT_145abd8f0);
-}
-}   // namespace f4m_140d4da30
 
 // @f4 0x140d4db40
 // BSTSingletonSDM<Explosion::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -11771,40 +10328,6 @@ void BSTSingletonSDM_InitSDM_43()
 }
 }   // namespace f4m_140d4db70
 
-// @f4 0x140d4dbb0
-// BSTSingletonSDM<NonActorMagicCaster::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4dbc0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a6ab60;
-extern SingletonSource DAT_145abd8d0;
-Singleton* NonActorMagicCaster_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_44()
-{
-    if (!DAT_145a6ab60)
-        DAT_145a6ab60 = NonActorMagicCaster_Manager_ctor(&DAT_145abd8d0);
-}
-}   // namespace f4m_140d4dbc0
-
-// @f4 0x140d4dbe0
-// BSTSingletonSDM<Projectile::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4dbf0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d32f0;
-extern SingletonSource DAT_145ab3170;
-Singleton* Projectile_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_45()
-{
-    if (!DAT_1458d32f0)
-        DAT_1458d32f0 = Projectile_Manager_ctor(&DAT_145ab3170);
-}
-}   // namespace f4m_140d4dbf0
-
 // @f4 0x140d4dd30
 // BSTSingletonSDM<MovementNavmeshBoundsManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d4dd40 {
@@ -11821,57 +10344,6 @@ void BSTSingletonSDM_InitSDM_52()
         DAT_145a6bdb0 = MovementNavmeshBoundsManager_ctor(&DAT_145aa5220);
 }
 }   // namespace f4m_140d4dd40
-
-// @f4 0x140d4dfe0
-// BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4dff0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458e2a30;
-extern SingletonSource DAT_145ab3b10;
-Singleton* VATS_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_65()
-{
-    if (!DAT_1458e2a30)
-        DAT_1458e2a30 = VATS_ctor(&DAT_145ab3b10);
-}
-}   // namespace f4m_140d4dff0
-
-// @f4 0x140d4e0a0
-// BSTSingletonSDMBase<BSTSDMTraits<AnimationObjects,BSTSingletonSDMOpStaticBuffer<AnimationObjects> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e0b0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1459d75c0;
-extern SingletonSource DAT_145ab3950;
-Singleton* AnimationObjects_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_7()
-{
-    if (!DAT_1459d75c0)
-        DAT_1459d75c0 = AnimationObjects_ctor(&DAT_145ab3950);
-}
-}   // namespace f4m_140d4e0b0
-
-// @f4 0x140d4e620
-// BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e630 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a5fc90;
-extern SingletonSource DAT_145abc3e0;
-Singleton* FavoritesManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_35()
-{
-    if (!DAT_145a5fc90)
-        DAT_145a5fc90 = FavoritesManager_ctor(&DAT_145abc3e0);
-}
-}   // namespace f4m_140d4e630
 
 // @f4 0x140d4e680
 // BSTSingletonSDMBase<BSTSDMTraits<GameUIModel,BSTSingletonSDMOpStaticBuffer<GameUIModel> > >::InitSDM   bstsingleton.h:101
@@ -11890,23 +10362,6 @@ void BSTSingletonSDMBase_InitSDM_37()
     }
 }
 }   // namespace f4m_140d4e690
-
-// @f4 0x140d4e6b0
-// BSTSingletonSDMBase<BSTSDMTraits<GameVM,BSTSingletonSDMOpStaticBuffer<GameVM> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e6c0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d3308;
-extern SingletonSource DAT_145abd8f0;
-Singleton* GameVM_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_38()
-{
-    if (!DAT_1458d3308)
-        DAT_1458d3308 = GameVM_ctor(&DAT_145abd8f0);
-}
-}   // namespace f4m_140d4e6c0
 
 // @f4 0x140d4e7d0
 // BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager,BSTSingletonSDMOpStaticBuffer<Explosion::Manager> > >::InitSDM   bstsingleton.h:101
@@ -11945,40 +10400,6 @@ void BSTSingletonSDMBase_InitSDM_44()
 }
 }   // namespace f4m_140d4e800
 
-// @f4 0x140d4e840
-// BSTSingletonSDMBase<BSTSDMTraits<NonActorMagicCaster::Manager,BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e850 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a6ab60;
-extern SingletonSource DAT_145abd8d0;
-Singleton* NonActorMagicCaster_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_45()
-{
-    if (!DAT_145a6ab60)
-        DAT_145a6ab60 = NonActorMagicCaster_Manager_ctor(&DAT_145abd8d0);
-}
-}   // namespace f4m_140d4e850
-
-// @f4 0x140d4e870
-// BSTSingletonSDMBase<BSTSDMTraits<Projectile::Manager,BSTSingletonSDMOpStaticBuffer<Projectile::Manager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e880 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d32f0;
-extern SingletonSource DAT_145ab3170;
-Singleton* Projectile_Manager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_46()
-{
-    if (!DAT_1458d32f0)
-        DAT_1458d32f0 = Projectile_Manager_ctor(&DAT_145ab3170);
-}
-}   // namespace f4m_140d4e880
-
 // @f4 0x140d4e9c0
 // BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager,BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager> > >::InitSDM   bstsingleton.h:101
 namespace f4m_140d4e9d0 {
@@ -11995,23 +10416,6 @@ void BSTSingletonSDMBase_InitSDM_53()
         DAT_145a6bdb0 = MovementNavmeshBoundsManager_ctor(&DAT_145aa5220);
 }
 }   // namespace f4m_140d4e9d0
-
-// @f4 0x140d4ec70
-// BSTSingletonSDMBase<BSTSDMTraits<VATS,BSTSingletonSDMOpStaticBuffer<VATS> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4ec80 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458e2a30;
-extern SingletonSource DAT_145ab3b10;
-Singleton* VATS_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_66()
-{
-    if (!DAT_1458e2a30)
-        DAT_1458e2a30 = VATS_ctor(&DAT_145ab3b10);
-}
-}   // namespace f4m_140d4ec80
 
 // @f4 0x140d4ecb0
 // BSAwardsSystemUtility::Initialize   bsawardssystemutility.h:30
@@ -12051,41 +10455,6 @@ bool InitGameDataThread_IsActive()
 }
 }   // namespace f4m_140d4ed10
 
-// @f4 0x140d4ee40
-// BSTSingletonSDM<AnimationObjects,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4ee50 {
-extern void* DAT_1459d75c0;
-void AnimationObjects_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_3()
-{
-    if (DAT_1459d75c0 != 0)
-    {
-        AnimationObjects_dtor(DAT_1459d75c0);
-        DAT_1459d75c0 = 0;
-    }
-}
-}   // namespace f4m_140d4ee50
-
-// @f4 0x140d4f430
-// BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f440 {
-struct Virtual1
-{
-	virtual void* Dtor(unsigned int auiFlags);
-};
-extern char* DAT_145a5fc90;
-
-void BSTSingletonSDM_KillSDM_25()
-{
-	if (DAT_145a5fc90)
-	{
-		reinterpret_cast<Virtual1*>(DAT_145a5fc90 + 0x10)->Dtor(0);
-		DAT_145a5fc90 = 0;
-	}
-}
-}   // namespace f4m_140d4f440
-
 // @f4 0x140d4f490
 // BSTSingletonSDM<GameUIModel,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140d4f4a0 {
@@ -12112,33 +10481,6 @@ void GameUIModelSDM::KillSDM()
     }
 }
 }   // namespace f4m_140d4f4a0
-
-// @f4 0x140d4f4c0
-// BSTSingletonSDM<GameVM,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f4d0 {
-// GameVM: the singleton object (destroyed through its virtual destructor).
-class GameVM {
-public:
-    virtual ~GameVM();
-};
-
-extern GameVM* g_1458d3308;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<GameVM,BSTSingletonSDMOpStaticBuffer>
-struct GameVMSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void GameVMSDM::KillSDM()
-{
-    if (g_1458d3308) {
-        g_1458d3308->~GameVM();
-        g_1458d3308 = nullptr;
-    }
-}
-}   // namespace f4m_140d4f4d0
 
 // @f4 0x140d4f5b0
 // BSTSingletonSDM<`anonymous namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -12222,68 +10564,6 @@ void BSTSingletonSDM_KillSDM_29()
 }
 }   // namespace f4m_140d4f620
 
-// @f4 0x140d4f660
-// BSTSingletonSDM<NonActorMagicCaster::Manager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f670 {
-// BSTSingletonSDM_KillSDM_30: tears down the object that DAT_145a6ab60 points to, when there is one: destroys it in place (its
-// array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
-// destructors (0x141b10fc0, 0x141b11250 in BSTArray.h's list) are called as placeholders; the object is a private
-// stand-in in own words.
-
-void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
-
-struct HeapArray
-{
-    ~HeapArray()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ItemRegistry
-{
-    uint8_t unknown000[0x8];
-    HeapArray items;
-};
-
-extern ItemRegistry* DAT_145a6ab60;
-
-void BSTSingletonSDM_KillSDM_30()
-{
-    if (DAT_145a6ab60)
-    {
-        DAT_145a6ab60->~ItemRegistry();
-        DAT_145a6ab60 = 0;
-    }
-}
-}   // namespace f4m_140d4f670
-
-// @f4 0x140d4f6b0
-// BSTSingletonSDM<Projectile::Manager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f6c0 {
-extern void* DAT_1458d32f0;
-void Projectile_Manager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_31()
-{
-    if (DAT_1458d32f0 != 0)
-    {
-        Projectile_Manager_dtor(DAT_1458d32f0);
-        DAT_1458d32f0 = 0;
-    }
-}
-}   // namespace f4m_140d4f6c0
-
 // @f4 0x140d4f800
 // BSTSingletonSDM<MovementNavmeshBoundsManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140d4f810 {
@@ -12299,68 +10579,6 @@ void BSTSingletonSDM_KillSDM_36()
     }
 }
 }   // namespace f4m_140d4f810
-
-// @f4 0x140d4fae0
-// BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4faf0 {
-// VATS: the singleton object (destroyed through its virtual destructor).
-class VATS {
-public:
-    virtual ~VATS();
-};
-
-extern VATS* g_1458e2a30;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>
-struct VATSSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void VATSSDM::KillSDM()
-{
-    if (g_1458e2a30) {
-        g_1458e2a30->~VATS();
-        g_1458e2a30 = nullptr;
-    }
-}
-}   // namespace f4m_140d4faf0
-
-// @f4 0x140d4fba0
-// BSTSingletonSDMBase<BSTSDMTraits<AnimationObjects,BSTSingletonSDMOpStaticBuffer<AnimationObjects> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d4fbb0 {
-extern void* DAT_1459d75c0;
-void AnimationObjects_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_3()
-{
-    if (DAT_1459d75c0 != 0)
-    {
-        AnimationObjects_dtor(DAT_1459d75c0);
-        DAT_1459d75c0 = 0;
-    }
-}
-}   // namespace f4m_140d4fbb0
-
-// @f4 0x140d50190
-// BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d501a0 {
-struct Virtual1
-{
-	virtual void* Dtor(unsigned int auiFlags);
-};
-extern char* DAT_145a5fc90;
-
-void BSTSingletonSDMBase_KillSDM_25()
-{
-	if (DAT_145a5fc90)
-	{
-		reinterpret_cast<Virtual1*>(DAT_145a5fc90 + 0x10)->Dtor(0);
-		DAT_145a5fc90 = 0;
-	}
-}
-}   // namespace f4m_140d501a0
 
 // @f4 0x140d501f0
 // BSTSingletonSDMBase<BSTSDMTraits<GameUIModel,BSTSingletonSDMOpStaticBuffer<GameUIModel> > >::KillSDM   bstsingleton.h:128
@@ -12388,33 +10606,6 @@ void GameUIModelSDMBase::KillSDM()
     }
 }
 }   // namespace f4m_140d50200
-
-// @f4 0x140d50220
-// BSTSingletonSDMBase<BSTSDMTraits<GameVM,BSTSingletonSDMOpStaticBuffer<GameVM> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50230 {
-// GameVM: the singleton object (destroyed through its virtual destructor).
-class GameVM {
-public:
-    virtual ~GameVM();
-};
-
-extern GameVM* g_1458d3308;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<GameVM,BSTSingletonSDMOpStaticBuffer<GameVM>>>
-struct GameVMSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void GameVMSDMBase::KillSDM()
-{
-    if (g_1458d3308) {
-        g_1458d3308->~GameVM();
-        g_1458d3308 = nullptr;
-    }
-}
-}   // namespace f4m_140d50230
 
 // @f4 0x140d50310
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::MainCullingCamera> > >::KillSDM   bstsingleton.h:128
@@ -12505,68 +10696,6 @@ void BSTSingletonSDMBase_KillSDM_29()
 }
 }   // namespace f4m_140d50380
 
-// @f4 0x140d503c0
-// BSTSingletonSDMBase<BSTSDMTraits<NonActorMagicCaster::Manager,BSTSingletonSDMOpStaticBuffer<NonActorMagicCaster::Manager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d503d0 {
-// BSTSingletonSDMBase_KillSDM_30: tears down the object that DAT_145a6ab60 points to, when there is one: destroys it in place (its
-// array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
-// destructors (0x141b10fc0, 0x141b11250 in BSTArray.h's list) are called as placeholders; the object is a private
-// stand-in in own words.
-
-void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
-
-struct HeapArray
-{
-    ~HeapArray()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ItemRegistry
-{
-    uint8_t unknown000[0x8];
-    HeapArray items;
-};
-
-extern ItemRegistry* DAT_145a6ab60;
-
-void BSTSingletonSDMBase_KillSDM_30()
-{
-    if (DAT_145a6ab60)
-    {
-        DAT_145a6ab60->~ItemRegistry();
-        DAT_145a6ab60 = 0;
-    }
-}
-}   // namespace f4m_140d503d0
-
-// @f4 0x140d50410
-// BSTSingletonSDMBase<BSTSDMTraits<Projectile::Manager,BSTSingletonSDMOpStaticBuffer<Projectile::Manager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50420 {
-extern void* DAT_1458d32f0;
-void Projectile_Manager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_31()
-{
-    if (DAT_1458d32f0 != 0)
-    {
-        Projectile_Manager_dtor(DAT_1458d32f0);
-        DAT_1458d32f0 = 0;
-    }
-}
-}   // namespace f4m_140d50420
-
 // @f4 0x140d50560
 // BSTSingletonSDMBase<BSTSDMTraits<MovementNavmeshBoundsManager,BSTSingletonSDMOpStaticBuffer<MovementNavmeshBoundsManager> > >::KillSDM   bstsingleton.h:128
 namespace f4m_140d50570 {
@@ -12582,51 +10711,6 @@ void BSTSingletonSDMBase_KillSDM_36()
     }
 }
 }   // namespace f4m_140d50570
-
-// @f4 0x140d50840
-// BSTSingletonSDMBase<BSTSDMTraits<VATS,BSTSingletonSDMOpStaticBuffer<VATS> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50850 {
-// VATS: the singleton object (destroyed through its virtual destructor).
-class VATS {
-public:
-    virtual ~VATS();
-};
-
-extern VATS* g_1458e2a30;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<VATS,BSTSingletonSDMOpStaticBuffer<VATS>>>
-struct VATSSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void VATSSDMBase::KillSDM()
-{
-    if (g_1458e2a30) {
-        g_1458e2a30->~VATS();
-        g_1458e2a30 = nullptr;
-    }
-}
-}   // namespace f4m_140d50850
-
-// @f4 0x140d50910
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Ac   bstscattertable.h:148
-namespace f4m_140d50920 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor()
-{
-}
-}   // namespace f4m_140d50920
-
-// @f4 0x140d50920
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeLeaderInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:148
-namespace f4m_140d50930 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_2()
-{
-}
-}   // namespace f4m_140d50930
 
 // @f4 0x140d516c0
 // CharacterCollisionMessagePlayerAdapter::ProcessEvent   main.cpp:1946
@@ -13360,218 +11444,6 @@ uint32_t* BSTSingletonImplicit_QInstance()
 }
 }   // namespace f4m_140d52290
 
-// @f4 0x140d52da0
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_140d52db0 {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace f4m_140d52db0
-
-// @f4 0x140d52e20
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_140d52e30 {
-struct Node
-{
-    uint8_t unknown000[0x80];
-    Node* parent;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x08];
-    Node* head;
-    Node** headLink;
-    Node* tail;
-    Node* unknown020;
-    Node* unknown028;
-    Node* unknown030;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_2(Object* object, bool removeNow)
-{
-    Node** headLink = &object->head;
-    Node* head = *headLink;
-    Node* parent = head->parent;
-    if (head == object->tail)
-    {
-        object->headLink = headLink;
-        object->unknown028 = NULL;
-        object->unknown030 = NULL;
-        object->tail = NULL;
-    }
-    else
-    {
-        object->unknown030 = parent;
-    }
-    if (removeNow)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, head);
-        *headLink = parent;
-    }
-    else
-    {
-        Node* stored = object->unknown020;
-        head->parent = stored;
-        Node* previousHead = *headLink;
-        *headLink = parent;
-        object->unknown020 = previousHead;
-    }
-}
-}   // namespace f4m_140d52e30
-
-// @f4 0x140d52ea0
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
-namespace f4m_140d52eb0 {
-struct PoolBlock_140d52eb0
-{
-    void* items[32];
-    PoolBlock_140d52eb0* next;
-};
-
-struct BlockPool_140d52eb0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock_140d52eb0** tailLink;
-    PoolBlock_140d52eb0* current;
-    PoolBlock_140d52eb0* freeList;
-    void** cursor;
-    PoolBlock_140d52eb0* first;
-    uint32_t count;
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool_140d52eb0* pool, size_t size);
-
-void** BSTObjectArena_Reserve(BlockPool_140d52eb0* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock_140d52eb0* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock_140d52eb0*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock_140d52eb0));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace f4m_140d52eb0
-
-// @f4 0x140d52f30
-// BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
-namespace f4m_140d52f40 {
-// One 32-entry block of a ChunkedQueue140d52f40.
-struct ChunkedQueueBlock140d52f40 {
-    uint32_t items[32];
-    ChunkedQueueBlock140d52f40* next;
-};
-
-// The block allocator at the start of the queue.
-struct ChunkedQueueAllocator140d52f40 {
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    char unknown00[0x10];
-};
-
-// A queue of 4-byte entries stored in linked fixed-size blocks, with a free list of recycled blocks.
-struct ChunkedQueue140d52f40 {
-    ChunkedQueueAllocator140d52f40 allocator;
-    ChunkedQueueBlock140d52f40** tailLink;
-    ChunkedQueueBlock140d52f40* writeBlock;
-    ChunkedQueueBlock140d52f40* freeBlocks;
-    uint32_t* writePos;
-    ChunkedQueueBlock140d52f40* headBlock;
-    uint32_t count;
-
-    uint32_t* AddEntry_140d52f40();
-};
-
-// src: reasoned name (reserves the next entry, starting a new block when the current one is full)
-uint32_t* ChunkedQueue140d52f40::AddEntry_140d52f40()
-{
-    if (!writeBlock || writePos == writeBlock->items + 32) {
-        ChunkedQueueBlock140d52f40* block;
-        if (freeBlocks) {
-            block = freeBlocks;
-            freeBlocks = block->next;
-        } else {
-            block = static_cast<ChunkedQueueBlock140d52f40*>(allocator.BSTObjectArenaScrapAlloc_Allocate(sizeof(ChunkedQueueBlock140d52f40)));
-        }
-        if (block) {
-            block->next = 0;
-            *tailLink = block;
-            tailLink = &block->next;
-        }
-        writeBlock = block;
-        writePos = block->items;
-        if (!headBlock)
-            headBlock = block;
-    }
-    ++count;
-    return writePos++;
-}
-}   // namespace f4m_140d52f40
-
 // @f4 0x140d53340
 // `anonymous namespace'::InitGameDataThread::Start   main.cpp:1314
 namespace f4m_140d53350 {
@@ -13995,68 +11867,6 @@ bool InitGameDataThread_WaitFinished()
 }
 }   // namespace f4m_140d53d10
 
-// @f4 0x140d53ea0
-// BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
-namespace f4m_140d53eb0 {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->field_28;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin(Container* container, Cursor* result)
-{
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace f4m_140d53eb0
-
-// @f4 0x142a9f240
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a9f250 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a9f250
-
 // @f4 0x142a9f250
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstscattertable.h:163
 namespace f4m_142a9f260 {
@@ -14073,19 +11883,6 @@ void InitIdentityMatrix_142a9f260()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a9f260
-
-// @f4 0x142a9f300
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142a9f310 {
-void destroy_MaxKeyValue_7();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_7()
-{
-    atexit_f(destroy_MaxKeyValue_7);
-}
-}   // namespace f4m_142a9f310
 
 // @f4 0x142a9f310
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSResourc   bsresourcestreamer.h:162
@@ -14191,36 +11988,6 @@ void init_MaxKeyValue_15()
 }
 }   // namespace f4m_142a9f390
 
-// @f4 0x142a9f390
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a9f3a0 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ProcedureTypeName();
-
-void init_ProcedureTypeName()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_142a9f3a0
-
-// @f4 0x142a9f3b0
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a9f3c0 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_2[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ProcedureTypeName_2();
-
-void init_ProcedureTypeName_2()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_2);
-    atexit_f(destroy_ProcedureTypeName_2);
-}
-}   // namespace f4m_142a9f3c0
-
 // @f4 0x142a9f3d0
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
 namespace f4m_142a9f3e0 {
@@ -14235,36 +12002,6 @@ void init_ProcedureTypeName_3()
     atexit_f(destroy_ProcedureTypeName_3);
 }
 }   // namespace f4m_142a9f3e0
-
-// @f4 0x142a9f3f0
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a9f400 {
-extern unsigned char BGSTypedItem_TypeName[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TypeName();
-
-void init_TypeName()
-{
-    BSFixedString_ctor(BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_142a9f400
-
-// @f4 0x142a9f410
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a9f420 {
-extern unsigned char BGSTypedItem_TypeName_2[];
-void BSFixedString_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TypeName_2();
-
-void init_TypeName_2()
-{
-    BSFixedString_ctor(BGSTypedItem_TypeName_2);
-    atexit_f(destroy_TypeName_2);
-}
-}   // namespace f4m_142a9f420
 
 // @f4 0x142a9f430
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
@@ -14556,18 +12293,6 @@ void init_ComplexWatchRefsA()
 }
 }   // namespace f4m_142a9f600
 
-// @f4 0x142a9f690
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a9f6a0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a9f6a0
-
 // @f4 0x142a9f710
 // `dynamic initializer for 'NiParticleSDMObject''   niparticle.h:25
 namespace f4m_142a9f720 {
@@ -14671,18 +12396,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142aa0c30
 
-// @f4 0x142aa1340
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aa1350 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa1350
-
 // @f4 0x142aa1360
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142aa1370 {
@@ -14694,30 +12407,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142aa1370
-
-// @f4 0x142aa1540
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aa1550 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa1550
-
-// @f4 0x142aa1560
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aa1570 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa1570
 
 // @f4 0x142aa1ce0
 // MainSinks::`dynamic initializer for 'movementAvoidBoxManagerEventAdapter''   main.cpp:7069
@@ -14759,94 +12448,6 @@ int RegisterExitDestructor_PathManagerPositionPlayerAdapter()
     return atexit_f(MainSinks_destroy_pathManagerPositionPlayerEventAdapter);
 }
 }   // namespace f4m_142aa2010
-
-// @f4 0x142aa20d0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142aa20e0 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_2(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142aa20e0
-
-// @f4 0x142aa24c0
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142aa24d0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_2(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142aa24d0
-
-// @f4 0x142aa2a30
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142aa2a40 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_2(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142aa2a40
-
-// @f4 0x142aa2c40
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142aa2c50 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_2(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142aa2c50
-
-// @f4 0x142aa3090
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142aa30a0 {
-struct FixedString
-{
-    const void* entry;
-};
-
-extern FixedString sUngroupedPropertyGroupNameC_f;
-
-void BSFixedString_ctor_2(FixedString* string, const char* text);
-int atexit_f(void (*cleanup)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-int BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_2(&sUngroupedPropertyGroupNameC_f, "");
-    return atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142aa30a0
 
 // @f4 0x142aa30c0
 // MainSinks::`dynamic initializer for 'sleepWaitMovementAdapter''   main.cpp:7072
@@ -14906,16 +12507,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145aa43c8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142aa3360
-
-// @f4 0x142bd9730
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
-namespace f4m_142bd9740 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bd9740
 
 // @f4 0x142bd9740
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
@@ -15027,28 +12618,6 @@ void destroy_MaxKeyValue_15()
 }
 }   // namespace f4m_142bd97f0
 
-// @f4 0x142bd97f0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142bd9800 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142bd9800
-
-// @f4 0x142bd9800
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''
-namespace f4m_142bd9810 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
-}   // namespace f4m_142bd9810
-
 // @f4 0x142bd9810
 // `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''
 namespace f4m_142bd9820 {
@@ -15059,28 +12628,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_ProcedureTypeName_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_3); }
 }   // namespace f4m_142bd9820
-
-// @f4 0x142bd9820
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bd9830 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace f4m_142bd9830
-
-// @f4 0x142bd9830
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bd9840 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace f4m_142bd9840
 
 // @f4 0x142bd9840
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName''
@@ -15517,61 +13064,6 @@ void MainSinks_destroy_pathManagerPositionPlayerEventAdapter_2()
     MainSinks_pathManagerPositionPlayerEventAdapter.PathManagerPositionPlayerAdapter::~PathManagerPositionPlayerAdapter();
 }
 }   // namespace f4m_142bdb440
-
-// @f4 0x142bdb500
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bdb510 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bdb510
-
-// @f4 0x142bdb790
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bdb7a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bdb7a0
-
-// @f4 0x142bdbb20
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bdbb30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bdbb30
-
-// @f4 0x142bdbc70
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bdbc80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bdbc80
-
-// @f4 0x142bdbf40
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bdbf50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC_2() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bdbf50
 
 // @f4 0x142bdbf50
 // MainSinks::`dynamic atexit destructor for 'sleepWaitMovementAdapter''

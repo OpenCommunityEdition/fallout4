@@ -9,48 +9,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140f5bb40
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f5bb50 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f5bb50
-
-// @f4 0x140f5bb90
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f5bba0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f5bba0
-
 // @f4 0x140f5bbe0
 // Trespass::RegisterSink   trespasspackage.cpp:36
 namespace f4m_140f5bbf0 {
@@ -361,34 +319,6 @@ void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageL
 }
 }   // namespace f4m_140f5bf70
 
-// @f4 0x140f5c040
-// <lambda_54218c50b721fc5ae8c31f7af146c7b5>::operator()   aiprocess.h:1380
-namespace f4m_140f5c050 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_54218c50_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140f5c050
-
-// @f4 0x140f5c070
-// <lambda_a233c70fbc611dfcd571bf08d68974c4>::operator()   aiprocess.h:1395
-namespace f4m_140f5c080 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a233c70f_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140f5c080
-
 // @f4 0x140f5c090
 // Trespass::`anonymous namespace'::QEventSource   trespasspackage.cpp:29
 namespace f4m_140f5c0a0 {
@@ -544,85 +474,6 @@ bool lambda_7e657b3c(ManagedObject* const& object)
 }
 }   // namespace f4m_140f5c340
 
-// @f4 0x140f5c3b0
-// <lambda_d5a5ca68951c3d5700e012c99a0e5e72>::operator()   aiprocess.h:1441
-namespace f4m_140f5c3c0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_d5a5ca68_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140f5c3c0
-
-// @f4 0x140f5c3f0
-// <lambda_610e710a89c3ec63eee3127d20a30150>::operator()   aiprocess.h:1453
-namespace f4m_140f5c400 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_610e710a_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140f5c400
-
-// @f4 0x140f5c430
-// <lambda_81c0d4cd8c6dbf7f8ff1cb0a67730bdc>::operator()   aiprocess.h:1441
-namespace f4m_140f5c440 {
-struct Form_140f5c440
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140f5c440
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140f5c440** form);
-
-struct Functor_140f5c440
-{
-    const uint8_t* formType;
-    Collector_140f5c440** collector;
-
-    uint32_t operator()(Form_140f5c440** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_81c0d4cd_op_call(Functor_140f5c440* self, Form_140f5c440** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140f5c440
-
 // @f4 0x140f5c710
 // BSTEventSource<Trespass::Event>::~BSTEventSource<Trespass::Event>
 namespace f4m_140f5c720 {
@@ -753,30 +604,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142ab24e0
-
-// @f4 0x142ab24e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ab24f0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ab24f0
-
-// @f4 0x142ab24f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab2500 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ab2500
 
 // @f4 0x142ab2500
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -935,26 +762,6 @@ void DestroyNiPtrArray_142be6a90() {
     }
 }
 }   // namespace f4m_142be6a90
-
-// @f4 0x142be6ae0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be6af0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be6af0
-
-// @f4 0x142be6af0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be6b00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be6b00
 
 // @f4 0x142be6b00
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

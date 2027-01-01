@@ -1175,76 +1175,6 @@ done:
 }
 }   // namespace f4m_14065ddc0
 
-// @f4 0x14065dde0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_14065ddf0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14065ddf0
-
-// @f4 0x14065ddf0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14065de00 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14065de00
-
-// @f4 0x14065de40
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14065de50 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14065de50
-
 // @f4 0x14065df80
 // `anonymous namespace'::AVDeriveRegenRate_CheckException   aiformulas.cpp:1588
 namespace f4m_14065df90 {
@@ -1343,27 +1273,6 @@ bool lambda_3f39df3e_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_14065e090
 
-// @f4 0x14065e100
-// <lambda_632508981b6a1d251e7e82cdd780b4f4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14065e110 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_63250898_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14065e110
-
 // @f4 0x14065e190
 // <lambda_87fd7ffc9b09f7b2476d10630e27e850>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14065e1a0 {
@@ -1391,98 +1300,6 @@ bool lambda_87fd7ffc(void* const& item)
     return true;
 }
 }   // namespace f4m_14065e1c0
-
-// @f4 0x14065e220
-// <lambda_7acc6c16a34c599e92cac8b2ab6d308b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14065e230 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_7acc6c16_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1438ccfd0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14065e230
-
-// @f4 0x14065e270
-// <lambda_7acc6c16a34c599e92cac8b2ab6d308b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14065e280 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7acc6c16(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14065e280
-
-// @f4 0x14065e5d0
-// ArrayQuickSortRecursive<FollowerDist,ArrayQuickSortFunctor<FollowerDist>,BSScrapArrayAllocator>   bstarrayalg.inl:75
-namespace f4m_14065e5e0 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(Sorter* sorter, void* data, uint32_t low, uint32_t high);
-
-// Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_t high)
-{
-    if (low < high) {
-        do {
-            uint32_t pivot = ArrayPartitionRecursive(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
-                break;
-            low = pivot + 1;
-        } while (low < high);
-    }
-}
-}   // namespace f4m_14065e5e0
 
 // @f4 0x14065e730
 // TESDataHandler::ForEachFormOfType<<lambda_cebdbe9067da53288dd4147a5f462769> >   tesdatahandler.h:413
@@ -1587,78 +1404,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType(ENUM_FORM_ID aeType, const
 }
 }   // namespace f4m_14065e740
 
-// @f4 0x14065e7f0
-// QuickSort<FollowerDist,ArrayQuickSortFunctor<FollowerDist>,BSScrapArrayAllocator>   bstarrayalg.inl:99
-namespace f4m_14065e800 {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_f(SortList* list, void* context, uint32_t low, uint32_t high);
-
-// Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_f(SortList* list, void* context)
-{
-    uint32_t count = list->count;
-    if (count > 1)
-    {
-        uint32_t last = count - 1;
-        if (last != 0)
-        {
-            uint32_t pivot = ArrayPartitionRecursive(list, context, 0, last);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_f(list, context, pivot + 1, last);
-        }
-    }
-}
-}   // namespace f4m_14065e800
-
-// @f4 0x14065e870
-// QuickSort<FollowerDist,BSScrapArrayAllocator>   bstarrayalg.inl:107
-namespace f4m_14065e880 {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
-
-// An array sorted in place; the element count sits at +0x18.  src: reasoned name
-struct SortedArray {
-    char unknown000[0x18];
-    uint32_t size;
-
-    void QuickSort_2();
-};
-
-uint32_t ArrayPartitionRecursive(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_f(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-
-// Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
-template <class Compare>
-inline void SortAll(SortedArray* array, Compare* compare)
-{
-    uint32_t count = array->size;
-    if (count > 1) {
-        uint32_t high = count - 1;
-        if (0 < high) {
-            uint32_t pivot = ArrayPartitionRecursive(array, compare, 0, high);
-            if (0 < pivot)
-                ArrayQuickSortRecursive_f(array, compare, 0, pivot - 1);
-            if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_f(array, compare, pivot + 1, high);
-        }
-    }
-}
-
-// Sorts the whole array.
-void SortedArray::QuickSort_2()
-{
-    SortAll(this, &Less());
-}
-}   // namespace f4m_14065e880
-
 // @f4 0x14065e9c0
 // BSScrapArray<FollowerDist>::~BSScrapArray<FollowerDist>
 namespace f4m_14065e9d0 {
@@ -1713,18 +1458,6 @@ void init_CommandModeTravelPackageDO_SC()
     atexit_f(destroy_CommandModeTravelPackageDO_SC);
 }
 }   // namespace f4m_1429dc130
-
-// @f4 0x1429dc1c0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_1429dc1d0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_1429dc1d0
 
 // @f4 0x1429dc1d0
 // `dynamic initializer for 'LeaveWorkstationPackageDO_SC''   aiformulas.cpp:736
@@ -1801,42 +1534,6 @@ void init_fFlyingActorDefaultTurningSpeed()
 }
 }   // namespace f4m_1429e41c0
 
-// @f4 0x1429e5ce0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429e5cf0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429e5cf0
-
-// @f4 0x1429e8690
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429e86a0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429e86a0
-
-// @f4 0x1429e86b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429e86c0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429e86c0
-
 // @f4 0x1429ec250
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
 namespace f4m_1429ec260 {
@@ -1868,36 +1565,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459dbb68 = fHk2BSScaleSC;
 }
 }   // namespace f4m_1429ec290
-
-// @f4 0x142b71a80
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b71a90 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b71a90() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b71a90
 
 // @f4 0x142b71b40
 // `dynamic atexit destructor for 'CommandModeActivatePackageDO_SC''

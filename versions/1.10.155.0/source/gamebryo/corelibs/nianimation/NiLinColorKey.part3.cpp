@@ -186,19 +186,6 @@ void NiLinColorKey::Interpolate(float fTime, NiAnimationKey const* pkKey0,
 }
 }   // namespace f4m_141c4e920
 
-// @f4 0x141c4e9e0
-// NiLinColorKeyautoloader::NiLinColorKeyautoloader   nilincolorkey.cpp:20
-namespace f4m_141c4e9f0 {
-extern int NiLinColorKeyautoloaderresult;
-int NiLinColorKey_RegisterLoader(void*);
-
-void* NiLinColorKeyautoloader_ctor(void* apArg1)
-{
-    NiLinColorKeyautoloaderresult = NiLinColorKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4e9f0
-
 // @f4 0x142af2050
 // `dynamic initializer for 'theNiLinColorKeyautoloader''   nilincolorkey.cpp:20
 namespace f4m_142af2060 {

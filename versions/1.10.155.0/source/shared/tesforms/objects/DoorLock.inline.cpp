@@ -4,12 +4,18 @@ class __declspec(dllexport) TESObjectCELL;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/objects/doorlock.local.h"
 #include "shared/tesforms/objects/teskey.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template void BGSInventoryList::ForEach<GatherKeysFunctor>(GatherKeysFunctor &) const;
+template void TESObjectREFR::ForEachInventoryItem<GatherKeysFunctor>(GatherKeysFunctor &, bool) const;
 template TESKey *&& std::move<TESKey *&>(TESKey *&);
 template BSScrapArray<TESKey *>::BSScrapArray(unsigned int);
 template BSTArray<TESKey *, BSScrapArrayAllocator>::BSTArray(unsigned int);

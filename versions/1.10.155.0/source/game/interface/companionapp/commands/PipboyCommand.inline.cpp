@@ -5,6 +5,9 @@ class __declspec(dllexport) PipboyCommand;
 class __declspec(dllexport) PipboyCommandResult;
 #endif
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/companionapp/commands/pipboycommand.h"
 #ifdef BETAVERSION
 #include "game/interface/companionapp/commands/pipboycommandresult.h"

@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkBipedOrientationController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkCharacterController;
+
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkbipedorientationcontroller.h"
+#include "bshavok/bhkcharactercontroller.h"
 
 template BSTSingletonSDM<bhkBipedOrientationController, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>::BSTSingletonSDMBase();

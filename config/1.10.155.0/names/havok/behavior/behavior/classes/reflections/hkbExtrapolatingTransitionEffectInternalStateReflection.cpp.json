@@ -1,9 +1,4 @@
 {
-"2": {
-"??0hkbExtrapolatingTransitionEffectInternalState@f4m_141de3950@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbExtrapolatingTransitionEffectInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkbGeneratorSyncInfo@f4m_141de3950@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbGeneratorSyncInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hkbExtrapolatingTransitionEffectInternalState@f4m_141de3950@@6B@": "??_7hkbExtrapolatingTransitionEffectInternalState@@6B@"
-},
 "3": {
 "?DAT_142c4a7c0@f4m_141de3980@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e51770@f4m_141de38e0@@3PAEA": "??_7hkbExtrapolatingTransitionEffectInternalState@@6B@",
@@ -28,15 +23,6 @@
 "?hkbGeneratorSyncInfo_ctor@f4m_141de38e0@@YA_K_K@Z": "??0hkbGeneratorSyncInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbExtrapolatingTransitionEffectInternalStateClass@f4m_142afc310@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectInternalStateClass''",
 "?init_hkbExtrapolatingTransitionEffectInternalStateTypeInfo@f4m_142afc380@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectInternalStateTypeInfo''",
-"?target_141de3ae0@f4m_141de3ae0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbExtrapolatingTransitionEffectInternalState@@UEAAPEAXI@Z",
-"DAT_142e51770": "??_7hkbExtrapolatingTransitionEffectInternalState@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkbExtrapolatingTransitionEffectInternalState_dtor": "??1hkbExtrapolatingTransitionEffectInternalState@@UEAA@XZ",
-"hkbGeneratorSyncInfo_ctor": "??0hkbGeneratorSyncInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
-},
-"4": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141de3a90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbExtrapolatingTransitionEffectInternalState_op_delete@f4m_141de3a90@@YAXPEAUGameObject@1@_K@Z": "??3hkbExtrapolatingTransitionEffectInternalState@@SAXPEAX_K@Z",
 "DAT_142e51770": "??_7hkbExtrapolatingTransitionEffectInternalState@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbExtrapolatingTransitionEffectInternalState_dtor": "??1hkbExtrapolatingTransitionEffectInternalState@@UEAA@XZ",

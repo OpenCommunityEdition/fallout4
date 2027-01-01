@@ -2,18 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c49280
-// BSRotAccumTransfInterpolator::LoadBinary   bsrotaccumtransfinterpolator.cpp:61
-namespace f4m_141c49290 {
-void NiTransformInterpolator_LoadBinary();
-
-void BSRotAccumTransfInterpolator_LoadBinary(void)
-{
-    NiTransformInterpolator_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c49290
-
 // @f4 0x141c49290
 // BSRotAccumTransfInterpolator::LinkObject   bsrotaccumtransfinterpolator.cpp:70
 namespace f4m_141c492a0 {
@@ -38,54 +26,6 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
     return result;
 }
 }   // namespace f4m_141c492a0
-
-// @f4 0x141c492e0
-// BSRotAccumTransfInterpolator::RegisterStreamables   bsrotaccumtransfinterpolator.cpp:88
-namespace f4m_141c492f0 {
-void NiTransformInterpolator_RegisterStreamables();
-
-void BSRotAccumTransfInterpolator_RegisterStreamables(void)
-{
-    NiTransformInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c492f0
-
-// @f4 0x141c492f0
-// BSRotAccumTransfInterpolator::SaveBinary   bsrotaccumtransfinterpolator.cpp:99
-namespace f4m_141c49300 {
-class NiStream;
-
-class NiTransformInterpolator
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual void SaveBinary(NiStream& arStream) override;
-};
-
-// src: PC_PDB_2019 0x141c49300
-void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
-{
-    NiTransformInterpolator::SaveBinary(arStream);
-}
-}   // namespace f4m_141c49300
-
-// @f4 0x141c49300
-// BSRotAccumTransfInterpolator::IsEqual   bsrotaccumtransfinterpolator.cpp:109
-namespace f4m_141c49310 {
-void NiTransformInterpolator_IsEqual();
-
-void BSRotAccumTransfInterpolator_IsEqual(void)
-{
-    NiTransformInterpolator_IsEqual();
-    return;
-}
-}   // namespace f4m_141c49310
 
 // @f4 0x141c49310
 // BSRotAccumTransfInterpolator::CreateObject   bsrotaccumtransfinterpolator.cpp:54
@@ -398,19 +338,6 @@ void BSRotAccumTransfInterpolator_dtor(Object* apThis)
 	NiKeyBasedInterpolator_dtor(apThis);
 }
 }   // namespace f4m_141c49600
-
-// @f4 0x141c499a0
-// CreateNS_BSRotAccumTransfInterpolator::Create   bsrotaccumtransfinterpolator.cpp:54
-namespace f4m_141c499b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSRotAccumTransfInterpolator_CreateObject();
-
-void CreateNS_BSRotAccumTransfInterpolator_Create(void)
-{
-    BSRotAccumTransfInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c499b0
 
 // @f4 0x141c499b0
 // BSRotAccumTransfInterpolator::`scalar deleting destructor'

@@ -6,48 +6,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1412b0a90
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412b0aa0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412b0aa0
-
-// @f4 0x1412b0ae0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412b0af0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412b0af0
-
 // @f4 0x1412b0b30
 // HoursPassed::RegisterSink   sleepwaitmenu.cpp:57
 namespace f4m_1412b0b40 {
@@ -268,34 +226,6 @@ void SleepWaitMenu_UpdateCurrentTime(Object* apArg1)
 }
 }   // namespace f4m_1412b1660
 
-// @f4 0x1412b18c0
-// <lambda_ce429ba9a1b59870316bdb494d632cbd>::operator()   aiprocess.h:1380
-namespace f4m_1412b18d0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_ce429ba9_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_1412b18d0
-
-// @f4 0x1412b18f0
-// <lambda_8575f60ff97645549b21f4b9cd93669e>::operator()   aiprocess.h:1395
-namespace f4m_1412b1900 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_8575f60f_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1412b1900
-
 // @f4 0x1412b1910
 // HoursPassed::`anonymous namespace'::QEventSource   sleepwaitmenu.cpp:50
 namespace f4m_1412b1920 {
@@ -475,94 +405,6 @@ bool lambda_9bbf6825(void* entry)
 }
 }   // namespace f4m_1412b1c00
 
-// @f4 0x1412b1c60
-// <lambda_5e040b706f1f5206556679e2a65b3303>::operator()   aiprocess.h:1441
-namespace f4m_1412b1c70 {
-struct EntryFilter1412b1c70 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_5e040b70_op_call(const EntryFilter1412b1c70* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_1412b1c70
-
-// @f4 0x1412b1ca0
-// <lambda_5dc8ed8761222225c1d82e55fdd552cb>::operator()   aiprocess.h:1453
-namespace f4m_1412b1cb0 {
-// One weapon equipped on an actor.  src: PDB 1.10.155
-struct EquippedWeapon;
-
-// The game's fixed-allocation array.  src: PDB 1.10.155
-template <class T> struct BSScrapArray;
-
-// BSTArray<EquippedWeapon, BSScrapArrayAllocator>::Add  // src: PDB 1.10.155
-void BSTArray_Add_2(BSScrapArray<EquippedWeapon>* arArray, const EquippedWeapon* arEquippedWeapon);
-
-// The functor the weapon walk fills; it owns the array the lambda appends to.  src: reasoned
-struct EquippedWeaponCollector
-{
-    BSScrapArray<EquippedWeapon>* arEquippedWeaponArray;   // src: PDB 1.10.155
-};
-
-// The lambda's closure: it captures the collector functor by pointer.  src: reasoned
-struct EquippedWeaponCollectorLambda
-{
-    const EquippedWeaponCollector* arFunctor;   // src: PDB 1.10.155
-};
-
-// <lambda_5dc8ed8761222225c1d82e55fdd552cb>::operator(): appends the weapon to the collector's array.  src: PDB 1.10.155
-__int64 lambda_5dc8ed87_op_call(const EquippedWeaponCollectorLambda* self, const EquippedWeapon* arEquippedWeapon)
-{
-    BSTArray_Add_2(self->arFunctor->arEquippedWeaponArray, arEquippedWeapon);
-    return 1;
-}
-}   // namespace f4m_1412b1cb0
-
-// @f4 0x1412b1ce0
-// <lambda_351f9c8fff10c964a5da50469fe52d11>::operator()   aiprocess.h:1441
-namespace f4m_1412b1cf0 {
-struct Form_1412b1cf0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_1412b1cf0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_1412b1cf0** form);
-
-struct Functor_1412b1cf0
-{
-    const uint8_t* formType;
-    Collector_1412b1cf0** collector;
-
-    uint32_t operator()(Form_1412b1cf0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_351f9c8f_op_call(Functor_1412b1cf0* self, Form_1412b1cf0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_1412b1cf0
-
 // @f4 0x1412b1fd0
 // TMenuFactory<SleepWaitMenu,&g_pSleepWaitMenuNameA>::TMenuFactory<SleepWaitMenu,&g_pSleepWaitMenuNameA>   tmenufactory.h:39
 namespace f4m_1412b1fe0 {
@@ -730,30 +572,6 @@ void InitIdentityMatrix_142acecb0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142acecb0
-
-// @f4 0x142acecf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aced00 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aced00
-
-// @f4 0x142aced00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aced10 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aced10
 
 // @f4 0x142aced10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -934,26 +752,6 @@ void DestroyNiPtrArray_142bf5370() {
     }
 }
 }   // namespace f4m_142bf5370
-
-// @f4 0x142bf53c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bf53d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bf53d0
-
-// @f4 0x142bf53d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bf53e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bf53e0
 
 // @f4 0x142bf53e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

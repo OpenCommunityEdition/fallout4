@@ -8,9 +8,19 @@ class __declspec(dllexport) hkStreamWriter;
 class __declspec(dllexport) hkStreamReader;
 struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) BGSCollisionLayer;
+class __declspec(dllexport) bhkCharacterController;
+class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) HavokError;
 
+#include "bsanimation/animationfilemanagersingleton.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkcharactercontroller.h"
+#include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkmultithreadedsystem.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -35,6 +45,7 @@ class __declspec(dllexport) HavokError;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "game/ai/bgsplayerevents.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
 
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
@@ -71,6 +82,11 @@ template void BSTSingletonSDM<RagdollFurnitureModifier, ::BSTSingletonSDMOpStati
 template void BSTSingletonSDMBase<BSTSDMTraits<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>>>::KillSDM();
 template int hkPointerMapCast<int, unsigned __int64>::LoadCast(unsigned __int64);
 template void * BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>::QBuffer();
+template bool BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInitialized();
+template bhkMultithreadedSystem & BSTSingletonSDM<bhkMultithreadedSystem, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template bhkMultithreadedSystem & BSTSingletonSDMBase<BSTSDMTraits<bhkMultithreadedSystem, BSTSingletonSDMOpStaticBuffer<bhkMultithreadedSystem>>>::QInstance();
+template AnimationFileManagerSingleton *& BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInstancePtr();
+template bhkMultithreadedSystem *& BSTSingletonSDMBase<BSTSDMTraits<bhkMultithreadedSystem, BSTSingletonSDMOpStaticBuffer<bhkMultithreadedSystem>>>::QInstancePtr();
 template unsigned __int64 hkPointerMapCast<int, unsigned __int64>::StoreCast(int);
 template void hkArrayBase<HavokError::hkFileLine>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<HavokError::hkFileLine>::_pushBack(hkMemoryAllocator &, HavokError::hkFileLine const &);
@@ -95,6 +111,8 @@ template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFuncto
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
 template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
 template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template unsigned int hkVector4f::allExactlyEqual<3>(hkVector4f const &) const;
+template void hkArrayUtil::constructWithCopy<hkVector4f>(hkVector4f *, int, hkVector4f const &, hkTrait::TraitBool<1>);
 template BSTEventSink<PositionPlayerEvent> *const & BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>::operator()(BSTEventSink<PositionPlayerEvent> *const &, BSTEventSink<PositionPlayerEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent> *const &);
@@ -103,5 +121,7 @@ template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocato
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<PositionPlayerEvent>::RegisterSink(BSTEventSink<PositionPlayerEvent> *);
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void hkArrayBase<hkVector4f>::_pushBack(hkMemoryAllocator &, hkVector4f const &);
 template hkError & hkSingleton<hkError>::getInstance();
+template void hkArray<hkVector4f, hkContainerHeapAllocator>::pushBack(hkVector4f const &);
 #endif

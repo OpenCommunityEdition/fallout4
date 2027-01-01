@@ -10,60 +10,6 @@
 #include <atomic>
 #include <stdint.h>
 
-// @f4 0x1407f88d0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407f88e0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407f88e0
-
-// @f4 0x1407f8920
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407f8930 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1407f8930 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1407f8930 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1407f8930* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1407f8930* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1407f8930** item)
-{
-    EntryManager1407f8930* manager = DAT_1458cd0a0;
-    Entry1407f8930* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1407f8930
-
 // @f4 0x1407f8970
 // BGSStoryTeller::BGSStoryTeller   bgsstoryteller.cpp:76
 namespace f4m_1407f8980 {
@@ -1291,27 +1237,6 @@ void LoadQuestArrayHelper_f(BGSLoadGameBuffer* apLoadGameBuffer, Unknown1407fb67
 }
 }   // namespace f4m_1407fb670
 
-// @f4 0x1407fb7e0
-// <lambda_dd829772ac3c31c57a9807765fca5915>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407fb7f0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_dd829772_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1438ccfd0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407fb7f0
-
 // @f4 0x1407fb860
 // <lambda_e99c2b6355c8d5ecfb016cb644697b50>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1407fb870 {
@@ -1332,67 +1257,6 @@ bool lambda_e99c2b63_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_1407fb870
-
-// @f4 0x1407fb8f0
-// <lambda_5c0267dd82e29bed248ed2f02b66ce37>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407fb900 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1407fb900 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1407fb900 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1407fb900* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry1407fb900* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_5c0267dd_op_call(void* context, Entry1407fb900** item)
-{
-    EntryManager1407fb900* manager = DAT_1438ccfd0;
-    Entry1407fb900* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1407fb900
-
-// @f4 0x1407fb940
-// <lambda_5c0267dd82e29bed248ed2f02b66ce37>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407fb950 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5c0267dd(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407fb950
 
 // @f4 0x1407fb9c0
 // <lambda_e09f45ef85d8e140073f3e7ae9802427>::operator()   bsqueuedresourcecollection.h:251
@@ -2254,40 +2118,6 @@ BSContainer::ForEachResult StartUpStartUpQuestsFunctor::operator()(TESForm* apFo
 }
 }   // namespace f4m_1407fcca0
 
-// @f4 0x1407fcd00
-// BSTEventSink<TESQuestStageItemDoneEvent>::`scalar deleting destructor'
-namespace f4m_1407fcd10 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142d04548;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTEventSink_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142d04548;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1407fcd10
-
 // @f4 0x1407fcd50
 // BGSStoryTeller::`scalar deleting destructor'
 namespace f4m_1407fcd60 {
@@ -2329,18 +2159,6 @@ void BeginStartUpQuest_f(void*, void* object, void* object2)
     BGSStoryTeller_BeginStartUpQuest(object, object2);
 }
 }   // namespace f4m_1407fce80
-
-// @f4 0x142a6b4d0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a6b4e0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a6b4e0
 
 // @f4 0x142a6b4e0
 // `anonymous namespace'::`dynamic initializer for 'FindQuestLock''   bgsstoryteller.cpp:62

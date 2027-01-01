@@ -1,17 +1,17 @@
-// @f4 0x1406fc120
-// BSTBinaryHeap<BSTTuple<unsigned int,float>,TupleUtils::SecondObjectGreaterThanOperator<unsigned int,float>,BSTArrayHeapAllocator>::BSTBinaryHeap<BSTTuple<unsigned int,float>,TupleUtils::SecondObjectGr   bstbinaryheap.inl:42
+// @f4 0x1406fc080
+// BSTArray<BSTTuple<unsigned int,float>,BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int,float>,BSTArrayHeapAllocator>   bstarray.inl:56
 #include "f4_common.h"
 #include "BSTArray.h"
 struct BSTArrayBase;
 
 // One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry_1406fc130
+struct PointerEntry
 {
     void* value;
 };
 
-// BSTArray<PointerEntry_1406fc130, BSTArrayHeapAllocator>
-struct PointerEntryArray_1406fc130 : BSTArrayHeapAllocator
+// BSTArray<PointerEntry, BSTArrayHeapAllocator>
+struct PointerEntryArray : BSTArrayHeapAllocator
 {
     BSTArrayBase count;
 };
@@ -22,11 +22,11 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray_1406fc130* BSTBinaryHeap_ctor(PointerEntryArray_1406fc130* array, uint32_t capacity)
+PointerEntryArray* BSTArray_ctor(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry_1406fc130));
+    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }

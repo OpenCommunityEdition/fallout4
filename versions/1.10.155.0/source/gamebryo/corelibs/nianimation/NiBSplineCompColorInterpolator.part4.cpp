@@ -76,30 +76,6 @@ void Record::NiBSplineCompColorInterpolator_LoadBinary(File* file)
 }
 }   // namespace f4m_141c36be0
 
-// @f4 0x141c36c20
-// NiBSplineCompColorInterpolator::LinkObject   nibsplinecompcolorinterpolator.cpp:156
-namespace f4m_141c36c30 {
-void NiBSplineColorInterpolator_LinkObject();
-
-void NiBSplineCompColorInterpolator_LinkObject(void)
-{
-    NiBSplineColorInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c36c30
-
-// @f4 0x141c36c30
-// NiBSplineCompColorInterpolator::RegisterStreamables   nibsplinecompcolorinterpolator.cpp:161
-namespace f4m_141c36c40 {
-unsigned char NiBSplineColorInterpolator_RegisterStreamables();
-
-bool NiBSplineCompColorInterpolator_RegisterStreamables()
-{
-    unsigned char result = NiBSplineColorInterpolator_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141c36c40
-
 // @f4 0x141c36c50
 // NiBSplineCompColorInterpolator::SaveBinary   nibsplinecompcolorinterpolator.cpp:170
 namespace f4m_141c36c60 {
@@ -284,29 +260,6 @@ uint64_t NiBSplineCompColorInterpolator_ctor_2(uint64_t arg1)
     return arg1;
 }
 }   // namespace f4m_141c36e10
-
-// @f4 0x141c36fd0
-// NiBSplineCompColorInterpolator::UsesCompressedControlPoints   nibsplinecompcolorinterpolator.cpp:120
-namespace f4m_141c36fe0 {
-class NiBSplineCompColorInterpolator;
-
-bool NiBSplineCompColorInterpolator_UsesCompressedControlPoints(const NiBSplineCompColorInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c36fe0
-
-// @f4 0x141c36fe0
-// CreateNS_NiBSplineCompColorInterpolator::Create   nibsplinecompcolorinterpolator.cpp:146
-namespace f4m_141c36ff0 {
-void NiBSplineCompColorInterpolator_CreateObject();
-
-void CreateNS_NiBSplineCompColorInterpolator_Create(void)
-{
-    NiBSplineCompColorInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c36ff0
 
 // @f4 0x141c37000
 // NiBSplineCompColorInterpolator::`scalar deleting destructor'

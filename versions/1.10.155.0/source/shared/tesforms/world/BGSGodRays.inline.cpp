@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGodRays.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsgodrays.h"
 
+template bool TESFile::GetChunkDataStructStream<BGSGodRays::GodRaysData>(BGSGodRays::GodRaysData &);
 template ConcreteFormFactory<BGSGodRays, 157>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSGodRays, 157, 125, 6>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();

@@ -1,12 +1,8 @@
 {
 "2": {
-"?NiMemManager_SDMInit@f4m_141b411a0@@YAXXZ": "?_SDMInit@NiMemManager@@SAXXZ",
 "?NiMemManager_SDMShutdown@f4m_141b411d0@@YAXXZ": "?_SDMShutdown@NiMemManager@@SAXXZ",
-"?NiSystemDesc_InitSystemDesc@f4m_141b411a0@@YAXXZ": "?InitSystemDesc@NiSystemDesc@@SAXXZ",
 "?NiSystemDesc_ShutdownSystemDesc@f4m_141b411d0@@YAXXZ": "?ShutdownSystemDesc@NiSystemDesc@@SAXXZ",
-"?NiSystemSDM_Init@f4m_141b411a0@@YAXXZ": "?Init@NiSystemSDM@@SAXXZ",
 "?NiSystemSDM_Shutdown@f4m_141b411d0@@YAXXZ": "?Shutdown@NiSystemSDM@@SAXXZ",
-"?NiSystemSDM_ms_bInitialized@f4m_141b411a0@@3_NA": "?ms_bInitialized@NiSystemSDM@@1_NA",
 "?NiSystemSDM_ms_bInitialized@f4m_141b411d0@@3EA": "?ms_bInitialized@NiSystemSDM@@1_NA"
 }
 }

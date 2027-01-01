@@ -3,6 +3,9 @@
 class __declspec(dllexport) BSTempEffectDebris;
 
 #include "bscore/bslist.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tempeffects/bstempeffectdebris.h"
 
 template BSListBase<BSTempEffectDebris *>::~BSListBase();

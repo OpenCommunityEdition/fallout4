@@ -300,18 +300,6 @@ void NiPSysGravityModifier::NiPSysGravityModifier_LinkObject(NiStream& stream)
 }
 }   // namespace f4m_141c5f120
 
-// @f4 0x141c5f150
-// NiPSysGravityModifier::RegisterStreamables   nipsysgravitymodifier.cpp:381
-namespace f4m_141c5f160 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysGravityModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c5f160
-
 // @f4 0x141c5f160
 // NiPSysGravityModifier::SaveBinary   nipsysgravitymodifier.cpp:386
 namespace f4m_141c5f170 {
@@ -580,19 +568,6 @@ NiPSysGravityModifier::NiPSysGravityModifier()
 {
 }
 }   // namespace f4m_141c602e0
-
-// @f4 0x141c60340
-// CreateNS_NiPSysGravityModifier::Create   nipsysgravitymodifier.cpp:353
-namespace f4m_141c60350 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysGravityModifier_CreateObject();
-
-void CreateNS_NiPSysGravityModifier_Create(void)
-{
-    NiPSysGravityModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c60350
 
 // @f4 0x141c60400
 // NiPSysGravityModifier::`scalar deleting destructor'

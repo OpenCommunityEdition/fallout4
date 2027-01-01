@@ -2927,34 +2927,6 @@ void BSFaceGenUtils_FindFace(Visitor* visitor, void* a, void* b, void* c, void* 
 }
 }   // namespace f4m_14068e1b0
 
-// @f4 0x14068e4a0
-// <lambda_c30c00023e244c9f99f68c29ba7a6916>::operator()   aiprocess.h:1380
-namespace f4m_14068e4b0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_c30c0002_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_14068e4b0
-
-// @f4 0x14068e4d0
-// <lambda_053b8356b3dcbd1a963c7e5636de22bc>::operator()   aiprocess.h:1395
-namespace f4m_14068e4e0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_053b8356_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_14068e4e0
-
 // @f4 0x14068e4f0
 // `anonymous namespace'::FileShenanigans   bsfacegenutils.cpp:89
 namespace f4m_14068e500 {
@@ -5035,76 +5007,6 @@ bool lambda_b6591a86(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140690c70
-
-// @f4 0x140690d20
-// <lambda_996bc5862ead9190d8f4d4ecc7272329>::operator()   aiprocess.h:1441
-namespace f4m_140690d30 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry140690d30 {
-    TESForm* form;
-};
-
-struct FormTypeCollector140690d30 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry140690d30* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_140690d30(FormTypeCollector140690d30* collector, const FormEntry140690d30& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140690d30
-
-// @f4 0x140690d60
-// <lambda_083d9e915465a3339ecc35aafd12237e>::operator()   aiprocess.h:1453
-namespace f4m_140690d70 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_083d9e91_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140690d70
-
-// @f4 0x140690da0
-// <lambda_6c626738c0145c566bbe22089f9e296a>::operator()   aiprocess.h:1441
-namespace f4m_140690db0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_6c626738_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140690db0
 
 // @f4 0x140690dd0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire<<l   bsresourceentrycache.h:415

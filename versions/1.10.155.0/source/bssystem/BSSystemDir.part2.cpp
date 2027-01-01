@@ -6,44 +6,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b56a00
-// BSSystemDir::BSSystemDir   bssystemdir.cpp:17
-namespace f4m_141b56a10 {
-// Builds the file list from a search pattern and returns the error code.
-// src: reasoned name (0x141b56c00, FindFirstFileA based directory scan)
-extern "C" int32_t BSSystemDir_DoOpen(void* self, const char* pattern);
-
-// A directory listing built from a search pattern.  src: reasoned name
-struct FileList
-{
-    uint8_t unknown000[0x254];   // 0x000
-    int32_t error;               // 0x254
-    uint64_t totalSize;          // 0x258
-
-    FileList(const char* pattern);
-};
-
-// src: reasoned name
-FileList::FileList(const char* pattern)
-{
-    int32_t result = BSSystemDir_DoOpen(this, pattern);
-    this->totalSize = 0;
-    this->error = result;
-}
-}   // namespace f4m_141b56a10
-
-// @f4 0x141b56a30
-// BSSystemDir::~BSSystemDir   bssystemdir.cpp:22
-namespace f4m_141b56a40 {
-void BSSystemDir_DoClose();
-
-void BSSystemDir_dtor(void)
-{
-    BSSystemDir_DoClose();
-    return;
-}
-}   // namespace f4m_141b56a40
-
 // @f4 0x141b56a40
 // BSSystemDir::MakePartialDirPath   bssystemdir.cpp:33
 namespace f4m_141b56a50 {
@@ -112,14 +74,3 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
     return bResult;
 }
 }   // namespace f4m_141b56a50
-
-// @f4 0x141b56b20
-// BSSystemDir::MakeEntireDirPath   bssystemdir.cpp:81
-namespace f4m_141b56b30 {
-void BSSystemDir_MakePartialDirPath(void*, int);
-
-void BSSystemDir_MakeEntireDirPath(void* first)
-{
-    BSSystemDir_MakePartialDirPath(first, 0);
-}
-}   // namespace f4m_141b56b30

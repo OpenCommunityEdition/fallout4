@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSSaveFormBuffer;
 struct __declspec(dllexport) BGSSaveLoadFormInfo;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/savegame/bgssaveloadstructs.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 

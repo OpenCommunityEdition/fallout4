@@ -1,14 +1,8 @@
 {
 "2": {
-"??_7BGSFeaturedItemMessage@f4m_140049b10@@6B@": "??_7BGSFeaturedItemMessage@@6B@",
-"??_7BaseFormComponent@f4m_140049b30@@6B@": "??_7BaseFormComponent@@6B@",
-"?BGSFeaturedItemMessage_ClearDataComponent@f4m_140049b60@@YAXPEAX@Z": "?ClearDataComponent@BGSFeaturedItemMessage@@UEAAXXZ",
 "?BGSFeaturedItemMessage_CopyComponent@f4m_140049b70@@YAXPEAUBSTArrayBase_140049b70@1@0@Z": "?CopyComponent@BGSFeaturedItemMessage@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
 "?BGSFeaturedItemMessage_GetFeaturedItemMessage@f4m_140049c00@@YAPEAXPEAX@Z": "?GetFeaturedItemMessage@BGSFeaturedItemMessage@@SAPEAVBGSMessage@@PEAVTESForm@@@Z",
 "?BGSFeaturedItemMessage_InitComponent@f4m_140049b90@@YAX_K0@Z": "?InitComponent@BGSFeaturedItemMessage@@UEAAXPEAVTESForm@@@Z",
-"?BGSFeaturedItemMessage_InitializeDataComponent@f4m_140049b50@@YAXPEAX@Z": "?InitializeDataComponent@BGSFeaturedItemMessage@@UEAAXXZ",
-"?BGSFeaturedItemMessage_ctor@f4m_140049b10@@YAPEAVBGSFeaturedItemMessage@1@PEAV21@@Z": "??0BGSFeaturedItemMessage@@QEAA@XZ",
-"?BGSFeaturedItemMessage_dtor@f4m_140049b30@@YAXPEAVBaseFormComponent@1@@Z": "??1BGSFeaturedItemMessage@@UEAA@XZ",
 "?BGSFeaturedItemMessage_scalar_deleting_destructor@f4m_140049d10@@YAPEAXPEAUObject@1@E@Z": "??_EBGSFeaturedItemMessage@@UEAAPEAXI@Z",
 "?DAT_142c4bf38@f4m_140049d10@@3PAEA": "??_7BaseFormComponent@@6B@",
 "?DAT_1436cb140@f4m_140049b90@@3PAEA": "??_R0?AVTESForm@@@8",

@@ -1983,28 +1983,6 @@ void ModelReferenceEffect_FinishArtReady(char* arg0)
 }
 }   // namespace f4m_140c76600
 
-// @f4 0x140c76660
-// <lambda_4f218f1b23441f318d3473eebf876701>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c76670 {
-struct Manager_140c76670
-{
-    char pad000[0x200];
-    char registry[0x8];         // 0x200
-};
-
-extern Manager_140c76670* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* registry, void* object, uint32_t id);
-
-// Registers the object under the id with the manager's registry; always returns false.
-bool lambda_4f218f1b_op_call(const uint32_t* id, void** object)
-{
-    if (*object)
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0->registry, *object, *id);
-    return false;
-}
-}   // namespace f4m_140c76670
-
 // @f4 0x140c766e0
 // <lambda_a3e298d138901d169c3f161c7671c669>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c766f0 {
@@ -2018,67 +1996,6 @@ bool lambda_a3e298d1_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c766f0
-
-// @f4 0x140c767f0
-// <lambda_0ce778e091c4a03572624053b1641f2f>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c76800 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c76800 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c76800 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c76800* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry140c76800* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_0ce778e0_op_call(void* context, Entry140c76800** item)
-{
-    EntryManager140c76800* manager = DAT_1438ccfd0;
-    Entry140c76800* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c76800
-
-// @f4 0x140c76840
-// <lambda_0ce778e091c4a03572624053b1641f2f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c76850 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0ce778e0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c76850
 
 // @f4 0x140c768c0
 // <lambda_ecf1c6c7723aadd9d4d40017008f3082>::operator()   bsqueuedresourcecollection.h:251
@@ -2162,39 +2079,6 @@ int BSVisit_TraverseScenegraphAVObjects(Object_140c76a10* object, void* visitor)
 }
 }   // namespace f4m_140c76a10
 
-// @f4 0x140c76ad0
-// ConcreteTempEffectFactory<ModelReferenceEffect,9>::ConcreteTempEffectFactory<ModelReferenceEffect,9>   bstempeffect.h:89
-namespace f4m_140c76ae0 {
-void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
-extern char DAT_142d30a20[];
-
-// src: reasoned name (a constructor body written out: stores the vtable DAT_142d30a20, then registers the object with
-// ITempEffectFactory_RegisterFactory under kind 9).
-void** ConcreteTempEffectFactory_ctor(void** object)
-{
-    object[0] = DAT_142d30a20;
-    ITempEffectFactory_RegisterFactory(9, object);
-    return object;
-}
-}   // namespace f4m_140c76ae0
-
-// @f4 0x140c76b00
-// ConcreteTempEffectFactory<ModelReferenceEffect,9>::~ConcreteTempEffectFactory<ModelReferenceEffect,9>   bstempeffect.h:96
-namespace f4m_140c76b10 {
-uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
-
-extern unsigned char DAT_142d30a20[];
-extern unsigned char DAT_142c5afb8[];
-
-uint64_t ConcreteTempEffectFactory_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d30a20);
-    ITempEffectFactory_UnregisterFactory(9);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5afb8);
-    return reinterpret_cast<uintptr_t>(DAT_142c5afb8);
-}
-}   // namespace f4m_140c76b10
-
 // @f4 0x140c76b40
 // `anonymous namespace'::SetAlwaysDrawFunctor::operator()   modelreferenceeffect.cpp:451
 namespace f4m_140c76b74 {
@@ -2223,41 +2107,6 @@ void InstantiateVtable_140c76b74() {
 template void InstantiateVtable_140c76b74<ModelReferenceEffect>();
 }   // namespace f4m_140c76b74
 
-// @f4 0x140c76b70
-// ConcreteTempEffectFactory<ModelReferenceEffect,9>::`scalar deleting destructor'
-namespace f4m_140c76b80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142d30a20[];
-extern unsigned char DAT_1438cc980[];
-void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* ConcreteTempEffectFactory_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d30a20;
-    ITempEffectFactory_UnregisterFactory(9, apArg2);
-    apArg1->m0 = DAT_142c5afb8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c76b80
-
 // @f4 0x140c76be0
 // ModelReferenceEffect::`scalar deleting destructor'
 namespace f4m_140c76bf0 {
@@ -2284,96 +2133,6 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140c76bf0
-
-// @f4 0x140c76c40
-// ConcreteTempEffectFactory<ModelReferenceEffect,9>::Create   bstempeffect.h:104
-namespace f4m_140c76c50 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void ModelReferenceEffect_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void ConcreteTempEffectFactory_Create()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 216, 0, 0);
-    if (result != 0) {
-        ModelReferenceEffect_ctor(result);
-    }
-}
-}   // namespace f4m_140c76c50
-
-// @f4 0x140c76ca0
-// ReferenceEffect::GetClearWhenCellIsUnloaded   referenceeffect.h:139
-namespace f4m_140c76cb0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[22](value1);
-    }
-    return true;
-}
-}   // namespace f4m_140c76cb0
-
-// @f4 0x140c76cc0
-// ReferenceEffect::GetManagerHandlesSaveLoad   referenceeffect.h:111
-namespace f4m_140c76cd0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetManagerHandlesSaveLoad(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
-        return (*reinterpret_cast<bool (***)(char*)>(value1))[14](value1);
-    }
-    return true;
-}
-}   // namespace f4m_140c76cd0
-
-// @f4 0x140c76ce0
-// ModelReferenceEffect::GetRTTI   modelreferenceeffect.h:62
-namespace f4m_140c76cf0 {
-struct NiRTTI;
-extern const NiRTTI ModelReferenceEffect_ms_RTTI;
-
-class ModelReferenceEffect {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* ModelReferenceEffect::GetRTTI() const
-{
-    return &ModelReferenceEffect_ms_RTTI;
-}
-}   // namespace f4m_140c76cf0
-
-// @f4 0x140c76cf0
-// ModelReferenceEffect::GetType   modelreferenceeffect.h:77
-namespace f4m_140c76d00 {
-class ModelReferenceEffect;
-
-unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
-{
-    return 0x9u;
-}
-}   // namespace f4m_140c76d00
-
-// @f4 0x140c76d00
-// ModelReferenceEffect::IsFlagSet   modelreferenceeffect.h:97
-namespace f4m_140c76d10 {
-// src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t mask) {
-    return (fields[52] & mask) != 0;
-}
-}   // namespace f4m_140c76d10
 
 // @f4 0x140c76d10
 // FixedStrings::QEndAnim   globalfunc.h:620
@@ -2439,73 +2198,6 @@ Handle_140c76d40 Object_140c76d40::ReferenceEffect_QTarget()
 }
 }   // namespace f4m_140c76d40
 
-// @f4 0x140c76d60
-// ModelReferenceEffect::SetFlag   modelreferenceeffect.h:98
-namespace f4m_140c76d70 {
-// An object with 32-bit flags at +0xd0.  src: reasoned name
-struct Flags {
-    char unknown000[0xd0];
-    uint32_t bits;
-
-    void ModelReferenceEffect_SetFlag(uint32_t mask, bool on);
-};
-
-// Sets or clears the masked flags.
-void Flags::ModelReferenceEffect_SetFlag(uint32_t mask, bool on)
-{
-    if (on)
-        bits |= mask;
-    else
-        bits &= ~mask;
-}
-}   // namespace f4m_140c76d70
-
-// @f4 0x142a97100
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a97110 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a97110
-
-// @f4 0x142a97130
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a97140 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a97140
-
-// @f4 0x142a97150
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a97160 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a97160
-
 // @f4 0x142a97160
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a97170 {
@@ -2560,31 +2252,6 @@ void RegisterType_ModelReferenceEffect()
     NiRTTI_ctor(&ModelReferenceEffect_ms_RTTI, "ModelReferenceEffect", &ReferenceEffect_ms_RTTI);
 }
 }   // namespace f4m_142a971a0
-
-// @f4 0x142a971b0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142a971c0 {
-void BSAttachTechniques_destroy_AttachTechniqueM();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142a971c0
-
-// @f4 0x142a97200
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a97210 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a97210
 
 // @f4 0x142a97210
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -2681,46 +2348,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 }
 }   // namespace f4m_142a97300
 
-// @f4 0x142bd57b0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd57c0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd57c0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd57c0
-
-// @f4 0x142bd5820
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd5830 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd5830
-
 // @f4 0x142bd5830
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
 namespace f4m_142bd5840 {
@@ -2750,17 +2377,6 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bd5860
-
-// @f4 0x142bd5860
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bd5870 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1437871b8;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_1437871b8); }
-}   // namespace f4m_142bd5870
 
 // @f4 0x142bd5870
 // `ModelReferenceEffect::Update'::`17'::`dynamic atexit destructor for 'name''

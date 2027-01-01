@@ -28,20 +28,5 @@
 "?init_hknpVehicleDefaultAerodynamicsTypeInfo@f4m_142b11f00@@YAPEAXXZ": "`dynamic initializer for 'hknpVehicleDefaultAerodynamicsTypeInfo''",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"??2hknpVehicleDefaultAerodynamics@f4m_141e07d60@@SAPEAX_KPEAX@Z": "??2hknpVehicleDefaultAerodynamics@@SAPEAX_KPEAX@Z",
-"?DAT_142c4a7c0@f4m_141e07d40@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_142c4a7c0@f4m_141e07d50@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e07d70@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e07dc0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpVehicleAerodynamics_dtor@f4m_141e07d40@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleAerodynamics@@UEAA@XZ",
-"?hknpVehicleAerodynamics_op_delete@f4m_141e07d70@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleAerodynamics@@SAXPEAX_K@Z",
-"?hknpVehicleDefaultAerodynamics_dtor@f4m_141e07d50@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleDefaultAerodynamics@@UEAA@XZ",
-"?hknpVehicleDefaultAerodynamics_op_delete@f4m_141e07dc0@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleDefaultAerodynamics@@SAXPEAX_K@Z",
-"?target_141e07e10@f4m_141e07e10@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleAerodynamics@@UEAAPEAXI@Z",
-"?target_141e07e70@f4m_141e07e70@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleDefaultAerodynamics@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

@@ -3,51 +3,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140346fa0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140346fb0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140346fb0
-
-// @f4 0x140346fc0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140346fd0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140346fd0
-
 // @f4 0x140347000
 // TESObjectTREE::TESObjectTREE   tesobjecttree.cpp:72
 namespace f4m_140347010 {
@@ -689,17 +644,6 @@ void* GetComponentsTREE_f(Object_140347810* object, uint32_t type)
     return 0;
 }
 }   // namespace f4m_140347810
-
-// @f4 0x140347850
-// <lambda_38d5482e3fc5b5f89250f443079e25ed>::<lambda_38d5482e3fc5b5f89250f443079e25ed>   bsqueuedresourcecollection.h:216
-namespace f4m_140347860 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_38d5482e_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140347860
 
 // @f4 0x140347860
 // <lambda_38d5482e3fc5b5f89250f443079e25ed>::operator()   bsqueuedresourcecollection.h:216

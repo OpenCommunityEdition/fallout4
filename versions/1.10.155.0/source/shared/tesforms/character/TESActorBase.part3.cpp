@@ -11,65 +11,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1405a24b0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1405a24c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1405a24c0
-
-// @f4 0x1405a2500
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1405a2510 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1405a2510
-
 // @f4 0x1405a2550
 // TESActorBase::GetSex   tesactorbase.cpp:45
 namespace f4m_1405a2560 {
@@ -862,34 +803,6 @@ void TESActorBase_Reset3DForLoadedActors(void* owner, bool reset)
 }
 }   // namespace f4m_1405a2b90
 
-// @f4 0x1405a2c30
-// <lambda_5e745c74c7ff4f22f4b5b59668fe7b6e>::operator()   aiprocess.h:1380
-namespace f4m_1405a2c40 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5e745c74_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_1405a2c40
-
-// @f4 0x1405a2c60
-// <lambda_7af89d58f864395cb55f44db92aa6090>::operator()   aiprocess.h:1395
-namespace f4m_1405a2c70 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7af89d58_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1405a2c70
-
 // @f4 0x1405a2c90
 // <lambda_6b663f30fb0ff8875d41ef6bba554a12>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1405a2ca0 {
@@ -1021,86 +934,6 @@ bool lambda_b317bde4(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1405a2e70
-
-// @f4 0x1405a2f00
-// <lambda_dde97562af1ad477ecd5d941e6877240>::operator()   aiprocess.h:1441
-namespace f4m_1405a2f10 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry1405a2f10 {
-    TESForm* form;
-};
-
-struct FormTypeCollector1405a2f10 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry1405a2f10* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1405a2f10(FormTypeCollector1405a2f10* collector, const FormEntry1405a2f10& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_1405a2f10
-
-// @f4 0x1405a2f40
-// <lambda_0ca6ef309bb3c15bbeccbb5bba68b877>::operator()   aiprocess.h:1453
-namespace f4m_1405a2f50 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_0ca6ef30_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_1405a2f50
-
-// @f4 0x1405a2f80
-// <lambda_f086e72f8229a42d1325f7d20a3ea3dd>::operator()   aiprocess.h:1441
-namespace f4m_1405a2f90 {
-struct Form_1405a2f90
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_1405a2f90
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_1405a2f90** form);
-
-struct Functor_1405a2f90
-{
-    const uint8_t* formType;
-    Collector_1405a2f90** collector;
-
-    uint32_t operator()(Form_1405a2f90** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_f086e72f_op_call(Functor_1405a2f90* self, Form_1405a2f90** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_1405a2f90
 
 // @f4 0x1405a2ff0
 // Reset3DMobIterator::`scalar deleting destructor'

@@ -193,18 +193,6 @@ void NiPSysDragModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_141c6f130
 
-// @f4 0x141c6f160
-// NiPSysDragModifier::RegisterStreamables   nipsysdragmodifier.cpp:192
-namespace f4m_141c6f170 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysDragModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c6f170
-
 // @f4 0x141c6f170
 // NiPSysDragModifier::SaveBinary   nipsysdragmodifier.cpp:197
 namespace f4m_141c6f180 {
@@ -444,19 +432,6 @@ NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier_ctor()
     return this;
 }
 }   // namespace f4m_141c6f9c0
-
-// @f4 0x141c6fa20
-// CreateNS_NiPSysDragModifier::Create   nipsysdragmodifier.cpp:170
-namespace f4m_141c6fa30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysDragModifier_CreateObject();
-
-void CreateNS_NiPSysDragModifier_Create(void)
-{
-    NiPSysDragModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6fa30
 
 // @f4 0x141c6fa40
 // NiPSysDragModifier::`scalar deleting destructor'

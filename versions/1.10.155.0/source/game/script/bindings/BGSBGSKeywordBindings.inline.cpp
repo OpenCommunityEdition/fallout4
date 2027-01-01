@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 namespace GameScript { class __declspec(dllexport) QuestCallbackMgr; }
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsscript/bsscripttypetraits.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
 #include "shared/tesforms/character/bgskeyword.h"

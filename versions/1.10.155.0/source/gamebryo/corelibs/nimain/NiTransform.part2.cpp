@@ -5,33 +5,6 @@
 #include <wchar.h>
 #include <xmmintrin.h>
 
-// @f4 0x141b8fe20
-// NiTransform::operator!=   nitransform.cpp:58
-namespace f4m_141b8fe30 {
-extern "C" bool NiMatrix3_op_equals(void* a, void* b);
-
-struct Cls_141b8fe30 {
-    uint8_t unk00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
-};
-
-extern "C" bool NiTransform_op_differs(Cls_141b8fe30* self, Cls_141b8fe30* other)
-{
-    if (NiMatrix3_op_equals(self, other) &&
-        self->f30 == other->f30 &&
-        self->f34 == other->f34 &&
-        self->f38 == other->f38 &&
-        self->f3c == other->f3c)
-    {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141b8fe30
-
 // @f4 0x141b8fe90
 // NiTransform::IsIdentity   nitransform.cpp:48
 namespace f4m_141b8fea0 {

@@ -8,38 +8,6 @@
 #include "NiObject.h"
 #include <stddef.h>
 
-// @f4 0x141ba8a60
-// NiQuaternion::NiQuaternion   niquaternion.cpp:27
-namespace f4m_141ba8a70 {
-struct Type_141ba8a70 { float x,y,z,w; Type_141ba8a70(float a,float b,float c,float d); }; Type_141ba8a70::Type_141ba8a70(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
-}   // namespace f4m_141ba8a70
-
-// @f4 0x141ba8a90
-// NiQuaternion::NiQuaternion   niquaternion.cpp:31
-namespace f4m_141ba8aa0 {
-class NiQuaternion
-{
-public:
-    NiQuaternion(float fAngle, const NiPoint3& axis);
-
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
-
-// src: PC_PDB_2019 0x141ba8aa0
-NiQuaternion::NiQuaternion(float fAngle, const NiPoint3& axis)
-{
-    float halfAngle = fAngle * 0.5f;
-    float s = sinf(halfAngle);
-    m_fW = cosf(halfAngle);
-    m_fX = s * axis.x;
-    m_fY = s * axis.y;
-    m_fZ = s * axis.z;
-}
-}   // namespace f4m_141ba8aa0
-
 // @f4 0x141ba8b10
 // NiQuaternion::operator+   niquaternion.cpp:36
 namespace f4m_141ba8b20 {
@@ -71,89 +39,6 @@ namespace f4m_141ba8b70 {
 struct Float4_141ba8b70 { float x, y, z, w; Float4_141ba8b70(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4_141ba8b70 operator-(const Float4_141ba8b70& o) const; };
 Float4_141ba8b70 Float4_141ba8b70::operator-(const Float4_141ba8b70& o) const { return Float4_141ba8b70(x - o.x, y - o.y, z - o.z, w - o.w); }
 }   // namespace f4m_141ba8b70
-
-// @f4 0x141ba8bb0
-// NiQuaternion::operator-   niquaternion.cpp:48
-namespace f4m_141ba8bc0 {
-class NiQuaternion
-{
-public:
-    NiQuaternion() {}
-    NiQuaternion(float w, float x, float y, float z) : w(w), x(x), y(y), z(z) {}
-
-    NiQuaternion NiQuaternion_op_minus() const;
-
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
-};
-
-// Returns the quaternion with every component negated.
-NiQuaternion NiQuaternion::NiQuaternion_op_minus() const
-{
-    return NiQuaternion(-w, -x, -y, -z);
-}
-}   // namespace f4m_141ba8bc0
-
-// @f4 0x141ba8dc0
-// NiQuaternion::FromAngleAxis   niquaternion.cpp:98
-namespace f4m_141ba8dd0 {
-struct Quaternion_141ba8dd0 {
-    float w;                      
-    float x;                      
-    float y;                      
-    float z;                      
-};
-
-struct Axis_141ba8dd0 {
-    float x;                      
-    float y;                      
-    float z;                      
-};
-
-void NiQuaternion_FromAngleAxis(Quaternion_141ba8dd0* out, float angle, const Axis_141ba8dd0* axis)
-{
-    float half = angle * 0.5f;
-    float sinHalf = sinf(half);
-    float cosHalf = cosf(half);
-    out->w = cosHalf;
-    out->x = sinHalf * axis->x;
-    out->y = sinHalf * axis->y;
-    out->z = sinHalf * axis->z;
-}
-}   // namespace f4m_141ba8dd0
-
-// @f4 0x141ba8e40
-// NiQuaternion::UnitInverse   niquaternion.cpp:54
-namespace f4m_141ba8e50 {
-struct Quaternion { float w,x,y,z; };
-// Preserves the scalar component and negates the vector part.
-Quaternion NiQuaternion_UnitInverse(const Quaternion& value) {
- Quaternion result; result.w=value.w; result.x=-value.x; result.y=-value.y; result.z=-value.z; return result;
-}
-}   // namespace f4m_141ba8e50
-
-// @f4 0x141ba91f0
-// NiQuaternion::Squad   niquaternion.cpp:88
-namespace f4m_141ba9200 {
-void NiQuaternion_Slerp(void*, float, void*, void*);
-
-void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
-{
-    unsigned char tmp[16];
-    unsigned char tmp2[16];
-    NiQuaternion_Slerp(tmp, apArg2, apArg3, apArg6);
-    NiQuaternion_Slerp(tmp2, apArg2, apArg4, apArg5);
-    NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), tmp, tmp2);
-}
-}   // namespace f4m_141ba9200
-
-// @f4 0x141ba9360
-// NiQuaternion::FromEulerAnglesXYZ   niquaternion.cpp:239
-namespace f4m_141ba9370 {
-struct Quaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void Quaternion::NiQuaternion_FromEulerAnglesXYZ(float a,float b,float c){a=a*-0.5f;float cx=cosf(a);b=b*0.5f;float cy=cosf(b);c=c*-0.5f;float cz=cosf(c);float sx=sinf(a);float sy=sinf(b);float sz=sinf(c);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
-}   // namespace f4m_141ba9370
 
 // @f4 0x141ba9650
 // NiQuaternion::Snap   niquaternion.cpp:174

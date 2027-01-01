@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for bhkConvexTransformShape.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
+#endif
+
+#ifdef BETAVERSION
+template void NiBinaryStreamSave<hkTransformf>(NiBinaryStream &, hkTransformf const *, unsigned int);
+template void NiStreamSaveBinary<hkTransformf>(NiStream &, hkTransformf const &);
+#endif

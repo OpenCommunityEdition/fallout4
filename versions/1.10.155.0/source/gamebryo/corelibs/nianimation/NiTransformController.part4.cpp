@@ -52,66 +52,6 @@ void* CreateGuardedProperty_141c26170(void* self, void* arg) {
 }
 }   // namespace f4m_141c26170
 
-// @f4 0x141c26240
-// NiTransformController::LoadBinary   nitransformcontroller.cpp:154
-namespace f4m_141c26250 {
-void NiSingleInterpController_LoadBinary();
-
-void NiTransformController_LoadBinary(void)
-{
-    NiSingleInterpController_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c26250
-
-// @f4 0x141c26250
-// NiTransformController::LinkObject   nitransformcontroller.cpp:159
-namespace f4m_141c26260 {
-void NiSingleInterpController_LinkObject();
-
-void NiTransformController_LinkObject(void)
-{
-    NiSingleInterpController_LinkObject();
-    return;
-}
-}   // namespace f4m_141c26260
-
-// @f4 0x141c26260
-// NiTransformController::RegisterStreamables   nitransformcontroller.cpp:164
-namespace f4m_141c26270 {
-void NiSingleInterpController_RegisterStreamables();
-
-void NiTransformController_RegisterStreamables(void)
-{
-    NiSingleInterpController_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c26270
-
-// @f4 0x141c26270
-// NiTransformController::SaveBinary   nitransformcontroller.cpp:169
-namespace f4m_141c26280 {
-void NiSingleInterpController_SaveBinary();
-
-void NiTransformController_SaveBinary(void)
-{
-    NiSingleInterpController_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c26280
-
-// @f4 0x141c26280
-// NiTransformController::IsEqual   nitransformcontroller.cpp:174
-namespace f4m_141c26290 {
-unsigned char NiSingleInterpController_IsEqual();
-
-bool NiTransformController_IsEqual()
-{
-    unsigned char result = NiSingleInterpController_IsEqual();
-    return result != 0;
-}
-}   // namespace f4m_141c26290
-
 // @f4 0x141c262a0
 // NiTransformController::CreateObject   nitransformcontroller.cpp:151
 namespace f4m_141c262b0 {
@@ -182,17 +122,6 @@ CombatInventoryItem* CombatInventoryItem::NiTransformController_ctor()
     return this;
 }
 }   // namespace f4m_141c26360
-
-// @f4 0x141c26500
-// NiTransformController::IsTransformController   nitransformcontroller.cpp:131
-namespace f4m_141c26510 {
-class NiTransformController;
-
-bool NiTransformController_IsTransformController(const NiTransformController*)
-{
-    return true;
-}
-}   // namespace f4m_141c26510
 
 // @f4 0x141c26640
 // NiTransformController::SynchronizePoseInterpolator   nitransformcontroller.cpp:47
@@ -404,53 +333,6 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, unsigne
 }
 }   // namespace f4m_141c26740
 
-// @f4 0x141c26800
-// NiTransformController::InterpTargetIsCorrectType   nitransformcontroller.cpp:118
-namespace f4m_141c26810 {
-// Tells whether an object can be driven by this controller: true when the object's runtime type is NiAVObject or
-// derives from it, found by walking the object's NiRTTI chain up to the root.
-// Skyrim SE counterpart: NiTransformController::IsValidTransformTarget (skyrim_decomp, CC0)
-
-// Gamebryo's runtime type record (layout after CommonLibF4 NiRTTI.h).
-class NiRTTI
-{
-public:
-    const char* name;
-    NiRTTI* baseRTTI;
-};
-
-// NiAVObject's NiRTTI (src: CommonLibF4 Ni_RTTI::NiAVObject, id 317000)
-extern NiRTTI NiAVObject_ms_RTTI;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void DeleteThis();               // src: CommonLibF4 NiRefObject.h, slot 01
-    virtual const NiRTTI* GetRTTI() const;   // src: CommonLibF4 NiObject.h, slot 02
-};
-
-// src: RTTI (NiTransformController); a private stand-in until include/ has the type.
-class NiTransformController
-{
-public:
-    bool NiTransformController_InterpTargetIsCorrectType(const NiObjectNET* target) const;
-};
-
-bool NiTransformController::NiTransformController_InterpTargetIsCorrectType(const NiObjectNET* target) const
-{
-    if (target)
-    {
-        for (const NiRTTI* rtti = target->GetRTTI(); rtti; rtti = rtti->baseRTTI)
-        {
-            if (rtti == &NiAVObject_ms_RTTI)
-                return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141c26810
-
 // @f4 0x141c26850
 // NiTransformController::InterpolatorIsCorrectType   nitransformcontroller.cpp:124
 namespace f4m_141c26860 {
@@ -523,18 +405,6 @@ void Object_141c26860::NiTransformController_InterpolatorIsCorrectType(Inner_141
     a_object->Unk33();
 }
 }   // namespace f4m_141c26860
-
-// @f4 0x141c26870
-// CreateNS_NiTransformController::Create   nitransformcontroller.cpp:151
-namespace f4m_141c26880 {
-void NiTransformController_CreateObject();
-
-void CreateNS_NiTransformController_Create(void)
-{
-    NiTransformController_CreateObject();
-    return;
-}
-}   // namespace f4m_141c26880
 
 // @f4 0x141c26880
 // NiBlendAccumTransformInterpolator::AccumArrayItem::AccumArrayItem   niblendaccumtransforminterpolator.inl:17

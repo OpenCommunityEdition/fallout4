@@ -57,15 +57,6 @@ void TaggedEntry::TESFullName_InitializeDataComponent() {
 }
 }   // namespace f4m_1401596e0
 
-// @f4 0x140159760
-// TESFullName::ClearDataComponent   tesfullname.cpp:49
-namespace f4m_140159770 {
-// Does nothing (an empty override or callback).
-void TESFullName_ClearDataComponent()
-{
-}
-}   // namespace f4m_140159770
-
 // @f4 0x140159770
 // TESFullName::CopyComponent   tesfullname.cpp:131
 namespace f4m_140159780 {
@@ -163,30 +154,6 @@ bool TESFullName_CompareComponent(TESFullName_140159810* self, void* other)
     return different;
 }
 }   // namespace f4m_140159810
-
-// @f4 0x140159860
-// TESFullName::LoadFullNameChunk   tesfullname.cpp:105
-namespace f4m_140159870 {
-// Stand-in for the owner: only the field at offset 8 is handed on.
-struct RecordOwner
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-};
-
-int32_t TESFile_GetTESChunk(void* arg);
-void BGSLocalizedString_LoadChunk(void* field, void* arg);
-
-// Accepts the argument when it is tagged 'FULL' and the owner exists.
-void TESFullName_LoadFullNameChunk(RecordOwner* owner, void* arg)
-{
-    if (arg == 0)
-        return;
-    if (owner != 0 && TESFile_GetTESChunk(arg) == 0x4C4C5546)
-        BGSLocalizedString_LoadChunk(&owner->unk08, arg);
-}
-}   // namespace f4m_140159870
 
 // @f4 0x1401598b0
 // TESFullName::GetFullNameLength   tesfullname.cpp:55

@@ -24,7 +24,6 @@ template hkbEventRangeData & hkArrayBase<hkbEventRangeData>::operator[](int);
 template hkResult hkArrayBase<hkbEventRangeData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBool>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkBool>::_setSize(hkMemoryAllocator &, int);
-template void hkArrayBase<hkbEventRangeData>::copy(hkbEventRangeData *, hkbEventRangeData const *, int);
 template int hkArrayBase<hkbEventRangeData>::getSize() const;
 template hkResult hkArray<hkBool, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArray<hkBool, hkContainerHeapAllocator>::setSize(int);

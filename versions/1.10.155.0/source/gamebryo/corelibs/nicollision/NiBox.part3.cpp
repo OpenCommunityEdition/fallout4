@@ -48,18 +48,6 @@ void NiBox::GetPoint(NiPoint3& result, float fP0, float fP1, float fP2) const
 }
 }   // namespace f4m_141bfb430
 
-// @f4 0x141bfb560
-// NiBox::operator!=   nibox.cpp:53
-namespace f4m_141bfb570 {
-unsigned char NiBox_op_equals();
-
-bool NiBox_op_differs()
-{
-    unsigned char result = NiBox_op_equals();
-    return result == 0;
-}
-}   // namespace f4m_141bfb570
-
 // @f4 0x141bfbb00
 // NiBox::LoadBinary   nibox.cpp:193
 namespace f4m_141bfbb10 {

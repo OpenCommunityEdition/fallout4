@@ -471,30 +471,6 @@ void BSGeometrySegmentData_CopyMembers(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_141b9bcb0
 
-// @f4 0x141b9c230
-// BSGeometrySegmentData::LinkObject   bsgeometrysegmentdata.cpp:587
-namespace f4m_141b9c240 {
-void NiObject_LinkObject();
-
-void BSGeometrySegmentData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141b9c240
-
-// @f4 0x141b9c240
-// BSGeometrySegmentData::RegisterStreamables   bsgeometrysegmentdata.cpp:597
-namespace f4m_141b9c250 {
-void NiObject_RegisterStreamables();
-
-void BSGeometrySegmentData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141b9c250
-
 // @f4 0x141b9c250
 // BSGeometrySegmentData::SaveBinary   bsgeometrysegmentdata.cpp:604
 namespace f4m_141b9c260 {
@@ -602,18 +578,6 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
         m_pkShared->SaveBinary(kStream);
 }
 }   // namespace f4m_141b9c260
-
-// @f4 0x141b9c3c0
-// BSGeometrySegmentData::IsEqual   bsgeometrysegmentdata.cpp:686
-namespace f4m_141b9c3d0 {
-void NiObject_IsEqual();
-
-void BSGeometrySegmentData_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141b9c3d0
 
 // @f4 0x141b9c4a0
 // BSGeometrySegmentData::BSGeometrySegmentData   bsgeometrysegmentdata.cpp:55
@@ -2276,34 +2240,6 @@ unsigned int BSGeometrySegmentData::GetSubSegmentIndex(unsigned int aSegIdx, uns
 }
 }   // namespace f4m_141b9d8c0
 
-// @f4 0x141b9d940
-// BSGeometrySegmentData::IsSubSegmentCuttable   bsgeometrysegmentdata.cpp:447
-namespace f4m_141b9d950 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
-unsigned __int64 BSGeometrySegmentFlagData_GetSegmentBoneName(unsigned __int64, unsigned int);
-unsigned char op_differs(unsigned __int64, void*);
-
-unsigned char BSGeometrySegmentData_IsSubSegmentCuttable(Object* apThis, unsigned char auiArg1, unsigned char auiArg2)
-{
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
-	{
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_GetSegmentBoneName(v0 + 0x28, (((unsigned char)auiArg1 << 8) | (unsigned char)auiArg2) << 8);
-	return op_differs(r0, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-
-	}
-	return 1;
-}
-}   // namespace f4m_141b9d950
-
 // @f4 0x141b9d990
 // BSGeometrySegmentData::GetSegmentIDFromTriIndex   bsgeometrysegmentdata.cpp:538
 namespace f4m_141b9d9a0 {
@@ -2724,27 +2660,6 @@ void BSGeometrySegmentData_UpdateDrawData(BSGeometrySegmentData* thisPtr)
 }
 }   // namespace f4m_141b9ddb0
 
-// @f4 0x141b9de90
-// BSGeometrySegmentData::ClearDrawData   bsgeometrysegmentdata.cpp:964
-namespace f4m_141b9dea0 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
-
-struct Table_141b9dea0 {
-    char unk00[0x20];
-    void** buckets;       // 20
-    unsigned int count;   // 28
-    unsigned int unk2c;   // 2c
-    unsigned int size;    // 30
-};
-
-// src: reasoned; clears every bucket and the element count. Name unknown.
-void BSGeometrySegmentData_ClearDrawData(Table_141b9dea0* table)
-{
-    memset(table->buckets, 0, (unsigned long long)table->size * 8);
-    table->count = 0;
-}
-}   // namespace f4m_141b9dea0
-
 // @f4 0x141b9dec0
 // BSGeometrySegmentData::AddSegmentToDrawDataIfEnabled   bsgeometrysegmentdata.cpp:1051
 namespace f4m_141b9ded0 {
@@ -2860,52 +2775,6 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t startIndex, uint32_t num
     draw.numPrimitives = numPrimitives;
 }
 }   // namespace f4m_141b9df50
-
-// @f4 0x141b9e0a0
-// BSGeometrySegmentData::MergeOverlappingDraws   bsgeometrysegmentdata.cpp:971
-namespace f4m_141b9e0b0 {
-// Per-draw data: the first vertex index of the draw and its primitive count.
-class BSGeometrySegmentData
-{
-public:
-    struct DrawData
-    {
-        unsigned int uiStartIndex;
-        unsigned int uiNumPrimitives;
-    };
-
-    char pad0[0x20];
-    DrawData* pSegmentDrawData; // 0x20
-    unsigned int uiNumDraws;    // 0x28
-
-    void MergeOverlappingDraws();
-};
-
-// src: PC_PDB_2019 0x141b9e0b0
-void BSGeometrySegmentData::MergeOverlappingDraws()
-{
-    if (uiNumDraws <= 1)
-        return;
-
-    for (unsigned int i = uiNumDraws - 1; i > 0; i--)
-    {
-        unsigned int curStart = pSegmentDrawData[i].uiStartIndex / 3;
-        DrawData* pPrev = &pSegmentDrawData[i - 1];
-        unsigned int prevEnd = pSegmentDrawData[i - 1].uiStartIndex / 3 + pPrev->uiNumPrimitives;
-
-        if (prevEnd < curStart)
-            continue;
-
-        unsigned int curEnd = curStart + pSegmentDrawData[i].uiNumPrimitives;
-        unsigned int start = pPrev->uiStartIndex < pSegmentDrawData[i].uiStartIndex ? pPrev->uiStartIndex : pSegmentDrawData[i].uiStartIndex;
-        unsigned int end = prevEnd > curEnd ? prevEnd : curEnd;
-
-        pPrev->uiStartIndex = start;
-        pPrev->uiNumPrimitives = end - start / 3;
-        uiNumDraws--;
-    }
-}
-}   // namespace f4m_141b9e0b0
 
 // @f4 0x141b9e140
 // BSGeometrySegmentData::StoreSegmentState   bsgeometrysegmentdata.cpp:1075

@@ -267,12 +267,3 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVaria
 	return false;
 }
 }   // namespace f4m_1418d22d0
-
-// @f4 0x1418d2610
-// hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<bool,float>::convert   hkbvariablebindingsetutils.inl:85
-namespace f4m_1418d2620 {
-bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert(const float* value)
-{
-    return 0.0f != *value;
-}
-}   // namespace f4m_1418d2620

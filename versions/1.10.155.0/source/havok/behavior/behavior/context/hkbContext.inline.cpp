@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbContext.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbWorld;
+class __declspec(dllexport) hkbCharacter;
+class __declspec(dllexport) hkbPhysicsInterface;
 class __declspec(dllexport) hkbEventBase;
 
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
@@ -8,12 +11,16 @@ class __declspec(dllexport) hkbEventBase;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
+#include "havok/source/behavior/behavior/world/hkbworld.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
 #include "havok/source/common/base/container/queue/hkqueue.h"
 #endif
@@ -21,12 +28,19 @@ class __declspec(dllexport) hkbEventBase;
 template unsigned __int64 hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::StoreCast<hkbNode const *>(hkbNode const *);
 template void hkArrayUtil::constructWithCopy<hkbSharedEventQueue::QueueEntry>(hkbSharedEventQueue::QueueEntry *, int, hkbSharedEventQueue::QueueEntry const &, hkTrait::TraitBool<0>);
 template hkbSharedEventQueue::QueueEntry const * hkAddByteOffsetConst<hkbSharedEventQueue::QueueEntry>(hkbSharedEventQueue::QueueEntry const *, __int64);
+template hkRefPtr<hkbPhysicsInterface>::hkRefPtr(hkbPhysicsInterface *);
+template hkRefPtr<hkbPhysicsInterface>::hkRefPtr();
+template hkRefPtr<hkbPhysicsInterface>::~hkRefPtr();
+template void hkRefPtr<hkbPhysicsInterface>::operator=(hkRefPtr<hkbPhysicsInterface> const &);
+template void hkRefPtr<hkbPhysicsInterface>::operator=(hkbPhysicsInterface *);
+template hkRefPtr<hkbPhysicsInterface>::operator hkbPhysicsInterface *() const;
 template unsigned __int64 hkPointerMapCast<hkbNode const *, unsigned __int64>::StoreCast(hkbNode const *);
 template void hkArrayBase<hkbSharedEventQueue::QueueEntry>::_pushBack(hkMemoryAllocator &, hkbSharedEventQueue::QueueEntry const &);
 template unsigned int hkFlags<hkbNodeInfo::Flags, signed char>::anyIsSet(signed char) const;
 template int hkArrayBase<hkbSharedEventQueue::QueueEntry>::getCapacity() const;
 template hkBool hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::hasKey(hkbNode const *) const;
 template void hkArray<hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::pushBack(hkbSharedEventQueue::QueueEntry const &);
+template hkbPhysicsInterface * hkRefPtr<hkbPhysicsInterface>::val() const;
 
 #ifdef BETAVERSION
 template hkbEvent * hkAllocateChunk<hkbEvent>(int, int);

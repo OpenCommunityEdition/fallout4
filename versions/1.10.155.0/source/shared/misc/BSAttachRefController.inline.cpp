@@ -1,8 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSAttachRefController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "gamebryo/corelibs/nimain/niflags.h"
-#include "shared/misc/bsattachrefcontroller.h"
+class __declspec(dllexport) NiUpdateData;
+class __declspec(dllexport) BSAttachRefController;
+class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) NiTimeController;
 #ifdef BETAVERSION
+class __declspec(dllexport) NiRTTI;
+#endif
+
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "shared/misc/bsattachrefcontroller.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #endif

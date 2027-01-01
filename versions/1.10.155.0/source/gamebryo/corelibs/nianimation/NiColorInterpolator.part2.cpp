@@ -209,36 +209,6 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiCol
 }
 }   // namespace f4m_141c1f0f0
 
-// @f4 0x141c1f350
-// NiColorInterpolator::GetChannelPosed   nicolorinterpolator.cpp:105
-namespace f4m_141c1f360 {
-struct ColorInterpolator {
-    char base[0x18];
-    float red;
-    float green;
-    float blue;
-    float alpha;
-    void* keyframes;
-};
-
-extern float NiInterpolator_INVALID_COLORA;
-extern float DAT_14384aa74;
-extern float DAT_14384aa78;
-extern float DAT_14384aa7c;
-
-bool NiColorInterpolator_GetChannelPosed(const ColorInterpolator* interpolator)
-{
-    if (interpolator->keyframes)
-        return false;
-
-    if (NiInterpolator_INVALID_COLORA == interpolator->red && DAT_14384aa74 == interpolator->green &&
-        DAT_14384aa78 == interpolator->blue && DAT_14384aa7c == interpolator->alpha)
-        return false;
-
-    return true;
-}
-}   // namespace f4m_141c1f360
-
 // @f4 0x141c1f3a0
 // NiColorInterpolator::Collapse   nicolorinterpolator.cpp:115
 namespace f4m_141c1f3b0 {

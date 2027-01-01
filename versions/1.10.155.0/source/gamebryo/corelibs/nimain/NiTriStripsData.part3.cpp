@@ -90,30 +90,6 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141bd65a0
 
-// @f4 0x141bd6710
-// NiTriStripsData::LinkObject   nitristripsdata.cpp:299
-namespace f4m_141bd6720 {
-void NiTriBasedGeomData_LinkObject();
-
-void NiTriStripsData_LinkObject(void)
-{
-    NiTriBasedGeomData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd6720
-
-// @f4 0x141bd6720
-// NiTriStripsData::RegisterStreamables   nitristripsdata.cpp:304
-namespace f4m_141bd6730 {
-void NiTriBasedGeomData_RegisterStreamables();
-
-void NiTriStripsData_RegisterStreamables(void)
-{
-    NiTriBasedGeomData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd6730
-
 // @f4 0x141bd6730
 // NiTriStripsData::SaveBinary   nitristripsdata.cpp:309
 namespace f4m_141bd6740 {
@@ -195,48 +171,6 @@ void NiTriStripsData::SaveBinary(NiStream& stream)
     }
 }
 }   // namespace f4m_141bd6740
-
-// @f4 0x141bd6830
-// NiTriStripsData::IsEqual   nitristripsdata.cpp:328
-namespace f4m_141bd6840 {
-// src: RTTI (class name)
-class NiTriStripsData;
-bool NiTriBasedGeomData_IsEqual(NiTriStripsData* self, NiTriStripsData* other);
-
-// src: RTTI (class name; this is its virtual function slot 31)
-class NiTriStripsData {
-public:
-    uint8_t unk00[0x70];
-    uint16_t unk70;
-    uint8_t unk72[0xe];
-    uint16_t stripCount;    // 0x80
-    uint16_t unk82;
-    uint32_t unk84;
-    uint16_t* stripLengths; // 0x88
-    uint16_t* points;       // 0x90
-
-    bool NiTriStripsData_IsEqual(NiTriStripsData* other);
-};
-
-bool NiTriStripsData::NiTriStripsData_IsEqual(NiTriStripsData* other)
-{
-    if (!NiTriBasedGeomData_IsEqual(this, other))
-        return false;
-    if (stripCount != other->stripCount)
-        return false;
-    for (uint32_t i = 0; i < stripCount; ++i) {
-        if (stripLengths[i] != other->stripLengths[i])
-            return false;
-    }
-    uint16_t total = stripCount + stripCount + unk70;
-    uint32_t pointCount = total;
-    for (uint32_t i = 0; i < pointCount; ++i) {
-        if (points[i] != other->points[i])
-            return false;
-    }
-    return true;
-}
-}   // namespace f4m_141bd6840
 
 // @f4 0x141bd69d0
 // NiTriStripsData::NiTriStripsData   nitristripsdata.cpp:34
@@ -755,118 +689,6 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 }
 }   // namespace f4m_141bd6de0
 
-// @f4 0x141bd6e50
-// NiTriStripsData::NiTriStripsData   nitristripsdata.cpp:142
-namespace f4m_141bd6e60 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x78];
-	unsigned short u80;
-	char pad82[0x6];
-	unsigned __int64 u88;
-	unsigned __int64 u90;
-};
-extern void* DAT_142e1aed8[];
-void NiTriBasedGeomData_ctor_2(Object* apThis);
-
-Object* NiTriStripsData_ctor(Object* apThis)
-{
-	NiTriBasedGeomData_ctor_2(apThis);
-	apThis->pVtable = DAT_142e1aed8;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	return apThis;
-}
-}   // namespace f4m_141bd6e60
-
-// @f4 0x141bd6f90
-// NiTriStripsData::GetTriangleIndices   nitristripsdata.cpp:199
-namespace f4m_141bd6fa0 {
-// src: RTTI (.?AVNiTriStripsData@@); fields from this function, names from the modding community (Gamebryo)
-class NiTriStripsData {
-public:
-    virtual ~NiTriStripsData();
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    uint16_t* stripLengths;  // 88
-    uint16_t* stripLists;    // 90
-};
-
-// src: modding community (NiTriBasedGeomData::GetTriangleIndices, overridden by NiTriStripsData) and RTTI. Finds the
-// strip that holds triangle index and returns its three vertex indices, swapping the first two on odd triangles so
-// every triangle keeps the same winding.
-void GetTriangleIndices(NiTriStripsData* data, uint16_t index, uint16_t& i0, uint16_t& i1, uint16_t& i2)
-{
-    uint16_t* strip = data->stripLists;
-    uint16_t triangles;
-    uint16_t j = 0;
-    while (index >= (triangles = data->stripLengths[j] - 2)) {
-        index -= triangles;
-        strip += data->stripLengths[j++];
-    }
-    if (index & 1) {
-        i0 = strip[index + 1];
-        i1 = strip[index];
-    } else {
-        i0 = strip[index];
-        i1 = strip[index + 1];
-    }
-    i2 = strip[index + 2];
-}
-}   // namespace f4m_141bd6fa0
-
-// @f4 0x141bd7030
-// NiTriStripsData::SetData   nitristripsdata.cpp:393
-namespace f4m_141bd7040 {
-typedef uint64_t (*StoredCallback1)();
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-
-void NiTriStripsData_SetData(int64_t *argument1,uint16_t argument2,int64_t argument3,int64_t argument4)
-
-
-
-{
-
-  int64_t value1;
-
-  
-
-  value1 = (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x128)))();
-
-  if (value1 != 0) {
-
-    (*reinterpret_cast<const StoredCallback2*>((*argument1 + 0x130)))((uint64_t)(argument1), (uint64_t)(0));
-
-  }
-
-  *(uint16_t *)(argument1 + 0x10) = argument2;
-
-  argument1[0x11] = argument3;
-
-  argument1[0x12] = argument4;
-
-  return;
-
-}
-}   // namespace f4m_141bd7040
-
 // @f4 0x141bd70a0
 // NiTriStripsData::Replace   nitristripsdata.cpp:164
 namespace f4m_141bd70b0 {
@@ -1010,21 +832,6 @@ void NiTriStripsData::Replace(unsigned short usStrips, unsigned short* pusStripL
 }
 }   // namespace f4m_141bd70b0
 
-// @f4 0x141bd7210
-// NiTriStripsData::GetStripData   nitristripsdata.cpp:239
-namespace f4m_141bd7220 {
-extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_t* out1, uint64_t* out2, uint32_t* out3)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *out0 = *reinterpret_cast<uint16_t*>(p + 0x80);
-    *out1 = *reinterpret_cast<uint64_t*>(p + 0x88);
-    *out2 = *reinterpret_cast<uint64_t*>(p + 0x90);
-    uint16_t a = *reinterpret_cast<uint16_t*>(p + 0x70);
-    uint16_t b = *reinterpret_cast<uint16_t*>(p + 0x80);
-    *out3 = static_cast<uint32_t>(static_cast<uint16_t>(a + b + b));
-}
-}   // namespace f4m_141bd7220
-
 // @f4 0x141bd7250
 // NiTriStripsData::GetBlockAllocationSize   nitristripsdata.cpp:376
 namespace f4m_141bd7260 {
@@ -1074,33 +881,6 @@ void* NiObjectGroup_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141bd72b0
-
-// @f4 0x141bd7300
-// NiTriStripsData::`scalar deleting destructor'
-namespace f4m_141bd7310 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class NiTriStripsData;
-
-void NiTriStripsData_dtor(NiTriStripsData* object);  // NiTriStripsData's destructor
-
-// src: RTTI (slot 0 of NiTriStripsData's vtable, .?AVNiTriStripsData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiTriStripsData* object, unsigned int flags)
-{
-    NiTriStripsData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141bd7310
 
 // @f4 0x141bd7390
 // NiObjectGroup::DecRefCount   niobjectgroup.inl:24

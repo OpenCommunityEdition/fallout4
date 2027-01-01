@@ -184,43 +184,6 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
 }
 }   // namespace f4m_141c42db0
 
-// @f4 0x141c42fc0
-// NiPoint3Interpolator::GetChannelPosed   nipoint3interpolator.cpp:106
-namespace f4m_141c42fd0 {
-// Posed (any channel) when there is no key data and the value differs from the invalid point in any
-// component.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-extern NiPoint3 NiInterpolator_INVALID_POINT3;   // the point that marks an interpolator's value as invalid
-
-// src: RTTI (NiPosData)
-class NiPosData : public NiObject
-{
-};
-
-// src: RTTI (NiPoint3Interpolator)
-class NiPoint3Interpolator : public NiObject
-{
-public:
-    bool NiPoint3Interpolator_GetChannelPosed(uint16_t channel) const;
-
-    unsigned char unknown010[0x8];
-    NiPoint3 value;
-    unsigned char unknown024[0x4];
-    NiPosData* data;
-};
-
-bool NiPoint3Interpolator::NiPoint3Interpolator_GetChannelPosed(uint16_t channel) const
-{
-    if (data != NULL)
-        return false;
-    if (NiInterpolator_INVALID_POINT3.x != value.x || NiInterpolator_INVALID_POINT3.y != value.y || NiInterpolator_INVALID_POINT3.z != value.z)
-        return true;
-    return false;
-}
-}   // namespace f4m_141c42fd0
-
 // @f4 0x141c43000
 // NiPoint3Interpolator::Collapse   nipoint3interpolator.cpp:116
 namespace f4m_141c43010 {

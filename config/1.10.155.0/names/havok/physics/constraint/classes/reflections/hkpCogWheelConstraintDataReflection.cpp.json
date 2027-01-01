@@ -33,13 +33,6 @@
 "?init_hkpCogWheelConstraintDataAtomsClass@f4m_142b07ed0@@YAXXZ": "`dynamic initializer for 'hkpCogWheelConstraintDataAtomsClass''",
 "?init_hkpCogWheelConstraintDataClass@f4m_142b07f30@@YAXXZ": "`dynamic initializer for 'hkpCogWheelConstraintDataClass''",
 "?init_hkpCogWheelConstraintDataTypeInfo@f4m_142b07fa0@@YAXXZ": "`dynamic initializer for 'hkpCogWheelConstraintDataTypeInfo''",
-"?target_141df1d90@f4m_141df1d90@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpCogWheelConstraintData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141df1d40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpCogWheelConstraintData_op_delete@f4m_141df1d40@@YAXPEAUGameObject@1@_K@Z": "??3hkpCogWheelConstraintData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

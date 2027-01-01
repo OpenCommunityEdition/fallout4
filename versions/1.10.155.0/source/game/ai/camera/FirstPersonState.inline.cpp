@@ -4,6 +4,12 @@ class __declspec(dllexport) FirstPersonState;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) PlayerControls;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/camera/firstpersonstate.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/movement/playercontrols.h"

@@ -382,30 +382,6 @@ void NiObjectGarbage_ClearAll(bool tryOnly) {
 }
 }   // namespace f4m_141ba5b50
 
-// @f4 0x141ba5dc0
-// NiObjectGarbage::IsEmpty   niobjectgarbage.cpp:133
-namespace f4m_141ba5dd0 {
-extern uint32_t DAT_143848b70;
-
-bool NiObjectGarbage_IsEmpty()
-{
-    return DAT_143848b70 == 0;
-}
-}   // namespace f4m_141ba5dd0
-
-// @f4 0x141ba5de0
-// NiObjectGarbage::GetCount   niobjectgarbage.cpp:141
-namespace f4m_141ba5df0 {
-// mov eax, dword ptr [rip -> DAT_143848b70]. // src: reasoned name
-
-extern "C" { extern int DAT_143848b70; }
-
-int NiObjectGarbage_GetCount(void)
-{
-    return DAT_143848b70;
-}
-}   // namespace f4m_141ba5df0
-
 // @f4 0x142aeed10
 // `dynamic initializer for 'NiObjectGarbage::CritSec''   niobjectgarbage.cpp:34
 namespace f4m_142aeed20 {

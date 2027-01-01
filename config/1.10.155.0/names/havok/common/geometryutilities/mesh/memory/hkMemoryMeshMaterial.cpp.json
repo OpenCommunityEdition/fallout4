@@ -52,12 +52,5 @@
 "DAT_142ea39a8": "??_7hkMemoryMeshMaterial@@6B@",
 "hkMemoryMeshMaterial_dtor": "??1hkMemoryMeshMaterial@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"5": {
-"?hkMemoryMeshMaterial_op_delete@f4m_141f5a5e0@@YAXPEAUGameObject@1@_K@Z": "??3hkMemoryMeshMaterial@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f5a5e0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"DAT_142ea39a8": "??_7hkMemoryMeshMaterial@@6B@",
-"hkMemoryMeshMaterial_dtor": "??1hkMemoryMeshMaterial@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

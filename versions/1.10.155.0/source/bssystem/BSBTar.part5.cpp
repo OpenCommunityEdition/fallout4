@@ -10,38 +10,6 @@
 #include "BSScrapArray.h"
 #include <cstdint>
 
-// @f4 0x141b616c0
-// BTar::SourceFile::SourceFile   bsbtar.cpp:225
-namespace f4m_141b616d0 {
-void BSFixedString_ctor(void* object, void* source);
-
-struct Pair_141b616d0 {
-    char first[8];   // 00
-    char second[8];  // 08
-};
-
-// src: reasoned; copies the source into both halves (BSFixedString_ctor) and returns the pair. Name unknown.
-Pair_141b616d0* BTar_SourceFile_ctor(Pair_141b616d0* pair, void* source)
-{
-    BSFixedString_ctor(pair, source);
-    BSFixedString_ctor(pair->second, source);
-    return pair;
-}
-}   // namespace f4m_141b616d0
-
-// @f4 0x141b61700
-// BTar::SourceFile::SourceFile   bsbtar.cpp:235
-namespace f4m_141b61710 {
-void BSFixedString_ctor(NiObject* object1, NiObject* object2);
-
-NiObject* BTar_SourceFile_ctor_2(NiObject* object1, NiObject* object2, NiObject* object3)
-{
-    BSFixedString_ctor(object1, object2);
-    BSFixedString_ctor(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8), object3);
-    return object1;
-}
-}   // namespace f4m_141b61710
-
 // @f4 0x141b61740
 // BTar::CalculateSize   bsbtar.cpp:243
 namespace f4m_141b61750 {

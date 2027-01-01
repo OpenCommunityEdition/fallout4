@@ -5,25 +5,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141bdfa40
-// NiCollisionSDM::NiCollisionSDM   nicollisionsdm.cpp:20
-namespace f4m_141bdfa50 {
-extern int siCounter;
-
-void NiCollisionSDM_Init();
-void NiCollisionSDM_Shutdown();
-void NiStaticDataManager_AddLibrary(void (*init)(), void (*shutdown)());
-
-// src: reasoned; registers the init and shutdown functions on the first use (a reference-counted static setup). Name unknown.
-void* NiCollisionSDM_ctor(void* object)
-{
-    if (siCounter++ == 0) {
-        NiStaticDataManager_AddLibrary(NiCollisionSDM_Init, NiCollisionSDM_Shutdown);
-    }
-    return object;
-}
-}   // namespace f4m_141bdfa50
-
 // @f4 0x141bdfa80
 // NiCollisionSDM::Init   nicollisionsdm.cpp:28
 namespace f4m_141bdfa90 {

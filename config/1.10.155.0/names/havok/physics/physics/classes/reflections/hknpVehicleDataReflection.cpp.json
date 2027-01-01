@@ -29,23 +29,5 @@
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpVehicleData_dtor": "??1hknpVehicleData@@UEAA@XZ"
-},
-"2": {
-"??1?$hkArray_141e07920@UElem_141e07920@f4m_141e07920@@@f4m_141e07920@@QEAA@XZ": "??1?$hkArray@UWheelComponentParams@hknpVehicleData@@UhkContainerHeapAllocator@@@@QEAA@XZ",
-"??1?$hkArray_141e07c50@UElem_141e07c50@f4m_141e07c50@@@f4m_141e07c50@@QEAA@XZ": "?clearAndDeallocate@?$hkArray@UWheelComponentParams@hknpVehicleData@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?hkArrayBase_clearAndDeallocate@f4m_141e07b80@@YAXPEAUBuffer_141e07b80@1@PEAVAllocator_141e07b80@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@UWheelComponentParams@hknpVehicleData@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkArrayBase_ctor_2@Obj_141e07890@f4m_141e07890@@QEAAPEAXXZ": "??0?$hkArrayBase@UWheelComponentParams@hknpVehicleData@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkArrayUtil_destruct_2@f4m_141e07850@@YAXXZ": "??$destruct@UWheelComponentParams@hknpVehicleData@@@hkArrayUtil@@SAXPEAUWheelComponentParams@hknpVehicleData@@HU?$TraitBool@$0A@@hkTrait@@@Z",
-"?hkArray_ctor_2@Obj_141e07870@f4m_141e07870@@QEAAPEAXXZ": "??0?$hkArray@UWheelComponentParams@hknpVehicleData@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e07a70@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpVehicleData_op_delete@f4m_141e07a70@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleData@@SAXPEAX_K@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpVehicleData_dtor": "??1hknpVehicleData@@UEAA@XZ"
-},
-"4": {
-"??1hknpVehicleData@f4m_141e079a0@@UEAA@XZ": "??1hknpVehicleData@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141e079a0@@6B@": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141e079a0@@3VAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }
 }

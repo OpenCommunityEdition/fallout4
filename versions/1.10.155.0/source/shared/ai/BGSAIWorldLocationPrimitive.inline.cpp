@@ -17,12 +17,18 @@ class __declspec(dllexport) NiRefObject;
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bshandlerefobject.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -35,27 +41,61 @@ class __declspec(dllexport) NiRefObject;
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsprimitive.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/pathfinding/pathing/pathfind.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template bool BGSLoadGameBuffer::LoadFormID<TESObjectREFR>(TESObjectREFR *&);
+template void BGSSaveGameBuffer::SaveFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int);
 template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::BSAutoLock(BSReadWriteLock &);
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::BSAutoLockWriteLockPolicy();
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::BSPointerHandle();
+template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>::BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
+template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>::BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template BSUntypedPointerHandle<21, 5>::BSUntypedPointerHandle();
 template NiPointer<BSHandleRefObject>::NiPointer();
+template NiPointer<TESObjectREFR>::NiPointer();
+template BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::Entry();
 template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::~BSAutoLock();
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::~BSAutoLockWriteLockPolicy();
 template NiPointer<BSHandleRefObject>::~NiPointer();
+template NiPointer<TESObjectREFR>::~NiPointer();
+template BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::~Entry();
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::operator=(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template NiPointer<BSHandleRefObject> & NiPointer<BSHandleRefObject>::operator=(BSHandleRefObject *);
+template NiPointer<TESObjectREFR> & NiPointer<TESObjectREFR>::operator=(TESObjectREFR *);
 template bool BSUntypedPointerHandle<21, 5>::operator==(BSUntypedPointerHandle<21, 5> const &) const;
+template bool NiPointer<TESObjectREFR>::operator!=(TESObjectREFR *) const;
+template NiPointer<TESObjectREFR>::operator TESObjectREFR *() const;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::Acquire(BSHandleRefObject *);
+template TESObjectREFR * NiPointer<TESObjectREFR>::Acquire(TESObjectREFR *);
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(TESObjectREFR *);
+template struct Emit<const NiPoint3A & (TESObjectREFR::*)() const, &TESObjectREFR::GetAngleOnReference>;
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetCurrentHandle(TESObjectREFR const *);
+template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(TESObjectREFR *);
+template struct Emit<TESBoundObject * (TESObjectREFR::*)() const, &TESObjectREFR::GetObjectReference>;
 template ExtraDataList * BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &, NiPointer<TESObjectREFR> &);
+template bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, NiPointer<TESObjectREFR> &);
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IncrementAge();
 template bool BSUntypedPointerHandle<21, 5>::IsBitwiseNull() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IsInUse() const;
+template bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template bool BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IsValid(unsigned int) const;
 template void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock &);
 template unsigned int BSUntypedPointerHandle<21, 5>::QAge() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::QAge() const;
+template struct Emit<ExtraDataList & (TESObjectREFR::*)(), &TESObjectREFR::QExtra>;
 template unsigned int BSUntypedPointerHandle<21, 5>::QIndex() const;
 template Pathing & BSTSingletonSDM<Pathing, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template Pathing & BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::QInstance();
@@ -63,6 +103,7 @@ template Pathing *& BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpS
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::QNextFreeEntry() const;
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationPrimitive, BGSAIWorldLocation>::QType() const;
 template void NiPointer<BSHandleRefObject>::Release(BSHandleRefObject *);
+template void NiPointer<TESObjectREFR>::Release(TESObjectREFR *);
 template void BSUntypedPointerHandle<21, 5>::Set(unsigned int, unsigned int);
 template void BSUntypedPointerHandle<21, 5>::SetBitwiseNull();
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::SetInUse();

@@ -81,43 +81,6 @@ void NiBoolData::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141c33500
 
-// @f4 0x141c335d0
-// NiBoolData::LinkObject   nibooldata.cpp:132
-namespace f4m_141c335e0 {
-void NiObject_LinkObject();
-
-void NiBoolData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c335e0
-
-// @f4 0x141c335e0
-// NiBoolData::RegisterStreamables   nibooldata.cpp:137
-namespace f4m_141c335f0 {
-// src: PC_PDB_2019 0x141c335f0
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);
-};
-
-class NiBoolData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream) override;
-};
-
-// src: PC_PDB_2019 0x141c335f0
-bool NiBoolData::RegisterStreamables(NiStream& stream)
-{
-    return NiObject::RegisterStreamables(stream);
-}
-}   // namespace f4m_141c335f0
-
 // @f4 0x141c335f0
 // NiBoolData::SaveBinary   nibooldata.cpp:142
 namespace f4m_141c33600 {
@@ -288,28 +251,6 @@ namespace f4m_141c33890 {
 typedef void(*DeleteKeys)(void*);extern DeleteKeys DAT_145c0b450[];extern unsigned char DAT_145c0b7fe[];struct Track{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void Track::NiBoolData_ReplaceAnim(void* input,unsigned n,int t){if(keys)DAT_145c0b450[type](keys);if(input&&n){unsigned char s=DAT_145c0b7fe[t];stride=s;count=n;keys=input;type=t;}else{count=0;keys=0;type=0;stride=0;}}
 }   // namespace f4m_141c33890
 
-// @f4 0x141c33950
-// NiBoolData::GuaranteeKeysAtStartAndEnd   nibooldata.cpp:63
-namespace f4m_141c33960 {
-uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
-
-void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t arg1, float arg2, float arg3)
-{
-    uint64_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (value1 <= 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(5, value3, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x10, arg2, arg3);
-    const uint64_t value6 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value6;
-    return;
-}
-}   // namespace f4m_141c33960
-
 // @f4 0x141c339a0
 // NiBoolData::GetSequenceData   nibooldata.cpp:74
 namespace f4m_141c339b0 {
@@ -416,19 +357,6 @@ void NiBoolData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obj
     }
 }
 }   // namespace f4m_141c339b0
-
-// @f4 0x141c33ad0
-// CreateNS_NiBoolData::Create   nibooldata.cpp:99
-namespace f4m_141c33ae0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBoolData_CreateObject();
-
-void CreateNS_NiBoolData_Create(void)
-{
-    NiBoolData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c33ae0
 
 // @f4 0x141c33b00
 // NiBoolData::NiBoolData   nibooldata.inl:18

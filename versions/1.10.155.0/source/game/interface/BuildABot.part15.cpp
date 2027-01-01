@@ -4859,38 +4859,6 @@ bool lambda_a2667641_op_call(Holder* self, void* context)
 }
 }   // namespace f4m_1409edc20
 
-// @f4 0x1409edc70
-// <lambda_d208a4e3dbbf0a925b7d6401f837365f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409edc80 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_d208a4e3_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409edc80
-
 // @f4 0x1409edcf0
 // <lambda_2fc8691ba9d4bdf9cd9b9a0966db9a6b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1409edd00 {
@@ -4954,67 +4922,6 @@ bool lambda_26932a30_op_call(const RegistryKey* key, RegistryItem* const& item)
     return false;
 }
 }   // namespace f4m_1409edd80
-
-// @f4 0x1409ede00
-// <lambda_3796fd18cbed2be2607185e9aeabe0af>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409ede10 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1409ede10 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1409ede10 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1409ede10* DAT_1438ccfd0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry1409ede10* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_3796fd18_op_call(void* context, Entry1409ede10** item)
-{
-    EntryManager1409ede10* manager = DAT_1438ccfd0;
-    Entry1409ede10* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1409ede10
-
-// @f4 0x1409ede50
-// <lambda_3796fd18cbed2be2607185e9aeabe0af>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409ede60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3796fd18(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409ede60
 
 // @f4 0x1409eded0
 // <lambda_5819177236ca107d6e517d1d46c118fd>::operator()   bsqueuedresourcecollection.h:251
@@ -6712,110 +6619,6 @@ inline void CollectNodes(BuildABot::ModTreeNode* apNode, BSScrapArray<BuildABot:
 template BSContainer::ForEachResult BSTArray<BuildABot::ModTreeNode*, BSTArrayHeapAllocator>::ForEach<lambda_f469b7090e0e7d30a1eda196568530e4>(
     const lambda_f469b7090e0e7d30a1eda196568530e4& arFunctor) const;
 }   // namespace f4m_1409efae0
-
-// @f4 0x1409efb60
-// BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta> >   bsanimationgraphmanager.h:157
-namespace f4m_1409efb70 {
-// Under memory context 0x73 and the owner's lock: walks the owner's small
-// array and hands each element whose object has the wanted exact type to the
-// visitor, stopping once the visitor asks to stop.
-
-extern __declspec(thread) uint32_t etMemContextS;
-extern void* BShkbAnimationGraph_GraphTypeName;
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void** BShkbAnimationGraph_GetGraphTypeImpl(void* element);
-int BuildABot_ChangeRegistrationForTransformDelta_op_call(void* visitor, void* element);
-
-struct ContextSave_FUN_1409efb70
-{
-    explicit ContextSave_FUN_1409efb70(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
-    void Restore() { etMemContextS = old; }
-    uint32_t old;
-};
-
-struct LockGuard_FUN_1409efb70
-{
-    explicit LockGuard_FUN_1409efb70(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
-    void Release()
-    {
-        if (lock)
-        {
-            lock->Unlock();
-        }
-    }
-    BSSpinLock* lock;
-};
-
-struct Owner_FUN_1409efb70
-{
-    char pad00[0x40];
-    uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
-    char pad54[0xc8 - 0x54];
-    BSSpinLock lock;       // c8
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph(Owner_FUN_1409efb70* owner, void** visitor)
-{
-    ContextSave_FUN_1409efb70 save(0x73);
-    LockGuard_FUN_1409efb70 guard(&owner->lock);
-    int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
-    {
-        if (result != 1)
-            break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
-        void** slot = &data[i];
-        result = 1;
-        if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
-            result = BuildABot_ChangeRegistrationForTransformDelta_op_call(*visitor, *slot);
-    }
-    guard.Release();
-    save.Restore();
-}
-}   // namespace f4m_1409efb70
-
-// @f4 0x1409efc80
-// IAnimationGraphManagerHolder::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta> >   ianimationgraphmanagerholder.h:98
-namespace f4m_1409efc90 {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph, then drops the reference (deleting the result at zero).
-// src: reasoned (the shape of a smart pointer local; name unknown)
-
-class Result_1409efc90 {
-public:
-    virtual ~Result_1409efc90();
-
-    volatile long refCount;  // 08
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph(Result_1409efc90* a_result, void* a_arg);
-
-class Object_1409efc90 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result_1409efc90** a_result);  // 20
-
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph(void* a_arg);
-};
-
-void Object_1409efc90::IAnimationGraphManagerHolder_ForEachAnimationGraph(void* a_arg)
-{
-    Result_1409efc90* result = 0;
-    if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph(result, a_arg);
-    }
-    Result_1409efc90* held = result;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
-        delete held;
-    }
-}
-}   // namespace f4m_1409efc90
 
 // @f4 0x1409efcd0
 // BGSObjectInstanceExtra::ForEachAttachmentAndIndex<<lambda_afbc0fb9bb830cc44bd7c5a9aa3df70f> >   bgsobjectinstanceextra.h:175
@@ -9017,52 +8820,6 @@ void BSTTupleBGSMod_Attachment_ModUcharArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_1409f25b0
 
-// @f4 0x1409f30e0
-// BuildABot::ModTreeNode::~ModTreeNode   buildabot.h:75
-namespace f4m_1409f30f0 {
-// A heap array laid out as the engine's BSTArray: allocator block, then element count.
-struct HeapArray
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ArrayPairOwner
-{
-    void* unk00;
-    HeapArray first;
-    HeapArray second;
-};
-
-void ClearArray_f(HeapArray* array, bool release);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void BSFixedString_dtor(ArrayPairOwner* owner);
-
-static inline void ClearArray(HeapArray* array)
-{
-    if (array->allocator.data)
-    {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-}
-
-// Releases both arrays, destroys them, then runs the base teardown.
-void BuildABot_ModTreeNode_dtor(ArrayPairOwner* owner)
-{
-    ClearArray_f(&owner->first, true);
-    ClearArray(&owner->second);
-    ClearArray(&owner->second);
-    BSTArrayBase_dtor(&owner->second.base);
-    BSTArrayHeapAllocator_dtor(&owner->second.allocator);
-    ClearArray(&owner->first);
-    BSTArrayBase_dtor(&owner->first.base);
-    BSTArrayHeapAllocator_dtor(&owner->first.allocator);
-    BSFixedString_dtor(owner);
-}
-}   // namespace f4m_1409f30f0
-
 // @f4 0x1409f3590
 // BSTSetBase<BSTSetTraits<BGSKeyword const *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_5b65a8b54432dcb9c63fc9a0e26454bf> >::operator()   bstset.h:155
 namespace f4m_1409f35a0 {
@@ -9141,38 +8898,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_op_call_2(void* functor, void* co
     return 1;
 }
 }   // namespace f4m_1409f3630
-
-// @f4 0x1409f3650
-// AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>::operator()   animationsystemutils_visitor.h:28
-namespace f4m_1409f3660 {
-struct UnkTyped_1409f3660
-{
-    void* type;  // 00
-};
-
-struct UnkOwner_1409f3660
-{
-    void* handler;  // 00
-};
-
-extern void* BShkbAnimationGraph_GraphTypeName;
-
-UnkTyped_1409f3660* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
-int BuildABot_ChangeRegistrationForTransformDelta_op_call(void* handler, void* object, UnkTyped_1409f3660* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_op_call(UnkOwner_1409f3660* owner, void** object)
-{
-    int result = 1;
-    if (*object)
-    {
-        UnkTyped_1409f3660* typed = BShkbAnimationGraph_GetGraphTypeImpl(*object);
-        if (typed->type == BShkbAnimationGraph_GraphTypeName)
-        {
-            result = BuildABot_ChangeRegistrationForTransformDelta_op_call(owner->handler, *object, typed);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1409f3660
 
 // @f4 0x1409f36b0
 // BuildABot::ChangeRegistrationForTransformDelta::operator()   buildabot.cpp:105
@@ -9742,18 +9467,6 @@ void BuildABot_init_DirectionalExclusionA()
     atexit_f(BuildABot_destroy_DirectionalExclusionA);
 }
 }   // namespace f4m_142a75920
-
-// @f4 0x142a75940
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a75950 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a75950
 
 // @f4 0x142a75950
 // BuildABot::`dynamic initializer for 'EquipWeapFirstKeywords''   buildabot.cpp:543

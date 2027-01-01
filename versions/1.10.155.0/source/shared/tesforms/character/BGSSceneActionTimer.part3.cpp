@@ -985,54 +985,6 @@ void BGSSceneActionTimer_ScriptCallback(void* key, uint32_t typeId)
 }
 }   // namespace f4m_14059d570
 
-// @f4 0x14059d610
-// <lambda_ca60abbb2d9c6f550f74131f92382d70>::operator()   bgsbasealias.h:166
-namespace f4m_14059d620 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_ca60abbb_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14059d620
-
-// @f4 0x14059d640
-// <lambda_ca60abbb2d9c6f550f74131f92382d70>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_14059d650 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_ca60abbb(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14059d650
-
 // @f4 0x14059d680
 // <lambda_abe7f7cf2b7902136262a64cb62d5e5f>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14059d690 {
@@ -1732,17 +1684,6 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext(Owner58* a_this, Ha
 }
 }   // namespace f4m_14059ebb0
 
-// @f4 0x1429d52d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d52e0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d52e0
-
 // @f4 0x1429d52e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d52f0 {
@@ -1878,16 +1819,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_1459daaa8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_1429d5400
-
-// @f4 0x142b6dfa0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6dfb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b6dfb0
 
 // @f4 0x142b6dfb0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -116,30 +116,6 @@ void NiBooleanExtraData::NiBooleanExtraData_LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141bd0360
 
-// @f4 0x141bd03a0
-// NiBooleanExtraData::LinkObject   nibooleanextradata.cpp:51
-namespace f4m_141bd03b0 {
-void NiExtraData_LinkObject();
-
-void NiBooleanExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bd03b0
-
-// @f4 0x141bd03b0
-// NiBooleanExtraData::RegisterStreamables   nibooleanextradata.cpp:56
-namespace f4m_141bd03c0 {
-void NiExtraData_RegisterStreamables();
-
-void NiBooleanExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bd03c0
-
 // @f4 0x141bd03c0
 // NiBooleanExtraData::SaveBinary   nibooleanextradata.cpp:61
 namespace f4m_141bd03d0 {
@@ -220,41 +196,6 @@ void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& stream)
     stream.ostr->Write(&stored, sizeof(stored));
 }
 }   // namespace f4m_141bd03d0
-
-// @f4 0x141bd0410
-// NiBooleanExtraData::IsEqual   nibooleanextradata.cpp:68
-namespace f4m_141bd0420 {
-// Whether another object holds the same value (no object: no).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
-
-// src: RTTI (NiBooleanExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Boolean Data).
-class NiBooleanExtraData : public NiExtraData
-{
-public:
-    bool NiBooleanExtraData_IsEqual(NiObject* object);
-
-    bool booleanData;   // 018
-};
-
-bool NiBooleanExtraData::NiBooleanExtraData_IsEqual(NiObject* object)
-{
-    if (!object)
-        return false;
-    if (booleanData != static_cast<NiBooleanExtraData*>(object)->booleanData)
-        return false;
-    return true;
-}
-}   // namespace f4m_141bd0420
 
 // @f4 0x141bd04f0
 // NiBooleanExtraData::NiBooleanExtraData   nibooleanextradata.inl:18

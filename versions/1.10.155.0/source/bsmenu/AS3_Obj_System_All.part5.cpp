@@ -434,6 +434,53 @@ void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_system:
 }
 }   // namespace f4m_1422a8ed0
 
+// @f4 0x1422a9550
+// Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::SecurityDomain> >::~UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system:   as3_marshalling.h:2156
+namespace f4m_1422a9560 {
+struct VM {
+    uint8_t unk00[0xa8];
+    uint8_t flagA8;
+};
+
+struct RCntPtr {
+    uint8_t unk00[0x20];
+    uint32_t refCount20;
+};
+
+struct UnboxArgV0 {
+    VM* vm00;
+    void* dest08;
+    RCntPtr* ptr10;
+};
+
+extern "C" void AS3_Value_AssignUnsafe(void* dest, RCntPtr* p);
+extern "C" void AS3_RefCountBaseGC_ReleaseInternal(RCntPtr* p);
+
+void target_1422a9560(UnboxArgV0* self) {
+    if (self->vm00->flagA8 == 0) {
+        void* dest = self->dest08;
+        RCntPtr* p = self->ptr10;
+        if (p) {
+            p->refCount20 = (p->refCount20 + 1) & 0x8fbfffff;
+        }
+        AS3_Value_AssignUnsafe(dest, p);
+        if (p && !(reinterpret_cast<uintptr_t>(p) & 1) && (p->refCount20 & 0x3fffff) != 0) {
+            --p->refCount20;
+            AS3_RefCountBaseGC_ReleaseInternal(p);
+        }
+    }
+    RCntPtr* q = self->ptr10;
+    if (q) {
+        if (reinterpret_cast<uintptr_t>(q) & 1) {
+            self->ptr10 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(q) - 1);
+        } else if ((q->refCount20 & 0x3fffff) != 0) {
+            --q->refCount20;
+            AS3_RefCountBaseGC_ReleaseInternal(q);
+        }
+    }
+}
+}   // namespace f4m_1422a9560
+
 // @f4 0x1422a9ae0
 // Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain>::operator=   as3_abc_type.h:193
 namespace f4m_1422a9af0 {

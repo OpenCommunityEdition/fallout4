@@ -49,19 +49,6 @@ void* getVtablehclSimpleWindAction_f()
 }
 }   // namespace f4m_141e01140
 
-// @f4 0x141e01150
-// hclSimpleWindAction::hclSimpleWindAction   hclsimplewindaction.h:85
-namespace f4m_141e01160 {
-struct DispatchObject141e01160 { const void* dispatch; };
-extern const char DAT_142e8c3a8[];
-
-DispatchObject141e01160* hclSimpleWindAction_ctor(DispatchObject141e01160* self)
-{
-    self->dispatch = DAT_142e8c3a8;
-    return self;
-}
-}   // namespace f4m_141e01160
-
 // @f4 0x142b0e4e0
 // `dynamic initializer for 'hclSimpleWindActionClass''   hclsimplewindactionreflection.cpp:63
 namespace f4m_142b0e4f0 {

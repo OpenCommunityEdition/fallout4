@@ -776,54 +776,6 @@ void BGSDialogueBranch_SetStartingTopic(UnkObject* self, void* value) {
 }
 }   // namespace f4m_140560870
 
-// @f4 0x140560870
-// <lambda_782ae04ca8c39eb397bbfb2bfe4c8d1e>::operator()   bgsbasealias.h:166
-namespace f4m_140560880 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_782ae04c_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140560880
-
-// @f4 0x1405608a0
-// <lambda_782ae04ca8c39eb397bbfb2bfe4c8d1e>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1405608b0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_782ae04c(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1405608b0
-
 // @f4 0x1405608e0
 // <lambda_4500315457e197e3996df523e6a4eb67>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1405608f0 {

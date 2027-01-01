@@ -56,12 +56,5 @@
 "?setInWorldSpace@hkpRagdollConstraintData@f4m_14192fc40@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11@Z": "?setInWorldSpace@hkpRagdollConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11@Z",
 "?setRotatedDir@hkVector4f@f4m_141930120@@QEAAXAEBVhkQuaternionf@2@AEBV12@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z",
 "?setSolvingMethod@hkpRagdollConstraintData@f4m_141930530@@UEAAXW4SolvingMethod@hkpConstraintAtom@2@@Z": "?setSolvingMethod@hkpRagdollConstraintData@@UEAAXW4SolvingMethod@hkpConstraintAtom@@@Z"
-},
-"5": {
-"??1hkpRagdollConstraintData@f4m_141930770@@UEAA@XZ": "??1hkpRagdollConstraintData@@UEAA@XZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141930720@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141930770@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpRagdollConstraintData_op_delete@f4m_141930720@@YAXPEAUGameObject@1@_K@Z": "??3hkpRagdollConstraintData@@SAXPEAX_K@Z",
-"?hkpRagdollConstraintData_scalar_deleting_destructor@f4m_141930770@@YAPEAXPEAVhkpRagdollConstraintData@1@I@Z": "??_EhkpRagdollConstraintData@@UEAAPEAXI@Z"
 }
 }

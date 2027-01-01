@@ -3,11 +3,15 @@
 class __declspec(dllexport) BGSProcedureHover;
 class __declspec(dllexport) BSPathingRequest;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedurehover.h"
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iprocedure.h"

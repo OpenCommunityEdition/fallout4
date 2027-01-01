@@ -5,6 +5,12 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/actorvalue.h"
 
 template unsigned int BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::Add<float, float>(float, float);

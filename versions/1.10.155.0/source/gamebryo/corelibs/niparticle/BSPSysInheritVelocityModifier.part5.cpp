@@ -114,18 +114,6 @@ void BSPSysInheritVelocityModifier_LinkObject(Object* apThis, unsigned __int64 a
 }
 }   // namespace f4m_141c5c850
 
-// @f4 0x141c5c880
-// BSPSysInheritVelocityModifier::RegisterStreamables   bspsysinheritvelocitymodifier.cpp:167
-namespace f4m_141c5c890 {
-void NiPSysModifier_RegisterStreamables();
-
-void BSPSysInheritVelocityModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c5c890
-
 // @f4 0x141c5c890
 // BSPSysInheritVelocityModifier::SaveBinary   bspsysinheritvelocitymodifier.cpp:133
 namespace f4m_141c5c8a0 {
@@ -259,21 +247,6 @@ InheritVelocityModifier141c5caa0* BSPSysInheritVelocityModifier_ctor(InheritVelo
     return self;
 }
 }   // namespace f4m_141c5caa0
-
-// @f4 0x141c5cb90
-// BSPSysInheritVelocityModifier::SetEmitter   bspsysinheritvelocitymodifier.cpp:33
-namespace f4m_141c5cba0 {
-struct C {
-    long long unk00, unk08, unk10, unk18, unk20, unk28;
-    long long value;                 // 0x30
-};
-
-// src: reasoned - trivial 8-byte field setter at offset 0x30
-void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long value)
-{
-    self->value = value;
-}
-}   // namespace f4m_141c5cba0
 
 // @f4 0x141c5cc60
 // BSPSysInheritVelocityModifier::Initialize   bspsysinheritvelocitymodifier.cpp:62
@@ -479,19 +452,6 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
     pkDest->pEmitter = reinterpret_cast<NiAVObject*>(pkClonedEmitter);
 }
 }   // namespace f4m_141c5cd70
-
-// @f4 0x141c5ce70
-// CreateNS_BSPSysInheritVelocityModifier::Create   bspsysinheritvelocitymodifier.cpp:128
-namespace f4m_141c5ce80 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void BSPSysInheritVelocityModifier_CreateObject();
-
-void CreateNS_BSPSysInheritVelocityModifier_Create(void)
-{
-    BSPSysInheritVelocityModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c5ce80
 
 // @f4 0x141c5ce80
 // BSPSysInheritVelocityModifier::`scalar deleting destructor'

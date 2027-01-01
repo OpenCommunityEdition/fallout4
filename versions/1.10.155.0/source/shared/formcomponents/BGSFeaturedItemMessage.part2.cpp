@@ -4,61 +4,6 @@
 #include "TESForm.h"
 #include <typeinfo>
 
-// @f4 0x140049b10
-// BGSFeaturedItemMessage::BGSFeaturedItemMessage   bgsfeatureditemmessage.cpp:25
-namespace f4m_140049b10 {
-class BGSFeaturedItemMessage {
-public:
-    virtual ~BGSFeaturedItemMessage() {}
-    uint64_t unk08;
-    BGSFeaturedItemMessage();
-};
-
-BGSFeaturedItemMessage::BGSFeaturedItemMessage() : unk08(0) {}
-
-BGSFeaturedItemMessage* BGSFeaturedItemMessage_ctor(BGSFeaturedItemMessage* self)
-{
-    self->BGSFeaturedItemMessage::BGSFeaturedItemMessage();
-    return self;
-}
-}   // namespace f4m_140049b10
-
-// @f4 0x140049b30
-// BGSFeaturedItemMessage::~BGSFeaturedItemMessage   bgsfeatureditemmessage.cpp:31
-namespace f4m_140049b30 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-    uint64_t unk08;
-    BaseFormComponent();
-};
-
-BaseFormComponent::BaseFormComponent() : unk08(0) {}
-
-void BGSFeaturedItemMessage_dtor(BaseFormComponent* self)
-{
-    self->BaseFormComponent::BaseFormComponent();
-}
-}   // namespace f4m_140049b30
-
-// @f4 0x140049b50
-// BGSFeaturedItemMessage::InitializeDataComponent   bgsfeatureditemmessage.cpp:37
-namespace f4m_140049b50 {
-void BGSFeaturedItemMessage_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140049b50
-
-// @f4 0x140049b60
-// BGSFeaturedItemMessage::ClearDataComponent   bgsfeatureditemmessage.cpp:43
-namespace f4m_140049b60 {
-void BGSFeaturedItemMessage_ClearDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140049b60
-
 // @f4 0x140049b70
 // BGSFeaturedItemMessage::CopyComponent   bgsfeatureditemmessage.cpp:51
 namespace f4m_140049b70 {

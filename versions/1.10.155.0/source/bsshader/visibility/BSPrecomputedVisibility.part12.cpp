@@ -3654,32 +3654,6 @@ void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_destructor(Object_
 }
 }   // namespace f4m_1427b4500
 
-// @f4 0x1427b47b0
-// BSTScatterTableEntry<NiAVObject *,NiAVObject *,BSTSetKeyValuePolicy>::`scalar deleting destructor'
-namespace f4m_1427b47c0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[1] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1427b47c0
-
 // @f4 0x1427b4800
 // BSPrecomputedVisibility::CellVisibilityDataRecord::`scalar deleting destructor'
 namespace f4m_1427b4810 {
@@ -3712,60 +3686,6 @@ extern "C" FUN_141472ad0_Struct* BSPrecomputedVisibility_CellVisibilityDataRecor
 }
 }   // namespace f4m_1427b4810
 
-// @f4 0x1427b4870
-// BSPrecomputedVisibility::MultiCellVisibilityData::`scalar deleting destructor'
-namespace f4m_1427b4880 {
-extern "C" {
-void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(void* self, uint32_t flags);
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-}
-
-// BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_destructor: constructor with optional event registration.
-void* BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    BSPrecomputedVisibility_MultiCellVisibilityData_dtor(self, flags);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_1427b4880
-
-// @f4 0x1427b48d0
-// BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate::`scalar deleting destructor'
-namespace f4m_1427b48e0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1427b48e0
-
 // @f4 0x1427b4940
 // Umbra::QueryExt::`scalar deleting destructor'
 namespace f4m_1427b4950 {
@@ -3789,30 +3709,6 @@ void* Umbra_QueryExt_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1427b4950
-
-// @f4 0x1427b49a0
-// BSPrecomputedVisibility::TomeCollection::`scalar deleting destructor'
-namespace f4m_1427b49b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPrecomputedVisibility_TomeCollection_dtor(void*, int);
-
-void* BSPrecomputedVisibility_TomeCollection_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPrecomputedVisibility_TomeCollection_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1427b49b0
 
 // @f4 0x1427b4a00
 // Umbra::TomeCollection::`scalar deleting destructor'

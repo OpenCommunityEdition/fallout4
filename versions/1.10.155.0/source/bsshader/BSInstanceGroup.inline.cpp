@@ -4,6 +4,8 @@ class __declspec(dllexport) BSInstanceGroup;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsinstancegroup.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 

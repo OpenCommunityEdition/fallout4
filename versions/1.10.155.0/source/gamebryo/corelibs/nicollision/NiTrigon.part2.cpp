@@ -42,31 +42,3 @@ TrianglePoint Triangle::GetNormal() const
     return kNormal;
 }
 }   // namespace f4m_141bfed60
-
-// @f4 0x141bfeed0
-// NiTrigon::LoadBinary   nitrigon.cpp:45
-namespace f4m_141bfeee0 {
-extern "C" void NiPoint3_LoadBinary(void* self, void* src);
-
-extern "C" void NiTrigon_LoadBinary(void* self, void* src)
-{
-    uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_LoadBinary(p, src);
-    NiPoint3_LoadBinary(p + 0xC, src);
-    NiPoint3_LoadBinary(p + 0x18, src);
-}
-}   // namespace f4m_141bfeee0
-
-// @f4 0x141bfef10
-// NiTrigon::SaveBinary   nitrigon.cpp:52
-namespace f4m_141bfef20 {
-extern "C" void NiPoint3_SaveBinary(void* self, void* src);
-
-extern "C" void NiTrigon_SaveBinary(void* self, void* src)
-{
-    uint8_t* p = static_cast<uint8_t*>(self);
-    NiPoint3_SaveBinary(p, src);
-    NiPoint3_SaveBinary(p + 0xC, src);
-    NiPoint3_SaveBinary(p + 0x18, src);
-}
-}   // namespace f4m_141bfef20

@@ -27,12 +27,5 @@
 "?hkDisplayCone_setParameters@f4m_141aa9940@@YAXPEAUhkDisplayCone@1@MMHAEBUhkVector4f@1@1@Z": "?setParameters@hkDisplayCone@@QEAAXMMHAEBVhkVector4f@@0@Z",
 "hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"5": {
-"?hkDisplayCone_op_delete@f4m_141aa9ef0@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayCone@@SAXPEAX_K@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141aa9ef0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?target_141aa9f40@f4m_141aa9f40@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplayCone@@UEAAPEAXI@Z",
-"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

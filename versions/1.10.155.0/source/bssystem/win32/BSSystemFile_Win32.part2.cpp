@@ -23,56 +23,6 @@ Entry_141b473a0::Entry_141b473a0() : count(1), index(-1)
 }
 }   // namespace f4m_141b473a0
 
-// @f4 0x141b473b0
-// BSSystemFile::BSSystemFile   bssystemfile_win32.cpp:49
-namespace f4m_141b473c0 {
-extern "C" {
-    void BSSystemFile_Invalidate(void* param_rdx);
-}
-
-struct TargetData {
-    uint32_t unk_field_0;
-    uint64_t unk_field_8;
-};
-
-struct SourceData {
-    uint32_t unk_field_0;
-    uint64_t unk_field_8;
-};
-
-TargetData* BSSystemFile_ctor(TargetData* self, SourceData* source) {
-    self->unk_field_0 = source->unk_field_0;
-    self->unk_field_8 = source->unk_field_8;
-    BSSystemFile_Invalidate(source);
-    return self;
-}
-}   // namespace f4m_141b473c0
-
-// @f4 0x141b473e0
-// BSSystemFile::BSSystemFile   bssystemfile_win32.cpp:61
-namespace f4m_141b473f0 {
-extern "C" {
-    void BSSystemFile_Invalidate(void* param_rdx);
-}
-
-struct TargetData {
-    uint32_t unk_field_0;
-    uint64_t unk_field_8;
-};
-
-struct SourceData {
-    uint32_t unk_field_0;
-    uint64_t unk_field_8;
-};
-
-TargetData* BSSystemFile_ctor_2(TargetData* self, SourceData* source) {
-    self->unk_field_0 = source->unk_field_0;
-    self->unk_field_8 = source->unk_field_8;
-    BSSystemFile_Invalidate(source);
-    return self;
-}
-}   // namespace f4m_141b473f0
-
 // @f4 0x141b47410
 // BSSystemFile::operator=   bssystemfile_win32.cpp:72
 namespace f4m_141b47420 {
@@ -575,23 +525,6 @@ extern "C" int BSSystemFile_DoGetSize(File_141b47b00* self, uint64_t* outSize)
 }
 }   // namespace f4m_141b47b00
 
-// @f4 0x141b47b40
-// BSSystemFile::DoFlush   bssystemfile_win32.cpp:416
-namespace f4m_141b47b50 {
-extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
-
-struct File_141b47b50 {
-    void* unk00;   // 00
-    void* handle;  // 08
-};
-
-// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
-int BSSystemFile_DoFlush(const File_141b47b50* file)
-{
-    return FlushFileBuffers(file->handle) ? 0 : 6;
-}
-}   // namespace f4m_141b47b50
-
 // @f4 0x141b47b70
 // BSSystemFile::DoReadAsync   bssystemfile_win32.cpp:432
 namespace f4m_141b47b80 {
@@ -787,24 +720,6 @@ BSSystemFile::ErrorCode BSSystemFile::DoGetInfo(BSSystemFile::Info& arInfo) cons
 }
 }   // namespace f4m_141b47cf0
 
-// @f4 0x141b47d50
-// BSSystemFile::DoClose   bssystemfile_win32.cpp:421
-namespace f4m_141b47d60 {
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
-
-// src: reasoned layout: an OS handle at +8
-struct File_141b47d60 {
-    void* unk00;   // 00
-    void* handle;  // 08
-};
-
-// src: Windows import (CloseHandle); closes the file handle. Name unknown.
-int BSSystemFile_DoClose(const File_141b47d60* file)
-{
-    return CloseHandle(file->handle);
-}
-}   // namespace f4m_141b47d60
-
 // @f4 0x141b47d70
 // BSSystemFile::InvalidateFile   bssystemfile_win32.cpp:32
 namespace f4m_141b47d80 {
@@ -813,24 +728,6 @@ void SetQwordAt8ToFFFFFFFFFFFFFFFF(uint64_t* fields) {
     fields[1] = 0xffffffffffffffff;
 }
 }   // namespace f4m_141b47d80
-
-// @f4 0x141b47d80
-// BSSystemFileAsyncFunctor::ExecuteUserCB   bssystemfile_win32.cpp:566
-namespace f4m_141b47d90 {
-class Object_141b47d90 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    unsigned int state;  // 08
-};
-
-// src: reasoned; vtable slot 1, then state 1. Name unknown.
-void BSSystemFileAsyncFunctor_ExecuteUserCB(Object_141b47d90* object)
-{
-    object->Slot01();
-    object->state = 1;
-}
-}   // namespace f4m_141b47d90
 
 // @f4 0x141b47db0
 // BSSystemFileAsyncFunctor::Wait   bssystemfile_win32.cpp:574
@@ -896,32 +793,6 @@ bool BSSystemFileAsyncFunctor::Wait(bool abBlock)
     return result;
 }
 }   // namespace f4m_141b47dc0
-
-// @f4 0x141b47e90
-// BSSystemFileAsyncFunctor::Test   bssystemfile_win32.cpp:621
-namespace f4m_141b47ea0 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// src: PC_PDB_2019 0x141b47ea0 (BSSystemFileAsyncFunctor, fields read only)
-struct Functor_141b47ea0 {
-    uint32_t pad00[2];                 // src: reasoned
-    volatile uint32_t uiState;         // src: PC_PDB_2019 0x141b47ea0
-    uint32_t RequestingThread;         // src: PC_PDB_2019 0x141b47ea0
-    bool BSSystemFileAsyncFunctor_Test();
-};
-
-// src: PC_PDB_2019 0x141b47ea0 (BSSystemFileAsyncFunctor::Test)
-bool Functor_141b47ea0::BSSystemFileAsyncFunctor_Test() {
-    bool bResult = (uiState == 0);
-    if (!bResult) {
-        if (GetCurrentThreadId() == RequestingThread && uiState == 1) {
-            uiState = 0;
-            bResult = true;
-        }
-    }
-    return bResult;
-}
-}   // namespace f4m_141b47ea0
 
 // @f4 0x141b47ef0
 // `anonymous namespace'::BSSystemFileIOCompletionRoutine   bssystemfile_win32.cpp:23

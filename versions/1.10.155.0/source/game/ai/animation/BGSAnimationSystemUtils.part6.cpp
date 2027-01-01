@@ -14,101 +14,6 @@
 #include <utility>
 #include <cstdint>
 
-// @f4 0x140f90240
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f90250 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140f90250
-
-// @f4 0x140f90290
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f902a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f902a0
-
-// @f4 0x140f902f0
-// <lambda_60fd672839750c2a8c0c47f0f87b32ae>::operator()   aiprocess.h:1380
-namespace f4m_140f90300 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_60fd6728_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140f90300
-
-// @f4 0x140f90320
-// <lambda_ed62f4823db8e8122328248cfc17b1c4>::operator()   aiprocess.h:1395
-namespace f4m_140f90330 {
-struct BGSObjectInstance
-{
-	void* pObject;
-};
-
-struct EquippedItem
-{
-	BGSObjectInstance Item;
-};
-
-struct EquippedWeapon : EquippedItem {};
-
-void __fastcall BSTArray_Add_2(void* a1, const EquippedWeapon* a2);
-
-__int64 __fastcall lambda_ed62f482_op_call(const EquippedWeapon* a1, const EquippedWeapon* a2)
-{
-	BSTArray_Add_2(a1->Item.pObject, a2);
-	return 1;
-}
-}   // namespace f4m_140f90330
-
 // @f4 0x140f90660
 // BGSAnimationSystemUtils::GlobalSaveGame   bgsanimationsystemutils.cpp:227
 namespace f4m_140f90670 {
@@ -2332,20 +2237,6 @@ bool FUN_140f94bb0_Source::GetReferenceTransformFromContext_f(void* output)
 }
 }   // namespace f4m_140f94bb0
 
-// @f4 0x140f94c60
-// <lambda_1e8539caa8d98138373d027863a7eb53>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f94c70 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_1e8539ca_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f94c70
-
 // @f4 0x140f94ce0
 // <lambda_6c67acd58c8b9949851286db0d80a19d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f94cf0 {
@@ -2359,62 +2250,6 @@ bool lambda_6c67acd5_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140f94cf0
-
-// @f4 0x140f94d70
-// <lambda_cbe5b9941b2372fb9e8707f54720d605>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f94d80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cbe5b994_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f94d80
-
-// @f4 0x140f94dc0
-// <lambda_cbe5b9941b2372fb9e8707f54720d605>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f94dd0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cbe5b994(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f94dd0
 
 // @f4 0x140f94e40
 // <lambda_8e3da3d680887944496b320a435335a7>::operator()   bsqueuedresourcecollection.h:251
@@ -2442,47 +2277,6 @@ bool lambda_8e3da3d6(void* entry)
     return true;
 }
 }   // namespace f4m_140f94e70
-
-// @f4 0x140f94ed0
-// <lambda_d422b52ed021f5c872874269264782fa>::operator()   aiprocess.h:1441
-namespace f4m_140f94ee0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_d422b52e_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140f94ee0
-
-// @f4 0x140f94f10
-// <lambda_e679f39265bc7d99413a1dd9495cbd9c>::operator()   aiprocess.h:1453
-namespace f4m_140f94f20 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_e679f392_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140f94f20
 
 // @f4 0x140f94f40
 // <lambda_cb91ed30469c96f3f33c725cad7b8b61>::operator()   bgsanimationsystemutils.cpp:603
@@ -2549,44 +2343,6 @@ unsigned int lambda_34fecfe6_op_call(Object* apThis, Arg1* apArg1)
 	return 1;
 }
 }   // namespace f4m_140f94f90
-
-// @f4 0x140f94fd0
-// <lambda_3d08b84067d29c3e05617ec1da1083a9>::operator()   aiprocess.h:1441
-namespace f4m_140f94fe0 {
-struct Form_140f94fe0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140f94fe0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140f94fe0** form);
-
-struct Functor_140f94fe0
-{
-    const uint8_t* formType;
-    Collector_140f94fe0** collector;
-
-    uint32_t operator()(Form_140f94fe0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_3d08b840_op_call(Functor_140f94fe0* self, Form_140f94fe0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140f94fe0
 
 // @f4 0x140f95000
 // BGSAnimationSystemUtils::AddSubgraphIdleManagerRootsToProcess<BSTObjectArenaHeapAlloc>   bgsanimationsystemutils.cpp:601
@@ -3539,20 +3295,6 @@ bool SearchOwner::BGSAnimationSystemUtils_RequestAnimationSubGraph_4(void* a_roo
 }
 }   // namespace f4m_140f963f0
 
-// @f4 0x140f96c70
-// BSAnimationGraphEvent::BSAnimationGraphEvent   bsanimationgraphevent.h:40
-namespace f4m_140f96c80 {
-uint64_t BSFixedString_ctor_3(uint64_t, uint64_t);
-
-uint64_t BSAnimationGraphEvent_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = arg4;
-    BSFixedString_ctor_3((arg1 + 8), arg2);
-    BSFixedString_ctor_3(arg1 + 0x10, arg3);
-    return arg1;
-}
-}   // namespace f4m_140f96c80
-
 // @f4 0x140f96cb0
 // `anonymous namespace'::BSRagdollDriverInterface::BSRagdollDriverInterface   bgsanimationsystemutils.cpp:73
 namespace f4m_140f96cc0 {
@@ -4329,48 +4071,6 @@ RefHolder* RefHolder_dtor(RefHolder* holder, int32_t flags)
 }
 }   // namespace f4m_140f98240
 
-// @f4 0x140f982b0
-// HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString>::`scalar deleting destructor'
-namespace f4m_140f982c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T0, class T1> class BSTSmartPointer;
-
-template <class T0, class T1> class HandlerCreationMissPolicy;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-// src: RTTI (.?AV?$HandlerCreationMissPolicy@V?$BSTSmartPointer@V?$IHandlerFunctor@VActor@@VBSFixedString@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedString@@@@)
-template <>
-class HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString> {
-public:
-    virtual ~HandlerCreationMissPolicy() {}
-};
-
-// src: RTTI (slot 0 of HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>* object, unsigned int flags)
-{
-    object->HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~HandlerCreationMissPolicy();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f982c0
-
 // @f4 0x140f98300
 // NoInitializationPolicy<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString>::`scalar deleting destructor'
 namespace f4m_140f98310 {
@@ -4412,94 +4112,6 @@ void* ScalarDeletingDestructor(NoInitializationPolicy<BSTSmartPointer<IHandlerFu
     return object;
 }
 }   // namespace f4m_140f98310
-
-// @f4 0x140f98350
-// PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString>::`scalar deleting destructo
-namespace f4m_140f98360 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-class DoNothingUnhandledPolicy;
-
-template <class T0, class T1, class T2, class T3> class BSResponse;
-
-template <class T0, class T1> class BSTSmartPointer;
-
-template <class T0, class T1> class PreloadResponsesInitializationPolicy;
-
-// src: RTTI (.?AV?$PreloadResponsesInitializationPolicy@V?$BSTSmartPointer@V?$BSResponse@VBSFixedString@@VActor@@V1@VDoNothingUnhandledPolicy@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedString@@@@)
-template <>
-class PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString> {
-public:
-    virtual ~PreloadResponsesInitializationPolicy() {}
-};
-
-// src: RTTI (slot 0 of PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>* object, unsigned int flags)
-{
-    object->PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~PreloadResponsesInitializationPolicy();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f98360
-
-// @f4 0x140f983a0
-// ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString>::`scalar deleting destructor'
-namespace f4m_140f983b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-class DoNothingUnhandledPolicy;
-
-template <class T0, class T1, class T2, class T3> class BSResponse;
-
-template <class T0, class T1> class BSTSmartPointer;
-
-template <class T0, class T1> class ResponseDefinitionMissPolicy;
-
-// src: RTTI (.?AV?$ResponseDefinitionMissPolicy@V?$BSTSmartPointer@V?$BSResponse@VBSFixedString@@VActor@@V1@VDoNothingUnhandledPolicy@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedString@@@@)
-template <>
-class ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString> {
-public:
-    virtual ~ResponseDefinitionMissPolicy() {}
-};
-
-// src: RTTI (slot 0 of ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>* object, unsigned int flags)
-{
-    object->ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~ResponseDefinitionMissPolicy();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f983b0
 
 // @f4 0x140f98450
 // `anonymous namespace'::BSRagdollDriverInterface::`scalar deleting destructor'
@@ -4933,23 +4545,6 @@ short BSRagdollDriverInterface::GetRagdollBoneIndexImpl(const hkbContext& arCont
 }
 }   // namespace f4m_140f98ef0
 
-// @f4 0x140f99050
-// BSTSingletonSDM<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,   bstsingleton.h:184
-namespace f4m_140f99060 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145ac6b68;
-extern SingletonSource DAT_145ad69f0;
-Singleton* BSTObjectDictionary_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM()
-{
-    if (!DAT_145ac6b68)
-        DAT_145ac6b68 = BSTObjectDictionary_ctor(&DAT_145ad69f0);
-}
-}   // namespace f4m_140f99060
-
 // @f4 0x140f991e0
 // BSTSingletonSDM<`anonymous namespace'::BSRagdollDriverInterface,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140f991f0 {
@@ -4968,23 +4563,6 @@ extern "C" void BSTSingletonSDM_InitSDM_9()
     }
 }
 }   // namespace f4m_140f991f0
-
-// @f4 0x140f99230
-// BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefi   bstsingleton.h:101
-namespace f4m_140f99240 {
-struct FormRegistry;
-struct Form;
-
-extern FormRegistry DAT_145ad69f0;
-extern Form* DAT_145ac6b68;
-extern Form* BSTObjectDictionary_ctor(FormRegistry* registry);
-
-void BSTSingletonSDMBase_InitSDM() {
-    if (!DAT_145ac6b68) {
-        DAT_145ac6b68 = BSTObjectDictionary_ctor(&DAT_145ad69f0);
-    }
-}
-}   // namespace f4m_140f99240
 
 // @f4 0x140f99260
 // BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPoli   bstsingleton.h:101
@@ -5189,60 +4767,6 @@ extern "C" void BSRagdollDriverInterface_InitSDM()
 }
 }   // namespace f4m_140f995b0
 
-// @f4 0x140f99610
-// BSTSingletonSDM<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,   bstsingleton.h:197
-namespace f4m_140f99620 {
-// BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>: the singleton object (destroyed through its virtual destructor).
-class BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy {
-public:
-    virtual ~BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy();
-};
-
-extern BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy* g_145ac6b68;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicySDM::KillSDM()
-{
-    if (g_145ac6b68) {
-        g_145ac6b68->~BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy();
-        g_145ac6b68 = nullptr;
-    }
-}
-}   // namespace f4m_140f99620
-
-// @f4 0x140f99640
-// BSTSingletonSDM<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>,BSTSingletonS   bstsingleton.h:197
-namespace f4m_140f99650 {
-// BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>: the singleton object (destroyed through its virtual destructor).
-class BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy {
-public:
-    virtual ~BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy();
-};
-
-extern BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy* g_145ad6210;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicySDM::KillSDM()
-{
-    if (g_145ad6210) {
-        g_145ad6210->~BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy();
-        g_145ad6210 = nullptr;
-    }
-}
-}   // namespace f4m_140f99650
-
 // @f4 0x140f99760
 // BSTSingletonSDM<`anonymous namespace'::BSRagdollDriverInterface,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140f99770 {
@@ -5269,60 +4793,6 @@ void Anonymous_namespace_BSRagdollDriverInterfaceSDM::KillSDM()
     }
 }
 }   // namespace f4m_140f99770
-
-// @f4 0x140f99790
-// BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefi   bstsingleton.h:128
-namespace f4m_140f997a0 {
-// BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>: the singleton object (destroyed through its virtual destructor).
-class BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy {
-public:
-    virtual ~BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy();
-};
-
-extern BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy* g_145ac6b68;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>,BSTSingletonSDMOpStaticBuffer<BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>>>>
-struct BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicySDMBase::KillSDM()
-{
-    if (g_145ac6b68) {
-        g_145ac6b68->~BSTObjectDictionaryBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountBSFixedStringResponseDefinitionMissPolicyPreloadResponsesInitializationPolicy();
-        g_145ac6b68 = nullptr;
-    }
-}
-}   // namespace f4m_140f997a0
-
-// @f4 0x140f997c0
-// BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPoli   bstsingleton.h:128
-namespace f4m_140f997d0 {
-// BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>: the singleton object (destroyed through its virtual destructor).
-class BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy {
-public:
-    virtual ~BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy();
-};
-
-extern BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy* g_145ad6210;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>,BSTSingletonSDMOpStaticBuffer<BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>,BSFixedString,HandlerCreationMissPolicy,NoInitializationPolicy>>>>
-struct BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicySDMBase::KillSDM()
-{
-    if (g_145ad6210) {
-        g_145ad6210->~BSTObjectDictionaryBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountBSFixedStringHandlerCreationMissPolicyNoInitializationPolicy();
-        g_145ad6210 = nullptr;
-    }
-}
-}   // namespace f4m_140f997d0
 
 // @f4 0x140f998e0
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::BSRagdollDriverInterface,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::BSRagdollDriverInterface> > >::KillSDM   bstsingleton.h:128
@@ -5462,16 +4932,6 @@ extern "C" void BSRagdollDriverInterface_KillSDM()
 }
 }   // namespace f4m_140f99a20
 
-// @f4 0x140f99a50
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaul   bstscattertable.h:148
-namespace f4m_140f99a60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void BSTScatterTableKernel_NoOpFunctor_3()
-{
-}
-}   // namespace f4m_140f99a60
-
 // @f4 0x140f9a1f0
 // `anonymous namespace'::BSRagdollDriverInterface::TransformCharacterWorldSpacePoseToWorldSpaceImpl   bgsanimationsystemutils.cpp:101
 namespace f4m_140f9a200 {
@@ -5494,97 +4954,6 @@ void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(v
 	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(auiArg1, auiArg2, (unsigned int)auiArg3);
 }
 }   // namespace f4m_140f9a220
-
-// @f4 0x140f9a3e0
-// hkQsTransformf::setInverse   hkqstransformf.inl:113
-namespace f4m_140f9a3f0 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkQsTransformf::*force_emit)(const hkQsTransformf&) = &hkQsTransformf::setInverse;
-}   // namespace f4m_140f9a3f0
-
-// @f4 0x140f9a490
-// hkQsTransformf::setMulInverseMul   hkqstransformf.inl:308
-namespace f4m_140f9a4a0 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define g_vectordConstants g_vectordConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-void (hkQsTransformf::*force_emit)(const hkQsTransformf&, const hkQsTransformf&) = &hkQsTransformf::setMulInverseMul;
-}   // namespace f4m_140f9a4a0
-
-// @f4 0x142ab38f0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142ab3900 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142ab3900
-
-// @f4 0x142ab3920
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ab3930 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ab3930
-
-// @f4 0x142ab3930
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142ab3940 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142ab3940
-
-// @f4 0x142ab3940
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab3950 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142ab3950
-
-// @f4 0x142ab3950
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ab3960 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab3960
 
 // @f4 0x142ab3960
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
@@ -5663,18 +5032,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142ab3cf0
 
-// @f4 0x142ab3d00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab3d10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab3d10
-
 // @f4 0x142ab3d20
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142ab3d30 {
@@ -5686,30 +5043,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142ab3d30
-
-// @f4 0x142ab3d40
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab3d50 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab3d50
-
-// @f4 0x142ab3d60
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab3d70 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab3d70
 
 // @f4 0x142ab3d80
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -5744,77 +5077,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145ad68d8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142ab3dc0
-
-// @f4 0x142be7e20
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142be7e30 {
-// Exit-time teardown of the global handle table (0x200000 entries): releases each entry's reference, last entry
-// first, deleting objects whose handle reference count drops to zero.
-
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long refCount;  // 08 (low 10 bits: references)
-};
-
-struct HandleEntry
-{
-	void Release()
-	{
-		BSHandleRefObject* held = object;
-		if (held && (_InterlockedDecrement(&held->refCount) & 0x3FF) == 0)
-			held->DeleteThis();
-	}
-
-	BSHandleRefObject* object;  // 00
-	uint64_t unk08;             // 08
-};
-
-extern HandleEntry DAT_1438cd038[0x200000];
-
-void destroy_HandleEntries()
-{
-	int32_t i = 0x1FFFFF;
-	HandleEntry* entry = &DAT_1438cd038[0x200000];
-	for (; i >= 0; --i) {
-		--entry;
-		entry->Release();
-	}
-}
-}   // namespace f4m_142be7e30
-
-// @f4 0x142be7e80
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142be7e90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142be7e90
-
-// @f4 0x142be7e90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be7ea0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142be7ea0
-
-// @f4 0x142be7ea0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be7eb0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be7eb0
 
 // @f4 0x142be7eb0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

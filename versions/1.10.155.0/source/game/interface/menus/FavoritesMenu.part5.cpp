@@ -12,48 +12,6 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x14126f210
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14126f220 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14126f220
-
-// @f4 0x14126f260
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14126f270 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14126f270
-
 // @f4 0x14126f2b0
 // FavoritesManager::FavoritesManager   favoritesmenu.cpp:61
 namespace f4m_14126f2c0 {
@@ -2236,34 +2194,6 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
 }
 }   // namespace f4m_141271eb0
 
-// @f4 0x141272000
-// <lambda_7baf8f7708bba696905f992025b24d26>::operator()   aiprocess.h:1380
-namespace f4m_141272010 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7baf8f77_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_141272010
-
-// @f4 0x141272030
-// <lambda_f009e72bb916333a4fc1a2ef6287c684>::operator()   aiprocess.h:1395
-namespace f4m_141272040 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_f009e72b_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_141272040
-
 // @f4 0x141272050
 // `anonymous namespace'::GetCurrentWeaponQuickkey   favoritesmenu.cpp:157
 namespace f4m_141272060 {
@@ -2730,35 +2660,6 @@ int Equipper_1412724c0::lambda_91747953_op_call(Source_1412724c0* source)
 }
 }   // namespace f4m_1412724c0
 
-// @f4 0x141272a70
-// <lambda_f02355a9202eb399ef9ea859a743d39a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141272a80 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_f02355a9_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141272a80
-
 // @f4 0x141272af0
 // <lambda_d00599393f7a5c7191ecbd219670d7bb>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_141272b00 {
@@ -2786,62 +2687,6 @@ bool lambda_88ae3bb1_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_141272b80
-
-// @f4 0x141272c00
-// <lambda_41840e23bef78d2a526e427c7f6b6cc7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141272c10 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_41840e23_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141272c10
-
-// @f4 0x141272c50
-// <lambda_41840e23bef78d2a526e427c7f6b6cc7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141272c60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_41840e23(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141272c60
 
 // @f4 0x141272cd0
 // <lambda_71b9b4ca269aba778e3c5e42371f1c48>::operator()   bsqueuedresourcecollection.h:251
@@ -2897,103 +2742,6 @@ bool lambda_af817ee8_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_141272d50
-
-// @f4 0x141272d90
-// <lambda_af817ee8ccd788b92381428cc0e0b4cf>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141272da0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_af817ee8(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141272da0
-
-// @f4 0x141272e10
-// <lambda_e07637ce7e62874f8ac184a156765997>::operator()   aiprocess.h:1441
-namespace f4m_141272e20 {
-struct EntryFilter141272e20 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_e07637ce_op_call(const EntryFilter141272e20* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_141272e20
-
-// @f4 0x141272e50
-// <lambda_4712f1c6524c96c7c284fd5b19f5047f>::operator()   aiprocess.h:1453
-namespace f4m_141272e60 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_4712f1c6_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_141272e60
-
-// @f4 0x141272f40
-// <lambda_59bd0590f6d5f25df5fec5803a2adc1c>::operator()   aiprocess.h:1441
-namespace f4m_141272f50 {
-struct Form_141272f50
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_141272f50
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_141272f50** form);
-
-struct Functor_141272f50
-{
-    const uint8_t* formType;
-    Collector_141272f50** collector;
-
-    uint32_t operator()(Form_141272f50** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_59bd0590_op_call(Functor_141272f50* self, Form_141272f50** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_141272f50
 
 // @f4 0x141273140
 // BSTArray<PipboyObject *,BSTArrayHeapAllocator>::ForEach<<lambda_0449f1fcb2ff5ba47bdbc6c119f73364> >   bstarray.h:712
@@ -4002,73 +3750,6 @@ int ListedFormList::VisitForType(ListedFormIndexSearch* search)
 }
 }   // namespace f4m_141273860
 
-// @f4 0x141274030
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141274040 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_2(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_141274040
-
-// @f4 0x1412740b0
-// BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>   bstevent.h:126
-namespace f4m_1412740c0 {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct LockedLists1412740C0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
-
-    LockedLists1412740C0();
-};
-
-// Starts unlocked with empty lists.
-LockedLists1412740C0::LockedLists1412740C0() : flag(false)
-{
-}
-}   // namespace f4m_1412740c0
-
 // @f4 0x141274380
 // TMenuFactory<FavoritesMenu,&g_pFavoritesMenuNameA>::TMenuFactory<FavoritesMenu,&g_pFavoritesMenuNameA>   tmenufactory.h:39
 namespace f4m_141274390 {
@@ -4093,32 +3774,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
     return registration;
 }
 }   // namespace f4m_141274390
-
-// @f4 0x141274450
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *,BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141274460 {
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141274460
 
 // @f4 0x1412744e0
 // BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::~BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>
@@ -4296,188 +3951,6 @@ void *ObjectStub::FavoritesMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_141274b00
-
-// @f4 0x141274ca0
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141274cb0 {
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
-
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141274cb0
-
-// @f4 0x141275440
-// BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::Notify   bstevent.h:207
-namespace f4m_141275450 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown141275450Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown141275450Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = DAT_142c496c8;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent141275450;
-class Unknown141275450;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink141275450 {
-public:
-    virtual ~UnknownSink141275450();
-    virtual int ProcessEvent(const UnknownEvent141275450* event, Unknown141275450* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class Unknown141275450 {
-public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink141275450*> sinks;
-    BSTArray<UnknownSink141275450*> pendingRegisters;
-    BSTArray<UnknownSink141275450*> pendingUnregisters;
-    int8_t notifying;
-
-    void BSTEventSource_Notify(const UnknownEvent141275450* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown141275450::BSTEventSource_Notify(const UnknownEvent141275450* event)
-{
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
-            }
-        }
-        pendingRegisters.Clear();
-    }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
-                break;
-            }
-        }
-    }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
-            }
-        }
-        pendingUnregisters.Clear();
-    }
-    lock.Unlock();
-}
-}   // namespace f4m_141275450
 
 // @f4 0x141275780
 // UserEvents::QQuickkey10   usereventdefines.h:180
@@ -4860,18 +4333,6 @@ void* UserEvents_QQuickkeys()
     return DAT_145adb6b0;
 }
 }   // namespace f4m_141275d90
-
-// @f4 0x142ac8ac0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ac8ad0 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ac8ad0
 
 // @f4 0x142ac8ad0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

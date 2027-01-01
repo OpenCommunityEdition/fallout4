@@ -2,11 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actorvaluestorage.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/actorvalue.h"
 
 template bool operator==<unsigned int, float>(BSTTuple<unsigned int, float> const &, BSTTuple<unsigned int, float> const &);
+template void AllocateSufficient<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator> &, unsigned int);
+template void AllocateSufficient<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator> &, unsigned int);
 template bool BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::CopyTo<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator> &) const;
 template bool BGSLoadGameBuffer::LoadFormID<ActorValueInfo const>(ActorValueInfo const *&);
 template BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>::BSTArray();

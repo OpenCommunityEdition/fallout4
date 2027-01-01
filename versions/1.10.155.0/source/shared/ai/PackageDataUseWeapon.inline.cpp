@@ -3,7 +3,11 @@
 class __declspec(dllexport) ActorPackageData;
 class __declspec(dllexport) UseWeaponActorPackageData;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actorpackagedata.h"
+#include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/packagedatauseweapon.h"
 #include "shared/tesforms/objects/tesobjectweap.h"

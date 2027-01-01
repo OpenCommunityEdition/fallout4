@@ -46,25 +46,6 @@ void* getVtablehkbComputeRotationFromAxisAngleModifierInternalState_f()
 }
 }   // namespace f4m_141de1410
 
-// @f4 0x141de1410
-// hkbComputeRotationFromAxisAngleModifierInternalState::hkbComputeRotationFromAxisAngleModifierInternalState   hkbcomputerotationfromaxisanglemodifierinternalstate.h:29
-namespace f4m_141de1420 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e4d308[];
-
-Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e4d308;
-    return apArg1;
-}
-}   // namespace f4m_141de1420
-
 // @f4 0x142afad60
 // `dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierInternalStateClass''   hkbcomputerotationfromaxisanglemodifierinternalstatereflection.cpp:56
 namespace f4m_142afad70 {

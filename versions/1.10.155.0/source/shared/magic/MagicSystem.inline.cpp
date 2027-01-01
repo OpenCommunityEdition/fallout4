@@ -4,6 +4,10 @@ class __declspec(dllexport) BGSEquipSlot;
 
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 
 template void BSTArray<char const * (*)(), BSTArrayHeapAllocator>::ConstructItems<char const * (*const &)()>(unsigned int, unsigned int, char const * (*const &)());

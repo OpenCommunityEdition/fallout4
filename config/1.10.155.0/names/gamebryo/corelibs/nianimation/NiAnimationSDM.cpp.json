@@ -62,11 +62,8 @@
 "?CreateNS_NiTransformInterpolator_Create@f4m_141c23d40@@YAPEAUNiObject@1@PEAUNiStream@1@@Z": "?Create@CreateNS_NiTransformInterpolator@@YAPEAVNiObject@@XZ",
 "?CreateNS_NiUVData_Create@f4m_141c23d40@@YAPEAUNiObject@1@PEAUNiStream@1@@Z": "?Create@CreateNS_NiUVData@@YAPEAVNiObject@@XZ",
 "?CreateNS_NiVisController_Create@f4m_141c23d40@@YAPEAUNiObject@1@PEAUNiStream@1@@Z": "?Create@CreateNS_NiVisController@@YAPEAVNiObject@@XZ",
-"?NiAnimationSDM_Init@f4m_141c23d00@@YAXXZ": "?Init@NiAnimationSDM@@SAXXZ",
 "?NiAnimationSDM_Init@f4m_141c23d40@@YAXXZ": "?Init@NiAnimationSDM@@SAXXZ",
-"?NiAnimationSDM_Shutdown@f4m_141c23d00@@YAXXZ": "?Shutdown@NiAnimationSDM@@SAXXZ",
 "?NiAnimationSDM_Shutdown@f4m_141c24250@@YAXXZ": "?Shutdown@NiAnimationSDM@@SAXXZ",
-"?NiAnimationSDM_ctor@SubsystemUser_141c23d00@f4m_141c23d00@@QEAAPEAU12@XZ": "??0NiAnimationSDM@@QEAA@XZ",
 "?NiAnimationSDM_ms_bInitialized@f4m_141c23d40@@3_NA": "?ms_bInitialized@NiAnimationSDM@@1_NA",
 "?NiAnimationSDM_ms_bInitialized@f4m_141c24250@@3_NA": "?ms_bInitialized@NiAnimationSDM@@1_NA",
 "?NiBezFloatKeyautoloaderresult@f4m_141c24250@@3IA": "?NiBezFloatKeyautoloaderresult@@3HA",
@@ -84,7 +81,6 @@
 "?NiOldAnimationConverter_Convert@f4m_141c24250@@YAXXZ": "?Convert@NiOldAnimationConverter@@SAXAEAVNiStream@@PEAVNiObject@@@Z",
 "?NiPosKeyautoloaderresult@f4m_141c24250@@3IA": "?NiPosKeyautoloaderresult@@3HA",
 "?NiRotKeyautoloaderresult@f4m_141c24250@@3IA": "?NiRotKeyautoloaderresult@@3HA",
-"?NiStaticDataManager_AddLibrary@f4m_141c23d00@@YAXP6AXXZ0@Z": "?AddLibrary@NiStaticDataManager@@SAXP6AXXZ0@Z",
 "?NiStepBoolKeyautoloaderresult@f4m_141c24250@@3IA": "?NiStepBoolKeyautoloaderresult@@3HA",
 "?NiStepColorKeyautoloaderresult@f4m_141c24250@@3IA": "?NiStepColorKeyautoloaderresult@@3HA",
 "?NiStepFloatKeyautoloaderresult@f4m_141c24250@@3IA": "?NiStepFloatKeyautoloaderresult@@3HA",
@@ -96,7 +92,6 @@
 "?NiStream_UnregisterPostProcessFunction@f4m_141c24250@@YAXP6AXXZ@Z": "?UnregisterPostProcessFunction@NiStream@@SAXP6AXAEAV1@PEAVNiObject@@@Z@Z",
 "?NiTCBFloatKeyautoloaderresult@f4m_141c24250@@3IA": "?NiTCBFloatKeyautoloaderresult@@3HA",
 "?NiTCBPosKeyautoloaderresult@f4m_141c24250@@3IA": "?NiTCBPosKeyautoloaderresult@@3HA",
-"?NiTCBRotKeyautoloaderresult@f4m_141c24250@@3IA": "?NiTCBRotKeyautoloaderresult@@3HA",
-"?siCounter@f4m_141c23d00@@3HA": "siCounter"
+"?NiTCBRotKeyautoloaderresult@f4m_141c24250@@3IA": "?NiTCBRotKeyautoloaderresult@@3HA"
 }
 }

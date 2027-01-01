@@ -157,31 +157,6 @@ void NiPSysBoundUpdateModifier_LinkObject(void)
 }
 }   // namespace f4m_141c6b700
 
-// @f4 0x141c6b700
-// NiPSysBoundUpdateModifier::RegisterStreamables   nipsysboundupdatemodifier.cpp:405
-namespace f4m_141c6b710 {
-// src: PC_PDB_2019 0x141c6b710
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);
-};
-
-class NiPSysBoundUpdateModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream) override;
-};
-
-// src: PC_PDB_2019 0x141c6b710
-bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
-{
-    return NiPSysModifier::RegisterStreamables(kStream);
-}
-}   // namespace f4m_141c6b710
-
 // @f4 0x141c6b710
 // NiPSysBoundUpdateModifier::SaveBinary   nipsysboundupdatemodifier.cpp:410
 namespace f4m_141c6b720 {
@@ -206,30 +181,6 @@ uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult2;
 }
 }   // namespace f4m_141c6b720
-
-// @f4 0x141c6b760
-// NiPSysBoundUpdateModifier::IsEqual   nipsysboundupdatemodifier.cpp:417
-namespace f4m_141c6b770 {
-// NiPSysBoundUpdateModifier::IsEqual (vtable slot 31): equal when the base
-// modifier data matches and both use the same update skip count.
-
-struct NiPSysBoundUpdateModifier
-{
-	char pad00[0x30];
-	uint16_t updateSkip;  // +0x30
-};
-
-bool NiPSysModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBoundUpdateModifier* other);
-
-bool NiPSysBoundUpdateModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBoundUpdateModifier* other)
-{
-	if (!NiPSysModifier_IsEqual(self, other))
-		return false;
-	if (other->updateSkip != self->updateSkip)
-		return false;
-	return true;
-}
-}   // namespace f4m_141c6b770
 
 // @f4 0x141c6b7a0
 // NiPSysBoundUpdateModifier::CreateObject   nipsysboundupdatemodifier.cpp:378
@@ -435,19 +386,6 @@ Object* NiPSysBoundUpdateModifier_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c6be20
-
-// @f4 0x141c6c5b0
-// CreateNS_NiPSysBoundUpdateModifier::Create   nipsysboundupdatemodifier.cpp:378
-namespace f4m_141c6c5c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysBoundUpdateModifier_CreateObject();
-
-void CreateNS_NiPSysBoundUpdateModifier_Create(void)
-{
-    NiPSysBoundUpdateModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c6c5c0
 
 // @f4 0x141c6c5c0
 // NiPSysBoundUpdateModifier::`scalar deleting destructor'

@@ -2,20 +2,33 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) NiControllerSequence;
+struct __declspec(dllexport) hknpClosestPointsQueryResult;
+class __declspec(dllexport) hkVector4f;
 
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsmallarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/ai/actorcause.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 
 template ActorCause * BSAtomicCompareExchange<ActorCause *>(ActorCause *volatile *, ActorCause *, ActorCause *);
@@ -28,6 +41,7 @@ template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::En
 template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SearchAtRoot<BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hknpBodyId const &, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &) const;
 template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hknpBodyId const &, hknpBodyId const &, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template bool TryAtomicUpdate<ActorCause>(BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> &, BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> const &, BSTSmartPointer<ActorCause, ::BSTSmartPointerGamebryoRefCount> &);
+template void hkVector4f::setClampedToMaxLength<3, 1>(hkVector4f const &, hkSimdFloat32 const &);
 template BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::BSTArray();
 template BSTBTree<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
 template BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy(unsigned int);

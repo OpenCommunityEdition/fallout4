@@ -78,17 +78,6 @@ extern "C" void BSJobs_JobList_dtor(Cls_141b50370* self)
 }
 }   // namespace f4m_141b50370
 
-// @f4 0x141b50470
-// BSJobs::JobList::InsertSyncPoint   bsjobs.cpp:1984
-namespace f4m_141b50480 {
-void BSJobs_JobListLocal_InsertSyncPoint(void*);
-
-void BSJobs_JobList_InsertSyncPoint(void* apArg1)
-{
-    BSJobs_JobListLocal_InsertSyncPoint(*(void**)apArg1);
-}
-}   // namespace f4m_141b50480
-
 // @f4 0x141b50480
 // BSJobs::JobList::SetConcurrencyParameters   bsjobs.cpp:1990
 namespace f4m_141b50490 {
@@ -184,69 +173,6 @@ unsigned int BSJobs_JobList_GetNumUsedThreads(Object* apThis)
 	return apThis->p0->uc4;
 }
 }   // namespace f4m_141b504f0
-
-// @f4 0x141b504f0
-// BSJobs::JobList::Submit   bsjobs.cpp:2036
-namespace f4m_141b50500 {
-struct FUN_141b50500_Object;
-void BSJobs_JobListLocal_Submit(FUN_141b50500_Object* a, FUN_141b50500_Object* b);
-
-// Reasoned: a reference; calls BSJobs_JobListLocal_Submit with its object and the other reference's object (or NULL).
-struct FUN_141b50500_Ref
-{
-    FUN_141b50500_Object* object;
-    void BSJobs_JobList_Submit(const FUN_141b50500_Ref* other) const;
-};
-
-void FUN_141b50500_Ref::BSJobs_JobList_Submit(const FUN_141b50500_Ref* other) const
-{
-    BSJobs_JobListLocal_Submit(object, other ? other->object : NULL);
-}
-}   // namespace f4m_141b50500
-
-// @f4 0x141b50510
-// BSJobs::JobList::Wait   bsjobs.cpp:2017
-namespace f4m_141b50520 {
-void BSJobs_JobListLocal_Wait(void* apObject);
-
-void BSJobs_JobList_Wait(void** apThis)
-{
-	if (*apThis)
-		BSJobs_JobListLocal_Wait(*apThis);
-}
-}   // namespace f4m_141b50520
-
-// @f4 0x141b50530
-// BSJobs::JobList::TryWait   bsjobs.cpp:2031
-namespace f4m_141b50540 {
-bool BSJobs_JobListLocal_TryWait(void* state);
-
-struct Handle_141b50540 {
-    void* state;  // 00
-};
-
-// src: reasoned; BSJobs_JobListLocal_TryWait on the state, or true without one. Name unknown.
-bool BSJobs_JobList_TryWait(const Handle_141b50540* handle)
-{
-    void* state = handle->state;
-    if (state) {
-        return BSJobs_JobListLocal_TryWait(state);
-    }
-    return true;
-}
-}   // namespace f4m_141b50540
-
-// @f4 0x141b50550
-// BSJobs::JobList::Reset   bsjobs.cpp:2022
-namespace f4m_141b50560 {
-void BSJobs_JobListLocal_Reset(void* apObject);
-
-void BSJobs_JobList_Reset(void** apThis)
-{
-	if (*apThis)
-		BSJobs_JobListLocal_Reset(*apThis);
-}
-}   // namespace f4m_141b50560
 
 // @f4 0x141b50570
 // BSJobs::JobList::IsSubmitted   bsjobs.cpp:2043
@@ -382,18 +308,6 @@ void JobSystem::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
 }
 }   // namespace f4m_141b50690
 
-// @f4 0x141b50700
-// BSJobs::ShutdownSystem   bsjobs.cpp:2156
-namespace f4m_141b50710 {
-void BSJobs_JobThread_ShutDown();
-
-void BSJobs_ShutdownSystem(void)
-{
-    BSJobs_JobThread_ShutDown();
-    return;
-}
-}   // namespace f4m_141b50710
-
 // @f4 0x141b50710
 // BSJobs::SetCallback   bsjobs.cpp:1251
 namespace f4m_141b50720 {
@@ -462,72 +376,6 @@ void BSJobs_SetPrioritize(char v)
     bPrioritize = v;
 }
 }   // namespace f4m_141b50780
-
-// @f4 0x141b50780
-// BSJobs::CountSetBits   bsjobs.cpp:175
-namespace f4m_141b50790 {
-namespace BSJobs
-{
-    unsigned int CountSetBits(unsigned __int64 bitMask);
-}
-
-// src: PC_PDB_2019 0x141b50790
-unsigned int BSJobs::CountSetBits(unsigned __int64 bitMask)
-{
-    unsigned int count = 0;
-    unsigned __int64 mask = 0x8000000000000000ULL;
-    for (int i = 0; i < 64; ++i)
-    {
-        count += ((bitMask & mask) != 0);
-        mask >>= 1;
-    }
-    return count;
-}
-}   // namespace f4m_141b50790
-
-// @f4 0x141b50a30
-// BSJobs::GetCPUCount   bsjobs.cpp:300
-namespace f4m_141b50a40 {
-struct Localm48;
-struct Arg1;
-struct Object;
-struct Arg2;
-
-struct Localm48
-{
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	char pad0c[0x34];
-};
-
-struct Arg1
-{
-	unsigned int u0;
-};
-
-struct Object
-{
-	unsigned int u0;
-};
-
-struct Arg2
-{
-	unsigned int u0;
-};
-
-void BSJobs_GetCPUInfo(void*);
-
-void BSJobs_GetCPUCount(Object* apThis, Arg1* apArg1, Arg2* apArg2)
-{
-	Localm48 kLocalm48;
-	BSJobs_GetCPUInfo(&kLocalm48);
-	apArg1->u0 = kLocalm48.u4;
-	apThis->u0 = kLocalm48.u8;
-	unsigned int v0 = kLocalm48.u0;
-	apArg2->u0 = v0;
-}
-}   // namespace f4m_141b50a40
 
 // @f4 0x141b50cb0
 // BSJobs::JobListLocal::Submit   bsjobs.cpp:1894
@@ -1818,43 +1666,6 @@ void* ScalarDeletingDestructor(BSJobs::JobThread* object, unsigned int flags)
 }
 }   // namespace f4m_141b528b0
 
-// @f4 0x141b52900
-// BSJobs::JobThread::ActivateNextAvail   bsjobs.cpp:1697
-namespace f4m_141b52910 {
-struct FreeListEntry_141b52910 {
-    uint32_t next;
-    uint32_t prev;
-};
-
-struct FreeList_141b52910 {
-    uint8_t unk00[0x850];
-    FreeListEntry_141b52910 entries[0x43];
-    uint32_t head;
-    uint32_t tail;
-};
-
-uint32_t BSJobs_JobThread_ActivateNextAvail(FreeList_141b52910* list)
-{
-    uint32_t index = list->head;
-    uint32_t next = list->entries[index].next;
-    list->head = next;
-
-    if (list->tail == 0xFFFFFFFF) {
-        list->entries[index].prev = index;
-        list->entries[index].next = index;
-        list->tail = index;
-        return index;
-    }
-
-    uint32_t tailPrev = list->entries[list->tail].prev;
-    list->entries[index].next = list->tail;
-    list->entries[index].prev = tailPrev;
-    list->entries[tailPrev].next = index;
-    list->entries[list->tail].prev = index;
-    return index;
-}
-}   // namespace f4m_141b52910
-
 // @f4 0x141b52970
 // BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_141b52980 {
@@ -2515,16 +2326,6 @@ Desc* JobThread_SubmitRingBuffer_Next(SubmitRingBuffer* this_, uint64_t* arLocal
     return result;
 }
 }   // namespace f4m_141b53310
-
-// @f4 0x141b53370
-// BSJobs::JobListLocal::Nop   bsjobs.cpp:912
-namespace f4m_141b53380 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void BSJobs_JobListLocal_Nop()
-{
-}
-}   // namespace f4m_141b53380
 
 // @f4 0x141b53380
 // BSJobs::JobThread::OnResubmit   bsjobs.cpp:1557

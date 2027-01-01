@@ -257,26 +257,6 @@ common:
 }
 }   // namespace f4m_141b69800
 
-// @f4 0x141b699c0
-// BSHash::MakeHashString   bsarchive.cpp:297
-namespace f4m_141b699d0 {
-uint64_t BSsprintf(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char DAT_142e12860[];
-
-void BSHash_MakeHashString(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg2 == 0)) {
-        const uint8_t value101 = *reinterpret_cast<const uint8_t*>(arg1);
-        const uint32_t value141 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
-        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2);
-        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3);
-        BSsprintf(arg2, 0x20, reinterpret_cast<uintptr_t>(DAT_142e12860), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
-    }
-}
-}   // namespace f4m_141b699d0
-
 // @f4 0x141b69a20
 // BSArchiveHeader::BSArchiveHeader   bsarchive.cpp:313
 namespace f4m_141b69a30 {
@@ -302,28 +282,6 @@ Object* BSArchiveHeader_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141b69a30
-
-// @f4 0x141b69a50
-// BSDirectoryEntry::IsFileEntryInDirectory   bsarchive.cpp:378
-namespace f4m_141b69a60 {
-// src: reasoned; a 16-byte entry
-struct Entry_141b69a60 {
-    void* unk[2];
-};
-
-struct Table_141b69a60 {
-    void* unk00;                // 00
-    unsigned int count;         // 08
-    unsigned int unk0c;         // 0c
-    Entry_141b69a60* entries;   // 10
-};
-
-// src: reasoned; true when the entry pointer lies inside the table. Name unknown.
-bool BSDirectoryEntry_IsFileEntryInDirectory(const Table_141b69a60* table, const Entry_141b69a60* entry)
-{
-    return entry >= table->entries && entry < table->entries + table->count;
-}
-}   // namespace f4m_141b69a60
 
 // @f4 0x141b69a80
 // BSArchive::IsFileEntryInArchive   bsarchive.cpp:390

@@ -28,66 +28,6 @@ extern "C" void NiDirectionalLight_CopyMembers(Object_141ba84d0* self, Object_14
 }
 }   // namespace f4m_141bc2c00
 
-// @f4 0x141bc2c40
-// NiDirectionalLight::LoadBinary   nidirectionallight.cpp:56
-namespace f4m_141bc2c50 {
-void NiLight_LoadBinary();
-
-void NiDirectionalLight_LoadBinary(void)
-{
-    NiLight_LoadBinary();
-    return;
-}
-}   // namespace f4m_141bc2c50
-
-// @f4 0x141bc2c50
-// NiDirectionalLight::LinkObject   nidirectionallight.cpp:61
-namespace f4m_141bc2c60 {
-void NiLight_LinkObject();
-
-void NiDirectionalLight_LinkObject(void)
-{
-    NiLight_LinkObject();
-    return;
-}
-}   // namespace f4m_141bc2c60
-
-// @f4 0x141bc2c60
-// NiDirectionalLight::RegisterStreamables   nidirectionallight.cpp:69
-namespace f4m_141bc2c70 {
-void NiLight_RegisterStreamables();
-
-void NiDirectionalLight_RegisterStreamables(void)
-{
-    NiLight_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc2c70
-
-// @f4 0x141bc2c70
-// NiDirectionalLight::SaveBinary   nidirectionallight.cpp:77
-namespace f4m_141bc2c80 {
-void NiLight_SaveBinary();
-
-void NiDirectionalLight_SaveBinary(void)
-{
-    NiLight_SaveBinary();
-    return;
-}
-}   // namespace f4m_141bc2c80
-
-// @f4 0x141bc2c80
-// NiDirectionalLight::IsEqual   nidirectionallight.cpp:82
-namespace f4m_141bc2c90 {
-void NiLight_IsEqual();
-
-void NiDirectionalLight_IsEqual(void)
-{
-    NiLight_IsEqual();
-    return;
-}
-}   // namespace f4m_141bc2c90
-
 // @f4 0x141bc2d60
 // NiDirectionalLight::NiDirectionalLight   nidirectionallight.cpp:23
 namespace f4m_141bc2d70 {

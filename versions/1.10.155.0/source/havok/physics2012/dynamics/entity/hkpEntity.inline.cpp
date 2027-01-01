@@ -3,11 +3,15 @@
 #ifdef BETAVERSION
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #endif
 
 #ifdef BETAVERSION
+template hkRefPtr<hkLocalFrame>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkArray<hkSimpleProperty, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkSimpleProperty>::~hkArrayBase();
 template void hkArrayBase<hkSimpleProperty>::_clearAndDeallocate(hkMemoryAllocator &);

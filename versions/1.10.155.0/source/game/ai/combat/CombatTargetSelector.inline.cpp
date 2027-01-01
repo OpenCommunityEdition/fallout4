@@ -5,18 +5,32 @@ class __declspec(dllexport) CombatTargetSelectorFixed;
 class __declspec(dllexport) CombatTargetSelectorPreferred;
 class __declspec(dllexport) CombatTargetSelectorRandom;
 class __declspec(dllexport) CombatTargetSelectorStandard;
+class __declspec(dllexport) CombatGroup;
+class __declspec(dllexport) CombatTarget;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatUnreachableTargetAddedEvent;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatinventory.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combattargetselector.h"
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
+#include "game/ai/actor.h"
+#include "game/ai/combat/combatdefs.h"
+#endif
 
 template CombatPtr::operator CombatTargetSelectorStandard *() const;
 template void CombatEventSource::Register<CombatUnreachableTargetAddedEvent const>(CombatDelegate<void (CombatUnreachableTargetAddedEvent const &)> const &);
@@ -58,3 +72,13 @@ template void BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::De
 template void BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+
+#ifdef BETAVERSION
+template unsigned int BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::Add<CombatHandlePtr<Actor>, float>(CombatHandlePtr<Actor>, float);
+template unsigned int ArrayPartitionRecursive<BSTTuple<Actor *, float>, TupleUtils::SecondObjectSortingFunctor<Actor *, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<Actor *, float> const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<BSTTuple<Actor *, float>, TupleUtils::SecondObjectSortingFunctor<Actor *, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<Actor *, float> const &, unsigned int, unsigned int);
+template void ArrayReverse<BSTTuple<Actor *, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> &, unsigned int, unsigned int);
+template void BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator>::ConstructItems<CombatHandlePtr<Actor>, float>(unsigned int, unsigned int, CombatHandlePtr<Actor>, float);
+template void QuickSort<BSTTuple<Actor *, float>, TupleUtils::SecondObjectSortingFunctor<Actor *, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> &, TupleUtils::SecondObjectSortingFunctor<Actor *, float> const &);
+template void Reverse<BSTTuple<Actor *, float>, BSScrapArrayAllocator>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> &);
+#endif

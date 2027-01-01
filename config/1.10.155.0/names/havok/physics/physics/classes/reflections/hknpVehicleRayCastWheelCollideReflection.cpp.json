@@ -27,13 +27,5 @@
 "?init_hknpVehicleRayCastWheelCollideTypeInfo@f4m_142b12e50@@YAXXZ": "`dynamic initializer for 'hknpVehicleRayCastWheelCollideTypeInfo''",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpVehicleRayCastWheelCollide_dtor": "??1hknpVehicleRayCastWheelCollide@@UEAA@XZ"
-},
-"3": {
-"??2hknpVehicleRayCastWheelCollide@f4m_141e0a010@@SAPEAX_KPEAX@Z": "??2hknpVehicleRayCastWheelCollide@@SAPEAX_KPEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e0a020@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpVehicleRayCastWheelCollide_op_delete@f4m_141e0a020@@YAXPEAUGameObject@1@_K@Z": "??3hknpVehicleRayCastWheelCollide@@SAXPEAX_K@Z",
-"?target_141e0a070@f4m_141e0a070@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleRayCastWheelCollide@@UEAAPEAXI@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpVehicleRayCastWheelCollide_dtor": "??1hknpVehicleRayCastWheelCollide@@UEAA@XZ"
 }
 }

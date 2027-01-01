@@ -3,6 +3,9 @@
 class __declspec(dllexport) BGSProcedureCleanUpContext;
 class __declspec(dllexport) TESPackage;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/package.h"
 

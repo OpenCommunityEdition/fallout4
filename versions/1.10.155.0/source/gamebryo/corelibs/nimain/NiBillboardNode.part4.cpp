@@ -182,30 +182,6 @@ void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& stream)
 }
 }   // namespace f4m_141bb79d0
 
-// @f4 0x141bb7a10
-// NiBillboardNode::LinkObject   nibillboardnode.cpp:297
-namespace f4m_141bb7a20 {
-void NiNode_LinkObject();
-
-void NiBillboardNode_LinkObject(void)
-{
-    NiNode_LinkObject();
-    return;
-}
-}   // namespace f4m_141bb7a20
-
-// @f4 0x141bb7a20
-// NiBillboardNode::RegisterStreamables   nibillboardnode.cpp:302
-namespace f4m_141bb7a30 {
-void NiNode_RegisterStreamables();
-
-void NiBillboardNode_RegisterStreamables(void)
-{
-    NiNode_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bb7a30
-
 // @f4 0x141bb7a30
 // NiBillboardNode::SaveBinary   nibillboardnode.cpp:307
 namespace f4m_141bb7a40 {
@@ -551,32 +527,6 @@ void NiBillboardNode::UpdateWorldData(NiUpdateData* apData)
         RotateToCamera(apData->pCamera);
 }
 }   // namespace f4m_141bb7c30
-
-// @f4 0x141bb8e10
-// NiBillboardNode::OnVisible   nibillboardnode.cpp:219
-namespace f4m_141bb8e20 {
-struct Arg1;
-
-struct Arg1
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-	char pad20[0xfc];
-	unsigned char u11c;
-};
-
-void NiBillboardNode_RotateToCamera(unsigned __int64, unsigned __int64);
-void NiNode_OnVisible(unsigned __int64, Arg1*);
-
-void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	if (apArg1->u11c)
-	{
-	NiBillboardNode_RotateToCamera(auiArg0, apArg1->u18);
-	}
-	NiNode_OnVisible(auiArg0, apArg1);
-}
-}   // namespace f4m_141bb8e20
 
 // @f4 0x142aef3a0
 // `dynamic initializer for 'NiBillboardNode::ms_RTTI''   nibillboardnode.cpp:21

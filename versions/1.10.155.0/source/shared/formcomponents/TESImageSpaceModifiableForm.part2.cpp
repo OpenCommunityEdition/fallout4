@@ -4,37 +4,6 @@
 #include "BSTArray.h"
 #include <string.h>
 
-// @f4 0x14015af60
-// TESImageSpaceModifiableForm::TESImageSpaceModifiableForm   tesimagespacemodifiableform.cpp:31
-namespace f4m_14015af70 {
-extern void* DAT_142c59bc8[];
-
-void** TESImageSpaceModifiableForm_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142c59bc8;
-	return apThis;
-}
-}   // namespace f4m_14015af70
-
-// @f4 0x14015af80
-// TESImageSpaceModifiableForm::InitializeDataComponent   tesimagespacemodifiableform.cpp:37
-namespace f4m_14015af90 {
-void TESImageSpaceModifiableForm_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_14015af90
-
-// @f4 0x14015af90
-// TESImageSpaceModifiableForm::ClearDataComponent   tesimagespacemodifiableform.cpp:43
-namespace f4m_14015afa0 {
-// Does nothing (an empty override or callback).
-void TESImageSpaceModifiableForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_14015afa0
-
 // @f4 0x14015afa0
 // TESImageSpaceModifiableForm::InitComponent   tesimagespacemodifiableform.cpp:60
 namespace f4m_14015afb0 {

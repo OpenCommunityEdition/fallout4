@@ -397,61 +397,6 @@ uint64_t NiMeshPSysData_LinkObject(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c664e0
 
-// @f4 0x141c66530
-// NiMeshPSysData::RegisterStreamables   nimeshpsysdata.cpp:266
-namespace f4m_141c66540 {
-class BinaryStream;
-class GeometryData {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual bool RegisterStreamables(BinaryStream* stream);
-};
-
-struct MeshParticleData {
-    char base[0xb0];
-    GeometryData* geometry;
-};
-
-extern bool NiPSysData_RegisterStreamables(MeshParticleData* particles, BinaryStream* stream);
-
-bool NiMeshPSysData_RegisterStreamables(MeshParticleData* particles, BinaryStream* stream)
-{
-    if (!NiPSysData_RegisterStreamables(particles, stream))
-        return false;
-
-    particles->geometry->RegisterStreamables(stream);
-    return true;
-}
-}   // namespace f4m_141c66540
-
 // @f4 0x141c66580
 // NiMeshPSysData::SaveBinary   nimeshpsysdata.cpp:278
 namespace f4m_141c66590 {
@@ -567,61 +512,6 @@ void NiMeshPSysData::SaveBinary(NiStream* stream)
     stream->SaveLinkID(particleMeshes);
 }
 }   // namespace f4m_141c66590
-
-// @f4 0x141c666a0
-// NiMeshPSysData::IsEqual   nimeshpsysdata.cpp:306
-namespace f4m_141c666b0 {
-class ParticleGeometry {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual bool IsEqual(const ParticleGeometry* other);
-};
-
-struct MeshParticleData {
-    char base[0xb0];
-    ParticleGeometry* geometry;
-};
-
-extern bool NiPSysData_IsEqual(const MeshParticleData*, const MeshParticleData*);
-
-bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData* other)
-{
-    if (!NiPSysData_IsEqual(data, other))
-        return false;
-
-    return data->geometry->IsEqual(other->geometry) != false;
-}
-}   // namespace f4m_141c666b0
 
 // @f4 0x141c66cc0
 // NiMeshPSysData::ResolveAddedParticles   nimeshpsysdata.cpp:109
@@ -923,63 +813,6 @@ void NiMeshPSysData::SetNumGenerations(unsigned int uiNumGenerations)
 }
 }   // namespace f4m_141c66e40
 
-// @f4 0x141c66ff0
-// NiMeshPSysData::ProcessClone   nimeshpsysdata.cpp:197
-namespace f4m_141c67000 {
-// src: reasoned name (forwards an event to the graph manager held by the object).
-
-extern "C" void NiObject_ProcessClone(void* self, void* arg);
-
-struct GraphManager
-{
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0a();
-    virtual void Slot0b();
-    virtual void Slot0c();
-    virtual void Slot0d();
-    virtual void Slot0e();
-    virtual void Slot0f();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1a();
-    virtual void Slot1b();
-    virtual void Slot1c();
-    virtual void Slot1d();
-    virtual void Slot1e();
-    virtual void Slot1f();
-    virtual void SendEvent(void* arg);  // 0x100
-};
-
-struct GraphHolder
-{
-    uint8_t m_auPad00[0xb0];
-    GraphManager* m_pManager;  // 0xb0
-};
-
-void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
-{
-    NiObject_ProcessClone(self, arg);
-    self->m_pManager->SendEvent(arg);
-}
-}   // namespace f4m_141c67000
-
 // @f4 0x141c67030
 // NiMeshPSysData::NiMeshPSysData   nimeshpsysdata.cpp:64
 namespace f4m_141c67040 {
@@ -1014,19 +847,6 @@ Object* NiMeshPSysData_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_141c67040
-
-// @f4 0x141c670a0
-// CreateNS_NiMeshPSysData::Create   nimeshpsysdata.cpp:207
-namespace f4m_141c670b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiMeshPSysData_CreateObject();
-
-void CreateNS_NiMeshPSysData_Create(void)
-{
-    NiMeshPSysData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c670b0
 
 // @f4 0x141c67280
 // NiMeshPSysData::`scalar deleting destructor'

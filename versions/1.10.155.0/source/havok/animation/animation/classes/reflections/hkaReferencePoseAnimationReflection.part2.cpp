@@ -48,40 +48,6 @@ void* getVtablehkaReferencePoseAnimation_f()
 }
 }   // namespace f4m_141e13b70
 
-// @f4 0x141e13b70
-// hkaReferencePoseAnimation::hkaReferencePoseAnimation   hkareferenceposeanimation.h:89
-namespace f4m_141e13b80 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142de42f8[];
-
-Object* hkaReferencePoseAnimation_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142de42f8;
-    return apArg1;
-}
-}   // namespace f4m_141e13b80
-
-// @f4 0x141e13b80
-// hkaReferencePoseAnimation::operator new   hkareferenceposeanimation.h:20
-namespace f4m_141e13b90 {
-// src: PC_PDB_2019 0x141e13b90
-class hkaReferencePoseAnimation {
-public:
-    static void * operator new(unsigned __int64, void *);
-};
-
-void * hkaReferencePoseAnimation::operator new(unsigned __int64, void * arg1)
-{
-    return arg1;
-}
-}   // namespace f4m_141e13b90
-
 // @f4 0x142b145f0
 // `dynamic initializer for 'hkaReferencePoseAnimationClass''   hkareferenceposeanimationreflection.cpp:59
 namespace f4m_142b14600 {

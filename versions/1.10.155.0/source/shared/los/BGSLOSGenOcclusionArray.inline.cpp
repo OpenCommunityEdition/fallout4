@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 #include "bscore/bstpoint3.h"
 #include "bscore/bstpointbase.h"
+#include "bsresource/bsresourceentrydb.h"
 #endif
 
 #ifdef BETAVERSION

@@ -382,19 +382,6 @@ void NiBezPosKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 }
 }   // namespace f4m_141c4c370
 
-// @f4 0x141c4c490
-// NiBezPosKeyautoloader::NiBezPosKeyautoloader   nibezposkey.cpp:21
-namespace f4m_141c4c4a0 {
-extern int NiBezPosKeyautoloaderresult;
-int NiBezPosKey_RegisterLoader(void*);
-
-void* NiBezPosKeyautoloader_ctor(void* apArg1)
-{
-    NiBezPosKeyautoloaderresult = NiBezPosKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4c4a0
-
 // @f4 0x141c4c4e0
 // NiBezPosKey::`vector deleting destructor'
 namespace f4m_141c4c4f0 {

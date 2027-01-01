@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAttackDataForm.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
 #include "shared/formcomponents/bgsattackdataform.h"

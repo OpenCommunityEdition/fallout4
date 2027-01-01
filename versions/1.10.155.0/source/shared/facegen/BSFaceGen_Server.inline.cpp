@@ -14,9 +14,12 @@ class __declspec(dllexport) LipSynchAnim;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "game/ai/aiprocess.h"
 #include "scaleform/kernel/heapmh/heapmh_sysallocmalloc.h"
 #include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/render/render_matrix2x4.h"
@@ -39,6 +42,7 @@ template std::_Wrap_alloc<std::allocator<Json::Value **>>::_Wrap_alloc(std::_Wra
 template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo *>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>> const &);
 template std::allocator<Json::Reader::ErrorInfo *>::allocator(std::allocator<Json::Reader::ErrorInfo> const &);
 template void BSSwap<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *>(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&, BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&);
+template bool BSResource::QAvailable<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> const &);
 template char * std::addressof<char>(char &);
 template void std::_Wrap_alloc<std::allocator<char>>::destroy<char *>(char **);
 template void std::allocator<char>::destroy<char *>(char **);

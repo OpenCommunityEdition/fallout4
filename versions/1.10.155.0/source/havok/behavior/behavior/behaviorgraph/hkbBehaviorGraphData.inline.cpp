@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbBehaviorGraphData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbBehaviorGraphData;
+class __declspec(dllexport) hkbVariableValueSet;
 
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) hkbBehaviorGraphData;
 #include "havok/source/behavior/behavior/event/hkbeventinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 

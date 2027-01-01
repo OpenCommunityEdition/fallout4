@@ -100,42 +100,6 @@ void* hkbHandIkDriverInfo_Hand_ctor(Object* apArg1)
 }
 }   // namespace f4m_1419b5910
 
-// @f4 0x1419b5b80
-// hkbHandIkDriverInfo::`scalar deleting destructor'
-namespace f4m_1419b5b90 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbHandIkDriverInfo_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1419b5b90(hkObj* self, uint32_t flags) {
-    hkbHandIkDriverInfo_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1419b5b90
-
 // @f4 0x142ae5610
 // `dynamic initializer for 'hkbHandIkDriverInfoClass''   hkbhandikdriverinforeflection.cpp:370
 namespace f4m_142ae5620 {

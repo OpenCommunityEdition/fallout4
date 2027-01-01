@@ -86,30 +86,6 @@ void cleanupLoadedObjectBSSpringState_f() {
 }
 }   // namespace f4m_141df26e0
 
-// @f4 0x141df26e0
-// BSReverseSpineTwistModifier::operator new   bsreversespinetwistmodifier.h:67
-namespace f4m_141df26f0 {
-// src: PC_PDB_2019 0x141df26f0
-class BSSpringState {
-public:
-    static void * operator new(unsigned __int64, void *);
-};
-
-void * BSSpringState::operator new(unsigned __int64, void * arg1)
-{
-    return arg1;
-}
-}   // namespace f4m_141df26f0
-
-// @f4 0x141df26f0
-// BSSpringState::operator new   bsreversespinetwistmodifier.h:27
-namespace f4m_141df2700 {
-void* BSSpringState_op_new(__int64, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141df2700
-
 // @f4 0x142b08950
 // `dynamic initializer for 'BSReverseSpineTwistModifierClass''   bsreversespinetwistmodifierreflection.cpp:320
 namespace f4m_142b08960 {

@@ -7,17 +7,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141bc69a0
-// BSDynPosData::CreateClone   bsdynposdata.cpp:34
-namespace f4m_141bc69b0 {
-class BSDynPosData;
-
-BSDynPosData* BSDynPosData_CreateClone(BSDynPosData* self)
-{
-    return self;
-}
-}   // namespace f4m_141bc69b0
-
 // @f4 0x142aefa00
 // `dynamic initializer for 'BSDynPosData::TagS''   bsdynposdata.cpp:24
 namespace f4m_142aefa10 {

@@ -1,9 +1,7 @@
 {
 "2": {
-"??2hkaReferencePoseAnimation@f4m_141e13b90@@SAPEAX_KPEAX@Z": "??2hkaReferencePoseAnimation@@SAPEAX_KPEAX@Z",
 "?DAT_142de42f8@f4m_141e13b40@@3EA": "??_7hkaReferencePoseAnimation@@6B@",
 "?DAT_142de42f8@f4m_141e13b70@@3PAEA": "??_7hkaReferencePoseAnimation@@6B@",
-"?DAT_142de42f8@f4m_141e13b80@@3PAEA": "??_7hkaReferencePoseAnimation@@6B@",
 "?DAT_1465771f8@f4m_142b14670@@3PEBDEB": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_146577200@f4m_142b14670@@3PEAXEA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x10",
 "?DAT_146577208@f4m_142b14670@@3PEAXEA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x18",
@@ -20,7 +18,6 @@
 "?hkaReferencePoseAnimationClass_f@f4m_142b14600@@3PAEA": "?hkaReferencePoseAnimationClass@@3VhkClass@@B",
 "?hkaReferencePoseAnimationTypeInfo_f@f4m_142b14670@@3PEBDEB": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B",
 "?hkaReferencePoseAnimation_Members@f4m_142b14600@@3PAEA": "?Members@hkaReferencePoseAnimation@@2QBUhkInternalClassMember@@B",
-"?hkaReferencePoseAnimation_ctor@f4m_141e13b80@@YAPEAUObject@1@PEAU21@@Z": "??0hkaReferencePoseAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkaReferencePoseAnimationClass@f4m_142b14600@@YAXXZ": "`dynamic initializer for 'hkaReferencePoseAnimationClass''",
 "?init_hkaReferencePoseAnimationTypeInfo@f4m_142b14670@@YAXXZ": "`dynamic initializer for 'hkaReferencePoseAnimationTypeInfo''"
 }

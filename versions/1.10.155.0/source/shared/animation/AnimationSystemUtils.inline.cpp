@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationSystemUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiQuaternion;
+class __declspec(dllexport) BShkbAnimationGraph;
 struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) BSILimbIKModifierSingleton;
 class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
@@ -9,20 +10,28 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bsanimationgraphdata.h"
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsbehaviorgraphswapsingleton.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bsanimation/bsistatetagginglistenersingleton.h"
 #include "bsanimation/bslinearinterpolator.h"
 #include "bsanimation/bsstatemachinecallbacksingleton.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceentryqueue.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
@@ -30,10 +39,13 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "havok/source/behavior/custom/generator/bsistatetagging/iistatetagginglistenersingleton.h"
 #include "havok/source/behavior/custom/generator/gamebryosequence/igamebryosequencegeneratorholdersingleton.h"
 #include "havok/source/behavior/custom/modifier/bslimbik/bsilimbikmodifiersingleton.h"
+#include "shared/animation/animationsystemutils.h"
+#include "shared/animation/animationsystemutils_visitor.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsgamebryosequencegeneratorholdersingleton.h"
 #include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/animation/bslimbikmodifierutility.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesidleform.h"
 
@@ -71,9 +83,11 @@ template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrap
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template AnimationSystemUtils::UtilsClipData const & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
 template BSContainer::ForEachResult BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(SubgraphIdentifier const &, SubgraphIdentifier const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::Add(BSFixedString const &);
+template unsigned int BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Begin() const;
@@ -98,6 +112,8 @@ template void BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::D
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::End() const;
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::End() const;
+template AnimationSystemUtils::UtilsClipData const & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::GetAt(unsigned int) const;
+template AnimationSystemUtils::UtilsClipData const & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::GetFirst() const;
 template NiQuaternion const * BSTInterpolatorData<NiQuaternion>::GetItemData() const;
 template NiQuaternion * BSTInterpolatorData<NiQuaternion>::GetItemDataRW() const;
 template unsigned short const * BSTInterpolatorData<NiPoint3>::GetTimeData() const;
@@ -144,6 +160,8 @@ template void * BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::QBuffer(
 template void * BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::QBuffer();
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template struct Emit<const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> * (BShkbAnimationGraph::*)() const, &BShkbAnimationGraph::QEventMap>;
+template struct Emit<const BSTArray<BSFixedString, BSTArrayHeapAllocator> * (BShkbAnimationGraph::*)() const, &BShkbAnimationGraph::QEventNameA>;
 template bool BSTSingletonSDMBase<BSTSDMTraits<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>>>::QInitialized();
 template BGSGamebryoSequenceGeneratorHolderSingleton & BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSBehaviorGraphSwapSingleton & BSTSingletonSDM<BSBehaviorGraphSwapSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();

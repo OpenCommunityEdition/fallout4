@@ -4,6 +4,9 @@ class __declspec(dllexport) CountdownTimer;
 class __declspec(dllexport) HUDModes;
 class __declspec(dllexport) HUDComponentBase;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudmodes.h"

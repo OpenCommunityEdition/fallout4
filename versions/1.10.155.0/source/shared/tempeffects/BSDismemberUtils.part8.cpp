@@ -21,51 +21,6 @@
 #include <stdio.h>
 #include <vector>
 
-// @f4 0x1402991a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402991b0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402991b0
-
-// @f4 0x1402991f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140299200 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140299200
-
 // @f4 0x140299240
 // BSDismember::GetReferencePoseForBone   bsdismemberutils.cpp:893
 namespace f4m_140299250 {
@@ -4383,21 +4338,6 @@ V4a_1402a0640* op_times_3(V4a_1402a0640* self, float s, V4a_1402a0640* src)
 }
 }   // namespace f4m_1402a0640
 
-// @f4 0x1402a0650
-// NiColorA::operator*   nicolor.inl:203
-namespace f4m_1402a0660 {
-struct V4_1402a0660 { float x, y, z, w; };
-V4_1402a0660* NiColorA_op_times(V4_1402a0660* src, V4_1402a0660* out, float s)
-{
-    *out = *src;
-    out->x *= s;
-    out->y *= s;
-    out->z *= s;
-    out->w *= s;
-    return out;
-}
-}   // namespace f4m_1402a0660
-
 // @f4 0x1402a06d0
 // NiTransform::operator*   nitransform.h:198
 namespace f4m_1402a06e0 {
@@ -4423,38 +4363,6 @@ V4a_1402a06e0* NiTransform_op_times(M4_1402a06e0* m, V4a_1402a06e0* out, V4a_140
 }
 }   // namespace f4m_1402a06e0
 
-// @f4 0x1402a0730
-// NiColorA::operator-   nicolor.inl:193
-namespace f4m_1402a0740 {
-// NiColorA_op_minus: four-component float subtraction, returning this minus a_rhs by value.
-
-struct Float4
-{
-    Float4& operator-=(const Float4& a_rhs)
-    {
-        x -= a_rhs.x;
-        y -= a_rhs.y;
-        z -= a_rhs.z;
-        w -= a_rhs.w;
-        return *this;
-    }
-
-    Float4 NiColorA_op_minus(const Float4& a_rhs) const;
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-Float4 Float4::NiColorA_op_minus(const Float4& a_rhs) const
-{
-    Float4 result(*this);
-    result -= a_rhs;
-    return result;
-}
-}   // namespace f4m_1402a0740
-
 // @f4 0x1402a0790
 // NiPoint2::operator-   nipoint2.inl:60
 namespace f4m_1402a07a0 {
@@ -4475,21 +4383,6 @@ Point2 Point2::NiPoint2_op_minus(const Point2& other) const
     return result;
 }
 }   // namespace f4m_1402a07a0
-
-// @f4 0x1402a07c0
-// NiColorA::operator+   nicolor.inl:183
-namespace f4m_1402a07d0 {
-// Four-float addition from the reviewed New Vegas reference.
-struct Float4 {
- float r,g,b,a;
- Float4 NiColorA_op_plus(const Float4& d) const;
-};
-Float4 Float4::NiColorA_op_plus(const Float4& d) const {
- Float4 c=*this;
- c.r+=d.r; c.g+=d.g; c.b+=d.b; c.a+=d.a;
- return c;
-}
-}   // namespace f4m_1402a07d0
 
 // @f4 0x1402a0920
 // std::_Func_impl<std::_Callable_obj<<lambda_df3f751e4063cc55eb9b1b40f2ea0816>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std:
@@ -5205,17 +5098,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429bf7d0
 
-// @f4 0x1429bf7d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429bf7e0 {
-extern void destroy_MaxKeyValue();
-extern void atexit_f(void (*cleanup)());
-
-void init_MaxKeyValue() {
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429bf7e0
-
 // @f4 0x1429bf7e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429bf7f0 {
@@ -5368,16 +5250,6 @@ void ReleaseObjectHandleTable_142b61dd0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b61dd0
-
-// @f4 0x142b61e20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b61e30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b61e30
 
 // @f4 0x142b61e30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

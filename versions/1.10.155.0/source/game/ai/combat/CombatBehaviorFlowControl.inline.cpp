@@ -1,10 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorFlowControl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorParallel;
+class __declspec(dllexport) CombatBehaviorRepeat;
 class __declspec(dllexport) CombatBehaviorTreeNode;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 

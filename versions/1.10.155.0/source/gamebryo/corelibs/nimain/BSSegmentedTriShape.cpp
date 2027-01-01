@@ -1,0 +1,23 @@
+#include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/bssegmentedtrishape.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitrishape.h"
+
+BSSegmentedTriShape::BSSegmentedTriShape() {
+}
+
+BSSegmentedTriShape::~BSSegmentedTriShape() {
+}
+
+void BSSegmentedTriShape::LinkObject(NiStream &kStream) {
+    NiTriShape::LinkObject(kStream);
+}
+
+bool BSSegmentedTriShape::RegisterStreamables(NiStream &kStream) {
+    return NiTriShape::RegisterStreamables(kStream);
+}
+
+bool BSSegmentedTriShape::IsEqual(NiObject *pkObject) {
+    return NiTriShape::IsEqual(pkObject);
+}

@@ -1,0 +1,25 @@
+#include "shared/formcomponents/bgsidlecollection.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/tesidleform.h"
+
+BGSIdleCollection::~BGSIdleCollection() {
+    BGSIdleCollection::ClearDataComponent();
+}
+
+bool BGSIdleCollection::IsValidChunk(CHUNK_ID aeChunk) {
+    return aeChunk == IDLF_ID || aeChunk == IDLA_ID || aeChunk == IDLB_ID || aeChunk == IDLC_ID || aeChunk == IDLN_ID || aeChunk == IDLT_ID;
+}
+
+BGSIdleCollection::PICK_TYPE BGSIdleCollection::GetPickType() {
+    return static_cast<BGSIdleCollection::PICK_TYPE>(cIdleFlags &1);
+}
+
+void BGSIdleCollection::SwapIdles(unsigned int aiIndex1, unsigned int aiIndex2) {
+    if (aiIndex1 < cIdleCount) {
+        if (aiIndex2 < cIdleCount) {
+            TESIdleForm * pIdleForm = pIdleArray[aiIndex1];
+            pIdleArray[aiIndex1] = pIdleArray[aiIndex2];
+            pIdleArray[aiIndex2] = pIdleForm;
+        }
+    }
+}

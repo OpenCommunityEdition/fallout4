@@ -22,12 +22,5 @@
 "?target_141e0a2f0@f4m_141e0a2f0@@YAPEAXPEAXI@Z": "??_GhknpMinMaxQuadTree@@QEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpMinMaxQuadTree_dtor": "??1hknpMinMaxQuadTree@@QEAA@XZ"
-},
-"3": {
-"??2hknpMinMaxQuadTree@f4m_141e0a2a0@@SAPEAX_KPEAX@Z": "??2hknpMinMaxQuadTree@@SAPEAX_KPEAX@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141e0a2b0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpMinMaxQuadTree_op_delete@f4m_141e0a2b0@@YAX_J@Z": "??3hknpMinMaxQuadTree@@SAXPEAX_K@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hknpMinMaxQuadTree_dtor": "??1hknpMinMaxQuadTree@@QEAA@XZ"
 }
 }

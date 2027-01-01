@@ -1,5 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarCsgOperand.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkcdConvexCellsCollection;
+class __declspec(dllexport) hkcdConvexCellsTree3D;
+class __declspec(dllexport) hkcdPlanarCsgOperand;
+class __declspec(dllexport) hkcdPlanarGeometry;
+class __declspec(dllexport) hkcdPlanarGeometryPlanesCollection;
+class __declspec(dllexport) hkcdPlanarGeometryPolygonCollection;
+class __declspec(dllexport) hkcdPlanarSolid;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -13,6 +21,7 @@
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdconvexcellscollection.h"
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
@@ -221,12 +230,14 @@ template void hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollect
 template void hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::setSize(int, hkRefPtr<hkcdPlanarSolid> const &);
+template hkcdPlanarGeometryPlanesCollection const * hkRefPtr<hkcdPlanarGeometryPlanesCollection const>::val() const;
 template hkcdPlanarSolid::ArrayMgr * hkRefPtr<hkcdPlanarSolid::ArrayMgr>::val() const;
 template hkcdPlanarSolid::NodeStorage * hkRefPtr<hkcdPlanarSolid::NodeStorage>::val() const;
 template hkcdConvexCellsCollection * hkRefPtr<hkcdConvexCellsCollection>::val() const;
 template hkcdConvexCellsTree3D * hkRefPtr<hkcdConvexCellsTree3D>::val() const;
 template hkcdPlanarEntityDebugger * hkRefPtr<hkcdPlanarEntityDebugger>::val() const;
 template hkcdPlanarGeometry * hkRefPtr<hkcdPlanarGeometry>::val() const;
+template hkcdPlanarGeometryPlanesCollection * hkRefPtr<hkcdPlanarGeometryPlanesCollection>::val() const;
 template hkcdPlanarGeometryPolygonCollection * hkRefPtr<hkcdPlanarGeometryPolygonCollection>::val() const;
 template hkcdPlanarSolid * hkRefPtr<hkcdPlanarSolid>::val() const;
 template unsigned int hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::value() const;

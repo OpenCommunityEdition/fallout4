@@ -304,35 +304,6 @@ void BSFile_PageCache_PrefetchAt(FilePageCache *cache, FileReadService *file,
 }
 }   // namespace f4m_141b54900
 
-// @f4 0x141b54c30
-// BSFile::PageCache::PhysReadType::operator()   bsfile.cpp:1887
-namespace f4m_141b54c40 {
-// src: RTTI
-class BSFile {
-public:
-    class PageCache {
-    public:
-        // src: RTTI
-        class PhysReadType {
-        public:
-            // src: RTTI (vtable)
-            virtual void PageCache_PhysReadType_op_call(uint64_t a, void* b);
-
-            uint64_t unk08;
-            uint64_t unk10;
-            uint64_t unk18;
-            uint64_t unk20;
-            uint64_t unk28;
-            void* unk30;
-        };
-    };
-};
-
-void BSFile::PageCache::PhysReadType::PageCache_PhysReadType_op_call(uint64_t a, void* b) {
-    unk30 = b;
-}
-}   // namespace f4m_141b54c40
-
 // @f4 0x141b54d90
 // BSFile::~BSFile   bsfile.cpp:118
 namespace f4m_141b54da0 {
@@ -1768,22 +1739,6 @@ uint64_t Lambda_141b56010::lambda_3c105f59_op_call(void* apBuffer, uint64_t auiB
 }
 }   // namespace f4m_141b56010
 #pragma pop_macro("RET_T")
-
-// @f4 0x141b56100
-// `anonymous namespace'::AllocatePageCachePages   bsfile.cpp:1906
-namespace f4m_141b56110 {
-// AllocatePageCachePages_f
-extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long long size, unsigned long type, unsigned long protect);
-
-void* AllocatePageCachePages_f(unsigned int blocks)
-{
-    unsigned long long size = (unsigned long long)blocks << 16;
-    void* p = VirtualAlloc(0, size, 0x2000, 4);
-    if (p)
-        VirtualAlloc(p, size, 0x1000, 4);
-    return p;
-}
-}   // namespace f4m_141b56110
 
 // @f4 0x141b564a0
 // BSFile::PageCache::PhysReadType::`scalar deleting destructor'

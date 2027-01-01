@@ -1,290 +1,160 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Workshop.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bstscrapset.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/bgsplayerevents.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
+#include "shared/misc/workshop.h"
+#include "shared/misc/workshop.local.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
-#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bstbtree.h"
-#include "bscore/bsthashmap.h"
-#include "bscore/bstscattertable.h"
-#include "bscore/bstscrapset.h"
-#include "bscore/bstsingleton.h"
-#include "bspathfinding/bsdynamicnavmesh.h"
-#include "havok/common/base/math/vector/hkvector4fcomparison.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/relarray/hkrelarray.h"
-#include "havok/source/common/base/monitor/hkmonitorstream.h"
-#include "havok/source/common/base/thread/thread/hkthreadlocaldata.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
-#include "shared/formcomponents/tesproduceform.h"
-#include "shared/misc/vatseffectcontrol.h"
-#include "shared/pathfinding/navmesh/navmesh.h"
-#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
-#include "shared/tesforms/world/bgslocationreftype.h"
 #endif
-
-template <class Function, Function pFunction>
-struct Emit {
-    static Function pAddress;
-};
-template <class Function, Function pFunction>
-Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add<TESBoundObject *, unsigned int>(TESBoundObject *, unsigned int);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::Add<TESForm *, unsigned int>(TESForm *, unsigned int);
+template unsigned int BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::Add<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>);
+template unsigned int BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32>::Add<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>);
+template unsigned int BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator>::Add<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, float, int>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, float, int);
+template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::Add<NiPointer<PlayerCharacter>>(NiPointer<PlayerCharacter>);
 template unsigned int AddUnique<unsigned int, BSTArrayHeapAllocator>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, unsigned int const &);
+template unsigned int AddUnique<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> &, TESObjectREFR *const &);
+template unsigned int AddUnique<TESObjectREFR *, BSScrapArrayAllocator>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> &, TESObjectREFR *const &);
+template unsigned int AddUnique<TESObjectREFR *, BSTArrayHeapAllocator>(BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> &, TESObjectREFR *const &);
 template unsigned int AddUnique<hknpBodyId, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> &, hknpBodyId const &);
+template unsigned int AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator> &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template hkPadSpu<float> BSAbs<hkPadSpu<float>>(hkPadSpu<float>);
 template int BSCompare<unsigned short>(unsigned short, unsigned short);
 template int BSCompare<int>(int, int);
+template unsigned int BSCRC32::CRC<PowerUtils::GridConnection>(PowerUtils::GridConnection const &, unsigned int);
+template unsigned int BSCRC32::CRC<PowerUtils::GridConnection>(PowerUtils::GridConnection const &, unsigned int, BSIntToType<8>);
+template void ClearArray<Workshop::DeletedItemInfo, BSTArrayHeapAllocator>(BSTArray<Workshop::DeletedItemInfo *, BSTArrayHeapAllocator> &, bool);
+template void ClearArray<PowerUtils::PowerGrid, BSTArrayHeapAllocator>(BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator> &, bool);
+template bool BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ConditionalRemoveAtImpl<BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(TESObjectREFR *const &, BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::ConstructItems<unsigned int const &>(unsigned int, unsigned int, unsigned int const &);
+template void BSTArray<Workshop::MatchingConnectPoint *, BSTArrayHeapAllocator>::ConstructItems<Workshop::MatchingConnectPoint *const &>(unsigned int, unsigned int, Workshop::MatchingConnectPoint *const &);
+template void BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::BuildableAreaEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::BuildableAreaEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemDestroyedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemDestroyedEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemGrabbedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemGrabbedEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemMovedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemMovedEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemPlacedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemPlacedEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemRepairedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemRepairedEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::ItemScrappedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::ItemScrappedEvent> *const &);
 template void BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PickRefUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PickRefUpdateEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::PlacementStatusEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::PlacementStatusEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::PowerOffEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::PowerOffEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::PowerOnEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::PowerOnEvent> *const &);
+template void BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<Workshop::WorkshopModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<Workshop::WorkshopModeEvent> *const &);
+template void BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator>::ConstructItems<PowerUtils::PowerGrid *const &>(unsigned int, unsigned int, PowerUtils::PowerGrid *const &);
+template void BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::ConstructItems<TESObjectREFR *const &>(unsigned int, unsigned int, TESObjectREFR *const &);
+template void BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator>::ConstructItems<Workshop::WorkshopMenuNode *const &>(unsigned int, unsigned int, Workshop::WorkshopMenuNode *const &);
 template void BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::ConstructItems<bhkNPCollisionObject *const &>(unsigned int, unsigned int, bhkNPCollisionObject *const &);
 template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<TESBoundObject *, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<TESBoundObject *, unsigned int> const &);
+template void BSTArray<PowerUtils::GridConnection, BSScrapArrayAllocator>::ConstructItems<PowerUtils::GridConnection const &>(unsigned int, unsigned int, PowerUtils::GridConnection const &);
+template void BSTArray<Workshop::MovingStackedItem, BSTArrayHeapAllocator>::ConstructItems<Workshop::MovingStackedItem const &>(unsigned int, unsigned int, Workshop::MovingStackedItem const &);
+template void BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSScrapArrayAllocator>::ConstructItems<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &>(unsigned int, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, BSScrapArrayAllocator>::ConstructItems<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &>(unsigned int, unsigned int, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
 template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<TESBoundObject *, unsigned int>(unsigned int, unsigned int, TESBoundObject *, unsigned int);
 template void BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<TESForm *, unsigned int>(unsigned int, unsigned int, TESForm *, unsigned int);
+template void BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::ConstructItems<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(unsigned int, unsigned int, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>);
+template void BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, float, int>(unsigned int, unsigned int, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, float, int);
+template void BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::ConstructItems<NiPointer<PlayerCharacter>>(unsigned int, unsigned int, NiPointer<PlayerCharacter>);
+template bool BSTArray<TESObjectREFR *, BSTArrayHeapAllocator>::CopyTo<TESObjectREFR *, BSTArrayHeapAllocator>(BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::CopyTo<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &) const;
+template unsigned int Find<BSTEventSink<Workshop::BuildableAreaEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTEventSink<Workshop::BuildableAreaEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::BuildableAreaEvent> *>(BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::BuildableAreaEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTEventSink<Workshop::BuildableAreaEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::BuildableAreaEvent> *>(BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::BuildableAreaEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemDestroyedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTEventSink<Workshop::ItemDestroyedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemDestroyedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemDestroyedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTEventSink<Workshop::ItemDestroyedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemDestroyedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemDestroyedEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemGrabbedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTEventSink<Workshop::ItemGrabbedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemGrabbedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemGrabbedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTEventSink<Workshop::ItemGrabbedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemGrabbedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemGrabbedEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemMovedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemMovedEvent> *, BSTEventSink<Workshop::ItemMovedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemMovedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemMovedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemMovedEvent> *, BSTEventSink<Workshop::ItemMovedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemMovedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemMovedEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemPlacedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTEventSink<Workshop::ItemPlacedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemPlacedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemPlacedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTEventSink<Workshop::ItemPlacedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemPlacedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemPlacedEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemRepairedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTEventSink<Workshop::ItemRepairedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemRepairedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemRepairedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTEventSink<Workshop::ItemRepairedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemRepairedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemRepairedEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemScrappedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &);
 template unsigned int Find<BSTEventSink<PickRefUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *> const &);
 template unsigned int Find<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::PlacementStatusEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTEventSink<Workshop::PlacementStatusEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PlacementStatusEvent> *>(BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PlacementStatusEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTEventSink<Workshop::PlacementStatusEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PlacementStatusEvent> *>(BSTArray<BSTEventSink<Workshop::PlacementStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PlacementStatusEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::PowerOffEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOffEvent> *, BSTEventSink<Workshop::PowerOffEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOffEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOffEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOffEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::PowerOnEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::PowerOnEvent> *, BSTEventSink<Workshop::PowerOnEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::PowerOnEvent> *>(BSTArray<BSTEventSink<Workshop::PowerOnEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::PowerOnEvent> *const &);
+template unsigned int Find<BSTEventSink<Workshop::WorkshopModeEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::WorkshopModeEvent> *>(BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::WorkshopModeEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTEventSink<Workshop::WorkshopModeEvent> *> const &);
+template unsigned int Find<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::WorkshopModeEvent> *>(BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::WorkshopModeEvent> *const &);
 template unsigned int Find<BGSLocation *, ArrayEqualFunctor<BGSLocation *, BGSLocation *>, BSScrapArrayAllocator, BGSLocation *>(BSTArray<BGSLocation *, BSScrapArrayAllocator> const &, BGSLocation *const &, unsigned int, ArrayEqualFunctor<BGSLocation *, BGSLocation *> const &);
 template unsigned int Find<BGSLocation *, BSScrapArrayAllocator, BGSLocation *>(BSTArray<BGSLocation *, BSScrapArrayAllocator> const &, BGSLocation *const &);
+template unsigned int Find<PowerUtils::PowerGrid *, ArrayEqualFunctor<PowerUtils::PowerGrid *, PowerUtils::PowerGrid *>, BSTArrayHeapAllocator, PowerUtils::PowerGrid *>(BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator> const &, PowerUtils::PowerGrid *const &, unsigned int, ArrayEqualFunctor<PowerUtils::PowerGrid *, PowerUtils::PowerGrid *> const &);
+template unsigned int Find<PowerUtils::PowerGrid *, BSTArrayHeapAllocator, PowerUtils::PowerGrid *>(BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator> const &, PowerUtils::PowerGrid *const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>, BSTObjectArenaScrapAlloc, TESObjectREFR *, 32>(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> const &, TESObjectREFR *const &, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *> const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &, unsigned int, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *> const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>, BSTArrayHeapAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> const &, TESObjectREFR *const &, unsigned int, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *> const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>, BSTObjectArenaScrapAlloc, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, 32>(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &, ArrayEqualFunctor<TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>> const &);
+template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>, BSScrapArrayAllocator, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &, unsigned int, ArrayEqualFunctor<TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>> const &);
+template unsigned int Find<TESObjectREFR *, BSTObjectArenaScrapAlloc, TESObjectREFR *, 32>(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> const &, TESObjectREFR *const &);
+template unsigned int Find<TESObjectREFR *, BSTObjectArenaScrapAlloc, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>, 32>(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
+template unsigned int Find<TESObjectREFR *, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &);
+template unsigned int Find<TESObjectREFR *, BSScrapArrayAllocator, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
+template unsigned int Find<TESObjectREFR *, BSTArrayHeapAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> const &, TESObjectREFR *const &);
 template unsigned int Find<hknpBodyId, ArrayEqualFunctor<hknpBodyId, hknpBodyId>, BSTObjectArenaScrapAlloc, hknpBodyId, 32>(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> const &, hknpBodyId const &, ArrayEqualFunctor<hknpBodyId, hknpBodyId> const &);
 template unsigned int Find<hknpBodyId, BSTObjectArenaScrapAlloc, hknpBodyId, 32>(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> const &, hknpBodyId const &);
+template BSContainer::ForEachResult BSTArray<Workshop::DeletedItemInfo *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<Workshop::DeletedItemInfo>>(BSContainer::ArrayElementDeleter<Workshop::DeletedItemInfo> &);
+template BSContainer::ForEachResult BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid>>(BSContainer::ArrayElementDeleter<PowerUtils::PowerGrid> &);
+template bool TESFile::GetChunkDataStruct<PowerUtils::GridSaveLoadData>(PowerUtils::GridSaveLoadData &);
 template BGSAcousticSpace * GetFormAsTypeChecked<BGSAcousticSpace>(TESForm *);
 template BGSConstructibleObject * GetFormAsTypeChecked<BGSConstructibleObject>(TESForm *);
 template BGSListForm * GetFormAsTypeChecked<BGSListForm>(TESForm *);
 template BGSMaterialType * GetFormAsTypeChecked<BGSMaterialType>(TESForm *);
 template TESObjectMISC * GetFormAsTypeChecked<TESObjectMISC>(TESForm *);
+template bool IsInArray<BSTEventSink<Workshop::BuildableAreaEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTEventSink<Workshop::BuildableAreaEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::BuildableAreaEvent> *>(BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::BuildableAreaEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTEventSink<Workshop::BuildableAreaEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::BuildableAreaEvent> *>(BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::BuildableAreaEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTEventSink<Workshop::ItemDestroyedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemDestroyedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemDestroyedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTEventSink<Workshop::ItemDestroyedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemDestroyedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemDestroyedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemDestroyedEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTEventSink<Workshop::ItemGrabbedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemGrabbedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemGrabbedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTEventSink<Workshop::ItemGrabbedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemGrabbedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemGrabbedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemGrabbedEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemMovedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemMovedEvent> *, BSTEventSink<Workshop::ItemMovedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemMovedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemMovedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemMovedEvent> *, BSTEventSink<Workshop::ItemMovedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemMovedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemMovedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemMovedEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemPlacedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTEventSink<Workshop::ItemPlacedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemPlacedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemPlacedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTEventSink<Workshop::ItemPlacedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemPlacedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemPlacedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemPlacedEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemRepairedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTEventSink<Workshop::ItemRepairedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemRepairedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemRepairedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTEventSink<Workshop::ItemRepairedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemRepairedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemRepairedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemRepairedEvent> *const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemScrappedEvent> *, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &, ArrayEqualFunctor<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTEventSink<Workshop::ItemScrappedEvent> *> const &);
+template bool IsInArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator, BSTEventSink<Workshop::ItemScrappedEvent> *>(BSTArray<BSTEventSink<Workshop::ItemScrappedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<Workshop::ItemScrappedEvent> *const &);
 template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &, ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *> const &);
-template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &);
-template ActorValueInfo * BGSDefaultObject::QFormT<ActorValueInfo>() const;
 
 #ifdef BETAVERSION
-template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &) const;
+template void ClearArray<Workshop::WorkshopMenuNode, BSTArrayHeapAllocator>(BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator> &, bool);
 template BGSComponent * GetFormAsTypeChecked<BGSComponent>(TESForm *);
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Search<BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node const *, unsigned int const &, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SearchAtRoot<BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(unsigned int const &, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &) const;
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(unsigned int const &, unsigned int const &, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
-template unsigned int hkVector4fComparison::anyIsSet<7>() const;
-template void hkMemUtil::memCpyOneAligned<128, 16>(void *, void const *);
-template hknpBodyId && std::move<hknpBodyId &>(hknpBodyId &);
-template void hkVector4fComparison::set<2>();
-template void hkVector4fComparison::set<4>();
-template void hkVector4fComparison::set<5>();
-template void hkVector4fComparison::set<6>();
-template BSScrapArray<BGSLocation *>::BSScrapArray();
-template BSScrapArray<BSTTuple<TESBoundObject *, unsigned int>>::BSScrapArray();
-template BSScrapArray<BSTTuple<TESForm *, unsigned int>>::BSScrapArray(unsigned int);
-template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::BSTArray();
-template BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<BGSLocation *, BSScrapArrayAllocator>::BSTArray();
-template BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::BSTArray();
-template BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
-template BSTArrayConstIterator<BSTEventSink<PickRefUpdateEvent> *>::BSTArrayConstIterator(BSTEventSink<PickRefUpdateEvent> *const *);
-template BSTArrayConstIterator<ActorValueInfo *>::BSTArrayConstIterator(ActorValueInfo *const *);
-template BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>>::BSTArrayConstIterator(BSTTuple<BGSLocationRefType *, unsigned int> const *);
-template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>>::BSTArrayConstIterator(BSTTuple<TESBoundObject *, unsigned int> const *);
-template BSTArrayConstIterator<BSTTuple<TESForm *, unsigned int>>::BSTArrayConstIterator(BSTTuple<TESForm *, unsigned int> const *);
-template BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const *);
-template BSTArrayIterator<BSTEventSink<PickRefUpdateEvent> *>::BSTArrayIterator(BSTEventSink<PickRefUpdateEvent> **);
-template BSTArrayIterator<ActorValueInfo *>::BSTArrayIterator(ActorValueInfo **);
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>>::BSTArrayIterator(BSTTuple<TESBoundObject *, unsigned int> *);
-template BSTArrayIterator<BSTTuple<TESForm *, unsigned int>>::BSTArrayIterator(BSTTuple<TESForm *, unsigned int> *);
-template BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> *);
-template BSTEventSource<PickRefUpdateEvent>::BSTEventSource();
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
-template BSTSmallArray<unsigned int, 4>::BSTSmallArray();
-template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSConnectPoint::Parent *);
-template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(VatsEffectTarget *);
-template BSTTuple<TESBoundObject *, unsigned int>::BSTTuple(TESBoundObject *const &, unsigned int const &);
-template BSTTuple<TESBoundObject *, unsigned int>::BSTTuple(BSTTuple<TESBoundObject *, unsigned int> const &);
-template BSTTuple<TESBoundObject *, unsigned int>::BSTTuple();
-template BSTTuple<TESForm *, unsigned int>::BSTTuple(TESForm *const &, unsigned int const &);
-template hkRelArray<unsigned char>::hkRelArray();
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(bhkNPCollisionObject **, BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Page *);
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(hknpBodyId *, BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page *);
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<BGSLocation *, BSScrapArrayAllocator>::~BSTArray();
-template BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
-template BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
-template BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArrayConstIterator<BSTEventSink<PickRefUpdateEvent> *>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<ActorValueInfo *>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<BSTTuple<TESForm *, unsigned int>>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
-template BSTArrayIterator<BSTEventSink<PickRefUpdateEvent> *>::~BSTArrayIterator();
-template BSTArrayIterator<ActorValueInfo *>::~BSTArrayIterator();
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>>::~BSTArrayIterator();
-template BSTArrayIterator<BSTTuple<TESForm *, unsigned int>>::~BSTArrayIterator();
-template BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
-template BSTEventSink<LocationLinked::Event>::~BSTEventSink();
-template BSTEventSink<TESHarvestEvent::ItemHarvested>::~BSTEventSink();
-template hkRelArray<unsigned char>::~hkRelArray();
-template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSConnectPoint::Parent *);
-template BSTTuple<TESBoundObject *, unsigned int> & BSTTuple<TESBoundObject *, unsigned int>::operator=(BSTTuple<TESBoundObject *, unsigned int> const &);
-template void hkPadSpu<char *>::operator=(char *);
-template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
-template bool BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
-template bool BSTArrayConstIterator<BSTEventSink<PickRefUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PickRefUpdateEvent> *> const &) const;
-template bool BSTArrayConstIterator<ActorValueInfo *>::operator!=(BSTArrayConstIterator<ActorValueInfo *> const &) const;
-template bool BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>> const &) const;
-template bool BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> const &) const;
-template bool BSTArrayConstIterator<BSTTuple<TESForm *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESForm *, unsigned int>> const &) const;
-template bool BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
-template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
-template bool BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
-template BSTEventSink<PickRefUpdateEvent> *const & BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BGSLocation *const & BSTArray<BGSLocation *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template bhkNPCollisionObject *& BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template bhkNPCollisionObject *const & BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTTuple<TESBoundObject *, unsigned int> & BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template SpecialRefData const & BSTArray<SpecialRefData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template bool ArrayEqualFunctor<BSTEventSink<PickRefUpdateEvent> *, BSTEventSink<PickRefUpdateEvent> *>::operator()(BSTEventSink<PickRefUpdateEvent> *const &, BSTEventSink<PickRefUpdateEvent> *const &) const;
-template bool ArrayEqualFunctor<BGSLocation *, BGSLocation *>::operator()(BGSLocation *const &, BGSLocation *const &) const;
-template bool ArrayEqualFunctor<hknpBodyId, hknpBodyId>::operator()(hknpBodyId const &, hknpBodyId const &) const;
-template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(unsigned int const &);
-template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::Add(unsigned int const &);
-template unsigned int BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PickRefUpdateEvent> *const &);
-template unsigned int BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::Add(bhkNPCollisionObject *const &);
-template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<TESBoundObject *, unsigned int> const &);
-template unsigned int BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Add(hknpBodyId &&);
-template unsigned int BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Add(hknpBodyId const &);
-template bool BSTScrapSet<unsigned int>::AddElement(unsigned int const &);
-template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::AddUninitialized();
-template unsigned int BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
-template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Begin() const;
-template void BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<BGSLocation *, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::Clear(bool);
-template void BSTScrapSet<unsigned int>::Clear(bool);
-template void BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
-template void BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
-template void BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
-template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
-template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BGSLocation *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::End() const;
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::End() const;
-template unsigned int BGSTypedKeywordValueArray<9>::FindKeyword(BGSKeyword *) const;
-template bool BSTScrapSet<unsigned int>::GetIsElement(unsigned int const &) const;
-template BGSKeyword * BGSTypedKeywordValue<9>::GetKeyword() const;
-template bool BGSTypedKeywordValueArray<9>::HasKeyword(BGSKeyword *) const;
-template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
-template bool BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-template void BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template char const * BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Page const *);
-template char const * BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page const *);
-template bhkNPCollisionObject *const * BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Page const *);
-template hknpBodyId const * BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Page const *);
-template unsigned int BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::QAllocSize() const;
-template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::QAllocSize() const;
-template struct Emit<BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * (TESObjectMISC::*)() const, &TESObjectMISC::QComponentData>;
-template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScatterTable<unsigned int, unsigned int>>>::QContainsKey(unsigned int const &) const;
-template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::QContainsKey(unsigned int const &) const;
-template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::QContainsKeyImpl(unsigned int const &) const;
-template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(unsigned int const &) const;
-template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
-template bool BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
-template DynamicNavmesh & BSTSingletonSDM<DynamicNavmesh, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
-template DynamicNavmesh & BSTSingletonSDMBase<BSTSDMTraits<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer<DynamicNavmesh>>>::QInstance();
-template DynamicNavmesh *& BSTSingletonSDMBase<BSTSDMTraits<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer<DynamicNavmesh>>>::QInstancePtr();
-template struct Emit<BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * (BGSConstructibleObject::*)() const, &BGSConstructibleObject::QRequiredItems>;
-template unsigned int BGSTypedKeywordValueArray<9>::QSize() const;
-template unsigned int BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
-template unsigned int BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::QSize() const;
-template void BSTEventSource<PickRefUpdateEvent>::RegisterSink(BSTEventSink<PickRefUpdateEvent> *);
-template void BSTArray<unsigned int, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-template void BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-template void BSTTuple<TESBoundObject *, unsigned int>::Set(BSTTuple<TESBoundObject *, unsigned int> const &);
-template bool BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
-template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
-template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(unsigned int const &, unsigned int const &);
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(unsigned int const &, unsigned int const &);
-template bool BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::SetSize(unsigned int);
-template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::SetSize(unsigned int);
-template void BSTEventSource<PickRefUpdateEvent>::UnregisterSink(BSTEventSink<PickRefUpdateEvent> *);
-template void hkRelArray<unsigned char>::_setOffset(int);
-template void hkRelArray<unsigned char>::_setSize(int);
-template BSTArrayIterator<BSTEventSink<PickRefUpdateEvent> *> BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<ActorValueInfo *> BSTArray<ActorValueInfo *, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<bhkNPCollisionObject *> BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::begin();
-template BSTArrayConstIterator<bhkNPCollisionObject *> BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>> BSTArray<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator>::begin() const;
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::begin();
-template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::begin() const;
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<BSTTuple<TESForm *, unsigned int>> BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::begin();
-template BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
-template BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin() const;
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::begin() const;
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::begin() const;
-template BSTArrayIterator<BSTEventSink<PickRefUpdateEvent> *> BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<ActorValueInfo *> BSTArray<ActorValueInfo *, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<bhkNPCollisionObject *> BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::end();
-template BSTArrayConstIterator<bhkNPCollisionObject *> BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator>::end() const;
-template BSTArrayConstIterator<BSTTuple<BGSLocationRefType *, unsigned int>> BSTArray<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator>::end() const;
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::end();
-template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::end() const;
-template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<BSTTuple<TESForm *, unsigned int>> BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::end();
-template BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
-template BSTArrayConstIterator<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
-template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::end() const;
-template BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::end() const;
-template hkMonitorStream * hkThreadLocalData<hkMonitorStream *>::getData() const;
-template int hkArrayBase<hknpMaterial>::getSize() const;
-template char * hkPadSpu<char *>::val() const;
+template bool IsInArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<PickRefUpdateEvent> *>(BSTArray<BSTEventSink<PickRefUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PickRefUpdateEvent> *const &);
 #endif

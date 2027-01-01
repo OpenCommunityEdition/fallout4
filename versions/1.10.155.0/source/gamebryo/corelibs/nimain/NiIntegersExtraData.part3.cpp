@@ -107,30 +107,6 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
 }
 }   // namespace f4m_141bc4530
 
-// @f4 0x141bc45c0
-// NiIntegersExtraData::LinkObject   niintegersextradata.cpp:136
-namespace f4m_141bc45d0 {
-void NiExtraData_LinkObject();
-
-void NiIntegersExtraData_LinkObject(void)
-{
-    NiExtraData_LinkObject();
-    return;
-}
-}   // namespace f4m_141bc45d0
-
-// @f4 0x141bc45d0
-// NiIntegersExtraData::RegisterStreamables   niintegersextradata.cpp:141
-namespace f4m_141bc45e0 {
-void NiExtraData_RegisterStreamables();
-
-void NiIntegersExtraData_RegisterStreamables(void)
-{
-    NiExtraData_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc45e0
-
 // @f4 0x141bc45e0
 // NiIntegersExtraData::SaveBinary   niintegersextradata.cpp:146
 namespace f4m_141bc45f0 {
@@ -334,63 +310,6 @@ NiIntegersExtraData* NiIntegersExtraData_CreateObject()
     return nullptr;
 }
 }   // namespace f4m_141bc46d0
-
-// @f4 0x141bc4780
-// NiIntegersExtraData::NiIntegersExtraData   niintegersextradata.cpp:24
-namespace f4m_141bc4790 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	unsigned __int64 u20;
-};
-
-extern void* DAT_142e17dd8[];
-void NiExtraData_ctor();
-void NiIntegersExtraData_SetArray(Object*, unsigned int, unsigned __int64);
-
-Object* NiIntegersExtraData_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	NiExtraData_ctor();
-	apThis->u20 = 0;
-	apThis->pVtable = DAT_142e17dd8;
-	NiIntegersExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
-	return apThis;
-}
-}   // namespace f4m_141bc4790
-
-// @f4 0x141bc47e0
-// NiIntegersExtraData::SetArray   niintegersextradata.cpp:31
-namespace f4m_141bc47f0 {
-void NiFree(void* ptr);
-void* NiMalloc_f(size_t bytes);
-
-struct TargetArray {
-    char reserved0[0x18];
-    uint32_t count;      // +0x18
-    char reserved1[4];
-    void* data;          // +0x20
-};
-
-void NiIntegersExtraData_SetArray(TargetArray* self, uint32_t count, const int* src)
-{
-    NiFree(self->data);
-    if (src != 0 && count != 0) {
-        uint32_t n = count;
-        self->count = count;
-        self->data = NiMalloc_f((size_t)count * 4);
-        if (n != 0) {
-            for (uint32_t i = 0; i < n; ++i)
-                ((int*)self->data)[i] = src[i];
-        }
-    } else {
-        self->count = 0;
-        self->data = 0;
-    }
-}
-}   // namespace f4m_141bc47f0
 
 // @f4 0x141bc4930
 // NiIntegersExtraData::NiIntegersExtraData   niintegersextradata.inl:18

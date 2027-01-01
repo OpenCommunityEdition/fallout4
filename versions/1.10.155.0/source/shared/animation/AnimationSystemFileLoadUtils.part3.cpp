@@ -6,65 +6,6 @@
 #include <atomic>
 #include <stdint.h>
 
-// @f4 0x1407fe8b0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407fe8c0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407fe8c0
-
-// @f4 0x1407fe900
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407fe910 {
-struct Asset
-{
-    void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
-};
-
-struct AssetRegistry
-{
-    void* registryState;
-};
-
-struct AssetManager
-{
-    std::aligned_storage<0x100, 8>::type managerState;
-    AssetRegistry registry;
-};
-
-extern AssetManager* DAT_1458cd0a0;
-void BSResource_EntryDBBase_ForceLoadEntry(AssetRegistry* registry, Asset* asset);
-
-bool lambda_4b841932_op_call(const void*, Asset* const& entry)
-{
-    Asset* asset = entry;
-    AssetManager* manager = DAT_1458cd0a0;
-    const uint32_t kind = asset->referenceState & 0x70000000u;
-    if (kind == 0x10000000u || kind == 0x20000000u)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(&manager->registry, asset);
-        (void)asset->referenceState;
-    }
-    return true;
-}
-}   // namespace f4m_1407fe910
-
 // @f4 0x1407fe950
 // AnimationSystemUtils::QueuedReferenceAnimationTask::QueuedReferenceAnimationTask   animationsystemfileloadutils.cpp:25
 namespace f4m_1407fe960 {
@@ -656,17 +597,6 @@ void* QueuedReferenceAnimationTask::AnimationSystemUtils_QueuedReferenceAnimatio
 }
 }   // namespace f4m_1407ff650
 
-// @f4 0x142a6ba40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6ba50 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6ba50
-
 // @f4 0x142a6ba50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a6ba60 {
@@ -700,16 +630,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_142a6ba80
-
-// @f4 0x142bc23d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc23e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc23e0
 
 // @f4 0x142bc23e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

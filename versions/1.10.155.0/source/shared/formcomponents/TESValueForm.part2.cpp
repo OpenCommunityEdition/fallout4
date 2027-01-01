@@ -11,55 +11,6 @@
 #include <intrin.h>
 #include <atomic>
 
-// @f4 0x140169a20
-// TESValueForm::TESValueForm   tesvalueform.cpp:36
-namespace f4m_140169a30 {
-extern void* DAT_142c5a4a8[];
-
-void** TESValueForm_ctor(void** apThis)
-{
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
-	*apThis = DAT_142c5a4a8;
-	return apThis;
-}
-}   // namespace f4m_140169a30
-
-// @f4 0x140169a40
-// TESValueForm::~TESValueForm   tesvalueform.cpp:43
-namespace f4m_140169a50 {
-// Object whose vtable is installed here (src: RTTI BaseFormComponent).
-struct BaseFormComponent {
-    const void* const* vtable;
-};
-
-// vtable of BaseFormComponent (src: RTTI .?AVBaseFormComponent@@)
-extern const void* const DAT_142c4bf38[];
-
-// src: RTTI (constructor of BaseFormComponent with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructBaseFormComponent_140169a50(BaseFormComponent* object)
-{
-    object->vtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140169a50
-
-// @f4 0x140169a60
-// TESValueForm::InitializeDataComponent   tesvalueform.cpp:51
-namespace f4m_140169a70 {
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt8To0(uint32_t* fields) {
-    fields[2] = 0x0;
-}
-}   // namespace f4m_140169a70
-
-// @f4 0x140169a70
-// TESValueForm::ClearDataComponent   tesvalueform.cpp:59
-namespace f4m_140169a80 {
-// Does nothing (an empty override or callback).
-void TESValueForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_140169a80
-
 // @f4 0x140169a80
 // TESValueForm::CopyComponent   tesvalueform.cpp:66
 namespace f4m_140169a90 {

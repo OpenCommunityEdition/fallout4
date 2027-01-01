@@ -4,6 +4,8 @@ class __declspec(dllexport) NiAVObject;
 
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bseffectshaderpropertycolorcontroller.h"
 #include "bsshader/bseffectshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertycolorcontroller.h"

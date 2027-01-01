@@ -14,8 +14,13 @@ class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) CombatInventory;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventory.h"
@@ -23,6 +28,7 @@ class __declspec(dllexport) CombatInventory;
 #include "game/ai/combat/combatobject.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 
 template AutoRegisterCombatObject<CombatInventoryItemGrenade>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatInventoryItemMelee>::AutoRegisterCombatObject();

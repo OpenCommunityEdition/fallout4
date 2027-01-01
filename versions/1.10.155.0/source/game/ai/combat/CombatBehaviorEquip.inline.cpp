@@ -2,7 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatInventoryItem;
 
+#include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatblackboard.h"
@@ -10,6 +15,7 @@ class __declspec(dllexport) CombatInventoryItem;
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::FindMember(BSFixedString const &) const;
 template void CombatBehaviorContext<CombatBehaviorEquipContext>::LoadGame(BGSLoadFormBuffer *);

@@ -3,7 +3,11 @@
 namespace BSScript { class __declspec(dllexport) Array; }
 
 #include "bscore/bstarray.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptvariable.h"
 
 template BSScript::Variable && std::move<BSScript::Variable &>(BSScript::Variable &);

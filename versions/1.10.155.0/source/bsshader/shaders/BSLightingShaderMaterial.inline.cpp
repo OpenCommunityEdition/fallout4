@@ -3,6 +3,8 @@
 class __declspec(dllexport) NiColor;
 
 #include "bsgraphics/bsgraphicstypes.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshadertextureset.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

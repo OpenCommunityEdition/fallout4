@@ -71,55 +71,6 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
 }
 }   // namespace f4m_141e03e10
 
-// @f4 0x141e03f10
-// hclTransitionConstraintSet::`scalar deleting destructor'
-namespace f4m_141e03f20 {
-class HavokHeap
-{
-public:
-    virtual void* BlockAlloc(int32_t size);
-    virtual void* BufferAlloc(int32_t& size);
-    virtual void BlockFree(void* block, int32_t size);
-};
-
-struct HavokThreadMemory
-{
-    uint8_t routerState[0x58];
-    HavokHeap* heap;
-};
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-struct hclTransitionConstraintSet
-{
-    const void* dispatch;
-    uint16_t referenceCount;
-    uint16_t allocationSize;
-    uint8_t transitionState[0x20 - 0xc];
-    void* constraints;
-    uint32_t constraintCount;
-    int32_t capacityAndFlags;
-    uint8_t remainingState[0x48 - 0x30];
-
-    void hclTransitionConstraintSet_dtor();
-    hclTransitionConstraintSet* hclTransitionConstraintSet_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-hclTransitionConstraintSet* hclTransitionConstraintSet::hclTransitionConstraintSet_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    hclTransitionConstraintSet_dtor();
-    if (deleteFlags & 1)
-    {
-        const uint16_t storedSize = allocationSize;
-        const int32_t size = storedSize == 0xffff ? sizeof(*this) : storedSize;
-        HavokThreadMemory* memory = static_cast<HavokThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        memory->heap->BlockFree(this, size);
-    }
-    return this;
-}
-}   // namespace f4m_141e03f20
-
 // @f4 0x142b0f9c0
 // `dynamic initializer for 'hclTransitionConstraintSetClass''   hcltransitionconstraintsetreflection.cpp:114
 namespace f4m_142b0f9d0 {

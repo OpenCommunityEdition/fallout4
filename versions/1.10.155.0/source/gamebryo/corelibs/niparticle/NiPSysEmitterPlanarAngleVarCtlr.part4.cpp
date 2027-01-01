@@ -53,96 +53,6 @@ NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVa
 }
 }   // namespace f4m_141c714e0
 
-// @f4 0x141c715b0
-// NiPSysEmitterPlanarAngleVarCtlr::LoadBinary   nipsysemitterplanaranglevarctlr.cpp:76
-namespace f4m_141c715c0 {
-void NiPSysModifierFloatCtlr_LoadBinary();
-
-void NiPSysEmitterPlanarAngleVarCtlr_LoadBinary(void)
-{
-    NiPSysModifierFloatCtlr_LoadBinary();
-    return;
-}
-}   // namespace f4m_141c715c0
-
-// @f4 0x141c715c0
-// NiPSysEmitterPlanarAngleVarCtlr::LinkObject   nipsysemitterplanaranglevarctlr.cpp:81
-namespace f4m_141c715d0 {
-void NiPSysModifierFloatCtlr_LinkObject();
-
-void NiPSysEmitterPlanarAngleVarCtlr_LinkObject(void)
-{
-    NiPSysModifierFloatCtlr_LinkObject();
-    return;
-}
-}   // namespace f4m_141c715d0
-
-// @f4 0x141c715d0
-// NiPSysEmitterPlanarAngleVarCtlr::RegisterStreamables   nipsysemitterplanaranglevarctlr.cpp:86
-namespace f4m_141c715e0 {
-void NiPSysModifierFloatCtlr_RegisterStreamables();
-
-void NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables(void)
-{
-    NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c715e0
-
-// @f4 0x141c715e0
-// NiPSysEmitterPlanarAngleVarCtlr::SaveBinary   nipsysemitterplanaranglevarctlr.cpp:91
-namespace f4m_141c715f0 {
-void NiPSysModifierFloatCtlr_SaveBinary();
-
-void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
-{
-    NiPSysModifierFloatCtlr_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c715f0
-
-// @f4 0x141c715f0
-// NiPSysEmitterPlanarAngleVarCtlr::IsEqual   nipsysemitterplanaranglevarctlr.cpp:96
-namespace f4m_141c71600 {
-void NiPSysModifierFloatCtlr_IsEqual();
-
-void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
-{
-    NiPSysModifierFloatCtlr_IsEqual();
-    return;
-}
-}   // namespace f4m_141c71600
-
-// @f4 0x141c716b0
-// NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr   nipsysemitterplanaranglevarctlr.cpp:25
-namespace f4m_141c716c0 {
-struct DispatchObject141c716c0 { const void* dispatch; };
-extern const char DAT_142e2a168[];
-void NiPSysModifierFloatCtlr_ctor_2(DispatchObject141c716c0* self);
-
-DispatchObject141c716c0* NiPSysEmitterPlanarAngleVarCtlr_ctor(DispatchObject141c716c0* self)
-{
-    NiPSysModifierFloatCtlr_ctor_2(self);
-    self->dispatch = DAT_142e2a168;
-    return self;
-}
-}   // namespace f4m_141c716c0
-
-// @f4 0x141c716e0
-// NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr   nipsysemitterplanaranglevarctlr.cpp:29
-namespace f4m_141c716f0 {
-struct DispatchObject141c716f0 { const void* dispatch; };
-extern const char DAT_142e2a168[];
-void NiPSysModifierFloatCtlr_ctor(DispatchObject141c716f0* self);
-
-DispatchObject141c716f0* NiPSysEmitterPlanarAngleVarCtlr_ctor_2(DispatchObject141c716f0* self)
-{
-    NiPSysModifierFloatCtlr_ctor(self);
-    self->dispatch = DAT_142e2a168;
-    return self;
-}
-}   // namespace f4m_141c716f0
-
 // @f4 0x141c71710
 // NiPSysEmitterPlanarAngleVarCtlr::InterpTargetIsCorrectType   nipsysemitterplanaranglevarctlr.cpp:34
 namespace f4m_141c71720 {
@@ -289,30 +199,6 @@ NiPSysEmitterPlanarAngleVarCtlr::~NiPSysEmitterPlanarAngleVarCtlr()
 {
 }
 }   // namespace f4m_141c717e0
-
-// @f4 0x141c717f0
-// NiPSysEmitterPlanarAngleVarCtlr::`scalar deleting destructor'
-namespace f4m_141c71800 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifierCtlr_dtor(void*, int);
-
-void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifierCtlr_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c71800
 
 // @f4 0x142af34d0
 // `dynamic initializer for 'NiPSysEmitterPlanarAngleVarCtlr::ms_RTTI''   nipsysemitterplanaranglevarctlr.cpp:20

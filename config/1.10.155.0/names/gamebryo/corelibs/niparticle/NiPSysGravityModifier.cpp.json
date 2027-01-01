@@ -1,15 +1,4 @@
 {
-"2": {
-"?NiPSysGravityModifier_IsEqual@f4m_141c5f270@@YA_NPEAUNiPSysGravityModifier@1@0@Z": "?IsEqual@NiPSysGravityModifier@@UEAA_NPEAVNiObject@@@Z",
-"?NiPSysModifier_IsEqual@f4m_141c5f270@@YA_NPEAUNiPSysGravityModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af2570@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af2590@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "?CreateObject@NiPSysGravityModifier@f4m_141c5f350@@SAPEAVNiObject@@XZ": "?CreateObject@NiPSysGravityModifier@@SAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c5f350@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -36,7 +25,6 @@
 "?BSCRC32_GenerateCRC@f4m_141c601d0@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSFixedString_ctor@f4m_141c5f3e0@@YAPEAUFixedString@1@PEAU21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_141c5f3e0@@YAXPEAUFixedString@1@@Z": "??1BSFixedString@@QEAA@XZ",
-"?CreateNS_NiPSysGravityModifier_Create@f4m_141c60350@@YAXXZ": "?Create@CreateNS_NiPSysGravityModifier@@YAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c5eeb0@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c60410@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c5eeb0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -48,11 +36,9 @@
 "?NiExp_f@f4m_141c60490@@YAXXZ": "?NiExp@@YAMM@Z",
 "?NiPSysGravityModifier_CopyMembers@f4m_141c5efb0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@NiPSysGravityModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysGravityModifier_CreateClone@f4m_141c5eeb0@@YAPEAUNiObject@1@PEAUNiPSysGravityModifier@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysGravityModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NiPSysGravityModifier_CreateObject@f4m_141c60350@@YAXXZ": "?CreateObject@NiPSysGravityModifier@@SAPEAVNiObject@@XZ",
 "?NiPSysGravityModifier_LinkObject@NiPSysGravityModifier@f4m_141c5f120@@QEAAXAEAVNiStream@2@@Z": "?LinkObject@NiPSysGravityModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysGravityModifier_LoadBinary@f4m_141c5f010@@YAXPEAUNiPSysGravityModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysGravityModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysGravityModifier_ProcessClone@f4m_141c601d0@@YAXPEAUNiPSysGravityModifier@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiPSysGravityModifier@@UEAAXAEAVNiCloningProcess@@@Z",
-"?NiPSysGravityModifier_RegisterStreamables@f4m_141c5f160@@YAXXZ": "?RegisterStreamables@NiPSysGravityModifier@@UEAA_NAEAVNiStream@@@Z",
 "?NiPSysGravityModifier_SaveBinary@f4m_141c5f170@@YAX_JPEA_J@Z": "?SaveBinary@NiPSysGravityModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysGravityModifier_ctor@f4m_141c5eeb0@@YAPEAUNiPSysGravityModifier@1@PEAX@Z": "??0NiPSysGravityModifier@@IEAA@XZ",
 "?NiPSysGravityModifier_ctor_2@NiPSysGravityModifier@f4m_141c5f3e0@@QEAAPEAV12@PEBDPEAUSceneObject@2@AEBUPoint3@2@MMW4GravityForceType@2@MM@Z": "??0NiPSysGravityModifier@@QEAA@PEBDPEAVNiAVObject@@VNiPoint3@@MMW4ForceType@0@MM@Z",
@@ -63,7 +49,6 @@
 "?NiPSysModifier_LinkObject@NiPSysModifier@f4m_141c5f120@@QEAAXAEAVNiStream@2@@Z": "?LinkObject@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_LoadBinary@f4m_141c5f010@@YAXPEAUNiPSysGravityModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_ProcessClone@f4m_141c601d0@@YAXPEAVNiObject@@PEAX@Z": "?ProcessClone@NiPSysModifier@@UEAAXAEAVNiCloningProcess@@@Z",
-"?NiPSysModifier_RegisterStreamables@f4m_141c5f160@@YAXXZ": "?RegisterStreamables@NiPSysModifier@@UEAA_NAEAVNiStream@@@Z",
 "?NiPSysModifier_SaveBinary@f4m_141c5f170@@YAXXZ": "?SaveBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_ctor@f4m_141c5f3e0@@YAXPEAVNiPSysGravityModifier@1@PEBUFixedString@1@I@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
 "?NiPSysModifier_dtor@f4m_141c60410@@YAXPEAXH@Z": "??1NiPSysModifier@@MEAA@XZ",

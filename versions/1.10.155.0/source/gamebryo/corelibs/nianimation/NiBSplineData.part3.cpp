@@ -48,30 +48,6 @@ void NiBSplineData_LoadBinary(int64_t argument1,int64_t argument2)
 }
 }   // namespace f4m_141c35240
 
-// @f4 0x141c35310
-// NiBSplineData::LinkObject   nibsplinedata.cpp:231
-namespace f4m_141c35320 {
-void NiObject_LinkObject();
-
-void NiBSplineData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141c35320
-
-// @f4 0x141c35320
-// NiBSplineData::RegisterStreamables   nibsplinedata.cpp:236
-namespace f4m_141c35330 {
-void NiObject_RegisterStreamables();
-
-void NiBSplineData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c35330
-
 // @f4 0x141c35330
 // NiBSplineData::SaveBinary   nibsplinedata.cpp:241
 namespace f4m_141c35340 {
@@ -134,41 +110,6 @@ void NiBSplineData::SaveBinary(NiStream& kStream)
         kStream.m_pkOstr->WriteArray(m_pasCompactControlPoints, m_uiCompactControlPointCount);
 }
 }   // namespace f4m_141c35340
-
-// @f4 0x141c35400
-// NiBSplineData::IsEqual   nibsplinedata.cpp:259
-namespace f4m_141c35410 {
-// src: RTTI (.?AVNiBSplineData@@); compared fields from this function
-class NiBSplineData {
-public:
-    virtual ~NiBSplineData();
-
-    uint32_t unk8;
-    uint32_t unkC;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t value20;  // 20
-    uint32_t value24;  // 24
-};
-
-bool NiObject_IsEqual(NiBSplineData* object, NiBSplineData* other);  // the base class's IsEqual
-
-// src: modding community (NiObject::IsEqual, slot 31, overridden by NiBSplineData) and RTTI. Equal when the base class part is
-// equal and each of the class's own compared fields match.
-bool IsEqual(NiBSplineData* object, NiBSplineData* other)
-{
-    if (!NiObject_IsEqual(object, other)) {
-        return false;
-    }
-    if (other->value20 != object->value20 ||
-        other->value24 != object->value24) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141c35410
 
 // @f4 0x141c35510
 // NiBSplineData::NiBSplineData   nibsplinedata.cpp:27
@@ -622,19 +563,6 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
     }
 }
 }   // namespace f4m_141c359d0
-
-// @f4 0x141c35c40
-// CreateNS_NiBSplineData::Create   nibsplinedata.cpp:206
-namespace f4m_141c35c50 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBSplineData_CreateObject();
-
-void CreateNS_NiBSplineData_Create(void)
-{
-    NiBSplineData_CreateObject();
-    return;
-}
-}   // namespace f4m_141c35c50
 
 // @f4 0x141c35cb0
 // NiBSplineData::`scalar deleting destructor'

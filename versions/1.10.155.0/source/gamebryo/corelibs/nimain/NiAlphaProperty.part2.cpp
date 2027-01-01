@@ -167,30 +167,6 @@ void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
 }
 }   // namespace f4m_141bab080
 
-// @f4 0x141bab0e0
-// NiAlphaProperty::LinkObject   nialphaproperty.cpp:60
-namespace f4m_141bab0f0 {
-void NiProperty_LinkObject();
-
-void NiAlphaProperty_LinkObject(void)
-{
-    NiProperty_LinkObject();
-    return;
-}
-}   // namespace f4m_141bab0f0
-
-// @f4 0x141bab0f0
-// NiAlphaProperty::RegisterStreamables   nialphaproperty.cpp:65
-namespace f4m_141bab100 {
-void NiProperty_RegisterStreamables();
-
-void NiAlphaProperty_RegisterStreamables(void)
-{
-    NiProperty_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bab100
-
 // @f4 0x141bab100
 // NiAlphaProperty::SaveBinary   nialphaproperty.cpp:70
 namespace f4m_141bab110 {
@@ -427,18 +403,6 @@ void NiAlphaProperty_SDMShutdown()
 	}
 }
 }   // namespace f4m_141bab3a0
-
-// @f4 0x141bab3c0
-// CreateNS_NiAlphaProperty::Create   nialphaproperty.cpp:50
-namespace f4m_141bab3d0 {
-void NiAlphaProperty_CreateObject();
-
-void CreateNS_NiAlphaProperty_Create(void)
-{
-    NiAlphaProperty_CreateObject();
-    return;
-}
-}   // namespace f4m_141bab3d0
 
 // @f4 0x142aeefb0
 // `dynamic initializer for 'NiAlphaProperty::ms_RTTI''   nialphaproperty.cpp:20

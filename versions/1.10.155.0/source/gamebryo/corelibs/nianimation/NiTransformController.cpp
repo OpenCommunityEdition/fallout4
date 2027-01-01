@@ -1,0 +1,50 @@
+#include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
+    if (pkTarget) {
+        for (const NiRTTI * pkTmp = pkTarget->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
+            if (pkTmp == &NiAVObject::ms_RTTI)
+                return true;
+        }
+    }
+    return false;
+}
+
+bool NiTransformController::IsTransformController() const {
+    return true;
+}
+
+namespace CreateNS_NiTransformController {
+
+NiObject * Create() {
+    return NiTransformController::CreateObject();
+}
+
+}  // namespace CreateNS_NiTransformController
+
+void NiTransformController::LoadBinary(NiStream &kStream) {
+    NiSingleInterpController::LoadBinary(kStream);
+}
+
+void NiTransformController::LinkObject(NiStream &kStream) {
+    NiSingleInterpController::LinkObject(kStream);
+}
+
+bool NiTransformController::RegisterStreamables(NiStream &kStream) {
+    return NiSingleInterpController::RegisterStreamables(kStream);
+}
+
+void NiTransformController::SaveBinary(NiStream &kStream) {
+    NiSingleInterpController::SaveBinary(kStream);
+}
+
+bool NiTransformController::IsEqual(NiObject *pkObject) {
+    bool bResult = NiSingleInterpController::IsEqual(pkObject);
+    return bResult != false;
+}

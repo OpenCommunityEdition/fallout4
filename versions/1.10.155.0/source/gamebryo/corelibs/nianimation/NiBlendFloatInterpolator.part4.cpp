@@ -114,30 +114,6 @@ void NiBlendFloatInterpolator::NiBlendFloatInterpolator_LoadBinary(NiStream& str
 }
 }   // namespace f4m_141c251e0
 
-// @f4 0x141c25220
-// NiBlendFloatInterpolator::LinkObject   niblendfloatinterpolator.cpp:165
-namespace f4m_141c25230 {
-void NiBlendInterpolator_LinkObject();
-
-void NiBlendFloatInterpolator_LinkObject(void)
-{
-    NiBlendInterpolator_LinkObject();
-    return;
-}
-}   // namespace f4m_141c25230
-
-// @f4 0x141c25230
-// NiBlendFloatInterpolator::RegisterStreamables   niblendfloatinterpolator.cpp:170
-namespace f4m_141c25240 {
-void NiBlendInterpolator_RegisterStreamables();
-
-void NiBlendFloatInterpolator_RegisterStreamables(void)
-{
-    NiBlendInterpolator_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c25240
-
 // @f4 0x141c25240
 // NiBlendFloatInterpolator::SaveBinary   niblendfloatinterpolator.cpp:175
 namespace f4m_141c25250 {
@@ -226,89 +202,6 @@ void NiBlendFloatInterpolator::NiBlendFloatInterpolator_SaveBinary(NiStream& str
 }
 }   // namespace f4m_141c25250
 
-// @f4 0x141c25390
-// NiBlendFloatInterpolator::NiBlendFloatInterpolator   niblendfloatinterpolator.cpp:28
-namespace f4m_141c253a0 {
-uint64_t NiBlendInterpolator_ctor();
-
-extern unsigned char DAT_142e1e388[];
-extern float NiInterpolator_INVALID_FLOAT;
-
-uint64_t NiBlendFloatInterpolator_ctor(uint64_t arg1)
-{
-    NiBlendInterpolator_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e1e388);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(arg1 + 0x48) = value3;
-    return arg1;
-}
-}   // namespace f4m_141c253a0
-
-// @f4 0x141c253d0
-// NiBlendFloatInterpolator::Update   niblendfloatinterpolator.cpp:116
-namespace f4m_141c253e0 {
-class NiObjectNET;
-
-// src: RTTI (.?AVNiBlendFloatInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendFloatInterpolatorUpdateView {
-    void* vtable;
-    void* unk08;
-    float lastTime;          // 10
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t interpCount;     // 1A
-};
-
-bool NiBlendFloatInterpolator_StoreSingleValue(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendFloatInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendFloatInterpolator_BlendValues(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value);  // BlendValues
-
-// src: modding community (NiInterpolator::Update, slot 44, overridden by NiBlendFloatInterpolator) and RTTI. One interpolator
-// stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value)
-{
-    bool result = false;
-    if (interpolator->interpCount == 1) {
-        result = NiBlendFloatInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
-        NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = NiBlendFloatInterpolator_BlendValues(interpolator, time, target, value);
-    }
-    interpolator->lastTime = time;
-    return result;
-}
-}   // namespace f4m_141c253e0
-
-// @f4 0x141c25450
-// NiBlendFloatInterpolator::IsFloatValueSupported   niblendfloatinterpolator.cpp:37
-namespace f4m_141c25460 {
-class NiBlendFloatInterpolator;
-
-bool NiBlendFloatInterpolator_IsFloatValueSupported(const NiBlendFloatInterpolator*)
-{
-    return true;
-}
-}   // namespace f4m_141c25460
-
-// @f4 0x141c25460
-// NiBlendFloatInterpolator::NiBlendFloatInterpolator   niblendfloatinterpolator.cpp:33
-namespace f4m_141c25470 {
-uint64_t NiBlendInterpolator_ctor_2();
-
-extern unsigned char DAT_142e1e388[];
-extern float NiInterpolator_INVALID_FLOAT;
-
-uint64_t NiBlendFloatInterpolator_ctor_2(uint64_t arg1)
-{
-    NiBlendInterpolator_ctor_2();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e1e388);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(arg1 + 0x48) = value3;
-    return arg1;
-}
-}   // namespace f4m_141c25470
-
 // @f4 0x141c254a0
 // NiBlendFloatInterpolator::InterpolatorIsCorrectType   niblendfloatinterpolator.cpp:43
 namespace f4m_141c254b0 {
@@ -377,43 +270,6 @@ void Object_141c254b0::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner_
     a_object->Unk2F();
 }
 }   // namespace f4m_141c254b0
-
-// @f4 0x141c256c0
-// CreateNS_NiBlendFloatInterpolator::Create   niblendfloatinterpolator.cpp:155
-namespace f4m_141c256d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiBlendFloatInterpolator_CreateObject();
-
-void CreateNS_NiBlendFloatInterpolator_Create(void)
-{
-    NiBlendFloatInterpolator_CreateObject();
-    return;
-}
-}   // namespace f4m_141c256d0
-
-// @f4 0x141c256e0
-// NiBlendFloatInterpolator::`scalar deleting destructor'
-namespace f4m_141c256f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiBlendInterpolator_dtor(void*, int);
-
-void* NiBlendFloatInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiBlendInterpolator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c256f0
 
 // @f4 0x142af0c00
 // `dynamic initializer for 'NiBlendFloatInterpolator::ms_RTTI''   niblendfloatinterpolator.cpp:21

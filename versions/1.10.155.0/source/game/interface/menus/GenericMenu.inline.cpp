@@ -4,6 +4,9 @@ class __declspec(dllexport) PipboyOpeningSequenceMenu;
 namespace Scaleform { class __declspec(dllexport) String; }
 class __declspec(dllexport) ConsoleLog;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/menus/consolelog.h"
 #include "game/interface/menus/genericmenu.h"
 #include "scaleform/kernel/sf_string.h"

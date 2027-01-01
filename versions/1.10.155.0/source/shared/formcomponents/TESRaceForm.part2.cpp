@@ -52,37 +52,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140164c90
 
-// @f4 0x140164cd0
-// TESRaceForm::TESRaceForm   tesraceform.cpp:29
-namespace f4m_140164ce0 {
-extern void* DAT_142c5a228[];
-
-void** TESRaceForm_ctor(void** apThis)
-{
-	apThis[1] = 0;
-	*apThis = DAT_142c5a228;
-	return apThis;
-}
-}   // namespace f4m_140164ce0
-
-// @f4 0x140164cf0
-// TESRaceForm::InitializeDataComponent   tesraceform.cpp:36
-namespace f4m_140164d00 {
-void TESRaceForm_InitializeDataComponent(void* rcx)
-{
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
-}
-}   // namespace f4m_140164d00
-
-// @f4 0x140164d00
-// TESRaceForm::ClearDataComponent   tesraceform.cpp:44
-namespace f4m_140164d10 {
-// Does nothing (an empty override or callback).
-void TESRaceForm_ClearDataComponent()
-{
-}
-}   // namespace f4m_140164d10
-
 // @f4 0x140164d10
 // TESRaceForm::CopyComponent   tesraceform.cpp:65
 namespace f4m_140164d20 {
@@ -163,21 +132,6 @@ extern "C" void* TESRaceForm_GetFormRaceEditorID(void* obj)
     return &DAT_142c4bb83;
 }
 }   // namespace f4m_140164e70
-
-// @f4 0x140164eb0
-// TESRaceForm::SwitchRace   tesraceform.cpp:347
-namespace f4m_140164ec0 {
-struct Record_140164ec0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-};
-bool TESRaceForm_SwitchRace(Record_140164ec0* record, unsigned __int64 value)
-{
-    record->unk08 = value;
-    return true;
-}
-}   // namespace f4m_140164ec0
 
 // @f4 0x140164ec0
 // <lambda_5f87a540f774d84bf7e7836074121499>::<lambda_5f87a540f774d84bf7e7836074121499>   bsqueuedresourcecollection.h:216
@@ -307,40 +261,6 @@ bool lambda_e98fecad(ManagedObject* const& object)
 }
 }   // namespace f4m_1401650b0
 
-// @f4 0x140165110
-// TESRaceForm::`scalar deleting destructor'
-namespace f4m_140165120 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c4bf38;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* TESRaceForm_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c4bf38;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140165120
-
 // @f4 0x1429acc10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429acc20 {
@@ -374,31 +294,6 @@ void* init_MaxKeyValue_3(void) {
 }
 }   // namespace f4m_1429acc40
 
-// @f4 0x1429acc40
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_1429acc50 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_1429acc50
-
-// @f4 0x1429acc60
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_1429acc70 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_1429acc70
-
 // @f4 0x1429acc80
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429acc90 {
@@ -410,42 +305,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429acc90
-
-// @f4 0x1429acc90
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429acca0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429acca0
-
-// @f4 0x1429accb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429accc0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429accc0
-
-// @f4 0x1429accd0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429acce0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429acce0
 
 // @f4 0x142b583e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::

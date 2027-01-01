@@ -7,12 +7,17 @@ class __declspec(dllexport) hkMemoryRouter;
 #ifdef BETAVERSION
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/physics/constraintsolver/solve/hkpsolve.h"
+#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #endif
 
 #ifdef BETAVERSION
 template void hkMemoryAllocator::_bufFree<char>(void *, int);
+template hkpConstraintAtom * hkAddByteOffset<hkpConstraintAtom>(hkpConstraintAtom *, __int64);
 template hkpImpulseLimitBreachedHeader * hkAddByteOffset<hkpImpulseLimitBreachedHeader>(hkpImpulseLimitBreachedHeader *, __int64);
+template hkpVelocityAccumulator * hkAddByteOffset<hkpVelocityAccumulator>(hkpVelocityAccumulator *, __int64);
+template hkpVelocityAccumulator const * hkAddByteOffsetConst<hkpVelocityAccumulator>(hkpVelocityAccumulator const *, __int64);
 template char * hkMemSolverBufAlloc<char>(int &);
 template void hkMemSolverBufFree<char>(char *, int);
 #endif

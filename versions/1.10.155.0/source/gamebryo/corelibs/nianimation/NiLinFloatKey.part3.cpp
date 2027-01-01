@@ -153,29 +153,6 @@ void NiLinFloatKey_Equal(void)
 }
 }   // namespace f4m_141c4efb0
 
-// @f4 0x141c4efb0
-// NiLinFloatKey::FillDerivedVals   nilinfloatkey.cpp:40
-namespace f4m_141c4efc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void NiLinFloatKey_FillDerivedVals()
-{
-}
-}   // namespace f4m_141c4efc0
-
-// @f4 0x141c4efc0
-// NiLinFloatKeyautoloader::NiLinFloatKeyautoloader   nilinfloatkey.cpp:23
-namespace f4m_141c4efd0 {
-extern int NiLinFloatKeyautoloaderresult;
-int NiLinFloatKey_RegisterLoader(void*);
-
-void* NiLinFloatKeyautoloader_ctor(void* apArg1)
-{
-    NiLinFloatKeyautoloaderresult = NiLinFloatKey_RegisterLoader(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141c4efd0
-
 // @f4 0x142af2070
 // `dynamic initializer for 'theNiLinFloatKeyautoloader''   nilinfloatkey.cpp:23
 namespace f4m_142af2080 {

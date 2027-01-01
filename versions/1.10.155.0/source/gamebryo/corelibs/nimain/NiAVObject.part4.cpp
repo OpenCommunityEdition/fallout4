@@ -652,88 +652,6 @@ void ProcessAlternateForwardableRequest(void *object, void *request) {
 }
 }   // namespace f4m_141ba3c40
 
-// @f4 0x141ba3c90
-// NiAVObject::UpdateControllers   niavobject.cpp:354
-namespace f4m_141ba3ca0 {
-struct SceneUpdate
-{
-    std::aligned_storage<0x10, 8>::type updateState;
-    uint8_t flags;
-};
-
-struct SceneObject;
-struct SceneObjectDispatch
-{
-    std::aligned_storage<0x150, 8>::type objectMethods;
-    void (*Update)(SceneObject* object, SceneUpdate& update);
-};
-
-struct SceneObject
-{
-    const SceneObjectDispatch* dispatch;
-    std::aligned_storage<0x10, 8>::type objectState;
-    SceneObject* firstLinkedObject;
-    std::aligned_storage<0x20, 8>::type linkState;
-    SceneObject* nextLinkedObject;
-};
-
-void NiAVObject_UpdateControllers(SceneObject* object, SceneUpdate& update)
-{
-    if (update.flags & 1)
-    {
-        for (SceneObject* link = object->firstLinkedObject; link; link = link->nextLinkedObject)
-            link->dispatch->Update(link, update);
-    }
-}
-}   // namespace f4m_141ba3ca0
-
-// @f4 0x141ba3ce0
-// NiAVObject::PerformOp   niavobject.cpp:348
-namespace f4m_141ba3cf0 {
-class NiAVObject;
-
-// Visitor over scene-graph objects; slot 1 visits one object.
-class NiVisitor
-{
-public:
-    virtual ~NiVisitor();
-    virtual void Visit(NiAVObject* object);
-};
-
-// Scene-graph object.  src: RTTI
-class NiAVObject
-{
-public:
-    void NiAVObject_PerformOp(NiVisitor* visitor);
-};
-
-// Lets the visitor visit this object.
-void NiAVObject::NiAVObject_PerformOp(NiVisitor* visitor)
-{
-    visitor->Visit(this);
-}
-}   // namespace f4m_141ba3cf0
-
-// @f4 0x141ba3d00
-// NiAVObject::SetMaterialNeedsUpdate   niavobject.cpp:174
-namespace f4m_141ba3d10 {
-class BGSDecalNode;
-
-void NiAVObject_SetMaterialNeedsUpdate(BGSDecalNode*)
-{
-}
-}   // namespace f4m_141ba3d10
-
-// @f4 0x141ba3d10
-// NiAVObject::SetDefaultMaterialNeedsUpdateFlag   niavobject.cpp:178
-namespace f4m_141ba3d20 {
-class BGSDecalNode;
-
-void NiAVObject_SetDefaultMaterialNeedsUpdateFlag(BGSDecalNode*)
-{
-}
-}   // namespace f4m_141ba3d20
-
 // @f4 0x141ba3d20
 // NiAVObject::SetAppCulled   niavobject.cpp:713
 namespace f4m_141ba3d30 {
@@ -2041,73 +1959,6 @@ void FUN_141ba4740_Object::NiAVObject_Cull(FUN_141ba4740_Listener* listener)
 }
 }   // namespace f4m_141ba4740
 
-// @f4 0x141ba4760
-// NiAVObject::OnVisible   niavobject.cpp:409
-namespace f4m_141ba4770 {
-class NiAVObject;
-
-void NiAVObject_OnVisible(NiAVObject*)
-{
-}
-}   // namespace f4m_141ba4770
-
-// @f4 0x141ba4770
-// NiAVObject::ProcessClone   niavobject.cpp:464
-namespace f4m_141ba4780 {
-struct CloningProcess;
-
-class SceneCloneComponent {
-public:
-    virtual void UnusedSlot0();
-    virtual void UnusedSlot1();
-    virtual void UnusedSlot2();
-    virtual void UnusedSlot3();
-    virtual void UnusedSlot4();
-    virtual void UnusedSlot5();
-    virtual void UnusedSlot6();
-    virtual void UnusedSlot7();
-    virtual void UnusedSlot8();
-    virtual void UnusedSlot9();
-    virtual void UnusedSlot10();
-    virtual void UnusedSlot11();
-    virtual void UnusedSlot12();
-    virtual void UnusedSlot13();
-    virtual void UnusedSlot14();
-    virtual void UnusedSlot15();
-    virtual void UnusedSlot16();
-    virtual void UnusedSlot17();
-    virtual void UnusedSlot18();
-    virtual void UnusedSlot19();
-    virtual void UnusedSlot20();
-    virtual void UnusedSlot21();
-    virtual void UnusedSlot22();
-    virtual void UnusedSlot23();
-    virtual void UnusedSlot24();
-    virtual void UnusedSlot25();
-    virtual void UnusedSlot26();
-    virtual void UnusedSlot27();
-    virtual void UnusedSlot28();
-    virtual void UnusedSlot29();
-    virtual void UnusedSlot30();
-    virtual void UnusedSlot31();
-    virtual void ProcessClone(CloningProcess* cloning);
-};
-
-struct SceneObject {
-    char reserved[0x100];
-    SceneCloneComponent* component;
-};
-
-void NiObjectNET_ProcessClone(SceneObject* object, CloningProcess* cloning);
-
-void NiAVObject_ProcessClone(SceneObject* object, CloningProcess* cloning) {
-    NiObjectNET_ProcessClone(object, cloning);
-    if (object->component) {
-        object->component->ProcessClone(cloning);
-    }
-}
-}   // namespace f4m_141ba4780
-
 // @f4 0x141ba47b0
 // NiAVObject::SetScenegraphChange   niavobject.cpp:138
 namespace f4m_141ba47c0 {
@@ -2182,45 +2033,6 @@ bool NiObjectNET::HasControllerWithFlag100() const
     return found;
 }
 }   // namespace f4m_141ba4810
-
-// @f4 0x141ba4830
-// NiAVObject::DetachParent   niavobject.cpp:120
-namespace f4m_141ba4840 {
-void NiAVObject_DetachParent(void* self)
-{
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
-}
-}   // namespace f4m_141ba4840
-
-// @f4 0x141ba4980
-// NiAVObject::HasTransformController   niavobject.cpp:396
-namespace f4m_141ba4990 {
-struct Node_141ba4990 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    Node_141ba4990* next;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    Node_141ba4990* child;
-};
-
-extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
-{
-    Node_141ba4990* node = self->next;
-    if (node != nullptr) {
-        do {
-            if (reinterpret_cast<bool (*)(Node_141ba4990*)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node->vtable) + 0x160))(node)) {
-                return true;
-            }
-            node = node->child;
-        } while (node != nullptr);
-    }
-    return false;
-}
-}   // namespace f4m_141ba4990
 
 // @f4 0x141ba4a00
 // NiAVObject::`scalar deleting destructor'

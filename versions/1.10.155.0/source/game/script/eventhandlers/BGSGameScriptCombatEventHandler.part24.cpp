@@ -16,53 +16,6 @@
 #include "BSTArray_inst.h"
 #include <cstdint>
 
-// @f4 0x1412ea360
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412ea370 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412ea370
-
-// @f4 0x1412ea3b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412ea3c0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1412ea3c0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1412ea3c0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1412ea3c0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1412ea3c0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1412ea3c0** item)
-{
-    EntryManager1412ea3c0* manager = DAT_1458cd0a0;
-    Entry1412ea3c0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1412ea3c0
-
 // @f4 0x1412ea460
 // GameScript::CombatEventHandler::CombatEventHandler   bgsgamescriptcombateventhandler.cpp:1472
 namespace f4m_1412ea470 {
@@ -5974,20 +5927,6 @@ bool lambda_8673ede6_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_1412f1010
 
-// @f4 0x1412f1080
-// <lambda_e0c003c76c4407010521a8a560212dd5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1412f1090 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e0c003c7_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1412f1090
-
 // @f4 0x1412f10f0
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR>   bsscripttypetraitsobject.inl:44
 namespace f4m_1412f1100 {
@@ -6285,90 +6224,6 @@ bool lambda_c9fd2939_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1412f1a30
-
-// @f4 0x1412f1a70
-// <lambda_c9fd2939ae2795e9ae2687b1d8128b17>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412f1a80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c9fd2939(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412f1a80
-
-// @f4 0x1412f1af0
-// <lambda_ed4239cebd933b134ec2441e3978291c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1412f1b00 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ed4239ce_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412f1b00
-
-// @f4 0x1412f1b40
-// <lambda_ed4239cebd933b134ec2441e3978291c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1412f1b50 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ed4239ce(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1412f1b50
 
 // @f4 0x1412f1bd0
 // <lambda_3cfc46386de389fdf2d3d359919f9a4d>::operator()   bgsgamescriptutils.h:178
@@ -14313,123 +14168,6 @@ void BSTSmartPointer_dtor_2(Reference* reference)
 }
 }   // namespace f4m_1412ff4e0
 
-// @f4 0x1412ff590
-// BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<GameScript::Internal::HitRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<GameScri   bstscrapfunction.h:95
-namespace f4m_1412ff5a0 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_1412ff5a0
-
-// @f4 0x1412ff5e0
-// BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction<void __cdecl(BSTSmartPoi   bstscrapfunction.h:95
-namespace f4m_1412ff5f0 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor_2();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor_2()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_1412ff5f0
-
-// @f4 0x1412ff630
-// BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~BSTThreadScrapFunction<void __cdecl(BSTSmartPoin   bstscrapfunction.h:95
-namespace f4m_1412ff640 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor_3();
-};
-
-void ObjectStub::BSTThreadScrapFunction_dtor_3()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_1412ff640
-
 // @f4 0x1412ff6e0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_06ae58094c6c7679c62733e817acbeee> >::~CachedErrorMessageImpl<<lambda_06ae58094c6c7679c62733e817acbeee> >
 namespace f4m_1412ff6f0 {
@@ -14559,89 +14297,6 @@ void Holder::Internal_CachedErrorMessageImpl_dtor_5()
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace f4m_1412ff770
-
-// @f4 0x1412ff780
-// GameScript::DispatchAndClean<GameScript::Internal::HitRegistrationList>::~DispatchAndClean<GameScript::Internal::HitRegistrationList>   bgsgamescriptutils.h:368
-namespace f4m_1412ff790 {
-extern "C" void* DAT_142d8ea50;
-extern "C" void* DAT_142c51f78;
-
-typedef void (*FUN_VTABLE_FUNC_1412ff790)(void*, uint8_t);
-
-struct Node_1412ff790 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    Node_1412ff790* next;
-};
-
-struct Obj_1412ff790 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    Node_1412ff790 node;
-};
-
-extern "C" void GameScript_DispatchAndClean_dtor(Obj_1412ff790* self)
-{
-    Node_1412ff790* node = &self->node;
-    self->vtable = &DAT_142d8ea50;
-
-    Node_1412ff790* p = node->next;
-    if (p != nullptr) {
-        FUN_VTABLE_FUNC_1412ff790 fn = reinterpret_cast<FUN_VTABLE_FUNC_1412ff790>(
-            reinterpret_cast<void**>(p->vtable)[4]);
-        fn(p, p != node ? 1 : 0);
-        node->next = nullptr;
-    }
-
-    p = node->next;
-    if (p != nullptr) {
-        FUN_VTABLE_FUNC_1412ff790 fn = reinterpret_cast<FUN_VTABLE_FUNC_1412ff790>(
-            reinterpret_cast<void**>(p->vtable)[4]);
-        fn(p, p != node ? 1 : 0);
-        node->next = nullptr;
-    }
-
-    self->vtable = &DAT_142c51f78;
-}
-}   // namespace f4m_1412ff790
-
-// @f4 0x1412ff7f0
-// GameScript::DispatchAndClean<GameScript::Internal::MagicEffectApplyRegistrationList>::~DispatchAndClean<GameScript::Internal::MagicEffectApplyRegistrationList>   bgsgamescriptutils.h:368
-namespace f4m_1412ff800 {
-extern "C" void* DAT_142d8ea68;
-extern "C" void* DAT_142c51f78;
-
-struct Cls_1412ff800 {
-    void* vtable;
-    uint8_t unk08[0x10];
-    void* vtable18;
-    uint8_t unk20[0x10];
-    void* ptr30;
-};
-
-extern "C" void GameScript_DispatchAndClean_dtor_2(Cls_1412ff800* self)
-{
-    uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x18;
-    self->vtable = &DAT_142d8ea68;
-    void* p = *reinterpret_cast<void**>(base + 0x18);
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        bool flag = (p != base);
-        reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
-        *reinterpret_cast<void**>(base + 0x18) = nullptr;
-    }
-    p = *reinterpret_cast<void**>(base + 0x18);
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        bool flag = (p != base);
-        reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
-        *reinterpret_cast<void**>(base + 0x18) = nullptr;
-    }
-    self->vtable = &DAT_142c51f78;
-}
-}   // namespace f4m_1412ff800
 
 // @f4 0x1412ffb40
 // GameScript::`anonymous namespace'::HitFilterSet::~HitFilterSet
@@ -15308,76 +14963,6 @@ namespace GameScript {
 }
 }   // namespace f4m_141300880
 
-// @f4 0x1413009f0
-// BSTEventSink<BGSRadiationDamageEvent>::`scalar deleting destructor'
-namespace f4m_141300a00 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct BGSRadiationDamageEvent;
-
-// src: RTTI (BSTEventSink<BGSRadiationDamageEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<BGSRadiationDamageEvent>::BSTEventSink_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141300a00
-
-// @f4 0x141300a40
-// BSTEventSink<TESMagicEffectApplyEvent>::`scalar deleting destructor'
-namespace f4m_141300a50 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-struct TESMagicEffectApplyEvent;
-
-// src: RTTI (BSTEventSink<TESMagicEffectApplyEvent>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-
-	void* BSTEventSink_scalar_deleting_destructor_2(unsigned int flags);
-};
-
-template <>
-void* BSTEventSink<TESMagicEffectApplyEvent>::BSTEventSink_scalar_deleting_destructor_2(unsigned int flags)
-{
-	this->BSTEventSink::~BSTEventSink();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_141300a50
-
 // @f4 0x141300b40
 // BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<GameScript::`anonymous namespace'::HitFilterSet,BSTSmartPointerIntrusiveRefCount>,BSTScatterTabl
 namespace f4m_141300b50 {
@@ -15655,78 +15240,6 @@ CachedErrorMessageImpl141300ef0* CachedErrorMessageImpl141300ef0::ScalarDeleting
     return this;
 }
 }   // namespace f4m_141300ef0
-
-// @f4 0x141300f50
-// GameScript::DispatchAndClean<GameScript::Internal::HitRegistrationList>::`scalar deleting destructor'
-namespace f4m_141300f60 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void GameScript_DispatchAndClean_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_DispatchAndClean_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GameScript_DispatchAndClean_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141300f60
-
-// @f4 0x141300fb0
-// GameScript::DispatchAndClean<GameScript::Internal::MagicEffectApplyRegistrationList>::`scalar deleting destructor'
-namespace f4m_141300fc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void GameScript_DispatchAndClean_dtor_2(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_DispatchAndClean_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    GameScript_DispatchAndClean_dtor_2(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141300fc0
-
-// @f4 0x141301010
-// GameScript::DispatchAndClean<GameScript::Internal::RadiationDamageRegistrationList>::`scalar deleting destructor'
-namespace f4m_141301020 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void GameScript_DispatchAndClean_dtor_3(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* GameScript_DispatchAndClean_scalar_deleting_destructor_3(void* apArg1, int apArg2)
-{
-    GameScript_DispatchAndClean_dtor_3(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141301020
 
 // @f4 0x141301160
 // std::_Func_impl<std::_Callable_obj<<lambda_39ffcfa6da85b565c1035d777af94bf4>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
@@ -20117,18 +19630,6 @@ void BSTThreadScrapSTLAllocator_deallocate_6(ScrapAllocator*, void* block)
     ScrapHeap_Deallocate(heap, block);
 }
 }   // namespace f4m_1413073a0
-
-// @f4 0x142ad2b40
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142ad2b50 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142ad2b50
 
 // @f4 0x142ad2b50
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58

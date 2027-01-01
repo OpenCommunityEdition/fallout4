@@ -23,7 +23,6 @@
 "?atexit_f@f4m_142ae1a20@@YAHP6AXXZ@Z": "atexit",
 "?destroy_s_stackTracer@f4m_142ae1a20@@YAXXZ": "`dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer''",
 "?destroy_s_stackTracer@f4m_142bfca70@@YAXXZ": "`dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer''",
-"?hkCriticalSectionLock_ctor@f4m_14175b4a0@@YAPEA_KPEA_K_K@Z": "??0hkCriticalSectionLock@@QEAA@PEAVhkCriticalSection@@@Z",
 "?hkCriticalSection_ctor@f4m_14175b040@@YAPEAXPEAXH@Z": "??0hkCriticalSection@@QEAA@H@Z",
 "?hkCriticalSection_scalar_deleting_destructor@f4m_14175b590@@YAPEAU_RTL_CRITICAL_SECTION@@PEAU2@I@Z": "??_GhkCriticalSection@@QEAAPEAXI@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_14175b040@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

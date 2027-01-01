@@ -107,45 +107,6 @@ int hknpStaticCompoundShape::calcSize() const {
 }
 }   // namespace f4m_141e14250
 
-// @f4 0x141e14250
-// hknpStaticCompoundShape::operator delete   hknpstaticcompoundshape.h:29
-namespace f4m_141e14260 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hknpStaticCompoundShape_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141e14260
-
 // @f4 0x141e142a0
 // hknpStaticCompoundShape::`scalar deleting destructor'
 namespace f4m_141e142b0 {

@@ -58,7 +58,6 @@
 "?NiPoint3_ZERO@f4m_141bf0ba0@@3USpherePoint3@1@A": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_141bf1da0@@3PAMA": "?ZERO@NiPoint3@@2V1@B",
 "?NiSphereBV_LoadBinary@f4m_141bf0850@@YAXPEAX0@Z": "?LoadBinary@NiSphereBV@@UEAAXAEAVNiStream@@@Z",
-"?NiSphereBV_SaveBinary@f4m_141bf0890@@YAXPEAX0@Z": "?SaveBinary@NiSphereBV@@UEAAXAEAVNiStream@@@Z",
 "?NiSphereBV_op_differs@f4m_141bf0ca0@@YA_NPEAUVirtualObject@1@@Z": "??9NiSphereBV@@UEBA_NAEBVNiBoundingVolume@@@Z",
 "?NiSphereBV_op_equals@BoundingVolume141bf0c50@f4m_141bf0c50@@QEAA_NPEAU12@@Z": "??8NiSphereBV@@UEBA_NAEBVNiBoundingVolume@@@Z",
 "?NiSphereBV_scalar_deleting_destructor@NiBoundingVolume@f4m_141bf1d50@@QEAAPEAXI@Z": "??_ENiSphereBV@@UEAAPEAXI@Z",

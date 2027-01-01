@@ -2,70 +2,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1409b3b30
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409b3b40 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409b3b40
-
-// @f4 0x1409b3b80
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409b3b90 {
-// lambda_4b841932_op_call: no real name for this routine is known from the available
-// symbols. Its second argument is a handle to an object whose 32-bit state
-// word begins at offset 0x0c.
-
-static const size_t kManagerChildOffset = 0x100;
-
-struct FlagsObject {
-    uint32_t reserved0, reserved1, reserved2;
-    volatile uint32_t flags;
-};
-
-extern "C" {
-extern void* DAT_1458cd0a0;
-void BSResource_EntryDBBase_ForceLoadEntry(void* manager, FlagsObject* object);
-}
-
-bool lambda_4b841932_op_call(void* self, FlagsObject** objectHandle)
-{
-    FlagsObject* object = *objectHandle;
-    void* manager = DAT_1458cd0a0;
-    uint32_t group = object->flags & 0x70000000u;
-    if (group == 0x10000000u || group == 0x20000000u) {
-        BSResource_EntryDBBase_ForceLoadEntry((uint8_t*)manager + kManagerChildOffset, object);
-        (void)object->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1409b3b90
-
 // @f4 0x1409b3bd0
 // CombatPtr::CombatPtr   combatptr.cpp:20
 namespace f4m_1409b3be0 {
@@ -363,18 +299,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a72f40
 
-// @f4 0x142a72f40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a72f50 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a72f50
-
 // @f4 0x142a72f50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a72f60 {
@@ -527,16 +451,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bc5ca0
-
-// @f4 0x142bc5cf0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc5d00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc5d00
 
 // @f4 0x142bc5d00
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

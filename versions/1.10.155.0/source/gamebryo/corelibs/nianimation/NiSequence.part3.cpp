@@ -270,42 +270,6 @@ void NiSequence_LinkObject(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_141c44db0
 
-// @f4 0x141c44f10
-// NiSequence::RegisterStreamables   nisequence.cpp:136
-namespace f4m_141c44f20 {
-void NiObject_RegisterStreamables();
-
-void NiSequence_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c44f20
-
-// @f4 0x141c44f20
-// NiSequence::SaveBinary   nisequence.cpp:142
-namespace f4m_141c44f30 {
-void NiObject_SaveBinary();
-
-void NiSequence_SaveBinary(void)
-{
-    NiObject_SaveBinary();
-    return;
-}
-}   // namespace f4m_141c44f30
-
-// @f4 0x141c44f30
-// NiSequence::IsEqual   nisequence.cpp:194
-namespace f4m_141c44f40 {
-void NiObject_IsEqual();
-
-void NiSequence_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141c44f40
-
 // @f4 0x141c44f40
 // NiSequence::CreateObject   nisequence.cpp:148
 namespace f4m_141c44f50 {

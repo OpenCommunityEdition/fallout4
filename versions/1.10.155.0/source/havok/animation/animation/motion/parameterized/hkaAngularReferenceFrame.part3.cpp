@@ -291,60 +291,6 @@ void* hkaAngularReferenceFrame_dtor(Object* apArg1)
 }
 }   // namespace f4m_141f9e030
 
-// @f4 0x141f9e1f0
-// hkaDefaultAnimatedReferenceFrame::operator=
-namespace f4m_141f9e200 {
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ReferenceFrameSampleAllocator {
-    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
-
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
-public:
-    enum hkaReferenceFrameTypeEnum {
-        REFERENCE_FRAME_DEFAULT = 1,
-        REFERENCE_FRAME_PARAMETRIC = 2,
-    };
-
-    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const = 0;
-    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
-                                        float cropStart, float cropEnd) const = 0;
-    virtual float getDuration() const = 0;
-
-protected:
-    hkEnum<hkaReferenceFrameTypeEnum, hkUint8> m_frameType;
-};
-
-class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
-public:
-    hkaDefaultAnimatedReferenceFrame& operator=(const hkaDefaultAnimatedReferenceFrame& other);
-    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const;
-    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
-                                        float cropStart, float cropEnd) const;
-    virtual float getDuration() const;
-
-protected:
-    hkVector4f m_up;
-    hkVector4f m_forward;
-    float m_duration;
-    hkArray<hkVector4f, ReferenceFrameSampleAllocator> m_referenceFrameSamples;
-};
-
-// src: PC_PDB_2019 0x141f9e200
-hkaDefaultAnimatedReferenceFrame& hkaDefaultAnimatedReferenceFrame::operator=(
-    const hkaDefaultAnimatedReferenceFrame& other)
-{
-    m_frameType = other.m_frameType;
-    m_up = other.m_up;
-    m_forward = other.m_forward;
-    m_duration = other.m_duration;
-
-    m_referenceFrameSamples = other.m_referenceFrameSamples;
-    return *this;
-}
-}   // namespace f4m_141f9e200
-
 // @f4 0x141f9e370
 // hkaParameterizedReferenceFrame::`scalar deleting destructor'
 namespace f4m_141f9e380 {

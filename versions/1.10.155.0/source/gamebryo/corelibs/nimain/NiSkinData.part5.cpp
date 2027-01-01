@@ -12,30 +12,6 @@
 #include <string.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bccb00
-// NiSkinData::LinkObject   niskindata.cpp:318
-namespace f4m_141bccb10 {
-void NiObject_LinkObject();
-
-void NiSkinData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141bccb10
-
-// @f4 0x141bccb10
-// NiSkinData::RegisterStreamables   niskindata.cpp:324
-namespace f4m_141bccb20 {
-unsigned char NiObject_RegisterStreamables();
-
-bool NiSkinData_RegisterStreamables()
-{
-    unsigned char result = NiObject_RegisterStreamables();
-    return result != 0;
-}
-}   // namespace f4m_141bccb20
-
 // @f4 0x141bccb30
 // NiSkinData::SaveBinary   niskindata.cpp:333
 namespace f4m_141bccb40 {

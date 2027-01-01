@@ -36,27 +36,3 @@ void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t a_size)
 	return 0;
 }
 }   // namespace f4m_142971b60
-
-// @f4 0x142971bb0
-// NiBSScrapAdapter::DeallocateFromScrap   nitcollection.cpp:28
-namespace f4m_142971bc0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void ScrapHeap_Deallocate(void*, void*);
-
-void NiBSScrapAdapter_DeallocateFromScrap(void* object)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(DAT_1438cc980);
-    if (object != 0) {
-        if (result != 0) {
-            ScrapHeap_Deallocate(result, object);
-        }
-    }
-}
-}   // namespace f4m_142971bc0

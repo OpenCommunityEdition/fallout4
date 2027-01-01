@@ -1,0 +1,41 @@
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niparticlemeshes.h"
+#include "gamebryo/corelibs/nimain/niparticlemeshesdata.h"
+#include "gamebryo/corelibs/nimain/niparticles.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+NiParticleMeshes::NiParticleMeshes(NiParticleMeshesData *pModelData) : NiParticles(pModelData) {
+    m_bUpdateControllers = true;
+    m_fTime = 0.0f;
+}
+
+NiParticleMeshes::NiParticleMeshes() {
+    m_bUpdateControllers = true;
+    m_fTime = 0.0f;
+}
+
+void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
+    m_fTime = UpdateData.fTime;
+    BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
+}
+
+void NiParticleMeshes::LoadBinary(NiStream &kStream) {
+    NiParticles::LoadBinary(kStream);
+}
+
+void NiParticleMeshes::LinkObject(NiStream &kStream) {
+    NiParticles::LinkObject(kStream);
+}
+
+bool NiParticleMeshes::RegisterStreamables(NiStream &kStream) {
+    return NiParticles::RegisterStreamables(kStream);
+}
+
+void NiParticleMeshes::SaveBinary(NiStream &kStream) {
+    NiParticles::SaveBinary(kStream);
+}
+
+bool NiParticleMeshes::IsEqual(NiObject *pkObject) {
+    return NiParticles::IsEqual(pkObject);
+}

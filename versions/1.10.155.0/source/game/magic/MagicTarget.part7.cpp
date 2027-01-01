@@ -17,48 +17,6 @@
 #include "Setting.h"
 #include <string.h>
 
-// @f4 0x140c6ab50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c6ab60 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c6ab60
-
-// @f4 0x140c6aba0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c6abb0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c6abb0
-
 // @f4 0x140c6abf0
 // ActiveEffectFactory::CheckTargetOverride   magictarget.cpp:127
 namespace f4m_140c6ac00 {
@@ -6639,20 +6597,6 @@ uint32_t lambda_028c0d67_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_140c6f230
 
-// @f4 0x140c6f270
-// <lambda_644f30d05de9d024f63bca3be7fdc922>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c6f280 {
-extern unsigned char* DAT_1438ccfd0;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_644f30d0_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c6f280
-
 // @f4 0x140c6f2f0
 // <lambda_c056861c95d21a6691a47b2043b9b161>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c6f300 {
@@ -6680,62 +6624,6 @@ bool lambda_c5b8e372_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140c6f380
-
-// @f4 0x140c6f400
-// <lambda_eaa23241c6f71b063a661ca08402107e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c6f410 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaa23241_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c6f410
-
-// @f4 0x140c6f450
-// <lambda_eaa23241c6f71b063a661ca08402107e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c6f460 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaa23241(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c6f460
 
 // @f4 0x140c6f4d0
 // <lambda_001df3ca2d1029c40a70fdf50835d5a4>::operator()   bsqueuedresourcecollection.h:251
@@ -6800,34 +6688,6 @@ bool lambda_6fa0dd5e_op_call(void* context, Entry140c6f570** item)
     return true;
 }
 }   // namespace f4m_140c6f570
-
-// @f4 0x140c6f5b0
-// <lambda_6fa0dd5e9671a204c85ee6f1f915060d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c6f5c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6fa0dd5e(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c6f5c0
 
 // @f4 0x140c6f620
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_028c0d67717ffcb7cb4bcc835090c699> >   bstarray.h:614
@@ -6993,55 +6853,6 @@ void BSTArray_ConditionalRemove(ActiveEffectArray* effects, const LoadEffectPred
     }
 }
 }   // namespace f4m_140c6f630
-
-// @f4 0x140c6f9f0
-// BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<MagicTarget::DispelFromBoundObject>   bstarray.h:676
-namespace f4m_140c6fa00 {
-struct ElementList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void** begin() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data); }
-    void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
-};
-
-int MagicTarget_DispelFromBoundObject_op_call(void* context, void** element);
-
-// Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_9(ElementList* list, void* context)
-{
-    int result = 1;
-    for (void*& element : *list) {
-        result = MagicTarget_DispelFromBoundObject_op_call(context, &element);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140c6fa00
-
-// @f4 0x140c6fa60
-// ActiveEffectList::ForEach<MagicTarget::DispelFromBoundObject>   magictarget.h:62
-namespace f4m_140c6fa70 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_9(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach()
-{
-    unk18++;
-    BSTArray_ForEach_9(this);
-    unk18--;
-}
-}   // namespace f4m_140c6fa70
 
 // @f4 0x140c6fa80
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::HasSameUsageEffect>   bstarray.h:676
@@ -9431,29 +9242,6 @@ Unknown140c70eb0Result Unknown140c70eb0Array::BSTArray_ForEach_30(Unknown140c70e
 }
 }   // namespace f4m_140c70eb0
 
-// @f4 0x140c70f80
-// ActiveEffectList::ForEach<StartSpellHelpers::DoneEffectGatherFunctor>   magictarget.h:62
-namespace f4m_140c70f90 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_30(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_28();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_28()
-{
-    unk18++;
-    BSTArray_ForEach_30(this);
-    unk18--;
-}
-}   // namespace f4m_140c70f90
-
 // @f4 0x140c70fa0
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<FindActiveEffectByIDFunctor>   bstarray.h:676
 namespace f4m_140c70fb0 {
@@ -9576,29 +9364,6 @@ BSContainer::ForEachResult BSTArray<T, A>::ForEach(F& functor)
 
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>, BSTArrayHeapAllocator>::ForEach<FindActiveEffectByIDFunctor>(FindActiveEffectByIDFunctor&);
 }   // namespace f4m_140c70fb0
-
-// @f4 0x140c71060
-// ActiveEffectList::ForEach<FindActiveEffectByIDFunctor>   magictarget.h:62
-namespace f4m_140c71070 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_31(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_29();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_29()
-{
-    unk18++;
-    BSTArray_ForEach_31(this);
-    unk18--;
-}
-}   // namespace f4m_140c71070
 
 // @f4 0x140c71080
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<FindEffectKeywordOnTargetFunctor>   bstarray.h:676
@@ -9725,29 +9490,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach(FindEffectKeywordOnTargetFunctor&);
 }   // namespace f4m_140c71090
 
-// @f4 0x140c71140
-// ActiveEffectList::ForEach<FindEffectKeywordOnTargetFunctor>   magictarget.h:62
-namespace f4m_140c71150 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_32(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_30();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_30()
-{
-    unk18++;
-    BSTArray_ForEach_32(this);
-    unk18--;
-}
-}   // namespace f4m_140c71150
-
 // @f4 0x140c71160
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<IsSpellTargetFunctor>   bstarray.h:676
 namespace f4m_140c71170 {
@@ -9834,29 +9576,6 @@ BSContainer::ForEachResult ActiveEffectArray::ForEach<IsSpellTargetFunctor>(IsSp
     return result;
 }
 }   // namespace f4m_140c71170
-
-// @f4 0x140c71200
-// ActiveEffectList::ForEach<IsSpellTargetFunctor>   magictarget.h:62
-namespace f4m_140c71210 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_33(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_31();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_31()
-{
-    unk18++;
-    BSTArray_ForEach_33(this);
-    unk18--;
-}
-}   // namespace f4m_140c71210
 
 // @f4 0x140c71220
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<IsSpellTypeTargetFunctor>   bstarray.h:676
@@ -10069,29 +9788,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach(IsSpellTypeTargetFunctor&);
 }   // namespace f4m_140c71230
 
-// @f4 0x140c712d0
-// ActiveEffectList::ForEach<IsSpellTypeTargetFunctor>   magictarget.h:62
-namespace f4m_140c712e0 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_4(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_32();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_32()
-{
-    unk18++;
-    BSTArray_ForEach_4(this);
-    unk18--;
-}
-}   // namespace f4m_140c712e0
-
 // @f4 0x140c712f0
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<KeywordDispelFunctor>   bstarray.h:676
 namespace f4m_140c71300 {
@@ -10209,29 +9905,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach(KeywordDispelFunctor&);
 }   // namespace f4m_140c71300
 
-// @f4 0x140c71390
-// ActiveEffectList::ForEach<KeywordDispelFunctor>   magictarget.h:62
-namespace f4m_140c713a0 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_34(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_33();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_33()
-{
-    unk18++;
-    BSTArray_ForEach_34(this);
-    unk18--;
-}
-}   // namespace f4m_140c713a0
-
 // @f4 0x140c713b0
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<StartSpellHelpers::SpellEffectGatherFunctor>   bstarray.h:676
 namespace f4m_140c713c0 {
@@ -10280,64 +9953,6 @@ int BSTArray_ForEach_35(ScanEntryArray* entries, ScanContext* context)
     return 1;
 }
 }   // namespace f4m_140c713c0
-
-// @f4 0x140c71430
-// ActiveEffectList::ForEach<StartSpellHelpers::SpellEffectGatherFunctor>   magictarget.h:62
-namespace f4m_140c71440 {
-class TESObjectREFR;
-
-void BSTArray_ForEach_35(TESObjectREFR* refr);
-
-class TESObjectREFR {
-public:
-    void ActiveEffectList_ForEach_34();
-
-    uint8_t pad0[0x18];
-    uint8_t unk18;
-};
-
-void TESObjectREFR::ActiveEffectList_ForEach_34()
-{
-    unk18++;
-    BSTArray_ForEach_35(this);
-    unk18--;
-}
-}   // namespace f4m_140c71440
-
-// @f4 0x140c71450
-// MagicTarget::ForEachActiveEffect<MagicTarget::DispelFromBoundObject>   magictarget.h:258
-namespace f4m_140c71460 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_9(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_9(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71460
 
 // @f4 0x140c71490
 // MagicTarget::ForEachActiveEffect<`anonymous namespace'::HasSameUsageEffect>   magictarget.h:258
@@ -11314,263 +10929,6 @@ void MagicTarget_ForEachActiveEffect_27(Source* source, Arg* arg)
 }
 }   // namespace f4m_140c71b40
 
-// @f4 0x140c71b70
-// MagicTarget::ForEachActiveEffect<StartSpellHelpers::DoneEffectGatherFunctor>   magictarget.h:258
-namespace f4m_140c71b80 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_30(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_28(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_30(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71b80
-
-// @f4 0x140c71bb0
-// MagicTarget::ForEachActiveEffect<FindActiveEffectByIDFunctor>   magictarget.h:258
-namespace f4m_140c71bc0 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_31(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_29(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_31(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71bc0
-
-// @f4 0x140c71bf0
-// MagicTarget::ForEachActiveEffect<FindEffectKeywordOnTargetFunctor>   magictarget.h:258
-namespace f4m_140c71c00 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_32(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_30(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_32(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71c00
-
-// @f4 0x140c71c30
-// MagicTarget::ForEachActiveEffect<IsSpellTargetFunctor>   magictarget.h:258
-namespace f4m_140c71c40 {
-struct IsSpellTargetFunctor;
-
-// BSTArray<...>::ForEach<IsSpellTargetFunctor>: walks the effect array.
-void BSTArray_ForEach_33(__int64 aiArray, __int64 aiFunc);
-
-// The effect array: heap block, then the element count.  src: PDB 1.10.155
-struct __declspec(align(8)) ActiveEffectsArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Active effect array plus the iteration guard.  src: PDB 1.10.155
-struct __declspec(align(8)) ActiveEffectList
-{
-    ActiveEffectsArray activeEffects;
-    unsigned __int8 ucIterating;
-};
-
-// Magic target interface: only GetActiveEffectList (slot 7) is used here.  src: PDB 1.10.155
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget() = 0;
-    virtual bool AddTarget(void* apData) = 0;
-    virtual void* GetTargetStatsObject() = 0;
-    virtual bool MagicTargetIsActor() = 0;
-    virtual bool IsInvulnerable() const = 0;
-    virtual void InvalidateCommandedActorEffect(void* apEffect) = 0;
-    virtual bool CanAddActiveEffect() const = 0;
-    virtual ActiveEffectList* GetActiveEffectList() = 0;
-};
-
-// MagicTarget::ForEachActiveEffect<IsSpellTargetFunctor>  src: PDB 1.10.155
-void MagicTarget_ForEachActiveEffect_31(MagicTarget* apTarget, IsSpellTargetFunctor& arFunc)
-{
-    ActiveEffectList* pEffectList = apTarget->GetActiveEffectList();
-    if (pEffectList != nullptr)
-    {
-        ++pEffectList->ucIterating;
-        BSTArray_ForEach_33(reinterpret_cast<__int64>(pEffectList), reinterpret_cast<__int64>(&arFunc));
-        --pEffectList->ucIterating;
-    }
-}
-}   // namespace f4m_140c71c40
-
-// @f4 0x140c71c70
-// MagicTarget::ForEachActiveEffect<IsSpellTypeTargetFunctor>   magictarget.h:258
-namespace f4m_140c71c80 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_4(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_32(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_4(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71c80
-
-// @f4 0x140c71cb0
-// MagicTarget::ForEachActiveEffect<KeywordDispelFunctor>   magictarget.h:258
-namespace f4m_140c71cc0 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_34(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_33(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_34(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71cc0
-
-// @f4 0x140c71cf0
-// MagicTarget::ForEachActiveEffect<StartSpellHelpers::SpellEffectGatherFunctor>   magictarget.h:258
-namespace f4m_140c71d00 {
-// A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
-    char unknown000[0x18];
-    uint8_t busy;
-};
-
-struct Arg;
-// Hands out its current node.  src: reasoned name
-struct Source {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual Node* Get() = 0;  // vtable +0x38
-};
-
-void BSTArray_ForEach_35(Node* node, Arg* arg);
-
-// Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_34(Source* source, Arg* arg)
-{
-    if (Node* node = source->Get()) {
-        ++node->busy;
-        BSTArray_ForEach_35(node, arg);
-        --node->busy;
-    }
-}
-}   // namespace f4m_140c71d00
-
 // @f4 0x140c71d30
 // TESEnchantableForm::ForEachEnchantingOnForm<<lambda_8cf0d58164a9d56279a0286d34f96c7e> >   tesenchantableform.h:84
 namespace f4m_140c71d40 {
@@ -12356,43 +11714,6 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_op_call(char* arg0, char* ar
 }
 }   // namespace f4m_140c72940
 
-// @f4 0x140c72960
-// BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140c72970 {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, void* c);
-}
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-
-struct RefObj {
-    void** vtable;
-    volatile long refCount;
-};
-
-struct Holder {
-    RefObj* object;
-};
-
-extern "C" Holder* BSTSmartPointer_scalar_deleting_destructor(Holder* self, int flag) {
-    RefObj* obj = self->object;
-    if (obj) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vt = obj->vtable;
-            ((void(__fastcall*)(RefObj*, int))vt[0])(obj, 1);
-        }
-    }
-    if (flag & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_140c72970
-
 // @f4 0x140c729d0
 // FindEffectKeywordOnTargetFunctor::`scalar deleting destructor'
 namespace f4m_140c729e0 {
@@ -12440,33 +11761,6 @@ void* ScalarDeletingDestructor(FindEffectKeywordOnTargetFunctor* object, unsigne
 }
 }   // namespace f4m_140c729e0
 
-// @f4 0x140c72a20
-// MagicTarget::`scalar deleting destructor'
-namespace f4m_140c72a30 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class MagicTarget;
-
-void MagicTarget_dtor(MagicTarget* object);  // MagicTarget's destructor
-
-// src: RTTI (slot 0 of MagicTarget's vtable, .?AVMagicTarget@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(MagicTarget* object, unsigned int flags)
-{
-    MagicTarget_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c72a30
-
 // @f4 0x140c72a80
 // MagicTarget::SpellDispelData::`scalar deleting destructor'
 namespace f4m_140c72a90 {
@@ -12504,95 +11798,6 @@ extern "C" Cls_14037c8b0* MagicTarget_SpellDispelData_scalar_deleting_destructor
 }
 }   // namespace f4m_140c72a90
 
-// @f4 0x140c72db0
-// MagicTarget::GetTargetStatsObject   magictarget.h:232
-namespace f4m_140c72dc0 {
-class MagicTarget;
-
-int MagicTarget_GetTargetStatsObject(const MagicTarget*)
-{
-    return 0;
-}
-}   // namespace f4m_140c72dc0
-
-// @f4 0x140c72ef0
-// ActiveEffectList::IsInList   magictarget.h:79
-namespace f4m_140c72f00 {
-struct FUN_140c72f00_Struct {
-    uint64_t* data;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t count;
-};
-
-extern "C" bool ActiveEffectList_IsInList(FUN_140c72f00_Struct* self, uint64_t value)
-{
-    uint32_t count = self->count;
-    uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->data[i] == value) {
-            index = i;
-        }
-    }
-    return index < count;
-}
-}   // namespace f4m_140c72f00
-
-// @f4 0x140c72f40
-// MagicTarget::IsInvulnerable   magictarget.h:245
-namespace f4m_140c72f50 {
-class MagicTarget;
-
-bool MagicTarget_IsInvulnerable(const MagicTarget*)
-{
-    return false;
-}
-}   // namespace f4m_140c72f50
-
-// @f4 0x140c72f50
-// MagicTarget::MagicTargetIsActor   magictarget.h:233
-namespace f4m_140c72f60 {
-class MagicTarget;
-
-bool MagicTarget_MagicTargetIsActor(const MagicTarget*)
-{
-    return false;
-}
-}   // namespace f4m_140c72f60
-
-// @f4 0x142a96d50
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a96d60 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a96d60
-
-// @f4 0x142a96d80
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a96d90 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a96d90
-
 // @f4 0x142a96d90
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a96da0 {
@@ -12609,32 +11814,6 @@ void InitIdentityMatrix_142a96da0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a96da0
-
-// @f4 0x142a96de0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a96df0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a96df0
-
-// @f4 0x142a96df0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a96e00 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a96e00
 
 // @f4 0x142a96e00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -12674,18 +11853,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a96e30
-
-// @f4 0x142a96e70
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a96e80 {
-extern unsigned char EmptyIdentifierSC_f[];
-void SubgraphIdentifier_ctor(void* apData, int aiValue);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC()
-{
-	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
-}
-}   // namespace f4m_142a96e80
 
 // @f4 0x142a96e80
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
@@ -12767,56 +11934,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a6aa28 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a96f40
-
-// @f4 0x142bd5670
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd5680 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd5680() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd5680
-
-// @f4 0x142bd56d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd56e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd56e0
-
-// @f4 0x142bd56e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd56f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd56f0
 
 // @f4 0x142bd56f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

@@ -1,0 +1,24 @@
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+
+unsigned char NiBlendInterpolator::GetHighestWeightedIndex() const {
+    if (m_ucInterpCount == 1)
+        return m_ucSingleIdx;
+    float fHighestWeight = 0.0f;
+    unsigned char ucHighIndex = 255;
+    for (unsigned char uc = 0; uc < m_ucArraySize; ++uc) {
+        if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > fHighestWeight) {
+            ucHighIndex = uc;
+            fHighestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
+        }
+    }
+    if (ucHighIndex == 255)
+        return 255;
+    return ucHighIndex;
+}
+
+void NiBlendInterpolator::LinkObject(NiStream &kStream) {
+    NiInterpolator::LinkObject(kStream);
+}

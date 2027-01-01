@@ -8,6 +8,7 @@
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
 
 template unsigned int BSCRC32::CRC<BSNavmeshInfo const *>(BSNavmeshInfo const *const &, unsigned int);

@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/tessound.h"

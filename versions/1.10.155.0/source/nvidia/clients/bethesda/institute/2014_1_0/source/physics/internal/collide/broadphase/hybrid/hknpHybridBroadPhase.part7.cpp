@@ -179,57 +179,6 @@ void DirtyBodyDispatcher_onBitSet(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_14179db30
 
-// @f4 0x14179dbb0
-// hkArrayBase<BuildWorkStruct>::popBack   hkarray.inl:266
-namespace f4m_14179dbc0 {
-// src: PC_PDB_2019 0x14179dbc0  void hkArrayBase<BuildWorkStruct>::hkArrayBase_popBack_2(int numToRemove)
-struct hkArrayBase
-{
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
-    void hkArrayBase_popBack_2(int numToRemove);
-};
-
-void hkArrayBase::hkArrayBase_popBack_2(int numToRemove)
-{
-    size -= numToRemove;
-}
-}   // namespace f4m_14179dbc0
-
-// @f4 0x14179dbc0
-// hkArrayBase<OptimizeStruct>::popBack   hkarray.inl:266
-namespace f4m_14179dbd0 {
-// src: PC_PDB_2019 0x14179dbd0  void hkArrayBase<UpdateWorkStruct>::hkArrayBase_popBack_3(int numToRemove)
-struct hkArrayBase
-{
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
-    void hkArrayBase_popBack_3(int numToRemove);
-};
-
-void hkArrayBase::hkArrayBase_popBack_3(int numToRemove)
-{
-    size -= numToRemove;
-}
-}   // namespace f4m_14179dbd0
-
-// @f4 0x14179dbd0
-// hkArrayBase<UpdateWorkStruct>::popBack   hkarray.inl:266
-namespace f4m_14179dbe0 {
-// src: PC_PDB_2019 0x14179dbe0  void hkArrayBase<UpdateWorkStruct>::hkArrayBase_popBack_4(int numToRemove)
-struct hkArrayBase
-{
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
-    void hkArrayBase_popBack_4(int numToRemove);
-};
-
-void hkArrayBase::hkArrayBase_popBack_4(int numToRemove)
-{
-    size -= numToRemove;
-}
-}   // namespace f4m_14179dbe0
-
 // @f4 0x14179dc90
 // hkArray<OptimizeStruct,hkContainerTempAllocator>::pushBack   hkarray.h:345
 namespace f4m_14179dca0 {
@@ -267,48 +216,6 @@ void hkArray_pushBack_2(EntryArray_1418a60a0* array, const Entry_1418a60a0* entr
     ++array->size;
 }
 }   // namespace f4m_14179dca0
-
-// @f4 0x14179dcf0
-// hkArray<UpdateWorkStruct,hkContainerTempAllocator>::pushBack   hkarray.h:345
-namespace f4m_14179dd00 {
-struct RecordArray_14179c500;
-
-struct Object_14179dd00 {
-    uint32_t unk00;     
-    uint32_t unk04;     
-    uint32_t unk08;     
-    uint32_t unk0c;     
-    uint32_t unk10;     
-    uint32_t unk14;     
-};
-
-struct EntryArray_14179dd00 {
-    Object_14179dd00* items;   
-    int32_t size;             
-    uint32_t sizeAndFlags;    
-};
-
-extern uint32_t hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,RecordArray_14179c500*,uint32_t);
-
-void hkArray_pushBack_3(EntryArray_14179dd00* array, const Object_14179dd00* entry)
-{
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (RecordArray_14179c500*)array, 0x18);
-
-    Object_14179dd00* slot = &array->items[array->size];
-    if (slot != 0)
-    {
-        slot->unk00 = entry->unk00;
-        slot->unk04 = entry->unk04;
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
-        slot->unk10 = entry->unk10;
-        slot->unk14 = entry->unk14;
-    }
-    ++array->size;
-}
-}   // namespace f4m_14179dd00
 
 // @f4 0x14179dd70
 // hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::queryAabb   hknphybridaabbtree.inl:273

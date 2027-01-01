@@ -10,6 +10,7 @@ class __declspec(dllexport) BSTempEffectParticle;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"

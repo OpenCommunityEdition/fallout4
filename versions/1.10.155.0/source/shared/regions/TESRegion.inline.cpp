@@ -5,6 +5,9 @@ class __declspec(dllexport) TESRegionDataWeather;
 class __declspec(dllexport) TESRegion;
 
 #include "bscore/bssimplelist.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

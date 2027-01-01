@@ -257,30 +257,6 @@ void BSSkin::BoneData::LoadBinary(NiStream& arStream) {
 }
 }   // namespace f4m_141bb25f0
 
-// @f4 0x141bb2690
-// BSSkin::BoneData::LinkObject   bsskininstance.cpp:100
-namespace f4m_141bb26a0 {
-void NiObject_LinkObject();
-
-void BSSkin_BoneData_LinkObject(void)
-{
-    NiObject_LinkObject();
-    return;
-}
-}   // namespace f4m_141bb26a0
-
-// @f4 0x141bb26a0
-// BSSkin::BoneData::RegisterStreamables   bsskininstance.cpp:110
-namespace f4m_141bb26b0 {
-void NiObject_RegisterStreamables();
-
-void BSSkin_BoneData_RegisterStreamables(void)
-{
-    NiObject_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bb26b0
-
 // @f4 0x141bb26b0
 // BSSkin::BoneData::SaveBinary   bsskininstance.cpp:80
 namespace f4m_141bb26c0 {
@@ -519,18 +495,6 @@ void BoneData::SaveBinary(NiStream& stream)
 }
 }   // namespace f4m_141bb26c0
 
-// @f4 0x141bb2750
-// BSSkin::BoneData::IsEqual   bsskininstance.cpp:119
-namespace f4m_141bb2760 {
-void NiObject_IsEqual();
-
-void BSSkin_BoneData_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141bb2760
-
 // @f4 0x141bb2760
 // BSSkin::BoneData::CreateObject   bsskininstance.cpp:52
 namespace f4m_141bb2770 {
@@ -639,23 +603,6 @@ NiObject* BSSkin::BoneData::CreateObject()
     return new BSSkin::BoneData;
 }
 }   // namespace f4m_141bb2770
-
-// @f4 0x141bb2830
-// BSSkin::Instance::CreateClone   bsskininstance.cpp:555
-namespace f4m_141bb2840 {
-class BSSkinInstance;
-
-bool BSSkin_Instance_NeedClone(BSSkinInstance* instance, void* description);
-BSSkinInstance* BSSkin_Instance_MakeClone(BSSkinInstance* instance, void* description);
-
-// BSSkin::Instance, virtual function slot 26.
-BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* description)
-{
-    if (BSSkin_Instance_NeedClone(instance, description))
-        return BSSkin_Instance_MakeClone(instance, description);
-    return instance;
-}
-}   // namespace f4m_141bb2840
 
 // @f4 0x141bb2880
 // BSSkin::Instance::CopyMembers   bsskininstance.cpp:731
@@ -1340,18 +1287,6 @@ void BSSkin_Instance_SaveBinary(SaveNode* node, Saver* saver)
 }
 }   // namespace f4m_141bb2d00
 
-// @f4 0x141bb2e00
-// BSSkin::Instance::IsEqual   bsskininstance.cpp:877
-namespace f4m_141bb2e10 {
-void NiObject_IsEqual();
-
-void BSSkin_Instance_IsEqual(void)
-{
-    NiObject_IsEqual();
-    return;
-}
-}   // namespace f4m_141bb2e10
-
 // @f4 0x141bb2f70
 // BSSkin::Instance::~Instance   bsskininstance.cpp:322
 namespace f4m_141bb2f80 {
@@ -1462,15 +1397,6 @@ BSSkin::Instance::~Instance() throw()
     NiAlignedFree(handleB);
 }
 }   // namespace f4m_141bb2f80
-
-// @f4 0x141bb3070
-// BSSkin::Instance::PostLinkObject   bsskininstance.cpp:841
-namespace f4m_141bb3080 {
-// Does nothing (an empty override or callback).
-void BSSkin_Instance_PostLinkObject()
-{
-}
-}   // namespace f4m_141bb3080
 
 // @f4 0x141bb3080
 // BSSkin::Instance::UpdateModelBound   bsskininstance.cpp:420
@@ -2379,32 +2305,6 @@ void LightingProperty::BSSkin_Instance_AllocBoneData() {
     }
 }
 }   // namespace f4m_141bb3d60
-
-// @f4 0x141bb3e40
-// BSSkin::RegisterLoaders   bsskininstance.cpp:1014
-namespace f4m_141bb3e50 {
-void BSSkin_BoneData_CreateObject();
-void BSSkin_Instance_CreateObject();
-void NiStream_RegisterLoader(const char*, void (*)());
-
-void BSSkin_RegisterLoaders()
-{
-    NiStream_RegisterLoader("BSSkin::BoneData", BSSkin_BoneData_CreateObject);
-    NiStream_RegisterLoader("BSSkin::Instance", BSSkin_Instance_CreateObject);
-}
-}   // namespace f4m_141bb3e50
-
-// @f4 0x141bb3e80
-// BSSkin::UnregisterLoaders   bsskininstance.cpp:1023
-namespace f4m_141bb3e90 {
-void NiStream_UnregisterLoader(const char* name);
-
-void BSSkin_UnregisterLoaders()
-{
-    NiStream_UnregisterLoader("BSSkin::BoneData");
-    NiStream_UnregisterLoader("BSSkin::Instance");
-}
-}   // namespace f4m_141bb3e90
 
 // @f4 0x141bb3ed0
 // <lambda_733ccdf060305fab4e61786d83cb8dec>::operator()   bsskininstance.cpp:68

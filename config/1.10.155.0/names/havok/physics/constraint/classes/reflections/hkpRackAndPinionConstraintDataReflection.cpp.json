@@ -34,13 +34,6 @@
 "?init_hkpRackAndPinionConstraintDataAtomsClass@f4m_142b09130@@YAXXZ": "`dynamic initializer for 'hkpRackAndPinionConstraintDataAtomsClass''",
 "?init_hkpRackAndPinionConstraintDataClass@f4m_142b09190@@YAXXZ": "`dynamic initializer for 'hkpRackAndPinionConstraintDataClass''",
 "?init_hkpRackAndPinionConstraintDataTypeInfo@f4m_142b09200@@YAXXZ": "`dynamic initializer for 'hkpRackAndPinionConstraintDataTypeInfo''",
-"?target_141df2f10@f4m_141df2f10@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpRackAndPinionConstraintData@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141df2ec0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpRackAndPinionConstraintData_op_delete@f4m_141df2ec0@@YAXPEAUGameObject@1@_K@Z": "??3hkpRackAndPinionConstraintData@@SAXPEAX_K@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

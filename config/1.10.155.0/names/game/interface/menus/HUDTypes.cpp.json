@@ -150,8 +150,6 @@
 "?destroy_strUpdateQuestSound@f4m_142bcc710@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'strUpdateQuestSound''",
 "?destroy_strUpdateSkillSound@f4m_142a84720@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'strUpdateSkillSound''",
 "?destroy_strUpdateSkillSound@f4m_142bcc720@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'strUpdateSkillSound''",
-"?lambda_825a184f@f4m_140b37ee0@@YA_JPEAUBGSBaseAlias@1@@Z": "<lambda_825a184fdca8eda232b70a2d058d5234>::<helper_func_cdecl>",
-"?lambda_825a184f_op_call@f4m_140b37eb0@@YAHPEAXPEAUOwner6@1@@Z": "<lambda_825a184fdca8eda232b70a2d058d5234>::operator()",
 "?strCompleteQuestSound_f@f4m_142a843f0@@3VBSFixedString@1@A": "strCompleteQuestSound",
 "?strCompleteQuestSound_f@f4m_142bcc610@@3DA": "strCompleteQuestSound",
 "?strMUSQuestComplete_BoS_f@f4m_142a84420@@3VBSFixedString@1@A": "strMUSQuestComplete_BoS",

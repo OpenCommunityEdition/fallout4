@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDCrosshair.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) HUDCrosshair;
+class __declspec(dllexport) PlayerCharacter;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -9,7 +10,11 @@ class __declspec(dllexport) HUDCrosshair;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudcrosshair.h"
 #include "game/interface/hud/hudevents.h"
 #include "scaleform/render/render_types2d.h"

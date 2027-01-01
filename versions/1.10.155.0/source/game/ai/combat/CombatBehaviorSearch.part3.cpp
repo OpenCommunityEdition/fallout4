@@ -1248,25 +1248,6 @@ void CombatBehaviorSearchInvestigateDoor::Exit() throw()
 }
 }   // namespace f4m_141198f90
 
-// @f4 0x14119d160
-// CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>,BGSWorldLocation>   combatutilities.h:139
-namespace f4m_14119d170 {
-extern "C" {
-    float CombatUtilities_CalculateDistanceSquared(void* param);
-}
-
-extern "C" float CombatUtilities_CalculateDistance(void* param_rcx)
-{
-    struct UnkStruct_14110a870 {
-        uint64_t unk00;
-        void* unk08;
-    };
-
-    UnkStruct_14110a870* self = (UnkStruct_14110a870*)param_rcx;
-    return sqrtf(CombatUtilities_CalculateDistanceSquared(self->unk08));
-}
-}   // namespace f4m_14119d170
-
 // @f4 0x1411a8890
 // CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddGoalNode   combatpathbuilder.inl:266
 namespace f4m_1411a88a0 {

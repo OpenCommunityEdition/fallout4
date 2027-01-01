@@ -206,30 +206,6 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_141bc3090
 
-// @f4 0x141bc3110
-// BSDynamicTriShape::LinkObject   bsdynamictrishape.cpp:321
-namespace f4m_141bc3120 {
-void BSTriShape_LinkObject();
-
-void BSDynamicTriShape_LinkObject(void)
-{
-    BSTriShape_LinkObject();
-    return;
-}
-}   // namespace f4m_141bc3120
-
-// @f4 0x141bc3120
-// BSDynamicTriShape::RegisterStreamables   bsdynamictrishape.cpp:326
-namespace f4m_141bc3130 {
-void BSTriShape_RegisterStreamables();
-
-void BSDynamicTriShape_RegisterStreamables(void)
-{
-    BSTriShape_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141bc3130
-
 // @f4 0x141bc3130
 // BSDynamicTriShape::SaveBinary   bsdynamictrishape.cpp:331
 namespace f4m_141bc3140 {
@@ -269,17 +245,6 @@ void Record::BSDynamicTriShape_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 }   // namespace f4m_141bc3140
-
-// @f4 0x141bc3180
-// BSDynamicTriShape::IsEqual   bsdynamictrishape.cpp:343
-namespace f4m_141bc3190 {
-class BSDynamicTriShape;
-
-bool BSDynamicTriShape_IsEqual(const BSDynamicTriShape*)
-{
-    return false;
-}
-}   // namespace f4m_141bc3190
 
 // @f4 0x141bc3220
 // BSDynamicTriShape::BSDynamicTriShape   bsdynamictrishape.cpp:28
@@ -526,54 +491,6 @@ void BSDynamicTriShape_dtor(DynamicTriShape* shape)
 }
 }   // namespace f4m_141bc33a0
 
-// @f4 0x141bc3420
-// BSDynamicTriShape::LockDynamicData   bsdynamictrishape.cpp:75
-namespace f4m_141bc3430 {
-struct Object;
-
-struct Member178_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x178];
-	Member178_Object k178;
-	unsigned __int64 u180;
-};
-
-void BSSpinLock_Lock(void*, unsigned int);
-
-unsigned __int64 BSDynamicTriShape_LockDynamicData(Object* apThis)
-{
-	BSSpinLock_Lock(&apThis->k178, 0);
-	return apThis->u180;
-}
-}   // namespace f4m_141bc3430
-
-// @f4 0x141bc3450
-// BSDynamicTriShape::LockDynamicDataForRead   bsdynamictrishape.cpp:80
-namespace f4m_141bc3460 {
-// Acquires the engine lock stored at the given address.  src: reasoned name
-extern "C" void BSSpinLock_Lock(void* lock, bool wait);
-
-// The object owning the lock at 0x178 and the value at 0x180.  src: reasoned name
-struct Object {
-    uint8_t pad000[0x178];
-    uint32_t lock;       // 0x178
-    uint32_t pad17c;     // 0x17c
-    void* value;         // 0x180
-};
-
-// Takes the object's lock and reads its value.  src: reasoned name
-void* BSDynamicTriShape_LockDynamicDataForRead(Object* self)
-{
-    BSSpinLock_Lock(&self->lock, false);
-    return self->value;
-}
-}   // namespace f4m_141bc3460
-
 // @f4 0x141bc3480
 // BSDynamicTriShape::UnlockDynamicData   bsdynamictrishape.cpp:93
 namespace f4m_141bc3490 {
@@ -600,38 +517,6 @@ void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
     }
 }
 }   // namespace f4m_141bc3490
-
-// @f4 0x141bc34b0
-// BSDynamicTriShape::SetDynamicDataSize   bsdynamictrishape.cpp:98
-namespace f4m_141bc34c0 {
-extern "C" void NiFree(void* ptr);
-extern "C" void* NiMalloc_f(uint32_t size);
-extern "C" void BSGraphics_Renderer_CleanupDynamicTriShapeData(void* a, void* b);
-extern "C" void BSGraphics_Renderer_BuildDynamicTriShapeData(void* a, void* b, uint32_t c);
-extern "C" char BSGraphics_gRenderer;
-
-struct Cls_141bc34c0 {
-    uint8_t unk00[0x170];
-    uint32_t unk170;
-    uint8_t unk174[0xc];
-    void* unk180;
-    uint8_t unk188[8];
-    uint8_t unk190;
-};
-
-extern "C" void BSDynamicTriShape_SetDynamicDataSize(Cls_141bc34c0* self, uint32_t size)
-{
-    if (size == self->unk170) {
-        return;
-    }
-    NiFree(self->unk180);
-    void* mem = NiMalloc_f(size);
-    self->unk180 = mem;
-    self->unk170 = size;
-    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190);
-    BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190, self->unk170);
-}
-}   // namespace f4m_141bc34c0
 
 // @f4 0x141bc3530
 // BSDynamicTriShape::UpdateDynamicPositions   bsdynamictrishape.cpp:118

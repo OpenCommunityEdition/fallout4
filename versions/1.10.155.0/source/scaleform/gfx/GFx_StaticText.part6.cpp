@@ -271,32 +271,6 @@ void GFx_StaticTextRecordList_dtor(Object* apThis)
 }
 }   // namespace f4m_1422fe6f0
 
-// @f4 0x1422fe760
-// Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::operator=   gfx_resourcehandle.h:150
-namespace f4m_1422fe770 {
-extern "C" void GFx_Resource_AddRef(void* p);
-extern "C" void GFx_Resource_Release(void* p);
-
-struct Cls_1422fe770 {
-    uint32_t unk00;
-    uint32_t pad04;
-    void* ptr08;
-};
-
-extern "C" Cls_1422fe770* GFx_ResourcePtr_op_assign(Cls_1422fe770* self, Cls_1422fe770* other)
-{
-    if (other->unk00 == 0 && other->ptr08 != nullptr) {
-        GFx_Resource_AddRef(other->ptr08);
-    }
-    if (self->unk00 == 0 && self->ptr08 != nullptr) {
-        GFx_Resource_Release(self->ptr08);
-    }
-    self->unk00 = other->unk00;
-    self->ptr08 = other->ptr08;
-    return self;
-}
-}   // namespace f4m_1422fe770
-
 // @f4 0x1422fe8c0
 // Scaleform::GFx::StaticTextCharacter::HighlightDesc::`scalar deleting destructor'
 namespace f4m_1422fe8d0 {

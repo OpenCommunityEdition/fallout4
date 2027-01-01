@@ -2,35 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141b411f0
-// NiFixedAllocator::Chunk::Init   nismallobjectallocator.cpp:45
-namespace f4m_141b41200 {
-extern void* NiExternalAlignedMalloc(size_t size, uint32_t alignment);
-
-struct IndexedBuffer_141b41200 {
-    uint8_t* data;      
-    uint8_t unk08;      
-    uint8_t count;      
-};
-
-void NiFixedAllocator_Chunk_Init(IndexedBuffer_141b41200* self, size_t stride, uint8_t count)
-{
-    uint8_t* data = (uint8_t*)NiExternalAlignedMalloc((size_t)count * stride, 8);
-    self->unk08 = 0;
-    self->count = count;
-    self->data = data;
-
-    uint8_t index = 0;
-    uint8_t* slot = data;
-    while (index != count)
-    {
-        ++index;
-        *slot = index;
-        slot += stride;
-    }
-}
-}   // namespace f4m_141b41200
-
 // @f4 0x141b41350
 // NiFixedAllocator::Push_Back   nismallobjectallocator.cpp:217
 namespace f4m_141b41360 {
@@ -58,29 +29,6 @@ extern "C" void NiFixedAllocator_Push_Back(Cls_141b41360* self, const uint64_t* 
     ++self->size;
 }
 }   // namespace f4m_141b41360
-
-// @f4 0x141b413e0
-// NiFixedAllocator::Reserve   nismallobjectallocator.cpp:238
-namespace f4m_141b413f0 {
-extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
-
-struct FUN_141b413f0_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-extern "C" void NiFixedAllocator_Reserve(FUN_141b413f0_Struct* self, uint64_t count)
-{
-    if (count > self->unk20) {
-        void* result = NiExternalRealloc(self->unk10, count << 4);
-        self->unk20 = count;
-        self->unk10 = result;
-    }
-}
-}   // namespace f4m_141b413f0
 
 // @f4 0x141b41420
 // NiFixedAllocator::DoDeallocate   nismallobjectallocator.cpp:390

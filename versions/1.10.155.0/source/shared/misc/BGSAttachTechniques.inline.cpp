@@ -16,7 +16,11 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspsysarrayemitter.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/setting.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
@@ -33,6 +37,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "shared/misc/bgsattachtechniques.h"
+#include "shared/misc/xgamesetting.h"
 
 template <class Function, Function pFunction>
 struct Emit {

@@ -30,12 +30,5 @@
 "?setInWorldSpace@hkpPointToPathConstraintData@f4m_1419310e0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@PEAVhkpParametricCurve@2@0@Z": "?setInWorldSpace@hkpPointToPathConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@PEAVhkpParametricCurve@@0@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkpPointToPathConstraintData_dtor": "??1hkpPointToPathConstraintData@@UEAA@XZ"
-},
-"5": {
-"?hkMemoryRouter_s_memoryRouter@f4m_141931a90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkpPointToPathConstraintData_op_delete@f4m_141931a90@@YAXPEAUGameObject@1@_K@Z": "??3hkpPointToPathConstraintData@@SAXPEAX_K@Z",
-"?target_141931b30@f4m_141931b30@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpPointToPathConstraintData@@UEAAPEAXI@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkpPointToPathConstraintData_dtor": "??1hkpPointToPathConstraintData@@UEAA@XZ"
 }
 }

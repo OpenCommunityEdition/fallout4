@@ -101,30 +101,6 @@ void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream* s
 }
 }   // namespace f4m_141c73a10
 
-// @f4 0x141c73ad0
-// NiPSysGrowFadeModifier::LinkObject   nipsysgrowfademodifier.cpp:133
-namespace f4m_141c73ae0 {
-void NiPSysModifier_LinkObject();
-
-void NiPSysGrowFadeModifier_LinkObject(void)
-{
-    NiPSysModifier_LinkObject();
-    return;
-}
-}   // namespace f4m_141c73ae0
-
-// @f4 0x141c73ae0
-// NiPSysGrowFadeModifier::RegisterStreamables   nipsysgrowfademodifier.cpp:138
-namespace f4m_141c73af0 {
-void NiPSysModifier_RegisterStreamables();
-
-void NiPSysGrowFadeModifier_RegisterStreamables(void)
-{
-    NiPSysModifier_RegisterStreamables();
-    return;
-}
-}   // namespace f4m_141c73af0
-
 // @f4 0x141c73af0
 // NiPSysGrowFadeModifier::SaveBinary   nipsysgrowfademodifier.cpp:143
 namespace f4m_141c73b00 {
@@ -234,74 +210,6 @@ void NiPSysGrowFadeModifier_SaveBinary(const GrowFadeModifier* modifier, NiStrea
     stream->Write(modifier->baseScale);
 }
 }   // namespace f4m_141c73b00
-
-// @f4 0x141c73e60
-// NiPSysGrowFadeModifier::NiPSysGrowFadeModifier   nipsysgrowfademodifier.cpp:39
-namespace f4m_141c73e70 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned int u30;
-	unsigned short u34;
-	char pad36[0x2];
-	unsigned int u38;
-	unsigned short u3c;
-	char pad3e[0x2];
-	unsigned int u40;
-};
-extern void* DAT_142e2b078[];
-void NiPSysModifier_ctor(Object* apThis);
-
-Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
-{
-	NiPSysModifier_ctor(apThis);
-	apThis->pVtable = DAT_142e2b078;
-	apThis->u30 = 0;
-	apThis->u34 = 0;
-	apThis->u38 = 0;
-	apThis->u3c = 0;
-	apThis->u40 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c73e70
-
-// @f4 0x141c73ea0
-// CreateNS_NiPSysGrowFadeModifier::Create   nipsysgrowfademodifier.cpp:117
-namespace f4m_141c73eb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void NiPSysGrowFadeModifier_CreateObject();
-
-void CreateNS_NiPSysGrowFadeModifier_Create(void)
-{
-    NiPSysGrowFadeModifier_CreateObject();
-    return;
-}
-}   // namespace f4m_141c73eb0
-
-// @f4 0x141c73ec0
-// NiPSysGrowFadeModifier::`scalar deleting destructor'
-namespace f4m_141c73ed0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_dtor(void*, int);
-
-void* NiPSysGrowFadeModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiPSysModifier_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c73ed0
 
 // @f4 0x142af37e0
 // `dynamic initializer for 'NiPSysGrowFadeModifier::ms_RTTI''   nipsysgrowfademodifier.cpp:20

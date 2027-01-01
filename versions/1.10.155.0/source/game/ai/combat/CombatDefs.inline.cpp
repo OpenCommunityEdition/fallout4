@@ -2,9 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatRange;
 
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/ai/combat/combatdefs.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template CombatFlagsT<short>::CombatFlagsT(short);
+template CombatHandlePtr<TESObjectREFR>::CombatHandlePtr();
 template bool CombatFlagsT<short>::Check(short) const;
 template bool CombatFlagsT<char>::CheckAll(char) const;
 template bool CombatFlagsT<short>::CheckAll(short) const;

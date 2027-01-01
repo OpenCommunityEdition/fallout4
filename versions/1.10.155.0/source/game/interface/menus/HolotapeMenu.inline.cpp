@@ -5,7 +5,14 @@ class __declspec(dllexport) HolotapeMenu;
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/menus/holotapemenu.h"
+#include "shared/formcomponents/tescontainer.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 template void BSTArray<HolotapeSaveData, BSTArrayHeapAllocator>::ConstructItems<HolotapeSaveData const &>(unsigned int, unsigned int, HolotapeSaveData const &);
 template BSTArray<HolotapeSaveData, BSTArrayHeapAllocator>::BSTArray();

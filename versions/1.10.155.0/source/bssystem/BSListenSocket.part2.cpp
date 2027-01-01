@@ -194,26 +194,6 @@ void BSListenSocket_Initialize(Object* apArg1)
 }
 }   // namespace f4m_141b679a0
 
-// @f4 0x141b67a50
-// BSListenSocket::Create   bslistensocket.cpp:78
-namespace f4m_141b67a60 {
-extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
-
-// Reasoned: creates the TCP socket (0x08).
-struct FUN_141b67a60_Connection
-{
-    void BSListenSocket_Create();
-
-    uint64_t unk00;
-    uint64_t sock; // 0x08
-};
-
-void FUN_141b67a60_Connection::BSListenSocket_Create()
-{
-    sock = socket(2, 1, 6);
-}
-}   // namespace f4m_141b67a60
-
 // @f4 0x141b67a80
 // BSListenSocket::SetOptions   bslistensocket.cpp:90
 namespace f4m_141b67a90 {

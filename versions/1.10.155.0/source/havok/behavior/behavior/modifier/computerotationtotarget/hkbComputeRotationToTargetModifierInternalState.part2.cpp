@@ -93,24 +93,3 @@ void hkbComputeRotationToTargetModifier::setInternalState(hkReferencedObject con
     *(__m128*)&m_rotationOut = *(__m128*)&state.m_rotationOut;
 }
 }   // namespace f4m_141fcabb0
-
-// @f4 0x141fcabb0
-// hkbComputeRotationToTargetModifierInternalState::hkbComputeRotationToTargetModifierInternalState   hkbcomputerotationtotargetmodifierinternalstate.h:26
-namespace f4m_141fcabc0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142e4d8e8[];
-
-Object* hkbComputeRotationToTargetModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e4d8e8;
-    return apArg1;
-}
-}   // namespace f4m_141fcabc0
