@@ -2,6 +2,7 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics2012/internal/collide/mopp/builder/assembler/hkpmoppassembler.h"
+#include "havok/physics2012/internal/collide/mopp/builder/splitter/hkpmoppsplittypes.h"
 #include "havok/physics2012/internal/collide/mopp/code/hkpmoppcode.h"
 #include "havok/physics2012/internal/collide/mopp/code/hkpmoppcommands.h"
 
@@ -13,12 +14,8 @@ class hkpMoppAssemblerRescaleCommand;
 class hkpMoppCodeGenerator;
 class hkpMoppMediator;
 class hkpMoppNodeMgr;
-class hkpMoppTreeInternalNode;
-class hkpMoppTreeNode;
-class hkpMoppTreeTerminal;
 struct hkContainerHeapAllocator;
 struct hkpMoppCompilerChunkInfo;
-struct hkpMoppSplittingPlaneDirection;
 
 class hkpMoppDefaultAssembler : public hkpMoppAssembler {
 public:

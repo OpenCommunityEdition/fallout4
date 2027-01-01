@@ -26,7 +26,8 @@ struct hknpSolverSchedulerTaskData {
         PROCESS_ADD_ACTIVE_BODY_PAIRS,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverSchedulerTaskData);
-    hknpSolverSchedulerTaskData(ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB);
+    hknpSolverSchedulerTaskData(ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB)
+        : m_processType(processType), m_grid(grid), m_gridEntryIndex(gridEntryIndex), m_cellA(cellA), m_cellB(cellB), m_launchAB(false) {}
     hknpSolverSchedulerTaskData() {}
     hkEnum<ProcessType, unsigned char> m_processType;
     unsigned char m_grid;
@@ -38,8 +39,11 @@ struct hknpSolverSchedulerTaskData {
 };
 
 struct __declspec(align(16)) hknpSolverSchedulerTask : public hkTask {
-    hknpSolverSchedulerTask(hknpSolverStepInfo *solverStepInfo, hknpSolverSchedulerTaskData::ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB);
-    hknpSolverSchedulerTask();
+    hknpSolverSchedulerTask(hknpSolverStepInfo *solverStepInfo, hknpSolverSchedulerTaskData::ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB)
+        : m_solverStepInfo(solverStepInfo), m_subStep(0), m_microStep(0) {
+        ::new (reinterpret_cast<hkPlacementNewArg *>(&m_data)) hknpSolverSchedulerTaskData(processType, grid, gridEntryIndex, cellA, cellB);
+    }
+    hknpSolverSchedulerTask() {}
     virtual void process();
     virtual void getName(hkStringBuf &nameOut, hkStringBuf *nodeAttributesOut) const;
     hknpSolverStepInfo *m_solverStepInfo;

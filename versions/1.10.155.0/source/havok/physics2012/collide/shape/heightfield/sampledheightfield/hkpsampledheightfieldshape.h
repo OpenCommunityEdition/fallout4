@@ -57,7 +57,7 @@ public:
     virtual ~hkpSampledHeightFieldShape();
     void getCinfo(hkpSampledHeightFieldBaseCinfo &) const;
     float getHeightAt(int, int) const;
-    hkBool getTriangleFlip() const;
+    hkBool getTriangleFlip() const { return getTriangleFlipImpl(); }
     void buildCoarseMinMaxTree(int);
     void setMinMaxTreeCoarseness(int);
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;

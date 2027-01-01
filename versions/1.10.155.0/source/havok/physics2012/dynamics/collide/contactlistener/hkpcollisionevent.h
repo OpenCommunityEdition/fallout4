@@ -14,7 +14,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCollisionEvent);
     hkpCollisionEvent(CallbackSource, hkpRigidBody *, hkpRigidBody *, hkpSimpleConstraintContactMgr *);
-    hkpRigidBody *getBody(int bodyIdx) const;
+    hkpRigidBody *getBody(int bodyIdx) const { return m_bodies[bodyIdx]; }
     hkpSimulationIsland *getSimulationIsland() const;
     CallbackSource m_source;
     hkpRigidBody *m_bodies[2];

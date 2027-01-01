@@ -31,9 +31,9 @@ public:
     }
     static float convertAngularTimToAngle(int aiValue) { return static_cast<float>(aiValue) * 0.006159986f; }
     static int calcAngleAndConvertToAngularTIM(const hkVector4f &a, const hkVector4f &b);
-    static hkSimdFloat32 calcCosAngularTIM(int);
-    static void convertDistanceToLinearTIM(const hknpSolverInfo &, const hkSimdFloat32 &, unsigned short &);
-    static void convertVelocityToLinearTIM(const hknpSolverInfo &, const hkVector4f &, unsigned short &);
+    static hkSimdFloat32 calcCosAngularTIM(int angularTIM);
+    static void convertDistanceToLinearTIM(const hknpSolverInfo &solverInfo, const hkSimdFloat32 &distance, unsigned short &linearTIM);
+    static void convertVelocityToLinearTIM(const hknpSolverInfo &solverInfo, const hkVector4f &linearVelocity, unsigned short &linearTIM);
     static void calcStaticBodyAabb(const hknpBody &, const hkSimdFloat32 &, hkAabb *);
     static void calcSweepExpansion(const hknpBody *body, const hknpMotion &motion, const hkSimdFloat32 &collisionTolerance, const hknpSolverInfo &solverInfo, hkVector4f *linExpansion0Out, hkVector4f *linExpansion1Out, hkSimdFloat32 *anyDirectionExpansionOut, hkSimdFloat32 *linearDirectionExpansionOut);
     static void calcFutureAabb(const hknpBody &body, const hknpShape *shape, const hknpMotion &motion, const hkSimdFloat32 &deltaTime, hkAabb *aabbOut);
@@ -51,3 +51,5 @@ public:
     static hkSimdFloat32 calcEnergy(const hknpMotion &, const hkVector4f &, const hkSimdFloat32 &);
     static float s_cosTable[256];
 };
+
+#include "havok/physics/physics/dynamics/motion/hknpmotionutil.inl"

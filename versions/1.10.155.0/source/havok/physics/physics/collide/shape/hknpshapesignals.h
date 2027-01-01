@@ -16,12 +16,12 @@ public:
     struct ShapeMutatedSignal : public hkSignal1<unsigned char> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeMutatedSignal);
         ShapeMutatedSignal(const ShapeMutatedSignal &);
-        ShapeMutatedSignal();
+        ShapeMutatedSignal() : hkSignal1<unsigned char>("ShapeMutatedSignal") {}
     };
     struct ShapeDestroyedSignal : public hkSignal0 {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeDestroyedSignal);
         ShapeDestroyedSignal(const ShapeDestroyedSignal &);
-        ShapeDestroyedSignal();
+        ShapeDestroyedSignal() : hkSignal0("ShapeDestroyedSignal") {}
     };
     typedef hkFlags<MutationFlagsEnum, unsigned char> MutationFlags;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpShapeSignals);

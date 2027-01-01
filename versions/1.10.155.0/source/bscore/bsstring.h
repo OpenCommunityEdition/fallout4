@@ -60,6 +60,18 @@ inline int BSstrnicmp(const char *apLeft, const char *apRight, size_t auiCount) 
 inline size_t BSstrlen(const char *apString) { return strlen(apString); }
 inline size_t BSstrlen(const wchar_t *apString) { return wcslen(apString); }
 inline int BSvsprintf(char *apDest, const char *apFormat, va_list aList) { return vsprintf(apDest, apFormat, aList); }
+
+// Writes behind what is in apDest already.
+inline int BSsprintfcat(char *apDest, size_t auiSize, const char *apFormat, ...) {
+    size_t uilength = BSstrlen(apDest);
+    BSASSERT(362, uilength < auiSize, "String passed to BSsprintfcat has overflowed its max size");
+    va_list args;
+    va_start(args, apFormat);
+    int iresult = BSvsprintf(apDest + uilength, auiSize - uilength, apFormat, args);
+    va_end(args);
+    return iresult;
+}
+
 inline double BSstrtod(const char *apString, char **appEnd) { return strtod(apString, appEnd); }
 inline bool BSstrempty(const char *apString) { return !apString || !*apString; }
 inline bool BSstrempty(const wchar_t *apString) { return !apString || !*apString; }
@@ -390,7 +402,7 @@ public:
     BSStaticStringT() {}
     BSStaticStringT(const char *apString) : MyBase(apString) {}
     BSStaticStringT(const MyType &apString) : MyBase(apString) {}
-    BSStaticStringT(MyType &&apString) : MyBase(static_cast<const MyBase &>(apString)) {}
+    BSStaticStringT(MyType &&amRhs) : MyBase(amRhs.QString()) {}
 
     MyType &operator=(const char *apString) {
         MyBase::operator=(apString);

@@ -17,7 +17,7 @@ class hknpSolverUtil {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverUtil);
     template <class T>
-    static void sortJacGrids(const hknpCsJacGridSchedulerInfo *, int, T &);
+    static void sortJacGrids(const hknpCsJacGridSchedulerInfo *gridInfos, int numGrids, T &sortedGridIndices);
     static void initSolverJacGrids(hknpSolverData *, hknpCsAbstractJacGrid *, hknpCsJacGridSchedulerInfo *);
     static void solveSt(hknpSimulationContext &, hknpSimulationThreadContext &, const hknpCsJacGridSchedulerInfo *, hknpCsAbstractJacGrid *, hknpSolverVelocity *, hknpSolverSumVelocity *, int, hkBlockStream<unsigned char> *, hkBlockStream<unsigned char> *);
     static void allocateSolverTemps(const hknpSimulationThreadContext &, const hknpCsJacGridSchedulerInfo *, hknpCsAbstractJacGrid *, const int, hkBlockStream<unsigned char> *, hkBlockStream<unsigned char> *);

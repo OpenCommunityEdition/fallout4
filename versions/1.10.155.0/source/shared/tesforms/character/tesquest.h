@@ -610,7 +610,7 @@ protected:
     BSTArray<BGSBaseAlias *> pAliasesA;
     BSTHashMap<unsigned int, BGSLocation *> pAliasedLocMap;
     BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1> > hAliasedHandlesA;
-    BSReadWriteLock AliasAccessLock;
+    mutable BSReadWriteLock AliasAccessLock;
     BGSLocation *pNonDormantLocation;
     TESGlobal *pQuestCompleteXPGlobal;
     BSFixedString cSWFFile;

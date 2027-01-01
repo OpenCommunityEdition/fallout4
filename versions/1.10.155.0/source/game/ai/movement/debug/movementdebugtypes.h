@@ -1,6 +1,12 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
 #include "bscore/bstarray.h"
+#include "bspathfinding/movementplanneragentreturndata.h"
+#include "bspathfinding/movementhandlerupdatedata.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementtweenerdata.h"
 #include "bspathfinding/movementtypes.h"

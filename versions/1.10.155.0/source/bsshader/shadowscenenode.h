@@ -249,8 +249,8 @@ public:
     unsigned int QVisibleAmbientLightCount() { return uiVisibleAmbientLights; }
     void FindAndCullLight(NiNode * apNode, bool abCull, bool abRemove);
     bool GetDisableLightUpdate() { return bDisableLightUpdate; }
-    void SetDisableLightUpdate(bool abDisableLightUpdate);
-    bool QAlwaysUpdateLights();
+    void SetDisableLightUpdate(bool abDisableLightUpdate) { bDisableLightUpdate = abDisableLightUpdate; }
+    bool QAlwaysUpdateLights() { return bAlwaysUpdateLights; }
     void SetAlwaysUpdateLights(bool abValue) { bAlwaysUpdateLights = abValue; }
     void EnableTestLight(unsigned int auiIndex, NiCamera * apCamera, float afRadius, float afMagnitude);
     void ClearVisibilityData();
@@ -261,9 +261,12 @@ public:
     void UpdateMultiboundVisibility(BSMultiBoundNode * apMultibound, const NiPoint3 & akViewPoint, BSCullingProcess & akCuller);
     bool QWireframe() const { return bWireframe; }
     void SetWireframe(bool abTF) { bWireframe = abTF; }
-    bool QOpaqueWireframe() const;
+    bool QOpaqueWireframe() const { return bOpaqueWireframe; }
     void SetOpaqueWireframe(bool abTF) { bOpaqueWireframe = abTF; }
-    void ToggleWireframe();
+    void ToggleWireframe() {
+        bOpaqueWireframe = false;
+        bWireframe = !bWireframe;
+    }
     void SetFogProperty(BSFogProperty * apFog);
     BSFogProperty * GetFogProperty() { return spFog; }
     void ComputeAverageLightPos(const NiPoint3 & aTargetCenter, const NiPoint3 & aTargetDir);

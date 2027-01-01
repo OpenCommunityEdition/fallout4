@@ -13,3 +13,5 @@ struct hknpStepInput {
     int m_numCpuThreads;
     int m_numSpuThreads;
 };
+
+#include "havok/physics/physics/dynamics/world/hknpstepinput.inl"

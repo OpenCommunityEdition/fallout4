@@ -48,7 +48,7 @@ public:
     float getMaxFrictionForce();
     const hkTransformf &getConstraintToLocalTransform(int) const;
     void calcPivot(const hkTransformf &, hkVector4f &) const;
-    static Runtime *getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *runtime) { return reinterpret_cast<Runtime *>(runtime); }
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
@@ -63,3 +63,5 @@ public:
     hkEnum<OrientationConstraintType, signed char> m_angularConstrainedDOF;
     hkTransformf m_transform_OS_KS[2];
 };
+
+#include "havok/physics/constraint/data/pointtopath/hkppointtopathconstraintdata.inl"

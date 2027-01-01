@@ -24,6 +24,8 @@ struct NamespaceKey {
 };
 
 class NamespaceInstanceFactory : public Scaleform::RefCountBase<Scaleform::GFx::AS3::NamespaceInstanceFactory, 336> {
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::Namespace;
+
 public:
     class NamespaceHashFunc {
     public:

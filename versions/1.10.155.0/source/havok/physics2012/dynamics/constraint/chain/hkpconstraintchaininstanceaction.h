@@ -20,7 +20,7 @@ public:
 protected:
     hkpConstraintChainInstanceAction(hkpConstraintChainInstance *);
 public:
-    virtual ~hkpConstraintChainInstanceAction();
+    virtual ~hkpConstraintChainInstanceAction() {}
     virtual void applyAction(const hkStepInfo &);
     virtual hkpAction *clone(const hkArray<hkpEntity *, hkContainerHeapAllocator> &, const hkArray<hkpPhantom *, hkContainerHeapAllocator> &) const;
     virtual void entityRemovedCallback(hkpEntity *);

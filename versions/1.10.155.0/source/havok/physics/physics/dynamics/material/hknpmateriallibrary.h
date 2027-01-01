@@ -16,21 +16,21 @@ public:
     struct MaterialAddedSignal : public hkSignal1<hknpMaterialId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MaterialAddedSignal);
         template <class T>
-        hkSlot *implicitSubscribe(T *, const char *);
+        hkSlot *implicitSubscribe(T *object, const char *name) { return subscribe(object, &T::onMaterialAddedSignal, name); }
         MaterialAddedSignal(const MaterialAddedSignal &);
-        MaterialAddedSignal();
+        MaterialAddedSignal() : hkSignal1<hknpMaterialId>("MaterialAddedSignal") {}
     };
     struct MaterialModifiedSignal : public hkSignal1<hknpMaterialId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MaterialModifiedSignal);
         template <class T>
-        hkSlot *implicitSubscribe(T *, const char *);
+        hkSlot *implicitSubscribe(T *object, const char *name) { return subscribe(object, &T::onMaterialModifiedSignal, name); }
         MaterialModifiedSignal(const MaterialModifiedSignal &);
-        MaterialModifiedSignal();
+        MaterialModifiedSignal() : hkSignal1<hknpMaterialId>("MaterialModifiedSignal") {}
     };
     struct MaterialRemovedSignal : public hkSignal1<hknpMaterialId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MaterialRemovedSignal);
         MaterialRemovedSignal(const MaterialRemovedSignal &);
-        MaterialRemovedSignal();
+        MaterialRemovedSignal() : hkSignal1<hknpMaterialId>("MaterialRemovedSignal") {}
     };
     typedef hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations> FreeListArray;
     HK_DECLARE_CLASS_ALLOCATOR(hknpMaterialLibrary);
@@ -53,3 +53,5 @@ public:
 protected:
     hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations> m_entries;
 };
+
+#include "havok/physics/physics/dynamics/material/hknpmateriallibrary.inl"

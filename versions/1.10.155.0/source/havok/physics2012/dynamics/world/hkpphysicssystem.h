@@ -48,15 +48,15 @@ public:
     void removeConstraint(int);
     void removeAction(int);
     void removeNullPhantoms();
-    const hkArray<hkpRigidBody *, hkContainerHeapAllocator> &getRigidBodies() const;
-    const hkArray<hkpPhantom *, hkContainerHeapAllocator> &getPhantoms() const;
-    const hkArray<hkpConstraintInstance *, hkContainerHeapAllocator> &getConstraints() const;
-    const hkArray<hkpAction *, hkContainerHeapAllocator> &getActions() const;
+    const hkArray<hkpRigidBody *, hkContainerHeapAllocator> &getRigidBodies() const { return m_rigidBodies; }
+    const hkArray<hkpPhantom *, hkContainerHeapAllocator> &getPhantoms() const { return m_phantoms; }
+    const hkArray<hkpConstraintInstance *, hkContainerHeapAllocator> &getConstraints() const { return m_constraints; }
+    const hkArray<hkpAction *, hkContainerHeapAllocator> &getActions() const { return m_actions; }
     const char *getName() const;
     void setName(const char *);
-    unsigned __int64 getUserData() const;
+    unsigned __int64 getUserData() const { return m_userData; }
     void setUserData(unsigned __int64);
-    hkBool isActive() const;
+    hkBool isActive() const { return m_active; }
     void setActive(hkBool);
     void transform(const hkTransformf &);
     static const hkInternalClassMember Members[];

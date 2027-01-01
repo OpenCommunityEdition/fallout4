@@ -21,6 +21,6 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclConstraintSetSetupObject);
     static const hkClass &staticClass();
     hclConstraintSetSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hclConstraintSetSetupObject();
+    hclConstraintSetSetupObject() {}
     static const hkInternalClassMember Members[];
 };

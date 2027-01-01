@@ -14,9 +14,9 @@ class hkpMoppVirtualMachine {
 public:
     typedef int hkpMoppFixedPoint;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppVirtualMachine);
-    hkpMoppVirtualMachine();
-    ~hkpMoppVirtualMachine();
-    int getNumHits() const;
+    hkpMoppVirtualMachine() {}
+    ~hkpMoppVirtualMachine() {}
+    int getNumHits() const { return m_primitives_out->getSize(); }
 protected:
     void addHit(unsigned int, const unsigned int *);
     void initQuery(hkArray<hkpMoppPrimitiveInfo, hkContainerHeapAllocator> *);

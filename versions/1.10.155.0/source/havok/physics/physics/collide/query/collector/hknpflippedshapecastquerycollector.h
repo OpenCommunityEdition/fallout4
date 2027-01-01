@@ -18,3 +18,5 @@ protected:
     hkVector4f m_castDirectionWS;
     hknpCollisionQueryCollector *m_childCollector;
 };
+
+#include "havok/physics/physics/collide/query/collector/hknpflippedshapecastquerycollector.inl"

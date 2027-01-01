@@ -30,7 +30,7 @@ public:
         hkBlockStream<unsigned char> m_solverTempsStream;
     };
     struct SimpleMaterial {
-        SimpleMaterial();
+        SimpleMaterial() : m_friction(1.0f), m_maxImpulse(3.40282e+38f), m_fractionOfClippedImpulseToApply(1.0f) {}
         float m_friction;
         float m_maxImpulse;
         float m_fractionOfClippedImpulseToApply;

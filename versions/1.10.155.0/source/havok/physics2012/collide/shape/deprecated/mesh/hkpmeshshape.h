@@ -58,14 +58,14 @@ public:
     hkpMeshShape(float, int);
     virtual void setWeldingInfo(unsigned int, short);
     virtual void initWeldingInfo(hkpWeldingUtility::WeldingType);
-    int getNumSubparts() const;
+    int getNumSubparts() const { return m_subparts.getSize(); }
     const Subpart &getSubpartAt(int) const;
     Subpart &getSubpartAt(int);
     const Subpart &getSubPart(unsigned int) const;
-    int getNumBitsForSubpartIndex() const;
+    int getNumBitsForSubpartIndex() const { return m_numBitsForSubpartIndex; }
     void setScaling(const hkVector4f &);
     const hkVector4f &getScaling() const;
-    float getRadius() const;
+    float getRadius() const { return m_radius; }
     void setRadius(float);
     virtual unsigned int getFirstKey() const;
     virtual unsigned int getNextKey(unsigned int) const;

@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -9,7 +10,6 @@
 class hkAabb;
 class hkClass;
 class hkFinishLoadedObjectFlag;
-class hkFourTransposedPointsf;
 class hkSphere;
 class hkTransformf;
 class hkcdVertex;

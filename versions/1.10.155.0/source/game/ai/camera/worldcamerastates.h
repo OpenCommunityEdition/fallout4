@@ -2,6 +2,7 @@
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/camera/worldcamera.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/camera/tescamerastate.h"
 
@@ -12,7 +13,6 @@ class TESCamera;
 class TESCameraState;
 class TESRegionPointList;
 class TESWorldSpace;
-class WorldCamera;
 
 namespace WorldCameraStates {
 
@@ -32,7 +32,7 @@ public:
     virtual void Update(BSTSmartPointer<TESCameraState> &);
     virtual void Begin();
     void Init(const NiPoint3 &arInitialPos);
-    void SetCallbacksEnabled(bool abEnabled);
+    void SetCallbacksEnabled(bool abEnabled) { bCallbacksEnabled = abEnabled; }
     void UpdateLandHeightPick();
 protected:
     void InitMembers();
@@ -56,8 +56,9 @@ public:
         UP,
         DOWN,
     };
-    Transition(TESCamera &arCamera, const float &afTransitionPoint);
-    void SetDirection(WorldCameraStates::Transition::Direction aeDir);
+    Transition(TESCamera &arCamera, const float &afTransitionPoint) :
+        TransitionState(arCamera, STATE_TRANSITION), fLODTransitionPoint(afTransitionPoint), eDirection(NONE), bTransitionDone(false) {}
+    void SetDirection(WorldCameraStates::Transition::Direction aeDir) { eDirection = aeDir; }
 protected:
     virtual void Begin();
     virtual void Update(BSTSmartPointer<TESCameraState> &aspNextState);
@@ -69,7 +70,7 @@ private:
 
 class Exit : public TESCameraState {
 public:
-    Exit(WorldCamera &arCamera);
+    Exit(WorldCamera &arCamera) : TESCameraState(arCamera, STATE_EXIT) {}
 protected:
     virtual void Begin();
     virtual void Update(BSTSmartPointer<TESCameraState> &);

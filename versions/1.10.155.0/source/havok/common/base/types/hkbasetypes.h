@@ -14,6 +14,21 @@ inline int hkGetByteOffsetInt(const void *base, const void *pntr) {
     return static_cast<int>(static_cast<const char *>(pntr) - static_cast<const char *>(base));
 }
 
+// The other one of two pointers.
+template <class T>
+inline T hkSelectOther(T a, T pntrA, T pntrB) {
+    return reinterpret_cast<T>(reinterpret_cast<unsigned __int64>(a) ^ reinterpret_cast<unsigned __int64>(pntrA) ^ reinterpret_cast<unsigned __int64>(pntrB));
+}
+
+// a if select is 0, b if it is 1, without a branch.
+template <class T>
+inline T *hkSelect(int select, T *a, T *b) {
+    unsigned __int64 ua = reinterpret_cast<unsigned __int64>(a);
+    unsigned __int64 ub = reinterpret_cast<unsigned __int64>(b);
+    unsigned __int64 mask = static_cast<unsigned __int64>(static_cast<__int64>(-select));
+    return reinterpret_cast<T *>(ua ^ ((ua ^ ub) & mask));
+}
+
 template <class T>
 inline T *hkAddByteOffset(T *base, __int64 offset) {
     return reinterpret_cast<T *>(reinterpret_cast<char *>(base) + offset);

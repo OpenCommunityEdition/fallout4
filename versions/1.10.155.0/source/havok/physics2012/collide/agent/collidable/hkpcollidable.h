@@ -20,11 +20,14 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BoundingVolumeData);
         BoundingVolumeData(hkFinishLoadedObjectFlag) {}
         BoundingVolumeData();
-        bool hasAllocations() const;
+        bool hasAllocations() const { return m_childShapeAabbs != 0; }
         void deallocate();
         void allocate(int);
-        void invalidate();
-        bool isValid() const;
+        void invalidate() {
+            m_min[0] = 1;
+            m_max[0] = 0;
+        }
+        bool isValid() const { return m_min[0] <= m_max[0]; }
         static const hkInternalClassMember Members[];
         unsigned int m_min[3];
         unsigned char m_expansionMin[3];
@@ -48,19 +51,21 @@ public:
     hkpCollidable(hkFinishLoadedObjectFlag flag) : m_broadPhaseHandle(flag), m_boundingVolumeData(flag) {}
     hkpCollidable(const hkpShape *, const hkMotionState *, int);
     hkpCollidable(const hkpShape *, const hkTransformf *, int);
-    ~hkpCollidable();
-    const hkpShape *getShape() const;
+    ~hkpCollidable() {}
+    const hkpShape *getShape() const { return m_shape; }
     void setShape(const hkpShape *);
     void setOwner(void *);
     void *getOwner() const;
     hkBool checkPerformance();
-    hkpTypedBroadPhaseHandle *getBroadPhaseHandle();
-    const hkpTypedBroadPhaseHandle *getBroadPhaseHandle() const;
-    hkpCollidableQualityType getQualityType() const;
-    void setQualityType(hkpCollidableQualityType type);
-    float getAllowedPenetrationDepth() const;
-    void setAllowedPenetrationDepth(float val);
-    unsigned int getCollisionFilterInfo() const;
+    hkpTypedBroadPhaseHandle *getBroadPhaseHandle() { return &m_broadPhaseHandle; }
+    const hkpTypedBroadPhaseHandle *getBroadPhaseHandle() const { return &m_broadPhaseHandle; }
+    hkpCollidableQualityType getQualityType() const {
+        return static_cast<hkpCollidableQualityType>(m_broadPhaseHandle.m_objectQualityType);
+    }
+    void setQualityType(hkpCollidableQualityType type) { m_broadPhaseHandle.m_objectQualityType = type; }
+    float getAllowedPenetrationDepth() const { return m_allowedPenetrationDepth; }
+    void setAllowedPenetrationDepth(float val) { m_allowedPenetrationDepth = val; }
+    unsigned int getCollisionFilterInfo() const { return m_broadPhaseHandle.m_collisionFilterInfo; }
     void setCollisionFilterInfo(unsigned int);
     int getType() const;
     static const hkInternalClassMember Members[];

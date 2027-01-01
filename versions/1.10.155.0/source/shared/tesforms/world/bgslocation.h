@@ -289,7 +289,7 @@ private:
     unsigned int uiLastChecked;
     bool bCleared;
     bool bEverCleared;
-    BSReadWriteLock kLocker;
+    mutable BSReadWriteLock kLocker;
 #ifdef BETAVERSION
 public:
     void SetColor(unsigned int);

@@ -37,10 +37,10 @@ public:
     };
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkResult CalcMass(hkMassProperties &arProp);
-    virtual bhkShapeCollection *FindShapeCollection();
+    virtual bhkShapeCollection *FindShapeCollection() { return 0; }
     virtual bool CanShare(NiCloningProcess &arCloneData) const;
-    virtual void BuildDisplayGeometry(NiNode *, const NiColor &);
-    virtual void DestroyDisplayGeometry();
+    virtual void BuildDisplayGeometry(NiNode *, const NiColor &) {}
+    virtual void DestroyDisplayGeometry() {}
     virtual void BuildDisplayFromhkGeometry(NiNode *apNode, hkGeometry *apGeom, const NiColor &arDefColor, const char *apName);
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
@@ -59,12 +59,12 @@ public:
     }
     bool CastRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &);
     void CastRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &);
-    static bhkShape *Getbhk(const hkpShape *apShape);
+    static bhkShape *Getbhk(const hkpShape *apShape) { return apShape ? reinterpret_cast<bhkShape *>(apShape->getUserData()) : 0; }
     hkcdShapeType::ShapeTypeEnum GetType() const;
     static void GetMaterialColor(unsigned int aeType, NiColor &arColor);
     static bool GetMaterialName(unsigned int aeType, BSFixedString &arName);
-    void SetMaterial(unsigned int auiMaterial);
-    unsigned int QMaterial() const;
+    void SetMaterial(unsigned int auiMaterial) { uiMaterialCRC = auiMaterial; }
+    unsigned int QMaterial() const { return uiMaterialCRC; }
     unsigned int GetSubshapeMaterial(unsigned int aiKey);
     static void SetCallbackGetColorByMat(const NiColor &(*)(unsigned int));
     static void SetCallbackGetMaterialName(bool (*)(unsigned int, BSFixedString &));

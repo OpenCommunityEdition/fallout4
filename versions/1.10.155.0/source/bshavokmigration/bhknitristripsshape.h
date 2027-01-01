@@ -52,7 +52,10 @@ public:
     int GetNumSubparts() const;
     hkNiTriStripsData &GetSubpartAt(int aiAt) const;
     const hkNiTriStripsData &GetSubpart(unsigned int aiKey) const;
-    void AddSubpart(const hkNiTriStripsData &arPart);
+    void AddSubpart(const hkNiTriStripsData &arPart) {
+        if (phkObject)
+            static_cast<hkNiTriStripsShape *>(phkObject)->addSubpart(arPart);
+    }
     void SetRadius(float);
     float GetRadius() const;
     void SetScale(const NiPoint3 &);

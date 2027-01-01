@@ -23,7 +23,7 @@ public:
     virtual void decode(unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpShapeTagCodec);
     static const hkClass &staticClass();
-    hknpShapeTagCodec(Type);
+    hknpShapeTagCodec(Type type) : m_type(type) {}
     void decode(const hknpShapeTagPathEntry *, int, unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;
     void decodeImpl(const hknpShapeTagPathEntry *, int, unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;
     static const hkInternalClassMember Members[];

@@ -33,7 +33,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 264; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_transforms;
@@ -51,7 +51,7 @@ public:
     virtual ~hkpLimitedHingeConstraintData();
     void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &);
-    static Runtime *getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *runtime) { return reinterpret_cast<Runtime *>(runtime); }
     void setMaxFrictionTorque(float tmag);
     float getMaxFrictionTorque() const;
     void setMaxAngularLimit(float rad);
@@ -81,3 +81,5 @@ public:
     static const hkInternalClassMember Members[];
     Atoms m_atoms;
 };
+
+#include "havok/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.inl"

@@ -58,7 +58,11 @@ public:
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);
-    float GetCylinderRadius();
+    float GetCylinderRadius() {
+        if (phkObject)
+            return static_cast<hkpCylinderShape *>(phkObject)->getCylinderRadius();
+        return 0.0f;
+    }
     void SetCylinderRadius(float);
     void SetVertex(int, const hkVector4f &);
     void SetVertex(int, const NiPoint3 &);

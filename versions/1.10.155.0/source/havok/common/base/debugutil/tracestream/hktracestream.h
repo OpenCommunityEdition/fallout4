@@ -27,7 +27,10 @@ public:
     void printf(const char *, const char *, ...);
     void dontPrintf(const char *, const char *, ...);
     hkTraceStream(hkFinishLoadedObjectFlag);
-    hkTraceStream();
+    hkTraceStream() {
+        m_stream = 0;
+        m_counter = 0;
+    }
     hkOstream *m_stream;
     int m_counter;
     hkArray<Title, hkContainerHeapAllocator> m_titles;

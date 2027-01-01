@@ -121,7 +121,7 @@ public:
     static void ClearDebugBoundVis();
     static void RunShaderMaterialsAnalysis(NiAVObject *ap3D, const char *apName);
     static void SSGStdout(NiAVObject *apObject, char *apPrefix, unsigned __int64 auiPrefixSize);
-    static bool QDisplayCombinedBoundsS();
-    static void SetDisplayCombinedBoundsS(bool val);
+    static bool QDisplayCombinedBoundsS() { return DisplayCombinedBoundsS; }
+    static void SetDisplayCombinedBoundsS(bool val) { DisplayCombinedBoundsS = val; }
 #endif
 };

@@ -84,8 +84,8 @@ struct hkpSolveJacobiansTaskCollection {
 
 struct hkpBuildJacobianTaskHeader {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBuildJacobianTaskHeader);
-    hkpBuildJacobianTaskHeader();
-    ~hkpBuildJacobianTaskHeader();
+    hkpBuildJacobianTaskHeader() : m_referenceCount(1), m_numIslandsAfterSplit(1), m_buffer(0), m_bufferSize(0), m_bufferCapacity(0) {}
+    ~hkpBuildJacobianTaskHeader() {}
     int m_openJobs;
     int m_numUnfinishedJobsForBroadphase;
     int m_islandShouldBeDeactivated;

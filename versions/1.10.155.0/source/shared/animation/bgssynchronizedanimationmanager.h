@@ -89,7 +89,7 @@ private:
     BGSSynchronizedAnimationInstance & operator=(const BGSSynchronizedAnimationInstance &);
     BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::Allocator> CurSceneCharactersA;  // 0x10
     BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 2> AllSceneCharactersA;  // 0x28
-    BSReadWriteLock CharacterALock;  // 0x40
+    mutable BSReadWriteLock CharacterALock;  // 0x40
     CharacterData * pLeadCharacter;  // 0x48
     NiTransform LeadOffsetMS;  // 0x50
     float fSceneLocalTimeOffset;  // 0x90
@@ -142,7 +142,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const AnimationDataSetupEvent &, BSTEventSource<AnimationDataSetupEvent> *);
 private:
     BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> CurrentSynchAnimA;  // 0x18
-    BSReadWriteLock SynchAnimALock;  // 0x30
+    mutable BSReadWriteLock SynchAnimALock;  // 0x30
     int AtomicSyncLock;  // 0x38
     BSSpinLock InternalsLock;  // 0x3c
 #ifdef BETAVERSION

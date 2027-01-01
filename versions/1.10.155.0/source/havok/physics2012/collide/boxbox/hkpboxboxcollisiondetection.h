@@ -51,6 +51,16 @@ public:
     typedef hkBool (hkpBoxBoxCollisionDetection::*tFcnIsValid)(hkpFeaturePointCache &) const;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBoxBoxCollisionDetection);
     hkpBoxBoxCollisionDetection(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput *, hkpContactMgr *, hkpProcessCollisionOutput *, const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkTransformf &, const hkVector4f &, const hkSimdFloat32 &);
+    // The distances along the cross product of axis I of one box and the axes of the other.
+    template <int I, int J>
+    void setvdProj(const hkRotationf &rotation, hkVector4f &vdproj) const {
+        hkVector4f a;
+        a.setMul(rotation.getColumn(I), m_dinA.getComponent<J>());
+        hkVector4f b;
+        b.setMul(rotation.getColumn(J), m_dinA.getComponent<I>());
+        vdproj.setSub(a, b);
+        vdproj.setAbs(vdproj);
+    }
     void calcManifold(hkpBoxBoxManifold &) const;
     hkResult checkIntersection(const hkVector4f &) const;
     hkBool calculateClosestPoint(hkContactPoint &) const;

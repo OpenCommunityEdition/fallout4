@@ -45,3 +45,5 @@ public:
 protected:
     __declspec(align(16)) unsigned char m_buffer[240];
 };
+
+#include "havok/physics/physics/collide/shape/convex/triangle/hknptriangleshape.inl"

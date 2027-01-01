@@ -25,7 +25,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBufferSetupObject);
     static const hkClass &staticClass();
     hclBufferSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hclBufferSetupObject();
+    hclBufferSetupObject() {}
     virtual const hkClass *getClassType() const;
     static const hkInternalClassMember Members[];
 };

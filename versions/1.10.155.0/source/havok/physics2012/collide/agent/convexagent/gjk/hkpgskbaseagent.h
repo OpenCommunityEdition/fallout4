@@ -37,7 +37,7 @@ protected:
     static hkBool staticGetClosestPoint(const hkpCdBody &, const hkpCdBody &, const hkTransformf &, const hkpCollisionInput &, hkpGskCache &, hkpExtendedGskOut &);
     virtual void invalidateTim(const hkpCollisionInput &);
     virtual void warpTime(float, float, const hkpCollisionInput &);
-    virtual ~hkpGskBaseAgent();
+    virtual ~hkpGskBaseAgent() {}
     hkpGskCache m_cache;
     float m_timeOfSeparatingNormal;
     float m_allowedPenetration;

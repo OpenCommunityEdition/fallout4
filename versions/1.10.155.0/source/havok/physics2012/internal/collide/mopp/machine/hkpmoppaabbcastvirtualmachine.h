@@ -38,7 +38,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppAabbCastVirtualMachine);
     hkpMoppAabbCastVirtualMachine();
-    ~hkpMoppAabbCastVirtualMachine();
+    ~hkpMoppAabbCastVirtualMachine() {}
     void aabbCast(const hkpAabbCastInput &, hkpCdPointCollector &, hkpCdPointCollector *);
 protected:
     void queryRayOnTree(const hkpMoppAabbCastVirtualMachineQueryInt *, const unsigned char *, hkpMoppAabbCastVirtualMachineQueryFloat *const, int);

@@ -13,7 +13,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 class hknpBSShapeCodec : public hknpShapeTagCodec, public BSTSingletonSDM<hknpBSShapeCodec, BSTSingletonSDMOpStaticBuffer> {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSShapeCodec);
-    hknpBSShapeCodec();
+    hknpBSShapeCodec() : hknpShapeTagCodec(TYPE_USER) {}
     virtual ~hknpBSShapeCodec() {}
     virtual void decode(unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;
 };

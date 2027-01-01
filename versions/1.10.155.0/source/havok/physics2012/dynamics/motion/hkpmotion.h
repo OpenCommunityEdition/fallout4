@@ -61,16 +61,16 @@ public:
     hkpMotion();
     float getMass() const;
     hkSimdFloat32 getMassInv() const;
-    const hkVector4f &getCenterOfMassLocal() const;
-    const hkVector4f &getCenterOfMassInWorld() const;
-    const hkMotionState *getMotionState() const;
-    hkMotionState *getMotionState();
-    const hkVector4f &getPosition() const;
-    const hkQuaternionf &getRotation() const;
-    const hkTransformf &getTransform() const;
+    const hkVector4f &getCenterOfMassLocal() const { return m_motionState.getSweptTransform().m_centerOfMassLocal; }
+    const hkVector4f &getCenterOfMassInWorld() const { return m_motionState.getSweptTransform().m_centerOfMass1; }
+    const hkMotionState *getMotionState() const { return &m_motionState; }
+    hkMotionState *getMotionState() { return &m_motionState; }
+    const hkVector4f &getPosition() const { return m_motionState.getTransform().getTranslation(); }
+    const hkQuaternionf &getRotation() const { return m_motionState.getSweptTransform().m_rotation1; }
+    const hkTransformf &getTransform() const { return m_motionState.getTransform(); }
     void approxTransformAt(float, hkTransformf &);
-    const hkVector4f &getLinearVelocity() const;
-    const hkVector4f &getAngularVelocity() const;
+    const hkVector4f &getLinearVelocity() const { return m_linearVelocity; }
+    const hkVector4f &getAngularVelocity() const { return m_angularVelocity; }
     void getPointVelocity(const hkVector4f &, hkVector4f &) const;
     float getLinearDamping();
     void setLinearDamping(float);
@@ -80,10 +80,10 @@ public:
     void setTimeFactor(float);
     float getGravityFactor();
     void setGravityFactor(float);
-    int getDeactivationClass();
+    int getDeactivationClass() { return m_motionState.m_deactivationClass; }
     void setDeactivationClass(int);
     void enableDeactivation(bool, int, int, int, int);
-    bool isDeactivationEnabled() const;
+    bool isDeactivationEnabled() const { return m_deactivationIntegrateCounter != 255; }
     int getNumInactiveFrames(int);
     int getNumInactiveFramesMt(int, int);
     void setWorldSelectFlagsNeg(int, int, int);

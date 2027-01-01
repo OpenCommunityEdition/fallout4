@@ -12,15 +12,15 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MxJacobianElement);
         void flush(hknpCsContactJacWriter *jacWriter) { m_numJacUsed = 0; }
         int initAndReserveEntry(unsigned int bodyIdsHashCode, int time, hknpCsContactJacWriter *jacWriter, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);
-        int checkAndReserveEntry(unsigned int bodyIdsHashCode, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);
+        int checkAndReserveEntry(unsigned int bodyIdsHashCode, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **__restrict jacOnPpuOut);
         int m_numJacUsed;
         unsigned int m_usedBodiesHashCode;
         hknpMxContactJacobianBase<1> *m_jacs;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMxJacobianSorter);
-    hknpMxJacobianSorter(hknpCsContactJacWriter *);
+    hknpMxJacobianSorter(hknpCsContactJacWriter *__restrict jacWriter);
     hknpMxJacobianSorter();
-    void init(hknpCsContactJacWriter *jacWriter);
+    void init(hknpCsContactJacWriter *__restrict jacWriter);
     ~hknpMxJacobianSorter() {}
     static unsigned int calcBodyIdsHashCode(const hknpBody &bodyA, const hknpBody &bodyB) { return 0; }
     static unsigned int calcMotionIdsHashCode(hknpMotionId, hknpMotionId);
@@ -36,3 +36,5 @@ public:
     int m_lastSearchHit;
     hknpCsContactJacWriter *m_jacWriter;
 };
+
+#include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.inl"

@@ -84,3 +84,5 @@ public:
 protected:
     hknpShapeSignals m_mutationSignals;
 };
+
+#include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.inl"

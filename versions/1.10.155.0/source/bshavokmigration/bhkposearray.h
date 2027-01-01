@@ -16,7 +16,7 @@ public:
         bhkPose(const BSTArray<hkQsTransformf, BSTArrayHeapAllocator> &);
         bhkPose() {}
         ~bhkPose();
-        const BSTArray<hkQsTransformf, BSTArrayHeapAllocator> &QBoneTransfA() const;
+        const BSTArray<hkQsTransformf, BSTArrayHeapAllocator> &QBoneTransfA() const { return BoneTransfA; }
         void LoadBinary(NiStream &arStream);
         void SaveBinary(NiStream &arStream);
     protected:

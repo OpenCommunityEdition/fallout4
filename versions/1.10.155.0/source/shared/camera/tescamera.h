@@ -30,7 +30,7 @@ public:
     bool QEnabled() const { return bEnabled; }
 protected:
     TESCamera & operator=(const TESCamera &);
-    void SetState(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & apState);
+    void SetState(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & apState) { SetState(apState.GetPtr()); }
     void SetState(TESCameraState * apState);
     BSTPoint2<float, BSTPointDefaultOps<float> > RotationInput;  // 0x8
     BSTPoint3<float, BSTPointDefaultOps<float> > TranslationInput;  // 0x10

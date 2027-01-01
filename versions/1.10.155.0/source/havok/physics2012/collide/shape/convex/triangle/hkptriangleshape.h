@@ -24,28 +24,36 @@ class hkpTriangleShape : public hkpConvexShape {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpTriangleShape);
     static const hkClass &staticClass();
-    virtual int getSize() const;
-    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
+    virtual int getSize() const { return 112; }
+    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const { return 112; }
     hkpTriangleShape(const hkVector4f &v0, const hkVector4f &v1, const hkVector4f &v2, float radius);
     hkpTriangleShape(float, unsigned short, hkpWeldingUtility::WeldingType);
     hkpTriangleShape(hkFinishLoadedObjectFlag);
     static hkpTriangleShape *createInPlace(unsigned char *&, float, hkpWeldingUtility::WeldingType, unsigned short);
-    const hkVector4f *getVertices() const;
+    const hkVector4f *getVertices() const { return &m_vertexA; }
     const hkVector4f &getVertex(int) const;
+    template <int I>
+    const hkVector4f &getVertex() const {
+        return (&m_vertexA)[I];
+    }
     hkVector4f &getVertex(int);
     void setVertex(int, const hkVector4f &);
-    unsigned short getWeldingInfo() const;
+    template <int I>
+    void setVertex(const hkVector4f &vertex) {
+        (&m_vertexA)[I] = vertex;
+    }
+    unsigned short getWeldingInfo() const { return m_weldingInfo; }
     void setWeldingInfo(unsigned short);
     hkpWeldingUtility::WeldingType getWeldingType() const;
     void setWeldingType(hkpWeldingUtility::WeldingType);
-    bool isExtruded() const;
+    bool isExtruded() const { return m_isExtruded != 0; }
     const hkVector4f &getExtrusion() const;
     void setExtrusion(const hkVector4f &);
     virtual void getSupportingVertex(const hkVector4f &, hkcdVertex &) const;
     virtual void convertVertexIdsToVertices(const unsigned short *, int, hkcdVertex *) const;
     virtual int weldContactPoint(unsigned short *, unsigned char &, hkVector4f &, const hkTransformf *, const hkpConvexShape *, const hkTransformf *, hkVector4f &) const;
     virtual void getCentre(hkVector4f &) const;
-    virtual int getNumCollisionSpheres() const;
+    virtual int getNumCollisionSpheres() const { return (m_isExtruded + 1) * 3; }
     virtual const hkSphere *getCollisionSpheres(hkSphere *) const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;

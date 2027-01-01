@@ -5,6 +5,7 @@
 #include "bscore/imemorystore.h"
 #include "bscore/memorydefs.h"
 
+#ifdef BETAVERSION
 class MemoryBlockWriterEventSink;
 namespace MemoryTrashing { struct TrashEvent; }
 
@@ -48,3 +49,4 @@ public:
 private:
     BSCriticalSection Lock;
 };
+#endif

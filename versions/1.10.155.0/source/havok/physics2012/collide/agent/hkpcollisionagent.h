@@ -29,7 +29,7 @@ public:
     virtual void createZombie(unsigned short);
     HK_DECLARE_CLASS_ALLOCATOR(hkpCollisionAgent);
 protected:
-    virtual ~hkpCollisionAgent();
+    virtual ~hkpCollisionAgent() {}
     hkpCollisionAgent(hkpContactMgr *);
 public:
     hkpContactMgr *getContactMgr();

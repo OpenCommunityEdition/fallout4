@@ -86,7 +86,7 @@ public:
     virtual void updateAabbs(hkpBroadPhaseHandle **, const hkAabb *, int, hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator> &, hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator> &) = 0;
     virtual void updateAabbsUint32(hkpBroadPhaseHandle **, const hkAabbUint32 *, int, hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator> &, hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator> &) = 0;
     virtual void defragment() = 0;
-    virtual void checkDeterminism();
+    virtual void checkDeterminism() {}
     virtual void getAllAabbs(hkArray<hkAabb, hkContainerHeapAllocator> &) const = 0;
     virtual void getAabb(const hkpBroadPhaseHandle *, hkAabb &) const = 0;
     virtual void getExtents(hkVector4f &, hkVector4f &) const = 0;
@@ -108,13 +108,19 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpBroadPhase);
     void enableMultiThreading(int);
     const hkMultiThreadCheck &getMultiThreadCheck() const;
-    hkMultiThreadCheck &getMultiThreadCheck();
+    hkMultiThreadCheck &getMultiThreadCheck() { return m_multiThreadCheck; }
     void markForRead() const;
-    void markForWrite();
+    void markForWrite() {}
     void unmarkForRead() const;
-    void unmarkForWrite();
-    void lock();
-    void unlock();
+    void unmarkForWrite() {}
+    void lock() {
+        if (m_criticalSection)
+            lockImplementation();
+    }
+    void unlock() {
+        if (m_criticalSection)
+            unlockImplementation();
+    }
 protected:
     void lockImplementation();
     void unlockImplementation();

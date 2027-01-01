@@ -26,8 +26,8 @@ public:
     void addCommand32(int, unsigned int);
     void pad(int);
     void undo(int);
-    int getPos() const;
-    int getSize() const;
+    int getPos() const { return m_pos; }
+    int getSize() const { return m_size; }
     hkpMoppCode *compileCode();
     void validateJumpCommands() const;
 protected:

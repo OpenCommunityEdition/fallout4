@@ -101,7 +101,7 @@ protected:
     void skipOptionalToken(const int);
     void enterLevel();
     void leaveLevel();
-    static const unsigned int c_unaryPriority;
+    static const unsigned int c_unaryPriority = 8;
     static const hkbInternal::hks::Parser::OperatorPriorityDesc c_opPriority[0];
     hkbInternal::lua_State * const m_state;  // 0x8
     hkbInternal::hks::CompilerStateInterface * const m_compilerState;  // 0x10

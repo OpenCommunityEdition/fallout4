@@ -13,7 +13,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpDefaultConvexListFilter);
     static const hkClass &staticClass();
     hkpDefaultConvexListFilter(hkFinishLoadedObjectFlag);
-    hkpDefaultConvexListFilter();
+    hkpDefaultConvexListFilter() {}
     virtual hkpConvexListFilter::ConvexListCollisionType getConvexListCollisionType(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &) const;
     static const hkInternalClassMember Members[];
 };

@@ -449,12 +449,12 @@ private:
     BSTHashMap<unsigned int, BSTSmartPointer<Stack>, BSTDefaultScatterTable> kAllRunningStacks;
     BSTHashMap<unsigned int, BSTSmartPointer<Stack>, BSTDefaultScatterTable> kWaitingLatentReturns;
     unsigned int uiNextStackID;
-    BSSpinLock kFrozenStacksLock;
+    mutable BSSpinLock kFrozenStacksLock;
     BSTArray<std::unique_ptr<PendingLatentReturn, std::default_delete<PendingLatentReturn> >> PendingLatentReturns;
     BSTSmartPointer<Stack> kFrozenStacksListHead;
     unsigned int uiFrozenStackCount;
     FreezeState eFreezeState;
-    BSSpinLock kAttachedScriptsLock;
+    mutable BSSpinLock kAttachedScriptsLock;
     BSTHashMap<unsigned __int64, BSTSmallSharedArray<AttachedScript>, BSTDefaultScatterTable> kAttachedScripts;
     unsigned int uiNextObjectToClean;
     unsigned __int64 NextAttachedObjToClean;

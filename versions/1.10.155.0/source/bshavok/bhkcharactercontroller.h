@@ -562,6 +562,8 @@ public:
     }
     void SetSupportSurface(const hknpCharacterSurfaceInfo &);
     void ClearHurtfulHits();
+    template <class T>
+    void ForEachHurtfulHit(T &arVisitor) { DamageImpacts.ForEach(arVisitor); }
     void SetSizeFlag(CHARACTER_SIZE aeSize) { eSize = aeSize; }
     float QRadius() const { return fRadius; }
     float QDestRadius() const { return fDestRadius; }

@@ -41,7 +41,15 @@ public:
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
     const hkVector4f *getVertices() const { return &m_vertexA; }
     const hkVector4f &getVertex(int) const;
+    template <int I>
+    const hkVector4f &getVertex() const {
+        return (&m_vertexA)[I];
+    }
     void setVertex(int, const hkVector4f &);
+    template <int I>
+    void setVertex(const hkVector4f &vertex) {
+        (&m_vertexA)[I] = vertex;
+    }
     float getCylinderRadius() const;
     void setCylinderRadius(const float);
     float getCylinderBaseRadiusFactorForHeightfieldCollisions(float);

@@ -100,8 +100,8 @@ public:
     bool QMapMode() { return bMapMode; }
     void LoadMap();
     void FinishAllLoads();
-    void AddUpdateNode(BGSTerrainNode * apNode);
-    void AddFadeNode(BGSTerrainNode * apNode);
+    void AddUpdateNode(BGSTerrainNode * apNode) { UpdateNodes.Add(apNode); }
+    void AddFadeNode(BGSTerrainNode * apNode) { FadeNodeA.Add(apNode); }
     void RemoveFadeNode(BGSTerrainNode * apNode);
     unsigned int QNodeCount() const;
     unsigned int GetNextNodeNumber() const { return uiNodeCount++; }

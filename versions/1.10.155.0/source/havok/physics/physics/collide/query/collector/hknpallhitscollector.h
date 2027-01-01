@@ -21,3 +21,5 @@ public:
 protected:
     hkInplaceArray<hknpCollisionResult, 10, hkContainerHeapAllocator> m_hits;
 };
+
+#include "havok/physics/physics/collide/query/collector/hknpallhitscollector.inl"

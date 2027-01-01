@@ -1,9 +1,9 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics2012/collide/shape/hkpshape.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
-class hkpShape;
 struct hkInternalClassMember;
 struct hkpShapeBufferStorage;
 
@@ -32,7 +32,10 @@ public:
     hkpSingleShapeContainer(const hkpShape *, hkpShapeContainer::ReferencePolicy);
     hkpSingleShapeContainer();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSingleShapeContainer);
-    virtual ~hkpSingleShapeContainer();
+    virtual ~hkpSingleShapeContainer() {
+        if (m_childShape)
+            m_childShape->removeReference();
+    }
     virtual int getNumChildShapes() const { return 1; }
     virtual unsigned int getFirstKey() const { return 0; }
     virtual unsigned int getNextKey(unsigned int) const { return 0xFFFFFFFF; }

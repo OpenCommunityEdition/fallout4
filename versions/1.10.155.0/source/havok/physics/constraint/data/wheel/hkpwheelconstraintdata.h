@@ -38,7 +38,7 @@ public:
             m_2dAng(flag) {
         }
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_suspensionBase; }
         int getSizeOfAllAtoms() const { return 336; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_suspensionBase;

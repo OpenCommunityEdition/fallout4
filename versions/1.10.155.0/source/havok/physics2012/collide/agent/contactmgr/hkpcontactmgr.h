@@ -33,7 +33,7 @@ public:
     virtual void processContactImpl(const hkpCollidable &, const hkpCollidable &, const hkpProcessCollisionInput &, hkpProcessCollisionData &) = 0;
     virtual ToiAccept addToiImpl(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, hkpProcessCollisionOutput &, float, hkContactPoint &, const hkpGskCache *, float &, hkpContactPointProperties &) = 0;
     virtual void removeToiImpl(hkpConstraintOwner &, hkpContactPointProperties &) = 0;
-    virtual void cleanup();
+    virtual void cleanup() {}
     HK_DECLARE_CLASS_ALLOCATOR(hkpContactMgr);
     hkpContactMgr(Type);
     unsigned short addContactPoint(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, hkpProcessCollisionOutput &, const hkpGskCache *, hkContactPoint &);

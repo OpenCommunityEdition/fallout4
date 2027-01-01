@@ -135,6 +135,6 @@ private:
 #ifdef BETAVERSION
 public:
     void ResetBoundChannels();
-    const BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr> &QSubGraphManagers() const;
+    const BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr> &QSubGraphManagers() const { return spSubManagersA; }
 #endif
 };

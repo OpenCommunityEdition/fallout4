@@ -37,7 +37,7 @@ public:
     PlatformVirtualAllocLog(const char *apNameC, unsigned __int64 auiReservedSize);
     PlatformVirtualAllocLog();
     const char *QName() const;
-    unsigned __int64 QReservedSize() const;
+    unsigned __int64 QReservedSize() const { return uiReservedSize; }
     static void AddLog(const char *apNameC, const void *apStartAddrC, unsigned __int64 auiReserveSize);
     static void RemoveLog(const void *apStartAddrC);
     static const unsigned __int64 uiMaxLogItemsSC;

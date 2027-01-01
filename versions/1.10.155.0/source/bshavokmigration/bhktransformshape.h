@@ -52,11 +52,23 @@ public:
     virtual bool WriteCInfo(NiStream &arStream);
     virtual bool CanShare(NiCloningProcess &arCloneData) const;
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);
-    const hkpShape *GetChildhkShape();
-    bhkShape *GetChildShape() const;
+    const hkpShape *GetChildhkShape() {
+        hkpTransformShape *ps = Gethk();
+        return ps ? ps->getChildShape() : 0;
+    }
+    bhkShape *GetChildShape() const {
+        hkpTransformShape *ps = Gethk();
+        return bhkShape::Getbhk(ps ? ps->getChildShape() : 0);
+    }
     void SetTransform(const hkTransformf &);
-    void GetTransform(hkTransformf &arTrans);
-    const hkTransformf &GethkTransform();
+    void GetTransform(hkTransformf &arTrans) {
+        hkpTransformShape *ps = Gethk();
+        arTrans = ps ? ps->getTransform() : hkTransformf::getIdentity();
+    }
+    const hkTransformf &GethkTransform() {
+        hkpTransformShape *ps = Gethk();
+        return ps ? ps->getTransform() : hkTransformf::getIdentity();
+    }
     static bhkTransformShape *Getbhk(const hkpShape *);
 protected:
     void AddbhkShapeRef();

@@ -20,7 +20,7 @@ public:
         bool m_isFixedOrKeyframed;
         bool m_hasDynamicMotionSaved;
     };
-    virtual const hkpShapeContainer *getContainer() const;
+    virtual const hkpShapeContainer *getContainer() const { return 0; }
     virtual float getMaximumProjection(const hkVector4f &) const;
     virtual int calcSizeForSpu(const CalcSizeForSpuInput &, int) const;
     HK_DECLARE_CLASS_ALLOCATOR(hkpShape);
@@ -28,7 +28,7 @@ public:
     hkpShape(hkFinishLoadedObjectFlag);
     hkpShape(hkcdShapeType::ShapeTypeEnum);
     hkpShape();
-    unsigned __int64 getUserData() const;
+    unsigned __int64 getUserData() const { return m_userData; }
     void setUserData(unsigned __int64);
     virtual hkVector4fComparison castRayBundle(const hkpShapeRayBundleCastInput &, hkpShapeRayBundleCastOutput &, const hkVector4fComparison &) const;
     static const hkInternalClassMember Members[];

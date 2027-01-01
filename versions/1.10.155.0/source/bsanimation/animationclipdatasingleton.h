@@ -261,7 +261,7 @@ private:
 #endif
 #ifdef BETAVERSION
 public:
-    void SetGeneratedAtRuntime();
-    bool QGeneratedAtRuntime() const;
+    void SetGeneratedAtRuntime() { bGeneratedAtRuntime = true; }
+    bool QGeneratedAtRuntime() const { return bGeneratedAtRuntime; }
 #endif
 };

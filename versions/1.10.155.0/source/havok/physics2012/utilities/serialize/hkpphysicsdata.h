@@ -32,7 +32,7 @@ public:
     void setWorldCinfo(hkpWorldCinfo *);
     void addPhysicsSystem(hkpPhysicsSystem *);
     void removePhysicsSystem(int);
-    const hkArray<hkpPhysicsSystem *, hkContainerHeapAllocator> &getPhysicsSystems() const;
+    const hkArray<hkpPhysicsSystem *, hkContainerHeapAllocator> &getPhysicsSystems() const { return m_systems; }
     hkpPhysicsSystem *findPhysicsSystemByName(const char *) const;
     hkpRigidBody *findRigidBodyByName(const char *) const;
     void populateFromWorld(const hkpWorld *, bool);

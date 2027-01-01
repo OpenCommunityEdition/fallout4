@@ -5,6 +5,7 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics2012/collide/shape/compound/collection/hkpshapecollection.h"
 #include "havok/physics2012/collide/shape/hkpshape.h"

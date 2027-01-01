@@ -161,11 +161,11 @@ public:
     void StartBatchingAdds();
     void StopBatchingAdds(bool abAllowPartial);
     void ProcessBatchAdds(bool abAllowPartial, bool abIgnoreFrameLimit);
-    bool IsBatchingAdds();
+    bool IsBatchingAdds() { return iBatchAdd > 0; }
     void StartBatchingRemovals();
     void StopBatchingRemovals(bool abAllowPartial);
     void ProcessBatchRemovals(bool abAllowPartial);
-    bool IsBatchingRemovals();
+    bool IsBatchingRemovals() { return iBatchRemove > 0; }
     void RemoveBatchedEntities();
     void RemoveBatchedEntitiesPartial();
     void RemoveBatchedPhantoms();

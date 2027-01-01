@@ -11,7 +11,13 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpQueryAabbNmpUtil);
     static void resetNmp(hkAabb *nmp);
-    static bool checkNmpStillValid(unsigned char *);
+    static bool checkNmpStillValid(unsigned char *__restrict nmpTimeToLive) {
+        if (*nmpTimeToLive) {
+            return true;
+        }
+        *nmpTimeToLive = 0xFF;
+        return false;
+    }
     static bool checkNmpStillValid(const hkAabb &aabb, const hkAabb &nmp, unsigned char *nmpTimeToLive);
     static unsigned int checkOverlapWithNmp(const hkAabb &queryAabb, const hkAabb &targetAabb, hkAabb *nmpInOut);
 protected:

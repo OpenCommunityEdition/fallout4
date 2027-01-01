@@ -16,17 +16,17 @@ public:
     struct MotionPropertiesAddedSignal : public hkSignal1<hknpMotionPropertiesId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MotionPropertiesAddedSignal);
         MotionPropertiesAddedSignal(const MotionPropertiesAddedSignal &);
-        MotionPropertiesAddedSignal();
+        MotionPropertiesAddedSignal() : hkSignal1<hknpMotionPropertiesId>("MotionPropertiesAddedSignal") {}
     };
     struct MotionPropertiesModifiedSignal : public hkSignal1<hknpMotionPropertiesId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MotionPropertiesModifiedSignal);
         MotionPropertiesModifiedSignal(const MotionPropertiesModifiedSignal &);
-        MotionPropertiesModifiedSignal();
+        MotionPropertiesModifiedSignal() : hkSignal1<hknpMotionPropertiesId>("MotionPropertiesModifiedSignal") {}
     };
     struct MotionPropertiesRemovedSignal : public hkSignal1<hknpMotionPropertiesId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MotionPropertiesRemovedSignal);
         MotionPropertiesRemovedSignal(const MotionPropertiesRemovedSignal &);
-        MotionPropertiesRemovedSignal();
+        MotionPropertiesRemovedSignal() : hkSignal1<hknpMotionPropertiesId>("MotionPropertiesRemovedSignal") {}
     };
     typedef hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations> FreeListArray;
     HK_DECLARE_CLASS_ALLOCATOR(hknpMotionPropertiesLibrary);
@@ -49,3 +49,5 @@ public:
 protected:
     hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations> m_entries;
 };
+
+#include "havok/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.inl"

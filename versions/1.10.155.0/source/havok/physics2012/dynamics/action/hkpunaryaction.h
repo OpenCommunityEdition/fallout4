@@ -21,7 +21,7 @@ public:
     virtual void getEntities(hkArray<hkpEntity *, hkContainerHeapAllocator> &);
     virtual void entityRemovedCallback(hkpEntity *);
     void setEntity(hkpEntity *);
-    hkpEntity *getEntity();
+    hkpEntity *getEntity() { return m_entity; }
     hkpRigidBody *getRigidBody();
     virtual void applyAction(const hkStepInfo &) = 0;
     virtual const hkClass *getClassType() const;

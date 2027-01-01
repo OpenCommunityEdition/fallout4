@@ -13,10 +13,10 @@ public:
     hkpTypedBroadPhaseHandle(hkFinishLoadedObjectFlag flag) : hkpBroadPhaseHandle(flag) {}
     hkpTypedBroadPhaseHandle(void *, int);
     hkpTypedBroadPhaseHandle(int);
-    int getType() const;
+    int getType() const { return m_type; }
     void setOwner(void *);
     void *getOwner() const;
-    unsigned int getCollisionFilterInfo() const;
+    unsigned int getCollisionFilterInfo() const { return m_collisionFilterInfo; }
     void setCollisionFilterInfo(unsigned int);
 protected:
     void setType(int);

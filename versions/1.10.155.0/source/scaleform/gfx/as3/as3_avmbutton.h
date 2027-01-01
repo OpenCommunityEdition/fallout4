@@ -75,6 +75,10 @@ private:
     void SwitchStateIntl(Scaleform::GFx::Button::ButtonState);
 };
 
+inline AvmButton *ToAvmButton(DisplayObject *obj) {
+    return static_cast<AvmButton *>(ToAvmDisplayObj(obj));
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

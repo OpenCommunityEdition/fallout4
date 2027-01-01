@@ -227,7 +227,7 @@ private:
     float fLastParameter;  // 0x190
     unsigned int MyID;  // 0x194
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0x198
-    BSReadWriteLock Lock;  // 0x1a0
+    mutable BSReadWriteLock Lock;  // 0x1a0
     MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE eState;  // 0x1a8
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x1b0
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x1b8

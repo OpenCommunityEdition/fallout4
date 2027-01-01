@@ -51,7 +51,11 @@ public:
     virtual unsigned int QCinfoSize() const { return sizeof(hkMoppBvTreeShapeCinfo); }
     virtual int LoadCInfo(NiStream &arStream);
     virtual bool WriteCInfo(NiStream &arStream);
-    const hkpMoppCode *GethkpMoppCode();
+    const hkpMoppCode *GethkpMoppCode() {
+        if (phkObject)
+            return static_cast<hkMoppBvTreeShapeBase *>(phkObject)->m_code;
+        return 0;
+    }
     const hkpMoppCode *GetOriginalhkpMoppCode();
     static bhkMoppBvTreeShape *Getbhk(const hkpShape *);
 protected:

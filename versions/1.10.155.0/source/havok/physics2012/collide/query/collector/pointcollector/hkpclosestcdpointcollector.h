@@ -13,7 +13,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpClosestCdPointCollector);
     hkpClosestCdPointCollector();
     virtual void reset();
-    virtual ~hkpClosestCdPointCollector();
+    virtual ~hkpClosestCdPointCollector() {}
     hkBool hasHit() const { return hkBool(m_hitPoint.m_rootCollidableA != 0); }
     const hkpRootCdPoint &getHit() const { return m_hitPoint; }
     const hkContactPoint &getHitContact() const { return m_hitPoint.m_contact; }

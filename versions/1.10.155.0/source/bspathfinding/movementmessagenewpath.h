@@ -27,7 +27,7 @@ class MovementMessageNewPath : public MovementMessagePathEvent {
 public:
     MovementMessageNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
     MovementMessageNewPath() {}
-    virtual ~MovementMessageNewPath();
+    virtual ~MovementMessageNewPath() {}
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }

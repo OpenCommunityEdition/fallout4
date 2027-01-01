@@ -24,7 +24,7 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
-    bhkCollisionObject(NiAVObject *apObject);
+    bhkCollisionObject(NiAVObject *apObject) : bhkNiCollisionObject(apObject) {}
     bhkCollisionObject() {}
     bhkRigidBody *GetRigidBody();
     virtual void hktoNiTransform();
@@ -37,7 +37,7 @@ public:
     virtual NiPoint3 GetVelocity();
     static bhkCollisionObject *Getbhk(const hkpRigidBody *apBody);
     bool QUseVel();
-    void SetUseVel(bool abTF);
+    void SetUseVel(bool abTF) { m_uFlags.SetBit(abTF, 32); }
     static bhkCollisionObject *GetbhkCollisionObject(NiAVObject *apObject);
     static const NiRTTI ms_RTTI;
 };

@@ -97,7 +97,7 @@ private:
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x50
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x58
     BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;  // 0x60
-    BSReadWriteLock Lock;  // 0x68
+    mutable BSReadWriteLock Lock;  // 0x68
     unsigned int MyID;  // 0x70
 #ifdef BETAVERSION
     NiPointer<NiNode> spRequestDebugGeometry;

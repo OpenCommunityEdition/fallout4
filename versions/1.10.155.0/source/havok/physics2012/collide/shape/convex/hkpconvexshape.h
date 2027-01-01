@@ -33,10 +33,10 @@ public:
     virtual void getCentre(hkVector4f &) const;
     virtual int weldContactPoint(unsigned short *, unsigned char &, hkVector4f &, const hkTransformf *, const hkpConvexShape *, const hkTransformf *, hkVector4f &) const;
     virtual void castRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &) const;
-    virtual bool isConvex() const;
+    virtual bool isConvex() const { return true; }
     virtual float getMaximumProjection(const hkVector4f &) const;
-    const float &getRadius() const;
-    void setRadius(float radius);
+    const float &getRadius() const { return m_radius; }
+    void setRadius(float radius) { m_radius = radius; }
     void setRadiusUnchecked(float);
     static const hkInternalClassMember Members[];
 protected:

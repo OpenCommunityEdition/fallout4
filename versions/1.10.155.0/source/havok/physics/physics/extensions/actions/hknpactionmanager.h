@@ -16,12 +16,12 @@ public:
     struct ActionAddedSignal : public hkSignal1<hknpAction *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ActionAddedSignal);
         ActionAddedSignal(const ActionAddedSignal &);
-        ActionAddedSignal();
+        ActionAddedSignal() : hkSignal1<hknpAction *>("ActionAddedSignal") {}
     };
     struct ActionRemovedSignal : public hkSignal1<hknpAction *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ActionRemovedSignal);
         ActionRemovedSignal(const ActionRemovedSignal &);
-        ActionRemovedSignal();
+        ActionRemovedSignal() : hkSignal1<hknpAction *>("ActionRemovedSignal") {}
     };
     struct Signals {
         ActionAddedSignal m_actionAdded;

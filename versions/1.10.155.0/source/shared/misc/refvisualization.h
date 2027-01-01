@@ -12,15 +12,15 @@ class TESObjectREFR;
 
 class RefVisualizationController : public NiTimeController {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(RefVisualizationController *pDest, NiCloningProcess &arCloneData);
 private:
-    RefVisualizationController();
+    RefVisualizationController() {}
 public:
     RefVisualizationController(NiAVObject *apTarget, BSPointerHandle<TESObjectREFR> ahRef);
     virtual void Update(NiUpdateData &arUpdateData);
-    virtual bool TargetIsRequiredType() const;
+    virtual bool TargetIsRequiredType() const { return true; }
     NiAVObject *GetAVTarget() const;
     static RefVisualizationController *Add(NiAVObject *, BSPointerHandle<TESObjectREFR>);
     static void CreateIndicator(TESObjectREFR *apRef);

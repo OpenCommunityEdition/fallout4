@@ -12,7 +12,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpClosestRayHitCollector);
     hkpClosestRayHitCollector();
     void reset();
-    virtual ~hkpClosestRayHitCollector();
+    virtual ~hkpClosestRayHitCollector() {}
     hkBool hasHit() const;
     const hkpWorldRayCastOutput &getHit() const;
 protected:

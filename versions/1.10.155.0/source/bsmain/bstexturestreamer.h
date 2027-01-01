@@ -16,7 +16,11 @@ struct ChunkReadDesc {
     unsigned short usLastDesiredChunk;
 };
 
+class Manager;
+
 struct TextureModifyBatch {
+    friend class Manager;
+
     virtual ~TextureModifyBatch();
 private:
     virtual BSTextureStreamer::TextureRequest *AllocRequest();

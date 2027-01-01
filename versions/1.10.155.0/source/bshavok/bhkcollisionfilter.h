@@ -118,10 +118,14 @@ protected:
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSCustomCollisionFilter);
-    hknpBSCustomCollisionFilter(const unsigned __int64 aCollideAgainstLayers);
+    hknpBSCustomCollisionFilter(const unsigned __int64 aCollideAgainstLayers) : hknpCollisionFilter(TYPE_USER), CollideAgainstLayers(aCollideAgainstLayers), CustomFilter(0), IgnoreNoCollisionFlag(false) {}
     hknpBSCustomCollisionFilter();
     void SetIgnoreNoCollisionFlag(bool);
-    void SetupQueryForCustomFilter(hknpCollisionQuery &arCollisionQuery);
+    void SetupQueryForCustomFilter(hknpCollisionQuery &arCollisionQuery) {
+        CustomFilter = arCollisionQuery.m_filterData.m_collisionFilterInfo;
+        arCollisionQuery.m_filterData.m_collisionFilterInfo = QueryFilterValueSC;
+        arCollisionQuery.m_filter = this;
+    }
     virtual int filterBodyPairs(const hknpWorld &world, hknpBodyIdPair *pairs, int numPairs) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const hknpCollisionFilter::FilterInput &, const hknpCollisionFilter::FilterInput &) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, const hknpQueryFilterData &, const hknpBody &) const;

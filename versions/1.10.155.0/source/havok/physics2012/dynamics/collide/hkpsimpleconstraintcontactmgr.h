@@ -57,11 +57,11 @@ public:
     virtual void removeToiImpl(hkpConstraintOwner &, hkpContactPointProperties &);
     virtual hkBool fireCallbacksForEarliestToi(hkpToiEvent &, float &);
     virtual void confirmToi(hkpToiEvent &, float, hkArray<hkpEntity *, hkContainerHeapAllocator> &);
-    virtual void cleanup();
-    virtual hkpContactMgr::Type getType() const;
+    virtual void cleanup() { delete this; }
+    virtual hkpContactMgr::Type getType() const { return hkpContactMgr::TYPE_SIMPLE_CONSTRAINT_CONTACT_MGR; }
     virtual void getAllContactPointIds(hkArray<unsigned short, hkContainerHeapAllocator> &) const;
     const hkpSimpleContactConstraintAtom *getAtom() const;
-    hkpSimpleContactConstraintAtom *getAtom();
+    hkpSimpleContactConstraintAtom *getAtom() { return m_contactConstraintData.m_atom; }
     virtual hkpConstraintInstance *getConstraintInstance();
     virtual void toiCollisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     virtual void toiCollisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);

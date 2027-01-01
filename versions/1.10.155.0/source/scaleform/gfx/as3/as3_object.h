@@ -179,6 +179,12 @@ enum FindPropAttr {
 const SlotInfo *FindFixedSlot(const Traits &tr, const ASString &name, const Instances::fl::Namespace &ns, UPInt &index, Object *obj);
 const SlotInfo *FindFixedSlot(VM &vm, const Traits &tr, const Multiname &mn, UPInt &index, Object *obj);
 
+void FindScopeProperty(PropRef &result, VM &vm, UPInt baseSSInd, const ArrayDH<Value, 2, ArrayDefaultPolicy> &scopeStack, const Multiname &mn);
+void FindObjProperty(PropRef &result, VM &vm, const Value &value, const Multiname &prop_name, FindPropAttr attr = FindGet);
+void FindPropertyWith(PropRef &result, VM &vm, const Value &value, const Multiname &prop_name, FindPropAttr attr = FindGet);
+
+CheckResult ExecutePropertyUnsafe(VM &vm, const Multiname &prop_name, const Value &_this, Value &result, unsigned argc, const Value *argv);
+
 class Object : public Scaleform::GFx::AS3::GASRefCountBase {
     friend class Instance;
 

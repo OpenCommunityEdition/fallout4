@@ -18,7 +18,7 @@ public:
     hclCollidable(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hclCollidable(const hclCollidable *);
     hclCollidable(const hclShape *);
-    virtual ~hclCollidable();
+    virtual ~hclCollidable() {}
     const hclShape * getShape() const { return m_shape; }
     void getPointVelocity(const hkVector4f &, hkVector4f &) const;
     hclCollidable * createCopy() const;

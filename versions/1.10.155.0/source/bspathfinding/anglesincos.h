@@ -41,7 +41,10 @@ struct AngleSinCos {
         return *this;
     }
 
-    bool Invariant() const;
+    bool Invariant() const {
+        return _isnan(static_cast<double>(fCos)) == 0 && _isnan(static_cast<double>(fSin)) == 0 &&
+            fabsf(fCos * fCos + fSin * fSin - 1.0f) <= fAngleSinCosDefaultToleranceC;
+    }
 
     void SetAngle(float afAngle) {
         fCos = BSCos(afAngle);

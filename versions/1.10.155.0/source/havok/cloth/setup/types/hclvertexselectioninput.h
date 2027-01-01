@@ -26,8 +26,8 @@ struct hclVertexSelectionInput {
     hkResult getVertexSelectionArray(const hclSetupMeshSection *, hkArray<unsigned short, hkContainerHeapAllocator> &) const;
     hkResult getVertexSelectionArray(const hclSetupMeshSection *, hkArray<unsigned int, hkContainerHeapAllocator> &) const;
     hkResult getVertexBoolArray(const hclSetupMeshSection *, hkArray<hkBool, hkContainerHeapAllocator> &) const;
-    void setToAll();
-    void setToNone();
+    void setToAll() { m_type = VERTEX_SELECTION_ALL; }
+    void setToNone() { m_type = VERTEX_SELECTION_NONE; }
     void setToChannel(const char *);
     void setToInverseChannel(const char *);
     static const hkInternalClassMember Members[];

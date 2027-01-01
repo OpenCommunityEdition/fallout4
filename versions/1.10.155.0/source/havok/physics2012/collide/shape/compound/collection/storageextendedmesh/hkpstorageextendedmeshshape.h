@@ -3,13 +3,14 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics2012/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.h"
 #include "havok/physics2012/collide/shape/compound/collection/mesh/hkpmeshmaterial.h"
+#include "havok/physics2012/collide/shape/compound/collection/mesh/hkpnamedmeshmaterial.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkVector4f;
-class hkpNamedMeshMaterial;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 
@@ -28,7 +29,7 @@ public:
         HK_DECLARE_CLASS_ALLOCATOR(MeshSubpartStorage);
         MeshSubpartStorage(hkFinishLoadedObjectFlag);
         MeshSubpartStorage();
-        virtual ~MeshSubpartStorage();
+        virtual ~MeshSubpartStorage() {}
         static const hkInternalClassMember Members[];
         hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
         hkArray<unsigned char, hkContainerHeapAllocator> m_indices8;
@@ -44,7 +45,7 @@ public:
         HK_DECLARE_CLASS_ALLOCATOR(ShapeSubpartStorage);
         ShapeSubpartStorage(hkFinishLoadedObjectFlag);
         ShapeSubpartStorage();
-        virtual ~ShapeSubpartStorage();
+        virtual ~ShapeSubpartStorage() {}
         static const hkInternalClassMember Members[];
         hkArray<unsigned char, hkContainerHeapAllocator> m_materialIndices;
         hkArray<Material, hkContainerHeapAllocator> m_materials;

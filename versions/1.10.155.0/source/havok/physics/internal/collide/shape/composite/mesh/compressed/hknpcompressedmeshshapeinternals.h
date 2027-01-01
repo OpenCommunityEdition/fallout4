@@ -73,7 +73,7 @@ struct hknpCompressedMeshShapeData : public hkReferencedObject {
     static const hkClass &staticClass();
     hknpCompressedMeshShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_meshTree(flag), m_simdTree(flag) {}
     hknpCompressedMeshShapeData();
-    bool hasSimdTree() const;
+    bool hasSimdTree() const { return !m_simdTree.isEmpty(); }
     static const hkInternalClassMember Members[];
     hknpCompressedMeshShapeTree m_meshTree;
     hkcdSimdTree m_simdTree;

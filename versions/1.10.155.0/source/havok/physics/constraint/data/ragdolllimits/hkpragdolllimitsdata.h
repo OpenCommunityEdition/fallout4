@@ -31,7 +31,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag flag) : m_rotations(flag), m_twistLimit(flag), m_coneLimit(flag), m_planesLimit(flag) {}
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_rotations; }
         int getSizeOfAllAtoms() const { return 208; }
         static const hkInternalClassMember Members[];
         hkpSetLocalRotationsConstraintAtom m_rotations;
@@ -70,3 +70,5 @@ public:
     static const hkInternalClassMember Members[];
     Atoms m_atoms;
 };
+
+#include "havok/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.inl"

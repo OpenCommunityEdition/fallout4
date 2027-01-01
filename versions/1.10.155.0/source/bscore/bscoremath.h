@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 
 static float DEG_TO_RAD = 0.01745329f;
+static float RAD_TO_DEG = 57.295776f;
 
 // Angles in radians.
 const float DEG_1 = DEG_TO_RAD;

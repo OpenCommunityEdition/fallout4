@@ -49,7 +49,7 @@ public:
     }
     void setAngularLimit(float);
     void setAngularOffset(const hkQuaternionf &);
-    void setAngularStrength(const hkSymmetricMatrix3Impl<float> &, const hkSymmetricMatrix3Impl<float> &);
+    void setAngularStrength(const hkSymmetricMatrix3Impl<float> &yieldStrength, const hkSymmetricMatrix3Impl<float> &ultimateStrength);
     static Runtime *getRuntime(hkpConstraintRuntime *);
     virtual int getType() const;
     virtual hkBool isValid() const;
@@ -58,3 +58,5 @@ public:
     static const hkInternalClassMember Members[];
     Atoms m_atoms;
 };
+
+#include "havok/physics/constraint/data/deformablefixed/hkpdeformablefixedconstraintdata.inl"

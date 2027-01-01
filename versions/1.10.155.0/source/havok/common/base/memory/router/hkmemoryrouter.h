@@ -84,6 +84,12 @@ inline void hkDeallocateStack(T *p, int n) {
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * sizeof(T) + 127) & ~127);
 }
 
+// The stack of the thread has nothing to give back here.
+template <class T>
+inline bool hkShrinkAllocatedStack(T *ptr, int numUsed) {
+    return false;
+}
+
 // hkMemTempBlockAlloc, hkMemHeapBufFree and so on: one set for every allocator of the router.
 #define HK_DECLARE_MEMORY_FUNCTIONS(NAME, ALLOCATOR)                                       \
     template <class T>                                                                     \

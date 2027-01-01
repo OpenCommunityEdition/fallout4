@@ -174,13 +174,13 @@ public:
         fCurrentDecalFade = 0.0f;
         m_uFlags.SetBit(false, 0x2000000000);
     }
-    bool QFadingFlag();
+    bool QFadingFlag() { return ((static_cast<unsigned __int64>(m_uFlags) >> 37) & 1) != 0; }
     static void IncFadeCounter() { ++iFadeCounter; }
     static void SetFadeCounter(int);
     static int GetFadeCounter() { return iFadeCounter; }
     ENUM_LOD_MULT GetMultType() { return static_cast<ENUM_LOD_MULT>(eMultType); }
     void SetLODFadingOut(bool);
-    bool QLODFadingOut();
+    bool QLODFadingOut() { return ((static_cast<unsigned __int64>(m_uFlags) >> 36) & 1) != 0; }
     void SetCurrentFade(float afFade) { fCurrentFade = afFade; }
     void SetPreviousMaxAlpha(float afMaxA) { fPreviousMaxA = afMaxA; }
     static void SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType);
@@ -206,7 +206,7 @@ public:
     void SetMeshLODUseBoundScale(bool abTF);
     bool QMeshLODUseBoundScale() const { return ((static_cast<unsigned __int64>(m_uFlags) >> 32) & 1) != 0; }
     void SetMeshLODLevelChanged(bool abTF) { m_uFlags.SetBit(abTF, 0x80000000); }
-    bool QMeshLODLevelChanged() const;
+    bool QMeshLODLevelChanged() const { return IsMeshLODLevelChanged(); }
     bool QMandatoryUpdate() const { return (QFlags() & MANDATORY_UPDATE) != 0; }
     void SetMandatoryUpdate(bool abVal) { m_uFlags.SetBit(abVal, 0x10000000); }
     bool QFirstPersonHiRes() const { return ((static_cast<unsigned __int64>(m_uFlags) >> 50) & 1) != 0; }

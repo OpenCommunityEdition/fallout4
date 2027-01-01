@@ -31,7 +31,7 @@ public:
 
     hclUpdateSomeVertexFramesOperator();
 
-    virtual ~hclUpdateSomeVertexFramesOperator();
+    virtual ~hclUpdateSomeVertexFramesOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

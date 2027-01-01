@@ -22,9 +22,9 @@ public:
     hkNormalTriangleShape(float afRadius);
     hkNormalTriangleShape(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
     virtual hkBool castRay(const hkpShapeRayCastInput &arInput, hkpShapeRayCastOutput &arResults) const;
-    void GetNormal();
-    const hkVector4f &QNormal() const;
-    void SetNormal(const hkVector4f &arNormal);
+    void GetNormal() { CalcNormal(m_vertexA, m_vertexB, m_vertexC, Normal); }
+    const hkVector4f &QNormal() const { return Normal; }
+    void SetNormal(const hkVector4f &arNormal) { Normal = arNormal; }
     static void CalcNormal(const hkVector4f &aVertexA, const hkVector4f &aVertexB, const hkVector4f &aVertexC, hkVector4f &aNormal);
     virtual const hkClass *getClassType() const;
 protected:

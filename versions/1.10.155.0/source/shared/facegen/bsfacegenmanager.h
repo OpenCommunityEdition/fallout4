@@ -125,9 +125,9 @@ public:
     bool GetUseEyeEnvMapping() const;
     void SetUseProceduralEyeBlinking(bool abUse) { bUseProceduralEyeBlinking = abUse; }
     bool QUseProceduralEyeBlinking() const { return bUseProceduralEyeBlinking; }
-    bool QUseRaceMorphs() const;
-    bool QUseCustomizationMorphs() const;
-    bool QApplyWrinkles() const;
+    bool QUseRaceMorphs() const { return bUseRaceMorph.Bool(); }
+    bool QUseCustomizationMorphs() const { return bUseCustomizationMorphs.Bool(); }
+    bool QApplyWrinkles() const { return bApplyWrinkles.Bool(); }
     void SetNumActorsToMorph(unsigned int);
     unsigned int QNumActorsToMorph() const;
     bool QCustomFaceGenerationDisabled() const { return bCustomFaceGenerationDisabled; }

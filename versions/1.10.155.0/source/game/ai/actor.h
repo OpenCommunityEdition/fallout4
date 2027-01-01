@@ -1906,8 +1906,9 @@ public:
 
     template <class Visitor>
     void ForEachMagicCaster(Visitor &visitor) {
-        for (int i = 0; i < MagicSystem::CASTING_SOURCE_COUNT; ++i)
-            visitor(pMagicCastersA[i]);
+        bool bcontinue = true;
+        for (unsigned int i = 0; i < MagicSystem::CASTING_SOURCE_COUNT && bcontinue; ++i)
+            bcontinue = visitor(pMagicCastersA[i]);
     }
 
     template <class Visitor>
@@ -2338,6 +2339,8 @@ protected:
     void IntegrateFactionArrays(BSTSmallArray<TESFaction *, 128> & arOutArray) const;
     float GetSpeedBaseFromMoveMode(bool abForceFast, bool abForceSlow) const;
     float CalcEquippedWeight();
+    template <class T>
+    void AlterActorValue(const ActorValueInfo &arInfo, T &arFunctor, Actor *apSource);
     BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> * GetBoneScaleMap(bool abRecreate, NiAVObject * apAlternate3D);
     float GetActorValueUncached(const ActorValueInfo & arInfo) const;
     void SetCachedActorValueDirty(const ActorValueInfo & arInfo);

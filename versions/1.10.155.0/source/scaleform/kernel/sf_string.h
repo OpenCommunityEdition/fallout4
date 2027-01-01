@@ -12,6 +12,9 @@ class StringBuffer;
 class StringDataPtr;
 
 class String {
+    friend class StringLH;
+    friend class StringDH;
+
 public:
     enum FlagConstants {
         Flag_LengthIsSizeShift = 63,

@@ -26,14 +26,14 @@ public:
     static const hkClass &staticClass();
     hkpConvexTransformShape(hkFinishLoadedObjectFlag);
     hkpConvexTransformShape(const hkpConvexShape *, const hkQsTransformf &, hkpShapeContainer::ReferencePolicy);
-    hkpConvexTransformShape(const hkpConvexShape *, const hkTransformf &, hkpShapeContainer::ReferencePolicy);
+    hkpConvexTransformShape(const hkpConvexShape *, const hkTransformf &, hkpShapeContainer::ReferencePolicy = hkpShapeContainer::REFERENCE_POLICY_INCREMENT);
     hkpConvexTransformShape();
     void setTransform(const hkTransformf &);
     void setTransform(const hkQsTransformf &);
-    void getTransform(hkTransformf *transform) const;
-    const hkQsTransformf &getQsTransform() const;
+    void getTransform(hkTransformf *transform) const { m_transform.copyToTransformNoScale(*transform); }
+    const hkQsTransformf &getQsTransform() const { return m_transform; }
     const hkVector4f &getExtraScale() const;
-    const hkpConvexShape *getChildShape() const;
+    const hkpConvexShape *getChildShape() const { return static_cast<const hkpConvexShape *>(m_childShape.getChild()); }
     void transformVertex(const hkVector4f &, hkVector4f *) const;
     virtual void getSupportingVertex(const hkVector4f &, hkcdVertex &) const;
     virtual void convertVertexIdsToVertices(const unsigned short *, int, hkcdVertex *) const;

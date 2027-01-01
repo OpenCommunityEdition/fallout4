@@ -42,9 +42,9 @@ public:
     hkbSequenceStringData * getStringData() { return m_stringData; }
     void setStringData(hkbSequenceStringData *);
     hkbSymbolIdMap * getVariableIdMap() const { return m_variableIdMap; }
-    void setVariableIdMap(hkbSymbolIdMap *);
+    void setVariableIdMap(hkbSymbolIdMap *apHkbSymbolIdMap) { m_variableIdMap = apHkbSymbolIdMap; }
     hkbSymbolIdMap * getEventIdMap() const { return m_eventIdMap; }
-    void setEventIdMap(hkbSymbolIdMap *);
+    void setEventIdMap(hkbSymbolIdMap *apHkbSymbolIdMap) { m_eventIdMap = apHkbSymbolIdMap; }
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);

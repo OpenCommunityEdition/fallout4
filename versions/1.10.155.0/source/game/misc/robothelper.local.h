@@ -8,7 +8,6 @@
 class MenuOpenCloseEvent;
 class TESObjectCELL;
 struct BSPathEvent;
-struct BSSysMonFrameCaptured;
 struct PositionPlayerEvent;
 namespace BSPerfBudget { struct CatInfo; struct FrameCaptured; struct FrameInfo; struct ThreadInfo; }
 namespace TACEvents { struct TACEvent; }
@@ -28,27 +27,30 @@ private:
     float fRendererEndTime;
 };
 
-class FrameDataCapture : public BSTEventSink<BSSysMonFrameCaptured>, public BSTSingletonImplicit<FrameDataCapture> {
+class FrameDataCapture : public BSTEventSink<BSPerfBudget::FrameCaptured>, public BSTSingletonImplicit<FrameDataCapture> {
 public:
     FrameDataCapture();
     void StartFrameDataCapture();
     void EndFrameDataCapture();
-    virtual BSEventNotifyControl ProcessEvent(const BSSysMonFrameCaptured &, BSTEventSource<BSSysMonFrameCaptured> *);
+    float GetAverage();
+    const char *QMinPoly();
+    const char *QMaxPoly();
+    const char *QMinDraw();
+    const char *QMaxDraw();
 private:
-    unsigned __int64 StartTime;
-    unsigned int MaxTriCount;
-    unsigned int MaxDrawCalls;
-    unsigned int MaxVisibleLights;
-    unsigned int MaxShadowLights;
-    unsigned int MaxComputeLights;
-    unsigned int MaxFadeNodeUpdates;
-    unsigned int FramesCaptured;
-    unsigned int FramesCPU;
-    unsigned int FramesGPU;
-    float TotalTime;
-    float TotalTimeCPU;
-    float TotalTimeGPU;
-    NiPoint3 CameraPosition;
+    virtual BSEventNotifyControl ProcessEvent(const BSPerfBudget::FrameCaptured &, BSTEventSource<BSPerfBudget::FrameCaptured> *);
+    CategoryTimingFunctor CatTimesFunctor;
+    char pMaxDrawLocation[260];
+    char pMinDrawLocation[260];
+    char pMaxTriLocation[260];
+    char pMinTriLocation[260];
+    unsigned int uiFramesCaptured;
+    unsigned int uiMinTriCount;
+    unsigned int uiMaxTriCount;
+    unsigned int uiMinDrawCalls;
+    unsigned int uiMaxDrawCalls;
+    float fTotalTime;
+    bool bHasHitched;
 };
 
 struct TACToRobotMessenger : public BSTEventSink<TACEvents::TACEvent> {

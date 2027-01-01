@@ -25,7 +25,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppLongRayVirtualMachine);
     hkpMoppLongRayVirtualMachine();
-    ~hkpMoppLongRayVirtualMachine();
+    ~hkpMoppLongRayVirtualMachine() {}
     void queryLongRay(const hkpShapeContainer *, const hkpMoppCode *, const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &);
     hkBool queryLongRay(const hkpShapeContainer *, const hkpMoppCode *, const hkpShapeRayCastInput &, hkpShapeRayCastOutput &);
 protected:

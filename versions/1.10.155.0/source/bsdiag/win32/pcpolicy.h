@@ -39,7 +39,10 @@ struct TranslatedLinesSymbols {
 
 struct PCPolicy {
 protected:
-    int CaptureCallStackToBufferImpl(StackTrace::StackFrameDatum &, _CONTEXT *, int, unsigned int, _tagSTACKFRAME64 *, StackTrace::StackTraceInternal *);
+    int CaptureCallStackToBufferImpl(StackTrace::StackFrameDatum &arTrace, _CONTEXT *, int aiSkipCount, unsigned int, _tagSTACKFRAME64 *, StackTrace::StackTraceInternal *) {
+        arTrace.uiDepth = RtlCaptureStackBackTrace(aiSkipCount, eMAX_TRACE, reinterpret_cast<void **>(arTrace.Trace), nullptr);
+        return arTrace.uiDepth;
+    }
     StackTrace::StackFrameDatum GetStackFrame();
     ~PCPolicy() {}
 private:

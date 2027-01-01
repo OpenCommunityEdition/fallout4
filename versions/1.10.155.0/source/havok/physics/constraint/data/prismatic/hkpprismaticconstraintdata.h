@@ -31,7 +31,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 248; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_transforms;
@@ -62,7 +62,7 @@ public:
     hkBool isMotorEnabled() const;
     void setMotorTargetPosition(float);
     float getMotorTargetPosition();
-    static Runtime *getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *runtime) { return reinterpret_cast<Runtime *>(runtime); }
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;

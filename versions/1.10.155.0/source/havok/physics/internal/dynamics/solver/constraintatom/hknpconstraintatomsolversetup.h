@@ -65,7 +65,7 @@ struct ConstraintStates : public hkArray<hknpConstraintAtomSolverSetup::Constrai
     void init(const hknpWorld *world, const hknpConstraint *constraints, int numConstraints);
     void sortReactivated(hknpWorld *world, const hknpConstraint *constraints, const hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator> &activatedIslandIds);
     int getFirstReactivatedIndex() const { return m_numActive; }
-    int getLastReactivatedIndex() const;
+    int getLastReactivatedIndex() const { return m_numActive + m_numReactivated - 1; }
     int m_numActive;
     int m_numReactivated;
 };

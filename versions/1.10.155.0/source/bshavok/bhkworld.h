@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/physics/physics/collide/query/collector/hknpallhitscollector.h"
+#include "havok/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
 #include "bshavok/bhkallocator.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsspinlock.h"
@@ -7,6 +8,7 @@
 #include "bscore/bstset.h"
 #include "bshavok/bhkcharproxymanager.h"
 #include "bshavok/bhkcharrigidbodymanager.h"
+#include "bshavok/bhkcollisionfilter.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "havok/common/base/container/pointermultimap/hkmultimap.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -136,7 +138,7 @@ protected:
     void removeConstraintBodyMapEntry(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
     static bool ShouldDeferCmds;
     void *m_userData;
-    BSReadWriteLock WorldLock;
+    mutable BSReadWriteLock WorldLock;
     BSTSet<hknpBodyId, BSTScatterTableDefaultHashPolicy> ActivateBodyPostCollideSet;
     BSSpinLock ActivateBodyPostCollideLock;
     hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator> ConstrainedBodyFromBody;
@@ -181,7 +183,10 @@ struct ObjectRecData {
 }  // namespace bhkWorldNS
 
 struct WindUpdateData {
-    bool operator==(const WindUpdateData &other);
+    bool operator==(const WindUpdateData &other) {
+        return fWindDirectionX == other.fWindDirectionX && fWindDirectionY == other.fWindDirectionY && fWindMinSpeed == other.fWindMinSpeed &&
+               fWindMaxSpeed == other.fWindMaxSpeed && fWindFrequency == other.fWindFrequency;
+    }
     float fWindDirectionX;
     float fWindDirectionY;
     float fWindMinSpeed;
@@ -409,13 +414,16 @@ public:
     void SetStartDirectionLen(const hkVector4f &arStart, const hkVector4f &arDir, const hkSimdFloat32 &afLen);
     void SetStartEnd(const NiPoint3 &arStart, const NiPoint3 &arEnd);
     void SetStartEnd(const hkVector4f &arStart, const hkVector4f &arEnd);
-    void SetClosestCollector(hknpClosestHitCollector *apCollector);
+    void SetClosestCollector(hknpClosestHitCollector *apCollector) {
+        pnpCollector = apCollector;
+        eCollectorType = CLOSEST_HIT;
+    }
     void SetAllCollector(hknpAllHitsCollector *apCollector) {
         pnpCollector = apCollector;
         eCollectorType = ALL_HIT;
     }
-    void SetFilter(CFilter aiFilter);
-    CFilter GetFilter() const;
+    void SetFilter(CFilter aiFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aiFilter; }
+    CFilter GetFilter() const { return npCastQuery.m_filterData.m_collisionFilterInfo; }
     void SetCustomCollideLayers(unsigned __int64 aCustomCollideLayers) { CustomCollideLayers = aCustomCollideLayers; }
     bool UsesCustomCollideLayers() const { return CustomCollideLayers != 0; }
     unsigned __int64 QCustomCollideLayers() const { return CustomCollideLayers; }

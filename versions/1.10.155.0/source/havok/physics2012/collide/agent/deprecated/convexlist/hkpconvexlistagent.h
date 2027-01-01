@@ -41,7 +41,7 @@ public:
     virtual void createZombie(unsigned short);
 protected:
     hkpConvexListAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
-    virtual ~hkpConvexListAgent();
+    virtual ~hkpConvexListAgent() {}
     void switchToGskMode(hkpConstraintOwner &);
     void switchToStreamMode(hkpConstraintOwner &);
 public:

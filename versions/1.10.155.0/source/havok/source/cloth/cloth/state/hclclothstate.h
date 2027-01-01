@@ -37,7 +37,7 @@ public:
           m_usedSimCloths(flag) {}
 
     hclClothState(const char *);
-    virtual ~hclClothState();
+    virtual ~hclClothState() {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     hkArray<unsigned int, hkContainerHeapAllocator> m_operators;  // 0x18

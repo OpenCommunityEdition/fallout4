@@ -26,7 +26,7 @@ public:
     void insert(unsigned int);
     void remove(unsigned int);
     bool exists(unsigned int) const;
-    bool isEmpty() const;
+    bool isEmpty() const { return m_occupancyBitField == 0; }
     void clear();
     void getDistribution(hkArray<int, hkContainerHeapAllocator> &) const;
     static const hkInternalClassMember Members[];

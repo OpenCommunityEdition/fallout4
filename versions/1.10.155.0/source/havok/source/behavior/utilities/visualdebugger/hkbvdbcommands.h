@@ -322,7 +322,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbEventRaisedInfo);
     hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventName(flag) {}
-    hkbEventRaisedInfo();
+    hkbEventRaisedInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkStringPtr m_eventName;  // 0x18

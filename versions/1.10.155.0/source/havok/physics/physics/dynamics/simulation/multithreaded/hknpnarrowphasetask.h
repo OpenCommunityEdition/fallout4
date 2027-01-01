@@ -46,7 +46,7 @@ public:
     };
     struct ExistingPairsSubTask {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExistingPairsSubTask);
-        bool operator<(const ExistingPairsSubTask &) const;
+        bool operator<(const ExistingPairsSubTask &other) const { return m_relativeCost > other.m_relativeCost; }
         hkBlockStreamBase::Range m_crossGridJacobianRange;
         int m_relativeCost;
         hkHandle<unsigned char, 255, hknpLinkUniqueId> m_linkIndex;
@@ -73,7 +73,7 @@ public:
         hkBool m_isInitialized;
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpNarrowPhaseTask);
-    hknpNarrowPhaseTask(InputType);
+    hknpNarrowPhaseTask(InputType inputType) : m_inputType(inputType), m_runOnPpu(true) {}
     void init(hknpSimulationContext &, hknpSolverData *, hknpCollisionCacheManager &, bool);
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;

@@ -160,3 +160,7 @@ inline T *hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) co
     }
     return 0;
 }
+
+inline unsigned char hknpBodyManager::getCellIndex(hknpBodyId bodyId) const {
+    return m_bodyIdToCellIndexMap[bodyId.value()];
+}

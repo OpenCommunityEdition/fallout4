@@ -35,7 +35,7 @@ struct hkpConstraintRepairedEvent {
 
 class hkpConstraintListener {
 public:
-    virtual ~hkpConstraintListener();
+    virtual ~hkpConstraintListener() {}
     virtual void constraintAddedCallback(hkpConstraintInstance *constraint);
     virtual void constraintRemovedCallback(hkpConstraintInstance *constraint);
     virtual void constraintDeletedCallback(hkpConstraintInstance *constraint);

@@ -19,7 +19,7 @@ public:
     private:
         LineInfo &operator=(const LineInfo &);
     public:
-        LineInfo() { Height = 0; }
+        LineInfo() {}
 
         unsigned int Height;
         BSTArray<BSGUIWidget *> pWidgetsA;

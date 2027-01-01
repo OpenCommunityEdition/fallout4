@@ -38,7 +38,7 @@ struct hkpAgentNnSector {
 struct hkpAgentNnTrack {
     hkpAgentNnTrack(hkpAgentNnTrackType);
     int getSectorSize(int) const;
-    unsigned int getAgentSize() const;
+    unsigned int getAgentSize() const { return m_nnTrackType.val() * 5 << 4; }
     static unsigned int getAgentSize(hkpAgentNnTrackType);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAgentNnTrack);
     unsigned short m_bytesUsedInLastSector;

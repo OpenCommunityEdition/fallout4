@@ -29,7 +29,7 @@ public:
     hkpRigidBody(const hkpRigidBodyCinfo &);
     virtual ~hkpRigidBody();
     void getCinfo(hkpRigidBodyCinfo &) const;
-    float getMass() const;
+    float getMass() const { return m_motion.getMass(); }
     float getMassInv() const;
     void setMass(float);
     void setMassInv(float);
@@ -40,21 +40,21 @@ public:
     void getInertiaInvLocal(hkMatrix3f &) const;
     void getInertiaInvWorld(hkMatrix3f &) const;
     void setCenterOfMassLocal(const hkVector4f &);
-    const hkVector4f &getCenterOfMassLocal() const;
-    const hkVector4f &getCenterOfMassInWorld() const;
-    const hkVector4f &getPosition() const;
+    const hkVector4f &getCenterOfMassLocal() const { return m_motion.m_motionState.getSweptTransform().m_centerOfMassLocal; }
+    const hkVector4f &getCenterOfMassInWorld() const { return m_motion.m_motionState.getSweptTransform().m_centerOfMass1; }
+    const hkVector4f &getPosition() const { return m_motion.m_motionState.getTransform().getTranslation(); }
     void setPosition(const hkVector4f &);
-    const hkQuaternionf &getRotation() const;
+    const hkQuaternionf &getRotation() const { return m_motion.m_motionState.getSweptTransform().m_rotation1; }
     void setRotation(const hkQuaternionf &);
     void setPositionAndRotation(const hkVector4f &, const hkQuaternionf &);
-    const hkTransformf &getTransform() const;
+    const hkTransformf &getTransform() const { return m_motion.m_motionState.getTransform(); }
     void setTransform(const hkTransformf &);
     void setPositionAndRotationAsCriticalOperation(const hkVector4f &, const hkQuaternionf &);
     void approxTransformAt(float, hkTransformf &) const;
     void approxCurrentTransform(hkTransformf &) const;
-    const hkVector4f &getLinearVelocity() const;
+    const hkVector4f &getLinearVelocity() const { return m_motion.m_linearVelocity; }
     void setLinearVelocity(const hkVector4f &);
-    const hkVector4f &getAngularVelocity() const;
+    const hkVector4f &getAngularVelocity() const { return m_motion.m_angularVelocity; }
     void setAngularVelocity(const hkVector4f &);
     void getPointVelocity(const hkVector4f &, hkVector4f &) const;
     void setLinearVelocityAsCriticalOperation(const hkVector4f &);
@@ -82,7 +82,7 @@ public:
     void setMaxAngularVelocity(float);
     void enableDeactivation(bool);
     bool isDeactivationEnabled() const;
-    unsigned int getCollisionFilterInfo() const;
+    unsigned int getCollisionFilterInfo() const { return m_collidable.m_broadPhaseHandle.m_collisionFilterInfo; }
     void setCollisionFilterInfo(unsigned int);
     hkpCollidableQualityType getQualityType() const;
     void setQualityType(hkpCollidableQualityType);

@@ -23,7 +23,7 @@ public:
     virtual void worldAddedCallback(hkbWorld *) {}
     virtual void worldRemovedCallback(hkbWorld *) {}
     virtual void characterAddedToContextCallback(hkbCharacter *) {}
-    virtual void characterRemovedFromContextCallback(hkbCharacter *);
+    virtual void characterRemovedFromContextCallback(hkbCharacter *) {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorContextWorldListener);
 };
 

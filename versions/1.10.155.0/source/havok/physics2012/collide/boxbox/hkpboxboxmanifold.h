@@ -11,12 +11,12 @@ public:
     hkpBoxBoxManifold();
     int addPoint(const hkpCdBody &, const hkpCdBody &, hkpFeatureContactPoint &);
     void removePoint(int);
-    int getNumPoints() const;
+    int getNumPoints() const { return m_numPoints; }
     hkpFeatureContactPoint &operator[](int);
     bool findInManifold(const hkpFeatureContactPoint &) const;
-    bool isComplete() const;
+    bool isComplete() const { return m_isComplete; }
     void setComplete(bool);
-    bool hasNoPointsLeft() const;
+    bool hasNoPointsLeft() const { return m_numPoints >= 8; }
     unsigned int isNormalInitialized() const;
     void setNormalInitialized();
     void clearNormalInitialized();

@@ -77,9 +77,9 @@ public:
     bool CreateASInstanceNoCtor();
     unsigned int CallCtor(bool);
     Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3Obj() const {
-        if (pAS3RawPtr)
-            return pAS3RawPtr;
-        Instances::fl_display::DisplayObject *pobj = pAS3CollectiblePtr.GetPtr();
+        Instances::fl_display::DisplayObject *pobj = pAS3RawPtr;
+        if (!pobj)
+            pobj = pAS3CollectiblePtr.GetPtr();
         // Bit 0 marks a pointer that the collector has freed.
         if (UPInt(pobj) & 1)
             pobj = reinterpret_cast<Instances::fl_display::DisplayObject *>(UPInt(pobj) - 1);
@@ -154,7 +154,9 @@ private:
 };
 
 inline AvmDisplayObj *ToAvmDisplayObj(DisplayObject *obj) {
-    return obj ? static_cast<AvmDisplayObj *>(obj->GetAvmObjImpl()) : 0;
+    if (!obj)
+        return 0;
+    return static_cast<AvmDisplayObj *>(obj->GetAvmObjImpl());
 }
 
 }  // namespace AS3

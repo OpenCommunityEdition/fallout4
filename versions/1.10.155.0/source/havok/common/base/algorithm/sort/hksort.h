@@ -12,6 +12,13 @@ inline void swap(T &x, T &y) {
     y = t;
 }
 
+template <class T>
+inline void swapAlignedReal(T &x, T &y) {
+    T t = x;
+    x = y;
+    y = t;
+}
+
 // Turns the order of the bytes around.
 inline void swapBytes(void *data, int numBytes) {
     char *begin = static_cast<char *>(data);

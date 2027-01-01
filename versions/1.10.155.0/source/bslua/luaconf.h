@@ -313,6 +313,8 @@
 #endif				/* } */
 
 
+#define LUA_COMPAT_MODULE	/* the game has luaL_openlib, but not the rest of LUA_COMPAT_5_1 */
+
 #if defined(LUA_COMPAT_5_1)	/* { */
 
 /*

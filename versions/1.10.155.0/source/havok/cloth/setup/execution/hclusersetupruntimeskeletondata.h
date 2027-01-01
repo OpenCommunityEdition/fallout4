@@ -4,6 +4,6 @@ class hclTransformSetSetupObject;
 
 class hclUserSetupRuntimeSkeletonData {
 public:
-    virtual ~hclUserSetupRuntimeSkeletonData();
+    virtual ~hclUserSetupRuntimeSkeletonData() {}
     virtual hclTransformSetSetupObject *getTransformSetForObject(const char *) const = 0;
 };

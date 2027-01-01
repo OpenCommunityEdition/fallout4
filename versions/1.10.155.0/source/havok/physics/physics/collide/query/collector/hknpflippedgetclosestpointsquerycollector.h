@@ -16,3 +16,5 @@ public:
 protected:
     hknpCollisionQueryCollector *m_childCollector;
 };
+
+#include "havok/physics/physics/collide/query/collector/hknpflippedgetclosestpointsquerycollector.inl"

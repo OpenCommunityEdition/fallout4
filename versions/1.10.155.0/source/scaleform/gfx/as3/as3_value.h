@@ -85,6 +85,7 @@ enum StrongRefType {
 };
 
 bool StrictEqual(const Value &l, const Value &r);
+ASString AsString(const Value &v, StringManager &sm);
 
 class Value {
     friend class VSBase;

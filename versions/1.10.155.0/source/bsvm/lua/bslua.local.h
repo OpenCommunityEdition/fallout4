@@ -5,6 +5,7 @@
 #include "bsvm/bsvm.h"
 
 class BSFixedString;
+struct lua_State;
 struct luaL_Reg;
 namespace BSVM { namespace Lua { class LuaMemory; class LuaThread; struct LuaLibrary; struct TerminalBuffer; }}
 
@@ -51,7 +52,7 @@ protected:
     virtual bool HasTerminal();
     void RegisterDefaultFuncs();
 public:
-    static luaL_Reg FunctionDefA[0];
+    static luaL_Reg FunctionDefA[];
     static BSVM::Lua::LuaLibrary *pLibraries;
     char PathA[260];
     lua_State *pLState;

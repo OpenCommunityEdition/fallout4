@@ -39,6 +39,10 @@ public:
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
     const hkVector4f *getVertices() const;
     const hkVector4f &getVertex(int) const;
+    template <int I>
+    const hkVector4f &getVertex() const {
+        return (&m_vertexA)[I];
+    }
     void setVertex(int, const hkVector4f &);
     virtual void getFirstVertex(hkVector4f &) const;
     static void closestPointLineSeg(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);

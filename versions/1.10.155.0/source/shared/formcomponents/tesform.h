@@ -97,8 +97,11 @@ public:
     class AutoWarningScope {
         AutoWarningScope(const TESForm::AutoWarningScope &apScopeForm);
     public:
-        AutoWarningScope(const TESForm *apScopeForm);
-        ~AutoWarningScope();
+        AutoWarningScope(const TESForm *apScopeForm) {
+            pLastScope = TESForm::QWarningScopeForm();
+            TESForm::SetWarningScopeForm(apScopeForm);
+        }
+        ~AutoWarningScope() { TESForm::SetWarningScopeForm(pLastScope); }
     private:
         TESForm::AutoWarningScope &operator=(const TESForm::AutoWarningScope &);
         const TESForm *pLastScope;
@@ -288,6 +291,15 @@ public:
     static ENUM_FORM_ID GetFormTypeByNumericID(unsigned int aiSearchID);
     static TESForm *GetFormByNumericID(unsigned int aiSearchID);
     static TESForm *GetFormByEditorID(const char *arSearchID);
+#ifdef BETAVERSION
+    template <class Functor>
+    static void ForEachNamedForm(const Functor &aFunc) {
+        if (pAllFormsByEditorID) {
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(AllFormsMapLock);
+            pAllFormsByEditorID->ForEach([&aFunc](const BSFixedString &arName, const TESForm *apForm) -> BSContainer::ForEachResult { return aFunc(arName, apForm); });
+        }
+    }
+#endif
     static TESForm *GetFormByEditorID(const BSFixedStringCS &arSearchID);
     static TESForm *GetFormByEditorID(const BSFixedString &arSearchID);
     static void ReserveUnloadedFormID(unsigned int aID);

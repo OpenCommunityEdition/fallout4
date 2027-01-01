@@ -20,8 +20,8 @@ public:
     hknpCompressedHeightFieldShape(const hknpHeightFieldShapeCinfo &, const hkArray<float, hkContainerHeapAllocator> &, hkArray<unsigned short, hkContainerHeapAllocator> *);
     hknpCompressedHeightFieldShape(const hknpHeightFieldShapeCinfo &, const hkArray<unsigned short, hkContainerHeapAllocator> &, float, float, hkArray<unsigned short, hkContainerHeapAllocator> *);
     hknpCompressedHeightFieldShape(const hknpHeightFieldShapeCinfo &, const hknpHeightFieldShape *);
-    float decompress(unsigned short) const;
-    unsigned short compress(float) const;
+    float decompress(unsigned short comp) const;
+    unsigned short compress(float uncomp) const;
     virtual void getQuadInfoAt(int, int, hkVector4f *, unsigned short *, unsigned int *) const;
     virtual hknpShapeType::Enum getType() const { return hknpShapeType::COMPRESSED_HEIGHT_FIELD; }
     virtual int calcSize() const;
@@ -32,3 +32,5 @@ public:
     float m_offset;
     float m_scale;
 };
+
+#include "havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpcompressedheightfieldshape.inl"

@@ -49,7 +49,7 @@ public:
     }
     virtual ~bhkLiquidAction();
     void SetTargetObject(NiAVObject *apObject);
-    NiAVObject *GetTargetObject();
+    NiAVObject *GetTargetObject() { return pTargetObject; }
     virtual void Update(float afDelta);
     hkLiquidAction *Gethk() const { return static_cast<hkLiquidAction *>(phkObject); }
     hkLiquidAction *operator*() const { return Gethk(); }

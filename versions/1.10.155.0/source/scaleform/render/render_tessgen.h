@@ -14,7 +14,17 @@ namespace Render {
 
 struct MeshGenerator {
     MeshGenerator(Scaleform::MemoryHeap *);
-    void Clear();
+    void Clear() {
+        mTess.Clear();
+        mStroker.Clear();
+        mStrokeSorter.Clear();
+        mHairliner.Clear();
+        mStrokerAA.Clear();
+        Heap1.ClearAndRelease();
+        Heap2.ClearAndRelease();
+        Heap3.ClearAndRelease();
+        Heap4.ClearAndRelease();
+    }
     Scaleform::Render::LinearHeap Heap1;  // 0x0
     Scaleform::Render::LinearHeap Heap2;  // 0x28
     Scaleform::Render::LinearHeap Heap3;  // 0x50

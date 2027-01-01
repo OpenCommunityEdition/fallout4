@@ -56,7 +56,7 @@ public:
     hkpWorldCinfo();
     void setupSolverInfo(SolverType);
     void setBroadPhaseWorldSize(float);
-    virtual ~hkpWorldCinfo();
+    virtual ~hkpWorldCinfo() {}
     static const hkInternalClassMember Members[];
     hkVector4f m_gravity;
     int m_broadPhaseQuerySize;

@@ -68,7 +68,7 @@ private:
 #ifdef BETAVERSION
 public:
     bool InitializeContour(const BSFixedString &arEventToReachNodeC, const BSFixedString &arStateVariableToSetC, const int aiStateToSetC, const BSSpeedSampleStateData &arSpeedSampleDataC, const BSScrapArray<BSTTuple<float, float> > &arOptimalDirectionAndSpeedAC, const bool aDataZeroCenteredC);
-    const BSSpeedSampleStateData &QSpeedData() const;
+    const BSSpeedSampleStateData &QSpeedData() const { return StoredSpeedData; }
 #endif
 };
 

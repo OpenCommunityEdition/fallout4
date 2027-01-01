@@ -17,7 +17,7 @@ struct hkActionCinfo : public hkSerializableCinfo {
 
 class bhkAction : public bhkRefObject {
 public:
-    virtual void Update(float);
+    virtual void Update(float) {}
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkAction() { ++iCount; }

@@ -105,7 +105,7 @@ public:
     };
     struct BuildSurfaceGeometryConfig {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BuildSurfaceGeometryConfig);
-        BuildSurfaceGeometryConfig(ConvexRadiusDisplayMode);
+        BuildSurfaceGeometryConfig(ConvexRadiusDisplayMode radiusMode) : m_radiusMode(radiusMode), m_storeShapeKeyInTriangleMaterial(false), m_shapeKeyMask(0), m_levelOfDetail(0) {}
         BuildSurfaceGeometryConfig();
         ConvexRadiusDisplayMode m_radiusMode;
         hkBool m_storeShapeKeyInTriangleMaterial;

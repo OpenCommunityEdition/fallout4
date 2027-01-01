@@ -4,20 +4,19 @@
 #include "havok/common/base/debugutil/multithreadcheck/hkmultithreadcheck.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/properties/hksimpleproperty.h"
 #include "havok/physics2012/collide/agent3/machine/nn/hkplinkedcollidable.h"
 
 class hkBool;
 class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkMotionState;
-class hkSimpleProperty;
 class hkpCollidable;
 class hkpShape;
 class hkpShapeModifier;
 class hkpWorld;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
-struct hkSimplePropertyValue;
 
 namespace hkWorldOperation {
 

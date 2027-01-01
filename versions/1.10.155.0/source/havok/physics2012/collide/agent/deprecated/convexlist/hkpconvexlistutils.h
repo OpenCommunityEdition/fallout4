@@ -35,7 +35,7 @@ public:
     virtual hkResult reserveContactPointsImpl(int);
     virtual void removeContactPointImpl(unsigned short, hkpConstraintOwner &);
     virtual void processContactImpl(const hkpCollidable &, const hkpCollidable &, const hkpProcessCollisionInput &, hkpProcessCollisionData &);
-    virtual void cleanup();
+    virtual void cleanup() { m_contactMgr->cleanup(); }
     virtual hkpContactMgr::ToiAccept addToiImpl(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, hkpProcessCollisionOutput &, float, hkContactPoint &, const hkpGskCache *, float &, hkpContactPointProperties &);
     virtual void removeToiImpl(hkpConstraintOwner &, hkpContactPointProperties &);
     hkpContactMgr *m_contactMgr;

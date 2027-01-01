@@ -29,7 +29,7 @@ struct __declspec(align(16)) hkpBridgeAtoms {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBridgeAtoms);
     hkpBridgeAtoms(hkFinishLoadedObjectFlag flag) : m_bridgeAtom(flag) {}
     hkpBridgeAtoms();
-    const hkpConstraintAtom *getAtoms() const;
+    const hkpConstraintAtom *getAtoms() const { return &m_bridgeAtom; }
     int getSizeOfAllAtoms() const { return 32; }
     static const hkInternalClassMember Members[];
     hkpBridgeConstraintAtom m_bridgeAtom;

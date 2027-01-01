@@ -40,7 +40,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 384; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_transforms;
@@ -90,7 +90,7 @@ public:
     void setTarget(const hkMatrix3f &);
     void setTargetRelativeOrientationOfBodies(const hkRotationf &);
     void getTarget(hkMatrix3f &);
-    static Runtime *getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *runtime) { return reinterpret_cast<Runtime *>(runtime); }
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
@@ -105,3 +105,5 @@ public:
     static const hkInternalClassMember Members[];
     Atoms m_atoms;
 };
+
+#include "havok/physics/constraint/data/ragdoll/hkpragdollconstraintdata.inl"

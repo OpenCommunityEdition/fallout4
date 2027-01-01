@@ -24,7 +24,7 @@ public:
         SectionVertexChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
         SectionVertexChannel(const SectionVertexChannel &);
         SectionVertexChannel();
-        virtual ~SectionVertexChannel();
+        virtual ~SectionVertexChannel() {}
         SectionVertexChannel &operator=(const SectionVertexChannel &);
         static const hkInternalClassMember Members[];
     };
@@ -35,7 +35,7 @@ public:
         SectionVertexSelectionChannel(hkFinishLoadedObjectFlag flag) : SectionVertexChannel(flag), m_vertexIndices(flag) {}
         SectionVertexSelectionChannel(const SectionVertexSelectionChannel &);
         SectionVertexSelectionChannel();
-        virtual ~SectionVertexSelectionChannel();
+        virtual ~SectionVertexSelectionChannel() {}
         SectionVertexSelectionChannel &operator=(const SectionVertexSelectionChannel &);
         static const hkInternalClassMember Members[];
         hkArray<unsigned int, hkContainerHeapAllocator> m_vertexIndices;
@@ -47,7 +47,7 @@ public:
         SectionVertexFloatChannel(hkFinishLoadedObjectFlag flag) : SectionVertexChannel(flag), m_vertexFloats(flag) {}
         SectionVertexFloatChannel(const SectionVertexFloatChannel &);
         SectionVertexFloatChannel();
-        virtual ~SectionVertexFloatChannel();
+        virtual ~SectionVertexFloatChannel() {}
         SectionVertexFloatChannel &operator=(const SectionVertexFloatChannel &);
         static const hkInternalClassMember Members[];
         hkArray<float, hkContainerHeapAllocator> m_vertexFloats;
@@ -58,7 +58,7 @@ public:
         SectionEdgeSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_edgeIndices(flag) {}
         SectionEdgeSelectionChannel(const SectionEdgeSelectionChannel &);
         SectionEdgeSelectionChannel();
-        virtual ~SectionEdgeSelectionChannel();
+        virtual ~SectionEdgeSelectionChannel() {}
         SectionEdgeSelectionChannel &operator=(const SectionEdgeSelectionChannel &);
         static const hkInternalClassMember Members[];
         hkArray<unsigned int, hkContainerHeapAllocator> m_edgeIndices;
@@ -69,7 +69,7 @@ public:
         SectionTriangleSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_triangleIndices(flag) {}
         SectionTriangleSelectionChannel(const SectionTriangleSelectionChannel &);
         SectionTriangleSelectionChannel();
-        virtual ~SectionTriangleSelectionChannel();
+        virtual ~SectionTriangleSelectionChannel() {}
         SectionTriangleSelectionChannel &operator=(const SectionTriangleSelectionChannel &);
         static const hkInternalClassMember Members[];
         hkArray<unsigned int, hkContainerHeapAllocator> m_triangleIndices;

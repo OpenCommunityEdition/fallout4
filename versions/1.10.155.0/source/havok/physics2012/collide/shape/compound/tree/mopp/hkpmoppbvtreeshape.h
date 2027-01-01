@@ -5,6 +5,7 @@
 #include "havok/physics2012/collide/shape/compound/tree/hkpbvtreeshape.h"
 #include "havok/physics2012/collide/shape/hkpshape.h"
 #include "havok/physics2012/collide/shape/hkpshapecontainer.h"
+#include "havok/physics2012/internal/collide/mopp/code/hkpmoppcode.h"
 
 class hkAabb;
 class hkBool;
@@ -13,7 +14,6 @@ class hkFinishLoadedObjectFlag;
 class hkTransformf;
 class hkVector4fComparison;
 class hkpCdBody;
-class hkpMoppCode;
 class hkpRayHitCollector;
 class hkpShapeCollection;
 class hkpShapeContainer;
@@ -33,7 +33,7 @@ public:
     hkMoppBvTreeShapeBase(hkFinishLoadedObjectFlag);
     hkMoppBvTreeShapeBase(hkcdShapeType::ShapeTypeEnum, const hkpMoppCode *);
     hkMoppBvTreeShapeBase();
-    virtual ~hkMoppBvTreeShapeBase();
+    virtual ~hkMoppBvTreeShapeBase() { m_code->removeReference(); }
     virtual void queryAabb(const hkAabb &, hkArray<unsigned int, hkContainerHeapAllocator> &) const;
     virtual unsigned int queryAabbImpl(const hkAabb &, unsigned int *, int) const;
     static const hkInternalClassMember Members[];

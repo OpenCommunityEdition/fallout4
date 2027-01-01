@@ -94,7 +94,7 @@ public:
         PTB_COMPLETE_WHEN_ALL_CHILDREN_COMPLETE,
     };
     typedef BSTArrayConstIterator<IProcedureTreeItem *> TreeItemIter;
-    virtual void AddChild(IProcedureTreeItem * apChild);
+    virtual void AddChild(IProcedureTreeItem * apChild) { ChildrenA.Add(apChild); }
     BGSProcedureTreeBranch() : uiFlags(0) {}
     virtual ~BGSProcedureTreeBranch();
     virtual void Copy(const IProcedureTreeItem * apCopy, TESForm * apOwner);

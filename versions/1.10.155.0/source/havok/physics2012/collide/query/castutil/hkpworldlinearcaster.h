@@ -17,7 +17,7 @@ class hkpWorldLinearCaster : public hkpBroadPhaseCastCollector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpWorldLinearCaster);
     hkpWorldLinearCaster();
-    virtual ~hkpWorldLinearCaster();
+    virtual ~hkpWorldLinearCaster() {}
     void linearCast(const hkpBroadPhase &, const hkpCollidable *, const hkpLinearCastInput &, const hkpCollidableCollidableFilter *, const hkpCollisionInput &, hkpCollisionAgentConfig *, char *, hkpCdPointCollector &, hkpCdPointCollector *);
 protected:
     virtual float addBroadPhaseHandle(const hkpBroadPhaseHandle *, int);

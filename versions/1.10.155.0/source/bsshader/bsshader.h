@@ -54,10 +54,10 @@ public:
 #ifdef BETAVERSION
 protected:
     virtual void CreateVertexShader(unsigned int) = 0;
-    virtual void CreateHullShader(unsigned int);
-    virtual void CreateDomainShader(unsigned int);
+    virtual void CreateHullShader(unsigned int) {}
+    virtual void CreateDomainShader(unsigned int) {}
     virtual void CreatePixelShader(unsigned int) = 0;
-    virtual void CreateComputeShader(unsigned int);
+    virtual void CreateComputeShader(unsigned int) {}
 public:
 #endif
     virtual void ReloadShaders(bool apStream);
@@ -66,7 +66,7 @@ private:
 public:
     int GetShaderType() const { return iShaderType; }
     int QShaderType() const { return iShaderType; }
-    const char * QFXPFilename() const;
+    const char * QFXPFilename() const { return pFXPFilename; }
 private:
     BSShader();
 public:

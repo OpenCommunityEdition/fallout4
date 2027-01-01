@@ -13,7 +13,11 @@ class hkpConstraintInstance;
 template <class T> class NiTPrimitiveArray;
 
 struct hkFixedConstraintCinfo : public hkGenericConstraintCinfo {
-    hkFixedConstraintCinfo(bool abConstrainAngularDOF);
+    hkFixedConstraintCinfo(bool abConstrainAngularDOF) :
+        RefPivotIndex(0),
+        RefAngularBasisIndex(0),
+        bConstrainAngularDOF(abConstrainAngularDOF) {
+    }
     virtual void CloneData(hkpConstraintData *apData, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);

@@ -24,7 +24,7 @@ public:
     hkpTransformShape(hkFinishLoadedObjectFlag);
     hkpTransformShape(const hkpShape *, const hkTransformf &);
     hkpTransformShape();
-    const hkpShape *getChildShape() const;
+    const hkpShape *getChildShape() const { return m_childShape.getChild(); }
     const hkTransformf &getTransform() const { return m_transform; }
     const hkQuaternionf &getRotation() const { return m_rotation; }
     void setTransform(const hkTransformf &);

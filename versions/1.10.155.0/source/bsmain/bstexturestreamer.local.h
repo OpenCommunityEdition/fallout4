@@ -263,7 +263,7 @@ struct TextureRequestAccess {
     static void SetRootPtr(BSTextureStreamer::TextureRequest *apReq, BSTextureStreamer::TextureRequest **appRoot);
     static unsigned __int64 QMaxKeyValue();
     static unsigned __int64 QKey(const BSTextureStreamer::TextureRequest *apReq);
-    static const unsigned __int64 uiBlackBitMaskC;
+    static const unsigned __int64 uiBlackBitMaskC = 1;
 };
 
 struct TextureEscalateRequest {

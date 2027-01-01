@@ -34,7 +34,7 @@ public:
     typedef hkArray<hkpMoppPrimitiveInfo, hkContainerHeapAllocator> *hkpPrimitiveOutputArray;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppObbVirtualMachine);
     hkpMoppObbVirtualMachine();
-    ~hkpMoppObbVirtualMachine();
+    ~hkpMoppObbVirtualMachine() {}
     void queryObb(const hkpMoppCode *, const hkTransformf &, const hkVector4f &, const float, hkArray<hkpMoppPrimitiveInfo, hkContainerHeapAllocator> *);
     void queryAabb(const hkpMoppCode *, const hkAabb &, hkArray<hkpMoppPrimitiveInfo, hkContainerHeapAllocator> *);
 protected:

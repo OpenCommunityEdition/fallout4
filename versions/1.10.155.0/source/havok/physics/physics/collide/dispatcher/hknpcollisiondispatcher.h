@@ -18,7 +18,7 @@ public:
     hknpCollisionDispatcher();
     hknpCollisionFlags getKeyframeCacheCreationMask() const;
     void setKeyframeCacheCreationMask(hknpCollisionFlags);
-    void registerCacheCreator(hknpCollisionDispatchType::Enum, hknpCollisionDispatchType::Enum, void (*)(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *));
+    void registerCacheCreator(hknpCollisionDispatchType::Enum typeA, hknpCollisionDispatchType::Enum typeB, void (*func)(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *));
     void createCollisionCache(hknpCollisionDispatchType::Enum aeEnum, hknpCollisionDispatchType::Enum aeEnum2, const hknpWorld &arHknpWorld, const hknpBody &arHknpBody, const hknpBody &arHknpBody2, hknpCollisionCacheWriter *apHknpCollisionCacheWriter) const {
         m_dispatchTable[aeEnum][aeEnum2](arHknpWorld, arHknpBody, arHknpBody2, apHknpCollisionCacheWriter);
     }
@@ -27,3 +27,5 @@ protected:
     hknpCollisionFlags m_keyframeCacheCreationMask;
     void (*m_dispatchTable[5][5])(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *);
 };
+
+#include "havok/physics/physics/collide/dispatcher/hknpcollisiondispatcher.inl"

@@ -47,7 +47,7 @@ public:
     virtual void worldAddedCallback(hclWorld *);
     virtual void worldRemovedCallback(hclWorld *);
     virtual void clothAddedCallback(hclClothInstance *) {}
-    virtual void clothRemovedCallback(hclClothInstance *);
+    virtual void clothRemovedCallback(hclClothInstance *) {}
     virtual void preSimulationCallback(hclWorld *, float) {}
     virtual void postSimulationCallback(hclWorld *, float) {}
     static void debugDisplaySimCloth(const hclSimClothInstance *, const hclSimClothViewerBase::SimClothViewerOptions &);
@@ -61,11 +61,11 @@ public:
     hclSimParticlePositionViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimParticlePositionViewer() {}
     virtual int getProcessTag() { return m_tag; }
-    virtual int getCurrentTag();
-    virtual void init();
+    virtual int getCurrentTag() { return m_tag; }
+    virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
-    static const char * getName();
+    static const char * getName() { return "Cloth Sim - Positions"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static int m_tag;
 };
@@ -74,13 +74,13 @@ class hclSimNormalsViewer : public hclSimClothViewerBase, public hkProcess {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimNormalsViewer);
     hclSimNormalsViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    virtual ~hclSimNormalsViewer();
+    virtual ~hclSimNormalsViewer() {}
     virtual int getProcessTag() { return m_tag; }
     virtual int getCurrentTag() { return m_tag; }
     virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
-    static const char * getName();
+    static const char * getName() { return "Cloth Sim - Normals"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static int m_tag;
 };
@@ -89,13 +89,13 @@ class hclSimStandardLinksViewer : public hclSimClothViewerBase, public hkProcess
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimStandardLinksViewer);
     hclSimStandardLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    virtual ~hclSimStandardLinksViewer();
-    virtual int getProcessTag();
+    virtual ~hclSimStandardLinksViewer() {}
+    virtual int getProcessTag() { return m_tag; }
     virtual int getCurrentTag() { return m_tag; }
-    virtual void init();
+    virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
-    static const char * getName();
+    static const char * getName() { return "Cloth Sim - Standard/Compressible Links"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static int m_tag;
 };
@@ -105,8 +105,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimStretchLinksViewer);
     hclSimStretchLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimStretchLinksViewer() {}
-    virtual int getProcessTag();
-    virtual int getCurrentTag();
+    virtual int getProcessTag() { return m_tag; }
+    virtual int getCurrentTag() { return m_tag; }
     virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
@@ -120,8 +120,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimBendLinksViewer);
     hclSimBendLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimBendLinksViewer() {}
-    virtual int getProcessTag();
-    virtual int getCurrentTag();
+    virtual int getProcessTag() { return m_tag; }
+    virtual int getCurrentTag() { return m_tag; }
     virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
@@ -135,12 +135,12 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimBendStiffnessViewer);
     hclSimBendStiffnessViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimBendStiffnessViewer() {}
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return m_tag; }
     virtual int getCurrentTag() { return m_tag; }
-    virtual void init();
+    virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();
-    static const char * getName();
+    static const char * getName() { return "Cloth Sim - Bend Stiffness"; }
     static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static int m_tag;
 };
@@ -149,9 +149,9 @@ class hclSimVolumeTransformsViewer : public hclSimClothViewerBase, public hkProc
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimVolumeTransformsViewer);
     hclSimVolumeTransformsViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    virtual ~hclSimVolumeTransformsViewer();
+    virtual ~hclSimVolumeTransformsViewer() {}
     virtual int getProcessTag() { return m_tag; }
-    virtual int getCurrentTag();
+    virtual int getCurrentTag() { return m_tag; }
     virtual void init() { hclSimClothViewerBase::baseInit(); }
     virtual void postSimulationCallback(hclWorld *, float);
     static void registerViewer();

@@ -98,7 +98,7 @@ public:
     void rebuildActiveBodyArray();
     const hkArray<hkAabb16, hkContainerHeapAllocator> &getPreviousAabbs() const { return m_previousAabbs; }
     hkArray<hkAabb16, hkContainerHeapAllocator> &accessPreviousAabbs() { return m_previousAabbs; }
-    unsigned char getCellIndex(hknpBodyId) const;
+    unsigned char getCellIndex(hknpBodyId bodyId) const;
     void rebuildBodyIdToCellIndexMap();
     void updatePreviousAabbsOfActiveBodies();
     void resetPreviousAabbsAndFlagsOfStaticBodies();

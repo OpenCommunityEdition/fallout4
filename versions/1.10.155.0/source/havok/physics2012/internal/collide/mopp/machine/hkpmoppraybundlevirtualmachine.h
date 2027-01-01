@@ -30,7 +30,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppRayBundleVirtualMachine);
     hkpMoppRayBundleVirtualMachine();
-    ~hkpMoppRayBundleVirtualMachine();
+    ~hkpMoppRayBundleVirtualMachine() {}
     hkVector4fComparison queryRayBundle(const hkpShapeContainer *, const hkpMoppCode *, const hkpShapeRayBundleCastInput &, hkpShapeRayBundleCastOutput &, const hkVector4fComparison &);
 protected:
     void queryRayOnTree(const QueryInt *, const unsigned char *, QueryBundle *const, int);

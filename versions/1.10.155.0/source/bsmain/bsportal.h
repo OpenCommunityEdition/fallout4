@@ -71,7 +71,7 @@ protected:
 #endif
 #ifdef BETAVERSION
 public:
-    void SetUserData(unsigned __int64 auiData);
-    unsigned __int64 QUserData() const;
+    void SetUserData(unsigned __int64 auiData) { uiUserData = auiData; }
+    unsigned __int64 QUserData() const { return uiUserData; }
 #endif
 };

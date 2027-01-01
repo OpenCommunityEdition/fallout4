@@ -102,7 +102,7 @@ public:
             BSStaticStringT<384> logstring;
             auto valstring = ConstructDebugStringMaker(rResult);
             logstring.SPrintF("%s = %s", pVarName, valstring.QString());
-            pLogger->Add(logstring);
+            pLogger->Add(std::move(logstring));
         }
         return rResult;
     }

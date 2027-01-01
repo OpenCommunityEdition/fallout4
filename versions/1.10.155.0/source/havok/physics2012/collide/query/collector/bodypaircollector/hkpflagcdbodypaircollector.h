@@ -9,7 +9,7 @@ class hkpFlagCdBodyPairCollector : public hkpCdBodyPairCollector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpFlagCdBodyPairCollector);
     hkpFlagCdBodyPairCollector();
-    virtual ~hkpFlagCdBodyPairCollector();
+    virtual ~hkpFlagCdBodyPairCollector() {}
     hkBool hasHit() const { return m_earlyOut; }
 protected:
     virtual void addCdBodyPair(const hkpCdBody &, const hkpCdBody &);

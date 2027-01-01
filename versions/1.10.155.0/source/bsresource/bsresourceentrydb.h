@@ -109,7 +109,7 @@ private:
     EntryBucketQueue<PostFlushNotify, 8> PostFlushNotifyQueue;
 #ifdef BETAVERSION
 public:
-    static bool QDisplayStallHazardWarning();
+    static bool QDisplayStallHazardWarning() { return bDisplayStallHazardWarning; }
     static void SetDisplayStallHazardWarning(bool);
 #endif
 };

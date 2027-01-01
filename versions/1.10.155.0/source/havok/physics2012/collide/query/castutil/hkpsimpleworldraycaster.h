@@ -13,8 +13,8 @@ struct hkpWorldRayCastOutput;
 class hkpSimpleWorldRayCaster : public hkpBroadPhaseCastCollector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSimpleWorldRayCaster);
-    hkpSimpleWorldRayCaster();
-    virtual ~hkpSimpleWorldRayCaster();
+    hkpSimpleWorldRayCaster() {}
+    virtual ~hkpSimpleWorldRayCaster() {}
     void castRay(const hkpBroadPhase &, const hkpWorldRayCastInput &, const hkpCollisionFilter *, const char *, hkpWorldRayCastOutput &);
     void castRay(const hkpBroadPhase &, const hkpWorldRayCastInput &, const hkpCollisionFilter *, hkpWorldRayCastOutput &);
     void castRayGroup(const hkpBroadPhase &, const hkpWorldRayCastInput *, int, const hkpCollisionFilter *, hkpWorldRayCastOutput *);

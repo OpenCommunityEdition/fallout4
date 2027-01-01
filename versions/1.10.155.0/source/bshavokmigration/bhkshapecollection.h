@@ -13,7 +13,7 @@ template <class T> class NiTPrimitiveArray;
 
 struct hkShapeCollectionCinfo : public hkShapeCinfo {
     hkShapeCollectionCinfo() {}
-    void WriteCInfo(NiStream &arStream) const;
+    void WriteCInfo(NiStream &arStream) const { hkShapeCinfo::WriteCInfo(arStream); }
 };
 
 class bhkShapeCollection : public bhkShape {
@@ -36,8 +36,12 @@ public:
     unsigned int GetNextKey(unsigned int aiOldKey) const;
     const hkpShape *GetChildhkShape(const unsigned int aiKey, hkpShapeBufferStorage &arBuffer) const;
     bhkShape *GetChildShape(const unsigned int aiKey, hkpShapeBufferStorage &arBuffer) const;
-    static bhkShapeCollection *Getbhk(const hkpShape *apShape);
-    virtual bhkShapeCollection *FindShapeCollection();
+    static bhkShapeCollection *Getbhk(const hkpShape *apShape) {
+        if (apShape)
+            return reinterpret_cast<bhkShapeCollection *>(apShape->m_userData);
+        return 0;
+    }
+    virtual bhkShapeCollection *FindShapeCollection() { return this; }
     static const NiRTTI ms_RTTI;
     static unsigned int iCount;
 };

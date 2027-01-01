@@ -22,12 +22,12 @@ public:
     static const hkClass &staticClass();
     hkpLinkedCollidable(hkFinishLoadedObjectFlag flag) : hkpCollidable(flag), m_collisionEntries(flag) {}
     hkpLinkedCollidable(const hkpShape *, const hkMotionState *, int);
-    ~hkpLinkedCollidable();
+    ~hkpLinkedCollidable() {}
     void getCollisionEntriesSorted(hkArray<CollisionEntry, hkContainerHeapAllocator> &) const;
     hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesDeterministicUnchecked();
     const hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesDeterministicUnchecked() const;
-    const hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesNonDeterministic() const;
-    hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesNonDeterministic();
+    const hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesNonDeterministic() const { return m_collisionEntries; }
+    hkArray<CollisionEntry, hkContainerHeapAllocator> &getCollisionEntriesNonDeterministic() { return m_collisionEntries; }
     void sortEntries();
     static const hkInternalClassMember Members[];
 protected:

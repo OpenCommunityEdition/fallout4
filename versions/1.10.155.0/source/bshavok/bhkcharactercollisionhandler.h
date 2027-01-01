@@ -8,5 +8,5 @@ class bhkCharacterCollisionHandler : public BSTSingletonExplicit<bhkCharacterCol
 public:
     virtual ~bhkCharacterCollisionHandler() {}
     virtual void HandleCharacterCollision(bhkCharacterController &, bhkCharacterController &) = 0;
-    bhkCharacterCollisionHandler();
+    bhkCharacterCollisionHandler() {}
 };

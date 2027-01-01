@@ -65,7 +65,7 @@ public:
     virtual void entityAddedCallback(hkpEntity *);
     virtual void entityRemovedCallback(hkpEntity *);
     virtual void entityDeletedCallback(hkpEntity *);
-    virtual InstanceType getType() const;
+    virtual InstanceType getType() const { return TYPE_NORMAL; }
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintInstance);
 private:
@@ -77,27 +77,27 @@ public:
     hkpConstraintInstance(hkpEntity *, hkpEntity *, hkpConstraintData *, ConstraintPriority);
     virtual ~hkpConstraintInstance();
     hkpConstraintInstance *clone(hkpEntity *, hkpEntity *, CloningMode) const;
-    hkpEntity *getEntityA() const;
+    hkpEntity *getEntityA() const { return m_entities[0]; }
     hkpEntity *getEntity(int) const;
     void replaceEntity(hkpEntity *, hkpEntity *);
-    hkpEntity *getEntityB() const;
+    hkpEntity *getEntityB() const { return m_entities[1]; }
     hkpRigidBody *getRigidBodyA() const;
     hkpRigidBody *getRigidBodyB() const;
     hkBool isConstrainedToWorld() const;
     hkpEntity *getOtherEntity(const hkpEntity *) const;
     hkpSimulationIsland *getSimulationIsland();
-    const hkpConstraintData *getData() const;
-    hkpConstraintData *getDataRw() const;
+    const hkpConstraintData *getData() const { return m_data; }
+    hkpConstraintData *getDataRw() const { return m_data; }
     void getPivotsInWorld(hkVector4f &, hkVector4f &) const;
     void addConstraintListener(hkpConstraintListener *);
     void removeConstraintListener(hkpConstraintListener *);
     void transform(const hkTransformf &);
-    hkpModifierConstraintAtom *getConstraintModifiers() const;
+    hkpModifierConstraintAtom *getConstraintModifiers() const { return m_constraintModifiers; }
     hkpConstraintRuntime *getRuntime() const;
-    void setWantRuntime(hkBool b);
+    void setWantRuntime(hkBool b) { m_wantRuntime = b; }
     hkBool getWantRuntime() const;
     unsigned __int64 getUserData() const;
-    void setUserData(unsigned __int64 data);
+    void setUserData(unsigned __int64 data) { m_userData = data; }
     ConstraintPriority getPriority() const;
     void setPriority(ConstraintPriority);
     const char *getName() const;
@@ -107,11 +107,11 @@ public:
     void enable();
     void setEnabled(hkBool);
     hkBool isEnabled();
-    hkpConstraintOwner *getOwner() const;
+    hkpConstraintOwner *getOwner() const { return m_owner; }
     hkpEntity *getMasterEntity() const;
     hkpEntity *getSlaveEntity() const;
     void setOwner(hkpConstraintOwner *);
-    hkConstraintInternal *getInternal();
+    hkConstraintInternal *getInternal() { return m_internal; }
     void pointNullsToFixedRigidBody();
     void setFixedRigidBodyPointersToZero(hkpWorld *);
     static const hkInternalClassMember Members[];
@@ -136,11 +136,15 @@ public:
 struct hkConstraintInternal {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkConstraintInternal);
     hkpEntity *getOtherEntity(const hkpEntity *) const;
-    hkpEntity *getMasterEntity() const;
+    hkpEntity *getMasterEntity() const { return m_entities[m_whoIsMaster]; }
     hkpEntity *getSlaveEntity() const;
-    hkpConstraintAtom *getAtoms() const;
-    unsigned short getAtomsSize() const;
-    void clearConstraintInfo();
+    hkpConstraintAtom *getAtoms() const { return m_atoms; }
+    unsigned short getAtomsSize() const { return m_atomsSize; }
+    void clearConstraintInfo() {
+        m_numSolverResults = 0;
+        m_numSolverElemTemps = 0;
+        m_sizeOfSchemas = 0;
+    }
     void getConstraintInfo(hkpConstraintInfo &) const;
     void addConstraintInfo(const hkpConstraintInfo &);
     void subConstraintInfo(const hkpConstraintInfo &);

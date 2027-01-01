@@ -84,7 +84,7 @@ private:
     ManualCountdownTimer PostDisplayCooldownTimer;
     ManualCountdownTimer SyncedEventTimer;
     BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32> ExperienceUpdatesA;
-    BSSpinLock ExperienceArenaLock;
+    mutable BSSpinLock ExperienceArenaLock;
     BSTValueEventSource<ExperienceMeterDisplayEvent> ExperienceDisplayData;
     BSTOptional<XPChangeData> CurrentSyncedXP;
     ManualCountdownTimer ExperienceDisplayTimer;

@@ -67,3 +67,5 @@ protected:
     int m_numTriangles;
     int m_numConvexShapes;
 };
+
+#include "havok/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.inl"

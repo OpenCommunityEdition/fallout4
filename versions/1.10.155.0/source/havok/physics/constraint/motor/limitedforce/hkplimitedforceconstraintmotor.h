@@ -12,7 +12,10 @@ public:
     static const hkClass &staticClass();
     hkpLimitedForceConstraintMotor(hkFinishLoadedObjectFlag flag) : hkpConstraintMotor(flag) {}
     hkpLimitedForceConstraintMotor();
-    void setMaxForce(float);
+    void setMaxForce(float maxForce) {
+        m_minForce = -maxForce;
+        m_maxForce = maxForce;
+    }
     void setMinMaxForces(float, float);
     static const hkInternalClassMember Members[];
     float m_minForce;

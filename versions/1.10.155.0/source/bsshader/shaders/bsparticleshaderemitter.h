@@ -27,7 +27,7 @@ public:
         EMIT_ENVCUBERAIN,
         EMIT_TOTAL,
     };
-    struct ParticleData {
+    struct __declspec(align(16)) ParticleData {
         ParticleData() :
             fXPos(0.0f),
             fYPos(0.0f),

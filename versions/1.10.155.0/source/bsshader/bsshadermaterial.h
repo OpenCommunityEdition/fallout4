@@ -1,4 +1,5 @@
 #pragma once
+#include "bsshader/bsshadermanager.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -33,8 +34,8 @@ private:
     virtual bool DoIsCopy(const BSShaderMaterial *) const;
 public:
     BSShaderMaterial();
-    const NiPoint2 & QTexCoordOffset() const;
-    const NiPoint2 & QTexCoordScale() const;
+    const NiPoint2 & QTexCoordOffset() const { return kTexCoordOffset[BSShaderManager::QTextureTransformBufferIndex()]; }
+    const NiPoint2 & QTexCoordScale() const { return kTexCoordScale[BSShaderManager::QTextureTransformBufferIndex()]; }
     bool IsCopy(const BSShaderMaterial * apMaterial) const;
     static void CreateDefault();
     static void DestroyDefault();
@@ -45,7 +46,9 @@ public:
     unsigned int uiUniqueCode;  // 0x30
 #ifdef BETAVERSION
 public:
-    void DebugCompare(const BSShaderMaterial &arOther, char *apBuf, unsigned int auiBufLen) const;
+    void DebugCompare(const BSShaderMaterial &arOther, char *apBuf, unsigned int auiBufLen) const {
+        DiffToString(arOther, Compare(arOther), apBuf, auiBufLen);
+    }
     void ConcatPrintData(char *apBuffer, unsigned int auiSize) const;
 #endif
 };

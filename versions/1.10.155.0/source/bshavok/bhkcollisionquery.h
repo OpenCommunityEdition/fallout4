@@ -76,7 +76,10 @@ public:
             uiFlags |= 0x80;
     }
     unsigned int GetResultCount() const;
-    void SetResultCount(unsigned char aucResultCount);
+    void SetResultCount(unsigned char aucResultCount) {
+        uiFlags &= ~0xFF00;
+        uiFlags |= aucResultCount << 8;
+    }
     unsigned __int64 QCustomCollideLayers() const { return CustomCollideLayers; }
     void SetCustomCollideLayers(unsigned __int64 aCustomCollideLayers) { CustomCollideLayers = aCustomCollideLayers; }
     bool UsesCustomCollideLayers() const { return CustomCollideLayers != 0; }

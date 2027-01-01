@@ -15,3 +15,5 @@ protected:
     int m_numKeys;
     int m_index;
 };
+
+#include "havok/physics/physics/collide/shape/hknpshapekeyiterator.inl"

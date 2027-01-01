@@ -24,7 +24,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag flag) : m_pivots(flag), m_setupStabilization(flag), m_spring(flag) {}
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_pivots; }
         int getSizeOfAllAtoms() const { return 76; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTranslationsConstraintAtom m_pivots;

@@ -91,7 +91,10 @@ public:
 #endif
     BSPathManager();
     ~BSPathManager();
-    static BSPathManager * QInstance();
+    static BSPathManager * QInstance() {
+        static BSPathManager instance;
+        return &instance;
+    }
     bool Initialize();
     void Release();
     bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> & aspMessageQueue, bool abQueueIfPossible);

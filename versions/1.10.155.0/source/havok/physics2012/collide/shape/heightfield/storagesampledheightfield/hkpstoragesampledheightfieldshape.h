@@ -21,7 +21,7 @@ public:
     hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &, hkArray<float, hkContainerHeapAllocator> &);
     hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldShape *);
     virtual float getHeightAtImpl(int, int) const;
-    virtual hkBool getTriangleFlipImpl() const;
+    virtual hkBool getTriangleFlipImpl() const { return m_triangleFlip; }
     virtual void collideSpheres(const hkpHeightFieldShape::CollideSpheresInput &, hkVector4f *) const;
     virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
     static const hkInternalClassMember Members[];

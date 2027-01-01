@@ -128,8 +128,20 @@ inline T &mustDerefT(T *p, const char *szVarName) {
 }
 
 template <class T>
-inline T &mustDerefT(const std::unique_ptr<T> &p, const char *szVarName) {
+inline const T &mustDerefT(const T *p, const char *szVarName) {
+    TestPointer(p, szVarName);
+    return *p;
+}
+
+// The smart pointers: std::unique_ptr, and BSTSmartPointer
+template <class T>
+inline typename T::element_type &mustDerefT(const T &p, const char *szVarName) {
     return mustDerefT(p.get(), szVarName);
+}
+
+template <class T>
+inline typename T::ObjectType &mustDerefT(const T &p, const char *szVarName) {
+    return mustDerefT(p.GetPtr(), szVarName);
 }
 
 }  // namespace mustDerefHelper

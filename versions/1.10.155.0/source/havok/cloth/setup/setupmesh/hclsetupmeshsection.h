@@ -23,7 +23,7 @@ public:
         static const hkClass &staticClass();
         Triangle(hkFinishLoadedObjectFlag) {}
         Triangle();
-        ~Triangle();
+        ~Triangle() {}
         static const hkInternalClassMember Members[];
         unsigned int m_indices[3];
     };

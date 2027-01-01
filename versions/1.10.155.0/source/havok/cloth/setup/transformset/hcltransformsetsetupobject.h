@@ -28,6 +28,6 @@ public:
     int findTransformByName(const char *) const;
     hkBool isValid() const;
     hclTransformSetSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
-    hclTransformSetSetupObject();
+    hclTransformSetSetupObject() {}
     static const hkInternalClassMember Members[];
 };

@@ -3,11 +3,11 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
 #include "havok/physics2012/dynamics/constraint/atom/hkpsimplecontactconstraintatom.h"
 
 class hkBool;
 class hkClass;
-class hkContactPoint;
 class hkFinishLoadedObjectFlag;
 class hkpEntity;
 struct hkContainerHeapAllocator;
@@ -19,9 +19,9 @@ struct hkpSerializedTrack1nInfo {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSerializedTrack1nInfo);
     hkpSerializedTrack1nInfo(hkFinishLoadedObjectFlag);
-    hkpSerializedTrack1nInfo();
+    hkpSerializedTrack1nInfo() {}
     ~hkpSerializedTrack1nInfo();
-    hkBool isEmpty() const;
+    hkBool isEmpty() const { return hkBool(m_sectors.getSize() == 0); }
     static const hkInternalClassMember Members[];
     hkArray<hkpAgent1nSector *, hkContainerHeapAllocator> m_sectors;
     hkArray<hkpSerializedSubTrack1nInfo *, hkContainerHeapAllocator> m_subTracks;

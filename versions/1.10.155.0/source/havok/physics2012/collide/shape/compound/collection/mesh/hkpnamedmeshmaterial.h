@@ -13,7 +13,7 @@ public:
     static const hkClass &staticClass();
     hkpNamedMeshMaterial(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
     hkpNamedMeshMaterial(const hkStringPtr &);
-    hkpNamedMeshMaterial();
+    hkpNamedMeshMaterial() : m_name("Default") { m_filterInfo = 0; }
     unsigned int operator==(const hkpNamedMeshMaterial &) const;
     static const hkInternalClassMember Members[];
     hkStringPtr m_name;

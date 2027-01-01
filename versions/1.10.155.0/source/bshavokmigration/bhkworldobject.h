@@ -61,7 +61,7 @@ public:
         STICKING_TARGET = 256,
         KEYFRAMED_BY_LOADEDAREABOUND = 512,
     };
-    virtual bool ForceAdd(bhkMigrationWorld *apWorld);
+    virtual bool ForceAdd(bhkMigrationWorld *apWorld) { return Add(apWorld); }
     virtual NiAVObject *CreateDisplayGeometry(NiNode *apNode);
     virtual void DestroyDisplayGeometry();
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
@@ -87,9 +87,11 @@ public:
     static bool HasProperty(hkpWorldObject *apObj, unsigned int aiKey);
     bool HasProperty(unsigned int) const;
     static void AddProperty(hkpWorldObject *apObj, unsigned int aiKey, hkSimplePropertyValue &arValue);
-    void AddProperty(unsigned int aiKey, hkSimplePropertyValue &arValue);
+    void AddProperty(unsigned int aiKey, hkSimplePropertyValue &arValue) {
+        AddProperty(static_cast<hkpWorldObject *>(phkObject), aiKey, arValue);
+    }
     static void RemoveProperty(hkpWorldObject *apObj, unsigned int aiKey);
-    void RemoveProperty(unsigned int aiKey);
+    void RemoveProperty(unsigned int aiKey) { RemoveProperty(static_cast<hkpWorldObject *>(phkObject), aiKey); }
     static hkSimplePropertyValue GetProperty(const hkpWorldObject *apObj, unsigned int aiKey);
     hkSimplePropertyValue GetProperty(unsigned int);
     void SetName(const char *);
@@ -109,10 +111,15 @@ public:
     void SetCollisionGroup(unsigned int aiGroup);
     void EnableCollision(bool abTF);
     virtual void PostLinkObject(NiStream &arStream);
-    unsigned int GetFlags(unsigned int aiFlags) const;
-    void SetFlags(unsigned int aiFlags, bool abTF);
-    void ClearFlags(unsigned int aiFlags);
-    bool QFlags(unsigned int aiFlags) const;
+    unsigned int GetFlags(unsigned int aiFlags) const { return iFlags & aiFlags; }
+    void SetFlags(unsigned int aiFlags, bool abTF) {
+        if (abTF)
+            iFlags |= static_cast<unsigned short>(aiFlags);
+        else
+            iFlags &= ~static_cast<unsigned short>(aiFlags);
+    }
+    void ClearFlags(unsigned int aiFlags) { iFlags &= ~static_cast<unsigned short>(aiFlags); }
+    bool QFlags(unsigned int aiFlags) const { return (aiFlags & iFlags) != 0; }
     bool QIsUnderwater() const;
     void SetUnderwater(bool abValue);
     void SetWaterProcessingFrameCount(unsigned int);

@@ -30,7 +30,7 @@ public:
     static void SetCallback(int (*pFunc)(void *, int, unsigned int, unsigned int));
     static int Callback(void *pObject, int iFlag, unsigned int uiParam1, unsigned int uiParam2);
     void DestroyTree();
-    static bool QAnyTreeCtrlWindowsOpen();
+    static bool QAnyTreeCtrlWindowsOpen() { return byNumTreeCtrlWindows > 0; }
     void CreateCharacterControllerTree(NiCollisionObject *apCol) { CreateHavokTree(m_hTreeRoot, apCol, "Character Controller"); }
 protected:
     void CreateWindows(int iXPos, int iYPos, int iWidth, int iHeight);

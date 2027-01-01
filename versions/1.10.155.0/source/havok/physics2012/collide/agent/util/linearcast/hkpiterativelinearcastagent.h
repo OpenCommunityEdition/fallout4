@@ -13,5 +13,5 @@ public:
     hkpIterativeLinearCastAgent(hkpContactMgr *);
     virtual void linearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkpCdPointCollector &, hkpCdPointCollector *);
     static void staticLinearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkpCdPointCollector &, hkpCdPointCollector *);
-    virtual ~hkpIterativeLinearCastAgent();
+    virtual ~hkpIterativeLinearCastAgent() {}
 };

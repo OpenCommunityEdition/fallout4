@@ -164,7 +164,7 @@ public:
 #endif
     void CopyMembers(BSConnectPoint::ChildOrigin *, NiCloningProcess &);
     ChildOrigin() : NiExtraData(TagS), WeakOrigin(true), pOrigin(0), uiID(0), cIndex(0), bKeptBones(false) {}
-    virtual ~ChildOrigin() {}
+    virtual ~ChildOrigin() { DecOrigin(pOrigin, WeakOrigin); }
     void SetOrigin(NiNode *apOrigin, bool aWeak);
     void SetID(unsigned int auiID) { uiID = auiID; }
     void SetIndex(unsigned char acIndex) { cIndex = acIndex; }
@@ -183,7 +183,10 @@ protected:
         if (!aWeak && apOrigin)
             apOrigin->IncRefCount();
     }
-    void DecOrigin(NiNode *apOrigin, bool aWeak);
+    void DecOrigin(NiNode *apOrigin, bool aWeak) {
+        if (!aWeak && apOrigin)
+            apOrigin->DecRefCount();
+    }
 public:
     static const NiRTTI ms_RTTI;
 protected:

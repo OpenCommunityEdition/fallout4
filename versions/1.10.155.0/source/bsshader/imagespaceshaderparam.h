@@ -14,10 +14,10 @@ public:
     void ClearConstantGroup();
     void ResizeConstantGroup(int aiVSize, int aiPSize);
     void SetVertexConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
-    void SetVertexConstant(int aiIndex, float * apfVal);
+    void SetVertexConstant(int aiIndex, float * const apfVal);
     void SetPixelConstant(int aiIndex, float * apSrc, int aiLength);
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
-    void SetPixelConstant(int aiIndex, float * apfVal);
+    void SetPixelConstant(int aiIndex, float * const apfVal);
     float * GetVertexConstant(int aiIndex) { return &pfVertexConstantGroup[aiIndex * 4]; }
     float * GetPixelConstant(int aiIndex) { return &pfPixelConstantGroup[aiIndex * 4]; }
     void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY) {

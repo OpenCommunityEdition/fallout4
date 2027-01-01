@@ -95,7 +95,7 @@ protected:
 #ifdef BETAVERSION
 public:
     bool QNeedPickingData() const;
-    void SetNeedPickingData(bool aNeedPickingData);
+    void SetNeedPickingData(bool aNeedPickingData) { needPickingData = aNeedPickingData; }
 #endif
 };
 

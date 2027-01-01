@@ -24,9 +24,9 @@ public:
     struct QualityModifiedSignal : public hkSignal1<hknpBodyQualityId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(QualityModifiedSignal);
         template <class T>
-        hkSlot *implicitSubscribe(T *, const char *);
+        hkSlot *implicitSubscribe(T *object, const char *name) { return subscribe(object, &T::onQualityModifiedSignal, name); }
         QualityModifiedSignal(const QualityModifiedSignal &);
-        QualityModifiedSignal();
+        QualityModifiedSignal() : hkSignal1<hknpBodyQualityId>("QualityModifiedSignal") {}
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpBodyQualityLibrary);
     static const hkClass &staticClass();
@@ -35,10 +35,12 @@ public:
     void initialize(const hknpBodyQualityLibraryCinfo &);
     const hknpBodyQuality *getBuffer() const { return m_qualities; }
     int getCapacity() const { return 32; }
-    const hknpBodyQuality &getEntry(hknpBodyQualityId) const;
+    const hknpBodyQuality &getEntry(hknpBodyQualityId id) const;
     void updateEntry(hknpBodyQualityId id, const hknpBodyQuality &quality);
     static const hkInternalClassMember Members[];
     QualityModifiedSignal m_qualityModifiedSignal;
 protected:
     hknpBodyQuality m_qualities[32];
 };
+
+#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.inl"

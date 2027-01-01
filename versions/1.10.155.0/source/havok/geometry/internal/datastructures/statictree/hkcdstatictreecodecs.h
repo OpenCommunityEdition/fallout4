@@ -81,13 +81,14 @@ struct Codec3Axis5 : public hkcdStaticTree::Codec3Axis {
     char operator==(const hkTrait::TraitBool<1> &) const;
     unsigned int isInternal() const { return m_hiData & 0x80; }
     void setDelta(int delta) {
-        m_loData = delta >> 1;
-        m_hiData = (delta >> 9) | 0x80;
+        delta >>= 1;
+        m_hiData = (delta >> 8) | 0x80;
+        m_loData = delta;
     }
     int getDelta() const { return ((m_hiData & 0x7F) << 8 | m_loData) * 2; }
     void setData(int data) {
-        m_loData = data;
         m_hiData = (data >> 8) & 0x7F;
+        m_loData = data;
     }
     int getData() const { return m_hiData << 8 | m_loData; }
     static const hkInternalClassMember Members[];
@@ -100,13 +101,14 @@ struct Codec3Axis6 : public hkcdStaticTree::Codec3Axis {
     char operator==(const hkTrait::TraitBool<1> &) const;
     unsigned int isInternal() const { return m_hiData & 0x80; }
     void setDelta(int delta) {
-        m_loData = delta >> 1;
-        m_hiData = (delta >> 17) | 0x80;
+        delta >>= 1;
+        m_hiData = (delta >> 16) | 0x80;
+        m_loData = delta;
     }
     int getDelta() const { return ((m_hiData & 0x7F) << 16 | m_loData) * 2; }
     void setData(int data) {
-        m_loData = data;
         m_hiData = (data >> 16) & 0x7F;
+        m_loData = data;
     }
     int getData() const { return m_hiData << 16 | m_loData; }
     static const hkInternalClassMember Members[];

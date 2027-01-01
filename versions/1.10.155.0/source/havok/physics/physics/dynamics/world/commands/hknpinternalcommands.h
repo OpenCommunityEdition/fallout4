@@ -26,7 +26,9 @@ public:
         CMD_ADD_CONSTRAINT_RANGE,
         CMD_EMPTY,
     };
-    hknpInternalCommand(hknpBodyId bodyId, unsigned short subType, int sizeInBytes);
+    hknpInternalCommand(hknpBodyId bodyId, unsigned short subType, int sizeInBytes) : hkCommand(TYPE_PHYSICS_INTERNAL, subType, sizeInBytes) {
+        m_bodyId = bodyId;
+    }
     hknpBodyId m_bodyId;
 };
 
@@ -46,7 +48,8 @@ struct hknpCellIndexModifiedCommand : public hknpInternalCommand {
 
 struct hknpAtomSolverForceClippedCommand : public hknpInternalCommand {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpAtomSolverForceClippedCommand);
-    hknpAtomSolverForceClippedCommand(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId, int atomIndex, const hkSimdFloat32 &impulseFactor);
+    hknpAtomSolverForceClippedCommand(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId, int atomIndex, const hkSimdFloat32 &impulseFactor)
+        : hknpInternalCommand(hknpBodyId(0), CMD_ATOM_SOLVER_FORCE_CLIPPED, sizeof(hknpAtomSolverForceClippedCommand)), m_constraintId(constraintId), m_atomIndex(atomIndex) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     float m_impulseFactor;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> m_constraintId;
@@ -55,7 +58,10 @@ struct hknpAtomSolverForceClippedCommand : public hknpInternalCommand {
 
 struct hknpValidateTriggerEventCommand : public hknpContactSolverEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpValidateTriggerEventCommand);
-    hknpValidateTriggerEventCommand(hknpBodyId, hknpBodyId);
+    hknpValidateTriggerEventCommand(hknpBodyId idA, hknpBodyId idB)
+        : hknpContactSolverEvent(static_cast<hknpEventType::Enum>(hknpInternalCommand::CMD_VALIDATE_TRIGGER_EVENT), sizeof(hknpValidateTriggerEventCommand), idA, idB) {
+        m_primaryType = TYPE_PHYSICS_INTERNAL;
+    }
     void printCommand(hknpWorld *, hkOstream &) const;
 };
 
@@ -67,7 +73,7 @@ struct hknpMotionWeldTOICommand : public hknpContactSolverEvent {
 
 struct hknpAddContactConstraintRangeCommand : public hknpInternalCommand {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpAddContactConstraintRangeCommand);
-    hknpAddContactConstraintRangeCommand(hknpBodyId);
+    hknpAddContactConstraintRangeCommand(hknpBodyId bodyId);
     void printCommand(hknpWorld *, hkOstream &) const;
     hknpCsContactJacRange m_range;
     hknpCsContactJacGrid *m_grid;
@@ -97,3 +103,5 @@ public:
     hknpSolverData *m_solverData;
     hknpSimulationThreadContext *m_simulationThreadContext;
 };
+
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.inl"

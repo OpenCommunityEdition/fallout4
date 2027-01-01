@@ -17,11 +17,11 @@ class hkpWorld;
 class hkpSimulationIsland : public hkpConstraintOwner {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpSimulationIsland);
-    const hkArray<hkpEntity *, hkContainerHeapAllocator> &getEntities() const;
-    const hkArray<hkpAction *, hkContainerHeapAllocator> &getActions() const;
+    const hkArray<hkpEntity *, hkContainerHeapAllocator> &getEntities() const { return m_entities; }
+    const hkArray<hkpAction *, hkContainerHeapAllocator> &getActions() const { return m_actions; }
     hkBool wasActiveLastFrame() const;
-    hkBool isFixed() const;
-    hkpWorld *getWorld();
+    hkBool isFixed() const { return hkBool(m_storageIndex == 0xFFFF); }
+    hkpWorld *getWorld() { return m_world; }
     int getMemUsageForIntegration();
     virtual const hkClass *getClassType() const;
 protected:
@@ -39,9 +39,9 @@ protected:
     void addAction(hkpAction *);
     void removeAction(hkpAction *);
 public:
-    int getStorageIndex();
+    int getStorageIndex() { return m_storageIndex; }
     void markForWrite();
-    void unmarkForWrite();
+    void unmarkForWrite() {}
     void isValid();
     void mergeConstraintInfo(hkpSimulationIsland &);
     void markAllEntitiesReadOnly() const;

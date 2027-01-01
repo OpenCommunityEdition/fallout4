@@ -21,7 +21,7 @@ __forceinline void hkVector4fComparison::set(hkVector4ComparisonMask::Mask m) {
 
 template <int M>
 __forceinline void hkVector4fComparison::set() {
-    m_mask = *reinterpret_cast<const __m128 *>(&hkVector4Comparison_maskTable[M * 4]);
+    m_mask = _mm_load_ps(reinterpret_cast<const float *>(&hkVector4Comparison_maskTable[M * 4]));
 }
 
 template <>

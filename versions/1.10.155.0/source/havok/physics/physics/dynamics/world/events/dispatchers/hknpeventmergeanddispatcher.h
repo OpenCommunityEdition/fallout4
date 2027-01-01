@@ -11,7 +11,7 @@ struct hkContainerHeapAllocator;
 class hknpEventMergeAndDispatcher : public hknpEventDispatcher {
 public:
     struct TriggerEventWithCount {
-        TriggerEventWithCount(const hknpTriggerEvent &, int);
+        TriggerEventWithCount(const hknpTriggerEvent &event, int count) : m_event(event), m_count(count) {}
         hknpTriggerEvent m_event;
         int m_count;
     };

@@ -49,11 +49,11 @@ public:
     virtual hkVector4f &GetCenterOfMassInWorld(hkVector4f &arCOM);
     virtual hkTransformf &GetTransform(hkTransformf &arTrans);
     virtual NiAVObject *CreateDisplayGeometry(NiNode *apNode);
-    const hkVector4f &GetLocalPos();
+    const hkVector4f &GetLocalPos() { return LocalPos; }
     void GetLocalPos(NiPoint3 &arPos);
     void SetLocalPos(const hkVector4f &);
     void SetLocalPos(const NiPoint3 &);
-    const hkQuaternionf &GetLocalRot();
+    const hkQuaternionf &GetLocalRot() { return LocalRot; }
     void GetLocalRot(NiQuaternion &arRot);
     void SetLocalRot(const hkQuaternionf &);
     void SetLocalRot(const NiQuaternion &);

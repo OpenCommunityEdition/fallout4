@@ -109,7 +109,7 @@ private:
     BSBezierCurve Curve;  // 0x78
     unsigned int MyID;  // 0xa8
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0xb0
-    BSReadWriteLock Lock;  // 0xb8
+    mutable BSReadWriteLock Lock;  // 0xb8
 #ifdef BETAVERSION
     NiPointer<NiNode> spPathDebugGeometry;
     NiPointer<NiNode> spRequestDebugGeometry;

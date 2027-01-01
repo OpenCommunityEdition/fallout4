@@ -41,7 +41,7 @@ public:
     };
     class EntitySelector {
     public:
-        virtual ~EntitySelector();
+        virtual ~EntitySelector() {}
         virtual unsigned int isEntityOk(const hkpEntity *) = 0;
     };
     typedef unsigned __int64 (*GetIdForEntityFunc)(const hkpEntity *);

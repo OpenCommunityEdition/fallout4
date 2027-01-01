@@ -166,6 +166,6 @@ public:
     void SaveBinary(NiBinaryStream &arStream) const;
     bool AddSpeedContour(const BSFixedString &arContourNameC, BSTSmartPointer<AnimationSpeedContour> &aspSpeedContour);
     void SetModifyTime(const _FILETIME &arModifyTime);
-    const _FILETIME &QModifyTime() const;
+    const _FILETIME &QModifyTime() const { return ModifyTime; }
 #endif
 };

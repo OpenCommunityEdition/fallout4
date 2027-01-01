@@ -11,7 +11,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSimpleClosestContactCollector);
     hkpSimpleClosestContactCollector();
     virtual void reset();
-    virtual ~hkpSimpleClosestContactCollector();
+    virtual ~hkpSimpleClosestContactCollector() {}
     hkBool hasHit() const { return m_hasHit; }
     const hkContactPoint &getHitContact() const;
 protected:

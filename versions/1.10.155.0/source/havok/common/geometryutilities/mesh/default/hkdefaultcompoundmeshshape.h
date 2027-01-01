@@ -54,7 +54,11 @@ public:
     virtual void setTransform(const hkMatrix4f &);
     virtual hkResult setPickingData(int, void *);
     virtual hkMeshVertexBuffer *getVertexBuffer(int);
-    virtual int getNumIndexedTransforms();
+    virtual int getNumIndexedTransforms() {
+        if (m_transformSet)
+            return m_transformSet->m_matrices.getSize();
+        return 0;
+    }
     virtual void setIndexedTransforms(int, const hkMatrix4f *, int);
     virtual void getIndexedTransforms(int, hkMatrix4f *, int);
     virtual void getIndexedInverseTransforms(int, hkMatrix4f *, int);

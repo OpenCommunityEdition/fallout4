@@ -159,16 +159,16 @@ public:
     void activateRegion(const hkAabb &);
     void addPhysicsSystem(const hkpPhysicsSystem *);
     void removePhysicsSystem(const hkpPhysicsSystem *);
-    const hkpRigidBody *getFixedRigidBody() const;
-    hkpRigidBody *getFixedRigidBody();
+    const hkpRigidBody *getFixedRigidBody() const { return m_fixedRigidBody; }
+    hkpRigidBody *getFixedRigidBody() { return m_fixedRigidBody; }
     void updateCollisionFilterOnEntity(hkpEntity *, hkpUpdateCollisionFilterOnEntityMode, hkpUpdateCollectionFilterMode);
     void reenableCollisionBetweenEntityPair(hkpEntity *, hkpEntity *);
     void updateCollisionFilterOnPhantom(hkpPhantom *, hkpUpdateCollectionFilterMode);
     void updateCollisionFilterOnWorld(hkpUpdateCollisionFilterOnWorldMode, hkpUpdateCollectionFilterMode);
     void reintegrateAndRecollideEntities(hkpEntity **, int, ReintegrationRecollideMode);
-    const hkArray<hkpPhantom *, hkContainerHeapAllocator> &getPhantoms() const;
+    const hkArray<hkpPhantom *, hkContainerHeapAllocator> &getPhantoms() const { return m_phantoms; }
     void setGravity(const hkVector4f &);
-    const hkVector4f &getGravity() const;
+    const hkVector4f &getGravity() const { return m_gravity; }
     void findInitialContactPoints(hkpEntity **, int);
     void findInitialContactPointsOfAllEntities();
     void calcRequiredSolverBufferSize(hkWorldMemoryAvailableWatchDog::MemUsageInfo &);
@@ -187,10 +187,10 @@ public:
     void unlockForIslandSplit(hkpSimulationIsland *);
     void setMultithreadedAccessChecking(MtAccessChecking);
     MtAccessChecking getMultithreadedAccessChecking() const;
-    void markForRead() const;
-    void markForWrite();
-    void unmarkForRead() const;
-    void unmarkForWrite();
+    void markForRead() const {}
+    void markForWrite() {}
+    void unmarkForRead() const {}
+    void unmarkForWrite() {}
     void addActionListener(hkpActionListener *);
     void removeActionListener(hkpActionListener *);
     void addConstraintListener(hkpConstraintListener *);
@@ -221,13 +221,13 @@ public:
     void addWorldExtension(hkpWorldExtension *);
     void removeWorldExtension(hkpWorldExtension *);
     hkpWorldExtension *findWorldExtension(int) const;
-    const hkpBroadPhase *getBroadPhase() const;
-    hkpBroadPhase *getBroadPhase();
-    const hkpProcessCollisionInput *getCollisionInput() const;
+    const hkpBroadPhase *getBroadPhase() const { return m_broadPhase; }
+    hkpBroadPhase *getBroadPhase() { return m_broadPhase; }
+    const hkpProcessCollisionInput *getCollisionInput() const { return m_collisionInput; }
     hkpProcessCollisionInput *getCollisionInputRw();
     hkpSolverInfo *getSolverInfo();
-    hkpCollisionDispatcher *getCollisionDispatcher() const;
-    const hkpCollisionFilter *getCollisionFilter() const;
+    hkpCollisionDispatcher *getCollisionDispatcher() const { return m_collisionDispatcher; }
+    const hkpCollisionFilter *getCollisionFilter() const { return m_collisionFilter; }
     void setCollisionFilter(hkpCollisionFilter *, hkBool, hkpUpdateCollisionFilterOnWorldMode, hkpUpdateCollectionFilterMode);
     void castRay(const hkpWorldRayCastInput &, hkpRayHitCollector &) const;
     void castRay(const hkpWorldRayCastInput &, hkpWorldRayCastOutput &) const;
@@ -240,9 +240,11 @@ public:
     hkpBroadPhaseBorder *getBroadPhaseBorder() const;
     void setBroadPhaseBorder(hkpBroadPhaseBorder *);
     void shiftBroadPhase(const hkVector4f &, hkVector4f &, CachedAabbUpdate);
-    const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> &getActiveSimulationIslands() const;
-    const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> &getInactiveSimulationIslands() const;
-    const hkpSimulationIsland *getFixedIsland() const;
+    const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> &getActiveSimulationIslands() const { return m_activeSimulationIslands; }
+    const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> &getInactiveSimulationIslands() const {
+        return m_inactiveSimulationIslands;
+    }
+    const hkpSimulationIsland *getFixedIsland() const { return m_fixedIsland; }
     hkpStepResult stepDeltaTime(float);
     hkpStepResult integrate(float);
     hkpStepResult collide();
@@ -266,15 +268,23 @@ public:
     void removeAll();
     void attachActionToEntity(hkpAction *, hkpEntity *);
     void detachActionFromEntity(hkpAction *, hkpEntity *);
-    void lockCriticalOperations();
-    void unlockCriticalOperations();
-    int areCriticalOperationsLocked() const;
-    int areCriticalOperationsLockedUnchecked() const;
-    void unlockCriticalOperationsForPhantoms();
-    void lockCriticalOperationsForPhantoms();
-    int areCriticalOperationsLockedForPhantoms() const;
+    void lockCriticalOperations() { ++m_criticalOperationsLockCount; }
+    void unlockCriticalOperations() { --m_criticalOperationsLockCount; }
+    int areCriticalOperationsLocked() const { return m_criticalOperationsLockCount; }
+    int areCriticalOperationsLockedUnchecked() const { return m_criticalOperationsLockCount; }
+    void unlockCriticalOperationsForPhantoms() { --m_criticalOperationsLockCountForPhantoms; }
+    void lockCriticalOperationsForPhantoms() { ++m_criticalOperationsLockCountForPhantoms; }
+    int areCriticalOperationsLockedForPhantoms() const { return m_criticalOperationsLockCountForPhantoms + m_criticalOperationsLockCount; }
     void blockExecutingPendingOperations(hkBool);
-    void unlockAndAttemptToExecutePendingOperations();
+    void unlockAndAttemptToExecutePendingOperations() {
+        --m_criticalOperationsLockCount;
+        if (m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations) {
+            if (m_pendingOperationsCount != 0)
+                internal_executePendingOperations();
+            if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount != 0)
+                internal_executePendingBodyOperations();
+        }
+    }
     void attemptToExecutePendingOperations(bool);
     void queueOperation(const hkWorldOperation::BaseOperation &);
     hkWorldOperation::UserCallback *queueCallback(hkWorldOperation::UserCallback *, unsigned __int64);

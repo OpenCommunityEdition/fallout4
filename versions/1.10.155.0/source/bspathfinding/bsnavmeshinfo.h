@@ -48,7 +48,7 @@ public:
     void SetBounds(BSNavmeshBounds * apBounds);
     float GetPreferredPercent() const { return fPreferredPercent; }
     void SetPreferredPercent(float afPercent) { fPreferredPercent = afPercent; }
-    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QCell() const;
+    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QCell() const { return spCell; }
     bool IsLoaded() const;
     bool IsAttached() const;
     bool ContainsAdjacentMesh(unsigned int auiID) const {

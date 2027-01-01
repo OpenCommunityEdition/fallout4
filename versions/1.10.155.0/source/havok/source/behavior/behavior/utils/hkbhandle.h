@@ -20,11 +20,21 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbHandle);
     hkbHandle(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_rigidBody(flag) {}
     hkbHandle() {}
-    void clear();
+    void clear() {
+        m_frame = 0;
+        m_rigidBody = 0;
+        m_character = 0;
+        m_animationBoneIndex = -1;
+    }
     bool isValid() const { return m_rigidBody != 0 || m_character != 0; }
     void getWorldFromHandleTransform(hkbPhysicsInterface *, hkTransformf &, const hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> *) const;
     void getExtrapolatedWorldFromHandle(hkbPhysicsInterface *, hkTransformf &, float) const;
-    void operator=(const hkbHandle &);
+    void operator=(const hkbHandle &arHkbHandle) {
+        m_frame = arHkbHandle.m_frame;
+        m_rigidBody = arHkbHandle.m_rigidBody;
+        m_character = arHkbHandle.m_character;
+        m_animationBoneIndex = arHkbHandle.m_animationBoneIndex;
+    }
     static bool areHandlesSame(const hkbHandle &, const hkbHandle &);
     static const hkInternalClassMember Members[0];
     const hkLocalFrame * m_frame;  // 0x10

@@ -43,7 +43,7 @@ struct hknpExternMeshShapeData : public hkReferencedObject {
     hknpExternMeshShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_aabbTree(flag), m_simdTree(flag) {}
     hknpExternMeshShapeData();
     virtual ~hknpExternMeshShapeData() {}
-    bool hasSimdTree() const;
+    bool hasSimdTree() const { return !m_simdTree.isEmpty(); }
     static const hkInternalClassMember Members[];
     hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;
     hkcdSimdTree m_simdTree;

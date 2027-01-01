@@ -27,7 +27,7 @@ class hknpInternalCollideSharedData : public hknpModifierSharedData {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpInternalCollideSharedData);
     hknpInternalCollideSharedData(hknpWorld *);
-    hknpInternalCollideSharedData();
+    hknpInternalCollideSharedData() {}
     hkPadSpu<hknpBody *> m_bodies;
     hkPadSpu<hknpMotion *> m_motions;
     hkPadSpu<hkIntSpaceUtil *> m_intSpaceUtil;

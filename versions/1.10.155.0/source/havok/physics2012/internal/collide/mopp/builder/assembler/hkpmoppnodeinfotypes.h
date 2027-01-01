@@ -35,7 +35,13 @@ public:
 protected:
     hkpMoppAssemblerNodeInfo();
 public:
-    int getMaxExtentFixedPoint();
+    int getMaxExtentFixedPoint() {
+        int iValue = m_extents[0][1] - m_extents[0][0];
+        int iValue2 = m_extents[1][1] - m_extents[1][0];
+        int iValue3 = iValue > iValue2 ? iValue : iValue2;
+        int iValue4 = m_extents[2][1] - m_extents[2][0];
+        return iValue3 > iValue4 ? iValue3 : iValue4;
+    }
     int calcSignificantBits(unsigned int);
     void calcMaxExtentsSignificantBits();
     int m_level;

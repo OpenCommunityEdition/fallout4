@@ -492,7 +492,7 @@ inline int lua_setfenv(lua_State * state, int index) { return hksi_lua_setfenv(s
 inline void hksi_lua_getfield(lua_State * state, int index, const char * name) {
     const HksObject table = *hks::indexToHksObjectFast(state, index);
     hksi_lua_pushstring(state, name);
-    const HksObject value = hks_obj_getfield(state, table, state->m_apistack.top[-1]);
+    HksObject value = hks_obj_getfield(state, table, state->m_apistack.top[-1]);
     --state->m_apistack.top;
     hks::S_API_STACK_PUSH(state, value);
 }
@@ -519,7 +519,7 @@ inline void lua_setfield(lua_State * state, int index, const char * name) { hksi
 inline void hksi_lua_getglobal(lua_State * state, const char * name) {
     const HksObject table = state->globals;
     hksi_lua_pushstring(state, name);
-    const HksObject value = hks_obj_getfield(state, table, state->m_apistack.top[-1]);
+    HksObject value = hks_obj_getfield(state, table, state->m_apistack.top[-1]);
     --state->m_apistack.top;
     hks::S_API_STACK_PUSH(state, value);
 }

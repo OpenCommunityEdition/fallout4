@@ -10,15 +10,31 @@
 #include "game/debug/overlay/basicoverlay.h"
 #include "game/debug/overlay/xdpagesetting.h"
 #include "game/interface/countdowntimer.h"
+#ifdef BETAVERSION
+#include "bsdevices/usereventdefines.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "game/ai/actordef.h"
+#include "game/interface/menus/hudtypes.h"
+#include "game/interface/pipboyinventorydata.h"
+#include "shared/misc/enums.h"
+#include "shared/misc/handletypes.h"
+#endif
 
 // The overlays that show what the parts of the HUD do. Only the beta has them.
 #ifdef BETAVERSION
+class Actor;
+class BGSObjectInstance;
 class HUDOverlayTextWidget;
 class InputEnableLayerDestroyedEvent;
 class OtherEventEnabledEvent;
 class UserEventEnabledEvent;
 struct ContentStackEvent;
 struct HUDModeEvent;
+struct PlayerActiveEffectData;
+struct PlayerAmmoCounts;
+struct PlayerRadiationDamageData;
+enum EffectIconColor;
 
 namespace nsUIDebug {
 
@@ -205,4 +221,43 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const InputEnableLayerDestroyedEvent &arEvent,
                                               BSTEventSource<InputEnableLayerDestroyedEvent> *apSource);
 };
+
+// How the log writes the results of calculations of these types.
+namespace nsUIDebug {
+
+template <>
+void DebugStringMaker<Actor *>::ValueToString(Actor *const &arVar);
+template <>
+void DebugStringMaker<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > >::ValueToString(
+    const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arVar);
+template <>
+void DebugStringMaker<NiPointer<TESObjectREFR> >::ValueToString(const NiPointer<TESObjectREFR> &arVar);
+template <>
+void DebugStringMaker<BSPointerHandle<Actor> >::ValueToString(const BSPointerHandle<Actor> &arVar);
+template <>
+void DebugStringMaker<BSPointerHandle<TESObjectREFR> >::ValueToString(const BSPointerHandle<TESObjectREFR> &arVar);
+template <>
+void DebugStringMaker<BGSObjectInstance>::ValueToString(const BGSObjectInstance &arVar);
+template <>
+void DebugStringMaker<PlayerAmmoCounts>::ValueToString(const PlayerAmmoCounts &arVar);
+template <>
+void DebugStringMaker<PlayerRadiationDamageData>::ValueToString(const PlayerRadiationDamageData &arVar);
+template <>
+void DebugStringMaker<PlayerActiveEffectData>::ValueToString(const PlayerActiveEffectData &arVar);
+template <>
+void DebugStringMaker<EffectIconColor>::ValueToString(const EffectIconColor &arVar);
+template <>
+void DebugStringMaker<CrosshairMode>::ValueToString(const CrosshairMode &arVar);
+template <>
+void DebugStringMaker<WEAPON_STATE>::ValueToString(const WEAPON_STATE &arVar);
+template <>
+void DebugStringMaker<PipboyInventoryData::ITEM_ICON_ID>::ValueToString(const PipboyInventoryData::ITEM_ICON_ID &arVar);
+template <>
+void DebugStringMaker<COMMAND_TYPE>::ValueToString(const COMMAND_TYPE &arVar);
+template <>
+void DebugStringMaker<EnemyHealthTargetType>::ValueToString(const EnemyHealthTargetType &arVar);
+template <>
+void DebugStringMaker<UserEvents::INPUT_CONTEXT_ID>::ValueToString(const UserEvents::INPUT_CONTEXT_ID &arVar);
+
+}  // namespace nsUIDebug
 #endif

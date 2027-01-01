@@ -16,7 +16,7 @@ public:
         HK_DECLARE_CLASS_ALLOCATOR(SubpartStorage);
         SubpartStorage(hkFinishLoadedObjectFlag);
         SubpartStorage();
-        virtual ~SubpartStorage();
+        virtual ~SubpartStorage() {}
         static const hkInternalClassMember Members[];
         hkArray<float, hkContainerHeapAllocator> m_vertices;
         hkArray<unsigned short, hkContainerHeapAllocator> m_indices16;

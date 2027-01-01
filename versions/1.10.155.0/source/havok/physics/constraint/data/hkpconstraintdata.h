@@ -47,7 +47,7 @@ public:
     };
     struct ConstraintInfo : public hkpConstraintInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConstraintInfo);
-        ConstraintInfo();
+        ConstraintInfo() : m_extraSchemaSize(0) {}
         hkpConstraintAtom *m_atoms;
         unsigned int m_sizeOfAllAtoms;
         unsigned int m_extraSchemaSize;
@@ -86,3 +86,5 @@ public:
     static const hkInternalClassMember Members[];
     unsigned __int64 m_userData;
 };
+
+#include "havok/physics/constraint/data/hkpconstraintdata.inl"

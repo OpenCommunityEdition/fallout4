@@ -19,16 +19,16 @@ class CMigrationFilter {
 public:
     CMigrationFilter(COL_LAYER_MIGRATION, unsigned int, BIPED_PART_MIGRATION);
     CMigrationFilter(unsigned int iV) : uiFilter(iV) {}
-    bool QLinkedGroup() const;
+    bool QLinkedGroup() const { return ((uiFilter >> 15) & 1) != 0; }
     void SetLinkedGroup(bool);
-    bool QNoCollision() const;
+    bool QNoCollision() const { return ((uiFilter >> 14) & 1) != 0; }
     void SetNoCollision(bool abTF) {
         if (abTF)
             uiFilter |= 0x4000;
         else
             uiFilter &= ~0x4000;
     }
-    bool QMoppScaled() const;
+    bool QMoppScaled() const { return ((uiFilter >> 13) & 1) != 0; }
     void SetMoppScaled(bool abTF) {
         if (abTF)
             uiFilter |= 0x2000;
@@ -38,7 +38,11 @@ public:
     bool QBipLayer() const { return (uiFilter & 0x7F) == 8 || ((uiFilter & 0x7F) >= 32 && (uiFilter & 0x7F) <= 33); }
     bool QCCBumper() const;
     void SetCCTriggerOnly(bool);
-    bool GetCCTriggerOnly() const;
+    bool GetCCTriggerOnly() const {
+        if ((uiFilter & 0x7F) == 30)
+            return (uiFilter & 0x8000) ? true : false;
+        return false;
+    }
     COL_LAYER_MIGRATION GetLayer() const { return static_cast<COL_LAYER_MIGRATION>(uiFilter & 0x7F); }
     void SetLayer(COL_LAYER_MIGRATION);
     void SetQueryLayer(unsigned int);

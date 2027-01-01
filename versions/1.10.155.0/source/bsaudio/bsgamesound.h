@@ -383,7 +383,7 @@ protected:
 #endif
 #ifdef BETAVERSION
 public:
-    void SetDebugID(const BSFixedString &arDebugID);
+    void SetDebugID(const BSFixedString &arDebugID) { DebugIdentifier = arDebugID; }
     float GetEmitterAngle() const;
 #endif
 };

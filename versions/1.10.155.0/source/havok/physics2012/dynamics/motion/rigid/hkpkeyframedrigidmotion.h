@@ -19,7 +19,7 @@ public:
     static const hkClass &staticClass();
     hkpKeyframedRigidMotion(hkFinishLoadedObjectFlag flag) : hkpMotion(flag) {}
 protected:
-    hkpKeyframedRigidMotion();
+    hkpKeyframedRigidMotion() { m_savedMotion = 0; }
 public:
     hkpKeyframedRigidMotion(const hkVector4f &, const hkQuaternionf &);
     virtual ~hkpKeyframedRigidMotion();
@@ -52,7 +52,7 @@ private:
     hkpMaxSizeMotion(const hkpMaxSizeMotion &);
 public:
     hkpMaxSizeMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
-    hkpMaxSizeMotion();
+    hkpMaxSizeMotion() { m_savedMotion = 0; }
 private:
     void operator=(const hkpMaxSizeMotion &);
 public:

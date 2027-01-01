@@ -37,7 +37,7 @@ public:
     virtual hkMeshMaterial *createMaterial();
     virtual hkMeshMaterial *cloneMaterial(const hkMeshMaterial *);
     virtual hkMeshTexture *createTexture();
-    virtual void update();
+    virtual void update() {}
     virtual void freeResources();
     virtual const hkClass *getClassType() const;
     bool isSkinnedFormat(const hkVertexFormat &);

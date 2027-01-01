@@ -41,7 +41,7 @@ public:
     virtual void castRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &) const;
     virtual float getMaximumProjection(const hkVector4f &) const;
     virtual const hkpShapeContainer *getContainer() const;
-    virtual bool isWeldingEnabled() const;
+    virtual bool isWeldingEnabled() const { return !m_disableWelding; }
     static const hkInternalClassMember Members[];
     hkBool m_disableWelding;
     hkEnum<CollectionType, unsigned char> m_collectionType;

@@ -210,3 +210,5 @@ struct ShapeCastVisitor {
 };
 
 }  // namespace
+
+#include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphaseutils.inl"

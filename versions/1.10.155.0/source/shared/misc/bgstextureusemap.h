@@ -31,7 +31,7 @@ class BGSTextureUseMap {
 public:
     class TextureUse : public BSShaderProperty::ForEachVisitor {
     public:
-        TextureUse(BGSTextureUseMap *apTextureUseMap, TESForm *apForm);
+        TextureUse(BGSTextureUseMap *apTextureUseMap, TESForm *apForm) : pTextureUseMap(apTextureUseMap), pForm(apForm) {}
         BSVisit::BSVisitControl operator()(BSGeometry *apTexture);
         virtual int operator()(NiTexture *apTexture);
         BGSTextureUseMap *pTextureUseMap;

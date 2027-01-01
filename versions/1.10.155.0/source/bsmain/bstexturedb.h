@@ -112,7 +112,7 @@ struct DBTraits {
         bool AllowDegrade;
 #ifdef BETAVERSION
     public:
-        MEM_CONTEXT QContext() const;
+        MEM_CONTEXT QContext() const { return eContext; }
 #endif
     };
     typedef NiPointer<NiTexture> StorageType;

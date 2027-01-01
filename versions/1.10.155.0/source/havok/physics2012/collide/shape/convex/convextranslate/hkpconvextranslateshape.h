@@ -24,9 +24,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpConvexTranslateShape);
     static const hkClass &staticClass();
     hkpConvexTranslateShape(hkFinishLoadedObjectFlag);
-    hkpConvexTranslateShape(const hkpConvexShape *childShape, const hkVector4f &translation, hkpShapeContainer::ReferencePolicy ref);
+    hkpConvexTranslateShape(const hkpConvexShape *childShape, const hkVector4f &translation, hkpShapeContainer::ReferencePolicy ref = hkpShapeContainer::REFERENCE_POLICY_INCREMENT) :
+        hkpConvexTransformShapeBase(hkcdShapeType::CONVEX_TRANSLATE, childShape->getRadius(), childShape, ref) {
+        m_translation.setXYZ_0(translation);
+        m_childShapeSizeForSpu = 0;
+    }
     hkpConvexTranslateShape();
-    const hkpConvexShape *getChildShape() const;
+    const hkpConvexShape *getChildShape() const { return static_cast<const hkpConvexShape *>(m_childShape.getChild()); }
     virtual void getSupportingVertex(const hkVector4f &, hkcdVertex &) const;
     virtual void convertVertexIdsToVertices(const unsigned short *, int, hkcdVertex *) const;
     virtual void getCentre(hkVector4f &) const;

@@ -11,11 +11,11 @@ public:
         Empty,
     };
     bhkMigrationAutoWorldMark(const bhkMigrationAutoWorldMark &);
-    bhkMigrationAutoWorldMark(hkpWorld *apWorld, MarkType aeMark);
+    bhkMigrationAutoWorldMark(hkpWorld *apWorld, MarkType aeMark) : pWorld(apWorld), eMark(aeMark) { MarkWorld(); }
     bhkMigrationAutoWorldMark(const bhkMigrationWorld *apWorld, MarkType aeMark);
     bhkMigrationAutoWorldMark();
     const bhkMigrationAutoWorldMark &operator=(const bhkMigrationAutoWorldMark &);
-    ~bhkMigrationAutoWorldMark();
+    ~bhkMigrationAutoWorldMark() { UnmarkWorld(); }
 private:
     void MarkWorld() const;
     void UnmarkWorld() const;

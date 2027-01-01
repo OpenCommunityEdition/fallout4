@@ -16,7 +16,10 @@ struct hkpProcessCollisionOutput : public hkpProcessCollisionData {
     };
     struct PotentialInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PotentialInfo);
-        void reset();
+        void reset() {
+            m_firstFreePotentialContact = m_potentialContacts;
+            m_firstFreeRepresentativeContact = m_representativeContacts;
+        }
         ContactRef *m_firstFreePotentialContact;
         hkpProcessCdPoint **m_firstFreeRepresentativeContact;
         hkpProcessCdPoint *m_representativeContacts[256];
@@ -25,9 +28,9 @@ struct hkpProcessCollisionOutput : public hkpProcessCollisionData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpProcessCollisionOutput);
     hkpProcessCollisionOutput(hkpConstraintOwner *);
     void reset();
-    hkpProcessCdPoint *reserveContactPoints(int);
+    hkpProcessCdPoint *reserveContactPoints(int) { return m_firstFreeContactPoint; }
     void commitContactPoints(int);
     void uncommitContactPoints(int);
-    void abortContactPoints(int);
+    void abortContactPoints(int) {}
     hkPadSpu<PotentialInfo *> m_potentialContacts;
 };

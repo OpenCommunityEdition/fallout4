@@ -455,13 +455,18 @@ private:
     static BSShaderManager Instance;
 #ifdef BETAVERSION
 public:
-    static void EnableShadows(bool abShadows);
+    static void EnableShadows(bool abShadows) {
+        if (abShadows)
+            iEnabledPasses |= 0x10;
+        else
+            iEnabledPasses &= ~0x10;
+    }
     static bool GetShadows();
-    static void SetEnabledPasses(int aiEnabledPasses);
-    static int GetEnabledPasses();
+    static void SetEnabledPasses(int aiEnabledPasses) { iEnabledPasses = aiEnabledPasses; }
+    static int GetEnabledPasses() { return iEnabledPasses; }
     static const char *QLoadWarningFile();
     static void SetLoadWarningFile(const char *apFilename);
-    static bool GetRenderDebugTexture();
+    static bool GetRenderDebugTexture() { return pDebugTextureViewer != 0; }
     static void RenderDebugTexture();
     static void SetDebugRenderTexture(int aiRenderTarget);
 #endif

@@ -32,9 +32,9 @@ public:
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
     const hkpSampledHeightFieldShape *getHeightFieldShape() const;
-    float getRadius() const;
+    float getRadius() const { return m_radius; }
     void setRadius(float);
-    const hkVector4f &getTriangleExtrusion() const;
+    const hkVector4f &getTriangleExtrusion() const { return m_triangleExtrusion; }
     void setTriangleExtrusion(const hkVector4f &);
 protected:
     int getXFromShapeKey(unsigned int) const;

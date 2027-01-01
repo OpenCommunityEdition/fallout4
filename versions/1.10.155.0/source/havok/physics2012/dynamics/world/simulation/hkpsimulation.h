@@ -42,20 +42,20 @@ public:
     virtual hkpStepResult integrate(float);
     virtual hkpStepResult collide();
     virtual hkpStepResult advanceTime();
-    virtual hkpStepResult stepBeginSt(hkJobQueue *, float);
-    virtual hkpStepResult finishMtStep(hkJobQueue *, hkThreadPool *);
-    virtual void getMultithreadConfig(hkpMultithreadConfig &);
-    virtual void setMultithreadConfig(const hkpMultithreadConfig &, hkJobQueue *);
+    virtual hkpStepResult stepBeginSt(hkJobQueue *, float) { return HK_STEP_RESULT_SUCCESS; }
+    virtual hkpStepResult finishMtStep(hkJobQueue *, hkThreadPool *) { return HK_STEP_RESULT_SUCCESS; }
+    virtual void getMultithreadConfig(hkpMultithreadConfig &) {}
+    virtual void setMultithreadConfig(const hkpMultithreadConfig &, hkJobQueue *) {}
     virtual void collideEntitiesDiscrete(hkpEntity **, int, hkpWorld *, const hkStepInfo &, FindContacts);
     virtual void resetCollisionInformationForEntities(hkpEntity **, int, hkpWorld *, ResetCollisionInformation);
-    virtual void assertThereIsNoCollisionInformationForEntities(hkpEntity **, int, hkpWorld *);
-    virtual void removeCollisionInformationForAgent(hkpAgentNnEntry *);
-    virtual void assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry *);
+    virtual void assertThereIsNoCollisionInformationForEntities(hkpEntity **, int, hkpWorld *) {}
+    virtual void removeCollisionInformationForAgent(hkpAgentNnEntry *) {}
+    virtual void assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry *) {}
 protected:
     virtual void reintegrateAndRecollideEntities(hkpEntity **, int, hkpWorld *, int);
     virtual void collideInternal(const hkStepInfo &);
 public:
-    virtual void warpTime(float);
+    virtual void warpTime(float) {}
     HK_DECLARE_CLASS_ALLOCATOR(hkpSimulation);
     static const hkClass &staticClass();
     hkpSimulation(hkFinishLoadedObjectFlag);
@@ -65,10 +65,10 @@ public:
     void setFrameTimeMarker(float);
     bool isSimulationAtMarker();
     bool isSimulationAtPsi() const;
-    float getCurrentTime();
-    float getCurrentPsiTime();
-    float getSimulateUntilTime();
-    float getPhysicsDeltaTime();
+    float getCurrentTime() { return m_currentTime; }
+    float getCurrentPsiTime() { return m_currentPsiTime; }
+    float getSimulateUntilTime() { return m_simulateUntilTime; }
+    float getPhysicsDeltaTime() { return m_physicsDeltaTime; }
     float getFrameMarkerPsiSnap();
     static void collideEntitiesBroadPhaseDiscrete(hkpEntity **, int, hkpWorld *);
     void collideEntitiesNarrowPhaseDiscrete(hkpEntity **, int, const hkpProcessCollisionInput &, FindContacts);

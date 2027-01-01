@@ -32,7 +32,7 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMassChangerModifierConstraintAtom);
     hkpMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpMassChangerModifierConstraintAtom();
-    int numSolverResults() const;
+    int numSolverResults() const { return 0; }
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     void collisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     int getConstraintInfo(hkpConstraintInfo &) const;
@@ -47,7 +47,7 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCenterOfMassChangerModifierConstraintAtom);
     hkpCenterOfMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpCenterOfMassChangerModifierConstraintAtom();
-    int numSolverResults() const;
+    int numSolverResults() const { return 0; }
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     void collisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     int getConstraintInfo(hkpConstraintInfo &) const;
@@ -64,8 +64,8 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom {
     hkpSoftContactModifierConstraintAtom();
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     void collisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
-    int numSolverResults() const;
-    int getConstraintInfo(hkpConstraintInfo &) const;
+    int numSolverResults() const { return 0; }
+    int getConstraintInfo(hkpConstraintInfo &) const { return 0; }
     static const hkInternalClassMember Members[];
     static const unsigned short ADDITIONAL_SCHEMA_SIZE;
     float m_tau;
@@ -77,8 +77,8 @@ struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAto
     static const hkClass &staticClass();
     hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpViscousSurfaceModifierConstraintAtom();
-    int getConstraintInfo(hkpConstraintInfo &) const;
-    int numSolverResults() const;
+    int getConstraintInfo(hkpConstraintInfo &) const { return 0; }
+    int numSolverResults() const { return 0; }
     static const hkInternalClassMember Members[];
     static const unsigned short ADDITIONAL_SCHEMA_SIZE;
 };
@@ -88,12 +88,12 @@ struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
     static const hkClass &staticClass();
     hkpMovingSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpMovingSurfaceModifierConstraintAtom();
-    int numSolverResults() const;
+    int numSolverResults() const { return 0; }
     int getConstraintInfo(hkpConstraintInfo &) const;
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     void collisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
-    const hkVector4f &getVelocity() const;
-    hkVector4f &getVelocity();
+    const hkVector4f &getVelocity() const { return m_velocity; }
+    hkVector4f &getVelocity() { return m_velocity; }
     static const hkInternalClassMember Members[];
     static const unsigned short ADDITIONAL_SCHEMA_SIZE;
     hkVector4f m_velocity;
@@ -104,7 +104,7 @@ struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom {
     static const hkClass &staticClass();
     hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpIgnoreModifierConstraintAtom();
-    int numSolverResults() const;
+    int numSolverResults() const { return 0; }
     int getConstraintInfo(hkpConstraintInfo &) const;
     static const hkInternalClassMember Members[];
 };

@@ -105,7 +105,7 @@ private:
 #ifdef BETAVERSION
 public:
     unsigned __int64 GetNotesLength() const;
-    const char *GetNotes() const;
-    void SetNotes(const char *apNotes);
+    const char *GetNotes() const { return cNotes.QString(); }
+    void SetNotes(const char *apNotes) { cNotes.Set(apNotes, 0); }
 #endif
 };

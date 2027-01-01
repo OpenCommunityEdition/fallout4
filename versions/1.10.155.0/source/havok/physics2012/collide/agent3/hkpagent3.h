@@ -18,7 +18,7 @@ struct hkpAgentEntry {
 
 struct hkpAgent3Input {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAgent3Input);
-    hkpAgent3Input();
+    hkpAgent3Input() { m_overrideBodyA = 0; }
     hkPadSpu<const hkpCdBody *> m_bodyA;
     hkPadSpu<const hkpCdBody *> m_bodyB;
     hkPadSpu<const hkpCdBody *> m_overrideBodyA;

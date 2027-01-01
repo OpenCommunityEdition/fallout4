@@ -55,7 +55,11 @@ public:
     static void SetAlwaysReportTransform(bool);
     static void SetTransChangeCallback(void (*apFunc)(bhkNPCollisionObjectBase *, unsigned int)) { pTransChangeFunc = apFunc; }
     bool QNotify() const { return ((static_cast<unsigned int>(m_uFlags) >> 2) & 1) != 0; }
-    void SetNotify(bool abTF);
+    void SetNotify(bool abTF) {
+        m_uFlags.SetBit(abTF, NOTIFY_POS);
+        if (abTF)
+            SetSetLocal(true);
+    }
     bool QSetLocal() const { return ((static_cast<unsigned int>(m_uFlags) >> 3) & 1) != 0; }
     void SetSetLocal(bool abTF) { m_uFlags.SetBit(abTF, 8); }
     void LockMotion() { LockMotionImpl(); }

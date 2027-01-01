@@ -48,7 +48,7 @@ public:
     bhkPhysicsSystem();
     bool CreateInstance(bhkWorld &arWorld, const hkTransformf &arInitialTransf);
     bool ReleaseInstance();
-    bool HasInstance() const;
+    bool HasInstance() const { return spSystemInstance != nullptr; }
     bool HasInstanceInWorld(bhkWorld &arWorld) const;
     bool IsSameInstance(hknpPhysicsSystem *apSystemInstance) const;
     hknpBodyId GetBodyId(unsigned int auiBodyIdx) const;

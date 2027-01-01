@@ -193,7 +193,11 @@ public:
     static void SetAllowSizeRestrictedHeapUse(bool);
     static bool QRunningProcessMemoryProblem();
     unsigned int ProcessMemoryProblem(IMemoryHeap *, int, bool *, unsigned __int64);
+#ifdef BETAVERSION
+    static IMemoryTracker *&QTrackerPtr();
+#else
     static IMemoryTracker *QTrackerPtr() { return nullptr; }
+#endif
 protected:
     void AddPool(unsigned int aiBlockSize, unsigned int aiPoolSize, char *apDesc, unsigned int aiInitialSize);
     void CreatePoolStore(unsigned int aAddressRangeSize, unsigned int aInitialCommit);

@@ -456,6 +456,7 @@ public:
     void SetPresentInterval(unsigned int aInterval);
     RenderStatsEntry *QRenderStats(RenderStatsGroup aRSG);
     RenderStatsEntry *GetRenderStatsTotal(RenderStatsEntry *apRenderStatsA);
+    RenderStatsEntry *GetRenderStatsTotal();
 #endif
 };
 
@@ -479,6 +480,8 @@ inline RenderStatsEntry *Renderer::GetRenderStatsTotal(RenderStatsEntry *apRende
     }
     return &rentryTotal;
 }
+
+inline RenderStatsEntry *Renderer::GetRenderStatsTotal() { return GetRenderStatsTotal(pCurContext->RenderStatsA); }
 
 struct AutoDebugMarker {
     AutoDebugMarker(const char *apName);

@@ -36,7 +36,7 @@ public:
 protected:
     hkResult prepareCollisionPartnersProcess(hkpAgent3ProcessInput &, hkArray<unsigned int, hkContainerHeapAllocator> &);
     hkpBvTreeStreamAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
-    virtual ~hkpBvTreeStreamAgent();
+    virtual ~hkpBvTreeStreamAgent() {}
 public:
     static hkpCollisionAgent *createShapeBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     static hkpCollisionAgent *createBvTreeShapeAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);

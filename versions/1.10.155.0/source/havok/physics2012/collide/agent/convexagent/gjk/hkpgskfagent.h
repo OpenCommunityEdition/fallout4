@@ -24,7 +24,7 @@ public:
     virtual void createZombie(unsigned short);
 protected:
     hkpGskfAgent(const hkpCdBody &, const hkpCdBody &, hkpContactMgr *);
-    virtual ~hkpGskfAgent();
+    virtual ~hkpGskfAgent() {}
     void processCollisionNoTim(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, int, hkpProcessCollisionOutput &);
 public:
     static hkpCollisionAgent *createGskfAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);

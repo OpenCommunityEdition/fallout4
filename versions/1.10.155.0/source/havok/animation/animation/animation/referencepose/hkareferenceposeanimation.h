@@ -23,7 +23,7 @@ public:
     virtual int getSizeInBytes() const { return 64; }
     virtual bool requiresSkeleton() const { return true; }
     virtual const hkaSkeleton * getSkeleton() const { return m_skeleton; }
-    virtual void setSkeleton(const hkaSkeleton *);
+    virtual void setSkeleton(const hkaSkeleton *apHkaSkeleton) { m_skeleton = apHkaSkeleton; }
     int getNumBones() const;
     int getNumFloatSlots() const;
     virtual int getNumDataChunks(unsigned int, float) const;

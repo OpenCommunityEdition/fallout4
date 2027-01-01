@@ -609,7 +609,10 @@ public:
     void SetIsHiddenDoor(bool abVal);
     virtual bool GetIgnoredBySandbox() const;
     void SetIgnoredBySandbox(bool abVal);
-    void SetLODRespectsEnableState(bool abValue);
+    void SetLODRespectsEnableState(bool abValue) {
+        if (data.pObjectReference && data.pObjectReference->GetFormType() == STAT_ID)
+            SetFormFlags(0x100, abValue);
+    }
     bool QLODRespectsEnableState() const {
         return data.pObjectReference && data.pObjectReference->GetFormType() == STAT_ID && ((GetFormFlags() & 0x100) ? true : false);
     }

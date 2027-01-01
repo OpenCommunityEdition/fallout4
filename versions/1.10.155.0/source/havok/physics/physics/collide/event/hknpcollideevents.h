@@ -15,7 +15,7 @@ struct hknpManifoldStatusEvent : public hknpBinaryBodyEvent {
         MANIFOLD_DESTROYED,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpManifoldStatusEvent);
-    hknpManifoldStatusEvent(hknpBodyId, unsigned int, hknpBodyId, unsigned int, hknpManifoldCollisionCache *, Status);
+    hknpManifoldStatusEvent(hknpBodyId bodyIdA, unsigned int shapeKeyA, hknpBodyId bodyIdB, unsigned int shapeKeyB, hknpManifoldCollisionCache *manifoldCache, Status status);
     unsigned int involvesTriggerMaterial() const;
     const char *getStatusAsString() const;
     void printCommand(hknpWorld *, hkOstream &) const;
@@ -26,7 +26,7 @@ struct hknpManifoldStatusEvent : public hknpBinaryBodyEvent {
 
 struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpManifoldProcessedEvent);
-    hknpManifoldProcessedEvent(hknpBodyId, unsigned int, hknpBodyId, unsigned int);
+    hknpManifoldProcessedEvent(hknpBodyId bodyIdA, unsigned int shapeKeyA, hknpBodyId bodyIdB, unsigned int shapeKeyB);
     unsigned int involvesTriggerMaterial() const;
     unsigned int wasManifoldReused() const { return m_manifold.m_numPoints == -1; }
     int getNumContactPoints() const;
@@ -53,10 +53,16 @@ struct hknpTriggerEvent : public hknpBinaryBodyEvent {
         SOURCE_CONTACT_SOLVER,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpTriggerEvent);
-    hknpTriggerEvent(hknpBodyId, unsigned int, hknpBodyId, unsigned int, Source, Status);
+    hknpTriggerEvent(hknpBodyId bodyIdA, unsigned int shapeKeyA, hknpBodyId bodyIdB, unsigned int shapeKeyB, Source source, Status status)
+        : hknpBinaryBodyEvent(hknpEventType::TRIGGER, sizeof(hknpTriggerEvent), bodyIdA, bodyIdB), m_source(source), m_status(status) {
+        m_shapeKeys[0] = shapeKeyA;
+        m_shapeKeys[1] = shapeKeyB;
+    }
     hknpTriggerEvent(hknpBodyId, hknpBodyId, Source, Status);
     void printCommand(hknpWorld *, hkOstream &) const;
     hkEnum<Source, unsigned char> m_source;
     hkEnum<Status, unsigned char> m_status;
     unsigned int m_shapeKeys[2];
 };
+
+#include "havok/physics/physics/collide/event/hknpcollideevents.inl"

@@ -23,8 +23,11 @@ public:
         hknpBodyId m_bodyIdB;
     };
     struct MapOperations {
-        static unsigned int hash(Key, unsigned int);
-        static void invalidate(Key &);
+        static unsigned int hash(Key key, unsigned int mod) { return static_cast<unsigned int>(mod & key.m_bodyIdB.value() * static_cast<unsigned __int64>(static_cast<int>(0x9E3779B1))); }
+        static void invalidate(Key &key) {
+            key.m_bodyIdA = hknpBodyId(hknpBodyId::INVALID);
+            key.m_bodyIdB = hknpBodyId(hknpBodyId::INVALID);
+        }
         static unsigned int isValid(Key);
         static unsigned int equal(Key, Key);
     };
@@ -50,10 +53,12 @@ public:
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, hknpBodyId, hknpBodyId) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;
 protected:
-    void calcKey(hknpBodyId, hknpBodyId, Key &) const;
+    void calcKey(hknpBodyId bodyIdA, hknpBodyId bodyIdB, Key &keyOut) const;
     bool _isCollisionEnabled(hknpBodyId, hknpBodyId) const;
 public:
     static const hkInternalClassMember Members[];
     hkMap<Key, unsigned int, MapOperations, hkContainerHeapAllocator> m_disabledPairs;
     hkRefPtr<const hknpCollisionFilter> m_childFilter;
 };
+
+#include "havok/physics/physics/collide/filter/pair/hknppaircollisionfilter.inl"

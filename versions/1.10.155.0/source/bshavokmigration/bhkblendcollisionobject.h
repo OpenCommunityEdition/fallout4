@@ -43,27 +43,27 @@ public:
     bhkBlendCollisionObject(NiAVObject *apObject);
     bhkBlendCollisionObject();
     virtual ~bhkBlendCollisionObject();
-    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
+    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject() { return this; }
     virtual void hktoNiTransform();
     virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void UpdateWorldData(NiUpdateData &arUpdateData);
     virtual void SetMotionType(hkpMotion::MotionType aeType, bhkWorldObject *apObject, bool abAllowActivate);
     void ForceUpdateWorldData();
     void UpdateAddedToWorld();
-    bool QBlendPos() const;
-    void SetBlendPos(bool abTF);
-    bool QAlwaysBlend() const;
+    bool QBlendPos() const { return ((static_cast<unsigned int>(m_uFlags) >> 8) & 1) != 0; }
+    void SetBlendPos(bool abTF) { m_uFlags.SetBit(abTF, 256); }
+    bool QAlwaysBlend() const { return ((static_cast<unsigned int>(m_uFlags) >> 9) & 1) != 0; }
     void SetAlwaysBlend(bool);
-    float QVelGain() const;
-    float QHeirGain() const;
-    void SetVelGain(float afGain);
-    void SetHeirGain(float afGain);
+    float QVelGain() const { return fVelGain; }
+    float QHeirGain() const { return fHeirGain; }
+    void SetVelGain(float afGain) { fVelGain = afGain; }
+    void SetHeirGain(float afGain) { fHeirGain = afGain; }
     static bhkBlendCollisionObject *GetbhkBlendCollisionObject(NiAVObject *apObject);
     static bhkBlendCollisionObject *GetFirstCollisionObject(NiNode *apBip);
     static const BLENDVALUES &GetDefGains(unsigned int);
     static const BLENDVALUES &GetDefGains(BIPED_PART_MIGRATION);
-    bhkMigrationWorld *GetStoredWorld() const;
-    void SetStoredWorld(bhkMigrationWorld *apWorld);
+    bhkMigrationWorld *GetStoredWorld() const { return pStoredWorld; }
+    void SetStoredWorld(bhkMigrationWorld *apWorld) { pStoredWorld = apWorld; }
     bool GetForceAdd() const;
     void IncForceAdd();
     void DecForceAdd();

@@ -13,7 +13,15 @@ struct BetaCommentEvent {
 private:
     BetaCommentEvent(const BCEvents::BetaCommentEvent &);
 public:
-    BetaCommentEvent(const TESObjectREFR &arRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation, const BSStringT<char, -1, DynamicMemoryManagementPol> &arComment, const char *apDB, const char *apTable, unsigned int auiEventID);
+    BetaCommentEvent(const TESObjectREFR &arRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation, const BSStringT<char, -1, DynamicMemoryManagementPol> &arComment, const char *apDB, const char *apTable, unsigned int auiEventID) :
+        rRef(arRef),
+        CameraPosition(arCameraPosition),
+        CameraOrientation(arCameraOrientation),
+        rComment(arComment),
+        pDB(apDB),
+        pTable(apTable),
+        uiEventID(auiEventID) {
+    }
 private:
     BCEvents::BetaCommentEvent &operator=(const BCEvents::BetaCommentEvent &);
 public:

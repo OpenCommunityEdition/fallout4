@@ -20,7 +20,10 @@ class hclClothContext : public hkReferencedObject, public hkProcessContext {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclClothContext);
     hclClothContext();
-    virtual ~hclClothContext();
+    virtual ~hclClothContext() {
+        for (int i = m_worlds.getSize() - 1; i >= 0; i--)
+            removeWorld(m_worlds[i]);
+    }
     static void registerAllClothProcesses();
     virtual const char * getType() { return "cloth"; }
     void addWorld(hclWorld *);

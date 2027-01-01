@@ -51,8 +51,8 @@ public:
         ~hkpMoppMaxList();
         void addElement(hkpMoppCompilerPrimitive *);
         hkpMoppCompilerPrimitive *elementAt(int);
-        hkpMoppCompilerPrimitive *getLastRemovedElement();
-        int size();
+        hkpMoppCompilerPrimitive *getLastRemovedElement() { return lastRemovedElement; }
+        int size() { return m_currentNumElements; }
         void removeElementsLessThan(float);
         void removeOverflowElements(int);
         void removeAllElements();

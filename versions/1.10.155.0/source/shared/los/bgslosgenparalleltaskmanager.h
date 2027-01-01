@@ -26,7 +26,7 @@ protected:
 
 class BGSLOSGenParallelTaskThread : public BSLinearTaskThread {
 public:
-    BGSLOSGenParallelTaskThread();
+    BGSLOSGenParallelTaskThread() : pTask(nullptr) {}
     virtual void RunLinearTasks();
     void StartTask(BGSLOSGenParallelTask *apTask);
     void WaitForTask();

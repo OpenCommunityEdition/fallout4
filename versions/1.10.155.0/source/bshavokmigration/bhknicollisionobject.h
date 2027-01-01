@@ -51,7 +51,7 @@ public:
     virtual void ClearVelocities() = 0;
     virtual void SetMotionType(hkpMotion::MotionType, bhkWorldObject *, bool) = 0;
     virtual bool QKeyframe();
-    virtual bool QIncludedInSkeleton() const;
+    virtual bool QIncludedInSkeleton() const { return true; }
     virtual void SetDebugDisplay(bool abTF);
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     void CopyMembers(bhkNiCollisionObject *apDest, NiCloningProcess &arCloneData);
@@ -64,16 +64,19 @@ public:
 protected:
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;
-    void SetBit(bool bVal, unsigned short uMask);
-    bool GetBit(unsigned short uMask) const;
+    void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned short uMask) const { return (m_uFlags.QFlags() & uMask) != 0; }
 public:
     bhkNiCollisionObject(NiAVObject *apObject);
     bhkNiCollisionObject();
     virtual ~bhkNiCollisionObject();
-    virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
+    virtual bhkNiCollisionObject *IsBhkNiCollisionObject() { return this; }
     static void SetTransChangeCallback(void (*)(bhkNiCollisionObject *, unsigned int));
-    void NotifyTransChange(unsigned int auiFlags);
-    bhkWorldObject *GetWorldObject();
+    void NotifyTransChange(unsigned int auiFlags) {
+        if (pTransChangeFunc)
+            pTransChangeFunc(this, auiFlags);
+    }
+    bhkWorldObject *GetWorldObject() { return spWorldObject; }
     void SetWorldObject(bhkWorldObject *apWorldObject);
     bool IsFaceDown() const;
     virtual void UpdateWorldData(NiUpdateData &arUpdateData);
@@ -83,20 +86,20 @@ public:
     static void ResetSim(NiAVObject *apObject, bool abRecurse);
     static void SetDebugDisplayCallback(void (*)(BSGeometry *, const NiColor &));
     static void (*GetDebugDisplayCallback())(BSGeometry *, const NiColor &);
-    bool QDebugDisplay() const;
-    bool QActive() const;
-    void SetActive(bool abTF);
-    void SetReset(bool abTF);
-    bool QReset() const;
-    bool QNotify() const;
+    bool QDebugDisplay() const { return ((static_cast<unsigned int>(m_uFlags) >> 4) & 1) != 0; }
+    bool QActive() const { return (m_uFlags.QFlags() & 1) != 0; }
+    void SetActive(bool abTF) { m_uFlags.SetBit(abTF, 1); }
+    void SetReset(bool abTF) { m_uFlags.SetBit(abTF, 64); }
+    bool QReset() const { return ((static_cast<unsigned int>(m_uFlags) >> 6) & 1) != 0; }
+    bool QNotify() const { return ((static_cast<unsigned int>(m_uFlags) >> 2) & 1) != 0; }
     void SetNotify(bool);
-    bool QSetLocal() const;
-    void SetSetLocal(bool abTF);
-    bool QSyncOnUpdate() const;
-    void SetSyncOnUpdate(bool abTF);
-    bool QDismemberedLimb() const;
+    bool QSetLocal() const { return ((static_cast<unsigned int>(m_uFlags) >> 3) & 1) != 0; }
+    void SetSetLocal(bool abTF) { m_uFlags.SetBit(abTF, 8); }
+    bool QSyncOnUpdate() const { return ((static_cast<unsigned int>(m_uFlags) >> 7) & 1) != 0; }
+    void SetSyncOnUpdate(bool abTF) { m_uFlags.SetBit(abTF, 128); }
+    bool QDismemberedLimb() const { return ((static_cast<unsigned int>(m_uFlags) >> 11) & 1) != 0; }
     void SetDismemberdLimb(bool);
-    bool QAnimTargeted() const;
+    bool QAnimTargeted() const { return ((static_cast<unsigned int>(m_uFlags) >> 10) & 1) != 0; }
     void SetAnimTargeted(bool);
     void ForceNoSync();
     virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
@@ -107,7 +110,7 @@ public:
     static void EnableCollision(NiAVObject *apObject, bool abEnable);
     static SYNCMODE QSyncMode();
     static void SetSyncMode(SYNCMODE);
-    static bool QAlwaysReportTransform();
+    static bool QAlwaysReportTransform() { return bAlwaysReportTransform; }
     static void SetAlwaysReportTransform(bool);
 protected:
     void Init();

@@ -61,7 +61,7 @@ public:
 private:
     void ClearButtons();
     bool SetButtonArrayIfDifferent(const BSTSmallArray<MultiActivateManager::ButtonInfo, 4> &arButtonsA);
-    BSReadWriteLock RWLock;
+    mutable BSReadWriteLock RWLock;
     BSTArray<BSTSmartPointer<IMultiActivateUser> > UsersList;
     BSTSmallArray<MultiActivateManager::ButtonInfo, 4> ButtonsDataA;
     BSTValueEventSource<MultiActivateUseRolloverEvent> UseRollover;

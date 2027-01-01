@@ -45,7 +45,12 @@ public:
     public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MappingTree);
         MappingTree();
-        ~MappingTree();
+        ~MappingTree() {
+            if (m_left)
+                delete m_left;
+            if (m_right)
+                delete m_right;
+        }
         void getKeys(hkArray<unsigned int, hkContainerHeapAllocator> &, const int);
         int getNumKeys();
         hkArray<TriangleMapping, hkContainerHeapAllocator> m_triangles;

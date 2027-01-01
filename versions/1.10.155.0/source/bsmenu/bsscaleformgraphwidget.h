@@ -35,7 +35,7 @@ protected:
     void RedrawGraph();
 private:
     void PlotLineData(const BSScaleformGraphWidget::GraphLine &arLine);
-    BSScaleformGraphWidget *GetThis();
+    BSScaleformGraphWidget *GetThis() { return this; }
 protected:
     BSScaleformWidget ScaleformWidget;
     BSTArray<BSScaleformGraphWidget::GraphLine> GraphLines;

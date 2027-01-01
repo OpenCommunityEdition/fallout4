@@ -12,7 +12,7 @@ template <class T> class NiTPrimitiveArray;
 class hkPhantomCinfo : public hkWorldObjectCinfo {
 public:
     hkPhantomCinfo() {}
-    void WriteCInfo(NiStream &arStream) const;
+    void WriteCInfo(NiStream &arStream) const { hkWorldObjectCinfo::WriteCInfo(arStream); }
 };
 
 class bhkPhantom : public bhkWorldObject {

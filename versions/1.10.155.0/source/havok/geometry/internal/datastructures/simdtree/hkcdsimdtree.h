@@ -90,7 +90,7 @@ struct hkcdSimdTree : public hkBaseObject {
         virtual ~BuildContext() {}
         virtual void onBuildHierarchy(bool multithreaded, int numBranches, int reservedNodes) {}
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BuildContext);
-        BuildContext();
+        BuildContext() : m_parallel(0), m_numLevelToUnfold(1), m_log2ClusterSize(0), m_singlePassThreshold(32), m_refitOnly(false) {}
         IParallelBuild *m_parallel;
         int m_numLevelToUnfold;
         int m_log2ClusterSize;

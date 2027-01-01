@@ -154,7 +154,7 @@ protected:
     BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *> > DisplayItemModelsA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> IconBG_CachedColorFXInfosA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> IconBG_CachedBackgroundFXInfosA;
-    BSReadWriteLock IconBG_CachedQuadsLock;
+    mutable BSReadWriteLock IconBG_CachedQuadsLock;
     Inventory3DManager _3DModelManager;
     BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> > spLoadTaskA;
     BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> UpDownGlassAnimationInterpolator;

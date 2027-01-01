@@ -39,7 +39,7 @@ public:
         : hclOperator(flag), m_inputTrianglesSubset(flag), m_triangleVertexPairs(flag), m_triangleVertexStartForVertex(flag) {}
 
     hclMeshMeshDeformOperator();
-    virtual ~hclMeshMeshDeformOperator();
+    virtual ~hclMeshMeshDeformOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

@@ -46,3 +46,5 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector {
     ~hknpShapeCollectorWithInplaceTriangle() {}
     hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
+
+#include "havok/physics/physics/collide/shape/hknpshapecollector.inl"

@@ -23,7 +23,7 @@ public:
     static const hkClass &staticClass();
     hkpConstraintMotor(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkpConstraintMotor();
-    MotorType getType() const;
+    MotorType getType() const { return m_type; }
     static const hkInternalClassMember Members[];
     hkEnum<MotorType, signed char> m_type;
 };

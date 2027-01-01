@@ -82,8 +82,14 @@ public:
     void SetFresnelPower(float afFresnelPower);
     void SetWetnessControl_SpecScale(float afWetnessControl_SpecScale);
     void SetWetnessControl_SpecPowerScale(float afWetnessControl_SpecPowerScale);
-    void SetWetnessControl_SpecMin(float afWetnessControl_SpecMin);
-    void SetWetnessControl_EnvMapScale(float afWetnessControl_EnvMapScale);
+    void SetWetnessControl_SpecMin(float afWetnessControl_SpecMin) {
+        if (afWetnessControl_SpecMin != -1.0f)
+            *reinterpret_cast<float *>(&pMaterial[2].uiHashKey) = afWetnessControl_SpecMin;
+    }
+    void SetWetnessControl_EnvMapScale(float afWetnessControl_EnvMapScale) {
+        if (afWetnessControl_EnvMapScale != -1.0f)
+            *reinterpret_cast<float *>(&pMaterial[2].uiUniqueCode) = afWetnessControl_EnvMapScale;
+    }
     void SetWetnessControl_FresnelPower(float afWetnessControl_FresnelPower);
     void SetWetnessControl_Metalness(float afWetnessControl_Metalness);
     void SetWetnessControl_ScreenSpaceReflection(bool abWetnessControl_ScreenSpaceReflection);

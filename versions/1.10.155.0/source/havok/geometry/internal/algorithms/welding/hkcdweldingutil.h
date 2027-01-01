@@ -11,7 +11,7 @@ namespace hkcdGsk { struct Cache; struct GetClosestPointInput; struct GetClosest
 
 struct hkcdWeldingUtil {
     struct Config {
-        Config(float);
+        Config(float radiusA) : m_radiusA(radiusA), m_tolerance(0.05f) {}
         float m_radiusA;
         float m_tolerance;
     };

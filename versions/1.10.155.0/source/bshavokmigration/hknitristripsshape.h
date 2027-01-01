@@ -18,7 +18,7 @@ struct hkpShapeBufferStorage;
 
 class MaterialGeomData : public NiGeometryData {
 public:
-    unsigned int GetMaterial() const;
+    unsigned int GetMaterial() const { return m_uiMaterialCRC; }
     void SetMaterial(unsigned int);
 };
 
@@ -36,7 +36,7 @@ class hkNiTriStripsShapeCinfo : public hkShapeCollectionCinfo {
 public:
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkNiTriStripsShapeCinfo();
-    int getNumSubparts() const;
+    int getNumSubparts() const { return pShapesA.GetSize(); }
     hkNiTriStripsData &getAt(unsigned int aiIndex) const;
     void WriteCInfo(NiStream &arStream) const;
     float m_radius;
@@ -52,7 +52,7 @@ public:
     hkNiTriStripsShape(const hkNiTriStripsShapeCinfo &arInfo);
     virtual ~hkNiTriStripsShape();
     void addSubpart(const hkNiTriStripsData &arData);
-    int getNumSubparts() const;
+    int getNumSubparts() const { return pShapesA.GetSize(); }
     unsigned int getCollisionFilterAt(int aiIndex) const;
     NiTriStripsData *getGeomDataAt(int aiIndex) const;
     const hkNiTriStripsData &getSubpartAt(int aiIndex) const;
@@ -62,7 +62,7 @@ public:
     void setRadius(float);
     const hkVector4f &getScale();
     void setScale(float arScale);
-    void setScale(const hkVector4f &arScale);
+    void setScale(const hkVector4f &arScale) { Scale = arScale; }
     const NiTLargePrimitiveArray<hkNiTriStripsData> &GetShapeArray();
     virtual unsigned int getFirstKey() const;
     virtual unsigned int getNextKey(unsigned int aOldKey) const;

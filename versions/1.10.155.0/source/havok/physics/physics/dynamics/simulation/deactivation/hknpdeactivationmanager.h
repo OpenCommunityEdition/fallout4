@@ -44,7 +44,7 @@ public:
     hknpDeactivatedIsland();
     void deleteAllCaches();
     int findActivationInfo(const ActivationInfo &);
-    void setIslandId(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>);
+    void setIslandId(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> id);
     hknpCollisionCacheRange m_inactiveCaches;
     hknpCollisionCacheRange m_inactiveChildCaches;
     hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodyIds;
@@ -89,7 +89,7 @@ public:
     void removeStaticBody(hknpBodyId);
     void garbageCollectInactiveCaches(const hknpSimulationThreadContext &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, bool);
     void garbageCollectAllInactiveCaches(const hknpSimulationThreadContext &, hknpCollisionCacheStream *, hknpCollisionCacheStream *);
-    void resetDeactivationFrameCounter(hknpMotionId);
+    void resetDeactivationFrameCounter(hknpMotionId motionId);
     bool addInactiveBody(hknpBodyId);
     void connectDeactivatedIslands(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>);
     bool areIslandsConnected(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>);
@@ -151,3 +151,5 @@ public:
     int m_numThreads;
     bool m_canAddEdges;
 };
+
+#include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.inl"

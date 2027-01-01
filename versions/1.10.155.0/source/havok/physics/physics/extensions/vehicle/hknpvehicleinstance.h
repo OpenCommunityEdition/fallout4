@@ -146,3 +146,5 @@ public:
     hkBool m_delayed;
     float m_clutchDelayCountdown;
 };
+
+#include "havok/physics/physics/extensions/vehicle/hknpvehicleinstance.inl"

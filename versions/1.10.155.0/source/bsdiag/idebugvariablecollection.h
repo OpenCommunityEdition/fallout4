@@ -24,7 +24,7 @@ public:
     virtual void EndGroup() = 0;
 
     template <class T>
-    bool UpdateVariable(const BSFixedString &arName, const T &arValue) const {
+    bool UpdateVariable(const BSFixedString &arName, const T &arValue) {
         return DoUpdateVariable(arName, &arValue, sizeof(T));
     }
 

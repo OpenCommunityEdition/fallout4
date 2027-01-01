@@ -43,7 +43,7 @@ public:
     static const hkClass & staticClass();
     hclShape(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclShape(hclShapeType type) : m_type(type) {}
-    virtual ~hclShape();
+    virtual ~hclShape() {}
     void * fixUpSpu() { return 0; }
     void resetSpu(void *) {}
 protected:

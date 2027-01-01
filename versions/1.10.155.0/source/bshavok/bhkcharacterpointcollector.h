@@ -1,4 +1,5 @@
 #pragma once
+#include "bshavok/bhknpcollisionobject.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
@@ -26,7 +27,7 @@ public:
         COLLISION_OBJECT_UNTOUCHED,
     };
     struct CollisionData {
-        CollisionData();
+        CollisionData() : eColState(COLLISION_OBJECT_NEW) {}
         bhkCollisionObjectState eColState;
         hknpCollisionResult Point;
         NiPointer<bhkNPCollisionObject> spColObj;

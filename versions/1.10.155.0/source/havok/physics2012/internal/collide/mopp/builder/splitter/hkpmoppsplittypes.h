@@ -101,7 +101,7 @@ public:
         float m_directionCost;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMoppBasicNode);
-    const hkVector4f &getPlaneNormal() const;
+    const hkVector4f &getPlaneNormal() const { return *reinterpret_cast<const hkVector4f *>(m_plane); }
     const hkpMoppSplittingPlaneDirection *m_plane;
     float m_planeRightPosition;
     float m_planeLeftPosition;

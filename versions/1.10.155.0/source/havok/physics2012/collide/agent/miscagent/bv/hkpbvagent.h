@@ -34,7 +34,7 @@ public:
     static void registerAgainstListAgent(hkpCollisionDispatcher *);
 protected:
     hkpBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
-    virtual ~hkpBvAgent();
+    virtual ~hkpBvAgent() {}
     static hkpCollisionAgent *createBvShapeAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     static hkpCollisionAgent *createShapeBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     hkpCollisionAgent *m_boundingVolumeAgent;

@@ -40,7 +40,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpMoppCostFunction);
     hkpMoppCostFunction(const hkpMoppSplitCostParams &);
-    virtual ~hkpMoppCostFunction();
+    virtual ~hkpMoppCostFunction() {}
     void updateParams(const hkpMoppSplitCostParams &);
     float costPlaneRight(const hkpPlaneRightParams &);
     float extraCostPlaneLeft(const hkpPlanesParams &);

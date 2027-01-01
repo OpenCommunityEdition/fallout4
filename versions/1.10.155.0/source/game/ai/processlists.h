@@ -308,7 +308,7 @@ public:
     BSContainer::ForEachResult ForEachHighActor(const Functor &arFunctor) const {
         return HighActorHandleArray.ForEach([&](const BSPointerHandle<Actor> &arhActor) -> BSContainer::ForEachResult {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(arhActor);
-            return spactor ? arFunctor(spactor) : BSContainer::Continue;
+            return spactor ? arFunctor(*spactor) : BSContainer::Continue;
         });
     }
     // The player and the actors with a high process

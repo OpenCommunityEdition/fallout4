@@ -69,7 +69,7 @@ public:
     MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE QCurrentState() const;
 private:
     MovementAgentPathFollowerVirtual::PROCESS_STATE_RESULT ProcessFollowingVirtualPath(const MovementPlannerUpdateDataLargeDelta & arUpdateData);
-    BSReadWriteLock Lock;  // 0x38
+    mutable BSReadWriteLock Lock;  // 0x38
     MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE eState;  // 0x40
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x48
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x50

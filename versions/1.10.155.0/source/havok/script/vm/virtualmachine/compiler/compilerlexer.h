@@ -77,8 +77,8 @@ public:
     hkbInternal::hks::InternString * getStr() const { return m_string; }
     float getNumber() const { return m_number; }
     unsigned __int64 getIntLiteral() const { return m_literalInt; }
-    int isBOM() const { return m_id >= CompilerTokens::c_firstTokenId + 0x25 && m_id <= CompilerTokens::c_firstTokenId + 0x2a; }
-    int isValidBOM() const { return m_id >= CompilerTokens::c_firstTokenId + 0x26 && m_id <= CompilerTokens::c_firstTokenId + 0x2a; }
+    int isBOM() const { return static_cast<unsigned int>(m_id - CompilerTokens::TK_BOM_INVALID) <= CompilerTokens::TK_BOM_UTF32BE - CompilerTokens::TK_BOM_INVALID; }
+    int isValidBOM() const { return static_cast<unsigned int>(m_id - CompilerTokens::TK_BOM_UTF8) <= CompilerTokens::TK_BOM_UTF32BE - CompilerTokens::TK_BOM_UTF8; }
     void toString(char *, const unsigned __int64) const;
 protected:
     int m_id;  // 0x0

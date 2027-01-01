@@ -25,7 +25,7 @@ class hkpBvTreeAgent : public hkpCollisionAgent {
 public:
     struct hkpBvAgentEntryInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBvAgentEntryInfo);
-        unsigned int &getKey();
+        unsigned int &getKey() { return m_key; }
         void setKey(unsigned int &);
         unsigned int m_key;
         int m_userInfo;
@@ -63,7 +63,7 @@ protected:
     void prepareCollisionPartnersProcess(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, hkpConstraintOwner &);
     static void calcAabbLinearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkAabb &);
     static void staticCalcAabb(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkAabb &);
-    virtual ~hkpBvTreeAgent();
+    virtual ~hkpBvTreeAgent() {}
     static hkpCollisionAgent *createShapeBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     static hkpCollisionAgent *createBvTreeShapeAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     static hkpCollisionAgent *createBvBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);

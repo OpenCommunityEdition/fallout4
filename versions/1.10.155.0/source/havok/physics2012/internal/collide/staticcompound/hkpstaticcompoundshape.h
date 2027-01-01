@@ -31,8 +31,8 @@ public:
     public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Instance);
         static const hkClass &staticClass();
-        const hkQsTransformf &getTransform() const;
-        const hkpShape *getShape() const;
+        const hkQsTransformf &getTransform() const { return m_transform; }
+        const hkpShape *getShape() const { return m_shape; }
         unsigned int getShapeSizeForSpu() const;
         unsigned int getFlags() const;
         static const hkInternalClassMember Members[];
@@ -57,7 +57,7 @@ public:
     void decomposeShapeKey(unsigned int, int &, unsigned int &) const;
     unsigned int composeShapeKey(int, unsigned int) const;
     signed char getNumBitsForChildShapeKey() const;
-    const hkArray<Instance, hkContainerHeapAllocator> &getInstances() const;
+    const hkArray<Instance, hkContainerHeapAllocator> &getInstances() const { return m_instances; }
     void setInstanceFilterInfo(int, unsigned int);
     unsigned int getInstanceFilterInfo(int) const;
     void setInstanceFilterInfoMask(int, unsigned int);
@@ -73,7 +73,11 @@ public:
     unsigned int isShapeKeyEnabled(unsigned int) const;
     void enableAllInstancesAndShapeKeys();
     void castAabb(const hkpShape *, const hkTransformf &, const hkVector4f &, hkpAabbCastCollector &, float) const;
-    virtual const hkpShapeContainer *getContainer() const;
+    virtual const hkpShapeContainer *getContainer() const {
+        if (this)
+            return this;
+        return 0;
+    }
     virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
     virtual float getMaximumProjection(const hkVector4f &) const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;

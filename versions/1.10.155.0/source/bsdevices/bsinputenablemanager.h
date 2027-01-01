@@ -206,12 +206,12 @@ private:
     void GetLayerDebugName(unsigned int auiLayerID, BSFixedString & arsDebugName) const;
     bool AllocateNewLayerImpl(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> & arpNewLayer, const BSInputEnableManager::IDebugNameFunctor & arDebugNameFunctor);
     void UpdateCachedResults();
-    BSSpinLock kCacheLock;  // 0x110
+    mutable BSSpinLock kCacheLock;  // 0x110
     unsigned int uiCachedInputUserEventsFlags;  // 0x118
     unsigned int uiCachedOtherInputEventsFlags;  // 0x11c
     unsigned int uiForceEnableInputUserEventsFlags;  // 0x120
     unsigned int uiForceOtherInputEventsFlags;  // 0x124
-    BSSpinLock kLayerLock;  // 0x128
+    mutable BSSpinLock kLayerLock;  // 0x128
     BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator> kLayers;  // 0x130
     BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> kLayerWrappers;  // 0x148
     BSTArray<BSFixedString, BSTArrayHeapAllocator> kDebugNames;  // 0x160

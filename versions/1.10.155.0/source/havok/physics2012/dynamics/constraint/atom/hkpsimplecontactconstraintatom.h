@@ -16,7 +16,7 @@ struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom {
     hkpSimpleContactConstraintAtom(hkFinishLoadedObjectFlag);
     hkpSimpleContactConstraintAtom();
     hkContactPoint *getContactPoints() const;
-    int getContactPointPropertiesStriding() const;
+    int getContactPointPropertiesStriding() const { return m_contactPointPropertiesStriding; }
     hkpContactPointPropertiesStream *getContactPointPropertiesStream(int) const;
     hkpContactPointPropertiesStream *getContactPointPropertiesStream() const;
     hkpConstraintAtom *next() const;

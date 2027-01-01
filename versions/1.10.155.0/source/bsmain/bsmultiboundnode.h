@@ -1,5 +1,6 @@
 #pragma once
 #include "bsmain/bscullingprocess.h"
+#include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -50,7 +51,11 @@ public:
     virtual void UpdateWorldBound();
     virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateUpwardPass(NiUpdateData &arData);
-    BSMultiBoundShape::BSMBCullResult QCullResult();
+    BSMultiBoundShape::BSMBCullResult QCullResult() {
+        if (spMultiBound)
+            return spMultiBound->QCullResult();
+        return BSMultiBoundShape::BS_CULL_UNTESTED;
+    }
     static BSMultiBoundNode *FindMultiboundNode(NiAVObject *apObject);
     float QLastAccumTime();
     void SetLastAccumTime(float afTime) { fLastAccumTime = afTime; }

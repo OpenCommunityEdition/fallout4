@@ -86,7 +86,10 @@ public:
     bool isActive() const;
     void handleEvent(const hkbEvent);
     hkbEventQueue * getEventQueue() const { return m_eventQueue; }
-    void setSetup(hkbCharacterSetup * setup);
+    void setSetup(hkbCharacterSetup * setup) {
+        m_setup = setup;
+        refreshOutput();
+    }
     const hkbCharacterSetup * getSetup() const { return m_setup; }
     hkbCharacterSetup * accessSetup() const { return m_setup; }
     void getOutputSetup(hkbGeneratorOutput::OutputSetup & setup) const { getOutputSetupInternal(setup); }
@@ -129,7 +132,7 @@ public:
     void setLod(short, short);
     void setAssetManager(hkbProjectAssetManager *);
     hkbProjectAssetManager * getAssetManager() const { return m_assetManager; }
-    void setProjectData(hkbProjectData * projectData);
+    void setProjectData(hkbProjectData * projectData) { m_projectData = projectData; }
     const hkbProjectData * getProjectData() const { return m_projectData; }
     const hkbAnimationBindingSet * getAnimationBindingSet() const {
         if (!m_animationBindingSet) {

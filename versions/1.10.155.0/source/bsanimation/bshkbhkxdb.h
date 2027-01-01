@@ -82,8 +82,8 @@ private:
 #endif
 #ifdef BETAVERSION
 public:
-    bool QFromLooseFile() const;
-    unsigned int QDataSize() const;
+    bool QFromLooseFile() const { return bFromALooseFile; }
+    unsigned int QDataSize() const { return uiSize; }
 #endif
 };
 

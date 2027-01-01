@@ -10,7 +10,7 @@ class hkpWorld;
 class hkpCollisionCallbackUtil : public hkpWorldExtension, public hkpConstraintListener {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpCollisionCallbackUtil);
-    hkpCollisionCallbackUtil();
+    hkpCollisionCallbackUtil() : hkpWorldExtension(1001) {}
     static void requireCollisionCallbackUtil(hkpWorld *);
     static void releaseCollisionCallbackUtil(hkpWorld *);
     static hkpCollisionCallbackUtil *findCollisionCallbackUtil(const hkpWorld *);

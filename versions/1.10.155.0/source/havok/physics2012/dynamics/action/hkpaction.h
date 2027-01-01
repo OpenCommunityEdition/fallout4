@@ -25,13 +25,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpAction);
     hkpAction(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hkpAction(unsigned __int64);
-    virtual ~hkpAction();
-    hkpWorld *getWorld();
-    unsigned __int64 getUserData() const;
-    void setUserData(unsigned __int64 data);
+    virtual ~hkpAction() {}
+    hkpWorld *getWorld() { return m_world; }
+    unsigned __int64 getUserData() const { return m_userData; }
+    void setUserData(unsigned __int64 data) { m_userData = data; }
     const char *getName() const;
     void setName(const char *);
-    hkpSimulationIsland *getSimulationIsland();
+    hkpSimulationIsland *getSimulationIsland() { return m_island; }
     void setSimulationIsland(hkpSimulationIsland *);
     void setWorld(hkpWorld *);
     static const hkInternalClassMember Members[];

@@ -246,7 +246,7 @@ public:
     bool QDisableRepathing() const { return ActorAttributes.QDisableRepathing(); }
     void SetStaticPathing(bool abIsStatic) { ActorAttributes.SetStaticPathing(abIsStatic); }
     bool QStaticPathing() const { return ActorAttributes.QStaticPathing(); }
-    void SetSkipRepathRestrictions(bool abSkip);
+    void SetSkipRepathRestrictions(bool abSkip) { ActorAttributes.SetSkipRepathRestrictions(abSkip); }
     bool QSkipRepathRestrictions() const { return ActorAttributes.QSkipRepathRestrictions(); }
     void SetAllowWarpOnConsecutiveFailure(bool abAllow) { ActorAttributes.SetAllowWarpOnConsecutiveFailure(abAllow); }
     bool QAllowWarpOnConsecutiveFailure() const { return ActorAttributes.QAllowWarpOnConsecutiveFailure(); }
