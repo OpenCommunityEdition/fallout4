@@ -27,10 +27,10 @@ template void BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Construc
 template void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::GetPathToNode<BSTArrayHeapAllocator>(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> const *, BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator> &, BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &);
 template void Reverse<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &);
 template bool AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::Search<BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator> &, BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &, bool);
-template BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPoint3 const & BSTArray<NiPoint3, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template PathingRequestLOS * BSTSmartPointerIntrusiveRefCount<PathingRequestLOS>::Acquire(PathingRequestLOS *);
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Add(BSFastNavmeshEdgeHandle const &);

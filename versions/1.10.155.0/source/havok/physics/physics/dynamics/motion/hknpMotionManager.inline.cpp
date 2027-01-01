@@ -19,7 +19,6 @@ template hknpMotionId * hkAllocateStack<hknpMotionId>(int, char const *);
 template void hkDeallocateStack<hknpMotionId>(hknpMotionId *, int);
 template void hkAlgorithm::quickSort<hknpMotionId>(hknpMotionId *, int);
 template void hkAlgorithm::quickSort<hknpMotionId, hkAlgorithm::less<hknpMotionId>>(hknpMotionId *, int, hkAlgorithm::less<hknpMotionId>);
-template void hkAlgorithm::quickSortRecursive<hknpMotionId, hkAlgorithm::less<hknpMotionId>>(hknpMotionId *, int, int, hkAlgorithm::less<hknpMotionId>);
 template hkArray<hknpMotionManager::CellData, hkContainerHeapAllocator>::hkArray();
 template hkArray<hknpMotionId, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpMotionManager::CellData>::hkArrayBase();

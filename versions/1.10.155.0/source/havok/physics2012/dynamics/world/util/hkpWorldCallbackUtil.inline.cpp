@@ -10,4 +10,5 @@
 template void hkArrayUtil::destruct<void *>(void **, int, hkTrait::TraitBool<1>);
 template void *& hkArrayBase<void *>::operator[](int);
 template int hkArrayBase<void *>::getSize() const;
+template void hkArrayBase<void *>::removeAtAndCopy(int);
 #endif

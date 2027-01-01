@@ -5,4 +5,4 @@ namespace BSConnectPoint { class __declspec(dllexport) Parent; }
 #include "bshavok/bsconnectpoint.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> &&);

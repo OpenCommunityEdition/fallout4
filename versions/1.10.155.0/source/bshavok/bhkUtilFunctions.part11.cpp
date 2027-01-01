@@ -5483,48 +5483,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor(void** self, uint32_t flag
 }
 }   // namespace f4m_141d93d10
 
-// @f4 0x141d93db0
-// hknpCompressedMeshShapeCinfo::`scalar deleting destructor'
-namespace f4m_141d93dc0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142e42508[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpCompressedMeshShapeCinfo_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e42508);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x38));
-  }
-  return argument1;
-}
-}   // namespace f4m_141d93dc0
-
-// @f4 0x141d93df0
-// hknpDefaultCompressedMeshShapeCinfo::`scalar deleting destructor'
-namespace f4m_141d93e00 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142e42508[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpDefaultCompressedMeshShapeCinfo_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e42508);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x50));
-  }
-  return argument1;
-}
-}   // namespace f4m_141d93e00
-
 // @f4 0x141d94a60
 // BSTArray<`anonymous namespace'::AVLevel,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
 namespace f4m_141d94a70 {

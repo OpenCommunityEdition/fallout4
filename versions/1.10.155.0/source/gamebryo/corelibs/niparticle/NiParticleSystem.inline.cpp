@@ -16,11 +16,11 @@ class __declspec(dllexport) NiParticleSystem;
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
 template NiPointer<NiPSysModifier>::NiPointer(NiPSysModifier *);
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::NiTListBase();
 template NiPointer<NiPSysModifier>::~NiPointer();
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTListBase();
 template NiTPointerList<NiPointer<NiPSysModifier>>::~NiTPointerList();
-template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
+template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTPointerListBase();
 template NiPointer<NiPSysModifier> & NiPointer<NiPSysModifier>::operator=(NiPointer<NiPSysModifier> const &);
 template NiPointer<NiPSysModifier> & NiPointer<NiPSysModifier>::operator=(NiPSysModifier *);
 template NiPSysModifier * NiPointer<NiPSysModifier>::Acquire(NiPSysModifier *);

@@ -172,36 +172,6 @@ bool ScatterTable_1422e6240::SetAt(ScatterEntry_1422e6240* entries, uint32_t has
 }
 }   // namespace f4m_1422e6240
 
-// @f4 0x1422e63d0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSScaleformImageLoader::TextureEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<   bstscattertable.h:1058
-namespace f4m_1422e63e0 {
-struct Context_1422e63e0 {
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    void* unk20;    
-};
-
-struct Request_1422e63e0 {
-    uint32_t unk00; 
-};
-
-void BSCRC32_GenerateCRC(uint32_t* result, uint32_t value, uint32_t flags);
-bool BSTScatterTableKernel_SetAt(Context_1422e63e0* context, void* table, uint32_t hash, Request_1422e63e0* request, void* extra1, void* extra2);
-void BSTScatterTableBase_Rehash(Context_1422e63e0* context);
-
-void BSTScatterTableBase_SetAtImpl(Context_1422e63e0* context, Request_1422e63e0* request, void* extra1, void* extra2)
-{
-    uint32_t scratch;
-    BSCRC32_GenerateCRC(&scratch, request->unk00, 0);
-    uint32_t hash = scratch;
-
-    while (!BSTScatterTableKernel_SetAt(context, context->unk20, hash, request, extra1, extra2))
-        BSTScatterTableBase_Rehash(context);
-}
-}   // namespace f4m_1422e63e0
-
 // @f4 0x1422e66b0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSScaleformImageLoader::TextureEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<   bstscattertable.h:1024
 namespace f4m_1422e66c0 {

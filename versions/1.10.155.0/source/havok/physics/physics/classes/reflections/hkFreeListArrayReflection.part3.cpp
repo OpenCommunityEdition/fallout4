@@ -90,20 +90,6 @@ extern void* hkFreeListArray_scalar_deleting_destructor_2(void* object, unsigned
 void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* object) { hkFreeListArray_scalar_deleting_destructor_2(object, 0); }
 }   // namespace f4m_141994900
 
-// @f4 0x141994920
-// hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>   hkfreelistarray.h:78
-namespace f4m_141994930 {
-// src: PC_PDB_2019 0x141994930  
-struct hkFreeListArray_ctor
-{
-    hkFreeListArray_ctor();
-};
-
-hkFreeListArray_ctor::hkFreeListArray_ctor()
-{
-}
-}   // namespace f4m_141994930
-
 // @f4 0x141994a20
 // hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::`scalar deleting destructor'
 namespace f4m_141994a30 {

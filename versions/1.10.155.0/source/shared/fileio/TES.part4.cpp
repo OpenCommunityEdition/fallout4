@@ -5,23 +5,6 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x140109ff0
-// TESObjectCELL::GetUseSkyLighting   tesobjectcell.h:697
-namespace f4m_14010a000 {
-struct Self14010a000 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; char f040;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x41
-bool TESObjectCELL_GetUseSkyLighting(Self14010a000* self)
-{
-    if (self->value & 1)
-        return true;
-    return false;
-}
-}   // namespace f4m_14010a000
-
 // @f4 0x14010a010
 // TESWorldSpace::GetWaterEnvMapName   tesworldspace.h:265
 namespace f4m_14010a020 {
@@ -62,22 +45,6 @@ uint32_t* CopyDword70To0And74To4And78To8(const uint32_t* src, uint32_t* dest) {
     return dest;
 }
 }   // namespace f4m_14010a050
-
-// @f4 0x14010a080
-// TESObjectCELL::HasWater   tesobjectcell.h:736
-namespace f4m_14010a090 {
-struct Flags
-{
-	char pad00[0x40];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool TESObjectCELL_HasWater(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_14010a090
 
 // @f4 0x14010a340
 // BSTArray<NiPointer<TESObjectREFR>,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486

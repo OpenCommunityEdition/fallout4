@@ -17,14 +17,14 @@ template BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocato
 template BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::BSTArrayConstIterator(IMovementAvoidanceManager::AvoidanceData const *);
 template BSTSingletonExplicit<IMovementAvoidanceManager>::BSTSingletonExplicit();
-template BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>();
+template BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::BSTSingletonSDMOpStaticBuffer();
 template TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>::SecondObjectSortingFunctor();
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::~BSTArrayConstIterator();
 template BSTSingletonExplicit<IMovementAvoidanceManager>::~BSTSingletonExplicit();
-template BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>();
+template BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData>::operator!=(BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> const &) const;
 template BSTTuple<IMovementAvoidanceManager::AvoidanceData, float> & BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::operator[](unsigned int);

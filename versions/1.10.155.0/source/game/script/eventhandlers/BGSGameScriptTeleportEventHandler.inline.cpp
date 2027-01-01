@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "game/script/eventhandlers/bgsgamescriptteleporteventhandler.h"
 
-template BSTSingletonSDM<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>::BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>();
+template BSTSingletonSDM<GameScript::TeleportEventHandler, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>::~BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>();
+template BSTSingletonSDM<GameScript::TeleportEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>::~BSTSingletonSDMOpStaticBuffer();

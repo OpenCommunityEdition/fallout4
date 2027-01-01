@@ -34,4 +34,5 @@ template int hkArrayBase<hkbAttachmentInstance *>::getCapacity() const;
 template int hkArrayBase<hkbAttachmentInstance *>::getSize() const;
 template int hkArrayBase<hkbAttachmentInstance *>::indexOf(hkbAttachmentInstance *const &, int, int) const;
 template void hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::pushBack(hkbAttachmentInstance *const &);
+template void hkArrayBase<hkbAttachmentInstance *>::removeAtAndCopy(int);
 template hkBool hkLocalArray<hkbAttachmentInstance *>::wasReallocated() const;

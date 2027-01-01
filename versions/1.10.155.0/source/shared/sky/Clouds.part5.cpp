@@ -280,31 +280,6 @@ bool lambda_c973a2c3(void* const& item)
 }
 }   // namespace f4m_140646b50
 
-// @f4 0x140646bb0
-// Clouds::`scalar deleting destructor'
-namespace f4m_140646bc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void Clouds_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* Clouds_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    Clouds_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140646bc0
-
 // @f4 0x140646da0
 // BSSkyShaderProperty::SetTexture   bsskyshaderproperty.h:71
 namespace f4m_140646db0 {
@@ -348,39 +323,6 @@ void BSSkyShaderProperty_SetTextureFile(Object* apArg1)
 }
 }   // namespace f4m_140646df0
 
-// @f4 0x140646df0
-// Clouds::ZeroGeo   clouds.h:56
-namespace f4m_140646e00 {
-struct RefCountedObject
-{
-    virtual void Unk00();
-    virtual void Release();
-
-    long refCount;
-};
-
-struct SlotTable
-{
-    uint8_t unk00[0x10];
-    RefCountedObject* slots[0x20];
-};
-
-void Clouds_ZeroGeo(SlotTable* table)
-{
-    for (int i = 0; i < 0x20; ++i)
-    {
-        RefCountedObject* object = table->slots[i];
-        if (object != 0)
-        {
-            table->slots[i] = 0;
-            long count0 = _InterlockedDecrement(&object->refCount);
-            if (count0 == 0)
-                object->Release();
-        }
-    }
-}
-}   // namespace f4m_140646e00
-
 // @f4 0x1429da220
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429da230 {
@@ -412,17 +354,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429da260
-
-// @f4 0x1429da260
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429da270 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429da270
 
 // @f4 0x1429da270
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -476,16 +407,6 @@ void DestroyNiPtrArray_142b70890() {
     }
 }
 }   // namespace f4m_142b70890
-
-// @f4 0x142b708e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b708f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b708f0
 
 // @f4 0x142b708f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

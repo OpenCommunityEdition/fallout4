@@ -6,7 +6,9 @@ class __declspec(dllexport) NiCollisionObject;
 
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -17,15 +19,17 @@ class __declspec(dllexport) NiCollisionObject;
 #ifdef BETAVERSION
 template unsigned int BSCRC32::CRC<NiObject *>(NiObject *const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiObject *>(NiObject *const &, unsigned int, BSIntToType<8>);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage>>, 256>>::GetAt<NiObject *>(BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &, NiObject *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt<NiObject *>(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &, NiObject *&) const;
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNiCollisionObject> *, unsigned int);
 template void NiBinaryStreamSave<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const &);
 template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
+template bool BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::GetAt(NiObject *const &, NiObject *&) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAtImpl(NiObject *const &, NiObject *&) const;
 template bool NiTFlags<unsigned short, bhkNiCollisionObject>::GetBit(unsigned short) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiObject *>::Hash(NiObject *const &) const;
-template BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage>>, 256>>::HashToEntry(BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
-template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, BSTScatterTableDefaultKVStorage>>, 256>>::HashToIndex(unsigned int) const;
+template BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::HashToEntry(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::HashToIndex(unsigned int) const;
 #endif

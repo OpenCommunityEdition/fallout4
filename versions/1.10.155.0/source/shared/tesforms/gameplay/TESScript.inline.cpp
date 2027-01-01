@@ -41,6 +41,7 @@ template BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::~BSSimpleList();
 template BSSimpleList<ScriptVariable *>::~BSSimpleList();
 template ConcreteFormFactory<Script, 22>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<Script, 22, 66, 9>::~ConcreteObjectFormFactory();
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSStringT<char, -1, ::DynamicMemoryManagementPol>::operator=(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
 template void BSSimpleList<ACTION_OBJECT *>::AddHead(ACTION_OBJECT *const &, BSSimpleList<ACTION_OBJECT *> * (*)(ACTION_OBJECT *, void *), void *);
 template void BSSimpleList<ACTION_OBJECT *>::AddTail(ACTION_OBJECT *const &, BSSimpleList<ACTION_OBJECT *> * (*)(ACTION_OBJECT *, void *), void *);
 template void BSSimpleList<SCRIPT_LOCAL *>::AddTail(SCRIPT_LOCAL *const &, BSSimpleList<SCRIPT_LOCAL *> * (*)(SCRIPT_LOCAL *, void *), void *);
@@ -80,4 +81,4 @@ template void BSSimpleList<ACTION_OBJECT *>::RemoveAll(void (*)(BSSimpleList<ACT
 template void BSSimpleList<SCRIPT_LOCAL *>::RemoveAll(void (*)(BSSimpleList<SCRIPT_LOCAL *> *, void *), void *);
 template void BSSimpleList<ACTION_OBJECT *>::RemoveHead(void (*)(BSSimpleList<ACTION_OBJECT *> *, void *), void *);
 template void BSSimpleList<SCRIPT_LOCAL *>::RemoveHead(void (*)(BSSimpleList<SCRIPT_LOCAL *> *, void *), void *);
-template struct Emit<bool (BSStringT<char, -1, DynamicMemoryManagementPol>::*)(const BSStringT<char, -1, DynamicMemoryManagementPol> &), &BSStringT<char, -1, DynamicMemoryManagementPol>::Set>;
+template bool BSStringT<char, -1, ::DynamicMemoryManagementPol>::Set(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);

@@ -5153,23 +5153,6 @@ void BGSTypedKeywordValue<2>::BGSTypedKeywordValue_Load(BSStreamer::ScrapStreame
 }
 }   // namespace f4m_1402f69b0
 
-// @f4 0x1402f6a60
-// BGSTypedKeywordValue<2>::Load   bgskeyword.h:241
-namespace f4m_1402f6a70 {
-uint64_t TESFile_GetChunkData(uint64_t, uint64_t, uint32_t);
-uint64_t BGSTypedKeywordValue_Load_2(uint64_t, uint32_t, uint64_t);
-
-uint64_t BGSTypedKeywordValue_Load_3(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    TESFile_GetChunkData(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = BGSTypedKeywordValue_Load_2(arg1, value3, arg3);
-    return callResult2;
-}
-}   // namespace f4m_1402f6a70
-
 // @f4 0x1402f6f70
 // BGSMod::Attachment::LoadDataT<100>::QOwner   bgsmod_object.h:128
 namespace f4m_1402f6f80 {

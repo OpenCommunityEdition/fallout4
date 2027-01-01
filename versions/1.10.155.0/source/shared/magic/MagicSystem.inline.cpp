@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSEquipSlot;
 
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 
@@ -11,6 +12,7 @@ template BSTArrayConstIterator<BGSEquipSlot *>::BSTArrayConstIterator(BGSEquipSl
 template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSEquipSlot *>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<BGSEquipSlot *>::operator!=(BSTArrayConstIterator<BGSEquipSlot *> const &) const;
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSStringT<char, -1, ::DynamicMemoryManagementPol>::operator+=(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::Add(char const * (*const &)());
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<char const * (*)(), BSTArrayHeapAllocator>::Clear(bool);

@@ -1374,51 +1374,6 @@ void ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *a1)
 }
 }   // namespace f4m_14278a880
 
-// @f4 0x14278a930
-// BSScript::ByteCode::Argument::Argument   bsscriptbytecode.h:223
-namespace f4m_14278a940 {
-namespace BSScript
-{
-namespace ByteCode
-{
-class Argument
-{
-public:
-    enum Type
-    {
-        kNone = 0
-    };
-
-    Argument(Argument&& arOther);
-    void Swap(Argument& arOther);
-
-    Type kType;                                             // +0x00
-    char cValBuffer[8];                                     // +0x04
-};
-}
-}
-
-// src: PC_PDB_2019 0x14278a940
-BSScript::ByteCode::Argument::Argument(BSScript::ByteCode::Argument&& arOther)
-    : kType(kNone)
-{
-    memset(cValBuffer, 0, sizeof(cValBuffer));
-    Swap(arOther);
-}
-}   // namespace f4m_14278a940
-
-// @f4 0x14278a960
-// BSScript::ByteCode::Argument::operator=   bsscriptbytecode.h:243
-namespace f4m_14278a970 {
-void ByteCode_Argument_Swap(void* apThis);
-
-void* ByteCode_Argument_op_assign_2(void* apThis)
-{
-	ByteCode_Argument_Swap(apThis);
-	return apThis;
-}
-}   // namespace f4m_14278a970
-
 // @f4 0x14278a980
 // BSScript::ByteCode::PackedInstructionStream::InstructionFunctor::`scalar deleting destructor'
 namespace f4m_14278a990 {

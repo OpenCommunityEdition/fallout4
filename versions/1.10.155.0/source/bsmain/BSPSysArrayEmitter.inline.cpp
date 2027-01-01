@@ -8,9 +8,9 @@ class __declspec(dllexport) NiPSysVolumeEmitter;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
 
-template NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<NiPointer<NiAVObject>>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::~NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>();
+template NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::~NiTArray();
 template NiTPrimitiveArray<NiPointer<NiAVObject>>::~NiTPrimitiveArray();
 template unsigned int NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>>::Add(NiPointer<NiAVObject> const &);
 template NiPointer<NiAVObject> * NiTMallocInterface<NiPointer<NiAVObject>>::Allocate(unsigned int);

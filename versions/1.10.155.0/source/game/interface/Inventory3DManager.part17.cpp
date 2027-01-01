@@ -5330,89 +5330,6 @@ bool ScatterTable_141292340::InsertEntry(ScatterEntry_141292340* entries, uint32
 }
 }   // namespace f4m_141292340
 
-// @f4 0x141292460
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>,NiNode *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject> >,BSTScatterTableScrapAllocator<BSTSca   bstscattertable.h:438
-namespace f4m_141292470 {
-struct NiObj_141292470 {
-    uint64_t unk00;
-    volatile long refCount;
-};
-
-struct NiPtr_141292470 {
-    NiObj_141292470* ptr;
-    NiPtr_141292470(const NiPtr_141292470& other) : ptr(other.ptr) {
-        NiObj_141292470* p = other.ptr;
-        if (p) { _InterlockedIncrement(&p->refCount); }
-        ptr = p;
-    }
-};
-
-struct ScatterEntry_141292470 {
-    NiPtr_141292470 key;
-    uint64_t value;
-    ScatterEntry_141292470* next;
-    ScatterEntry_141292470(const NiPtr_141292470& newKey, const uint64_t& newValue, ScatterEntry_141292470* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
-};
-
-struct ScatterTable_141292470;
-extern ScatterEntry_141292470* BSTScatterTableKernel_GetNewEntry_2(ScatterTable_141292470* table, ScatterEntry_141292470* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, NiObj_141292470* key, uint32_t seed);
-
-struct ScatterTable_141292470 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_141292470* sentinel;
-    bool SetAt(ScatterEntry_141292470* entries, uint32_t hash, const NiPtr_141292470* key, const uint64_t* value);
-};
-
-// src: PC_PDB_2019 0x141292470
-bool ScatterTable_141292470::SetAt(ScatterEntry_141292470* entries, uint32_t hash, const NiPtr_141292470* key, const uint64_t* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_141292470* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_141292470(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_141292470* cur = entry;
-            do {
-                if (cur->key.ptr == key->ptr) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-            if (!result) {
-                ScatterEntry_141292470* freeEntry = BSTScatterTableKernel_GetNewEntry_2(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key.ptr, 0);
-                    ScatterEntry_141292470* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_141292470(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_141292470), entry, sizeof(ScatterEntry_141292470));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_141292470(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141292470
-
 // @f4 0x141292600
 // BSTScatterTableBase<BSTScatterTableTraits<Inventory3DManager *,Inventory3DManager *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<Inventory3DManager *>,BSTScatterTableHeapAllocator<BSTScatterT   bstscattertable.h:1058
 namespace f4m_141292610 {
@@ -5439,33 +5356,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
     }
 }
 }   // namespace f4m_141292610
-
-// @f4 0x141292690
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>,NiNode *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject> >,BSTScatterTableScrapAllocator<BSTScatt   bstscattertable.h:1058
-namespace f4m_1412926a0 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash(ScatterTable* table);
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash(table);
-    }
-}
-}   // namespace f4m_1412926a0
 
 // @f4 0x141292720
 // BSVisit::TraverseScenegraphAVObjects<<lambda_c6c95ac01bfcc639813a859319cf0d92> >   bsnodevisitation.h:431
@@ -5947,81 +5837,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_2(BSQueuedResourceC
     return self->uiBusyCount;
 }
 }   // namespace f4m_141295090
-
-// @f4 0x141295240
-// BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,1>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_141295250 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct {
-        uint16_t sequence;
-        uint16_t serialLow;
-        uint16_t serialHigh;
-        uint8_t type;
-        uint8_t priority;
-    } parts;
-};
-
-class QueuedFile {
-protected:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-class BSQueuedResourceCollectionBase : public QueuedFile {};
-namespace BSResource { template <class Traits> class EntryDB; }
-namespace BSMaterialDB { struct DBTraits; }
-
-template <class Database, unsigned Capacity>
-class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase {
-public:
-    virtual void GenerateKey();
-};
-
-// src: PC_PDB_2019 0x141295250
-template <>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::GenerateKey()
-{
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) +
-                ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_141295250
-
-// @f4 0x141295290
-// BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_1412952a0 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSTextureDB { struct DBTraits; }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x1412952a0
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_1412952a0
 
 // @f4 0x1412953d0
 // BSTInterpolator<RotationPositionInfo,EaseInEaseOutInterpolator,GetCurrentRotationPositionFunctor>::GetInterpolationValue   bstinterpolator.inl:81

@@ -15,12 +15,12 @@ template IMovementQueryDeltas * IMovementControllerRegisterInterface::GetInterfa
 template IMovementQueryPathingState * IMovementControllerRegisterInterface::GetInterface<IMovementQueryPathingState>();
 template bool BSPathingStreamRead::ReadEnum<MovementHandlerAgentStandard::STATE>(MovementHandlerAgentStandard::STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentStandard::STATE>(MovementHandlerAgentStandard::STATE);
-template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::BSTDerivedCreator();
-template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>::~AutoRegisterMovementAgentCreator();
 template BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::Create() const;

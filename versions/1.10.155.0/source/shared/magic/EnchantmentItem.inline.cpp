@@ -3,6 +3,7 @@
 class __declspec(dllexport) EnchantmentItem;
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) EffectSetting;
+class __declspec(dllexport) EffectItem;
 class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) TESObjectWEAP;
@@ -14,6 +15,7 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/enchantmentitem.h"
 #include "shared/magic/magicitem.h"
@@ -56,6 +58,7 @@ template ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::~ConcreteObjectF
 template BSTArrayIterator<EnchantmentItem *> const & BSTArrayIterator<EnchantmentItem *>::operator=(BSTArrayIterator<EnchantmentItem *> const &);
 template struct Emit<EnchantmentItem::Data & (EnchantmentItem::Data::*)(const EnchantmentItem::Data &), &EnchantmentItem::Data::operator=>;
 template bool BSTArrayConstIterator<EnchantmentItem *>::operator!=(BSTArrayConstIterator<EnchantmentItem *> const &) const;
+template EffectItem *const & BSTArray<EffectItem *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<EnchantmentItem *, EnchantmentItem *>::operator()(EnchantmentItem *const &, EnchantmentItem *const &) const;
 template BGSListForm * TESForm::DefaultFormIDResolver<BGSListForm>::operator()(unsigned int &);
 template EnchantmentItem * TESForm::DefaultFormIDResolver<EnchantmentItem>::operator()(unsigned int &);

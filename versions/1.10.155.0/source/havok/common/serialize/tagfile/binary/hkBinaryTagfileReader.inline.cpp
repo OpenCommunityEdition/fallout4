@@ -30,8 +30,10 @@ template _hkDataObject_MemberHandle const ** hkAllocateStack<_hkDataObject_Membe
 template hkDataClass_MemberInfo * hkAllocateStack<hkDataClass_MemberInfo>(int, char const *);
 template void hkDeallocateStack<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int);
 template void hkDeallocateStack<hkDataClass_MemberInfo>(hkDataClass_MemberInfo *, int);
+template hkArray<unsigned char, hkContainerTempAllocator>::hkArray(int);
 template hkArray<unsigned char, hkContainerTempAllocator>::hkArray();
 template hkArray<int, hkContainerTempAllocator>::hkArray();
+template hkArray<float, hkContainerTempAllocator>::hkArray(int);
 template hkArray<float, hkContainerTempAllocator>::hkArray();
 template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::hkArray();

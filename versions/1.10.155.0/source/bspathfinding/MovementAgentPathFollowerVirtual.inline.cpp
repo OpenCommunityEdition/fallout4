@@ -12,12 +12,12 @@ class __declspec(dllexport) BSPathingActorAttributes;
 
 template bool BSPathingStreamRead::ReadEnum<MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerVirtual::PATH_FOLLOWER_STATE);
-template AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerVirtual>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>::BSTDerivedCreator();
-template AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterCreator<MovementAgentPathFollowerVirtual, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
 template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerVirtual>::~AutoRegisterMovementAgentCreator();
 template BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>::Create() const;

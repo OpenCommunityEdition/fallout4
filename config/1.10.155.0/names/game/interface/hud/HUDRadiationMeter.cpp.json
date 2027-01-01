@@ -38,7 +38,6 @@
 },
 "4": {
 "??1HUDRadiationMeter_140aa8850@f4m_140aa8850@@QEAA@XZ": "??1HUDRadiationMeter@@UEAA@XZ",
-"??8?$BSStringT@D$0BA@UFixedLengthMemoryManagementPol@f4m_140aa8970@@@f4m_140aa8970@@QEBA_NAEBV01@@Z": "??8?$BSStringT@D$0BA@VFixedLengthMemoryManagementPol@@@@QEBA_NAEBV0@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140aa7a60@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140aa7ab0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -46,9 +45,7 @@
 "?BSResource_EntryDB_Force@f4m_140aa7b50@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_140aa7950@@YAXPEAX_KI@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140aa79d0@@YAXPEAX_KI@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSStringT_op_differs@NamedObject_140aa89d0@f4m_140aa89d0@@QEBA_NPEBU12@@Z": "??9?$BSStringT@D$0BA@VFixedLengthMemoryManagementPol@@@@QEBA_NAEBV0@@Z",
 "?CopyEventData@?$BSTValueEventSink@UCurrentRadsDisplayMagnitude@f4m_140aa8e80@@@f4m_140aa8e80@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@UCurrentRadsDisplayMagnitude@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
-"?DAT_142c4bb83@f4m_140aa8970@@3DB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142d136a0@f4m_140aa8850@@3QBEB": "??_7?$BSTEventSink@VShowingWideSubtitleEvent@@@@6B@",
 "?DAT_142d136b8@f4m_140aa8850@@3QBEB": "??_7?$BSTValueEventSink@VShowingWideSubtitleEvent@@@@6B@",
 "?DAT_142d18d68@f4m_140aa8850@@3QBEB": "??_7?$BSTEventSink@UCurrentRadsDisplayMagnitude@@@@6B@",

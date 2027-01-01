@@ -15,7 +15,7 @@ template void BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAlloca
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template unsigned int Find<BSTEventSink<ApplyColorUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent> *, BSTEventSink<ApplyColorUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<ApplyColorUpdateEvent> *>(BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ApplyColorUpdateEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent> *, BSTEventSink<ApplyColorUpdateEvent> *> const &);
 template unsigned int Find<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<ApplyColorUpdateEvent> *>(BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ApplyColorUpdateEvent> *const &);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<ApplyColorUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent> *, BSTEventSink<ApplyColorUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<ApplyColorUpdateEvent> *>(BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ApplyColorUpdateEvent> *const &, ArrayEqualFunctor<BSTEventSink<ApplyColorUpdateEvent> *, BSTEventSink<ApplyColorUpdateEvent> *> const &);
 template bool IsInArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<ApplyColorUpdateEvent> *>(BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ApplyColorUpdateEvent> *const &);
@@ -27,8 +27,8 @@ template BSTArrayConstIterator<BSTEventSink<ApplyColorUpdateEvent> *>::BSTArrayC
 template BSTArrayIterator<BSTEventSink<ApplyColorUpdateEvent> *>::BSTArrayIterator(BSTEventSink<ApplyColorUpdateEvent> **);
 template BSTEventSource<ApplyColorUpdateEvent>::BSTEventSource();
 template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSGFxShaderFXTarget::ShaderFXBounds *, BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -40,8 +40,8 @@ template BSTArrayIterator<BSTEventSink<ApplyColorUpdateEvent> *>::~BSTArrayItera
 template BSTEventSink<ApplyColorUpdateEvent>::~BSTEventSink();
 template BSTEventSource<ApplyColorUpdateEvent>::~BSTEventSource();
 template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>::~EventSource();
 template bool BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -57,7 +57,7 @@ template void BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArena
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::Destroy(BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> *);
 template void BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::End() const;
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::KillSDM();
 template void BSTArray<BSTEventSink<ApplyColorUpdateEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<ApplyColorUpdateEvent>::Notify(ApplyColorUpdateEvent const &);
@@ -67,7 +67,7 @@ template BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>::QBuffer();
 template bool BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::QInitialized();
-template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::QInstance();
 template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>>>>::QInstancePtr();
 template unsigned int BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::QSize() const;

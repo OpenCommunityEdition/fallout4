@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSceneGraph;
 class __declspec(dllexport) TES;
+class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainUtils;
 class __declspec(dllexport) BGSTerrainUpdateManager;
@@ -11,6 +12,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsscenegraph.h"
 #include "bsmain/bssubindextrishape.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 #include "shared/distantterrain/bgsterrainupdatemanager.h"
 #include "shared/distantterrain/bgsterrainutils.h"

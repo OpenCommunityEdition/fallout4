@@ -3285,29 +3285,6 @@ bool Unknown140743a00Array::BSTArray_CopyTo_5(Unknown140743a00Array& other)
 }
 }   // namespace f4m_140743a00
 
-// @f4 0x140743e50
-// Find<unsigned short,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.h:220
-namespace f4m_140743e60 {
-struct UInt16Array_140743e60
-{
-    uint16_t* data;     
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t size;      
-};
-
-uint32_t Find_3(const UInt16Array_140743e60* array, const uint32_t* value)
-{
-    uint32_t found = UINT32_MAX;
-    for (uint32_t index = 0; index < array->size && found == UINT32_MAX; ++index)
-    {
-        if (array->data[index] == *value)
-            found = index;
-    }
-    return found;
-}
-}   // namespace f4m_140743e60
-
 // @f4 0x140743ea0
 // NavMesh::FloodFillTrianglesRecursive_Priv<BSScrapArrayAllocator>   navmesh.cpp:1469
 namespace f4m_140743eb0 {

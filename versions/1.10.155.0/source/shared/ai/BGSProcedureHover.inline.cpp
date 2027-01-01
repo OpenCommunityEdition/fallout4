@@ -1,15 +1,32 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureHover.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSProcedureHover;
 class __declspec(dllexport) BSPathingRequest;
 
 #include "bspathfinding/bspathingrequest.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/ai/bgsprocedurehover.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iprocedure.h"
+#include "shared/ai/iproceduretreeitem.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
 #include "shared/pathfinding/searches/pathingrequestflyhover.h"
 
-template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=<PathingRequestFlyHover>(BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestFlyHover *);
-template BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator=<PathingRequestFlyHover>(BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount> const &);
+template AutoRegisterCreator<BGSProcedureHover, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
+template BSTDerivedCreator<BGSProcedureHover, IProcedure>::BSTDerivedCreator();
+template BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestFlyHover *);
+template AutoRegisterCreator<BGSProcedureHover, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
+template BSTDerivedCreator<BGSProcedureHover, IProcedure>::~BSTDerivedCreator();
+template BSTSmartPointer<PathingRequestFlyHover, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template PathingRequestFlyHover * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyHover>::Acquire(PathingRequestFlyHover *);
+template IProcedure * BSTDerivedCreator<BGSProcedureHover, IProcedure>::Create() const;
+template void BSTDerivedCreator<BGSProcedureHover, IProcedure>::Destroy(IProcedure const *) const;
+template BSFixedString const & BGSTypedItem<BGSProcedureHoverExecState, IProcedureTreeExecState>::QType() const;
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestFlyHover>::Release(PathingRequestFlyHover *);

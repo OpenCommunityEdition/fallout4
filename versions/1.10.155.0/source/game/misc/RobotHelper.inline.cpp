@@ -16,7 +16,7 @@ template unsigned int Find<BSTEventSink<BSPathEvent> *, ArrayEqualFunctor<BSTEve
 template unsigned int Find<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSPathEvent> *>(BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSPathEvent> *const &);
 template bool IsInArray<BSTEventSink<BSPathEvent> *, ArrayEqualFunctor<BSTEventSink<BSPathEvent> *, BSTEventSink<BSPathEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSPathEvent> *>(BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSPathEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSPathEvent> *, BSTEventSink<BSPathEvent> *> const &);
 template bool IsInArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSPathEvent> *>(BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSPathEvent> *const &);
-template BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTEventSink<BSPathEvent>::~BSTEventSink();
 template BSTEventSink<BSPathEvent> *const & BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSPathEvent> *, BSTEventSink<BSPathEvent> *>::operator()(BSTEventSink<BSPathEvent> *const &, BSTEventSink<BSPathEvent> *const &) const;
@@ -24,7 +24,7 @@ template unsigned int BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocato
 template unsigned int BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template BSPathEventManager & BSTSingletonSDM<BSPathEventManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSPathEventManager & BSTSingletonSDM<BSPathEventManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSPathEventManager & BSTSingletonSDMBase<BSTSDMTraits<BSPathEventManager, BSTSingletonSDMOpStaticBuffer<BSPathEventManager>>>::QInstance();
 template void BSTEventSource<BSPathEvent>::RegisterSink(BSTEventSink<BSPathEvent> *);
 template void BSTArray<BSTEventSink<BSPathEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

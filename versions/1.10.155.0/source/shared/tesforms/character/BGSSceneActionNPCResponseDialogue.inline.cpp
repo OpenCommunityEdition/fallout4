@@ -2,9 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) DialogueItem;
+class __declspec(dllexport) BGSSceneActionConversationBase;
 class __declspec(dllexport) TESTopic;
-class __declspec(dllexport) DialogueResponse;
 class __declspec(dllexport) BGSSceneAction;
+class __declspec(dllexport) DialogueResponse;
 class __declspec(dllexport) BGSSceneActionNPCResponseDialogue;
 
 #include "game/dialogue/dialogueitem.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) BGSSceneActionNPCResponseDialogue;
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneaction.h"
+#include "shared/tesforms/character/bgssceneactionconversationbase.h"
 #include "shared/tesforms/character/bgssceneactionnpcresponsedialogue.h"
 #include "shared/tesforms/character/testopic.h"
 

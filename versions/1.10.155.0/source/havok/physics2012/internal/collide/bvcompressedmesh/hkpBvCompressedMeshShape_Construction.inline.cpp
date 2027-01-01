@@ -22,5 +22,4 @@ template void hkArrayUtil::construct<short>(short *, int, hkTrait::TraitBool<1>)
 template void hkArrayUtil::construct<unsigned short>(unsigned short *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<int>(int *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkPointerMap<int, int, hkContainerHeapAllocator>>(hkPointerMap<int, int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
-template void hkArrayUtil::construct<hkStringPtr>(hkStringPtr *, int, hkTrait::TraitBool<0>);
 #endif

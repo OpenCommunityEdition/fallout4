@@ -447,7 +447,6 @@
 "?DestructItems@?$BSTArray@V?$NiPointer@VBSNavmeshObstacleUndoData@f4m_140749090@@@f4m_140749090@@VBSTArrayHeapAllocator@@@f4m_140749090@@AEAAXII@Z": "?DestructItems@?$BSTArray@V?$NiPointer@VBSNavmeshObstacleUndoData@@@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?EmptyIdentifierSC_f@f4m_142a64710@@3PAEA": "EmptyIdentifierSC",
 "?ExtraDataList_SetNavMeshPortal@ExtraDataList_14073e8d0@f4m_14073e8d0@@QEAAXPEAUExtraNavMeshPortal_14073e8d0@2@@Z": "?SetNavMeshPortal@ExtraDataList@@QEAAXPEAVExtraNavMeshPortal@@@Z",
-"?Find_3@f4m_140743e60@@YAIPEBUUInt16Array_140743e60@1@PEBI@Z": "??$Find@GVBSTArrayHeapAllocator@@I@@YAIAEBV?$BSTArray@GVBSTArrayHeapAllocator@@@@AEBI@Z",
 "?FixPortalsFromNavMeshDeletion@NavMesh@f4m_14073f110@@SAXPEAVNavMeshInfo@2@@Z": "?FixPortalsFromNavMeshDeletion@NavMesh@@SAXPEAVNavMeshInfo@@@Z",
 "?ForEachImpl_140744200@SrcTable_140744200@f4m_140744200@@QEAAXPEAUDstWrap_140744200@2@@Z": "??$ForEachImpl@U?$CopyKV@U?$BSTHashMapTraits@GGU?$BSTDefaultScatterTable@GG@@@@@?$BSTHashMapBase@U?$BSTHashMapTraits@GGU?$BSTDefaultScatterTable@GG@@@@@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@GGUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@G@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@GGUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEBU?$CopyKV@U?$BSTHashMapTraits@GGU?$BSTDefaultScatterTable@GG@@@@@?$BSTHashMapBase@U?$BSTHashMapTraits@GGU?$BSTDefaultScatterTable@GG@@@@@@@Z",
 "?GenerateCRC@BSCRC32@f4m_14073f6b0@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",

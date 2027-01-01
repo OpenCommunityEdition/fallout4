@@ -17,7 +17,6 @@
 "?hkSolverAllocator_getMemoryStatistics@f4m_141e20be0@@YAX_JPEA_J@Z": "?getMemoryStatistics@hkSolverAllocator@@UEBAXAEAUMemoryStatistics@hkMemoryAllocator@@@Z",
 "?hkSolverAllocator_resetPeakMemoryStatistics@f4m_141e20c20@@YAXPEAUBufferState_141e20c20@1@@Z": "?resetPeakMemoryStatistics@hkSolverAllocator@@UEAAXXZ",
 "?hkSolverAllocator_scalar_deleting_destructor@f4m_141e20e30@@YAPEAXPEAX@Z": "??_EhkSolverAllocator@@UEAAPEAXI@Z",
-"?removeAtAndCopy@?$hkArrayBase@UElement@hkSolverAllocator@f4m_141e20ef0@@@f4m_141e20ef0@@QEAAXH@Z": "?removeAtAndCopy@?$hkArrayBase@UElement@hkSolverAllocator@@@@QEAAXH@Z",
 "?setBuffer@hkSolverAllocator@f4m_141e20830@@QEAAXPEAXH@Z": "?setBuffer@hkSolverAllocator@@QEAAXPEAXH@Z",
 "DAT_142e9b5b8": "??_7hkSolverAllocator@@6B@",
 "hkMemoryAllocator_dtor": "??1hkMemoryAllocator@@UEAA@XZ",

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESShout.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESWordOfPower;
+class __declspec(dllexport) TESForm;
 
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

@@ -13,11 +13,6 @@
 "?pPlayer@@3PEAVActor@@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "__ImageBase": "_sub_140000000"
 },
-"3": {
-"?CombatUtilities_CalculateMeleeDistanceSquared@f4m_1404c6c00@@YAMPEAX@Z": "?CalculateMeleeDistanceSquared@CombatUtilities@@SAMPEBVActor@@0@Z",
-"?CombatUtilities_CalculateMeleeRange@f4m_1404c6c00@@YAMPEAX0@Z": "?CalculateMeleeRange@CombatUtilities@@SAMPEBVActor@@0@Z",
-"?CombatUtilities_GetAttackerTargetExtents@f4m_1404c6c00@@YAMPEAX0@Z": "?GetAttackerTargetExtents@CombatUtilities@@SAMPEBVActor@@0@Z"
-},
 "4": {
 "?BSAttachTechniques_destroy_AttachTechniqueM@f4m_1429d0c90@@YAXXZ": "BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''",
 "?BSAttachTechniques_destroy_AttachTechniqueM@f4m_142b6c1b0@@YAXXZ": "BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''",

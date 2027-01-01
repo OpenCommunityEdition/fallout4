@@ -1883,36 +1883,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList_141ca0620* list)
 }
 }   // namespace f4m_141ca0620
 
-// @f4 0x141ca0880
-// BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,2>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_141ca0890 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSMaterialDB { struct DBTraits; }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x141ca0890
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_141ca0890
-
 // @f4 0x141ca0f20
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>,BSResource::EntryDB   bsresourcestreamer.h:273
 namespace f4m_141ca0f30 {

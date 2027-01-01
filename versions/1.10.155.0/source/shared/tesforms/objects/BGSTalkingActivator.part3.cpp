@@ -715,38 +715,6 @@ void* BGSTalkingActivator_scalar_deleting_destructor(void* object, uint32_t flag
 }
 }   // namespace f4m_140306ab0
 
-// @f4 0x140306c70
-// TESObjectACTI::IsHeadingMarker   tesobjectacti.h:163
-namespace f4m_140306c80 {
-struct Record_140306c80
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESObjectACTI_IsHeadingMarker(const Record_140306c80* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_140306c80
-
-// @f4 0x140306c80
-// TESObjectACTI::IsHeadtrackMarker   tesobjectacti.h:165
-namespace f4m_140306c90 {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
-uint8_t TESObjectACTI_IsHeadtrackMarker(const BGSMovableStatic* object)
-{
-    return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
-}
-}   // namespace f4m_140306c90
-
 // @f4 0x140306cb0
 // PlayerCharacter::SetSayingHello   playercharacter.h:1315
 namespace f4m_140306cc0 {

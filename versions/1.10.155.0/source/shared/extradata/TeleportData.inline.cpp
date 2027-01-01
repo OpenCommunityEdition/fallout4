@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TeleportData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) TESForm;
+class __declspec(dllexport) BGSWorldLocation;
 
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
 template bool TESForm::InitItemT<TESObjectCELL>(TESObjectCELL *&, unsigned int &, TESForm *);

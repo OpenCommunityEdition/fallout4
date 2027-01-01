@@ -12,6 +12,7 @@
 
 template void hkArrayUtil::construct<hkbSharedEventQueue::QueueEntry>(hkbSharedEventQueue::QueueEntry *, int, hkTrait::TraitBool<0>);
 template void hkAlgorithm::quickSort<hkbSharedEventQueue::QueueEntry, hkBool (*)(hkbSharedEventQueue::QueueEntry const &, hkbSharedEventQueue::QueueEntry const &)>(hkbSharedEventQueue::QueueEntry *, int, hkBool (*)(hkbSharedEventQueue::QueueEntry const &, hkbSharedEventQueue::QueueEntry const &));
+template void hkAlgorithm::quickSortRecursive<hkbSharedEventQueue::QueueEntry, hkBool (*)(hkbSharedEventQueue::QueueEntry const &, hkbSharedEventQueue::QueueEntry const &)>(hkbSharedEventQueue::QueueEntry *, int, int, hkBool (*)(hkbSharedEventQueue::QueueEntry const &, hkbSharedEventQueue::QueueEntry const &));
 template hkbSharedEventQueue::QueueEntry & hkArrayBase<hkbSharedEventQueue::QueueEntry>::operator[](int);
 template hkbEventQueue * hkPointerMapCast<hkbEventQueue *, unsigned __int64>::LoadCast(unsigned __int64);
 template hkResult hkArrayBase<hkbSharedEventQueue::QueueEntry>::_reserve(hkMemoryAllocator &, int);

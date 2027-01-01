@@ -10,17 +10,17 @@
 #ifdef BETAVERSION
 template unsigned int BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::Add<float, float>(float, float);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::ConstructItems<float, float>(unsigned int, unsigned int, float, float);
-template BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>();
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>();
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>(unsigned int);
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>(BSTPoint2<float, BSTPointDefaultOps<float>> const *);
-template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>(BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
-template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>(BSTPoint2<float, BSTPointDefaultOps<float>> *);
-template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>(BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::~BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::~BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>();
-template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::~BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>();
+template BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSScrapArray();
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayConstIterator(BSTPoint2<float, BSTPointDefaultOps<float>> const *);
+template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
+template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayIterator(BSTPoint2<float, BSTPointDefaultOps<float>> *);
+template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSTArrayIterator(BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::~BSTArrayIterator();
 template BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const & BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator=(BSTArrayIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &);
 template bool BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>>::operator!=(BSTArrayConstIterator<BSTPoint2<float, BSTPointDefaultOps<float>>> const &) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::operator[](unsigned int);

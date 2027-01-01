@@ -46,9 +46,6 @@
 "__ImageBase": "_sub_140000000",
 "hkTypeManager_Type_getTupleSize": "?getTupleSize@Type@hkTypeManager@@QEBAHXZ"
 },
-"4": {
-"?hkContainerTempAllocator_s_alloc@hkContainerTempAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A"
-},
 "5": {
 "?DAT_142c4bb83@@3PADA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142dc9c58@@3QBDB": "??_C@_0BO@IKKNKLHI@Unrecognised?5tagfile?5version?5?$AA@",
@@ -88,7 +85,6 @@
 "?Reader_readString@Obj_1417e7c80@f4m_1417e7c80@@QEAAPEBDXZ": "?readString@Reader@?A0x806f83aa@@QEAAPEBDXZ",
 "?hkArrayUtil_reserveMore@f4m_1417e7e10@@YAXPEAEPEAUArray@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkArrayUtil_reserveMore@f4m_1417e7e70@@YAXPEAXPEAUQwordArray_1417ea3e0@1@I@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkArray_ctor@f4m_1417e3560@@YAPEAUItemArray_1417e3560@1@PEAU21@H@Z": "??0?$hkArray@MUhkContainerTempAllocator@@@@QEAA@H@Z",
 "?hkBinaryTagfileReader_ctor@f4m_1417e2b20@@YAPEAUObject@1@PEAU21@@Z": "??0hkBinaryTagfileReader@@QEAA@XZ",
 "?hkBinaryTagfileReader_load@f4m_1417e2b40@@YAPEAXPEAX000@Z": "?load@hkBinaryTagfileReader@@UEAA?AVhkDataObject@@PEAVhkStreamReader@@AEAVhkDataWorld@@@Z",
 "?hkBinaryTagfileReader_readHeader@f4m_1417e2b90@@YA_K_K000@Z": "?readHeader@hkBinaryTagfileReader@@QEAA?AUhkResult@@PEAVhkStreamReader@@AEAUHeader@hkBinaryTagfile@@@Z",
@@ -96,7 +92,6 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_1417e3f30@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1417e7e10@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1417e7e70@@3DA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerTempAllocator_s_alloc@f4m_1417e3560@@3IA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_1417e3fc0@@3_KA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkDataArray_Value_asArray@f4m_1417e5510@@YAPEA_JPEA_KPEA_J@Z": "?asArray@hkDataArray_Value@@QEBA?AVhkDataArray@@XZ",
 "?hkDataArray_asStridedBasicArray@f4m_1417e5540@@YAPEAXPEAUObject@1@PEAX@Z": "?asStridedBasicArray@hkDataArray@@QEBA?AUhkResult@@AEAUhkStridedBasicArray@@@Z",

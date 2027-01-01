@@ -6,7 +6,7 @@
 #endif
 
 #ifdef BETAVERSION
-template BSSystemMonitor & BSTSingletonSDM<BSSystemMonitor, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSSystemMonitor & BSTSingletonSDM<BSSystemMonitor, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSSystemMonitor & BSTSingletonSDMBase<BSTSDMTraits<BSSystemMonitor, BSTSingletonSDMOpStaticBuffer<BSSystemMonitor>>>::QInstance();
 template BSSystemMonitor *& BSTSingletonSDMBase<BSTSDMTraits<BSSystemMonitor, BSTSingletonSDMOpStaticBuffer<BSSystemMonitor>>>::QInstancePtr();
 #endif

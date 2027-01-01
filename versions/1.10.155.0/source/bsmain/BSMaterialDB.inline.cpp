@@ -25,10 +25,10 @@
 
 template BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry && std::move<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry &>(BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::BSQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *, bool);
-template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>();
-template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>();
-template BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>();
+template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::BSTArray();
+template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();
+template BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, 2>::BSTSmallArray();
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::Entry(BSResource::ID const &);
@@ -47,10 +47,10 @@ template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTra
 template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator::Iterator(BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Iterator const &);
 template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page::Page(BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::Page **&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::~BSQueuedResourceCollection();
-template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::~BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>();
-template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::~BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>();
-template BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>();
+template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
+template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::~BSTObjectArena();
+template BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry, 2>::~BSTSmallArray();
 template BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, 32>::~EntryBucketQueue();
@@ -113,11 +113,12 @@ template BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTra
 template void BSResource::EntryDB<BSMaterialDB::DBTraits>::FlushReleases();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::ForceLoad();
 template void BSResource::EntryDB<BSMaterialDB::DBTraits>::Forget(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> &);
+template void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::GenerateKey();
 template bool BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::GetEntry(BSResource::ID const &, BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *&, bool);
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::GetPtr() const;
-template void BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::InitSDM();
-template void BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::KillSDM();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::MergeLoadQueueBucketsFromTo(unsigned int, unsigned int);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::NoOpFunctor(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> const &);

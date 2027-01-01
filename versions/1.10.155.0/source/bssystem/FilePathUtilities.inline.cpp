@@ -6,7 +6,7 @@
 
 template unsigned int BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Add<char const *, __int64>(char const *, __int64);
 template unsigned int BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Add<char const *, unsigned __int64>(char const *, unsigned __int64);
-template unsigned __int64 BSStrrchr<char, 260, FixedLengthMemoryManagementPol>(BSStringT<char, 260, FixedLengthMemoryManagementPol> const &, char);
+template unsigned __int64 BSStrrchr<char, 260, ::FixedLengthMemoryManagementPol>(BSStringT<char, 260, ::FixedLengthMemoryManagementPol> const &, char);
 template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTTuple<char const *, unsigned __int64>::BSTTuple(char const *const &, unsigned __int64 const &);
 template BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<char const *, unsigned __int64> *, BSTObjectArena<BSTTuple<char const *, unsigned __int64>, BSTObjectArenaScrapAlloc, 32>::Page *);

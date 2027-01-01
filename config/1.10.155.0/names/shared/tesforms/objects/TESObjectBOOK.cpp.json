@@ -153,7 +153,6 @@
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_1429c5980@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?NiMatrix3_ZERO@f4m_140336b00@@3VNiMatrix3@1@B": "?ZERO@NiMatrix3@@2V1@B",
 "?NiPoint3_ZERO@f4m_140336b00@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
-"?OBJ_BOOK_IsFlagSet@f4m_140338160@@YA_NPEAEI@Z": "?IsFlagSet@OBJ_BOOK@@QEBA_NW4Flag@1@@Z",
 "?OBJ_BOOK_SetFlag@f4m_140336940@@YAXPEAXH0@Z": "?SetFlag@OBJ_BOOK@@QEAAXW4Flag@1@_N@Z",
 "?OBJ_BOOK_SetFlag@f4m_140336a80@@YAXPEAXII@Z": "?SetFlag@OBJ_BOOK@@QEAAXW4Flag@1@_N@Z",
 "?OBJ_BOOK_SetFlag@f4m_140338780@@YAXPEAUChannelBlock@1@H_K@Z": "?SetFlag@OBJ_BOOK@@QEAAXW4Flag@1@_N@Z",

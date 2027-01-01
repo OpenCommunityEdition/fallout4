@@ -382,28 +382,6 @@ ShadowSceneNode* GetShadowSceneNode(int sceneGraphIndex)
 }
 }   // namespace f4m_140109f40
 
-// @f4 0x140109f40
-// TESObjectCELL::GetShowSky   tesobjectcell.h:694
-namespace f4m_140109f50 {
-// The object the accessor reads from. Only one access is visible, so only two things about
-// the layout are claimed: the flag sits at +0x40, and it is the top bit of a 16-bit flag
-// unit whose other seven bits are read elsewhere. A byte-wide unit would shift and be done;
-// the shift-then-mask form needs the wider unit.
-struct FlagWordOwner
-{
-    char reserved[0x40];
-    unsigned short lowBits : 7;
-    unsigned short highBit : 1;
-};
-
-// Reads bit 7 of the flag unit at +0x40 and returns it as 0 or 1. Nothing here says whether
-// the caller treats that 0 or 1 as a flag, so the answer is left at the width it is read at.
-unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
-{
-    return owner->highBit;
-}
-}   // namespace f4m_140109f50
-
 // @f4 0x140109f80
 // Sky::GetSun   sky.h:450
 namespace f4m_140109f90 {
@@ -429,19 +407,3 @@ float BSShaderManager_GetTimer(int32_t index)
     return val;
 }
 }   // namespace f4m_140109fe0
-
-// @f4 0x140109fe0
-// TESObjectCELL::GetTransitionCell   tesobjectcell.h:551
-namespace f4m_140109ff0 {
-struct Record_140109ff0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESObjectCELL_GetTransitionCell(const Record_140109ff0* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 4);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_140109ff0

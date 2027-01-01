@@ -51,7 +51,7 @@ template void BSTOptional<DifficultyLevel>::Create(DifficultyLevel &&);
 template void BSTEventSource<ColorUpdateEvent>::Notify(ColorUpdateEvent const &);
 template void BSTOptional<DifficultyLevel>::OnCreated();
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSFixedString, BSTDefaultScatterTable<unsigned __int64, BSFixedString>>>::QSize() const;
-template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template void BSTOptional<DifficultyLevel>::SetValue(DifficultyLevel &&);
 template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *> BSTArray<BSTEventSink<ColorUpdateEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *> BSTArray<BSTEventSink<ColorUpdateEvent> *, BSTArrayHeapAllocator>::end();

@@ -174,32 +174,3 @@ ObjQueueBase<
 
 }  // namespace BSTLocklessQueue
 }   // namespace f4m_141d4cbe0
-
-// @f4 0x141d4cdb0
-// BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request,8192,1>::PtrMultiProdCons<BSD3DResourceCreator::Request,8192,1>   bstlocklessqueue.h:193
-namespace f4m_141d4cdc0 {
-// A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x10000];
-    uint32_t count10000;
-    char unknown10004[0x7c];
-    uint32_t count10080;
-    char unknown10084[0x7c];
-    uint32_t count10100;
-    char unknown10104[0x7c];
-    uint32_t count10180;
-
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor();
-};
-
-// Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor()
-{
-    memset(data, 0, sizeof(data));
-    count10000 = 0;
-    count10100 = 0;
-    count10080 = 0;
-    count10180 = 0;
-    return this;
-}
-}   // namespace f4m_141d4cdc0

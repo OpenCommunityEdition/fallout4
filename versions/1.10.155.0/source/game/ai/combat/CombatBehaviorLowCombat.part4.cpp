@@ -416,25 +416,6 @@ uint32_t CombatBehaviorExpression_op_lessunsigned_2(OwnerCallbackHolder* owner)
 }
 }   // namespace f4m_14115cd80
 
-// @f4 0x14115cd90
-// CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const> >::operator<unsigned int> unsigned int   combatbehaviorexpression.h:63
-namespace f4m_14115cda0 {
-class CallbackInput;
-
-// src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
-};
-
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
-
-// src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorExpression_op_lessunsigned_3(OwnerCallbackHolder* owner)
-{
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
-}
-}   // namespace f4m_14115cda0
-
 // @f4 0x14115cdb0
 // CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehaviorTree::CombatBehaviorAttacker>,OpNot> >:   combatbehaviorexpression.h:63
 namespace f4m_14115cdc0 {
@@ -450,25 +431,6 @@ uint32_t CombatBehaviorExpression_op_lessunsigned_4(uint64_t arg1)
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace f4m_14115cdc0
-
-// @f4 0x14115cdf0
-// CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot> >::operator<unsigned int> unsigned int   combatbehaviorexpression.h:63
-namespace f4m_14115ce00 {
-class CallbackInput;
-
-// src: reasoned layout from this function: an object holding a test callback first
-struct NegatedCallbackOwner {
-    bool (*test)(CallbackInput* input);   // 00
-};
-
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
-
-// src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorExpression_op_lessunsigned_5(NegatedCallbackOwner* owner)
-{
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
-}
-}   // namespace f4m_14115ce00
 
 // @f4 0x14115ce20
 // CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehaviorTree::CombatBehaviorAttacker>::operator<unsigned int> unsigned int   combatbehaviorexpression.h:157
@@ -505,25 +467,6 @@ uint32_t CombatBehaviorMemberFunc_op_lessunsigned(OwnerCallbackHolder* owner)
 }
 }   // namespace f4m_14115ce70
 
-// @f4 0x14115ce80
-// CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>::operator<unsigned int> unsigned int   combatbehaviorexpression.h:144
-namespace f4m_14115ce90 {
-class CallbackInput;
-
-// src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
-};
-
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
-
-// src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorMemberFunc_op_lessunsigned_2(OwnerCallbackHolder* owner)
-{
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
-}
-}   // namespace f4m_14115ce90
-
 // @f4 0x14115cea0
 // CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehaviorTree::CombatBehaviorAttacker>,OpNot>::operator<unsigned int> uns   combatbehaviorexpression.h:50
 namespace f4m_14115ceb0 {
@@ -539,25 +482,6 @@ uint32_t CombatBehaviorUnaryExpression_op_lessunsigned(uint64_t arg1)
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace f4m_14115ceb0
-
-// @f4 0x14115cee0
-// CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot>::operator<unsigned int> unsigned int   combatbehaviorexpression.h:50
-namespace f4m_14115cef0 {
-class CallbackInput;
-
-// src: reasoned layout from this function: an object holding a test callback first
-struct NegatedCallbackOwner {
-    bool (*test)(CallbackInput* input);   // 00
-};
-
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
-
-// src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorUnaryExpression_op_lessunsigned_2(NegatedCallbackOwner* owner)
-{
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
-}
-}   // namespace f4m_14115cef0
 
 // @f4 0x14115cf10
 // CombatBehaviorFunc2<float (__cdecl*)(TESObjectREFR const *,TESObjectREFR const *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>::operator<float> float   combatbehaviorexpression.h:113
@@ -658,18 +582,6 @@ void* CombatBehaviorTree_AddValueNode_2(void* apThis)
 }
 }   // namespace f4m_14115cfe0
 
-// @f4 0x14115cff0
-// CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const> > >   combatbehaviortree.h:72
-namespace f4m_14115d000 {
-void CombatBehaviorTree_AddValueNodeT_3(void* apThis);
-
-void* CombatBehaviorTree_AddValueNode_3(void* apThis)
-{
-	CombatBehaviorTree_AddValueNodeT_3(apThis);
-	return apThis;
-}
-}   // namespace f4m_14115d000
-
 // @f4 0x14115d010
 // CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehaviorTree::   combatbehaviortree.h:72
 namespace f4m_14115d020 {
@@ -681,18 +593,6 @@ void* CombatBehaviorTree_AddValueNode_4(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_14115d020
-
-// @f4 0x14115d030
-// CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot> > >   combatbehaviortree.h:72
-namespace f4m_14115d040 {
-void CombatBehaviorTree_AddValueNodeT_5(void* apThis);
-
-void* CombatBehaviorTree_AddValueNode_5(void* apThis)
-{
-	CombatBehaviorTree_AddValueNodeT_5(apThis);
-	return apThis;
-}
-}   // namespace f4m_14115d040
 
 // @f4 0x14115d160
 // CombatBehaviorTree::AddValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatGroup,bool (__cdecl CombatGroup::*)(void)const> > >   combatbehaviortree.inl:86
@@ -1248,38 +1148,6 @@ CombatBehaviorTreeValueNodeT_14115db20* ConstructCombatBehaviorTreeValueNodeT_14
 }
 }   // namespace f4m_14115db20
 
-// @f4 0x14115db60
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const> > >::CombatBehaviorTreeValueNodeT<unsigned int,CombatB   combatbehaviortreenode.h:281
-namespace f4m_14115db70 {
-// CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
-// member-function expression.  src: RTTI
-struct CombatBehaviorExpressionMemberFunc8 {
-    void* function;
-};
-struct CombatBehaviorTreeValueNodeT_14115db70 {
-    const void* const* vtable;
-    uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc8 expression;
-};
-
-// vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const DAT_142d70aa8[];
-// CombatBehaviorTreeNode base constructor
-void CombatBehaviorTreeNode_ctor(void* node);
-
-// src: RTTI: constructor of
-// ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115db70* ConstructCombatBehaviorTreeValueNodeT_14115db70(CombatBehaviorTreeValueNodeT_14115db70* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
-{
-    CombatBehaviorTreeNode_ctor(object);
-    object->value = value;
-    object->vtable = DAT_142d70aa8;
-    object->expression = expression;
-    return object;
-}
-}   // namespace f4m_14115db70
-
 // @f4 0x14115dbb0
 // CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehav   combatbehaviortreenode.h:281
 namespace f4m_14115dbc0 {
@@ -1312,38 +1180,6 @@ CombatBehaviorTreeValueNodeT_14115dbc0* ConstructCombatBehaviorTreeValueNodeT_14
     return object;
 }
 }   // namespace f4m_14115dbc0
-
-// @f4 0x14115dc00
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot> > >::CombatBehavi   combatbehaviortreenode.h:281
-namespace f4m_14115dc10 {
-// CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
-// member-function expression.  src: RTTI
-struct CombatBehaviorExpressionMemberFunc8 {
-    void* function;
-};
-struct CombatBehaviorTreeValueNodeT_14115dc10 {
-    const void* const* vtable;
-    uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc8 expression;
-};
-
-// vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
-extern const void* const DAT_142d70bc8[];
-// CombatBehaviorTreeNode base constructor
-void CombatBehaviorTreeNode_ctor(void* node);
-
-// src: RTTI: constructor of
-// ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@UOpNot@@@@@@@@6B@
-CombatBehaviorTreeValueNodeT_14115dc10* ConstructCombatBehaviorTreeValueNodeT_14115dc10(CombatBehaviorTreeValueNodeT_14115dc10* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
-{
-    CombatBehaviorTreeNode_ctor(object);
-    object->value = value;
-    object->vtable = DAT_142d70bc8;
-    object->expression = expression;
-    return object;
-}
-}   // namespace f4m_14115dc10
 
 // @f4 0x14115dc90
 // CombatBehaviorTreeLowCombat::CombatBehaviorTreeLowCombat   combatbehaviorlowcombat.cpp:28
@@ -1545,39 +1381,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 }
 }   // namespace f4m_14115dfa0
 
-// @f4 0x14115dff0
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const> > >::`scalar deleting destructor'
-namespace f4m_14115e000 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatState;
-
-template <class T> class CombatBehaviorExpression;
-
-template <class T0, class T1> class CombatBehaviorMemberFunc;
-
-template <class T0, class T1> class CombatBehaviorTreeValueNodeT;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>>* object);  // CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>>'s destructor
-
-// src: RTTI (slot 0 of CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>>'s vtable, .?AV?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>>>* object, unsigned int flags)
-{
-    CombatBehaviorTreeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14115e000
-
 // @f4 0x14115e050
 // CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehav
 namespace f4m_14115e060 {
@@ -1601,43 +1404,6 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_destructor_2(void* apArg1, in
     return apArg1;
 }
 }   // namespace f4m_14115e060
-
-// @f4 0x14115e0b0
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot> > >::`scalar dele
-namespace f4m_14115e0c0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatState;
-
-struct OpNot;
-
-template <class T> class CombatBehaviorExpression;
-
-template <class T0, class T1> class CombatBehaviorMemberFunc;
-
-template <class T0, class T1> class CombatBehaviorTreeValueNodeT;
-
-template <class T0, class T1> class CombatBehaviorUnaryExpression;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>>* object);  // CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>>'s destructor
-
-// src: RTTI (slot 0 of CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>>'s vtable, .?AV?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@UOpNot@@@@@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState, bool (CombatState::*)() const>, OpNot>>>* object, unsigned int flags)
-{
-    CombatBehaviorTreeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14115e0c0
 
 // @f4 0x14115e110
 // CombatBehaviorPursueTarget::`scalar deleting destructor'
@@ -1995,26 +1761,6 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_2(CallbackOwner* owner)
 }
 }   // namespace f4m_14115e4a0
 
-// @f4 0x14115e4b0
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const> > >::GetValue   combatbehaviortreenode.h:283
-namespace f4m_14115e4c0 {
-class CallbackInput;
-
-// src: reasoned layout from this function: an object holding a test callback at +0x30
-struct CallbackOwner {
-    uint8_t unk00[0x30];
-    bool (*test)(CallbackInput* input);   // 30
-};
-
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(CallbackOwner* owner);   // the input for the test
-
-// src: the function's name is not known. Returns the owner's +0x30 callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_3(CallbackOwner* owner)
-{
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
-}
-}   // namespace f4m_14115e4c0
-
 // @f4 0x14115e4d0
 // CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatController,bool (__cdecl CombatController::*)(Actor *)const,CombatBehav   combatbehaviortreenode.h:283
 namespace f4m_14115e4e0 {
@@ -2030,30 +1776,6 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_4(uint64_t arg1)
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace f4m_14115e4e0
-
-// @f4 0x14115e510
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void)const>,OpNot> > >::GetValue   combatbehaviortreenode.h:283
-namespace f4m_14115e520 {
-class __single_inheritance FUN_14115e520_Target;
-typedef bool (FUN_14115e520_Target::*FUN_14115e520_Method)();
-
-struct FUN_14115e520_Call;
-FUN_14115e520_Target* CombatBehaviorController_GetCurrentCombatState(FUN_14115e520_Call* call);
-
-// Reasoned: a negated bound member call (method at 0x30).
-struct FUN_14115e520_Call
-{
-    uint32_t CombatBehaviorTreeValueNodeT_GetValue_5();
-
-    uint8_t              unk00[0x30];
-    FUN_14115e520_Method method; // 0x30
-};
-
-uint32_t FUN_14115e520_Call::CombatBehaviorTreeValueNodeT_GetValue_5()
-{
-    return !(CombatBehaviorController_GetCurrentCombatState(this)->*method)();
-}
-}   // namespace f4m_14115e520
 
 // @f4 0x14115e540
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::LoadGame   combatbehaviortreenode.inl:70

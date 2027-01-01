@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "game/script/eventhandlers/bgsgamescripttrackedstatseventhandler.h"
 
-template BSTSingletonSDM<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>::BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>();
+template BSTSingletonSDM<GameScript::TrackedStatsEventHandler, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>::~BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>();
+template BSTSingletonSDM<GameScript::TrackedStatsEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>::~BSTSingletonSDMOpStaticBuffer();

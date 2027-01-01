@@ -11279,88 +11279,6 @@ void FileFinder_Close()
 }
 }   // namespace f4m_140d4be80
 
-// @f4 0x140d4bfa0
-// BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton>::Create   bstsingleton.h:217
-namespace f4m_140d4bfb0 {
-// src: PC_PDB_2019 0x140d4bfb0
-// BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton>::Create: builds the range-formations singleton in its
-// static buffer (a lock and two empty handle-keyed maps) and records it as the instance.
-
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock() throw();
-
-    volatile int iWriterThread;
-    volatile int iLockCount;
-};
-
-template <class K, class V>
-class BSTHashMap
-{
-public:
-    struct Entry
-    {
-        K key;
-        V value;
-        Entry* pNext;
-    };
-
-    explicit BSTHashMap(const uint32_t* apSentinel) : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(apSentinel), pEntries(0) {}
-
-    uint64_t pad00;
-    uint32_t pad08;
-    uint32_t uiCapacity;
-    uint32_t uiFree;
-    uint32_t uiGood;
-    const void* pSentinel;
-    uint64_t pad20;
-    Entry* pEntries;
-
-};
-
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    static T* Create();
-};
-
-template <class T, template <class> class Op>
-struct BSTSingletonSDM
-{
-    static T* pSingleton;
-};
-
-extern const uint32_t DAT_14378f314;  // deadbeef sentinel
-extern const uint32_t DAT_14378f318;  // deadbeef sentinel
-
-struct RangeFollowerInfo;
-struct RangeLeaderInfo;
-
-class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    uint32_t pad00;
-    BSReadWriteLock MapsLock;
-    BSTHashMap<uint32_t, RangeFollowerInfo*> FollowerInfoMap;
-    BSTHashMap<uint32_t, RangeLeaderInfo*> LeaderInfoMap;
-
-    BGSRangeFormationsSingleton() : FollowerInfoMap(&DAT_14378f314), LeaderInfoMap(&DAT_14378f318) {}
-};
-
-extern char DAT_145aa52d0[sizeof(BGSRangeFormationsSingleton)];  // cBuffer
-extern BGSRangeFormationsSingleton* DAT_1458ceb20;  // pinstanceS
-
-template <>
-BGSRangeFormationsSingleton* BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton>::Create()
-{
-    BGSRangeFormationsSingleton* pSingleton = (BGSRangeFormationsSingleton*)DAT_145aa52d0;
-    DAT_1458ceb20 = pSingleton;
-    new (pSingleton) BGSRangeFormationsSingleton;
-    return pSingleton;
-}
-}   // namespace f4m_140d4bfb0
-
 // @f4 0x140d4c230
 // BSTSingletonSDMOpStaticBuffer<Explosion::Manager>::Create   bstsingleton.h:217
 namespace f4m_140d4c240 {
@@ -11458,22 +11376,6 @@ namespace f4m_140d4c530 {
 struct Child {virtual ~Child();};extern Child* Sky_pInstance;
 void Sky_DeleteInstance(){delete Sky_pInstance;Sky_pInstance=0;}
 }   // namespace f4m_140d4c530
-
-// @f4 0x140d4c620
-// BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton>::Destroy   bstsingleton.h:225
-namespace f4m_140d4c630 {
-void BSTScatterTableBase_dtor(char*);
-void BSTScatterTableBase_dtor_2(char*);
-extern char* DAT_1458ceb20;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTSingletonSDMOpStaticBuffer_Destroy_2(char* arg0)
-{
-    BSTScatterTableBase_dtor_2((arg0 + 0x48));
-    BSTScatterTableBase_dtor((arg0 + 0x18));
-    DAT_1458ceb20 = 0;
-}
-}   // namespace f4m_140d4c630
 
 // @f4 0x140d4c8a0
 // BSTSingletonSDMOpStaticBuffer<Hazard::Manager>::Destroy   bstsingleton.h:225
@@ -11780,21 +11682,6 @@ void BSTSingletonSDM_InitSDM_6()
 }
 }   // namespace f4m_140d4d420
 
-// @f4 0x140d4d5f0
-// BSTSingletonSDM<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d600 {
-extern void* DAT_1458ceb20;
-void* BSTSingletonSDMOpStaticBuffer_Create();
-
-void BSTSingletonSDM_InitSDM_16()
-{
-    if (DAT_1458ceb20 == 0)
-    {
-        DAT_1458ceb20 = BSTSingletonSDMOpStaticBuffer_Create();
-    }
-}
-}   // namespace f4m_140d4d600
-
 // @f4 0x140d4d990
 // BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d4d9a0 {
@@ -11968,21 +11855,6 @@ void BSTSingletonSDMBase_InitSDM_7()
         DAT_1459d75c0 = AnimationObjects_ctor(&DAT_145ab3950);
 }
 }   // namespace f4m_140d4e0b0
-
-// @f4 0x140d4e280
-// BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e290 {
-extern void* DAT_1458ceb20;
-void* BSTSingletonSDMOpStaticBuffer_Create();
-
-void BSTSingletonSDMBase_InitSDM_17()
-{
-    if (DAT_1458ceb20 == 0)
-    {
-        DAT_1458ceb20 = BSTSingletonSDMOpStaticBuffer_Create();
-    }
-}
-}   // namespace f4m_140d4e290
 
 // @f4 0x140d4e620
 // BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::InitSDM   bstsingleton.h:101
@@ -12194,24 +12066,6 @@ void BSTSingletonSDM_KillSDM_3()
     }
 }
 }   // namespace f4m_140d4ee50
-
-// @f4 0x140d4efd0
-// BSTSingletonSDM<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4efe0 {
-extern "C" void BSTScatterTableBase_dtor_2(void* self);
-extern "C" void BSTScatterTableBase_dtor(void* self);
-extern "C" void* DAT_1458ceb20;
-
-extern "C" void BSTSingletonSDM_KillSDM_9()
-{
-    void* p = DAT_1458ceb20;
-    if (p != nullptr) {
-        BSTScatterTableBase_dtor_2(reinterpret_cast<uint8_t*>(p) + 0x48);
-        BSTScatterTableBase_dtor(reinterpret_cast<uint8_t*>(p) + 0x18);
-        DAT_1458ceb20 = nullptr;
-    }
-}
-}   // namespace f4m_140d4efe0
 
 // @f4 0x140d4f430
 // BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -12488,25 +12342,6 @@ void BSTSingletonSDMBase_KillSDM_3()
     }
 }
 }   // namespace f4m_140d4fbb0
-
-// @f4 0x140d4fd30
-// BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d4fd40 {
-void BSTScatterTableBase_dtor_2(char*);
-void BSTScatterTableBase_dtor(char*);
-extern char* DAT_1458ceb20;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSingletonSDMBase_KillSDM_9()
-{
-    char* value1 = DAT_1458ceb20;
-    if (value1 != 0) {
-        BSTScatterTableBase_dtor_2((value1 + 0x48));
-        BSTScatterTableBase_dtor((value1 + 0x18));
-        DAT_1458ceb20 = 0;
-    }
-}
-}   // namespace f4m_140d4fd40
 
 // @f4 0x140d50190
 // BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::KillSDM   bstsingleton.h:128

@@ -5,12 +5,12 @@
 #include "shared/pathfinding/searches/pathingrequestrotate.h"
 #include "shared/pathfinding/searches/pathingrequeststopmoving.h"
 
-template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestStopMoving, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestRotate *);
-template BSTSmartPointer<PathingRequestStopMoving, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestStopMoving *);
-template BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<PathingRequestStopMoving, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestRotate, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestStopMoving, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestRotate, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestRotate *);
+template BSTSmartPointer<PathingRequestStopMoving, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestStopMoving *);
+template BSTSmartPointer<PathingRequestRotate, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<PathingRequestStopMoving, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template PathingRequestRotate * BSTSmartPointerIntrusiveRefCount<PathingRequestRotate>::Acquire(PathingRequestRotate *);
 template PathingRequestStopMoving * BSTSmartPointerIntrusiveRefCount<PathingRequestStopMoving>::Acquire(PathingRequestStopMoving *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestRotate>::Release(PathingRequestRotate *);

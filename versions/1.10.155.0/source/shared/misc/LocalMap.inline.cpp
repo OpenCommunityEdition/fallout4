@@ -6,7 +6,9 @@ class __declspec(dllexport) TESCameraState;
 class __declspec(dllexport) BSDistantObjectInstanceRenderer;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) LocalMapRenderer;
 class __declspec(dllexport) BGSGrassManager;
+class __declspec(dllexport) LocalMapCamera;
 class __declspec(dllexport) BSScaleformManager;
 class __declspec(dllexport) TESCamera;
 class __declspec(dllexport) NiCullingProcess;
@@ -37,6 +39,7 @@ class __declspec(dllexport) NiTexture;
 #include "shared/camera/tescamera.h"
 #include "shared/camera/tescamerastate.h"
 #include "shared/misc/bgsgrassmanager.h"
+#include "shared/misc/localmap.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
 template <class Function, Function pFunction>
@@ -52,15 +55,19 @@ template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::ConstructItems<T
 template void QuickSort<TESObjectCELL *, int (*)(TESObjectCELL *, TESObjectCELL *), BSTArrayHeapAllocator>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &, int (*const &)(TESObjectCELL *, TESObjectCELL *));
 template BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template NiPointer<BSShaderAccumulator>::NiPointer();
 template NiPointer<NiCamera>::NiPointer();
 template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template NiPointer<BSShaderAccumulator>::~NiPointer();
 template NiPointer<NiCamera>::~NiPointer();
-template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator=(TESCameraState *);
+template BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount>::operator=(LocalMapCamera::DefaultState *);
+template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator=(TESCameraState *);
 template NiPointer<BSShaderAccumulator> & NiPointer<BSShaderAccumulator>::operator=(BSShaderAccumulator *);
 template NiPointer<NiCamera> & NiPointer<NiCamera>::operator=(NiCamera *);
 template TESObjectCELL *& BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template LocalMapCamera::DefaultState * BSTSmartPointerIntrusiveRefCount<LocalMapCamera::DefaultState>::Acquire(LocalMapCamera::DefaultState *);
 template TESCameraState * BSTSmartPointerIntrusiveRefCount<TESCameraState>::Acquire(TESCameraState *);
 template BSShaderAccumulator * NiPointer<BSShaderAccumulator>::Acquire(BSShaderAccumulator *);
 template NiCamera * NiPointer<NiCamera>::Acquire(NiCamera *);
@@ -68,15 +75,17 @@ template unsigned int BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::Add(TESO
 template unsigned int BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template ImageSpaceEffect *const & NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::GetAt(unsigned int) const;
+template LocalMapCamera::DefaultState * BSTSmartPointer<LocalMapCamera::DefaultState, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template bool BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template char const * BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template TESObjectCELL *const * BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template bool BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
-template BSScaleformManager & BSTSingletonSDM<BSScaleformManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSScaleformManager & BSTSingletonSDM<BSScaleformManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSScaleformManager & BSTSingletonSDMBase<BSTSDMTraits<BSScaleformManager, BSTSingletonSDMOpStaticBuffer<BSScaleformManager>>>::QInstance();
 template BSScaleformManager *& BSTSingletonSDMBase<BSTSDMTraits<BSScaleformManager, BSTSingletonSDMOpStaticBuffer<BSScaleformManager>>>::QInstancePtr();
 template unsigned int BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template struct Emit<const BSTPoint3<float, BSTPointDefaultOps<float> > & (TESCamera::*)(), &TESCamera::QTranslationInput>;
+template void BSTSmartPointerIntrusiveRefCount<LocalMapCamera::DefaultState>::Release(LocalMapCamera::DefaultState *);
 template void BSTSmartPointerIntrusiveRefCount<TESCameraState>::Release(TESCameraState *);
 template void NiPointer<BSShaderAccumulator>::Release(BSShaderAccumulator *);
 template void NiPointer<NiCamera>::Release(NiCamera *);

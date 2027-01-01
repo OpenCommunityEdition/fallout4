@@ -10,6 +10,7 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #ifdef BETAVERSION
 #include "bscore/bsautolock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscriptobject.h"
@@ -22,36 +23,39 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #endif
 
 #ifdef BETAVERSION
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
-template BSAutoLock<BSScript::Array, BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Array &);
-template BSAutoLock<BSScript::Struct, BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Struct &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
+template BSAutoLock<BSScript::Array, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Array &);
+template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Struct &);
 template BSAutoLockDefaultPolicy<BSScript::Array>::BSAutoLockDefaultPolicy();
 template BSAutoLockDefaultPolicy<BSScript::Struct>::BSAutoLockDefaultPolicy();
-template BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &&);
-template BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSAutoLock<BSScript::Array, BSAutoLockDefaultPolicy>::~BSAutoLock();
-template BSAutoLock<BSScript::Struct, BSAutoLockDefaultPolicy>::~BSAutoLock();
+template BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSAutoLock<BSScript::Array, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
+template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSScript::Array>::~BSAutoLockDefaultPolicy();
 template BSAutoLockDefaultPolicy<BSScript::Struct>::~BSAutoLockDefaultPolicy();
-template BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator=(BSScript::ObjectTypeInfo *);
-template BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount> const &);
-template bool BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Array const *) const;
-template bool BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Struct const *) const;
-template bool BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::StructTypeInfo const *) const;
-template bool BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Array const *) const;
-template bool BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Object const *) const;
-template bool BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Struct const *) const;
-template bool BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::StructTypeInfo const *) const;
+template BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSScript::ObjectTypeInfo *);
+template BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Array const *) const;
+template bool BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::Struct const *) const;
+template bool BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::StructTypeInfo const *) const;
+template bool BSTSmartPointer<BSScript::Array, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Array const *) const;
+template bool BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Object const *) const;
+template bool BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Struct const *) const;
+template bool BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::StructTypeInfo const *) const;
 template BSScript::Variable & BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSScript::Array * BSTSmartPointerIntrusiveRefCount<BSScript::Array>::Acquire(BSScript::Array *);
 template BSScript::Struct * BSTSmartPointerIntrusiveRefCount<BSScript::Struct>::Acquire(BSScript::Struct *);
 template BSScript::StructTypeInfo * BSTSmartPointerIntrusiveRefCount<BSScript::StructTypeInfo>::Acquire(BSScript::StructTypeInfo *);
-template BSScript::Object * BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
-template BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
-template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScatterTable<BSFixedString, unsigned int>>>::GetAt(BSFixedString const &, unsigned int &) const;
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, unsigned int &) const;
+template BSScript::Object * BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSAutoLockDefaultPolicy<BSScript::Array>::Lock(BSScript::Array &);
 template void BSAutoLockDefaultPolicy<BSScript::Struct>::Lock(BSScript::Struct &);
 template void BSTSmartPointerIntrusiveRefCount<BSScript::Array>::Release(BSScript::Array *);

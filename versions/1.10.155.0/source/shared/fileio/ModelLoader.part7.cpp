@@ -8229,36 +8229,6 @@ void Scaleform_SysAllocMalloc_Free(uint64_t argument1,int64_t argument2)
 }
 }   // namespace f4m_1400ee9d0
 
-// @f4 0x1400eea50
-// BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_1400eea50 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSTextureDB { struct DBTraits; }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x1400eea50
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_1400eea50
-
 // @f4 0x1400eeac0
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<QueuedReference>,BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5   bsthashmap.h:388
 namespace f4m_1400eeac0 {

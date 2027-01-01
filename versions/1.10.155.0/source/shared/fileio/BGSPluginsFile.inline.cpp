@@ -26,7 +26,7 @@ template bool BSTArrayConstIterator<TESFile *>::operator!=(BSTArrayConstIterator
 template BSFixedString const & BSTArray<BSFixedString, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::AddUninitialized();
-template int BSStringT<char, 260, FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
-template int BSStringT<char, 260, FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
+template int BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
+template int BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template BSTArrayConstIterator<TESFile *> BSTArray<TESFile *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<TESFile *> BSTArray<TESFile *, BSTArrayHeapAllocator>::end() const;

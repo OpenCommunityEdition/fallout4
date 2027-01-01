@@ -3,4 +3,4 @@
 #include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 
-template bool BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Object const *) const;
+template bool BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::Object const *) const;

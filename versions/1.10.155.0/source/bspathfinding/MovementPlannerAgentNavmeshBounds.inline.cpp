@@ -18,7 +18,7 @@ template bool BSPathingStreamRead::Read<BSTSmallArray<VelocityObstacle::Obstacle
 template bool BSPathingStreamWrite::Write<BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4>>(BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4> const &);
 template BSScrapArray<NiPoint3A>::BSScrapArray(unsigned int);
 template BSTArray<NiPoint3A, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>();
+template BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::BSTArray();
 template BSTArrayConstIterator<VelocityObstacle::ObstaclePolygon>::BSTArrayConstIterator(VelocityObstacle::ObstaclePolygon const *);
 template BSTSmallArray<VelocityObstacle::ObstaclePolygon, 4>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<672>::BSTSmallArrayHeapAllocator();

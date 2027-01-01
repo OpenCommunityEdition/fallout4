@@ -3974,57 +3974,6 @@ void* TESObjectDOOR_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140342920
 
-// @f4 0x140342d50
-// DoorTeleportData::GetInstant   teleportdata.h:69
-namespace f4m_140342d60 {
-struct Flags
-{
-	char pad00[0x24];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool DoorTeleportData_GetInstant(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140342d60
-
-// @f4 0x140342d60
-// TESForm::GetNonOccluder   tesform.h:523
-namespace f4m_140342d70 {
-// src: reasoned - flag bit 4 of the word at +0x10.
-struct FlaggedObject
-{
-	bool TESForm_GetNonOccluder() const;
-
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint32_t flags;  // 10
-};
-
-bool FlaggedObject::TESForm_GetNonOccluder() const
-{
-	return (flags >> 4) & 1 ? true : false;
-}
-}   // namespace f4m_140342d70
-
-// @f4 0x140342da0
-// DoorTeleportData::GetRelativePosition   teleportdata.h:75
-namespace f4m_140342db0 {
-struct Flags
-{
-	char pad00[0x24];
-	unsigned char ucLow : 2;
-	unsigned char ucField : 1;
-};
-
-bool DoorTeleportData_GetRelativePosition(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_140342db0
-
 // @f4 0x140343940
 // `anonymous namespace'::NormalDoorFadeCallback::OnFadeComplete   tesobjectdoor.cpp:1303
 namespace f4m_140343950 {
@@ -4325,18 +4274,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429c6110
 
-// @f4 0x1429c6120
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429c6130 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429c6130
-
 // @f4 0x1429c6140
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429c6150 {
@@ -4348,30 +4285,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429c6150
-
-// @f4 0x1429c62b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429c62c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c62c0
-
-// @f4 0x1429c62d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429c62e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429c62e0
 
 // @f4 0x1429c62f0
 // `anonymous namespace'::`dynamic initializer for 'sDoorFactory''   tesobjectdoor.cpp:129

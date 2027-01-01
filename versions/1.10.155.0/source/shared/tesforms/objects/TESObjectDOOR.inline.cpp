@@ -4,8 +4,10 @@ struct __declspec(dllexport) AutoLoadDoorRolloverData;
 struct __declspec(dllexport) AutoLoadDoorRolloverEvent;
 namespace DoorLockpick { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) IFadeDoneCallback;
-class __declspec(dllexport) ProcessLists;
+class __declspec(dllexport) DoorTeleportData;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESObjectDOOR;
+class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSEncounterZone;
 
@@ -16,14 +18,15 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
-#include "game/ai/processlists.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
@@ -39,8 +42,8 @@ template unsigned int Find<BSTEventSink<ClearQuickContainerEvent> *, ArrayEqualF
 template unsigned int Find<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator, BSTEventSink<ClearQuickContainerEvent> *>(BSTArray<BSTEventSink<ClearQuickContainerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<ClearQuickContainerEvent> *const &);
 template unsigned int Find<BSTEventSink<DoorLockpick::Event> *, ArrayEqualFunctor<BSTEventSink<DoorLockpick::Event> *, BSTEventSink<DoorLockpick::Event> *>, BSTArrayHeapAllocator, BSTEventSink<DoorLockpick::Event> *>(BSTArray<BSTEventSink<DoorLockpick::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<DoorLockpick::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<DoorLockpick::Event> *, BSTEventSink<DoorLockpick::Event> *> const &);
 template unsigned int Find<BSTEventSink<DoorLockpick::Event> *, BSTArrayHeapAllocator, BSTEventSink<DoorLockpick::Event> *>(BSTArray<BSTEventSink<DoorLockpick::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<DoorLockpick::Event> *const &);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, ArrayEqualFunctor<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTEventSink<AutoLoadDoorRolloverEvent> *>, BSTArrayHeapAllocator, BSTEventSink<AutoLoadDoorRolloverEvent> *>(BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<AutoLoadDoorRolloverEvent> *const &, ArrayEqualFunctor<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTEventSink<AutoLoadDoorRolloverEvent> *> const &);
@@ -69,10 +72,10 @@ template BSTEventSource<ClearQuickContainerEvent>::BSTEventSource();
 template BSTEventSource<DoorLockpick::Event>::BSTEventSource();
 template BSTOptional<AutoLoadDoorRolloverData>::BSTOptional(AutoLoadDoorRolloverData const &);
 template BSTOptional<AutoLoadDoorRolloverData>::BSTOptional();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<AutoLoadDoorRolloverData>::BSTValueEvent(AutoLoadDoorRolloverData const &);
@@ -95,10 +98,10 @@ template BSTArrayIterator<NiPointer<NiNode>>::~BSTArrayIterator();
 template BSTEventSource<AutoLoadDoorRolloverEvent>::~BSTEventSource();
 template BSTEventSource<ClearQuickContainerEvent>::~BSTEventSource();
 template BSTOptional<AutoLoadDoorRolloverData>::~BSTOptional();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<AutoLoadDoorRolloverData>::~BSTValueEvent();
@@ -141,8 +144,8 @@ template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::GetIndex(BSTAr
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESObjectDOOR, 32, 4, 3>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESObjectDOOR, 32, 4, 3>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESObjectDOOR, 32, 4, 3>::GetObjectType() const;
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::KillSDM();
 template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -161,8 +164,8 @@ template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQ
 template bool BSTOptional<AutoLoadDoorRolloverData>::QHasValue() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::QInitialized();
-template BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSTGlobalEvent::EventSource<ClearQuickContainerEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<ClearQuickContainerEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::QInstance();
 template BSTGlobalEvent::EventSource<ClearQuickContainerEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>>>>::QInstance();
 template BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>>>>::QInstancePtr();

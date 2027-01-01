@@ -448,21 +448,6 @@ bool lambda_e9da738e(void** handle)
 }
 }   // namespace f4m_1402697a0
 
-// @f4 0x140269c40
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140269c50 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140269c50
-
 // @f4 0x140269da0
 // NVFlex::FlexThread::FlexThread   nvflex.cpp:240
 namespace f4m_140269db0 {
@@ -523,32 +508,6 @@ void* NVFlex_SpawnDebrisEvent_ctor_2(void* self)
     return self;
 }
 }   // namespace f4m_140269ee0
-
-// @f4 0x140269f40
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::~BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140269f50 {
-struct NVFlex_Simulation;  // NVFlex::Simulation
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NVFlex::Simulation*, BSTArrayHeapAllocator>
-struct NVFlex_SimulationPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NVFlex_SimulationPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140269f50
 
 // @f4 0x14026a110
 // NVFlex::FlexThread::~FlexThread
@@ -625,80 +584,6 @@ void* NVFlex_Simulation_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14026a320
-
-// @f4 0x14026a3d0
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_14026a3e0 {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
-}
-}   // namespace f4m_14026a3e0
-
-// @f4 0x14026a5e0
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14026a5f0 {
-struct NVFlex_Simulation;  // NVFlex::Simulation
-
-// BSTArray<NVFlex::Simulation*, BSTArrayHeapAllocator>
-struct NVFlex_SimulationPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_SimulationPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NVFlex_Simulation*));
-}
-}   // namespace f4m_14026a5f0
-
-// @f4 0x14026a6e0
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14026a6f0 {
-struct NVFlex_Simulation;  // NVFlex::Simulation
-
-// BSTArray<NVFlex::Simulation*, BSTArrayHeapAllocator>
-struct NVFlex_SimulationPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_SimulationPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_14026a6f0
-
-// @f4 0x14026a8a0
-// BSTArray<NVFlex::Simulation *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14026a8b0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_14026a8b0
 
 // @f4 0x14026aa70
 // NVFlex::FlexThread::ThreadProc   nvflex.cpp:246

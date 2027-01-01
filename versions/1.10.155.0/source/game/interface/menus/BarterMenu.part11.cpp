@@ -81,28 +81,6 @@ void* IUIMessageData::InventoryUpdateData_scalar_deleting_destructor(unsigned in
 }
 }   // namespace f4m_140b03200
 
-// @f4 0x140b033d0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,int,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
-namespace f4m_140b033e0 {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_2(ArrayAllocator*, uint32_t count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
-}
-}   // namespace f4m_140b033e0
-
 // @f4 0x140b03870
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:1133
 namespace f4m_140b03880 {
@@ -152,42 +130,6 @@ unsigned int GFx_Value_GetBool(UnkObject* self) {
     return self->unk10;
 }
 }   // namespace f4m_140b03990
-
-// @f4 0x140b03a00
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned i   bstscattertable.h:236
-namespace f4m_140b03a10 {
-struct HashEntry_140b03a10
-{
-    uint64_t value;     // 00
-    HashEntry_140b03a10* next;    // 08
-};
-
-struct HashTable_140b03a10
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry_140b03a10* BSTScatterTableKernel_GetNewEntry_2(HashTable_140b03a10* table, HashEntry_140b03a10* entries)
-{
-    HashEntry_140b03a10* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry_140b03a10* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
-            }
-        } while (result == 0);
-        --table->freeCount;
-    }
-    return result;
-}
-}   // namespace f4m_140b03a10
 
 // @f4 0x140b03a70
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned i   bstscattertable.h:171
@@ -382,76 +324,6 @@ ScatterRange* BSTScatterTableBase_RemoveAtImpl_2(ScatterTable* table, ScatterRan
     return result;
 }
 }   // namespace f4m_140b044d0
-
-// @f4 0x140b047f0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned i   bstscattertable.h:370
-namespace f4m_140b04800 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_5(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_140b04800
 
 // @f4 0x140b04a10
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:1077

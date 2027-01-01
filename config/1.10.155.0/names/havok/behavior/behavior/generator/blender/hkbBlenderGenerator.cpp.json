@@ -44,9 +44,6 @@
 "?setActiveGeneratorLocalTime@hkbBehaviorGraph@f4m_1418cbf70@@QEAAXAEBVhkbContext@2@PEAVhkbGenerator@2@M@Z": "?setActiveGeneratorLocalTime@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbGenerator@@M@Z",
 "?updateSync@hkbBlenderGenerator@f4m_1418cbf70@@UEAAXAEBVhkbContext@2@@Z": "?updateSync@hkbBlenderGenerator@@UEAAXAEBVhkbContext@@@Z"
 },
-"5": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "6": {
 "??$accessSyncInfo@$0A@@hkbBehaviorGraph@f4m_1418cd5c0@@QEAAAEAVhkbGeneratorSyncInfo@1@PEBVhkbGenerator@1@@Z": "??$accessSyncInfo@$0A@@hkbBehaviorGraph@@QEAAAEAVhkbGeneratorSyncInfo@@PEBVhkbGenerator@@@Z",
 "??$bubbleSort@FULessThan@f4m_1418cd620@@@hkAlgorithm@f4m_1418cd620@@YAXPEAFHULessThan@1@@Z": "??$bubbleSort@FULessThan@@@hkAlgorithm@@YAXPEAFHULessThan@@@Z",

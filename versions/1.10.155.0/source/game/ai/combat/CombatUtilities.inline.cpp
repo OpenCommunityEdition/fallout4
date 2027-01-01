@@ -5,8 +5,10 @@ namespace CombatMathUtilities { class __declspec(dllexport) Plane; }
 class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) CombatRange;
 class __declspec(dllexport) BGSAttackData;
+class __declspec(dllexport) BGSEncounterZone;
 struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) CombatInventory;
+class __declspec(dllexport) TESObjectWEAP;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -21,7 +23,12 @@ class __declspec(dllexport) CombatInventory;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/tesforms/gameplay/tesshout.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+#include "shared/tesforms/world/bgsencounterzone.h"
 
+template BGSObjectInstance::operator TESShout *() const;
 template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, float>(BSFastNavmeshEdgeHandle, float);
 template unsigned int BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::Add<CombatMathUtilities::LineSegment, float>(CombatMathUtilities::LineSegment, float);
 template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshEdgeHandle, float>(unsigned int, unsigned int, BSFastNavmeshEdgeHandle, float);

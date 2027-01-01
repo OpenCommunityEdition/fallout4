@@ -733,33 +733,6 @@ void BSTScatterTableBase_KillTable_2(BlockTable* self, void* pUnused, bool bFree
 }
 }   // namespace f4m_140cd8e20
 
-// @f4 0x140cd90b0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSFormChanges,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<u   bstscattertable.h:1058
-namespace f4m_140cd90c0 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_140cd90c0
-
 // @f4 0x140cd9440
 // DeleteFormChangesBufferFunctor::operator()   bgssaveloadchangesmap.cpp:25
 namespace f4m_140cd9450 {

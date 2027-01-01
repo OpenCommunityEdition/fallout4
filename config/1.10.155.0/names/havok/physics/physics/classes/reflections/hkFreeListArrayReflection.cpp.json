@@ -6,7 +6,6 @@
 "?hkStringPtr_dtor@f4m_141994b40@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ"
 },
 "3": {
-"??0hkFreeListArray_ctor@f4m_141994930@@QEAA@XZ": "??0?$hkFreeListArray@VhknpMaterial@@UhknpMaterialId@@$07UFreeListArrayOperations@1@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142de2950@f4m_142ae3d00@@3PADA": "??_C@_0EO@OCIDHIJM@hkFreeListArrayhknpMaterialhknpM@",
 "?DAT_142de2ae0@f4m_142ae3dc0@@3DA": "??_C@_0GE@JFNAGJLL@hkFreeListArrayhknpShapeInstance@",
 "?cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations@f4m_141994860@@YAXPEAX@Z": "cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations",

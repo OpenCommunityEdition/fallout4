@@ -570,67 +570,6 @@ void* TESActionData_scalar_deleting_destructor(TESActionData* p, unsigned int ui
 }
 }   // namespace f4m_140014380
 
-// @f4 0x1400144e0
-// BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>::Create   bstcreatefactory.h:110
-namespace f4m_1400144e0 {
-extern int32_t DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray_1400144e0
-{
-    UnkArray_1400144e0()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct UnkList_1400144e0
-{
-    UnkList_1400144e0() { unk18 = false; }
-
-    UnkArray_1400144e0 unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : unk28(0), unk30(0) {}
-    virtual ~BGSProcedureBase();
-
-    UnkList_1400144e0 unk08;
-    uint32_t unk28;
-    uint64_t unk30;
-};
-
-class BGSProcedurePlayIdle : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedurePlayIdle();
-};
-
-BGSProcedureBase* BSTDerivedCreator_Create()
-{
-    return new BGSProcedurePlayIdle();
-}
-}   // namespace f4m_1400144e0
-
 // @f4 0x140014580
 // BGSActionData::CreateCopy   bgsactiondata.h:160
 namespace f4m_140014580 {

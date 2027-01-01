@@ -1854,18 +1854,6 @@ NodeEntry_FUN_1410c95a0 CombatBehaviorTree_AddConditionalSelectorNode(const char
 }
 }   // namespace f4m_1410fcc50
 
-// @f4 0x1410fccf0
-// CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const> > >   combatbehaviortree.h:72
-namespace f4m_1410fcd00 {
-void CombatBehaviorTree_AddValueNodeT(void* apThis);
-
-void* CombatBehaviorTree_AddValueNode(void* apThis)
-{
-	CombatBehaviorTree_AddValueNodeT(apThis);
-	return apThis;
-}
-}   // namespace f4m_1410fcd00
-
 // @f4 0x1410fcd10
 // CombatBehaviorTree::AddValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const> > >   combatbehaviortree.inl:86
 namespace f4m_1410fcd20 {
@@ -1946,36 +1934,6 @@ BehaviorBuilder* CombatBehaviorTree_AddValueNodeT(BehaviorBuilder* builder, cons
     return builder;
 }
 }   // namespace f4m_1410fcd20
-
-// @f4 0x1410fce00
-// CombatBehaviorStack::Allocate<CombatBehaviorChildSelector<ConditionalChildSelector> >   combatbehaviorstack.inl:74
-namespace f4m_1410fce10 {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
-struct Buffer {
-    char unknown000[0xc];
-    uint32_t size;
-};
-
-// Where a reserved field lives.  src: reasoned name
-struct Cursor {
-    Buffer* buffer;
-    uint32_t offset;
-};
-
-void CombatBehaviorStack_CheckBuffer(Buffer* buffer, uint32_t size);
-
-// Reserves four bytes at the end and returns where they are.
-Cursor* CombatBehaviorStack_Allocate(Buffer* buffer, Cursor* out)
-{
-    uint32_t newSize = buffer->size + 4;
-    CombatBehaviorStack_CheckBuffer(buffer, newSize);
-    uint32_t offset = buffer->size;
-    out->buffer = buffer;
-    out->offset = offset;
-    buffer->size = newSize;
-    return out;
-}
-}   // namespace f4m_1410fce10
 
 // @f4 0x1410fce50
 // CombatBehaviorStack::Allocate<CombatBehaviorCircleDistant>   combatbehaviorstack.inl:74
@@ -3972,59 +3930,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
     return this;
 }
 }   // namespace f4m_1410fe950
-
-// @f4 0x1410fe970
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const> > >::Com   combatbehaviortreenode.h:281
-namespace f4m_1410fe980 {
-// CombatBehaviorTreeValueNodeT_ctor: CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<
-// CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement, bool (...) const>>> constructor:
-// builds the base node, stores the value and the expression.
-
-class CombatBehaviorContextCloseMovement;
-
-template <class Context, class Func>
-class CombatBehaviorMemberFunc;
-
-template <class Func>
-class CombatBehaviorExpression;
-
-typedef bool (CombatBehaviorContextCloseMovement::*CloseMovementPredicate)() const;
-
-struct CombatBehaviorExpressionData
-{
-    void* data;
-};
-
-template <class T, class Expression>
-class CombatBehaviorTreeValueNodeT
-{
-public:
-    virtual ~CombatBehaviorTreeValueNodeT() {}
-
-    CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT_ctor(const CombatBehaviorExpressionData* a_expression, void* a_value);
-    void CombatBehaviorTreeNode_ctor();
-
-    unsigned char pad08[0x20];
-    void* value;
-    void* expression;
-};
-
-typedef CombatBehaviorTreeValueNodeT<
-    unsigned int,
-    CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement, CloseMovementPredicate> > >
-    CloseMovementValueNode;
-
-template <>
-CloseMovementValueNode* CloseMovementValueNode::CombatBehaviorTreeValueNodeT_ctor(const CombatBehaviorExpressionData* a_expression,
-                                                              void* a_value)
-{
-    CombatBehaviorTreeNode_ctor();
-    value = a_value;
-    this->CloseMovementValueNode::~CombatBehaviorTreeValueNodeT();
-    expression = a_expression->data;
-    return this;
-}
-}   // namespace f4m_1410fe980
 
 // @f4 0x1410fe9c0
 // CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyT   combatpathbuilder.inl:203
@@ -7161,32 +7066,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMo
     return object;
 }
 }   // namespace f4m_1410ffe80
-
-// @f4 0x1410ffed0
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const> > >::`sc
-namespace f4m_1410ffee0 {
-struct CombatBehaviorValueNode;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorValueNode* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-CombatBehaviorValueNode* CombatBehaviorTreeValueNodeT_scalar_deleting_destructor(CombatBehaviorValueNode* node, uint32_t deleteFlags)
-{
-    CombatBehaviorTreeNode_dtor(node);
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-    }
-    return node;
-}
-}   // namespace f4m_1410ffee0
 
 // @f4 0x1410fff30
 // CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::`scalar deleting destructor'

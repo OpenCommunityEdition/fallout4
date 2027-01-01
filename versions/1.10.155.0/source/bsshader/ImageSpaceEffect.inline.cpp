@@ -8,18 +8,18 @@ class __declspec(dllexport) ImageSpaceEffect;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template NiTArray<int *, NiTMallocInterface<int *>>::NiTArray<int *, NiTMallocInterface<int *>>(unsigned int, unsigned int);
-template NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>::NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>(unsigned int, unsigned int);
-template NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>(unsigned int, unsigned int);
-template NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>::NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>(unsigned int, unsigned int);
+template NiTArray<int *, NiTMallocInterface<int *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<int *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceEffect::EffectInput *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceEffectParam *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceTexture *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<int *, NiTMallocInterface<int *>>::~NiTArray<int *, NiTMallocInterface<int *>>();
-template NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>::~NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>();
-template NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::~NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>();
-template NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>::~NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>();
+template NiTArray<int *, NiTMallocInterface<int *>>::~NiTArray();
+template NiTArray<ImageSpaceEffect::EffectInput *, NiTMallocInterface<ImageSpaceEffect::EffectInput *>>::~NiTArray();
+template NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::~NiTArray();
+template NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>::~NiTArray();
 template NiTPrimitiveArray<int *>::~NiTPrimitiveArray();
 template NiTPrimitiveArray<ImageSpaceEffect::EffectInput *>::~NiTPrimitiveArray();
 template NiTPrimitiveArray<ImageSpaceEffectParam *>::~NiTPrimitiveArray();

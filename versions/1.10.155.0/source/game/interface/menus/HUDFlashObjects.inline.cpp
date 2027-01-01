@@ -30,8 +30,8 @@ template void BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosive
 template void BSTGlobalEvent::Notify<BSTValueRequestEvent<ConditionBoyEvent>>(BSTValueRequestEvent<ConditionBoyEvent> const &);
 template void BSTGlobalEvent::RegisterSink<ConditionBoyEvent>(BSTEventSink<ConditionBoyEvent> *);
 template void BSTGlobalEvent::UnregisterSink<ConditionBoyEvent>(BSTEventSink<ConditionBoyEvent> *);
-template BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>::BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>(unsigned int);
-template BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>::BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>(unsigned int);
+template BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> *const *);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> **);
 template BSTEventSink<ConditionBoyEvent>::BSTEventSink();
@@ -47,8 +47,8 @@ template std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndi
 template std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>::unique_ptr(FlashExplosiveIndicators::SingleExplosiveIndicator *);
 template BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData::BSTEventValueData(BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData const &);
 template BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData::BSTEventValueData();
-template BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>::~BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>();
-template BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>::~BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>();
+template BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>> *>::~BSTArrayIterator();
 template BSTEventSink<ConditionBoyEvent>::~BSTEventSink();

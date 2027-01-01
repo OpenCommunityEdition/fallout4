@@ -71,7 +71,6 @@
 "?TESForm_GetFile@f4m_1402f1160@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_SetInitialized@f4m_1402f1160@@YA_K_KE@Z": "?SetInitialized@TESForm@@QEAAX_N@Z",
 "?TESObjectSTAT_IsHeadingMarker@FUN_1402f1510_Object@f4m_1402f1510@@QEBA_NXZ": "?IsHeadingMarker@TESObjectSTAT@@UEBA_NXZ",
-"?TESObjectSTAT_IsHeadtrackMarker@f4m_1402f1530@@YAEPEBVBGSMovableStatic@1@@Z": "?IsHeadtrackMarker@TESObjectSTAT@@UEBA_NXZ",
 "?TESObjectSTAT_ctor@f4m_1402f0c20@@YAXXZ": "??0TESObjectSTAT@@QEAA@XZ",
 "?TESObjectSTAT_dtor@f4m_1402f0ce0@@YAXPEAX@Z": "??1TESObjectSTAT@@UEAA@XZ",
 "?atexit_f@f4m_1429c1810@@YAXP6AXXZ@Z": "atexit",

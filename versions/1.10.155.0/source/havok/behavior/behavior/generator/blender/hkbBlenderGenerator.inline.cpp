@@ -33,6 +33,7 @@ template hkbGeneratorSyncInfo ** hkAllocateStack<hkbGeneratorSyncInfo *>(int, ch
 template void hkDeallocateStack<hkbGenerator *>(hkbGenerator **, int);
 template void hkDeallocateStack<hkbGeneratorSyncInfo *>(hkbGeneratorSyncInfo **, int);
 template void hkAlgorithm::swap<short>(short &, short &);
+template hkArray<short, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkbBlenderGeneratorChild *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkbBlenderGeneratorChild *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkbGenerator *, hkContainerHeapAllocator>::hkArray();

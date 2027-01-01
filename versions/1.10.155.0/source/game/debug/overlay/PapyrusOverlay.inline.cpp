@@ -17,7 +17,7 @@
 #ifdef BETAVERSION
 template void BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<GameScript::StatsEvent> *const &>(unsigned int, unsigned int, BSTEventSink<GameScript::StatsEvent> *const &);
 template BSScript::ErrorLogger::Severity && std::forward<BSScript::ErrorLogger::Severity>(BSScript::ErrorLogger::Severity &);
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>(BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator> const &);
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator> const &);
 template std::allocator<std::_Func_class<BSContainer::ForEachResult, char const *, BSScript::ErrorLogger::Severity, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<BSContainer::ForEachResult, char const *, BSScript::ErrorLogger::Severity, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::allocator<std::_Func_class<BSContainer::ForEachResult, char const *, BSScript::ErrorLogger::Severity, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator();
 template BSTEventSink<BSScript::StatsEvent>::~BSTEventSink();

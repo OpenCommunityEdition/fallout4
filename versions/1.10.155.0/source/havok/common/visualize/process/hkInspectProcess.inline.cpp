@@ -16,6 +16,7 @@ class __declspec(dllexport) hkInspectProcess;
 
 template void hkArrayUtil::construct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
+template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkInspectProcess::ObjectPair>::hkArrayBase();
 template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::~hkArray();

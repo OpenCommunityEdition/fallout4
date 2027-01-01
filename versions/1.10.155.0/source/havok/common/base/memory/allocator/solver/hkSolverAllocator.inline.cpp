@@ -15,7 +15,9 @@ template hkSolverAllocator::Element & hkArrayBase<hkSolverAllocator::Element>::o
 template void hkArrayBase<hkSolverAllocator::Element>::_setData(hkSolverAllocator::Element *, int, int, hkTrait::TraitBool<1>);
 template void hkArrayBase<hkSolverAllocator::Element>::_setDataUnchecked(hkSolverAllocator::Element *, int, int);
 template hkSolverAllocator::Element & hkArrayBase<hkSolverAllocator::Element>::back();
+template hkSolverAllocator::Element * hkArrayBase<hkSolverAllocator::Element>::expandByUnchecked(int);
 template int hkArrayBase<hkSolverAllocator::Element>::getCapacity() const;
 template int hkArrayBase<hkSolverAllocator::Element>::getSize() const;
 template void hkArrayBase<hkSolverAllocator::Element>::popBack(int);
+template void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int);
 template void hkArrayBase<hkSolverAllocator::Element>::setDataUserFree(hkSolverAllocator::Element *, int, int);

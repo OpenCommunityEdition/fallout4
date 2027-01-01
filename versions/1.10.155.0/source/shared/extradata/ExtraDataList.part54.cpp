@@ -20617,73 +20617,6 @@ int BSTScatterTableBase_KillTable_4(MapTable_1400a6d50* self, void (*callback)(M
 }
 }   // namespace f4m_1400a6d50
 
-// @f4 0x1400a79b0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:438
-namespace f4m_1400a79b0 {
-struct ScatterEntry_1400a79b0 {
-    uint32_t key;
-    ScatterEntry_1400a79b0* next;
-    ScatterEntry_1400a79b0(const uint32_t& newKey, ScatterEntry_1400a79b0* nextEntry)
-        : key(newKey), next(nextEntry) {}
-};
-
-struct ScatterTable_1400a79b0;
-extern ScatterEntry_1400a79b0* BSTScatterTableKernel_GetNewEntry(ScatterTable_1400a79b0* table, ScatterEntry_1400a79b0* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable_1400a79b0 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_1400a79b0* sentinel;
-    bool SetAt(ScatterEntry_1400a79b0* entries, uint32_t hash, const uint32_t* key);
-};
-
-// src: PC_PDB_2019 0x1400a79b0
-bool ScatterTable_1400a79b0::SetAt(ScatterEntry_1400a79b0* entries, uint32_t hash, const uint32_t* key) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_1400a79b0* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_1400a79b0(*key, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_1400a79b0* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-            if (!result) {
-                ScatterEntry_1400a79b0* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key, 0);
-                    ScatterEntry_1400a79b0* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_1400a79b0(*key, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_1400a79b0), entry, sizeof(ScatterEntry_1400a79b0));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_1400a79b0(*key, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1400a79b0
-
 // @f4 0x1400a7ae0
 // BSTBTreePolicy<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandl   bstbtree.h:280
 namespace f4m_1400a7ae0 {
@@ -20694,33 +20627,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl(void* first, void* second, void* third
     BSTBTreePolicy_InsertEntryAtRoot(first, second, third, fourth, 1);
 }
 }   // namespace f4m_1400a7ae0
-
-// @f4 0x1400a7b00
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,u   bstscattertable.h:1058
-namespace f4m_1400a7b00 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_1400a7b00
 
 // @f4 0x1400a7d20
 // BSTArray<Workshop::DeletedItemInfo *,BSTArrayHeapAllocator>::BSTArray<Workshop::DeletedItemInfo *,BSTArrayHeapAllocator>   bstarray.inl:43
@@ -21638,24 +21544,6 @@ ILinkedReferenceFunctor::ILinkedReferenceFunctor()
 }
 }   // namespace f4m_1400aa440
 
-// @f4 0x1400aa450
-// BSTObjectArena<NiAVObject *,BSTObjectArenaScrapAlloc,32>::Iterator::Iterator   bstobjectarena.h:526
-namespace f4m_1400aa450 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1400aa450
-
 // @f4 0x1400aa480
 // ExtraLinkedRefChildren::LinkedRefChild::LinkedRefChild
 namespace f4m_1400aa480 {
@@ -21947,32 +21835,6 @@ void Workshop_DeletedItemInfoPtrArray::BSTArray_dtor_2()
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_1400aaa60
-
-// @f4 0x1400aaae0
-// BSTArray<DECAL_CREATION_DATA *,BSTArrayHeapAllocator>::~BSTArray<DECAL_CREATION_DATA *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1400aaae0 {
-struct DECAL_CREATION_DATA;  // DECAL_CREATION_DATA
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<DECAL_CREATION_DATA*, BSTArrayHeapAllocator>
-struct DECAL_CREATION_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void DECAL_CREATION_DATAPtrArray::BSTArray_dtor_4()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1400aaae0
 
 // @f4 0x1400aab60
 // BSTArray<PowerUtils::PowerGrid *,BSTArrayHeapAllocator>::~BSTArray<PowerUtils::PowerGrid *,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -23641,15 +23503,6 @@ void BSTBTreePolicy_NoOpFunctor_op_assign()
 }
 }   // namespace f4m_1400acf80
 
-// @f4 0x1400acf90
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:122
-namespace f4m_1400acf90 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpPreviousValueFunctor_op_assign()
-{
-}
-}   // namespace f4m_1400acf90
-
 // @f4 0x1400acfa0
 // REFR_LIGHT::operator=
 namespace f4m_1400acfa0 {
@@ -23773,24 +23626,6 @@ bool BSTSmartPointer_op_differs(PointerAtStart *object, void *value) {
 }
 }   // namespace f4m_1400ad1b0
 
-// @f4 0x1400ad1c0
-// BSUntypedPointerHandle<21,5>::operator!=   bspointerhandle.h:148
-namespace f4m_1400ad1c0 {
-// BSUntypedPointerHandle_op_differs: reports whether the two referenced values differ.
-bool BSUntypedPointerHandle_op_differs(int *a, int *b) {
-  return *a != *b;
-}
-}   // namespace f4m_1400ad1c0
-
-// @f4 0x1400ad1d0
-// BSUntypedPointerHandle<21,5>::operator!=   bspointerhandle.h:140
-namespace f4m_1400ad1d0 {
-unsigned int BSUntypedPointerHandle_op_differs_2(const unsigned int* value)
-{
-    return *value != 0;
-}
-}   // namespace f4m_1400ad1d0
-
 // @f4 0x1400ad1e0
 // BSSoundHandle::operator!=   bssoundhandle.h:127
 namespace f4m_1400ad1e0 {
@@ -23799,56 +23634,6 @@ bool BSSoundHandle_op_differs(const unsigned int* left, const unsigned int* righ
     return *right != *left;
 }
 }   // namespace f4m_1400ad1e0
-
-// @f4 0x1400ad1f0
-// BSTObjectArena<NiAVObject *,BSTObjectArenaScrapAlloc,32>::Iterator::operator!=   bstobjectarena.h:488
-namespace f4m_1400ad1f0 {
-class NiObject {
-public:
-    bool BSTObjectArena_Iterator_op_differs(const NiObject* other);
-
-    void* vtable;
-};
-
-bool NiObject::BSTObjectArena_Iterator_op_differs(const NiObject* other)
-{
-    return vtable != other->vtable;
-}
-}   // namespace f4m_1400ad1f0
-
-// @f4 0x1400ad230
-// BSTArray<float,BSTArrayHeapAllocator>::operator[]   bstarray.inl:462
-namespace f4m_1400ad230 {
-struct Object_1400ad230
-{
-    uint32_t* BSTArray_op_at(uint32_t index) const;
-
-    uint32_t* items; // 0x00
-};
-
-// The address of the item at the index.
-uint32_t* Object_1400ad230::BSTArray_op_at(uint32_t index) const
-{
-    return &items[index];
-}
-}   // namespace f4m_1400ad230
-
-// @f4 0x1400ad240
-// BSTArray<BGSLocationRefType *,BSTArrayHeapAllocator>::operator[]   bstarray.inl:462
-namespace f4m_1400ad240 {
-// BSTArray_op_at_2: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct Object_1400ad240 {
-    uint64_t* data;  // 00
-
-    uint64_t* BSTArray_op_at_2(uint32_t a_index);
-};
-
-uint64_t* Object_1400ad240::BSTArray_op_at_2(uint32_t a_index)
-{
-    return &data[a_index];
-}
-}   // namespace f4m_1400ad240
 
 // @f4 0x1400ad260
 // BSTArray<DismemberedLimb *,BSTArrayHeapAllocator>::operator[]   bstarray.inl:462
@@ -29596,28 +29381,6 @@ void Workshop_DeletedItemInfoPtrArray::Clear(bool freeMemory)
 }
 }   // namespace f4m_1400b1810
 
-// @f4 0x1400b1870
-// BSTArray<DECAL_CREATION_DATA *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1400b1870 {
-struct DECAL_CREATION_DATA;  // DECAL_CREATION_DATA
-
-// BSTArray<DECAL_CREATION_DATA*, BSTArrayHeapAllocator>
-struct DECAL_CREATION_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DECAL_CREATION_DATAPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1400b1870
-
 // @f4 0x1400b18a0
 // BSTArray<DismemberedLimb *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1400b18a0 {
@@ -30479,24 +30242,6 @@ void BSTArray_ConstructDefaultItems_9(Array824* self, unsigned int index, unsign
 }
 }   // namespace f4m_1400b2640
 
-// @f4 0x1400b2680
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:209
-namespace f4m_1400b2680 {
-struct Holder680 {
-    int code;       // 0x0
-    uint64_t value; // 0x8
-};
-
-void BSTScatterTableKernel_ConstructEntry(Holder680* self, uint64_t value, int* src)
-{
-    if (self) {
-        int code = *src;
-        self->value = value;
-        self->code = code;
-    }
-}
-}   // namespace f4m_1400b2680
-
 // @f4 0x1400b2690
 // ExtraFlags::Copy   extradataobjects.h:3216
 namespace f4m_1400b2690 {
@@ -30637,15 +30382,6 @@ void BSTArray_DestructItems_4()
 {
 }
 }   // namespace f4m_1400b28e0
-
-// @f4 0x1400b2900
-// BSTArray<DECAL_CREATION_DATA *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1400b2900 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_6()
-{
-}
-}   // namespace f4m_1400b2900
 
 // @f4 0x1400b2910
 // BSTArray<DismemberedLimb *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
@@ -31098,27 +30834,6 @@ bool BGSSaveLoadGame_GetLoadingSaveData()
 }
 }   // namespace f4m_1400b3080
 
-// @f4 0x1400b30b0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:236
-namespace f4m_1400b30b0 {
-struct Slot { uint64_t value; uint64_t key; };
-struct Table { uint32_t unk00; uint32_t mask; int32_t count; uint32_t index; };
-Slot* BSTScatterTableKernel_GetNewEntry(Table* self, Slot* table) {
-  int n = self->count;
-  Slot* result = nullptr;
-  if (n) {
-    uint32_t mask = self->mask - 1;
-    do {
-      self->index = (self->index - 1) & mask;
-      Slot* s = &table[self->index];
-      if (s->key == 0) result = s;
-    } while (!result);
-    self->count = n - 1;
-  }
-  return result;
-}
-}   // namespace f4m_1400b30b0
-
 // @f4 0x1400b3100
 // BSSimpleList<ExtraFollowerSwimBreadcrumb *>::GetNext   bssimplelist.inl:86
 namespace f4m_1400b3100 {
@@ -31361,32 +31076,6 @@ void* NiAVObject_GetTranslate(UnkObject* self) {
     return &self->unk60;
 }
 }   // namespace f4m_1400b3210
-
-// @f4 0x1400b3220
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:217
-namespace f4m_1400b3220 {
-struct Table3220 {
-    uint32_t   unk00; // 0x0
-    uint32_t   capacity; // 0x4
-};
-
-
-uint8_t* BSTScatterTableKernel_HashToEntry(Table3220* self, uint8_t* table, unsigned int index)
-{
-    size_t mask = self->capacity - 1;
-    return table + ((mask & (size_t)index) * 16);
-}
-}   // namespace f4m_1400b3220
-
-// @f4 0x1400b3240
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:213
-namespace f4m_1400b3240 {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex(unsigned int* ring, unsigned int index)
-{
-    return (ring[1] - 1) & index;
-}
-}   // namespace f4m_1400b3240
 
 // @f4 0x1400b3250
 // BSInputEnableLayer::IncRef   bsinputenablemanager.h:360
@@ -32158,81 +31847,6 @@ void* BSFixedStringCS_QEmptyString()
     return DAT_1458d0680;
 }
 }   // namespace f4m_1400b3a20
-
-// @f4 0x1400b3e50
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,u   bstscattertable.h:916
-#pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace f4m_1400b3e50 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
-#endif
-
-void BSTScatterTableBase_Rehash(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 8> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* oldEntries = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(DAT_1438cc980, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
-    entries = allocated;
-    counts.freeOffset = capacity;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (oldEntries) {
-        Slot* slot = oldEntries;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_2(table, entries, hash, slot->item);
-            }
-        }
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, oldEntries, false);
-    }
-}
-}   // namespace f4m_1400b3e50
-#pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1400b4060
 // BSTSmartPointerIntrusiveRefCount<ExtraAnimSounds::SoundData>::Release   bstsmartpointer.h:428
@@ -33775,76 +33389,6 @@ void BoolArray::SetAllocSize(uint32_t newSize)
 }
 }   // namespace f4m_1400b59e0
 
-// @f4 0x1400b5a30
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:370
-namespace f4m_1400b5a30 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_1400b5a30
-
 // @f4 0x1400b5bd0
 // BSTBTreePolicy<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandl   bstbtree.h:291
 namespace f4m_1400b5bd0 {
@@ -34967,24 +34511,6 @@ struct Owner_1400b6810 {
 // Stores the incoming value into the object's field.
 void ExtraSayToTopicInfo_SetSoundID(Owner_1400b6810* self, int value) { self->value = value; }
 }   // namespace f4m_1400b6810
-
-// @f4 0x1400b6820
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,unsigned int,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int   bstscattertable.h:221
-namespace f4m_1400b6820 {
-struct ThreeInts {
-    int first;
-    int second;
-    int third;
-    int fourth;
-};
-
-void BSTScatterTableKernel_SetTableCounters(ThreeInts* ptr, int value)
-{
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
-}
-}   // namespace f4m_1400b6820
 
 // @f4 0x1400b6830
 // ExtraHeadingTarget::SetTarget   extradataobjects.h:1839

@@ -17,11 +17,11 @@ class __declspec(dllexport) NiControllerManager;
 
 template BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
 template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::BSTSingletonExplicit();
-template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(BSMaterialDB::QueuedHandles *);
+template BSTSmartPointer<BSMaterialDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(BSMaterialDB::QueuedHandles *);
 template BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::~BSAutoQueuedResourceCollection();
 template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::~BSTSingletonExplicit();
-template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::operator=(BSMaterialDB::QueuedHandles *);
+template BSTSmartPointer<BSMaterialDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSMaterialDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<BSMaterialDB::QueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator=(BSMaterialDB::QueuedHandles *);
 template NiPointer<NiAVObjectPalette>::operator NiAVObjectPalette *() const;
 template BSMaterialDB::QueuedHandles * BSTSmartPointerGamebryoRefCount<BSMaterialDB::QueuedHandles>::Acquire(BSMaterialDB::QueuedHandles *);
 template bool BSTSingletonExplicit<BSModelDB::BSModelProcessor>::QInitialized();

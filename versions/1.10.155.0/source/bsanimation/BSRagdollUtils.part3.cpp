@@ -550,29 +550,6 @@ void _141735080_TraverseEntries(_141735080_Table* table, void* visitor) {
 }
 }   // namespace f4m_141735080
 
-// @f4 0x141735360
-// BSTScatterTableBase<BSTScatterTableTraits<short,short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<short>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<short,short,BSTScatterTa   bstscattertable.h:1058
-namespace f4m_141735370 {
-struct Object_141735370
-{
-    uint8_t unk00[0x20];   
-    void* unk20;           
-};
-
-void BSCRC32_GenerateCRC(uint32_t* result, uint16_t key, int flags);
-bool BSTScatterTableKernel_SetAt(Object_141735370* object, void* field, uint32_t value, uint16_t* key, void* third, void* fourth);
-void BSTScatterTableBase_Rehash(Object_141735370* object);
-
-void BSTScatterTableBase_SetAtImpl(Object_141735370* object, uint16_t* key, void* third, void* fourth)
-{
-    uint32_t computed;
-    BSCRC32_GenerateCRC(&computed, *key, 0);
-    uint32_t value = computed;
-    while (!BSTScatterTableKernel_SetAt(object, object->unk20, value, key, third, fourth))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_141735370
-
 // @f4 0x141735730
 // hkbnpRagdollSkeletonRemapData::~hkbnpRagdollSkeletonRemapData
 namespace f4m_141735740 {

@@ -9,12 +9,12 @@
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
 
 template BGSSoundCategory * BSBetaDyncast<BGSSoundCategory *, TESForm *>(TESForm *);
-template AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>(unsigned int const &);
+template AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::AutoRegisterFactory(unsigned int const &);
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 template BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>::BSTDerivedCreator();
-template AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>();
-template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>();
+template AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>::~AutoRegisterFactory();
 template BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>::~BSTDerivedCreator();
 template BSIMusicTrack * BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>::Create() const;
 template void BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>::Destroy(BSIMusicTrack const *) const;

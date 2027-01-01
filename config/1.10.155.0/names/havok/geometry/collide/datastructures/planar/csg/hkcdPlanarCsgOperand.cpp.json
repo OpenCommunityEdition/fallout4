@@ -106,7 +106,6 @@
 "?hkcdOperandImpl_classifyPolygons@@YAXAEAVhkcdPlanarGeometry@@AEBV?$hkArray@V?$hkRefPtr@VhkcdPlanarSolid@@@@UhkContainerHeapAllocator@@@@AEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@AEAV3@@Z": "hkcdOperandImpl::classifyPolygons"
 },
 "11": {
-"??$quickSortRecursive@USrcPoly@hkcdOperandImpl@f4m_141f00710@@P6A_NAEBU123@0@Z@hkAlgorithm@f4m_141f00710@@YAXPEAUSrcPoly@hkcdOperandImpl@1@HHP6A_NAEBU231@1@Z@Z": "??$quickSortRecursive@USrcPoly@hkcdOperandImpl@@P6A_NAEBU12@0@Z@hkAlgorithm@@YAXPEAUSrcPoly@hkcdOperandImpl@@HHP6A_NAEBU12@1@Z@Z",
 "??0GeomSource@hkcdPlanarCsgOperand@f4m_141efb660@@QEAA@VhkFinishLoadedObjectFlag@2@@Z": "??0GeomSource@hkcdPlanarCsgOperand@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hkcdPlanarCsgOperand@f4m_141efb720@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkcdPlanarCsgOperand@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1?$hkBitFieldStorage@V?$hkLocalArray@I@f4m_141f02770@@@f4m_141f02770@@QEAA@XZ": "??1?$hkBitFieldStorage@V?$hkLocalArray@I@@@@QEAA@XZ",

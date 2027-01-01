@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Actor_Combat.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatUtilities;
 class __declspec(dllexport) ActorKnowledge;
 class __declspec(dllexport) BSFlattenedBoneTree;
 class __declspec(dllexport) TESObjectWEAP;
@@ -16,6 +17,7 @@ class __declspec(dllexport) EquippedItem;
 #include "bscore/bstpointbase.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionlistener.h"
 #include "game/ai/detection/detectionstate.h"
@@ -40,7 +42,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BGSObjectInstanceT<TESObjectLIGH>::BGSObjectInstanceT(TESObjectLIGH *, TBO_InstanceData *);
-template BSTPoint2<char, BSTPointDefaultOps<char>>::BSTPoint2<char, BSTPointDefaultOps<char>>(char, char);
+template BSTPoint2<char, BSTPointDefaultOps<char>>::BSTPoint2(char, char);
 template BSTPoint2Base<char>::BSTPoint2Base(char, char);
 template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
 template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation() const;

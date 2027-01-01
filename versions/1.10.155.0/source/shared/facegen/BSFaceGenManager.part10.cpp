@@ -3086,36 +3086,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList_14067df40* list)
 }
 }   // namespace f4m_14067df40
 
-// @f4 0x14067e040
-// BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_14067e050 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSFaceGenDB { namespace TRI { struct DBTraits; } }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x14067e050
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_14067e050
-
 // @f4 0x14067e090
 // NiGeometryDataIteratorNiPoint3::Get   nigeometrydataiterators.h:424
 namespace f4m_14067e0a0 {

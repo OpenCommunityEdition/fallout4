@@ -16,9 +16,6 @@
 "?writeObject@hkInspectProcess@f4m_141a8db60@@QEAAHPEBXAEBVhkClass@2@VhkBool@@AEAV?$hkPointerMap@PEBXPEBVhkClass@f4m_141a8db60@@UhkContainerHeapAllocator@@@@@Z": "?writeObject@hkInspectProcess@@QEAAHPEBXAEBVhkClass@@VhkBool@@AEAV?$hkPointerMap@PEBXPEBVhkClass@@UhkContainerHeapAllocator@@@@@Z",
 "hkClassClass_f": "?hkClassClass@@3VhkClass@@B"
 },
-"3": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "4": {
 "??0hkInspectProcess@f4m_141a8e430@@QEAA@AEBUContexts@1@@Z": "??0hkInspectProcess@@QEAA@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "??_7hkInspectProcess@f4m_141a8e430@@6BhkProcess@1@@": "??_7hkInspectProcess@@6BhkProcess@@@",

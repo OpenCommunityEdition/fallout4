@@ -11,30 +11,35 @@ class __declspec(dllexport) AITimer;
 #include "bssystem/bstfactory.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatdelegate.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatviewcontroller.h"
 
+template CombatPtr::operator CombatViewControllerPath *() const;
+template CombatDelegate<void (CombatPathStateChangeEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath, void, CombatPathStateChangeEvent const &>::CreateDelegate<&CombatViewControllerPath::ProcessEvent>(CombatViewControllerPath *);
 template AutoRegisterCombatObject<CombatViewControllerGlance>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerPath>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerStandard>::AutoRegisterCombatObject();
-template AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
+template AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::BSTDerivedCreator();
 template AutoRegisterCombatObject<CombatViewControllerGlance>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerPath>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatViewControllerStandard>::~AutoRegisterCombatObject();
-template AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+template AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::~BSTDerivedCreator();

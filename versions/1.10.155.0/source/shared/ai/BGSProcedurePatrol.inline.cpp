@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedurePatrol.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSProcedurePatrol;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BGSIdleCollection;
@@ -13,24 +14,43 @@ class __declspec(dllexport) BSPathingLocation;
 #include "bscore/bstarray.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/ai/bgspackagedata.h"
+#include "shared/ai/bgsprocedurepatrol.h"
 #include "shared/ai/bgsprocesscontext.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/ai/ipackagedata.h"
+#include "shared/ai/iprocedure.h"
+#include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/formcomponents/bgsidlecollection.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
 
-template bool BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator!=<PathingRequest, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!=<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template BGSPackageDataFloat const * BSBetaDyncast<BGSPackageDataFloat const *, IPackageData const *>(IPackageData const *);
 template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::ConstructItems<BSPathingLocation const &>(unsigned int, unsigned int, BSPathingLocation const &);
 template BSPathingLocation && std::move<BSPathingLocation &>(BSPathingLocation &);
+template AutoRegisterCreator<BGSProcedurePatrol, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePatrol, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BSScrapArray<BSPathingLocation>::BSScrapArray(unsigned int);
 template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::BSTDerivedCreator();
+template AutoRegisterCreator<BGSProcedurePatrol, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePatrol, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::~BSTArray();
+template BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::~BSTDerivedCreator();
 template BSPathingLocation & BSTArray<BSPathingLocation, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(BSPathingLocation &&);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(BSPathingLocation const &);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Clear(bool);
+template IProcedure * BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::Create() const;
+template void BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::Destroy(IProcedure const *) const;
 template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template BSFixedString const & BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState>::QType() const;

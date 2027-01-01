@@ -1515,73 +1515,6 @@ void Object::hkTaskQueue_dtor()
 }
 }   // namespace f4m_141763680
 
-// @f4 0x1417637e0
-// hkTaskScheduler::~hkTaskScheduler
-namespace f4m_1417637f0 {
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
-
-struct hkTaskSchedulerTaskInfo
-{
-    uint8_t data[24];
-};
-
-template <typename T>
-struct hkTaskSchedulerArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate()
-    {
-        int capacityAndFlags = m_capacityAndFlags;
-        m_size = 0;
-        if (capacityAndFlags >= 0)
-        {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-struct hkTaskSchedulerHandle
-{
-    uint16_t value;
-};
-
-class hkTaskScheduler
-{
-public:
-    hkTaskSchedulerArray<hkTaskSchedulerTaskInfo> m_taskInfos;
-    hkTaskSchedulerArray<hkTaskSchedulerHandle> m_children;
-    hkTaskSchedulerArray<hkTaskSchedulerHandle> m_availableTasks;
-    int m_nextTask;
-    int m_numAvailableTasks;
-    unsigned int m_numUnfinishedTasks;
-
-    ~hkTaskScheduler();
-};
-
-// src: PC_PDB_2019 0x1417637f0
-hkTaskScheduler::~hkTaskScheduler()
-{
-    m_availableTasks.clearAndDeallocate();
-    m_children.clearAndDeallocate();
-    m_taskInfos.clearAndDeallocate();
-}
-}   // namespace f4m_1417637f0
-
 // @f4 0x1417638a0
 // hkTaskQueue::EmptyTask::operator delete   hktaskqueue.h:264
 namespace f4m_1417638b0 {
@@ -1621,25 +1554,6 @@ void hkTaskQueue_EmptyTask_op_delete(GameObject* object, uint64_t index)
 }
 }   // namespace f4m_1417638b0
 
-// @f4 0x1417638f0
-// hkTaskQueue::GraphInfo::operator delete   hktaskqueue.h:228
-namespace f4m_141763900 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkTaskQueue_GraphInfo_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x58));
-  }
-  return;
-}
-}   // namespace f4m_141763900
-
 // @f4 0x141763a60
 // hkTaskQueue::EmptyTask::`scalar deleting destructor'
 namespace f4m_141763a70 {
@@ -1675,34 +1589,6 @@ hkObj* target_141763a70(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141763a70
-
-// @f4 0x141763ac0
-// hkTaskQueue::GraphInfo::`scalar deleting destructor'
-namespace f4m_141763ad0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkTaskScheduler_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-void* target_141763ad0(void* self, uint32_t flags) {
-    hkTaskScheduler_dtor(self);
-    if ((flags & 1) && self) {
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x58);
-    }
-    return self;
-}
-}   // namespace f4m_141763ad0
 
 // @f4 0x141763b10
 // hkTaskQueue::`scalar deleting destructor'

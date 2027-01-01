@@ -8,4 +8,4 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "shared/camera/tescamerastate.h"
 
-template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &);

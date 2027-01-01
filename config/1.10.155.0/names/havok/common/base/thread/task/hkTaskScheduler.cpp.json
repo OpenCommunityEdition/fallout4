@@ -22,11 +22,7 @@
 "?hkArray_swap_2@f4m_1418e6260@@YAXPEAVTaskArray@hkTaskScheduler@1@AEAV231@@Z": "?swap@?$hkArray@UTaskInfo@hkTaskScheduler@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z",
 "?reshuffleTasks@hkTaskScheduler@f4m_1418e6260@@IEAAXAEAV?$hkArrayBase@H@@@Z": "?reshuffleTasks@hkTaskScheduler@@IEAAXAEAV?$hkArrayBase@H@@@Z"
 },
-"4": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "5": {
-"??$quickSortRecursive@UTaskDepth@hkTaskScheduler@f4m_1418e6790@@P6A_NAEBU123@0@Z@hkAlgorithm@f4m_1418e6790@@YAXPEAUTaskDepth@hkTaskScheduler@1@HHP6A_NAEBU231@1@Z@Z": "??$quickSortRecursive@UTaskDepth@hkTaskScheduler@@P6A_NAEBU12@0@Z@hkAlgorithm@@YAXPEAUTaskDepth@hkTaskScheduler@@HHP6A_NAEBU12@1@Z@Z",
 "?calculateTaskDepths@hkTaskScheduler@f4m_1418e5ae0@@IEAAXAEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@f4m_1418e5ae0@@@2@@Z": "?calculateTaskDepths@hkTaskScheduler@@IEAAXAEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@@@@@Z",
 "?calculateTaskDepthsRec@hkTaskScheduler@f4m_1418e5ae0@@IEAAHAEAUTaskDepth@12@AEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@f4m_1418e5ae0@@@2@@Z": "?calculateTaskDepthsRec@hkTaskScheduler@@IEAAHAEAUTaskDepth@1@AEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@@@@@Z",
 "?calculateTaskDepthsRec@hkTaskScheduler@f4m_1418e5b80@@IEAAHAEAUTaskDepth@12@AEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@f4m_1418e5b80@@@2@@Z": "?calculateTaskDepthsRec@hkTaskScheduler@@IEAAHAEAUTaskDepth@1@AEAV?$hkArrayBase@UTaskDepth@hkTaskScheduler@@@@@Z",

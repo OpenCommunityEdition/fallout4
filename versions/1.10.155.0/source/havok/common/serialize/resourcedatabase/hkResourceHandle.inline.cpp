@@ -115,6 +115,8 @@ template void hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAlloca
 template void hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hkMemoryResourceHandle> const &);
 template void hkArrayBase<hkMemoryResourceHandle::ExternalLink>::removeAt(int);
 template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::removeAt(int);
+template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>::removeAtAndCopy(int);
+template void hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>::removeAtAndCopy(int);
 template hkResult hkArray<hkResourceHandle::Link, hkContainerHeapAllocator>::reserve(int);
 template hkMemoryResourceContainer * hkRefPtr<hkMemoryResourceContainer>::val() const;
 template hkMemoryResourceHandle * hkRefPtr<hkMemoryResourceHandle>::val() const;

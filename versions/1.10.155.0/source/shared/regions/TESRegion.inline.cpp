@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESRegion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESRegionDataWeather;
 class __declspec(dllexport) TESRegion;
 

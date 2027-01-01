@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESTexture1024;
 class __declspec(dllexport) BGSDirectionalAmbientLightingColors;
+class __declspec(dllexport) TESWeather;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"

@@ -7171,22 +7171,6 @@ unsigned char TESObjectLIGH_GetNoFlicker(Object* apThis)
 }
 }   // namespace f4m_1403e8e70
 
-// @f4 0x1403e8e90
-// TESForm::GetReflectedByAutoWater   tesform.h:526
-namespace f4m_1403e8ea0 {
-struct Record_1403e8ea0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESForm_GetReflectedByAutoWater(const Record_1403e8ea0* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 28);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1403e8ea0
-
 // @f4 0x1403e8ea0
 // Sky::GetSkyStaticColor   sky.h:490
 namespace f4m_1403e8eb0 {

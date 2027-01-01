@@ -19,10 +19,10 @@ class __declspec(dllexport) BSShaderProperty;
 
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::ConstructItems<BSFadeNode::FlattenedGeometryData const &>(unsigned int, unsigned int, BSFadeNode::FlattenedGeometryData const &);
 template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray();
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::BSTArrayIterator(BSFadeNode::FlattenedGeometryData *);
 template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray();
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::~BSTArrayIterator();
 template unsigned int BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Add(BSFadeNode::FlattenedGeometryData const &);
 template unsigned int BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::AddUninitialized();

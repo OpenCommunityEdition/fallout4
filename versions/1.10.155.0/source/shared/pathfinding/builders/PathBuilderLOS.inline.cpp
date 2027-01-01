@@ -21,7 +21,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 template BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestLOS *);
+template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestLOS *);
 template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSVirtualPathingNode & BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::operator[](unsigned int);
 template void BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

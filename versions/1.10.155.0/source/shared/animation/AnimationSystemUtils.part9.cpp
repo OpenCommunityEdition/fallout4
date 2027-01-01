@@ -3613,46 +3613,6 @@ uint32_t BSTArray_AddUninitialized(ScrapArray20* array)
 }
 }   // namespace f4m_140806200
 
-// @f4 0x140806a40
-// BSTSingletonSDM<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140806a50 {
-struct LazyStatic;
-struct LazyResult;
-
-LazyResult* BGSSynchronizedAnimationManager_ctor(LazyStatic* object);  // sets up the static object and returns what it provides
-
-extern LazyStatic DAT_145a58770;   // the static object
-extern LazyResult* DAT_1459d7608;  // the cached result
-
-// src: reasoned name (one instance of a lazy initializer). Sets up the static object the first time.
-void BSTSingletonSDM_InitSDM_4()
-{
-    if (!DAT_1459d7608) {
-        DAT_1459d7608 = BGSSynchronizedAnimationManager_ctor(&DAT_145a58770);
-    }
-}
-}   // namespace f4m_140806a50
-
-// @f4 0x140806b90
-// BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140806ba0 {
-struct LazyStatic;
-struct LazyResult;
-
-LazyResult* BGSSynchronizedAnimationManager_ctor(LazyStatic* object);  // sets up the static object and returns what it provides
-
-extern LazyStatic DAT_145a58770;   // the static object
-extern LazyResult* DAT_1459d7608;  // the cached result
-
-// src: reasoned name (one instance of a lazy initializer). Sets up the static object the first time.
-void BSTSingletonSDMBase_InitSDM_4()
-{
-    if (!DAT_1459d7608) {
-        DAT_1459d7608 = BGSSynchronizedAnimationManager_ctor(&DAT_145a58770);
-    }
-}
-}   // namespace f4m_140806ba0
-
 // @f4 0x140806c50
 // BGSGamebryoSequenceGeneratorHolderSingleton::InitSDM   bgsgamebryosequencegeneratorholdersingleton.h:61
 namespace f4m_140806c60 {
@@ -3730,60 +3690,6 @@ void BSiStateTaggingListenerSingleton_InitSDM()
     IiStateTaggingListenerSingleton_pInstance = DAT_145a58608;
 }
 }   // namespace f4m_140806cf0
-
-// @f4 0x140806e00
-// BSTSingletonSDM<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140806e10 {
-// BGSSynchronizedAnimationManager: the singleton object (destroyed through its virtual destructor).
-class BGSSynchronizedAnimationManager {
-public:
-    virtual ~BGSSynchronizedAnimationManager();
-};
-
-extern BGSSynchronizedAnimationManager* g_1459d7608;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer>
-struct BGSSynchronizedAnimationManagerSingleton {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BGSSynchronizedAnimationManagerSingleton::KillSDM()
-{
-    if (g_1459d7608) {
-        g_1459d7608->~BGSSynchronizedAnimationManager();
-        g_1459d7608 = nullptr;
-    }
-}
-}   // namespace f4m_140806e10
-
-// @f4 0x140806f20
-// BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140806f30 {
-// BGSSynchronizedAnimationManager: the singleton object (destroyed through its virtual destructor).
-class BGSSynchronizedAnimationManager {
-public:
-    virtual ~BGSSynchronizedAnimationManager();
-};
-
-extern BGSSynchronizedAnimationManager* g_1459d7608;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>>>
-struct BGSSynchronizedAnimationManagerSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BGSSynchronizedAnimationManagerSDMBase::KillSDM()
-{
-    if (g_1459d7608) {
-        g_1459d7608->~BGSSynchronizedAnimationManager();
-        g_1459d7608 = nullptr;
-    }
-}
-}   // namespace f4m_140806f30
 
 // @f4 0x140806fb0
 // BGSGamebryoSequenceGeneratorHolderSingleton::KillSDM   bgsgamebryosequencegeneratorholdersingleton.h:67

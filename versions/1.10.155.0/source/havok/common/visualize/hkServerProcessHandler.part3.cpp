@@ -780,43 +780,6 @@ int hkServerProcessHandler_findProcessByTag(ItemList_141a77d10* list, int id)
 }
 }   // namespace f4m_141a77d10
 
-// @f4 0x141a77df0
-// hkPointerMultiMap<unsigned char,hkProcess *>::hkPointerMultiMap<unsigned char,hkProcess *>   hkpointermultimap.h:78
-namespace f4m_141a77e00 {
-void hkMultiMap_ctor(void*);
-
-void* hkPointerMultiMap_ctor(void* apArg1)
-{
-    hkMultiMap_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141a77e00
-
-// @f4 0x141a77e10
-// hkCommandRouter::hkCommandRouter
-namespace f4m_141a77e20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_142e00358[];
-void hkMultiMap_ctor(void*);
-
-void* hkCommandRouter_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142e00358;
-    hkMultiMap_ctor(&apArg1->m10);
-    return apArg1;
-}
-}   // namespace f4m_141a77e20
-
 // @f4 0x141a78120
 // hkProcessHandler::`scalar deleting destructor'
 namespace f4m_141a78130 {

@@ -1347,37 +1347,6 @@ void* TESShout_scalar_deleting_destructor(TESShout* self, unsigned int flags)
 }
 }   // namespace f4m_140559640
 
-// @f4 0x1405597a0
-// TESForm::GetUnlocked   tesform.h:492
-namespace f4m_1405597b0 {
-struct Record_1405597b0
-{
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    bool flag : 1;
-};
-bool TESForm_GetUnlocked(const Record_1405597b0* record)
-{
-    return record->flag;
-}
-}   // namespace f4m_1405597b0
-
 // @f4 0x1405597d0
 // TESShout::QSpell   tesshout.h:124
 namespace f4m_1405597e0 {

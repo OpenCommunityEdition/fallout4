@@ -7,10 +7,10 @@ class __declspec(dllexport) PathingRequestClosePoint;
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 
-template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IValidateGoalFunctor *);
-template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(IValidateGoalFunctor *);
+template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IValidateGoalFunctor *);
+template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator=(IValidateGoalFunctor *);
 template IValidateGoalFunctor * BSTSmartPointerIntrusiveRefCount<IValidateGoalFunctor>::Acquire(IValidateGoalFunctor *);
 template BSPathingRequest * BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>::Create() const;
 template void BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

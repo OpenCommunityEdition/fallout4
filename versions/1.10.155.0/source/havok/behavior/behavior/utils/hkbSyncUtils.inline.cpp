@@ -36,6 +36,8 @@ template void hkArray<float, hkContainerHeapAllocator>::append(float const *, in
 template void hkArray<hkbGenerator *, hkContainerHeapAllocator>::append(hkbGenerator *const *, int);
 template void hkArray<hkbGeneratorSyncInfo *, hkContainerHeapAllocator>::append(hkbGeneratorSyncInfo *const *, int);
 template unsigned int hkLocalPointerMap<int, int, hkContainerHeapAllocator>::insert(int, int);
+template void hkArrayBase<float>::removeAtAndCopy(int);
+template void hkArrayBase<hkbGeneratorSyncInfo *>::removeAtAndCopy(int);
 template void hkPointerMap<int, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
 
 #ifdef BETAVERSION

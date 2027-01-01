@@ -3124,45 +3124,6 @@ bool ScatterTable_Remove_14001ca10(ScatterTable14001ca10* table, ScatterTableEnt
 }
 }   // namespace f4m_14001ca10
 
-// @f4 0x14001cb30
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::ConstructItems<BGSProcedureRangeExecState::WaypointRecord const &>   bstarray.inl:1352
-namespace f4m_14001cb30 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
-
-struct BSNavmeshWaypoint {
-    NiPoint3 position;
-    unsigned short triangleIndex;
-    unsigned flags;
-};
-
-class BGSProcedureRangeExecState {
-public:
-    struct WaypointRecord {
-        float score, evaluationTime;
-        BSNavmeshWaypoint waypoint;
-    };
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x14001cb30
-void BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::ConstructItems<const BGSProcedureRangeExecState::WaypointRecord&>(
-    unsigned aiStartIndex, unsigned aiCount, const BGSProcedureRangeExecState::WaypointRecord& aP0)
-{
-    BGSProcedureRangeExecState::WaypointRecord* next = static_cast<BGSProcedureRangeExecState::WaypointRecord*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BGSProcedureRangeExecState::WaypointRecord(aP0);
-}
-}   // namespace f4m_14001cb30
-
 // @f4 0x14001cd50
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::CopyTo<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_14001cd50 {
@@ -3424,29 +3385,6 @@ bool BSTScatterTableKernel_GetAt_2(TableHeader* table, TableEntry* entries, uint
 	return ok;
 }
 }   // namespace f4m_14001d2d0
-
-// @f4 0x14001d340
-// BGSProcedureBase::GetParam<BGSPackageDataInt,int>   bgsprocedure.h:192
-namespace f4m_14001d340 {
-struct Result {
-    char pad[0x10];
-    uint32_t val;
-};
-extern Result* BGSProcedureBase_ParameterArray_GetParam(void*, uint32_t, void*, uint32_t);
-
-struct Self { char pad[8]; char a; };
-struct Obj { char pad[0x10]; char b; };
-
-uint32_t BGSProcedureBase_GetParam(Self* self, void** pp, uint32_t arg3, uint32_t def)
-{
-    Obj* obj = (Obj*)*pp;
-    void* x = *(void**)((char*)obj + 0x10);
-    Result* r = BGSProcedureBase_ParameterArray_GetParam((char*)self + 8, arg3, x, def);
-    if (r)
-        return r->val;
-    return def;
-}
-}   // namespace f4m_14001d340
 
 // @f4 0x14001d9d0
 // IsInArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHea   bstarrayalg.h:305
@@ -4025,54 +3963,6 @@ void BSTScatterTableBase_SetAtImpl_2(Object* object, uint32_t* id, void* arg, vo
 }
 }   // namespace f4m_14001e700
 
-// @f4 0x14001e880
-// AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >   bstcreatefactory.h:124
-namespace f4m_14001e880 {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const DAT_142c4b130;
-// vtable of AutoRegisterCreator<BGSProcedureRange, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const DAT_142c4b150;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl_3(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSProcedureRange, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureRange(const void** creator, const BSFixedString& key)
-{
-    *creator = &DAT_142c4b130;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_3(static_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, key, &self);
-    *creator = &DAT_142c4b150;
-    return creator;
-}
-}   // namespace f4m_14001e880
-
-// @f4 0x14001e8d0
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange,IProcedure>,BSTCrea   bstfactory.h:205
-namespace f4m_14001e8d0 {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const DAT_142c4b130;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl_3(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureRange(const void** creator, const BSFixedString& key)
-{
-    *creator = &DAT_142c4b130;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_3(static_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, key, &self);
-    return creator;
-}
-}   // namespace f4m_14001e8d0
-
 // @f4 0x14001e930
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>
 namespace f4m_14001e930 {
@@ -4167,58 +4057,6 @@ Sea60* BSPointerHandleSmartPointer_ctor_2(Sea60* self, void* p)
     return self;
 }
 }   // namespace f4m_14001ea60
-
-// @f4 0x14001eac0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_14001eac0 {
-class BSTArrayHeapAllocator;
-
-class BSTArrayBase final {
-public:
-    struct __declspec(align(8)) IAllocatorFunctor {
-        virtual ~IAllocatorFunctor() throw() {}
-    };
-};
-
-template <class T> struct __declspec(align(8)) BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor {
-public:
-    BSTArrayAllocatorFunctor(T* a) : allocator(a) {}
-    T* allocator;
-};
-
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-struct OuterEac0 {
-    char pad[0x10];
-    char array[0x30];
-};
-
-OuterEac0* BSTArray_ctor(OuterEac0* self, uint32_t arg)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(self->array);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self->array, &functor, arg, 0x1c);
-    return self;
-}
-}   // namespace f4m_14001eac0
-
-// @f4 0x14001eb20
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_14001eb20 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_14001eb20
 
 // @f4 0x14001eb40
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarray.inl:43
@@ -4809,60 +4647,6 @@ void HandleDetail_AsKeyStorage_dtor_2()
 }
 }   // namespace f4m_14001fae0
 
-// @f4 0x14001faf0
-// AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::~AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >
-namespace f4m_14001faf0 {
-// Object whose vtable is installed here (src: RTTI IBSTCreator<IProcedure>).
-struct IBSTCreator_IProcedure {
-    const void* const* vtable;
-};
-
-// vtable of IBSTCreator<IProcedure> (src: RTTI .?AU?$IBSTCreator@VIProcedure@@@@)
-extern const void* const DAT_142c49d38[];
-
-// src: RTTI (constructor of IBSTCreator<IProcedure> with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructIBSTCreator_IProcedure_14001faf0(IBSTCreator_IProcedure* object)
-{
-    object->vtable = DAT_142c49d38;
-}
-}   // namespace f4m_14001faf0
-
-// @f4 0x14001fb00
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::~AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange,IProcedure>,BSTCre
-namespace f4m_14001fb00 {
-// Object whose vtable is installed here (src: RTTI IBSTCreator<IProcedure>).
-struct IBSTCreator_IProcedure {
-    const void* const* vtable;
-};
-
-// vtable of IBSTCreator<IProcedure> (src: RTTI .?AU?$IBSTCreator@VIProcedure@@@@)
-extern const void* const DAT_142c49d38[];
-
-// src: RTTI (constructor of IBSTCreator<IProcedure> with nothing to do but install its vtable) (one of several per-unit copies installing this vtable, so the name carries the address)
-void ConstructIBSTCreator_IProcedure_14001fb00(IBSTCreator_IProcedure* object)
-{
-    object->vtable = DAT_142c49d38;
-}
-}   // namespace f4m_14001fb00
-
-// @f4 0x14001fb10
-// BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::~BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>
-namespace f4m_14001fb10 {
-// Object whose vtable is installed here (src: RTTI IPackageDataTypeCheck).
-struct IPackageDataTypeCheck {
-    const void* const* vtable;
-};
-
-// vtable of IPackageDataTypeCheck (src: RTTI .?AVIPackageDataTypeCheck@@)
-extern const void* const DAT_142c49858[];
-
-// src: RTTI (constructor of IPackageDataTypeCheck with nothing to do but install its vtable)
-void ConstructIPackageDataTypeCheck(IPackageDataTypeCheck* object)
-{
-    object->vtable = DAT_142c49858;
-}
-}   // namespace f4m_14001fb10
-
 // @f4 0x14001fb20
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::~BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>
 namespace f4m_14001fb20 {
@@ -4923,32 +4707,6 @@ void BSPointerHandleSmartPointer_dtor(RefPtr* reference)
 }
 }   // namespace f4m_14001fba0
 
-// @f4 0x14001fc70
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_14001fc70 {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureRangeExecState_WaypointRecordArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_14001fc70
-
 // @f4 0x14001fcb0
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::~BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_14001fcb0 {
@@ -4975,15 +4733,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_2()
 }
 }   // namespace f4m_14001fcb0
 
-// @f4 0x14001fd10
-// BSTArrayConstIterator<BGSProcedureRangeExecState::WaypointRecord>::~BSTArrayConstIterator<BGSProcedureRangeExecState::WaypointRecord>   bstarray.inl:1567
-namespace f4m_14001fd10 {
-// Does nothing (an empty override or callback).
-void BSTArrayConstIterator_dtor_2()
-{
-}
-}   // namespace f4m_14001fd10
-
 // @f4 0x14001fd20
 // BSTArrayConstIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >::~BSTArrayConstIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >   bstarray.inl:1567
 namespace f4m_14001fd20 {
@@ -4992,15 +4741,6 @@ void BSTArrayConstIterator_dtor_3()
 {
 }
 }   // namespace f4m_14001fd20
-
-// @f4 0x14001fd40
-// BSTArrayIterator<BGSProcedureRangeExecState::WaypointRecord>::~BSTArrayIterator<BGSProcedureRangeExecState::WaypointRecord>   bstarray.inl:1668
-namespace f4m_14001fd40 {
-// Does nothing (an empty override or callback).
-void BSTArrayIterator_dtor_2()
-{
-}
-}   // namespace f4m_14001fd40
 
 // @f4 0x14001fd50
 // BSTArrayIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >::~BSTArrayIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >   bstarray.inl:1668
@@ -5377,103 +5117,6 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
 }
 }   // namespace f4m_140020f40
 
-// @f4 0x140021180
-// AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace f4m_140021180 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-class IProcedure;
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_destructor(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140021180
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x1400211d0
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRange,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace f4m_1400211d0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-class IProcedure;
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_destructor(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400211d0
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x140021220
-// BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::`scalar deleting destructor'
-#pragma push_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
-namespace f4m_140021220 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef IPackageDataTypeCheck_DESTRUCTOR_DECLARED
-#define IPackageDataTypeCheck_DESTRUCTOR_DECLARED
-class IPackageDataTypeCheck {
-public:
-    virtual ~IPackageDataTypeCheck() {}
-};
-#endif
-
-IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_destructor(IPackageDataTypeCheck* object, unsigned int flags)
-{
-    object->IPackageDataTypeCheck::~IPackageDataTypeCheck();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140021220
-#pragma pop_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
-
 // @f4 0x140021270
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::`scalar deleting destructor'
 namespace f4m_140021270 {
@@ -5526,39 +5169,6 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_destructor(IProcedureTreeE
 }
 }   // namespace f4m_1400212d0
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400213d0
-// BSTDerivedCreator<BGSProcedureRange,IProcedure>::`scalar deleting destructor'
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace f4m_1400213d0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-class IProcedure;
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* BSTDerivedCreator_scalar_deleting_destructor(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400213d0
-#pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x140021470
 // BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
@@ -5904,44 +5514,6 @@ uint64_t * hknpCollisionQueryCollector_scalar_deleting_destructor(uint64_t *argu
 }
 }   // namespace f4m_140021b90
 
-// @f4 0x140021ca0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140021ca0 {
-struct Outer {
-    uint64_t* data;
-    uint32_t count;
-    uint32_t f12;
-    BSTArrayBase array;
-};
-
-struct Item {
-    uint32_t a, b, c, d, e;
-    uint16_t f;
-    uint16_t pad;
-    uint32_t g;
-};
-
-uint32_t BSTArray_Add_3(Outer* self, Item* src)
-{
-    uint32_t count = self->count;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    uint32_t idx = self->array.AddUninitialized(f, count, 0x1c);
-    if (idx != 0xFFFFFFFFu) {
-        Item* slot = &((Item*)self->data)[idx];
-        if (slot) {
-            slot->a = src->a;
-            slot->b = src->b;
-            slot->c = src->c;
-            slot->d = src->d;
-            slot->e = src->e;
-            slot->f = src->f;
-            slot->g = src->g;
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_140021ca0
-
 // @f4 0x140021d30
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_140021d30 {
@@ -5966,25 +5538,6 @@ uint32_t BSTArray_Add_5(UInt32Array* array, const uint32_t* value)
 	return array->PushBack(*value);
 }
 }   // namespace f4m_140021d30
-
-// @f4 0x1400221f0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1400221f0 {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSProcedureRangeExecState_WaypointRecordArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-}
-}   // namespace f4m_1400221f0
 
 // @f4 0x140022230
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -6091,28 +5644,6 @@ void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator
 }
 }   // namespace f4m_140022330
 
-// @f4 0x1400225e0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1400225e0 {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureRangeExecState_WaypointRecordArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1400225e0
-
 // @f4 0x140022610
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140022610 {
@@ -6134,15 +5665,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_140022610
-
-// @f4 0x1400228a0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1400228a0 {
-// Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems()
-{
-}
-}   // namespace f4m_1400228a0
 
 // @f4 0x1400228b0
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
@@ -6348,27 +5870,6 @@ void BSTScatterTableHeapAllocator_Deallocate_2(void*, void* block)
 }
 }   // namespace f4m_140022c30
 
-// @f4 0x140022cb0
-// BSTDerivedCreator<BGSProcedureRange,IProcedure>::Destroy   bstcreatefactory.h:111
-namespace f4m_140022cb0 {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
-class BGSProcedureRangeCreator
-{
-public:
-    void BSTDerivedCreator_Destroy(BGSProcedureRange* procedure);
-};
-
-void BGSProcedureRangeCreator::BSTDerivedCreator_Destroy(BGSProcedureRange* procedure)
-{
-    delete procedure;
-}
-}   // namespace f4m_140022cb0
-
 // @f4 0x140022cd0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Ac   bstscattertable.h:211
 namespace f4m_140022cd0 {
@@ -6386,15 +5887,6 @@ void BSTScatterTableKernel_DestructEntry_2(void* rcx)
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 }   // namespace f4m_140022ce0
-
-// @f4 0x140022d00
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140022d00 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_2()
-{
-}
-}   // namespace f4m_140022d00
 
 // @f4 0x140022d10
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
@@ -6987,18 +6479,6 @@ uint32_t* FUN_Unknown(uint32_t* out, const void* object)
 }
 }   // namespace f4m_1400233e0
 
-// @f4 0x140023430
-// BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::GetDefaultTypeName   ipackagedata.h:148
-namespace f4m_140023430 {
-extern uint8_t kPackageDataIntTypeName_f[];
-
-// Returns the address of a static object.
-void* BGSPackageDataTypeCheck_GetDefaultTypeName()
-{
-    return kPackageDataIntTypeName_f;
-}
-}   // namespace f4m_140023430
-
 // @f4 0x140023440
 // TESForm::GetDeleted   tesform.h:581
 namespace f4m_140023440 {
@@ -7535,24 +7015,6 @@ int MovementParameters_GetType()
 }
 }   // namespace f4m_140023a30
 
-// @f4 0x140023a70
-// BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::GetTypeName   ipackagedata.h:143
-namespace f4m_140023a70 {
-// Static data object of the package data type check.
-extern uint8_t kPackageDataIntTypeName_f[];
-
-// src: RTTI (BGSPackageDataTypeCheck<BGSPackageDataInt>, virtual slot 1)
-struct BGSPackageDataTypeCheck140023a70 {
-    void* BGSPackageDataTypeCheck_GetTypeName();
-};
-
-// Returns the address of the static type data.
-void* BGSPackageDataTypeCheck140023a70::BGSPackageDataTypeCheck_GetTypeName()
-{
-    return kPackageDataIntTypeName_f;
-}
-}   // namespace f4m_140023a70
-
 // @f4 0x140023a80
 // BSNavmeshTriangle::GetVert   bsnavmeshtriangle.h:375
 namespace f4m_140023a80 {
@@ -7717,18 +7179,6 @@ int BSTScatterTableDefaultHashPolicy_Hash(void* a, int* p)
     return result;
 }
 }   // namespace f4m_140023fe0
-
-// @f4 0x1400241b0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_1400241b0 {
-void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-void BSTArray_InitialReserve(void* self, uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
-}
-}   // namespace f4m_1400241b0
 
 // @f4 0x1400242c0
 // BSPathingSolution::InsertPathingNode   bspathingsolution.h:427
@@ -7965,22 +7415,6 @@ typedef BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTOb
 template class BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTObjectArenaHeapAlloc, 128, 0>;
 }   // namespace f4m_140024650
 
-// @f4 0x1400248c0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_1400248c0 {
-// A read-only word at offset 8.
-struct DwordAt08
-{
-    void* unk00;      // 00
-    uint32_t unk08;   // 08
-};
-
-uint32_t BSTArray_QAllocSize(DwordAt08* self)
-{
-    return self->unk08;
-}
-}   // namespace f4m_1400248c0
-
 // @f4 0x1400249a0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QExpectedParamName   bgsprocedure.h:342
 namespace f4m_1400249a0 {
@@ -8058,70 +7492,6 @@ void* Owner140024a00::TESObjectREFR_QExtra()
 }
 }   // namespace f4m_140024a00
 
-// @f4 0x140024a30
-// BSTSingletonSDM<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140024a30 {
-extern void* DAT_1458ceb20;
-
-// Returns the pointer stored in the global DAT_1458ceb20.
-void* BSTSingletonSDM_QInstance()
-{
-    return DAT_1458ceb20;
-}
-}   // namespace f4m_140024a30
-
-// @f4 0x140024a60
-// BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::QInstance   bstsingleton.h:138
-namespace f4m_140024a60 {
-extern void* DAT_1458ceb20;
-
-// Returns the pointer stored in the global DAT_1458ceb20.
-void* BSTSingletonSDMBase_QInstance()
-{
-    return DAT_1458ceb20;
-}
-}   // namespace f4m_140024a60
-
-// @f4 0x140024a90
-// BSTSingletonSDMBase<BSTSDMTraits<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140024a90 {
-extern void* DAT_1458ceb20;
-
-// Returns the address of the global slot DAT_1458ceb20.
-void** BSTSingletonSDMBase_QInstancePtr()
-{
-    return &DAT_1458ceb20;
-}
-}   // namespace f4m_140024a90
-
-// @f4 0x140024ac0
-// BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::QInstanceS   ipackagedata.h:153
-namespace f4m_140024ac0 {
-class BGSPackageDataInt {};
-template <class A, class B>
-class BGSPackageDataTypeCheck {
-public:
-    virtual void anchor() {}
-};
-
-extern uint32_t DAT_1458ceb10;
-extern void* DAT_1458ceb08;
-extern char QInstanceS_2_destroy_Instance;
-void atexit_f(void*);
-
-void* BGSPackageDataTypeCheck_QInstanceS()
-{
-    uint32_t f = DAT_1458ceb10;
-    if ((f & 1) == 0) {
-        DAT_1458ceb10 = f | 1;
-        BGSPackageDataTypeCheck<BGSPackageDataInt, BGSPackageDataInt> tmp;
-        DAT_1458ceb08 = *(void**)&tmp;
-        atexit_f(&QInstanceS_2_destroy_Instance);
-    }
-    return &DAT_1458ceb08;
-}
-}   // namespace f4m_140024ac0
-
 // @f4 0x140024ce0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QType   bgsprocedure.h:313
 namespace f4m_140024ce0 {
@@ -8146,35 +7516,6 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTyp
     return BGSProcedureTyped_ProcedureTypeName;
 }
 }   // namespace f4m_140024ce0
-
-// @f4 0x140024cf0
-// BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::QType   bgstypeditem.h:46
-namespace f4m_140024cf0 {
-extern char BGSTypedItem_TypeName;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BGSTypedItem_QType() const;
-};
-
-const void* BGSProcedureRangeExecState::BGSTypedItem_QType() const
-{
-    return &BGSTypedItem_TypeName;
-}
-}   // namespace f4m_140024cf0
-
-// @f4 0x140024d00
-// BGSPackageDataBasicTemplate<IPackageData,int,kPackageDataIntTypeName,&iPackageDataIntDefault>::QTypeS   bgsnamedpackagedata.h:383
-namespace f4m_140024d00 {
-extern void* kPackageDataIntTypeName_f;
-
-// Returns the address of the global slot kPackageDataIntTypeName_f.
-void** BGSPackageDataBasicTemplate_QTypeS()
-{
-    return &kPackageDataIntTypeName_f;
-}
-}   // namespace f4m_140024d00
 
 // @f4 0x140024d10
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QTypeS   bgsprocedure.h:314
@@ -8973,27 +8314,6 @@ bool BSTScatterTableBase_RemoveImpl(ScatterTable* self, const uint32_t* aKey)
 }
 }   // namespace f4m_140025d50
 
-// @f4 0x140025e50
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140025e50 {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BGSProcedureRangeExecState_WaypointRecordArray::SetAllocSize(uint32_t newSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-}
-}   // namespace f4m_140025e50
-
 // @f4 0x140025ec0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Ac   bstscattertable.h:370
 namespace f4m_140025ec0 {
@@ -9185,45 +8505,6 @@ void BSTScatterTableBase_SetAtImpl_5(HashMap_140026280* map, const uint32_t* key
 }
 }   // namespace f4m_140026280
 
-// @f4 0x140026520
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140026520 {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        }
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_140026520
-
 // @f4 0x1400265b0
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
 namespace f4m_1400265b0 {
@@ -9408,68 +8689,6 @@ void hkVector4_AdvancedInterface_unrollf_setReciprocal_apply_2(__m128* result, c
     *result = _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 }   // namespace f4m_140026f40
-
-// @f4 0x140026f80
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::begin   bstarray.inl:286
-namespace f4m_140026f80 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_begin_2(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
-    {
-        apArg2->m0 = 0;
-        return apArg2;
-    }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
-}
-}   // namespace f4m_140026f80
-
-// @f4 0x140026fa0
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::begin   bstarray.inl:276
-namespace f4m_140026fa0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-Object2* BSTArray_begin_3(Object* apArg1, Object2* apArg2)
-{
-    if (apArg1->m10 == 0)
-    {
-        apArg2->m0 = 0;
-        return apArg2;
-    }
-    apArg2->m0 = apArg1->m0;
-    return apArg2;
-}
-}   // namespace f4m_140026fa0
 
 // @f4 0x140026fc0
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::begin   bstarray.inl:286
@@ -9811,38 +9030,6 @@ int init_MaxKeyValue_6()
 }
 }   // namespace f4m_1429a0b10
 
-// @f4 0x1429a0b10
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_1429a0b20 {
-void BSFixedString_ctor_3(void* object);
-void atexit_f(void (*callback)());
-void destroy_ProcedureTypeName();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_2;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_ProcedureTypeName() {
-    BSFixedString_ctor_3(&BGSProcedureTyped_ProcedureTypeName_2);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_1429a0b20
-
-// @f4 0x1429a0b30
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_1429a0b40 {
-void BSFixedString_ctor_3(void* object);
-void atexit_f(void (*callback)());
-void destroy_ProcedureTypeName_2();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_ProcedureTypeName_2() {
-    BSFixedString_ctor_3(&BGSProcedureTyped_ProcedureTypeName);
-    atexit_f(destroy_ProcedureTypeName_2);
-}
-}   // namespace f4m_1429a0b40
-
 // @f4 0x1429a0b50
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
 namespace f4m_1429a0b60 {
@@ -9858,38 +9045,6 @@ void init_TypeName() {
     atexit_f(destroy_TypeName);
 }
 }   // namespace f4m_1429a0b60
-
-// @f4 0x1429a0b70
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_1429a0b80 {
-void BSFixedString_ctor_3(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName_2();
-extern uint64_t BGSTypedItem_TypeName_3;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName_2() {
-    BSFixedString_ctor_3(&BGSTypedItem_TypeName_3);
-    atexit_f(destroy_TypeName_2);
-}
-}   // namespace f4m_1429a0b80
-
-// @f4 0x1429a0b90
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_1429a0ba0 {
-void BSFixedString_ctor_3(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName_3();
-extern uint64_t BGSTypedItem_TypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName_3() {
-    BSFixedString_ctor_3(&BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName_3);
-}
-}   // namespace f4m_1429a0ba0
 
 // @f4 0x1429a0bb0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -10390,28 +9545,6 @@ void destroy_MaxKeyValue_12()
 }
 }   // namespace f4m_142b51c70
 
-// @f4 0x142b51c70
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142b51c80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
-}   // namespace f4m_142b51c80
-
-// @f4 0x142b51c80
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName''
-namespace f4m_142b51c90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_4() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142b51c90
-
 // @f4 0x142b51c90
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''
 namespace f4m_142b51ca0 {
@@ -10422,28 +9555,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_13() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
 }   // namespace f4m_142b51ca0
-
-// @f4 0x142b51ca0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142b51cb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_3;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_14() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
-}   // namespace f4m_142b51cb0
-
-// @f4 0x142b51cb0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142b51cc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_15() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace f4m_142b51cc0
 
 // @f4 0x142b51cc0
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''
@@ -10543,20 +9654,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_23() { BSFixedString_dtor(&BGSTypedItem_TypeName_12); }
 }   // namespace f4m_142b51d50
-
-// @f4 0x142b51d50
-// `BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::QInstanceS'::`2'::`dynamic atexit destructor for 'Instance''
-namespace f4m_142b51d60 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c49858;
-extern void* DAT_1458ceb08;
-
-void QInstanceS_2_destroy_Instance_5()
-{
-    DAT_1458ceb08 = &DAT_142c49858;
-}
-}   // namespace f4m_142b51d60
 
 // @f4 0x142b51d60
 // `BGSProcedureRange::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureRange''

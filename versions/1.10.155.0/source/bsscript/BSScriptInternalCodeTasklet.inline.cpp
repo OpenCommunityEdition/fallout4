@@ -4,6 +4,7 @@ namespace BSScript { class __declspec(dllexport) Array; }
 namespace BSScript { class __declspec(dllexport) Object; }
 namespace BSScript { class __declspec(dllexport) Struct; }
 namespace BSScript { class __declspec(dllexport) Stack; }
+namespace BSScript { namespace ByteCode { class __declspec(dllexport) PackedInstructionStream; } }
 namespace BSScript { class __declspec(dllexport) StackFrame; }
 
 #include <functional>
@@ -14,6 +15,7 @@ namespace BSScript { class __declspec(dllexport) StackFrame; }
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bsscript/bsscriptarray.h"
+#include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptobject.h"
@@ -27,16 +29,16 @@ template BSTThreadScrapFunction<BSScript::Variable * (BSScript::Variable &)>::BS
 template BSTThreadScrapFunction<void (BSScript::Variable &)>::BSTThreadScrapFunction(std::nullptr_t &&);
 template std::function<BSScript::Variable * (BSScript::Variable &)>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, std::nullptr_t);
 template std::function<void (BSScript::Variable &)>::function(std::allocator_arg_t, BSTThreadScrapSTLAllocator<void> const &, std::nullptr_t);
-template BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSScript::Internal::CodeTasklet *);
-template bool BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> const &) const;
-template bool BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount> const &) const;
+template BSTSmartPointer<BSScript::Internal::IFuncCallQuery, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSScript::Internal::CodeTasklet *);
+template bool BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::Struct, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template std::function<BSScript::Variable * (BSScript::Variable &)> BSCore::CreateThreadScrapFunction<BSScript::Variable * (BSScript::Variable &), std::nullptr_t>(std::nullptr_t &&);
 template std::function<void (BSScript::Variable &)> BSCore::CreateThreadScrapFunction<void (BSScript::Variable &), std::nullptr_t>(std::nullptr_t &&);
 template BSScript::Variable & std::forward<BSScript::Variable &>(BSScript::Variable &);
 template BSScript::Variable const & std::forward<BSScript::Variable const &>(BSScript::Variable const &);
-template BSAutoLock<BSScript::Struct, BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Struct &);
+template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSScript::Struct &);
 template BSAutoLockDefaultPolicy<BSScript::Struct>::BSAutoLockDefaultPolicy();
-template BSAutoLock<BSScript::Struct, BSAutoLockDefaultPolicy>::~BSAutoLock();
+template BSAutoLock<BSScript::Struct, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSScript::Struct>::~BSAutoLockDefaultPolicy();
 template std::_Func_base<BSScript::Variable *, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template std::_Func_base<void, BSScript::Variable &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();

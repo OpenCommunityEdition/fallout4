@@ -41,32 +41,6 @@
 #include <cstdint>
 #include <stdlib.h>
 
-// @f4 0x140dd05c0
-// AllocateSufficient<SpellItem *,BSTSmallArrayHeapAllocator<8> >   bstarrayalg.h:162
-namespace f4m_140dd05d0 {
-uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char DAT_142c4b9d0[];
-
-void AllocateSufficient_f(uint64_t arg1, uint64_t arg2)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= (value2 & ~(1u << 31))) {
-        return;
-    }
-    localState1.value2 = arg1;
-    localState1.value1 = reinterpret_cast<uintptr_t>(DAT_142c4b9d0);
-    BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(arg2)), 8);
-    return;
-}
-}   // namespace f4m_140dd05d0
-
 // @f4 0x140de0840
 // BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >   bstarray.inl:43
 namespace f4m_140de0850 {
@@ -269,38 +243,3 @@ void BSTArray_DestructItems_11()
 {
 }
 }   // namespace f4m_140dea480
-
-// @f4 0x140df2ad0
-// BSTArray<SpellItem *,BSTSmallArrayHeapAllocator<8> >::SetAllocSize   bstarray.inl:451
-namespace f4m_140df2ae0 {
-struct SpellItem;  // SpellItem
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>
-struct SpellItemPtrArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void SpellItemPtrArraySmall8::SetAllocSize(uint32_t newSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, sizeof(SpellItem*));
-}
-}   // namespace f4m_140df2ae0

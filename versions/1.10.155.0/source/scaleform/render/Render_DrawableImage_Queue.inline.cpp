@@ -6,8 +6,10 @@
 #include "scaleform/render/render_drawableimage.h"
 #include "scaleform/render/render_drawableimage_queue.h"
 #include "scaleform/render/render_sync.h"
+#include "scaleform/render/render_types2d.h"
 
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr(Scaleform::Ptr<Scaleform::Render::DrawableImage> &);
+template Scaleform::Render::Rect<float>::operator Scaleform::Render::Rect<int>() const;
 template void Scaleform::Destruct<Scaleform::Render::DICommand>(Scaleform::Render::DICommand *);
 template Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::List();
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr();

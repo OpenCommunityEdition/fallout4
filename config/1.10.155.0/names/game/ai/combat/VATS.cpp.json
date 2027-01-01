@@ -869,7 +869,6 @@
 "?BGSAttackDataMap_GetBestAttackData@f4m_140fe6220@@YA_K_K0@Z": "?GetBestAttackData@BGSAttackDataMap@@QEBA_NAEAV?$NiPointer@VBGSAttackData@@@@@Z",
 "?BGSCameraShot_FreeCamera@f4m_142ab6360@@YAXPEAX@Z": "?FreeCamera@BGSCameraShot@@QEAAXXZ",
 "?BGSCameraShot_GetLocationNode@f4m_140fe5510@@YAPEAUSceneNode@1@PEAUSceneSettings@1@@Z": "?GetLocationNode@BGSCameraShot@@QEBAPEAVNiAVObject@@XZ",
-"?BGSCameraShot_GetNoTracer@f4m_140fec370@@YA_NPEAUSelf140fec370@1@@Z": "?GetNoTracer@BGSCameraShot@@QEBA_NXZ",
 "?BGSCameraShot_GetTargetNode@f4m_140fe5510@@YAPEAUSceneNode@1@PEAUSceneSettings@1@@Z": "?GetTargetNode@BGSCameraShot@@QEBAPEAVNiAVObject@@XZ",
 "?BGSCameraShot_SetCameraLocation@f4m_140fe5510@@YAXPEAUSceneSettings@1@PEAUSceneNode@1@@Z": "?SetCameraLocation@BGSCameraShot@@QEAAXPEAVNiAVObject@@@Z",
 "?BGSCameraShot_SetCameraTarget@f4m_140fe5510@@YAXPEAUSceneSettings@1@PEAUSceneNode@1@@Z": "?SetCameraTarget@BGSCameraShot@@QEAAXPEAVNiAVObject@@@Z",

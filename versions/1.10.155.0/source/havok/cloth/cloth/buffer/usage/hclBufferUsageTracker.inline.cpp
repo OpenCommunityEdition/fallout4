@@ -19,6 +19,8 @@ template hclBufferUsageTracker::BufferTracker & hkArrayBase<hclBufferUsageTracke
 template hclBufferUsageTracker::BufferTracker const & hkArrayBase<hclBufferUsageTracker::BufferTracker>::operator[](int) const;
 template void hkArrayBase<hclBufferUsageTracker::BufferTracker>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hclBufferUsageTracker::BufferTracker>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclBufferUsageTracker::BufferTracker>::clear();
 template void hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hclBufferUsageTracker::BufferTracker>::getCapacity() const;
+template void hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::setSize(int);

@@ -24,6 +24,7 @@ template void hkArrayUtil::constructWithCopy<hclGatherSomeVerticesOperator::Vert
 template void hkArrayUtil::destruct<hkArray<hkBool, hkContainerHeapAllocator>>(hkArray<hkBool, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hclGatherSomeVerticesOperator::VertexPair const * hkAddByteOffsetConst<hclGatherSomeVerticesOperator::VertexPair>(hclGatherSomeVerticesOperator::VertexPair const *, __int64);
 template hkArray<int, hkContainerHeapAllocator> const * hkAddByteOffsetConst<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> const *, __int64);
+template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray(int);
 template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::hkArrayBase();
 template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::~hkArrayBase();

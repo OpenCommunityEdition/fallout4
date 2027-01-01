@@ -14,7 +14,7 @@ namespace VelocityObstacle { class __declspec(dllexport) Polygon; }
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
-template unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Add<BSNavmesh *>(BSNavmesh *);
+template unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Add<BSNavmesh *>(BSNavmesh *);
 template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle> *, BSScrapArrayAllocator>::ConstructItems<BSScrapArray<BSFastNavmeshVertHandle> *const &>(unsigned int, unsigned int, BSScrapArray<BSFastNavmeshVertHandle> *const &);
 template void BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::ConstructItems<BSFastNavmeshVertHandle const &>(unsigned int, unsigned int, BSFastNavmeshVertHandle const &);
 template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::ConstructItems<NiPoint3 const &>(unsigned int, unsigned int, NiPoint3 const &);
@@ -24,15 +24,15 @@ template BSScrapArray<BSScrapArray<BSFastNavmeshVertHandle> *>::BSScrapArray(uns
 template BSScrapArray<BSFastNavmeshVertHandle>::BSScrapArray(unsigned int);
 template BSTArray<BSScrapArray<BSFastNavmeshVertHandle> *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>(BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>> const &);
-template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>();
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::BSTArray(BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>> const &);
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<672>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<672> *);
 template BSTArrayConstIterator<BSFastNavmeshVertHandle>::BSTArrayConstIterator(BSFastNavmeshVertHandle const *);
 template BSTSmallArray<NiPoint3, 10>::BSTSmallArray(BSTSmallArray<NiPoint3, 10> const &);
 template BSTSmallArray<NiPoint3, 10>::BSTSmallArray();
 template BSTArray<BSScrapArray<BSFastNavmeshVertHandle> *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::~BSTArray();
-template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::~BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>();
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<672>>::~BSTArrayAllocatorFunctor();
 template BSTArrayConstIterator<BSFastNavmeshVertHandle>::~BSTArrayConstIterator();
 template void * BSScrapArray<BSFastNavmeshVertHandle>::operator new(unsigned __int64);

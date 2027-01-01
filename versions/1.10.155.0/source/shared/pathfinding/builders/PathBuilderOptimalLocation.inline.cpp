@@ -7,8 +7,8 @@ class __declspec(dllexport) NavMeshSearchMaxCost;
 #include "shared/pathfinding/searches/navmeshsearchmaxcost.h"
 #include "shared/pathfinding/searches/pathingrequestoptimallocation.h"
 
-template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestOptimalLocation *);
-template BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestOptimalLocation, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestOptimalLocation, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestOptimalLocation *);
+template BSTSmartPointer<PathingRequestOptimalLocation, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template PathingRequestOptimalLocation * BSTSmartPointerIntrusiveRefCount<PathingRequestOptimalLocation>::Acquire(PathingRequestOptimalLocation *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestOptimalLocation>::Release(PathingRequestOptimalLocation *);

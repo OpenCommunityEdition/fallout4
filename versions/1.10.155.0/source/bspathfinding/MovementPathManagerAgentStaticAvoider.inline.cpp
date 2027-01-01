@@ -17,21 +17,21 @@ class __declspec(dllexport) MovementErrorTracker;
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageBlocked, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageBlocked, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSPathingStreamRead::Read<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> &);
 template bool BSPathingStreamRead::ReadEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE &);
 template bool BSPathingStreamWrite::Write<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> const &);
 template bool BSPathingStreamWrite::WriteEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE);
-template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>();
+template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::BSTArray();
 template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::BSTDerivedCreator();
 template BSTSmallArray<BSPathingAvoidNode, 1>::BSTSmallArray();
-template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
 template AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>::~AutoRegisterMovementAgentCreator();
-template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::~BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>();
+template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::~BSTArray();
 template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::~BSTDerivedCreator();
 template BSPathingAvoidNode & BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::operator[](unsigned int);
 template BSPathingAvoidNode const & BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::operator[](unsigned int) const;

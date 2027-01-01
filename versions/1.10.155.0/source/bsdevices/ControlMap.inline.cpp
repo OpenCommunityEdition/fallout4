@@ -23,8 +23,8 @@ template BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::BSTArrayConstItera
 template BSTArrayIterator<ControlMap::LinkedMapping>::BSTArrayIterator(ControlMap::LinkedMapping *);
 template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>::BSTArrayIterator(UserEvents::INPUT_CONTEXT_ID *);
 template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>::BSTArrayIterator(BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> const &);
-template BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>::BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>();
+template BSTSingletonSDM<ControlMap, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<ControlMap>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>::~BSTArray();
@@ -33,8 +33,8 @@ template BSTArrayConstIterator<ControlMap::LinkedMapping>::~BSTArrayConstIterato
 template BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::~BSTArrayConstIterator();
 template BSTArrayIterator<ControlMap::LinkedMapping>::~BSTArrayIterator();
 template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID>::~BSTArrayIterator();
-template BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>::~BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>();
+template BSTSingletonSDM<ControlMap, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<ControlMap, BSTSingletonSDMOpStaticBuffer<ControlMap>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<ControlMap>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<ControlMap::LinkedMapping>::operator!=(BSTArrayConstIterator<ControlMap::LinkedMapping> const &) const;
 template bool BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID>::operator!=(BSTArrayConstIterator<UserEvents::INPUT_CONTEXT_ID> const &) const;

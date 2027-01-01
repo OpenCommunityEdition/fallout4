@@ -5959,29 +5959,6 @@ HashEntry_140ce35d0* BSTScatterTableKernel_GetNewEntry(HashTable_140ce35d0* tabl
 }
 }   // namespace f4m_140ce35d0
 
-// @f4 0x140ce3650
-// TESFileCollection::GetSmallFile   tesfile.h:788
-namespace f4m_140ce3660 {
-// TESFileCollection_GetSmallFile: entry a_index of the pointer array at +0x18, or null when a_index is not below the count at +0x28.
-// src: reasoned (name unknown)
-struct Object_140ce3660 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    void**   data;  // 18
-    uint32_t capacity;  // 20
-    uint32_t unk24;  // 24
-    uint32_t count;  // 28
-
-    void* TESFileCollection_GetSmallFile(uint32_t a_index);
-};
-
-void* Object_140ce3660::TESFileCollection_GetSmallFile(uint32_t a_index)
-{
-    return a_index < count ? data[a_index] : 0;
-}
-}   // namespace f4m_140ce3660
-
 // @f4 0x140ce3680
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterT   bstscattertable.h:217
 namespace f4m_140ce3690 {

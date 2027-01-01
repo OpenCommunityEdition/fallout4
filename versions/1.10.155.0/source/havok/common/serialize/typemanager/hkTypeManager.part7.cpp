@@ -1657,18 +1657,6 @@ void freeListCallback(int* flag, void* unused, uint8_t enabled, void* unused2, P
 }
 }   // namespace f4m_1419376b0
 
-// @f4 0x141937810
-// hkPointerMultiMap<unsigned int,hkTypeManager::Type *>::hkPointerMultiMap<unsigned int,hkTypeManager::Type *>   hkpointermultimap.h:78
-namespace f4m_141937820 {
-void hkMultiMap_ctor(void*);
-
-void* hkPointerMultiMap_ctor(void* apArg1)
-{
-    hkMultiMap_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141937820
-
 // @f4 0x141937830
 // hkStorageStringMap<hkTypeManager::Type *,hkContainerHeapAllocator>::hkStorageStringMap<hkTypeManager::Type *,hkContainerHeapAllocator>
 namespace f4m_141937840 {
@@ -1761,42 +1749,3 @@ void hkFreeList_garbageCollect(void* apArg1)
     hkFreeList_freeAllFreeBlocks(apArg1);
 }
 }   // namespace f4m_141937cd0
-
-// @f4 0x141938090
-// hkPointerMultiMap<unsigned int,hkTypeManager::Type *>::remove   hkpointermultimap.h:168
-namespace f4m_1419380a0 {
-struct hkResult {
-    int m_enum;
-};
-
-struct hkTypeManager {
-    struct Type;
-};
-
-template <typename T>
-struct hkMultiMapOperations {};
-
-struct hkContainerHeapAllocator {};
-
-template <typename K, typename V, typename Ops = hkMultiMapOperations<K>, typename Alloc = hkContainerHeapAllocator>
-class hkMultiMap {
-public:
-    hkResult remove(K key, V val);
-};
-
-template <typename K, typename V>
-class hkPointerMultiMap {
-public:
-    hkResult remove(K key, V val);
-
-    hkMultiMap<uint64_t, uint64_t> m_map;
-};
-
-// src: PC_PDB_2019 0x1419380a0
-template <typename K, typename V>
-hkResult hkPointerMultiMap<K, V>::remove(K key, V val) {
-    return m_map.remove(static_cast<uint64_t>(key), reinterpret_cast<uint64_t>(val));
-}
-
-template hkResult hkPointerMultiMap<unsigned int, hkTypeManager::Type*>::remove(unsigned int key, hkTypeManager::Type* val);
-}   // namespace f4m_1419380a0

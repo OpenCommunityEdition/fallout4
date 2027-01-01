@@ -6,9 +6,9 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/bgscamerapath.h"
 
-template NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>::NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>(unsigned int, unsigned int);
+template NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<BGSCameraPath *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>::~NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>();
+template NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>::~NiTArray();
 template NiTPrimitiveArray<BGSCameraPath *>::~NiTPrimitiveArray();
 template unsigned int NiTArray<BGSCameraPath *, NiTMallocInterface<BGSCameraPath *>>::Add(BGSCameraPath *const &);
 template BGSCameraPath ** NiTMallocInterface<BGSCameraPath *>::Allocate(unsigned int);

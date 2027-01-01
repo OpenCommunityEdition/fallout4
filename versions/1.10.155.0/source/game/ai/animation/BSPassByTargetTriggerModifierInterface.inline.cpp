@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "game/ai/animation/bspassbytargettriggermodifierinterface.h"
 
-template BSTSingletonSDM<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>();
+template BSTSingletonSDM<BSPassByTargetTriggerModifierInterface, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>();
+template BSTSingletonSDM<BSPassByTargetTriggerModifierInterface, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>::~BSTSingletonSDMOpStaticBuffer();

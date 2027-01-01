@@ -12,4 +12,5 @@ template hkRefPtr<hkMeshBody>::hkRefPtr(hkRefPtr<hkMeshBody> const &);
 template hkRefPtr<hkMeshBody>::hkRefPtr();
 template void hkRefPtr<hkMeshBody>::operator=(hkMeshBody *);
 template hkbCharacterStringData::FileNameMeshNamePair const & hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::operator[](int) const;
+template void hkArrayBase<unsigned __int64>::removeAtAndCopy(int);
 #endif

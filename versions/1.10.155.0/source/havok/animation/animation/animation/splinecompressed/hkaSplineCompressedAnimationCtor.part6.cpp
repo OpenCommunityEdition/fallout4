@@ -1251,62 +1251,6 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag
 }
 }   // namespace f4m_141ec9f00
 
-// @f4 0x141eca250
-// hkArray<float,hkContainerHeapAllocator>::hkArray<float,hkContainerHeapAllocator>   hkarray.inl:540
-namespace f4m_141eca260 {
-class Object_141ecc360;
-
-// The heap every buffer's block comes from.
-class Allocator;
-
-extern Object_141ecc360 hkContainerHeapAllocator_s_alloc;
-
-// The heap's interface as this function uses it: a virtual buffer request that
-// takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap_141eca260 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
-};
-
-// A block of 32-bit items with its item count and its capacity, whose top bit
-// says the block is not the array's to free.
-struct ItemArray_141eca260 {
-    enum { kNotOwned = 0x80000000 };
-
-    // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap_141eca260& heap, int& count)
-    {
-        int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
-        count = byteCount / static_cast<int>(sizeof(uint32_t));
-        return block;
-    }
-
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
-};
-
-// Builds an array of count items in a block from the heap and returns it.
-ItemArray_141eca260* hkArray_ctor(ItemArray_141eca260* array, int count)
-{
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray_141eca260::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray_141eca260::Allocate(*reinterpret_cast<BufferHeap_141eca260*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), count)
-        : 0;
-    array->size = size;
-    array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray_141eca260::kNotOwned);
-    return array;
-}
-}   // namespace f4m_141eca260
-
 // @f4 0x141eca3d0
 // hkaSplineCompressedAnimation::PerTrackCompressionParams::~PerTrackCompressionParams
 namespace f4m_141eca3e0 {

@@ -5,12 +5,12 @@
 #include "bssystem/bsthreadstages.h"
 
 template BSStaticArray<void *>::BSStaticArray(unsigned int);
-template BSTSingletonSDM<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>();
+template BSTSingletonSDM<BSThreadStagesManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>::BSTSingletonSDMOpStaticBuffer();
 template BSStaticArray<void *>::~BSStaticArray();
-template BSTSingletonSDM<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>();
+template BSTSingletonSDM<BSThreadStagesManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>::~BSTSingletonSDMOpStaticBuffer();
 template void *& BSStaticArray<void *>::operator[](unsigned int);
 template void *const & BSStaticArray<void *>::operator[](unsigned int) const;

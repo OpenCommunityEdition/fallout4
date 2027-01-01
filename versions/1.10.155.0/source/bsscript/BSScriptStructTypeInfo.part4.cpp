@@ -1944,46 +1944,6 @@ void IndexTable::BSTScatterTableBase_ForEachImpl<FindName>(FindName& functor)
 }
 }   // namespace f4m_14271ab80
 
-// @f4 0x14271ac30
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:342
-namespace f4m_14271ac40 {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
-
-struct HashTableHeader_14271ac40
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt(HashTableHeader_14271ac40* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
-{
-    HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace f4m_14271ac40
-
 // @f4 0x14271af20
 // BSScript::StructTypeInfo::StructVar::StructVar   bsscriptstructtypeinfo.h:38
 namespace f4m_14271af30 {

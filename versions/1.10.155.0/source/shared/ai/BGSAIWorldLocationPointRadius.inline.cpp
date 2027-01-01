@@ -4,6 +4,7 @@ class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) BGSAIWorldLocationPointRadius;
 class __declspec(dllexport) BGSWorldLocation;
+class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
 
@@ -17,6 +18,7 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/ai/bgstypeditem.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesworldspace.h"
 
 template bool BGSLoadGameBuffer::LoadFormID<TESWorldSpace>(TESWorldSpace *&);

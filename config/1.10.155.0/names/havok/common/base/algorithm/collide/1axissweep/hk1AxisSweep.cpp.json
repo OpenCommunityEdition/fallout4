@@ -7,9 +7,6 @@
 "3": {
 "?hkContainerTempAllocator_s_alloc@hkContainerTempAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A"
 },
-"4": {
-"?hkContainerTempAllocator_s_alloc@hkContainerTempAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A"
-},
 "5": {
 "??$hk1AxisSweep_arrayScanList@$00@f4m_1419854c0@@YAXAEBUAabbInt@hk1AxisSweep@0@PEIBU120@AEAV?$hkArray@UhkKeyPair@f4m_1419854c0@@UhkContainerHeapAllocator@@@@@Z": "??$hk1AxisSweep_arrayScanList@$00@@YAXAEBUAabbInt@hk1AxisSweep@@PEIBU01@AEAV?$hkArray@UhkKeyPair@@UhkContainerHeapAllocator@@@@@Z",
 "??$hk1AxisSweep_arrayScanList@$0A@@f4m_141985710@@YAXAEBUAabbInt@hk1AxisSweep@0@PEIBU120@AEAV?$hkArray@UhkKeyPair@f4m_141985710@@UhkContainerHeapAllocator@@@@@Z": "??$hk1AxisSweep_arrayScanList@$0A@@@YAXAEBUAabbInt@hk1AxisSweep@@PEIBU01@AEAV?$hkArray@UhkKeyPair@@UhkContainerHeapAllocator@@@@@Z",

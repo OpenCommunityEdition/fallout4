@@ -53,7 +53,7 @@ template void * BSTOptional<DifficultyLevel>::QBuffer();
 template bool BSTOptional<DifficultyLevel>::QHasValue() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>>>::QInitialized();
-template BackgroundScreenModel & BSTSingletonSDM<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BackgroundScreenModel & BSTSingletonSDM<BackgroundScreenModel, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BackgroundScreenModel & BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInstance();
 template DifficultyLevel & BSTOptional<DifficultyLevel>::QValue();
 template void std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::_Delete();

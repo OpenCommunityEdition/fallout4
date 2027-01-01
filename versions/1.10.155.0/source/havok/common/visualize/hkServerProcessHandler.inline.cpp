@@ -26,6 +26,7 @@ class __declspec(dllexport) hkServerProcessHandler;
 template hkProcessContext ** hkMemoryAllocator::_bufAlloc<hkProcessContext *>(int &);
 template void hkMemoryAllocator::_bufFree<hkProcessContext *>(void *, int);
 template void hkArrayUtil::constructWithCopy<hkProcess *>(hkProcess **, int, hkProcess *const &, hkTrait::TraitBool<1>);
+template hkPointerMultiMap<unsigned char, hkProcess *>::hkPointerMultiMap();
 template hkPointerMultiMap<unsigned char, hkProcess *>::~hkPointerMultiMap();
 template hkArray<hkProcessContext *, hkContainerHeapAllocator> & hkArray<hkProcessContext *, hkContainerHeapAllocator>::operator=(hkArray<hkProcessContext *, hkContainerHeapAllocator> const &);
 template hkProcessFactory::ProcessIdPair const & hkArrayBase<hkProcessFactory::ProcessIdPair>::operator[](int) const;

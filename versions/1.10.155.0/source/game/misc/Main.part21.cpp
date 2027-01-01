@@ -1,86 +1,108 @@
+// @f4 0x140d44140
+// BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >   bstglobalevent.h:58
 #include "f4_common.h"
-#include <intrin.h>
-#include "BSSpinLock.h"
 #include "BSTArray.h"
-#include <new>
-#include "MemoryManager.h"
-#include <string.h>
-#include <time.h>
-#include <windows.h>
-#include "Setting.h"
-#include <stdlib.h>
-#include "NiRefObject.h"
-#include "BSSimpleList.h"
-#include <stdint.h>
-#include "BSFixedString.h"
-#include <atomic>
-#include "BSScrapArray.h"
-#include <cstdint>
-#include "BSHandleRefObject.h"
-#include "NiPointer.h"
+#include "BSSpinLock.h"
 
-// @f4 0x140d4d4d0
-// BSTSingletonSDM<BGSDecalManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d4e0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d4660;
-extern SingletonSource DAT_145aa8960;
-Singleton* BGSDecalManager_ctor(SingletonSource* source);
+// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
+enum BSEventNotifyControl {
+    BSEventNotifyControl_Continue = 0,
+    BSEventNotifyControl_Stop = 1
+};
 
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_10()
+template <class Event>
+class BSTEventSource;
+
+// Receives events of one type.  src: RTTI
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
+};
+
+// BSTArray<BSTEventSink<Event>*>
+template <class Event>
+struct BSTEventSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// The sinks of one event type, and those waiting to be added or removed while it sends.  src: RTTI
+template <class Event>
+class BSTEventSource {
+public:
+    // BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >::RegisterSink  // src: modding community (Buffout 4 PDB)
+    void BSTEventSource_RegisterSink(BSTEventSink<Event>* sink);
+
+    BSSpinLock lock;
+    BSTEventSinkArray<Event> sinks;
+    BSTEventSinkArray<Event> pendingRegisters;
+    BSTEventSinkArray<Event> pendingUnregisters;
+    bool notifying;
+};
+
+// The singleton bases: empty classes (BSTSingletonSDMBase has two bases, so it takes 8 bytes).  src: RTTI
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer {
+};
+
+template <class T, class Buffer>
+struct BSTSDMTraits {
+};
+
+template <class Traits>
+struct BSTSingletonSDMBase;
+
+template <class T, class Buffer>
+struct BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > : BSTSDMTraits<T, Buffer>, Buffer {
+};
+
+template <class T, template <class> class Buffer>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer<T> > > {
+};
+
+// Global events: one source for each event type, all torn down together.  src: RTTI
+class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer> {
+public:
+    struct KillSDMEvent;
+    template <class Event>
+    class EventSource;
+
+    // The source of KillSDM events.  src: modding community (Buffout 4 PDB)
+    class KillSDMEventSource : public BSTEventSource<KillSDMEvent> {
+    };
+
+    template <class Event>
+    static void RegisterSink(BSTEventSink<Event>* sink);
+
+    virtual ~BSTGlobalEvent();
+
+    KillSDMEventSource killSDMSource;
+};
+
+template <class T0>
+class BSTValueRequestEvent;
+class HUDSubtitleDisplayEvent;
+
+template <class Event>
+class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,
+                                    public BSTEventSink<KillSDMEvent>,
+                                    public BSTEventSource<Event> {
+};
+
+// BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* BSTGlobalEvent_EventSource_ctor(void* storage,
+                                                                    BSTGlobalEvent::KillSDMEventSource* killSDMSource);
+
+extern BSTGlobalEvent* g_1458cec18;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* g_145a66960;  // the singleton of this event's source
+extern uint64_t g_145a66970[13];  // its static buffer
+
+// src: modding community (Buffout 4 PDB)
+template <>
+void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent > >* sink)
 {
-    if (!DAT_1458d4660)
-        DAT_1458d4660 = BGSDecalManager_ctor(&DAT_145aa8960);
-}
-}   // namespace f4m_140d4d4e0
-
-// @f4 0x140d4e160
-// BSTSingletonSDMBase<BSTSDMTraits<BGSDecalManager,BSTSingletonSDMOpStaticBuffer<BGSDecalManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e170 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d4660;
-extern SingletonSource DAT_145aa8960;
-Singleton* BGSDecalManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_11()
-{
-    if (!DAT_1458d4660)
-        DAT_1458d4660 = BGSDecalManager_ctor(&DAT_145aa8960);
-}
-}   // namespace f4m_140d4e170
-
-// @f4 0x140d4eeb0
-// BSTSingletonSDM<BGSDecalManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4eec0 {
-extern void* DAT_1458d4660;
-void BGSDecalManager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_5()
-{
-    if (DAT_1458d4660 != 0)
-    {
-        BGSDecalManager_dtor(DAT_1458d4660);
-        DAT_1458d4660 = 0;
+    if (!g_145a66960) {
+        g_145a66960 = BSTGlobalEvent_EventSource_ctor(g_145a66970, &g_1458cec18->killSDMSource);
     }
+    g_145a66960->BSTEventSource_RegisterSink(sink);
 }
-}   // namespace f4m_140d4eec0
-
-// @f4 0x140d4fc10
-// BSTSingletonSDMBase<BSTSDMTraits<BGSDecalManager,BSTSingletonSDMOpStaticBuffer<BGSDecalManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d4fc20 {
-extern void* DAT_1458d4660;
-void BGSDecalManager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_5()
-{
-    if (DAT_1458d4660 != 0)
-    {
-        BGSDecalManager_dtor(DAT_1458d4660);
-        DAT_1458d4660 = 0;
-    }
-}
-}   // namespace f4m_140d4fc20

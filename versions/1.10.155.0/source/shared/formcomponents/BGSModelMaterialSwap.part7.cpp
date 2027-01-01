@@ -746,22 +746,6 @@ bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index
 }
 }   // namespace f4m_140054080
 
-// @f4 0x1400540d0
-// TESForm::GetTemporary   tesform.h:521
-namespace f4m_1400540d0 {
-struct Record_1400540d0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESForm_GetTemporary(const Record_1400540d0* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 14);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1400540d0
-
 // @f4 0x140054170
 // BSShaderProperty::MakeUnique   bsshaderproperty.h:479
 namespace f4m_140054170 {

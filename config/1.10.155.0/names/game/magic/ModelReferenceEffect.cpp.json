@@ -86,7 +86,6 @@
 "??_EModelReferenceEffect@f4m_140c76b74@@UEAAPEAXI@Z": "??_EModelReferenceEffect@@UEAAPEAXI@Z",
 "??_EModelReferenceEffect@f4m_140c76b74@@WGA@EAAPEAXI@Z": "??RSetAlwaysDrawFunctor@?A0x81201c7d@@QEAA?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z",
 "?AnimationStreamLoadGame_dtor@f4m_140c764f0@@YAXPEAUStreamObject140c764f0@1@@Z": "??1AnimationStreamLoadGame@@UEAA@XZ",
-"?BGSArtObjectCloneTask_SetFlag@Flags@f4m_140c76d50@@QEAAXI_N@Z": "?SetFlag@BGSArtObjectCloneTask@@QEAAXW4Flags@1@_N@Z",
 "?BGSLoadFormData_ctor@f4m_140c764f0@@YAXPEAUSubObject140c764f0@1@@Z": "??0BGSLoadFormData@@QEAA@XZ",
 "?BGSLoadGameBuffer_ctor@f4m_140c764f0@@YAXPEAULoadBuffer140c764f0@1@@Z": "??0BGSLoadGameBuffer@@QEAA@XZ",
 "?BGSLoadGameBuffer_dtor@f4m_140c764f0@@YAXPEAULoadBuffer140c764f0@1@@Z": "??1BGSLoadGameBuffer@@UEAA@XZ",

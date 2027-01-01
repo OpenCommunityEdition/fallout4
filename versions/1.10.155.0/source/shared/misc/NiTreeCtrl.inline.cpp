@@ -22,9 +22,9 @@ class __declspec(dllexport) NiExtraDataContainer;
 #endif
 
 #ifdef BETAVERSION
-template NiTArray<char const *, NiTMallocInterface<char const *>>::NiTArray<char const *, NiTMallocInterface<char const *>>(unsigned int, unsigned int);
+template NiTArray<char const *, NiTMallocInterface<char const *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<char const *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<char const *, NiTMallocInterface<char const *>>::~NiTArray<char const *, NiTMallocInterface<char const *>>();
+template NiTArray<char const *, NiTMallocInterface<char const *>>::~NiTArray();
 template NiTPrimitiveArray<char const *>::~NiTPrimitiveArray();
 template hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const & hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::operator[](int) const;
 template char const *const & NiTArray<char const *, NiTMallocInterface<char const *>>::GetAt(unsigned int) const;

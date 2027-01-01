@@ -57,7 +57,7 @@ template void BSTEventSource<InventoryInterface::FavoriteChangedEvent>::Notify(I
 template struct Emit<unsigned int (BGSInventoryItem::Stack::*)() const, &BGSInventoryItem::Stack::QCount>;
 template struct Emit<ExtraDataList & (BGSInventoryItem::Stack::*)(), &BGSInventoryItem::Stack::QExtra>;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::QInitialized();
-template BGSInventoryInterface & BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSInventoryInterface & BSTSingletonSDM<BGSInventoryInterface, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BGSInventoryInterface & BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::QInstance();
 template BGSInventoryInterface *& BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::QInstancePtr();
 template void BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

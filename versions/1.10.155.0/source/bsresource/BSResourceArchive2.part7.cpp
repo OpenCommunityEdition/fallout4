@@ -1202,18 +1202,6 @@ void UnitTestBSResourceArchive()
 }
 }   // namespace f4m_141b715b0
 
-// @f4 0x141b715b0
-// BSResource::SDirectory2::HandlePolicy::Acquire   bsresourcearchive2.cpp:1989
-namespace f4m_141b715c0 {
-// src: reasoned; takes the held pointer out, leaving null (a release). Name unknown.
-void* SDirectory2_HandlePolicy_Acquire(void** slot)
-{
-    void* value = *slot;
-    *slot = 0;
-    return value;
-}
-}   // namespace f4m_141b715c0
-
 // @f4 0x141b715d0
 // BSResource::SDirectory2::HandlePolicy::ReleaseReader   bsresourcearchive2.cpp:1997
 namespace f4m_141b715e0 {
@@ -5053,30 +5041,6 @@ void* Index_Loose_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141b76260
-
-// @f4 0x141b762b0
-// BSResource::Archive2::Manager::`scalar deleting destructor'
-namespace f4m_141b762c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void Archive2_Manager_dtor(void*, int);
-
-void* Archive2_Manager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Archive2_Manager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b762c0
 
 // @f4 0x141b76310
 // BSResource::Archive2::Manager::MemoryCacheLocation::`scalar deleting destructor'

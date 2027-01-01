@@ -43,7 +43,7 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 template void BGSInventoryList::ForEach<BuildMultiTargetObjectListFunctor>(BuildMultiTargetObjectListFunctor &) const;
 template void QuickSort<TESPackage *, int (TESPackage *, TESPackage *), BSScrapArrayAllocator>(BSTArray<TESPackage *, BSScrapArrayAllocator> &, int (&)(TESPackage *, TESPackage *));
 template unsigned int SortedInsert<EquippedItem, BSTArrayHeapAllocator>(BSTArray<EquippedItem, BSTArrayHeapAllocator> &, EquippedItem const &);
-template BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<EquippedItemData>::NiPointer(EquippedItemData *);
 template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(EquippedItemData *);
 template TESPackage *& BSTArray<TESPackage *, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -56,7 +56,7 @@ template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::Insert(unsigned int
 template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPoint3, BSTDefaultScatterTable<BSFixedString, NiPoint3>>>::QSize() const;
-template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template void BSTArray<EquippedItem, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<TESPackage *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSTArrayHeapAllocator>::begin();

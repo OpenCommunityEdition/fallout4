@@ -798,7 +798,6 @@
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429ccc90@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429ccc90@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?SwapEntryFields_1403eadf0@f4m_1403eadf0@@YAXPEAUSwap18@1@0@Z": "?Swap@?$BSTArray@V?$unique_ptr@VQueuedNodeAttaches@?A0x7639c49a@@U?$default_delete@VQueuedNodeAttaches@?A0x7639c49a@@@std@@@std@@VBSTArrayHeapAllocator@@@@QEAAXAEAV1@@Z",
-"?TESForm_GetReflectedByAutoWater@f4m_1403e8ea0@@YAEPEBURecord_1403e8ea0@1@@Z": "?GetReflectedByAutoWater@TESForm@@QEBA_NXZ",
 "?TESObjectCELL_AddAnimatedRef@f4m_1403e16c0@@YAXPEAUTarget@1@PEAURef@1@@Z": "?AddAnimatedRef@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
 "?TESObjectCELL_AddReference@Owner_1403e0000@f4m_1403e0000@@QEAAXPEBI_N@Z": "?AddReference@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@_N@Z",
 "?TESObjectCELL_AddReference_2@Owner_1403e0000@f4m_1403e0000@@QEAAXPEAUReference_1403e0000@2@_N@Z": "?AddReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@_N@Z",

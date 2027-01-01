@@ -9,13 +9,13 @@
 template void BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::ConstructItems<HUDInventoryChangeMessageEvent const &>(unsigned int, unsigned int, HUDInventoryChangeMessageEvent const &);
 template unsigned int Find<HUDInventoryChangeMessageEvent, bool (*)(HUDInventoryChangeMessageEvent const &, HUDInventoryChangeMessageEvent const &), BSTSmallArrayHeapAllocator<96>, HUDInventoryChangeMessageEvent>(BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>> const &, HUDInventoryChangeMessageEvent const &, unsigned int, bool (*const &)(HUDInventoryChangeMessageEvent const &, HUDInventoryChangeMessageEvent const &));
 template void BSTGlobalEvent::Notify<HUDInventoryChangeMessageEvent>(HUDInventoryChangeMessageEvent const &);
-template BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>();
+template BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::BSTArrayConstIterator(BSTEventSink<HUDInventoryChangeMessageEvent> *const *);
 template BSTArrayConstIterator<HUDInventoryChangeMessageEvent>::BSTArrayConstIterator(HUDInventoryChangeMessageEvent const *);
 template BSTArrayIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::BSTArrayIterator(BSTEventSink<HUDInventoryChangeMessageEvent> **);
 template BSTArrayIterator<HUDInventoryChangeMessageEvent>::BSTArrayIterator(HUDInventoryChangeMessageEvent *);
 template BSTSmallArray<HUDInventoryChangeMessageEvent, 4>::BSTSmallArray();
-template BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::~BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>();
+template BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<HUDInventoryChangeMessageEvent>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<HUDInventoryChangeMessageEvent> *>::~BSTArrayIterator();

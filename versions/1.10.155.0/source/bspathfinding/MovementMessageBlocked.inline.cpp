@@ -6,12 +6,12 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
-template AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
-template AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int);
+template AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing(unsigned int);
 template BSTDerivedCreator<MovementMessageBlocked, MovementMessage>::BSTDerivedCreator();
-template AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
-template AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
+template AutoRegisterCreator<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory();
+template AutoRegisterPathing<MovementMessageBlocked, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing();
 template BSTDerivedCreator<MovementMessageBlocked, MovementMessage>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementMessageBlocked, MovementMessage>::Destroy(MovementMessage const *) const;

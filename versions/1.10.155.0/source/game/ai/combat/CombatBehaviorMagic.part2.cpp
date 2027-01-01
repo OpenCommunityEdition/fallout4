@@ -3868,41 +3868,6 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode(const char* a_name, const Chance
 }
 }   // namespace f4m_1411618e0
 
-// @f4 0x1411620e0
-// CombatBehaviorTree::CreateObject<CombatBehaviorCastConcentrationSpell,bool>   combatbehaviortree.inl:109
-namespace f4m_1411620f0 {
-void CombatBehaviorTreeNode_ctor(void* node);
-
-struct __declspec(novtable) CombatBehaviorTreeNode {
-    virtual void Run() = 0;
-    char data[0x20];
-    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
-};
-
-class CombatBehaviorCastConcentrationSpell;
-
-template <class T, class P>
-struct CombatBehaviorTreeNodeObject1 : CombatBehaviorTreeNode {
-    P param;
-    CombatBehaviorTreeNodeObject1(const P& p) : param(p) {}
-    virtual void Run();
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* guard);
-
-CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject(const bool* param)
-{
-    typedef CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool> Node;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* mem = DAT_1438cc980.Allocate(0x30, 0, false);
-    return mem ? new (mem) Node(*param) : 0;
-}
-}   // namespace f4m_1411620f0
-
 // @f4 0x1411635b0
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter   combatbehaviortreenode.inl:260
 namespace f4m_1411635c0 {

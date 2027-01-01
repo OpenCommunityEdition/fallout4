@@ -487,109 +487,6 @@ void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMot
 }   // namespace f4m_1416e72c0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e7c00
-// hkBitFieldStorage<hkLocalArray<unsigned int> >::~hkBitFieldStorage<hkLocalArray<unsigned int> >
-namespace f4m_1416e7c10 {
-struct hkLifoAllocator_1416e7c10
-{
-    char pad[0x10];
-    int slabSize;               // 0x10
-    int pad14;
-    char* current;              // 0x18
-    char* end;                  // 0x20
-    char* firstNonLifoEnd;      // 0x28
-};
-
-class hkContainerAllocator
-{
-public:
-    virtual void* blockAlloc(int bytes);
-    virtual void blockFree(void* block, int bytes);
-    virtual void* bufAlloc(int& bytes);
-    virtual void* bufRealloc(void* block, int oldBytes, int& newBytes);
-    virtual void bufFree(void* block, int bytes);
-};
-
-struct Element_1416e7c10
-{
-    char bytes[4];
-};
-
-struct hkLocalArray_1416e7c10
-{
-    Element_1416e7c10* data;            // 0x00
-    int size;                           // 0x08
-    int capacityAndFlags;               // 0x0c
-    Element_1416e7c10* localMemory;     // 0x10
-    int localCapacity;                  // 0x18
-
-    void hkBitFieldStorage_dtor();
-};
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
-
-void hkLifoAllocator_slowBlockFree(hkLifoAllocator_1416e7c10* allocator, void* block, int size);
-
-void hkLocalArray_1416e7c10::hkBitFieldStorage_dtor()
-{
-    Element_1416e7c10* local = localMemory;
-    if (local == data)
-        size = 0;
-    int bytes = (localCapacity * (int)sizeof(Element_1416e7c10) + 127) & 0xffffff80;
-    hkLifoAllocator_1416e7c10* allocator = (hkLifoAllocator_1416e7c10*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int aligned = (bytes + 15) & 0xfffffff0;
-    if (bytes > allocator->slabSize || (char*)local + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)local)
-        hkLifoAllocator_slowBlockFree(allocator, local, aligned);
-    else
-        allocator->current = (char*)local;
-    int flags = capacityAndFlags;
-    size = 0;
-    if (flags >= 0) {
-        hkContainerAllocator& container = hkContainerHeapAllocator_s_alloc;
-        container.bufFree(data, (flags & 0x3fffffff) * (int)sizeof(Element_1416e7c10));
-    }
-    data = 0;
-    capacityAndFlags = 0x80000000;
-}
-}   // namespace f4m_1416e7c10
-
-// @f4 0x1416e7cc0
-// hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::~hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeL   hkfreelistarray.inl:24
-namespace f4m_1416e7cd0 {
-// The memory manager singleton used to free the block.  src: reasoned name
-struct MemoryManager {
-    void** vtable;   // +0x00
-};
-
-// The dynamically allocated block.  src: reasoned name
-struct BlockArray {
-    void* data;        // +0x00
-    uint32_t size;     // +0x08
-    uint32_t capacity; // +0x0c
-};
-
-extern "C" MemoryManager hkContainerHeapAllocator_s_alloc;
-
-// Frees the block's storage and resets the array.  src: reasoned name
-void hkFreeListArray_dtor(BlockArray* self)
-{
-    uint32_t& count = self->size;
-    count = 0;
-
-    uint32_t bytes = self->capacity & 0x3fffffff;
-    if ((int32_t)self->capacity >= 0) {
-        MemoryManager* manager = &hkContainerHeapAllocator_s_alloc;
-        ((void (*)(MemoryManager*, void*, uint32_t))manager->vtable[4])(
-            manager, self->data, bytes * 64);
-    }
-
-    self->data = NULL;
-    self->capacity = 0x80000000;
-}
-}   // namespace f4m_1416e7cd0
-
 // @f4 0x1416e7e20
 // hknpMotionPropertiesLibrary::~hknpMotionPropertiesLibrary
 namespace f4m_1416e7e30 {
@@ -824,25 +721,6 @@ hknpMotionPropertiesId hkFreeListArray<hknpMotionProperties, hknpMotionPropertie
     return hknpMotionPropertiesId(index);
 }
 }   // namespace f4m_1416e8180
-
-// @f4 0x1416e81f0
-// hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int> > >::assignAll   hkbitfield.inl:76
-namespace f4m_1416e8200 {
-// src: reasoned layout: a counted array of 32-bit values
-struct Array_1416e8200 {
-    unsigned int* data;  // 00
-    int count;           // 08
-};
-
-// src: reasoned; fills every element with the negated value. Name unknown.
-void hkBitFieldBase_assignAll(Array_1416e8200* array, unsigned int value)
-{
-    unsigned int* p = array->data;
-    for (int i = array->count - 1; i >= 0; --i) {
-        *p++ = 0u - value;
-    }
-}
-}   // namespace f4m_1416e8200
 
 // @f4 0x1416e8360
 // hknpWorld::getSolverInfo   hknpworld.inl:19

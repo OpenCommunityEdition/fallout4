@@ -4,7 +4,7 @@
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/velocityobstacle.h"
 
-template BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::~BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>();
+template BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::~BSTArray();
 template void BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::Clear(bool);
 template void BSTSmallArrayHeapAllocator<672>::Deallocate();
 template void BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::DestructItems(unsigned int, unsigned int);

@@ -6,6 +6,6 @@
 #endif
 
 #ifdef BETAVERSION
-template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator==(BSResource::Stream const *) const;
-template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator!=(BSResource::Stream const *) const;
+template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSResource::Stream const *) const;
+template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSResource::Stream const *) const;
 #endif

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSingleThreadedSimulation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpCollideTimers;
 class __declspec(dllexport) hknpSingleThreadedSolverData;
 class __declspec(dllexport) hknpConstraintManager;
 
@@ -10,6 +11,7 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/narrowphase/hknpcollidetimers.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"

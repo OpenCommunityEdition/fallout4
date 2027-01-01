@@ -38,8 +38,6 @@
 "?BGSBodyPartData_pPlayerBodyPartData@f4m_14055f7a0@@3PEAVBGSBodyPartData@1@EA": "?pPlayerBodyPartData@BGSBodyPartData@@2PEAV1@EA",
 "?BGSBodyPartData_scalar_deleting_destructor@f4m_1405600c0@@YAPEAXPEAXI@Z": "??_EBGSBodyPartData@@UEAAPEAXI@Z",
 "?BGSBodyPart_InitItem@f4m_14055f510@@YA_K_K0@Z": "?InitItem@BGSBodyPart@@QEAAXPEAVTESForm@@@Z",
-"?BGSBodyPart_IsHitReactionDefault@f4m_1405601c0@@YA_NPEBUFlags@1@@Z": "?IsHitReactionDefault@BGSBodyPart@@QEBA_NXZ",
-"?BGSBodyPart_IsHitReactionEnabled@f4m_1405601d0@@YA_NPEBUFlags@1@@Z": "?IsHitReactionEnabled@BGSBodyPart@@QEBA_NXZ",
 "?BGSBodyPart_Load@BGSBodyPart@f4m_14055f160@@QEAA_NPEAVTESFile@2@@Z": "?Load@BGSBodyPart@@QEAA_NPEAVTESFile@@@Z",
 "?BGSBodyPart_QueueModels@f4m_14055f980@@YAXPEAUBodyPart@1@PEAUFormLoadContext@1@IPEAUFormLoadState@1@@Z": "?QueueModels@BGSBodyPart@@QEAAXAEAV?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@W4IO_TASK_PRIORITY@@PEAVQueuedFile@@@Z",
 "?BGSBodyPart_TestHavokLayer@f4m_14055f760@@YA_K_K@Z": "?TestHavokLayer@BGSBodyPart@@QEAAXXZ",

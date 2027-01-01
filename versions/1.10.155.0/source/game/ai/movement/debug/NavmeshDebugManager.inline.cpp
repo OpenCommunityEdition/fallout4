@@ -9,8 +9,9 @@
 
 #ifdef BETAVERSION
 template BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
-template BSTSmartPointer<BSPathingDoor const, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingDoor const, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<BSPathingDoor const, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingDoor const *);
+template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingDoor const *);
+template BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSNavmeshInfo const **, BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template bool BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSNavmeshInfo const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;

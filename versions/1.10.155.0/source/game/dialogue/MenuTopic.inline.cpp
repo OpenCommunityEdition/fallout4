@@ -7,9 +7,9 @@ class __declspec(dllexport) MenuTopicManager;
 #include "game/dialogue/dialogueresponse.h"
 #include "game/dialogue/menutopic.h"
 
-template BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>();
+template BSTSingletonSDM<MenuTopicManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MenuTopicManager>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>();
+template BSTSingletonSDM<MenuTopicManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MenuTopicManager, BSTSingletonSDMOpStaticBuffer<MenuTopicManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MenuTopicManager>::~BSTSingletonSDMOpStaticBuffer();

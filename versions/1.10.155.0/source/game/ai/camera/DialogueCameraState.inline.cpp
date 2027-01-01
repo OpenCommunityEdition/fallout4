@@ -16,6 +16,6 @@ class __declspec(dllexport) PlayerCamera;
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 
-template BSIdleInputWatcher & BSTSingletonSDM<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSIdleInputWatcher & BSTSingletonSDM<BSIdleInputWatcher, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSIdleInputWatcher & BSTSingletonSDMBase<BSTSDMTraits<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer<BSIdleInputWatcher>>>::QInstance();
 template BSIdleInputWatcher *& BSTSingletonSDMBase<BSTSDMTraits<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer<BSIdleInputWatcher>>>::QInstancePtr();

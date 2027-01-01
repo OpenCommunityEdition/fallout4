@@ -22,6 +22,7 @@ class __declspec(dllexport) BGSInventoryList;
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
 #ifdef BETAVERSION
 #include "shared/misc/bgsinventorylist.local.h"
@@ -34,6 +35,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BGSObjectInstance::operator TESBoundObject *() const;
 template unsigned int BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>::Add<unsigned int, unsigned int>(unsigned int, unsigned int);
 template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject *, ExtraDataList *, unsigned int>(TESBoundObject *, ExtraDataList *, unsigned int);
 template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject *, BGSInventoryItem::Stack>(TESBoundObject *, BGSInventoryItem::Stack);
@@ -46,7 +48,7 @@ template unsigned int Find<BSTEventSink<BGSInventoryListEvent::Event> *, ArrayEq
 template unsigned int Find<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryListEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryListEvent::Event> *const &);
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<BGSInventoryList::InventoryWeightFunctor>(BGSInventoryList::InventoryWeightFunctor &) const;
 template void BGSInventoryList::ForEach<BGSInventoryList::InventoryWeightFunctor>(BGSInventoryList::InventoryWeightFunctor &) const;
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSMessage *>(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSRefAlias const *const &, BGSMessage *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSMessage *>(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSRefAlias const *const &, BGSMessage *&) const;
 template bool IsInArray<BSTEventSink<BGSInventoryListEvent::Event> *, ArrayEqualFunctor<BSTEventSink<BGSInventoryListEvent::Event> *, BSTEventSink<BGSInventoryListEvent::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryListEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryListEvent::Event> *const &, ArrayEqualFunctor<BSTEventSink<BGSInventoryListEvent::Event> *, BSTEventSink<BGSInventoryListEvent::Event> *> const &);
 template bool IsInArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryListEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryListEvent::Event> *const &);
 template BSScrapArray<BGSInventoryItem::Stack *>::BSScrapArray();
@@ -85,17 +87,17 @@ template void BSTArray<BGSInventoryItem::Stack *, BSScrapArrayAllocator>::Destru
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BGSInventoryItem const & BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BGSRefAlias const *, BGSMessage *, BSTDefaultScatterTable<BGSRefAlias const *, BGSMessage *>>>::GetAt(BGSRefAlias const *const &, BGSMessage *&) const;
-template BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSRefAlias const *const &) const;
-template bool BSTScatterTableBase<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSRefAlias const *const &, BGSMessage *&) const;
-template BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
-template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSRefAlias const *const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSRefAlias const *const &, BGSMessage *&) const;
+template BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSRefAlias const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<BGSInventoryListEvent::Event>::Notify(BGSInventoryListEvent::Event const &);
 template BGSRefAlias const *const & BSTScatterTableDefaultKVStorage<BGSRefAlias const *, BGSMessage *>::QKey() const;
-template BGSRefAlias const *const & BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>::QKey() const;
+template BGSRefAlias const *const & BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BGSMessage *const & BSTScatterTableDefaultKVStorage<BGSRefAlias const *, BGSMessage *>::QValue() const;
-template BGSMessage *const & BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, BSTScatterTableDefaultKVStorage>::QValue() const;
+template BGSMessage *const & BSTScatterTableEntry<BGSRefAlias const *, BGSMessage *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template struct Emit<float (BGSInventoryList::InventoryWeightFunctor::*)() const, &BGSInventoryList::InventoryWeightFunctor::QWeight>;
 template void BSTArray<BSTEventSink<BGSInventoryListEvent::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

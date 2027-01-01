@@ -6,6 +6,7 @@ class __declspec(dllexport) BSShadowFrustumLight;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) NiCullingProcess;
 
+#include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bscullingprocess.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) NiCullingProcess;
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadowfrustumlight.h"
 #include "bsshader/bsshadowlight.h"
+#include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
@@ -22,11 +24,17 @@ class __declspec(dllexport) NiCullingProcess;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "sdk/nvidia/include/gfsdk_ssao.h"
 
+template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::ConstructItems<BSDeferredDecal::BSDFDecal *const &>(unsigned int, unsigned int, BSDeferredDecal::BSDFDecal *const &);
+template unsigned int FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal *, int (BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *), BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal *>(BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator> const &, BSDeferredDecal::BSDFDecal *const &, int (&)(BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *));
+template unsigned int SortedInsertLast<BSDeferredDecal::BSDFDecal *, int (BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *), BSScrapArrayAllocator>(BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator> &, BSDeferredDecal::BSDFDecal *const &, int (&)(BSDeferredDecal::BSDFDecal *, BSDeferredDecal::BSDFDecal *));
+template BSScrapArray<BSDeferredDecal::BSDFDecal *>::BSScrapArray(unsigned int);
+template BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<NiBound const *, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray();
 template BSTArrayConstIterator<BSCullingGroup>::BSTArrayConstIterator(BSCullingGroup const *);
 template BSTArrayIterator<BSCullingGroup>::BSTArrayIterator(BSCullingGroup *);
 template NiPointer<BSShadowFrustumLight>::NiPointer();
+template BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<NiBound const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSCullingGroup>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSCullingGroup>::~BSTArrayIterator();
@@ -34,12 +42,21 @@ template NiPointer<BSShadowFrustumLight>::~NiPointer();
 template NiPointer<BSShadowFrustumLight> & NiPointer<BSShadowFrustumLight>::operator=(BSShadowFrustumLight *);
 template bool BSTArrayConstIterator<BSCullingGroup>::operator!=(BSTArrayConstIterator<BSCullingGroup> const &) const;
 template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::operator!=(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> const &);
+template BSDeferredDecal::BSDFDecal *& BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSDeferredDecal::BSDFDecal *const & BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSShadowLight::ShadowMapData & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSCullingGroup & BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
 template BSShadowFrustumLight * NiPointer<BSShadowFrustumLight>::Acquire(BSShadowFrustumLight *);
+template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Add(BSDeferredDecal::BSDFDecal *const &);
+template unsigned int BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::AddUninitialized();
+template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiBound const *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiBound const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::Insert(unsigned int, BSDeferredDecal::BSDFDecal *const &);
+template bool BSTArray<BSDeferredDecal::BSDFDecal *, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 template void NiPointer<BSShadowFrustumLight>::Release(BSShadowFrustumLight *);
 template bool BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::SetAllocSize(unsigned int);
 template BSTArrayConstIterator<NiPointer<NiAVObject>> BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::begin() const;

@@ -3,5 +3,5 @@
 #include "bscore/bsstring.h"
 
 template BSStaticStringT<1024>::BSStaticStringT(char const *);
-template BSStringT<char, 1024, FixedLengthMemoryManagementPol>::BSStringT(char const *);
-template void BSStringT<char, 1024, FixedLengthMemoryManagementPol>::MakeLower();
+template BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::BSStringT(char const *);
+template void BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::MakeLower();

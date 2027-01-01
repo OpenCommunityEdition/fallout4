@@ -4849,41 +4849,6 @@ namespace BSVisit
 }
 }   // namespace f4m_140aeb4f0
 
-// @f4 0x140aeb9b0
-// NiPointer<ShadowSceneNode>::operator=   nismartpointer.h:155
-namespace f4m_140aeb9c0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* object;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_op_assign(NiPointer* self, NiRefObject* other)
-{
-    NiRefObject* old = self->object;
-    if (old != other) {
-        if (other) {
-            _InterlockedIncrement(&other->refCount);
-        }
-        self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace f4m_140aeb9c0
-
 // @f4 0x140aebb90
 // Interface3D::Renderer::`scalar deleting destructor'
 namespace f4m_140aebba0 {

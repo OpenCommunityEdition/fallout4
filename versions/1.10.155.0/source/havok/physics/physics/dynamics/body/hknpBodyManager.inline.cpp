@@ -12,15 +12,13 @@ class __declspec(dllexport) hkBitField;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h"
-#ifdef BETAVERSION
-#include "havok/source/common/base/container/bitfield/hkbitfield.h"
-#endif
 
 template unsigned char * hkMemoryAllocator::_blockAlloc<unsigned char>(int);
 template void hkArrayUtil::construct<hkAabb16>(hkAabb16 *, int, hkTrait::TraitBool<0>);
@@ -32,9 +30,11 @@ template hkArray<hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>
 template hkArray<hkAabb16, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hknpBodyManager::ScheduledBodyChange>::hkArrayBase();
 template hkArrayBase<hkAabb16>::hkArrayBase();
-template hkMap<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>, hkContainerHeapAllocator>::hkMap<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>, hkContainerHeapAllocator>(int);
-template hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>(hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::InternalInitializer);
-template hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>();
+template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::hkBitFieldBase(unsigned int *, int, int);
+template hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>::hkBitFieldStorage(unsigned int *, int, int);
+template hkMap<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>, hkContainerHeapAllocator>::hkMap(int);
+template hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::hkMapBase(hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::InternalInitializer);
+template hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::hkMapBase();
 template hkArray<hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkAabb16, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpBodyManager::ScheduledBodyChange>::~hkArrayBase();
@@ -50,6 +50,7 @@ template void hkArrayBase<hkAabb16>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkAabb16>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkAabb16>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkStringPtr>::_setSize(hkMemoryAllocator &, int, hkStringPtr const &);
+template unsigned int * hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::accessWords();
 template void hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::andWith(unsigned short);
 template hkAabb16 * hkArrayBase<hkAabb16>::begin();
 template void hkArrayBase<hknpBodyManager::ScheduledBodyChange>::clear();
@@ -58,14 +59,19 @@ template void hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::
 template void hkArray<hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkAabb16, hkContainerHeapAllocator>::clearAndDeallocate();
 template unsigned int hkMapOperations<unsigned short>::equal(unsigned short, unsigned short);
+template hknpBodyId * hkArrayBase<hknpBodyId>::expandByUnchecked(int);
 template int hkArrayBase<hkAabb16>::getCapacity() const;
 template int hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getCapacity() const;
 template Dummy * hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getIterator() const;
 template unsigned short hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getKey(Dummy *) const;
 template void * hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getMemStart() const;
 template Dummy * hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getNext(Dummy *) const;
+template int hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::getNumWords() const;
+template int hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::getNumWordsRequired(int);
+template int hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::getOffset() const;
 template int hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getSize() const;
 template hknpBodyManager::PropertyBuffer * hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::getValue(Dummy *) const;
+template unsigned int const * hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::getWords() const;
 template hkBool hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer *, hkMapOperations<unsigned short>>::hasKey(unsigned short) const;
 template unsigned int hkMapOperations<unsigned short>::hash(unsigned short, unsigned int);
 template void hkMapOperations<unsigned short>::invalidate(unsigned short &);

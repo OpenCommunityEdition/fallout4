@@ -3,4 +3,4 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/refrinteraction.h"
 
-template BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>::operator=(RefrInteraction *);
+template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::operator=(RefrInteraction *);

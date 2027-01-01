@@ -514,7 +514,6 @@
 "?NiPick_ctor@f4m_140ae6fa0@@YAXPEAUPickData_140ae6fa0@1@II@Z": "??0NiPick@@QEAA@II@Z",
 "?NiPick_dtor@f4m_140ae6fa0@@YAXPEAUPickData_140ae6fa0@1@@Z": "??1NiPick@@QEAA@XZ",
 "?NiPointLight_ctor@f4m_140ae5f80@@YAPEAUObject2@1@PEAX@Z": "??0NiPointLight@@QEAA@XZ",
-"?NiPointer_op_assign@f4m_140aeb9c0@@YAPEAUNiPointer@1@PEAU21@PEAVNiRefObject@1@@Z": "??4?$NiPointer@VShadowSceneNode@@@@QEAAAEAV0@PEAVShadowSceneNode@@@Z",
 "?Offscreen_SetDebugMode@Renderer@Interface3D@f4m_140ae6b70@@SAX_N0I@Z": "?Offscreen_SetDebugMode@Renderer@Interface3D@@SAX_N0I@Z",
 "?PresortRenderers@Renderer@Interface3D@f4m_140ae7fb0@@CAXXZ": "?PresortRenderers@Renderer@Interface3D@@CAXXZ",
 "?PresortRenderers@Renderer@Interface3D@f4m_140ae8b60@@SAXXZ": "?PresortRenderers@Renderer@Interface3D@@CAXXZ",

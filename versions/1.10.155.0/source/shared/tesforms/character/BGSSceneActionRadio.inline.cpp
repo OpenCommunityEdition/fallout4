@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSceneActionRadio.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESTopic;
-class __declspec(dllexport) BGSSceneActionRadio;
 class __declspec(dllexport) BGSScene;
+class __declspec(dllexport) BGSSceneActionRadio;
 
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"

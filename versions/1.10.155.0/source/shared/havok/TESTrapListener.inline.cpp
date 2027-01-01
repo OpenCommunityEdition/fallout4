@@ -17,11 +17,11 @@ template unsigned int AddUnique<hknpBodyId, BSTSmallArrayHeapAllocator<4>>(BSTAr
 template void BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::ConstructItems<hknpBodyId const &>(unsigned int, unsigned int, hknpBodyId const &);
 template unsigned int Find<hknpBodyId, ArrayEqualFunctor<hknpBodyId, hknpBodyId>, BSTSmallArrayHeapAllocator<4>, hknpBodyId>(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> const &, hknpBodyId const &, unsigned int, ArrayEqualFunctor<hknpBodyId, hknpBodyId> const &);
 template unsigned int Find<hknpBodyId, BSTSmallArrayHeapAllocator<4>, hknpBodyId>(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> const &, hknpBodyId const &);
-template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> const &);
-template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>();
+template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::BSTArray(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> const &);
+template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 template BSTSmallArray<hknpBodyId, 1>::BSTSmallArray(BSTSmallArray<hknpBodyId, 1> const &);
 template BSTSmallArray<hknpBodyId, 1>::BSTSmallArray();
-template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::~BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>();
+template BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::~BSTArray();
 template hknpBodyId const & BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
 template unsigned int BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::Add(hknpBodyId const &);
 template unsigned int BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::AddUninitialized();

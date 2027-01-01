@@ -24,6 +24,7 @@ template void hkArrayUtil::destruct<hkHandle<unsigned short, 65535, hkTaskGraph:
 template void hkArrayUtil::destruct<hkTaskQueue::PrioritizedTask>(hkTaskQueue::PrioritizedTask *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkTaskScheduler::TaskInfo>(hkTaskScheduler::TaskInfo *, int, hkTrait::TraitBool<0>);
 template hkTaskQueue::PrioritizedTask const * hkAddByteOffsetConst<hkTaskQueue::PrioritizedTask>(hkTaskQueue::PrioritizedTask const *, __int64);
+template void hkMath::swap<hkTaskQueue::PrioritizedTask>(hkTaskQueue::PrioritizedTask &, hkTaskQueue::PrioritizedTask &);
 template hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::hkArray();
@@ -33,6 +34,7 @@ template hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscrimi
 template hkArrayBase<hkTaskQueue::PrioritizedTask>::hkArrayBase();
 template hkArrayBase<hkTaskScheduler::TaskInfo>::hkArrayBase();
 template hkDebugOnlyMember<int>::hkDebugOnlyMember();
+template hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::hkFreeListArray();
 template hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::hkHandle(int);
 template hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::~hkArray();
@@ -42,7 +44,7 @@ template hkArrayBase<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>::~hkArrayBa
 template hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::~hkArrayBase();
 template hkArrayBase<hkTaskQueue::PrioritizedTask>::~hkArrayBase();
 template hkArrayBase<hkTaskScheduler::TaskInfo>::~hkArrayBase();
-template hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::~hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>();
+template hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::~hkMinHeap();
 template hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant> & hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::operator=(hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>);
 template bool hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::operator==(hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>) const;
 template bool hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::operator!=(hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>) const;
@@ -51,6 +53,8 @@ template hkFreeListArrayElement<hkTaskQueue::GraphInfo> const & hkArrayBase<hkFr
 template hkTaskQueue::PrioritizedTask & hkArrayBase<hkTaskQueue::PrioritizedTask>::operator[](int);
 template hkTaskQueue::PrioritizedTask const & hkArrayBase<hkTaskQueue::PrioritizedTask>::operator[](int) const;
 template hkTaskScheduler::TaskInfo const & hkArrayBase<hkTaskScheduler::TaskInfo>::operator[](int) const;
+template hkTaskQueue::GraphInfo & hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::operator[](hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>);
+template hkTaskQueue::GraphInfo const & hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::operator[](hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>) const;
 template void hkArrayBase<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkTaskQueue::PrioritizedTask>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -66,6 +70,7 @@ template void hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContaine
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkTaskScheduler::TaskInfo, hkContainerHeapAllocator>::clearAndDeallocate();
+template hkFreeListArrayElement<hkTaskQueue::GraphInfo> * hkArrayBase<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>::expandByUnchecked(int);
 template int hkArrayBase<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>::getCapacity() const;
 template int hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::getCapacity() const;
 template int hkArrayBase<hkTaskQueue::PrioritizedTask>::getCapacity() const;

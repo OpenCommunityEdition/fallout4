@@ -43,5 +43,5 @@ template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>:
 template char const * ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectType() const;
 template bool BSSimpleList<MESSAGEBOX_BUTTON *>::IsEmpty() const;
-template unsigned __int64 BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() const;
+template unsigned __int64 BSStringT<char, -1, ::DynamicMemoryManagementPol>::QByteLengthWithNull() const;
 template void BSSimpleList<MESSAGEBOX_BUTTON *>::SetItem(MESSAGEBOX_BUTTON *const &);

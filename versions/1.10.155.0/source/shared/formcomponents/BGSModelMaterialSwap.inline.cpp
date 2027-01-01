@@ -5,6 +5,7 @@ class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BGSModelMaterialSwap;
 class __declspec(dllexport) NiRTTI;
 class __declspec(dllexport) TESModel;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiObject;
 class __declspec(dllexport) NiAVObject;
 
@@ -50,8 +51,8 @@ template void BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSR
 template void BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>>::Push(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);
 template void BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, 32>::PushAbsolute(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);
 template BSShaderData *const & BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::QData() const;
-template BSResource::EntryDB<BSMaterialDB::DBTraits> & BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template TESDataHandler & BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSResource::EntryDB<BSMaterialDB::DBTraits> & BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template TESDataHandler & BSTSingletonSDM<TESDataHandler, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSResource::EntryDB<BSMaterialDB::DBTraits> & BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::QInstance();
 template TESDataHandler & BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::QInstance();
 template BSResource::EntryDB<BSMaterialDB::DBTraits> *& BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::QInstancePtr();

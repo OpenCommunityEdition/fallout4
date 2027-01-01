@@ -7,7 +7,7 @@ struct __declspec(dllexport) BSIOStreamTraits;
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSResource::Stream *);
+template BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSResource::Stream *);
 template BSTIOStream::TIStream<BSIOStreamTraits>::TIStream(BSIOStreamTraits const &);
 template BSTIOStream::TOStream<BSIOStreamTraits>::TOStream(BSIOStreamTraits const &);
 template BSTIOStream::TIStream<BSIOStreamTraits>::~TIStream();

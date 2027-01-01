@@ -1,11 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureDialogue.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "bssystem/bsfixedstring.h"
-#include "shared/ai/bgspackagedatatopic.h"
-#include "shared/ai/ipackagedata.h"
+class __declspec(dllexport) BGSProcedureDialogue;
 
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
+#include "shared/ai/bgspackagedatatopic.h"
+#include "shared/ai/bgsproceduredialogue.h"
+#include "shared/ai/ipackagedata.h"
+#include "shared/ai/iprocedure.h"
+
+template AutoRegisterCreator<BGSProcedureDialogue, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogue, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>::BGSPackageDataTypeCheck();
+template BSTDerivedCreator<BGSProcedureDialogue, IProcedure>::BSTDerivedCreator();
+template AutoRegisterCreator<BGSProcedureDialogue, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogue, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>::~BGSPackageDataTypeCheck();
+template BSTDerivedCreator<BGSProcedureDialogue, IProcedure>::~BSTDerivedCreator();
+template IProcedure * BSTDerivedCreator<BGSProcedureDialogue, IProcedure>::Create() const;
+template void BSTDerivedCreator<BGSProcedureDialogue, IProcedure>::Destroy(IProcedure const *) const;
 template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>::GetDefaultTypeName() const;
 template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>::GetTypeName() const;
 template BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic> const * BGSPackageDataTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>::QInstanceS();

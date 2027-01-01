@@ -231,27 +231,5 @@
 "TESCondition_dtor": "??1TESCondition@@QEAA@XZ",
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
-},
-"5": {
-"?EffectItem_QRawCost@f4m_14006e470@@YAMPEAUSelf14006e470@1@@Z": "?QRawCost@EffectItem@@QEBAMXZ",
-"ActorValueOwner_GetClampedActorValue": "?GetClampedActorValue@ActorValueOwner@@QEBAMAEBVActorValueInfo@@@Z",
-"BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"BSStringT_Set": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"DAT_142c4a918": "??_7?$SettingT@VGameSettingCollection@@@@6B@",
-"DAT_1458d0494": "vHk2BSScaleSC+0x4",
-"DAT_1458d0498": "vHk2BSScaleSC+0x8",
-"EffectArchetypes_GetAssociatedFormType": "?GetAssociatedFormType@EffectArchetypes@@YA?AW4ENUM_FORM_ID@@W4ArchetypeID@1@@Z",
-"EffectItemData_SaveGame": "?SaveGame@EffectItemData@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
-"EffectItem_RecalculateRawCost": "?RecalculateRawCost@EffectItem@@AEAAXXZ",
-"MagicFormulas_AdjustMagicSpellCost": "?AdjustMagicSpellCost@MagicFormulas@@SAMPEAVActorValueOwner@@MH@Z",
-"SettingT_InitCollection": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
-"SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
-"TESCondition_Copy": "?Copy@TESCondition@@QEAAXPEBV1@PEAVTESForm@@@Z",
-"TESCondition_InitItem": "?InitItem@TESCondition@@QEAAXPEAVTESForm@@@Z",
-"TESCondition_ctor": "??0TESCondition@@QEAA@XZ",
-"TESCondition_dtor": "??1TESCondition@@QEAA@XZ",
-"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

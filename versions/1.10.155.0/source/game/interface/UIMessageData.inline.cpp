@@ -55,7 +55,7 @@ template std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_de
 template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> && std::move<std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> &>(std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> &);
 template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> && std::move<std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> &>(std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> &);
 template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> && std::move<std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> &>(std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> &);
-template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IFadeDoneCallback *);
+template BSTSmartPointer<IFadeDoneCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IFadeDoneCallback *);
 template std::_Unique_ptr_base<FaderData, std::default_delete<FaderData>, 1>::_Unique_ptr_base(FaderData *);
 template std::_Unique_ptr_base<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>, 1>::_Unique_ptr_base(DialogueMenuUtils::DialogueMessageData *);
 template std::_Unique_ptr_base<LoadingMenuData, std::default_delete<LoadingMenuData>, 1>::_Unique_ptr_base(LoadingMenuData *);

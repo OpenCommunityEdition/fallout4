@@ -1239,33 +1239,6 @@ void BSTScatterTableBase_KillTable_2(HashTable_1401b9ae0* table, ReleaseEntryFn_
 }
 }   // namespace f4m_1401b9ae0
 
-// @f4 0x1401b9ee0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSObjectVisibilityManager::ObjectVisibilityData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHe   bstscattertable.h:1058
-namespace f4m_1401b9ef0 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_1401b9ef0
-
 // @f4 0x1401b9f70
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTTuple<CombatMathUtilities::Box,float>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHa   bstscattertable.h:1058
 namespace f4m_1401b9f80 {
@@ -1349,15 +1322,6 @@ extern "C" void BSTScatterTableBase_dtor(Cls_1401ba780* self)
     self->unk0c = 0;
 }
 }   // namespace f4m_1401ba780
-
-// @f4 0x1401baa30
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BGSObjectVisibilityManager::ObjectVisibilityData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTable   bstscattertable.h:122
-namespace f4m_1401baa40 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpPreviousValueFunctor_op_assign()
-{
-}
-}   // namespace f4m_1401baa40
 
 // @f4 0x1401baa40
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTTuple<CombatMathUtilities::Box,float>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefault   bstscattertable.h:122

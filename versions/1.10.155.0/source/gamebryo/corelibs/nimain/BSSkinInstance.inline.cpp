@@ -31,8 +31,8 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiTransform const *, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>(unsigned int, unsigned int);
-template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray(unsigned int, unsigned int);
+template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray();
 template BSTArrayConstIterator<BSSkin::BoundTransform>::BSTArrayConstIterator(BSSkin::BoundTransform const *);
 template BSTArrayIterator<NiAVObject const *>::BSTArrayIterator(NiAVObject const **);
 template BSTArrayIterator<NiTransform const *>::BSTArrayIterator(NiTransform const **);
@@ -40,7 +40,7 @@ template BSTArrayIterator<BSSkin::BoundTransform>::BSTArrayIterator(BSSkin::Boun
 template NiPointer<BSSkin::BoneData>::NiPointer();
 template BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiTransform const *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray();
 template BSTArrayConstIterator<BSSkin::BoundTransform>::~BSTArrayConstIterator();
 template BSTArrayIterator<NiAVObject const *>::~BSTArrayIterator();
 template BSTArrayIterator<NiTransform const *>::~BSTArrayIterator();

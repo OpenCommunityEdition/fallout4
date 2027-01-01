@@ -20,10 +20,13 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nidefaultavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bsmain/bsmodeldb.local.h"
+#endif
 
 template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
-template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>();
+template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>::BSTSingletonSDMOpStaticBuffer();
 template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>::Entry(BSResource::ID const &, unsigned int);
 template BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, 512>::EntryBucketQueue();
@@ -34,8 +37,8 @@ template BSTLocklessQueue::ObjMultiProdCons<BSResource::StreamerTraits<BSResourc
 template BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequest, 8192, 0>::PtrMultiProdCons();
 template BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::REntryCache();
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::Streamer();
-template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>();
+template BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>::~BSTSingletonSDMOpStaticBuffer();
 template BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, 512>::~EntryBucketQueue();
 template BSResource::EntryDB<BSModelDB::DBTraits>::~EntryDB();
@@ -67,9 +70,9 @@ template bool BSResource::EntryDB<BSModelDB::DBTraits>::DoLoadIfSameOrBetter(uns
 template void BSResource::EntryDB<BSModelDB::DBTraits>::DoMergeLoadsFromTo(unsigned int, unsigned int);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::EmptyLoadQueue();
 template void BSResource::EntryDB<BSModelDB::DBTraits>::FlushReleases();
-template void BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::InitSDM();
-template void BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSResource::EntryDB<BSModelDB::DBTraits>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSModelDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>>>::KillSDM();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::MergeLoadQueueBucketsFromTo(unsigned int, unsigned int);
 template void * BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSModelDB::DBTraits>>::QBuffer();
@@ -84,3 +87,7 @@ template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiP
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequest * BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::RBTNodeAccess>::Search(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequest *, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, 4096>::StreamRequestKey const &);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::SetRootLocation(BSResource::Location *);
 template unsigned int BSResource::EntryDB<BSModelDB::DBTraits>::UserFlush(BSResource::IEntryDB::NotifyLoadDone *, unsigned int);
+
+#ifdef BETAVERSION
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::CachedForEach<BSModelDB::OnShutdownFunctor>(BSModelDB::OnShutdownFunctor const &);
+#endif

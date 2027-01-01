@@ -13,6 +13,7 @@ struct __declspec(dllexport) hclTransformSetUsage;
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::destruct<hclClothState::BufferAccess>(hclClothState::BufferAccess *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hclClothState::TransformSetAccess>(hclClothState::TransformSetAccess *, int, hkTrait::TraitBool<0>);
 template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -20,10 +21,14 @@ template hkArrayBase<hclClothState::BufferAccess>::hkArrayBase(hkFinishLoadedObj
 template hkArrayBase<hclClothState::TransformSetAccess>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hclTransformSetUsage::TransformTracker>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hclClothState::BufferAccess>::~hkArrayBase();
 template hkArrayBase<hclClothState::TransformSetAccess>::~hkArrayBase();
 template void hkArrayBase<hclClothState::BufferAccess>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hclClothState::TransformSetAccess>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclClothState::BufferAccess>::clear();
+template void hkArrayBase<hclClothState::TransformSetAccess>::clear();
 template void hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hclClothState::BufferAccess>::getCapacity() const;
 template int hkArrayBase<hclClothState::TransformSetAccess>::getCapacity() const;

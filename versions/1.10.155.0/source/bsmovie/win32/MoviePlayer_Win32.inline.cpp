@@ -8,9 +8,9 @@
 
 template unsigned int BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::Add<BSTriShape *>(BSTriShape *);
 template void BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::ConstructItems<BSTriShape *>(unsigned int, unsigned int, BSTriShape *);
-template BSAutoLock<BSGraphics::Renderer, BSAutoLockDefaultPolicy>::BSAutoLock(BSGraphics::Renderer &);
+template BSAutoLock<BSGraphics::Renderer, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSGraphics::Renderer &);
 template BSAutoLockDefaultPolicy<BSGraphics::Renderer>::BSAutoLockDefaultPolicy();
-template BSAutoLock<BSGraphics::Renderer, BSAutoLockDefaultPolicy>::~BSAutoLock();
+template BSAutoLock<BSGraphics::Renderer, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSGraphics::Renderer>::~BSAutoLockDefaultPolicy();
 template NiPointer<BSTriShape> & BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::AddUninitialized();

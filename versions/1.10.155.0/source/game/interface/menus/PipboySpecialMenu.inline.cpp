@@ -8,4 +8,4 @@ class __declspec(dllexport) PipboyDataManager;
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 
-template PipboyPrimitiveValue<BSStringT<char, -1, DynamicMemoryManagementPol>> * PipboyObject::GetPrimitiveMember<BSStringT<char, -1, DynamicMemoryManagementPol>>(BSFixedString const &);
+template PipboyPrimitiveValue<BSStringT<char, -1, ::DynamicMemoryManagementPol>> * PipboyObject::GetPrimitiveMember<BSStringT<char, -1, ::DynamicMemoryManagementPol>>(BSFixedString const &);

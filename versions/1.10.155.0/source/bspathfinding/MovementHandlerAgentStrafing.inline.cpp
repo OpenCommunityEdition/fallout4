@@ -6,12 +6,12 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
-template AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentStrafing>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>::BSTDerivedCreator();
-template AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentStrafing>::~AutoRegisterMovementAgentCreator();
 template BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgent>::Destroy(MovementAgent const *) const;

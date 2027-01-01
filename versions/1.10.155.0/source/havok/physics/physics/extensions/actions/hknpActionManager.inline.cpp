@@ -8,6 +8,7 @@ class __declspec(dllexport) hknpActionManager;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
@@ -34,10 +35,12 @@ template unsigned int hkAlgorithm::less<unsigned int>::operator()(unsigned int c
 template void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hknpAction> const &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::clear();
+template void hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::clear(int);
 template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkRefPtr<hknpAction>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpAction>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hknpAction>>::indexOf(hkRefPtr<hknpAction> const &, int, int) const;
 template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hknpAction> const &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::removeAt(int);
+template void hkArrayBase<hkRefPtr<hknpAction>>::removeAtAndCopy(int);
 template hknpAction * hkRefPtr<hknpAction>::val() const;

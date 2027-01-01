@@ -10,9 +10,9 @@ template unsigned int Find<unsigned int, ArrayEqualFunctor<unsigned int, unsigne
 template unsigned int Find<unsigned int, BSTSmallArrayHeapAllocator<4>, unsigned int>(BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>> const &, unsigned int const &);
 template bool BSPathingStreamRead::ReadNumericIDArray<BSTSmallArrayHeapAllocator<4>>(BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>> &);
 template bool BSPathingStreamWrite::WriteNumericIDArray<BSTSmallArrayHeapAllocator<4>>(BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>> const &);
-template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>();
+template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::BSTArray();
 template BSTSmallArray<unsigned int, 1>::BSTSmallArray();
-template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::~BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>();
+template BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::~BSTArray();
 template unsigned int & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int);
 template unsigned int const & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::operator[](unsigned int) const;
 template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4>>::Add(unsigned int const &);

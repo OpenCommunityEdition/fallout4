@@ -4,5 +4,5 @@
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageActivateDoor *);
+template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageActivateDoor *);
 template MovementMessageActivateDoor * BSTSmartPointerIntrusiveRefCount<MovementMessageActivateDoor>::Acquire(MovementMessageActivateDoor *);

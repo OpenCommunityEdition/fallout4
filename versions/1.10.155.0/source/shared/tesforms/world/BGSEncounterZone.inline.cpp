@@ -10,6 +10,9 @@ class __declspec(dllexport) BGSLocation;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/bgslocation.h"
+#ifdef BETAVERSION
+#include "shared/fileio/tesfile.h"
+#endif
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><char>(char &) const;
 template bool TESForm::InitItemT<BGSLocation>(BGSLocation *&, unsigned int &);
@@ -25,3 +28,7 @@ template char const * ConcreteFormFactory<BGSEncounterZone, 106>::GetFormName() 
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template bool TESFile::GetChunkDataStructStream<ENCOUNTER_ZONE_DATA>(ENCOUNTER_ZONE_DATA &);
+#endif

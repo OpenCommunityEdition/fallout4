@@ -26,17 +26,19 @@ class __declspec(dllexport) NiTimeController;
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
+#include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/misc/bipedanim.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #endif
 
-template bool BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::operator!=<BipedAnim, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator!=<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<BSStaticStringT<260> const &>(unsigned int, unsigned int, BSStaticStringT<260> const &);
 template bool IAnimationStreamRead::Read<bool>(bool &);
 template bool IAnimationStreamWrite::Write<bool>(bool const &);
 template BSScrapArray<BSStaticStringT<260>>::BSScrapArray();
 template BSStaticStringT<260>::BSStaticStringT(BSStaticStringT<260> const &);
+template BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::BSStringT(BSStringT<char, 260, ::FixedLengthMemoryManagementPol> const &);
 template BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<BSStaticStringT<260>>::BSTArrayConstIterator(BSStaticStringT<260> const *);
 template BSTArrayIterator<BSStaticStringT<260>>::BSTArrayIterator(BSStaticStringT<260> *);
@@ -45,8 +47,11 @@ template BSTArrayIterator<BSStaticStringT<260>>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSStaticStringT<260>>::operator!=(BSTArrayConstIterator<BSStaticStringT<260>> const &) const;
 template hkEnum<hkbNodeType, unsigned char>::operator hkbNodeType() const;
 template unsigned int BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::Add(BSStaticStringT<260> const &);
-template BGSFootIkRaycastInterfaceDB & BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSFootIkRaycastInterfaceDB & BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSSynchronizedAnimationManager & BSTSingletonSDM<BGSSynchronizedAnimationManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BGSFootIkRaycastInterfaceDB & BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>::QInstance();
+template BGSSynchronizedAnimationManager & BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager, BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>>>::QInstance();
 template BGSFootIkRaycastInterfaceDB *& BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>::QInstancePtr();
+template BGSSynchronizedAnimationManager *& BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager, BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>>>::QInstancePtr();
 template BSTArrayIterator<BSStaticStringT<260>> BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSStaticStringT<260>> BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::end();

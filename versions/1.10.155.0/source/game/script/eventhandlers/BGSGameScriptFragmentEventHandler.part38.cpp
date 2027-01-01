@@ -4842,40 +4842,6 @@ void BSTThreadScrapFunction_dtor(std::function<void()>* callback)
 }
 }   // namespace f4m_14130f200
 
-// @f4 0x14130f460
-// std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class<bool,BSTSmartPointer<BSScrip   functional:515
-namespace f4m_14130f470 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace f4m_14130f470
-
 // @f4 0x14130f560
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_14130f570 {
@@ -4987,45 +4953,6 @@ void std_Func_impl_dtor_3(FunctorHandle* self) {
     self->vtable = DAT_142ca2068;
 }
 }   // namespace f4m_14130f610
-
-// @f4 0x14130f650
-// std::function<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)>::~function<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const   functional:637
-namespace f4m_14130f660 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *ref;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor();
-};
-
-void ObjectStub::std_function_dtor()
-{
-    RefStub *held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-
-    held = this->ref;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->ref = 0;
-    }
-}
-}   // namespace f4m_14130f660
 
 // @f4 0x14130f850
 // BSTEventSink<TESPackageEvent>::`scalar deleting destructor'
@@ -8231,24 +8158,6 @@ void* std_Func_impl_Get_16(UnkObject* self) {
 }
 }   // namespace f4m_141311500
 
-// @f4 0x141311500
-// std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local   functional:515
-namespace f4m_141311510 {
-class NiPointer {
-public:
-    bool std_Func_class_Local();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* pointer;
-};
-
-bool NiPointer::std_Func_class_Local()
-{
-    return pointer == this;
-}
-}   // namespace f4m_141311510
-
 // @f4 0x141311510
 // std::_Func_impl<std::_Callable_obj<<lambda_099db76688b3e7d9a1ba0689b7c86b3f>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_141311520 {
@@ -9203,40 +9112,6 @@ void* std_Func_impl_Target_type_16()
     return DAT_14380c8f0;
 }
 }   // namespace f4m_141311e80
-
-// @f4 0x141311e80
-// std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy   functional:515
-namespace f4m_141311e90 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace f4m_141311e90
 
 // @f4 0x141311eb0
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_099db76688b3e7d9a1ba0689b7c86b3f>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,   bstscrapstlallocator.h:105

@@ -4,6 +4,7 @@ namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) Setting;
 #ifdef BETAVERSION
 class __declspec(dllexport) TESForm;
+class __declspec(dllexport) BGSKeyword;
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #endif
 

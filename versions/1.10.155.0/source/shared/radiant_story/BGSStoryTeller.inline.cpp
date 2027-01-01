@@ -3,6 +3,7 @@
 class __declspec(dllexport) PeriodicUpdateTimer;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSRegisteredStoryEvent;
+class __declspec(dllexport) TESQuest;
 
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsscraparray.h"
@@ -34,20 +35,20 @@ template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<TESQuest *>::BSTArrayConstIterator(BSTArrayConstIterator<TESQuest *> const &);
 template BSTArrayIterator<TESQuest *>::BSTArrayIterator(BSTArrayIterator<TESQuest *> const &);
-template BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>();
+template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>();
+template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::~BSTSingletonSDMOpStaticBuffer();
 template BSTArrayIterator<TESQuest *> const & BSTArrayIterator<TESQuest *>::operator=(BSTArrayIterator<TESQuest *> const &);
 template bool ArrayEqualFunctor<BSTTuple<unsigned int, unsigned int>, BSTTuple<unsigned int, unsigned int>>::operator()(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &) const;
 template unsigned int BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(BGSStoryEvent const &);
-template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template TESTopicInfo *const & BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template unsigned int BSTArray<TESQuest *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<TESQuest *>);
 template bool BSTArray<TESQuest *, BSScrapArrayAllocator>::InitialReserve(unsigned int);

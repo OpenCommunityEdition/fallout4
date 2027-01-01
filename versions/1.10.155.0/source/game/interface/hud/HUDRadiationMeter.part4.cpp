@@ -304,68 +304,6 @@ HUDRadiationMeter_140aa8850::~HUDRadiationMeter_140aa8850() // src: PC_PDB_2019 
 }
 }   // namespace f4m_140aa8850
 
-// @f4 0x140aa8960
-// BSStringT<char,16,FixedLengthMemoryManagementPol>::operator==   bsstring.h:563
-namespace f4m_140aa8970 {
-// src: PC_PDB_2019 0x140aa8970
-// BSStringT<char,16,FixedLengthMemoryManagementPol>::operator==
-
-struct FixedLengthMemoryManagementPol;
-
-extern const char DAT_142c4bb83;
-
-extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
-
-template <class T, int N, class P>
-class BSStringT {
-public:
-    char inlineBuf[16];      // base FixedLengthMemoryManagementPol<char,16> storage, +0x00
-    char* pString;           // +0x10
-    unsigned short sLen;     // +0x18
-    unsigned short sMaxLen;  // +0x1A
-
-
-    bool operator==(BSStringT const& arString) const;
-};
-
-bool BSStringT<char, 16, FixedLengthMemoryManagementPol>::operator==(BSStringT const& arString) const {
-    const char* rhs = arString.pString ? arString.pString : &DAT_142c4bb83;
-    const char* lhs = pString ? pString : &DAT_142c4bb83;
-    int result;
-    if (rhs)
-        result = _stricmp(lhs, rhs);
-    else
-        result = pString != 0;
-    return result == 0;
-}
-}   // namespace f4m_140aa8970
-
-// @f4 0x140aa89c0
-// BSStringT<char,16,FixedLengthMemoryManagementPol>::operator!=   bsstring.h:569
-namespace f4m_140aa89d0 {
-struct NamedObject_140aa89d0
-{
-    char pad00[0x10];
-    const char* name;       // 0x10
-
-    int Compare(const char* other) const
-    {
-        const char* mine = name ? name : "";
-        if (other)
-            return _stricmp(mine, other);
-        return name != 0;
-    }
-
-    bool BSStringT_op_differs(const NamedObject_140aa89d0* other) const;
-};
-
-bool NamedObject_140aa89d0::BSStringT_op_differs(const NamedObject_140aa89d0* other) const
-{
-    const char* theirs = other->name ? other->name : "";
-    return Compare(theirs) != 0;
-}
-}   // namespace f4m_140aa89d0
-
 // @f4 0x140aa8c60
 // HUDRadiationMeter::`scalar deleting destructor'
 namespace f4m_140aa8c70 {

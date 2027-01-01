@@ -29,14 +29,14 @@ template void NiStreamSaveEnum<NiPSysMeshEmitter::MeshEmissionType>(NiStream &, 
 template BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray();
 template NiPointer<NiGeometry>::NiPointer(NiGeometry *);
 template NiPointer<NiGeometry>::NiPointer();
-template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>(unsigned int, unsigned int);
-template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>(unsigned int, unsigned int);
+template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::NiTArray(unsigned int, unsigned int);
 template NiTObjectArray<NiPointer<BSTriShape>>::NiTObjectArray(unsigned int, unsigned int);
 template NiTObjectArray<NiPointer<NiGeometry>>::NiTObjectArray(unsigned int, unsigned int);
 template BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray();
 template NiPointer<NiGeometry>::~NiPointer();
-template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::~NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>();
-template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::~NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>();
+template NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::~NiTArray();
+template NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::~NiTArray();
 template NiTObjectArray<NiPointer<BSTriShape>>::~NiTObjectArray();
 template NiTObjectArray<NiPointer<NiGeometry>>::~NiTObjectArray();
 template NiPointer<NiGeometry> & NiPointer<NiGeometry>::operator=(NiPointer<NiGeometry> const &);

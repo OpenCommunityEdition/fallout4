@@ -92,8 +92,6 @@
 "?ArrayQuickSortRecursive_f@f4m_14029ef10@@YAXPEAUSortList@1@PEAXII@Z": "??$ArrayQuickSortRecursive@USortedBoneData@BSDismember@@V<lambda_d340c0ac30dc938d4568bad2024053b0>@@VBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@USortedBoneData@BSDismember@@VBSScrapArrayAllocator@@@@AEBV<lambda_d340c0ac30dc938d4568bad2024053b0>@@II@Z",
 "?BGSBodyPartData_ForEachPart@BGSBodyPartData@f4m_14029ed20@@QEAAXPEAUDismembermentFunctor@2@@Z": "??$ForEachPart@V<lambda_fd9da5dd8443d2262bef46937ec3954a>@@@BGSBodyPartData@@QEAAXAEBV<lambda_fd9da5dd8443d2262bef46937ec3954a>@@@Z",
 "?BGSBodyPartData_ForEachPart@f4m_1402997c0@@YAX_KPEAX@Z": "??$ForEachPart@V<lambda_fd9da5dd8443d2262bef46937ec3954a>@@@BGSBodyPartData@@QEAAXAEBV<lambda_fd9da5dd8443d2262bef46937ec3954a>@@@Z",
-"?BGSBodyPart_IsMeatCapSeverPart@f4m_1402a1800@@YA_NPEBUFlags@1@@Z": "?IsMeatCapSeverPart@BGSBodyPart@@QEBA_NXZ",
-"?BGSBodyPart_IsSeverablePart@Object_1402a1810@f4m_1402a1810@@QEBA_NXZ": "?IsSeverablePart@BGSBodyPart@@QEBA_NXZ",
 "?BSDismember_CalculateBoneOriginOffset@Target@f4m_14029c980@@QEAAXXZ": "?CalculateBoneOriginOffset@BSDismember@@YAXPEAVActor@@PEAVBSGeometry@@@Z",
 "?BSDismember_CalculateBoneOriginOffset@f4m_1402993d0@@YAXPEAVTESObjectREFR@1@PEAVBSGeometry@1@@Z": "?CalculateBoneOriginOffset@BSDismember@@YAXPEAVActor@@PEAVBSGeometry@@@Z",
 "?BSDismember_CalculateBoneOriginOffset_2@f4m_14029dc80@@YA_K_K@Z": "?CalculateBoneOriginOffset@BSDismember@@YAXPEAVActor@@@Z",

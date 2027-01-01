@@ -6,12 +6,12 @@ class __declspec(dllexport) IStateMachineCallbackSingleton;
 #include "bscore/bstsingleton.h"
 #include "havok/source/behavior/behavior/statemachine/istatemachinecallbacksingleton.h"
 
-template BSTSingletonSDM<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>();
+template BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>();
+template BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::~BSTSingletonSDMOpStaticBuffer();
 template void BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::Destroy(BSStateMachineCallbackSingleton *);
-template void BSTSingletonSDM<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::KillSDM();

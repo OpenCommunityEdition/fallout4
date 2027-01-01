@@ -69,11 +69,6 @@
 "?Contains@OrientedBoundingBox@BSNavmeshMath@f4m_1424c4370@@QEBA_NAEBVNiPoint3@@@Z": "?Contains@OrientedBoundingBox@BSNavmeshMath@@QEBA_NAEBVNiPoint3@@@Z",
 "?DAT_142c48d60@f4m_1424c6560@@3MA": "__real@3f800000",
 "?DAT_142c4b198@f4m_1424c5970@@3MB": "__real@3c23d70a",
-"?DAT_142c66a6c@f4m_142b39100@@3MA": "__real@43b40000",
-"?DEG_1_f@f4m_142b390e0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b39100@@3MA": "DEG_1",
-"?DEG_360_f@f4m_142b39100@@3MA": "DEG_360",
-"?DEG_TO_RAD@f4m_142b390e0@@3MA": "DEG_TO_RAD",
 "?DistanceFromLine@BSNavmeshMath@f4m_1424c49e0@@SAMAEBVNiPoint3A@2@00@Z": "?DistanceFromLine@BSNavmeshMath@@SAMAEBVNiPoint3A@@00@Z",
 "?DistanceFromSegment@BSNavmeshMath@f4m_1424c4ae0@@SAMAEBVNiPoint3@2@00PEA_NPEAV32@@Z": "?DistanceFromSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00PEA_NPEAV2@@Z",
 "?Find2DIntersection@BSNavmeshMath@f4m_1424c6ea0@@SA_NAEBVNiPoint2@2@000@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000@Z",
@@ -101,8 +96,6 @@
 "?SqrDistanceFromLine@BSNavmeshMath@f4m_1424c4a60@@SAMAEBVNiPoint3A@2@00@Z": "?SqrDistanceFromLine@BSNavmeshMath@@SAMAEBVNiPoint3A@@00@Z",
 "?UnitizeGetLength@NiPoint3@f4m_1424ca620@@QEAAMXZ": "?UnitizeGetLength@NiPoint3@@QEAAMXZ",
 "?ZeroVectorSC@f4m_1424c66e0@@3VNiPoint3A@1@B": "ZeroVectorSC",
-"?ZeroVectorSC@f4m_1424c6fb0@@3T__m128@@B": "ZeroVectorSC",
-"?init_DEG_1@f4m_142b390e0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
-"?init_DEG_360@f4m_142b39100@@YAXXZ": "`dynamic initializer for 'DEG_360''"
+"?ZeroVectorSC@f4m_1424c6fb0@@3T__m128@@B": "ZeroVectorSC"
 }
 }

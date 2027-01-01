@@ -6426,88 +6426,6 @@ bool BSTScatterTableKernel_SetAt_2(HashTable* table, HashEntry* entries, uint32_
 }
 }   // namespace f4m_140499fc0
 
-// @f4 0x14049a120
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BGSLocation *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:438
-namespace f4m_14049a130 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_3(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
-}
-
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
-{
-    HashEntry* entry = start;
-    do {
-        if (entry->key == *key) {
-            return entry;
-        }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_3(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
-            --table->freeCount;
-            inserted = true;
-        } else {
-            HashEntry* found = Find(table, bucket, key);
-            if (found) {
-                found->value = *value;
-                inserted = true;
-            } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_3(table, entries);
-                if (freeEntry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
-                        bucket->next = freeEntry;
-                    } else {
-                        while (home->next != bucket) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_14049a130
-
 // @f4 0x14049a4b0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSSimpleList<TESObjectREFR *> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTSc   bstscattertable.h:1058
 namespace f4m_14049a4c0 {
@@ -6561,47 +6479,6 @@ void BSTScatterTableBase_SetAtImpl_2(Object* object, uint32_t* id, void* arg, vo
         BSTScatterTableBase_Rehash_3(object);
 }
 }   // namespace f4m_14049a550
-
-// @f4 0x14049a5d0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSLocation *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<un   bstscattertable.h:1058
-namespace f4m_14049a5e0 {
-struct ScriptEntry;
-struct ScriptValue;
-struct InsertOptions;
-
-struct ScriptTable
-{
-    uint32_t capacityMask;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScriptEntry* chainEnd;
-    void* allocator;
-    ScriptEntry* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_3(ScriptTable* table, ScriptEntry* entries, uint32_t hash,
-                   const uint32_t* key, const InsertOptions* options, ScriptValue* const* value);
-void BSTScatterTableBase_Rehash_4(ScriptTable* table);
-
-inline uint32_t HashKey(uint32_t key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_3(ScriptTable* table, const uint32_t* key,
-                   const InsertOptions* options, ScriptValue* const* value)
-{
-    const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_3(table, table->entries, hash, key, options, value))
-    {
-        BSTScatterTableBase_Rehash_4(table);
-    }
-}
-}   // namespace f4m_14049a5e0
 
 // @f4 0x14049a660
 // BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>::BSScrapArray<`anonymous namespace'::WorldSkyCellSaveData>   bsscraparray.inl:48

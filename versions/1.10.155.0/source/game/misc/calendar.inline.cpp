@@ -27,8 +27,8 @@ template BSTArrayIterator<BSTEventSink<DaysPassed::Event> *>::BSTArrayIterator(B
 template BSTArrayIterator<BSTEventSink<HourPassed::Event> *>::BSTArrayIterator(BSTEventSink<HourPassed::Event> **);
 template BSTEventSource<DaysPassed::Event>::BSTEventSource();
 template BSTEventSource<HourPassed::Event>::BSTEventSource();
-template BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>::BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>();
+template BSTSingletonSDM<Calendar, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<Calendar>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<BSTEventSink<DaysPassed::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<HourPassed::Event> *, BSTArrayHeapAllocator>::~BSTArray();
@@ -36,8 +36,8 @@ template BSTArrayConstIterator<BSTEventSink<DaysPassed::Event> *>::~BSTArrayCons
 template BSTArrayConstIterator<BSTEventSink<HourPassed::Event> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<DaysPassed::Event> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<HourPassed::Event> *>::~BSTArrayIterator();
-template BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>::~BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>();
+template BSTSingletonSDM<Calendar, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<Calendar>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<DaysPassed::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<DaysPassed::Event> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<HourPassed::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HourPassed::Event> *> const &) const;

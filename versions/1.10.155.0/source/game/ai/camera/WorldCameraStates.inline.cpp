@@ -19,7 +19,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
-template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2<float, BSTPointDefaultOps<float>>();
+template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2();
 template BSTPoint2Base<float>::BSTPoint2Base();
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator*(float) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator-(BSTPoint2<float, BSTPointDefaultOps<float>> const &) const;

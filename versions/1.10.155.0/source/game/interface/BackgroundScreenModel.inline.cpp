@@ -6,11 +6,11 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 #include "game/interface/backgroundscreenmodel.h"
 #include "game/interface/interface3drenderer.h"
 
-template BSTSingletonSDM<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>();
+template BSTSingletonSDM<BackgroundScreenModel, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::~BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>();
+template BSTSingletonSDM<BackgroundScreenModel, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>::~BSTSingletonSDMOpStaticBuffer();
 template BackgroundScreenModel *& BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInstancePtr();
 

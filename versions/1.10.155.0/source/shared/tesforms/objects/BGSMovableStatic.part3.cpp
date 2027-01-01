@@ -310,22 +310,6 @@ bool FUN_1402f1510_Object::TESObjectSTAT_IsHeadingMarker() const
 }
 }   // namespace f4m_1402f1510
 
-// @f4 0x1402f1520
-// TESObjectSTAT::IsHeadtrackMarker   tesobjectstat.h:117
-namespace f4m_1402f1530 {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
-uint8_t TESObjectSTAT_IsHeadtrackMarker(const BGSMovableStatic* object)
-{
-    return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
-}
-}   // namespace f4m_1402f1530
-
 // @f4 0x1429c17e0
 // `anonymous namespace'::`dynamic initializer for 'BGSMovableStaticRegister''   bgsmovablestatic.cpp:60
 namespace f4m_1429c17f0 {

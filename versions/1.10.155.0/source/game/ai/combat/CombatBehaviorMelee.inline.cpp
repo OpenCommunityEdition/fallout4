@@ -41,6 +41,7 @@ class __declspec(dllexport) BGSAttackData;
 #include "shared/ai/bgsattackdata.h"
 #include "shared/misc/bgsinteractionutils.h"
 
+template CombatPtr::operator CombatBehaviorAttack *() const;
 template unsigned int BSTArray<CombatStaticBlackboardMemberBase const *, BSTArrayHeapAllocator>::Add<CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *);
 template unsigned int BSTArray<BSTTuple<CombatAttackData *, float>, BSScrapArrayAllocator>::Add<CombatAttackData *, float>(CombatAttackData *, float);
 template void CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>::AddMember<AITimer>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer> *, unsigned int);
@@ -74,8 +75,8 @@ template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehavior
 template void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load<CombatMeleeAimController>(BGSLoadGameBuffer *, NiPointer<CombatMeleeAimController> &);
 template void CombatEventSource::Register<CombatMotionStateChangeEvent>(CombatDelegate<void (CombatMotionStateChangeEvent &)> const &);
 template void CombatEventSource::Unregister<CombatMotionStateChangeEvent>(CombatPtr const &);
-template AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>(unsigned int const &);
+template AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template BSScrapArray<BSTTuple<CombatAttackData *, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<CombatAttackData *, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::BSTArray();
@@ -87,7 +88,7 @@ template BSTTuple<CombatAttackData *, float>::BSTTuple(CombatAttackData *const &
 template CombatBehaviorContext<CombatBehaviorContextMelee>::CombatBehaviorContext();
 template CombatBehaviorEventSink<CombatBehaviorAttack, CombatMotionStateChangeEvent>::CombatBehaviorEventSink();
 template CombatBehaviorStaticBlackboard<CombatBehaviorContextMelee, CombatBehaviorContextBase>::CombatBehaviorStaticBlackboard();
-template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &, CombatBehaviorContextMelee::ATTACK_TYPE const &);
+template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::CombatBehaviorTreeCreateContextNode2(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &, CombatBehaviorContextMelee::ATTACK_TYPE const &);
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorAttack>::CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObject<CombatBehaviorRetargetAttack>::CombatBehaviorTreeNodeObject();
@@ -99,8 +100,8 @@ template CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::Comb
 template CombatDelegate<void (CombatMotionStateChangeEvent &)>::CombatDelegate(CombatBehaviorThread *, void const *, void (*)(CombatPtr const &, CombatMotionStateChangeEvent &));
 template NiPointer<CombatMeleeAimController>::NiPointer();
 template AutoRegisterCombatObject<CombatMeleeDebugData>::~AutoRegisterCombatObject();
-template AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
+template AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template BSTArray<BSTTuple<CombatAttackData *, float>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<CombatAttackData>::~BSTArrayConstIterator();
@@ -109,7 +110,7 @@ template BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>::~BSTDerivedC
 template CombatBehaviorContext<CombatBehaviorContextMelee>::~CombatBehaviorContext();
 template CombatBehaviorEventSink<CombatBehaviorAttack, CombatMotionStateChangeEvent>::~CombatBehaviorEventSink();
 template CombatBehaviorStaticBlackboard<CombatBehaviorContextMelee, CombatBehaviorContextBase>::~CombatBehaviorStaticBlackboard();
-template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::~CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>();
+template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::~CombatBehaviorTreeCreateContextNode2();
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::~CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorAttack>::~CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObject<CombatBehaviorRetargetAttack>::~CombatBehaviorTreeNodeObject();
@@ -199,7 +200,7 @@ template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, B
 template CombatMeleeDebugData::AttackData && std::move<CombatMeleeDebugData::AttackData &>(CombatMeleeDebugData::AttackData &);
 template BSScrapArray<NiPointer<CombatMeleeDebugData>>::BSScrapArray();
 template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::BSTArray();
-template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>(AITimeStamp const &, NiPointer<CombatMeleeDebugData> const &);
+template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatMeleeDebugData> const &);
 template NiPointer<CombatMeleeDebugData>::NiPointer(NiPointer<CombatMeleeDebugData> const &);
 template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::~BSTArray();
 template unsigned int BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::Add(CombatMeleeDebugData::AttackData &&);

@@ -14,14 +14,14 @@
 template BSTArray<BSLight *, BSTArrayHeapAllocator>::BSTArray();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::NiTListBase();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::NiTListBase();
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::NiTListBase();
 template BSTArray<BSLight *, BSTArrayHeapAllocator>::~BSTArray();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::~NiTListBase();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::~NiTListBase();
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::~NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::~NiTListBase();
 template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::~NiTPointerListBase();
 template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::~NiTPointerListBase();
-template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::~NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>();
+template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::~NiTPointerListBase();
 template void NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::AddNodeTail(NiTListItem<BSOcclusionShape *> *);
 template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::AddTail(BSOcclusionShape *const &);
 template void BSTArray<BSLight *, BSTArrayHeapAllocator>::Clear(bool);

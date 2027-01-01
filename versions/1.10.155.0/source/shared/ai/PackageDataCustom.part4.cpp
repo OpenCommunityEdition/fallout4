@@ -2937,15 +2937,6 @@ BGSPackageDataNameMap::BGSPackageDataNameMap() : count(0)
 }
 }   // namespace f4m_140722270
 
-// @f4 0x140722620
-// IProcedureTreeVisitor::EndVisitTreeNode   iproceduretreeitem.h:93
-namespace f4m_140722630 {
-// Does nothing (an empty override or callback).
-void IProcedureTreeVisitor_EndVisitTreeNode()
-{
-}
-}   // namespace f4m_140722630
-
 // @f4 0x140722640
 // CustomUtils::HasForceGreetVisitor::IsDone   packagedatacustom.cpp:328
 namespace f4m_140722650 {
@@ -2958,30 +2949,6 @@ unsigned int CustomUtils_HasForceGreetVisitor_IsDone(UnkObject* self) {
     return self->unk08;
 }
 }   // namespace f4m_140722650
-
-// @f4 0x140722650
-// IProcedureTreeVisitor::IsDone   iproceduretreeitem.h:95
-namespace f4m_140722660 {
-class IProcedureTreeVisitor;
-
-bool IProcedureTreeVisitor_IsDone(const IProcedureTreeVisitor*)
-{
-    return false;
-}
-}   // namespace f4m_140722660
-
-// @f4 0x140722670
-// BGSProcedureBase::QParameters   bgsprocedure.h:289
-namespace f4m_140722680 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BGSProcedureBase_QParameters(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_140722680
 
 // @f4 0x140722680
 // CustomUtils::HasForceGreetVisitor::QResult   packagedatacustom.cpp:326
@@ -3037,32 +3004,6 @@ uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t arg1, uint64_t
     return callResult1;
 }
 }   // namespace f4m_140722720
-
-// @f4 0x140722730
-// IProcedureTreeVisitor::VisitProcedure   iproceduretreeitem.h:94
-namespace f4m_140722740 {
-// src: RTTI .?AVIProcedureTreeVisitor@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class IProcedureTreeVisitor {
-public:
-    virtual void IProcedureTreeVisitor_VisitProcedure();  // vtable slot 2
-    virtual bool IProcedureTreeVisitor_IsDone();  // vtable slot 3
-};
-
-// Does nothing in this class.
-void IProcedureTreeVisitor::IProcedureTreeVisitor_VisitProcedure()
-{
-}
-}   // namespace f4m_140722740
-
-// @f4 0x140722740
-// IProcedureTreeVisitor::VisitTreeNode   iproceduretreeitem.h:92
-namespace f4m_140722750 {
-// Does nothing (an empty override or callback).
-void IProcedureTreeVisitor_VisitTreeNode()
-{
-}
-}   // namespace f4m_140722750
 
 // @f4 0x142a62d30
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -3170,91 +3111,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a62dd0
-
-// @f4 0x142a62dd0
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a62de0 {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_ProcedureTypeName();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_ProcedureTypeName()
-{
-    BSFixedString_ctor_2(&BGSProcedureTyped_ProcedureTypeName);
-    return atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_142a62de0
-
-// @f4 0x142a62df0
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a62e00 {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_2;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_ProcedureTypeName_2();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_ProcedureTypeName_2()
-{
-    BSFixedString_ctor_2(&BGSProcedureTyped_ProcedureTypeName_2);
-    return atexit_f(destroy_ProcedureTypeName_2);
-}
-}   // namespace f4m_142a62e00
-
-// @f4 0x142a62e10
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowToParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142a62e20 {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_3;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_ProcedureTypeName_3();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_ProcedureTypeName_3()
-{
-    BSFixedString_ctor_2(&BGSProcedureTyped_ProcedureTypeName_3);
-    return atexit_f(destroy_ProcedureTypeName_3);
-}
-}   // namespace f4m_142a62e20
-
-// @f4 0x142a62e30
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a62e40 {
-struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_3;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_TypeName();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_TypeName()
-{
-    BSFixedString_ctor_2(&BGSTypedItem_TypeName_3);
-    return atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_142a62e40
-
-// @f4 0x142a62e50
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a62e60 {
-struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_4;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_TypeName_2();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_TypeName_2()
-{
-    BSFixedString_ctor_2(&BGSTypedItem_TypeName_4);
-    return atexit_f(destroy_TypeName_2);
-}
-}   // namespace f4m_142a62e60
 
 // @f4 0x142a62e70
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -3609,61 +3465,6 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bbcbe0
-
-// @f4 0x142bbcbe0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142bbcbf0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142bbcbf0
-
-// @f4 0x142bbcbf0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowParamTypes>::ProcedureTypeName''
-namespace f4m_142bbcc00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
-}   // namespace f4m_142bbcc00
-
-// @f4 0x142bbcc00
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowToParamTypes>::ProcedureTypeName''
-namespace f4m_142bbcc10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_3;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_3); }
-}   // namespace f4m_142bbcc10
-
-// @f4 0x142bbcc10
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bbcc20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_3;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
-}   // namespace f4m_142bbcc20
-
-// @f4 0x142bbcc20
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bbcc30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_4;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
-}   // namespace f4m_142bbcc30
 
 // @f4 0x142bbcc30
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''

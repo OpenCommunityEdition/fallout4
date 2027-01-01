@@ -3,10 +3,10 @@
 #include "bscore/bstsingleton.h"
 #include "game/ai/animation/bslookatmodifierinterface.h"
 
-template BSTSingletonSDM<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>();
+template BSTSingletonSDM<BSLookAtModifierInterface, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>();
+template BSTSingletonSDM<BSLookAtModifierInterface, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>::~BSTSingletonSDMOpStaticBuffer();
 template BSLookAtModifierInterface *& BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::QInstancePtr();

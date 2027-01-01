@@ -21,14 +21,14 @@
 template bool TESFile::GetChunkDataStruct<BGSArtObject::Data>(BGSArtObject::Data &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry && std::move<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry &>(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry &);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::BSQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *, bool);
-template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>();
+template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::BSTArray();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1>::BSTSmallArray();
 template ConcreteFormFactory<BGSArtObject, 129>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSArtObject, 129, 84, 4>::ConcreteObjectFormFactory(char const *);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry::HandleEntry(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry &&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry::HandleEntry(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> &&, BSFixedString &&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::~BSQueuedResourceCollection();
-template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::~BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>();
+template BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::~BSTArray();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1>::~BSTSmallArray();
 template ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSArtObject, 129, 84, 4>::~ConcreteObjectFormFactory();
@@ -47,6 +47,7 @@ template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::DoOnRequeue(IO_TASK_PRIORITY, IO_TASK_PRIORITY);
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::DoRegisterPostFlush();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::ForceLoad();
+template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::GenerateKey();
 template ENUM_FORM_ID ConcreteFormFactory<BGSArtObject, 129>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSArtObject, 129>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSArtObject, 129, 84, 4>::GetObjectCategory() const;

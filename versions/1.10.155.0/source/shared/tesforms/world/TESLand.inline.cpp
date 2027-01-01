@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainChunk;
 class __declspec(dllexport) TESLandTexture;
 class __declspec(dllexport) TESGrass;
+class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) NiBound;
 
@@ -38,6 +39,7 @@ class __declspec(dllexport) NiBound;
 #include "shared/tesforms/objects/tesgrass.h"
 #include "shared/tesforms/world/tesland.h"
 #include "shared/tesforms/world/teslandtexture.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 template unsigned int AddUnique<BGSTextureSet *, BSScrapArrayAllocator>(BSTArray<BGSTextureSet *, BSScrapArrayAllocator> &, BGSTextureSet *const &);
 template unsigned int AddUnique<TESGrass *, BSScrapArrayAllocator>(BSTArray<TESGrass *, BSScrapArrayAllocator> &, TESGrass *const &);

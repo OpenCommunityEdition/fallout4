@@ -1968,69 +1968,6 @@ void BSTSetBase_CopyTo(Source* self, Source* other)
 }
 }   // namespace f4m_140ffe370
 
-// @f4 0x140ffe400
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition,void,CombatActorKilledEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>   combatdelegate.h:88
-namespace f4m_140ffe410 {
-void CombatPtr_ctor(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_2(void);
-
-struct Object {
-    uint8_t pad0[0x10];
-    void* vtable;
-};
-
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate(void* apArg1)
-{
-    CombatPtr_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_2;
-    return apArg1;
-}
-}   // namespace f4m_140ffe410
-
-// @f4 0x140ffe430
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition,void,CombatGroupMergedEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>   combatdelegate.h:88
-namespace f4m_140ffe440 {
-// The object being set up: the base part, then the handler that acts on it.
-// src: reasoned name
-struct HandlerObject {
-    unsigned char unknown00[0x10];  // 0x00
-    void (*handler)(void*, void*);  // 0x10
-};
-
-extern "C" HandlerObject* CombatPtr_ctor(HandlerObject* self, void* arg);
-extern "C" void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_3(void* self, void* arg);
-
-// Builds the object on the caller's storage, installing the handler.
-// src: reasoned name
-HandlerObject* MakeHandlerObject(HandlerObject* self, void* arg)
-{
-    CombatPtr_ctor(self, arg);
-    self->handler = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_3;
-    return self;
-}
-}   // namespace f4m_140ffe440
-
-// @f4 0x140ffe460
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition,void,CombatHoldPositionAreaInvalidatedEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>   combatdelegate.h:88
-namespace f4m_140ffe470 {
-void CombatPtr_ctor(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction(void);
-
-struct Object {
-    uint8_t pad0[0x10];
-    void* vtable;
-};
-
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_2(void* apArg1)
-{
-    CombatPtr_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction;
-    return apArg1;
-}
-}   // namespace f4m_140ffe470
-
 // @f4 0x140ffe490
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition,void,CombatActorKilledEvent const &>::EvaluateFunction<&CombatAreaHoldPosition::ProcessEvent>   combatdelegate.h:88
 namespace f4m_140ffe4a0 {
@@ -3436,65 +3373,6 @@ ConstructedObject* CombatBlackboardMember_ctor(ConstructedObject* object)
 }
 }   // namespace f4m_140fffdb0
 
-// @f4 0x140fffdd0
-// CombatDelegate<void __cdecl(CombatActorKilledEvent const &)>::CombatDelegate<void __cdecl(CombatActorKilledEvent const &)>   combatdelegate.h:87
-namespace f4m_140fffde0 {
-extern "C" {
-    void CombatPtr_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    void* unk_field_2;
-    uint64_t unk_field_3;
-};
-
-TargetObject* CombatDelegate_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
-    return self;
-}
-}   // namespace f4m_140fffde0
-
-// @f4 0x140fffe00
-// CombatDelegate<void __cdecl(CombatGroupMergedEvent const &)>::CombatDelegate<void __cdecl(CombatGroupMergedEvent const &)>   combatdelegate.h:87
-namespace f4m_140fffe10 {
-// CombatDelegate_ctor_2: chained constructor.  CombatPtr_ctor initializes the base portion
-// (first value + an invalid-status marker); this level also keeps the second value
-// at offset 0x10 and returns the constructed object.
-// src: reasoned name - chained constructor; original symbol not recovered.
-void* CombatPtr_ctor(void* self, void* firstValue, void* secondValue);
-
-void* CombatDelegate_ctor_2(void* self, void* firstValue, void* secondValue)
-{
-    CombatPtr_ctor(self, firstValue, secondValue);
-    *(void**)((char*)self + 0x10) = secondValue;
-    return self;
-}
-}   // namespace f4m_140fffe10
-
-// @f4 0x140fffe30
-// CombatDelegate<void __cdecl(CombatHoldPositionAreaInvalidatedEvent const &)>::CombatDelegate<void __cdecl(CombatHoldPositionAreaInvalidatedEvent const &)>   combatdelegate.h:87
-namespace f4m_140fffe40 {
-extern "C" {
-    void CombatPtr_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    void* unk_field_2;
-    uint64_t unk_field_3;
-};
-
-TargetObject* CombatDelegate_ctor_3(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
-    return self;
-}
-}   // namespace f4m_140fffe40
-
 // @f4 0x140fffea0
 // CombatAreaHoldPosition::Area::Area
 namespace f4m_140fffeb0 {
@@ -3991,28 +3869,6 @@ uint32_t Array::BSTArray_AddUninitialized()
     return AddUninitialized(functor, oldCapacity, 184);
 }
 }   // namespace f4m_141000b40
-
-// @f4 0x141000b90
-// CombatUtilities::CheckRange   combatutilities.h:214
-namespace f4m_141000ba0 {
-// A pair of floats (x, y).
-struct FloatPair
-{
-    FloatPair(float x, float y) : x(x), y(y) {}
-
-    float x;
-    float y;
-};
-
-float CombatUtilities_GetAttackerTargetExtents(void* source, void* context);
-float CombatUtilities_CalculateDistanceSquared(void* source, void* context);
-
-// Returns the two values the source gives for the context.
-FloatPair CombatUtilities_CheckRange(void* source, void* context)
-{
-    return FloatPair(CombatUtilities_CalculateDistanceSquared(source, context), CombatUtilities_GetAttackerTargetExtents(source, context));
-}
-}   // namespace f4m_141000ba0
 
 // @f4 0x141000bf0
 // BSTArray<BSTTuple<enum CombatAreaHoldPosition::HOLD_AREA,CombatAreaHoldPosition::Area>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188

@@ -4,6 +4,7 @@ namespace BGSMod { namespace Template { class __declspec(dllexport) Items; } }
 class __declspec(dllexport) TESFile;
 class __declspec(dllexport) TESFullName;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
+class __declspec(dllexport) BGSKeyword;
 #ifdef BETAVERSION
 namespace BGSMod { namespace Property { class __declspec(dllexport) InterpValue; } }
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }

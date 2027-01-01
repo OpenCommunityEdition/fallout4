@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkUtilFunctions.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hknpBSMaterial;
 class __declspec(dllexport) hknpCompressedMeshShapeCinfo;
+class __declspec(dllexport) hknpBSMaterial;
 class __declspec(dllexport) hknpDefaultCompressedMeshShapeCinfo;
 
 #include "bscore/bsscraparray.h"
@@ -28,9 +28,9 @@ template BSScrapArray<bhkPhysicsSystem *>::BSScrapArray(unsigned int);
 template BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<bhkPhysicsSystem *>::BSTArrayConstIterator(bhkPhysicsSystem *const *);
 template BSTArrayIterator<bhkPhysicsSystem *>::BSTArrayIterator(bhkPhysicsSystem **);
-template BSTBTree<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTHashMapBase<BSTHashMapTraits<hknpBodyId, hknpBodyId, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<hknpBodyId, hknpBodyId, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
+template BSTBTree<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree();
+template BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<hknpBodyId, hknpBodyId, BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
 template BSTScrapSet<hknpBodyId>::BSTScrapSet();
 template BSTArray<bhkPhysicsSystem *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<bhkPhysicsSystem *>::~BSTArrayConstIterator();

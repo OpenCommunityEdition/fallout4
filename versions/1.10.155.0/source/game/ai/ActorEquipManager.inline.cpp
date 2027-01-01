@@ -9,6 +9,7 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "game/ai/actorequipmanager.h"
 #include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/magic/scrollitem.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/tesforms/character/bgsequipslot.h"
@@ -17,6 +18,8 @@ class __declspec(dllexport) BGSEquipSlot;
 
 template bool BGSObjectInstance::operator==<SpellItem>(SpellItem *) const;
 template bool BGSObjectInstance::operator!=<TESBoundObject>(TESBoundObject *) const;
+template BGSObjectInstance::operator ScrollItem *() const;
+template BGSObjectInstance::operator SpellItem *() const;
 template bool BGSLoadGameBuffer::LoadFormID<BGSEquipSlot const>(BGSEquipSlot const *&);
 template BGSObjectInstanceT<TESBoundObject>::BGSObjectInstanceT(TESBoundObject *, TBO_InstanceData *);
 template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::BSTArrayConstIterator(BSTEventSink<ActorEquipManagerEvent::Event> *const *);

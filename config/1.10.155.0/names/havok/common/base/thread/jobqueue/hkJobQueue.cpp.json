@@ -121,7 +121,6 @@
 "?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "12": {
-"??0?$hkArray@HUhkContainerHeapAllocator@f4m_1418f08d0@@@f4m_1418f08d0@@IEAA@AEBV01@@Z": "??0?$hkArray@HUhkContainerHeapAllocator@@@@IEAA@AEBV0@@Z",
 "??0hkJobQueueHwSetup@f4m_1418eef20@@QEAA@XZ": "??0hkJobQueueHwSetup@@QEAA@XZ",
 "??1?$hkArray_1418f0ab0@UElem_1418f0ab0@f4m_1418f0ab0@@@f4m_1418f0ab0@@QEAA@XZ": "??1?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "??1?$hkArray_1418f1460@UElem_1418f1460@f4m_1418f1460@@@f4m_1418f1460@@QEAA@XZ": "?clearAndDeallocate@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QEAAXXZ",
@@ -151,7 +150,6 @@
 "?hkArray_expandOne@f4m_1418f1ab0@@YAPEAUElem12_1414b88f0@1@PEAUArray_1414b88f0@1@@Z": "?expandOne@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QEAAAEAUCustomJobTypeSetup@hkJobQueue@@XZ",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418f0bb0@@3_KA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418f1ab0@@3EA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@f4m_1418f08d0@@2UAllocator@12@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@f4m_1418f14c0@@2UAllocator@12@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkDefaultFinishJobFunc_f@f4m_1418f0740@@YAHXZ": "hkDefaultFinishJobFunc",
 "?hkDefaultPopJobFunc_f@f4m_1418f0730@@YAHXZ": "hkDefaultPopJobFunc",

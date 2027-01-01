@@ -1150,38 +1150,6 @@ void* BGSBodyPartData_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1405600c0
 
-// @f4 0x1405601b0
-// BGSBodyPart::IsHitReactionDefault   bgsbodypart.h:154
-namespace f4m_1405601c0 {
-struct Flags
-{
-	char pad00[0x114];
-	unsigned char ucLow : 2;
-	unsigned char ucField : 1;
-};
-
-bool BGSBodyPart_IsHitReactionDefault(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1405601c0
-
-// @f4 0x1405601c0
-// BGSBodyPart::IsHitReactionEnabled   bgsbodypart.h:153
-namespace f4m_1405601d0 {
-struct Flags
-{
-	char pad00[0x114];
-	unsigned char ucLow : 1;
-	unsigned char ucField : 1;
-};
-
-bool BGSBodyPart_IsHitReactionEnabled(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1405601d0
-
 // @f4 0x1429d2c70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429d2c80 {

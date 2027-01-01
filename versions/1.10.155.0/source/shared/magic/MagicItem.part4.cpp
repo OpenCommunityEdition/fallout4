@@ -3744,44 +3744,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList* list)
 }
 }   // namespace f4m_14007b1a0
 
-// @f4 0x14007b2a0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_14007b2a0 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-class ResourceEntry {
-public:
-    void* vtbl;
-    union {
-        uint64_t m_handle;
-        struct {
-            uint8_t m_b08;
-            uint8_t m_b09;
-            uint8_t m_b0a;
-            uint8_t m_b0b;
-            uint8_t m_b0c;
-            uint8_t m_b0d;
-            uint8_t m_b0e;
-            uint8_t m_type;
-        } m_bytes;
-    };
-
-    void BSQueuedResourceCollection_GenerateKey();
-};
-
-void ResourceEntry::BSQueuedResourceCollection_GenerateKey()
-{
-    long step = 1;
-    long c1 = _InterlockedExchangeAdd(&IOTask_iStaticCounter, step) + 1;
-    uint8_t type = m_bytes.m_type;
-    m_handle = ((long long)type << 56)
-             + ((long long)(unsigned long)(_InterlockedExchangeAdd(&IOTask_iStaticOffset, step) + 1) << 16)
-             + 0x2000000000000LL
-             + (long long)(unsigned short)c1;
-}
-}   // namespace f4m_14007b2a0
-
 // @f4 0x14007b400
 // FindEqualsFunctor::MatchCondition   magicitem.cpp:610
 namespace f4m_14007b400 {

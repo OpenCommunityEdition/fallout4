@@ -3,10 +3,10 @@
 #include "bscore/bstsingleton.h"
 #include "shared/ai/bgsaiopsmeter.h"
 
-template BSTSingletonSDM<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>();
+template BSTSingletonSDM<BGSAIOperationsMeter, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>();
+template BSTSingletonSDM<BGSAIOperationsMeter, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>::~BSTSingletonSDMOpStaticBuffer();
 template BGSAIOperationsMeter *& BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::QInstancePtr();

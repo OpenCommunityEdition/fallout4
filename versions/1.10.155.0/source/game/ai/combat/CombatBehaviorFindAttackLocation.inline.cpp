@@ -20,6 +20,8 @@ class __declspec(dllexport) CombatUtilities;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
+template CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>>::operator AITimeStamp() const;
+template CombatBehaviorFunc<float (*)()>::operator AITimeStamp() const;
 template unsigned int BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::Add<BGSWorldLocation, float>(BGSWorldLocation, float);
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::ConstructItems<BGSWorldLocation, float>(unsigned int, unsigned int, BGSWorldLocation, float);
 template void CombatBehaviorStack::Deallocate<CombatBehaviorSetBlackboardData>();

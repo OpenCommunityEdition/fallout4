@@ -46,8 +46,8 @@ template BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *>::BSTArra
 template BSTArrayIterator<HeldStateHandler *>::BSTArrayIterator(HeldStateHandler **);
 template BSTArrayIterator<PlayerInputHandler *>::BSTArrayIterator(PlayerInputHandler **);
 template BSTEventSource<SpellAttack::Event>::BSTEventSource();
-template BSTSingletonSDM<PlayerControls, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>();
+template BSTSingletonSDM<PlayerControls, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<PlayerControls>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<BSTEventSink<SpellAttack::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<HeldStateHandler *, BSTArrayHeapAllocator>::~BSTArray();
@@ -60,8 +60,8 @@ template BSTArrayIterator<BSTEventSink<SpellAttack::Event> *>::~BSTArrayIterator
 template BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *>::~BSTArrayIterator();
 template BSTArrayIterator<HeldStateHandler *>::~BSTArrayIterator();
 template BSTArrayIterator<PlayerInputHandler *>::~BSTArrayIterator();
-template BSTSingletonSDM<PlayerControls, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::~BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>();
+template BSTSingletonSDM<PlayerControls, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<PlayerControls>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<SpellAttack::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<SpellAttack::Event> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *> const &) const;
@@ -105,7 +105,7 @@ template BSTArrayIterator<HeldStateHandler *> BSTArray<HeldStateHandler *, BSTAr
 template BSTArrayIterator<PlayerInputHandler *> BSTArray<PlayerInputHandler *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-template BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>();
+template BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::BSTArray();
 template BSTSmallArray<PlayerControlsData, 1>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<76>::BSTSmallArrayHeapAllocator();
 template bool BSTSmallArrayHeapAllocator<76>::Allocate(unsigned int, unsigned int);

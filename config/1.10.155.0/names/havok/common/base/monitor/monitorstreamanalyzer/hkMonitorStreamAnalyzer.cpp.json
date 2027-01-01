@@ -122,9 +122,6 @@
 "?findChildNode@f4m_141aa87d0@@YAPEAUNode@hkMonitorStreamAnalyzer@1@PEAU231@NH@Z": "?findChildNode@@YAPEAUNode@hkMonitorStreamAnalyzer@@PEAU12@NH@Z",
 "?hkWriteRec@f4m_141aa3a10@@YAXAEAVhkOstream@@PEBUNode@hkMonitorStreamAnalyzer@1@HM@Z": "hkWriteRec"
 },
-"8": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "9": {
 "??0?$hkArray@UhkMonitorStreamAnalyzer_TimerCollector_141aa5e10@@UTempAllocator_141aa5e10@@@@QEAA@H@Z": "??0?$hkArray@UhkMonitorStreamAnalyzer_TimerCollector@?A0x862ed975@@UhkContainerTempAllocator@@@@QEAA@H@Z",
 "?hkContainerTempAllocator_s_alloc@@3UAllocator@hkContainerTempAllocator@@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A"

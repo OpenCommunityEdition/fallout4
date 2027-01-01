@@ -2333,60 +2333,6 @@ void EdgeCoverTable::BSTScatterTableBase_ForEachImpl_3<UpdateEdgeCover>(UpdateEd
 }
 }   // namespace f4m_142560510
 
-// @f4 0x1425605d0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle,unsigned short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>,BSTScatterTableHeapAllocator<BSTSca   bstscattertable.h:342
-namespace f4m_1425605e0 {
-unsigned char BSTScatterTableKernel_GetAt(__int64 a0, __int64 a1, int a2, __int64 a3)
-{
-    __int64 v1003;
-    __int64 v1004;
-    unsigned int v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1001;
-    __int64 v1010;
-    unsigned int v1011;
-    unsigned int v1012;
-    __int64 t2;
-    __int64 t3;
-    v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(a0));
-    if ((__int64)(a1) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 4));
-        v1006 = (unsigned int)((unsigned int)(a2));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
-        v1008 = (__int64)(v1007 & v1006);
-        t2 = (__int64)(v1008 << (int)2);
-        v1009 = (__int64)(v1008 + t2);
-        t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(a1) + t3);
-        if (v1001 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(a3))));
-                while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a3)) + 8));
-                        if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(a3)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
-                                v1003 = v1001;
-                                break;
-                            }
-                        }
-                    }
-                    v1001 = (__int64)(*(__int64*)((char*)(v1001) + 32));
-                    if (v1001 == (__int64)0) break;
-                    if (v1001 == (__int64)*(__int64*)((char*)(v1004) + 16)) break;
-                }
-            }
-        }
-    }
-    return (unsigned char)(v1003 != (__int64)0);
-}
-}   // namespace f4m_1425605e0
-
 // @f4 0x142560710
 // BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle,unsigned short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>,BSTScatterTableHeapAllocator<BSTSca   bstscattertable.h:438
 namespace f4m_142560720 {

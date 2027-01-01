@@ -8,4 +8,5 @@
 
 #ifdef BETAVERSION
 template hkArray<unsigned int, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<unsigned int, hkContainerHeapAllocator>>(int &);
+template hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray(int);
 #endif

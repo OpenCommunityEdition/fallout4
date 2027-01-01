@@ -30,9 +30,6 @@
 "?computeMappingTransform@hkaSkeletonMapperUtils@f4m_1419a8e30@@CAXW4MappingType@hkaSkeletonMapperData@2@PEBVhkQsTransformf@@F1FAEAV5@MM@Z": "?computeMappingTransform@hkaSkeletonMapperUtils@@CAXW4MappingType@hkaSkeletonMapperData@@PEBVhkQsTransformf@@F1FAEAV4@MM@Z",
 "?hkaSkeletonMapperUtils_computeChainLengthAndPosition@f4m_1419a8e30@@YAXPEBVhkaSkeleton@1@PEBVhkQsTransformf@@FFAEAMAEAVhkVector4f@@@Z": "?computeChainLengthAndPosition@hkaSkeletonMapperUtils@@CAXPEBVhkaSkeleton@@PEBVhkQsTransformf@@FFAEAMAEAVhkVector4f@@@Z"
 },
-"6": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "7": {
 "?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },

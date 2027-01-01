@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarCsgOperand.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -16,7 +17,9 @@
 #include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
+#include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -51,6 +54,8 @@ template void hkArrayUtil::destruct<hkRefPtr<hkcdPlanarSolid>>(hkRefPtr<hkcdPlan
 template hkcdPlanarCsgOperand::GeomSource const * hkAddByteOffsetConst<hkcdPlanarCsgOperand::GeomSource>(hkcdPlanarCsgOperand::GeomSource const *, __int64);
 template hkRefPtr<hkcdPlanarSolid> const * hkAddByteOffsetConst<hkRefPtr<hkcdPlanarSolid>>(hkRefPtr<hkcdPlanarSolid> const *, __int64);
 template void hkAlgorithm::quickSort<hkcdOperandImpl::SrcPoly, bool (*)(hkcdOperandImpl::SrcPoly const &, hkcdOperandImpl::SrcPoly const &)>(hkcdOperandImpl::SrcPoly *, int, bool (*)(hkcdOperandImpl::SrcPoly const &, hkcdOperandImpl::SrcPoly const &));
+template void hkAlgorithm::quickSortRecursive<hkcdOperandImpl::SrcPoly, bool (*)(hkcdOperandImpl::SrcPoly const &, hkcdOperandImpl::SrcPoly const &)>(hkcdOperandImpl::SrcPoly *, int, int, bool (*)(hkcdOperandImpl::SrcPoly const &, hkcdOperandImpl::SrcPoly const &));
+template void hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::setNot<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>(hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>> const &);
 template hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::hkArray();
@@ -191,6 +196,7 @@ template int hkArrayBase<hkRefPtr<hkcdConvexCellsCollection>>::getCapacity() con
 template int hkArrayBase<hkRefPtr<hkcdPlanarGeometryPolygonCollection>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hkcdPlanarSolid>>::getCapacity() const;
 template struct Emit<const hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator> & (hkcdPlanarCsgOperand::*)() const, &hkcdPlanarCsgOperand::getGeometrySources>;
+template unsigned int hkDefaultFreeListArrayOperations<hkcdPlanarSolid::ArraySlot>::getNext(hkcdPlanarSolid::ArraySlot const &);
 template int hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::getSize() const;
 template int hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::getSize() const;
 template int hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::getSize() const;
@@ -200,6 +206,8 @@ template int hkArrayBase<hkRefPtr<hkcdPlanarSolid::ArrayMgr>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkcdConvexCellsCollection>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkcdPlanarGeometryPolygonCollection>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkcdPlanarSolid>>::getSize() const;
+template int hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::getSize() const;
+template int hkBitFieldStorage<hkLocalArray<unsigned int>>::getSize() const;
 template void hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::pushBack(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const &);
 template void hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::pushBack(hkcdPlanarCsgOperand::GeomSource const &);
 template void hkRefPtr<hkcdPlanarSolid::ArrayMgr>::setAndDontIncrementRefCount(hkcdPlanarSolid::ArrayMgr *);

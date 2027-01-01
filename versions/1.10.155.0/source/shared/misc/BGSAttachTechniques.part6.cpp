@@ -1040,133 +1040,6 @@ void BSTScatterTableBase_140172b90::BSTScatterTableBase_KillTable(void (*aFuncto
 }   // namespace f4m_140172b90
 #pragma pop_macro("MemoryManager_140172b90")
 
-// @f4 0x140172d10
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>,BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiA   bstscattertable.h:438
-namespace f4m_140172d20 {
-struct RefTarget {
-    void* vt;
-    volatile long refCount;
-};
-struct ScatterKey {
-    RefTarget* ptr;
-    __forceinline ScatterKey(const ScatterKey& o) {
-        ptr = o.ptr;
-        RefTarget* p = o.ptr;
-        if (p) {
-            _InterlockedIncrement(&p->refCount);
-        }
-        ptr = p;
-    }
-};
-typedef void* ScatterVal;
-struct ScatterEntry {
-    ScatterKey key;
-    ScatterVal val;
-    ScatterEntry* next;
-    __forceinline ScatterEntry(const ScatterKey& k, const ScatterVal& v, ScatterEntry* n)
-        : key(k), val(v), next(n) {}
-};
-
-extern "C" {
-ScatterEntry* __fastcall BSTScatterTableKernel_GetNewEntry(void* table, ScatterEntry* entries);
-void __fastcall BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-struct ScatterTable {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    ScatterEntry* sentinel;
-
-    // src: PC_PDB_2019 0x140172d20
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
-};
-
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        if (!slot->next) {
-            new (slot) ScatterEntry(key, val, sentinel);
-            --freeCount;
-            inserted = true;
-        } else {
-            ScatterEntry* cur = slot;
-            bool found = false;
-            do {
-                if (cur->key.ptr == key.ptr) {
-                    cur->val = val;
-                    found = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-            if (found) {
-                inserted = true;
-            } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (spare) {
-                    uint32_t homeHash;
-                    BSCRC32_GenerateCRC(&homeHash, reinterpret_cast<uint64_t>(slot->key.ptr), 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
-                        slot->next = spare;
-                    } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
-                        }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_140172d20
-
-// @f4 0x140172eb0
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>,BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiAVO   bstscattertable.h:1058
-namespace f4m_140172ec0 {
-// BSTScatterTableBase_SetAtImpl: inserts a key/value pair into a lazily allocated pointer-keyed hash map.
-// The key's pointer value is hashed (BSCRC32_GenerateCRC, seed 0), then BSTScatterTableKernel_SetAt stores the
-// (ref-counted) key and the value cell into the bucket array at map+0x20; while the insert
-// reports the table missing, BSTScatterTableBase_Rehash (re)allocates and rehashes the table and the
-// insert is retried. The sixth insert argument is reserved and never read by the callee.
-
-// Hash map owner: bucket capacity/counts live below +0x20, the bucket array at +0x20.
-struct HashMapOwner
-{
-    char reserved[0x20];
-    void* entries; // bucket array, grown in place by BSTScatterTableBase_Rehash
-};
-
-void BSCRC32_GenerateCRC(unsigned int* out, void* value, unsigned int seed);
-bool BSTScatterTableKernel_SetAt(HashMapOwner* map, void* entries, unsigned int hash, void** key, void** valueCell, void* reserved);
-void BSTScatterTableBase_Rehash(HashMapOwner* map);
-
-bool BSTScatterTableBase_SetAtImpl(HashMapOwner* map, void** key, void** valueCell, void* reserved)
-{
-    unsigned int hashRaw;
-    BSCRC32_GenerateCRC(&hashRaw, *key, 0);
-    unsigned int hash = hashRaw;
-    bool ok = BSTScatterTableKernel_SetAt(map, map->entries, hash, key, valueCell, reserved);
-    while (!ok)
-    {
-        BSTScatterTableBase_Rehash(map);
-        ok = BSTScatterTableKernel_SetAt(map, map->entries, hash, key, valueCell, reserved);
-    }
-    return ok;
-}
-}   // namespace f4m_140172ec0
-
 // @f4 0x1401731f0
 // BSVisit::TraverseScenegraphAVObjects<<lambda_588fdbb5bb064797202acd47243c5d9e> >   bsnodevisitation.h:431
 namespace f4m_140173200 {
@@ -3195,17 +3068,6 @@ int BGSAttachTechniquesUtil_init_AttachPrefix()
 }
 }   // namespace f4m_1429ad490
 
-// @f4 0x1429ad4b0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_1429ad4c0 {
-extern uint8_t BSAttachTechniques_destroy_AttachTechniqueM;
-void* atexit_f(void*);
-
-void* BSAttachTechniques_init_AttachTechniqueM(void) {
-    return atexit_f(&BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_1429ad4c0
-
 // @f4 0x1429ad500
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429ad510 {
@@ -3377,17 +3239,6 @@ void BSFixedString_dtor(void *object);
 
 void BGSAttachTechniquesUtil_destroy_AttachPrefix() { BSFixedString_dtor(&AttachPrefix_f); }
 }   // namespace f4m_142b587c0
-
-// @f4 0x142b587c0
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142b587d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1436d7fd8;
-void BSTScatterTableBase_dtor_2(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM_2() { BSTScatterTableBase_dtor_2(&DAT_1436d7fd8); }
-}   // namespace f4m_142b587d0
 
 // @f4 0x142b587d0
 // BGSAttachTechniquesUtil::`dynamic atexit destructor for 'attachTag''

@@ -26,7 +26,7 @@ template unsigned int Find<BSTEventSink<BGSAppPausedEvent> *, ArrayEqualFunctor<
 template unsigned int Find<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator, BSTEventSink<BGSAppPausedEvent> *>(BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSAppPausedEvent> *const &);
 template unsigned int Find<BSInputEventUser *, ArrayEqualFunctor<BSInputEventUser *, BSInputEventUser *>, BSTArrayHeapAllocator, BSInputEventUser *>(BSTArray<BSInputEventUser *, BSTArrayHeapAllocator> const &, BSInputEventUser *const &, unsigned int, ArrayEqualFunctor<BSInputEventUser *, BSInputEventUser *> const &);
 template unsigned int Find<BSInputEventUser *, BSTArrayHeapAllocator, BSInputEventUser *>(BSTArray<BSInputEventUser *, BSTArrayHeapAllocator> const &, BSInputEventUser *const &);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<BGSAppPausedEvent> *, ArrayEqualFunctor<BSTEventSink<BGSAppPausedEvent> *, BSTEventSink<BGSAppPausedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BGSAppPausedEvent> *>(BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSAppPausedEvent> *const &, ArrayEqualFunctor<BSTEventSink<BGSAppPausedEvent> *, BSTEventSink<BGSAppPausedEvent> *> const &);
 template bool IsInArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator, BSTEventSink<BGSAppPausedEvent> *>(BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSAppPausedEvent> *const &);
@@ -44,10 +44,10 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEv
 template BSTArrayIterator<BSInputEventUser *>::BSTArrayIterator(BSInputEventUser **);
 template BSTEventSink<BlockPipboyOpeningEvent>::BSTEventSink();
 template BSTEventSource<BGSAppPausedEvent>::BSTEventSource();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDM<MenuControls, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>::BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<MenuControls, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<MenuControls>::BSTSingletonSDMOpStaticBuffer();
 template BSTValueEventSink<BlockPipboyOpeningEvent>::BSTValueEventSink();
@@ -65,10 +65,10 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEv
 template BSTArrayIterator<BSInputEventUser *>::~BSTArrayIterator();
 template BSTEventSink<BlockPipboyOpeningEvent>::~BSTEventSink();
 template BSTEventSource<BGSAppPausedEvent>::~BSTEventSource();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDM<MenuControls, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>::~BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<MenuControls, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingletonSDMOpStaticBuffer<MenuControls>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<MenuControls>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEventSink<BlockPipboyOpeningEvent>::~BSTValueEventSink();
@@ -91,7 +91,7 @@ template BSTValueEventSink<BlockPipboyOpeningEvent>::BSTEventValueData BSTValueE
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>::Destroy(BSTGlobalEvent::EventSource<BGSAppPausedEvent> *);
 template void BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSInputEventUser *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::KillSDM();
 template void BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSInputEventUser *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -103,8 +103,8 @@ template BSEventNotifyControl BSTGlobalEvent::EventSource<BGSAppPausedEvent>::Pr
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>::QBuffer();
 template bool BSTValueEventSink<BlockPipboyOpeningEvent>::BSTEventValueData::QHasValue() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::QInitialized();
-template BSTGlobalEvent::EventSource<BGSAppPausedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSGFxEventBuffer & BSTSingletonSDM<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<BGSAppPausedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSGFxEventBuffer & BSTSingletonSDM<BSGFxEventBuffer, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<BGSAppPausedEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::QInstance();
 template BSGFxEventBuffer & BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>>>::QInstance();
 template BSTGlobalEvent::EventSource<BGSAppPausedEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BGSAppPausedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BGSAppPausedEvent>>>>::QInstancePtr();

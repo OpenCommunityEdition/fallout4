@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESActorUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSEquipIndex;
+class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSBodyPart;
 
 #include "bscore/bstarray.h"

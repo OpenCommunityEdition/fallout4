@@ -823,36 +823,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount(BSQueuedResourceCol
 }
 }   // namespace f4m_1402e6b20
 
-// @f4 0x1402e6c10
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_1402e6c20 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSModelDB { struct DBTraits; }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x1402e6c20
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_1402e6c20
-
 // @f4 0x1429c0f30
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429c0f40 {

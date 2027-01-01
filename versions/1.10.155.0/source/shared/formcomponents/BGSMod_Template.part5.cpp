@@ -2348,22 +2348,6 @@ uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 }
 }   // namespace f4m_140052a60
 
-// @f4 0x140052a80
-// BGSKeyword::QRestrictedKeyword   bgskeyword.h:124
-namespace f4m_140052a80 {
-struct Record_140052a80
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char BGSKeyword_QRestrictedKeyword(const Record_140052a80* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 15);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_140052a80
-
 // @f4 0x140052a90
 // BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Reset   bsbasicstreamer.h:129
 namespace f4m_140052a90 {

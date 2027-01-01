@@ -14,11 +14,13 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshdef.h"
 #include "bspathfinding/bspathsmootherpov.h"
 #include "bspathfinding/bspathsmootherpov.local.h"
 #include "bspathfinding/bspathsmootherpovdata.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
 
+template unsigned int BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::Add<AngleSinCos, AngleSinCos, ANGLE_DIRECTION>(AngleSinCos, AngleSinCos, ANGLE_DIRECTION);
 template unsigned int AddUnique<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> &, BSFastNavmeshEdgeHandle const &);
 template void AllocateSufficient<BSPathSmootherPOVLink, BSScrapArrayAllocator>(BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator> &, unsigned int);
 template void AllocateSufficient<BSPathSmootherPOVNode, BSScrapArrayAllocator>(BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator> &, unsigned int);
@@ -31,6 +33,8 @@ template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, 
 template void BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::ConstructItems<BSPathSmootherPOV *const &>(unsigned int, unsigned int, BSPathSmootherPOV *const &);
 template void BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::ConstructItems<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &>(unsigned int, unsigned int, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
 template void BSTArray<BSNavmesh *, BSScrapArrayAllocator>::ConstructItems<BSNavmesh *const &>(unsigned int, unsigned int, BSNavmesh *const &);
+template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::ConstructItems<BSPathSmootherPOVLink const &>(unsigned int, unsigned int, BSPathSmootherPOVLink const &);
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::ConstructItems<AngleSinCos, AngleSinCos, ANGLE_DIRECTION>(unsigned int, unsigned int, AngleSinCos, AngleSinCos, ANGLE_DIRECTION);
 template unsigned int Find<BSNavmesh *, ArrayEqualFunctor<BSNavmesh *, BSNavmesh *>, BSScrapArrayAllocator, BSNavmesh *>(BSTArray<BSNavmesh *, BSScrapArrayAllocator> const &, BSNavmesh *const &, unsigned int, ArrayEqualFunctor<BSNavmesh *, BSNavmesh *> const &);
 template unsigned int Find<BSNavmesh *, BSScrapArrayAllocator, BSNavmesh *>(BSTArray<BSNavmesh *, BSScrapArrayAllocator> const &, BSNavmesh *const &);
 template unsigned int Find<BSFastNavmeshEdgeHandle, ArrayEqualFunctor<BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator, BSFastNavmeshEdgeHandle>(BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> const &, BSFastNavmeshEdgeHandle const &, unsigned int, ArrayEqualFunctor<BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeHandle> const &);
@@ -56,7 +60,7 @@ template BSScrapArray<BSPathSmootherPOVNode>::BSScrapArray(unsigned int);
 template BSScrapArray<PathEdgeVert>::BSScrapArray(unsigned int);
 template BSScrapArray<StaticAvoidNode>::BSScrapArray(unsigned int);
 template BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::BSTArray();
-template BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>();
+template BSTArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTSmallArrayHeapAllocator<96>>::BSTArray();
 template BSTArray<BSNavmesh *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::BSTArray();

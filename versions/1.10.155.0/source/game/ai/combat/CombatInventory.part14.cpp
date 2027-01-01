@@ -6352,76 +6352,6 @@ bool ScatterTable_1410491b0::SetAt(ScatterEntry_1410491b0* entries, uint32_t has
 }
 }   // namespace f4m_1410491b0
 
-// @f4 0x141049300
-// BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSObjectInstance>,BSTScatterTableHeapAllocator<BSTScatterTabl   bstscattertable.h:1058
-namespace f4m_141049310 {
-struct PairKey
-{
-    uint64_t first;
-    uint64_t second;
-};
-
-struct PairEntry
-{
-    PairKey key;
-    uint32_t value;
-    PairEntry* next;
-};
-
-struct PairTable
-{
-    uint32_t growthPolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFreeIndex;
-    PairEntry* sentinel;
-    void* allocator;
-    PairEntry* entries;
-
-    void BSTScatterTableBase_SetAtImpl(const PairKey& key, const uint32_t& value, bool* inserted);
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, const void* data, uint32_t bytes, uint32_t seed);
-bool BSTScatterTableKernel_SetAt(PairTable* table, PairEntry* entries, uint32_t hash,
-                   const PairKey& key, const uint32_t& value, bool* inserted);
-void BSTScatterTableBase_Rehash(PairTable* table);
-
-void PairTable::BSTScatterTableBase_SetAtImpl(const PairKey& key, const uint32_t& value, bool* inserted)
-{
-    uint32_t computedHash;
-    BSCRC32_GenerateCRC(&computedHash, &key, sizeof(key), 0);
-    const uint32_t hash = computedHash;
-    while (!BSTScatterTableKernel_SetAt(this, entries, hash, key, value, inserted))
-        BSTScatterTableBase_Rehash(this);
-}
-}   // namespace f4m_141049310
-
-// @f4 0x141049390
-// BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance,BGSObjectInstance,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSObjectInstance>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:1058
-namespace f4m_1410493a0 {
-struct Table_1410493a0
-{
-    uint8_t pad[0x20];
-    void* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* out, void* key, uint32_t seed, uint32_t flags);
-bool BSTScatterTableKernel_SetAt_2(Table_1410493a0* self, void* entries, uint32_t hash, void* key, void* a, void* b);
-void BSTScatterTableBase_Rehash_2(Table_1410493a0* self);
-
-void BSTScatterTableBase_SetAtImpl_2(Table_1410493a0* self, void* key, void* a, void* b)
-{
-    uint32_t tmp;
-    BSCRC32_GenerateCRC(&tmp, key, 0x10, 0);
-    uint32_t hash = tmp;
-    bool done = BSTScatterTableKernel_SetAt_2(self, self->entries, hash, key, a, b);
-    while (!done) {
-        BSTScatterTableBase_Rehash_2(self);
-        done = BSTScatterTableKernel_SetAt_2(self, self->entries, hash, key, a, b);
-    }
-}
-}   // namespace f4m_1410493a0
-
 // @f4 0x141049420
 // SortEquipmentItems<CalculateCurrentEquipmentScoreFunctor>   combatinventory.cpp:1155
 namespace f4m_141049430 {
@@ -6565,44 +6495,6 @@ void SortEquipmentItems<CalculateDesiredEquipmentScoreFunctor>(const BSTArray<Ni
     }
 }
 }   // namespace f4m_141049500
-
-// @f4 0x1410499b0
-// BSTHashMap<BGSObjectInstance,unsigned int,BSTDefaultScatterTable>::BSTHashMap<BGSObjectInstance,unsigned int,BSTDefaultScatterTable>   bsthashmap.h:457
-namespace f4m_1410499c0 {
-// Scatter table bookkeeping (BSTScatterTable layout, public modding-community facts).
-struct EntryTable
-{
-    uint32_t pad;
-    uint32_t capacity;   // 0x04
-    uint32_t freeCount;  // 0x08
-};
-
-// Object holding one scatter table after its vtable.
-struct TableOwner
-{
-    void* vtable;
-    EntryTable table;  // 0x08
-};
-
-// Visitor that adds every entry it is shown to target.
-struct CopyInto
-{
-    TableOwner* target;
-};
-
-void BSTScatterTableBase_ctor(EntryTable* table, uint32_t count);
-void BSTScatterTableBase_ForEachImpl_2(const EntryTable* table, CopyInto* visitor);
-
-// Copy assignment: makes room for other's entries, then inserts each of them.
-TableOwner* BSTHashMap_ctor(TableOwner* owner, const TableOwner* other)
-{
-    const EntryTable* source = &other->table;
-    BSTScatterTableBase_ctor(&owner->table, source->capacity - source->freeCount);
-    CopyInto visitor = { owner };
-    BSTScatterTableBase_ForEachImpl_2(source, &visitor);
-    return owner;
-}
-}   // namespace f4m_1410499c0
 
 // @f4 0x141049f40
 // CombatInventoryItemDataMap::CombatInventoryItemDataMap

@@ -10,9 +10,9 @@
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[24]>(char const (&)[24], BSScript::ErrorLogger::Severity) const;
 template void BSScript::IVirtualMachine::PostErrorToLogger<char const[97]>(char const (&)[97], BSScript::ErrorLogger::Severity) const;
 template GameScript::Internal::DistanceEventData::EventType && std::forward<GameScript::Internal::DistanceEventData::EventType>(GameScript::Internal::DistanceEventData::EventType &);
-template BSTSingletonSDM<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>::BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>();
+template BSTSingletonSDM<GameScript::DistanceEventHandler, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>::~BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>();
+template BSTSingletonSDM<GameScript::DistanceEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>::~BSTSingletonSDMOpStaticBuffer();

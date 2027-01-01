@@ -10,9 +10,9 @@ class __declspec(dllexport) NiMeshPSysData;
 #include "gamebryo/corelibs/niparticle/nimeshpsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 
-template NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>(unsigned int, unsigned int);
+template NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>> *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::~NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>();
+template NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::~NiTArray();
 template NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>> *>::~NiTPrimitiveArray();
 template NiTObjectArray<NiPointer<NiAVObject>> ** NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>::Allocate(unsigned int);
 template void NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>::Deallocate(NiTObjectArray<NiPointer<NiAVObject>> **);

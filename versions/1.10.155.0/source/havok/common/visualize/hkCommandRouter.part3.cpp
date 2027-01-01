@@ -277,75 +277,6 @@ hkObj* target_141a91d80(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141a91d80
 
-// @f4 0x141a91e10
-// hkPointerMultiMap<unsigned char,hkProcess *>::getNext   hkpointermultimap.h:234
-namespace f4m_141a91e20 {
-class Dummy;
-class hkProcess;
-
-template <class K, class V>
-class hkPointerMultiMap
-{
-public:
-    struct Pair
-    {
-        size_t key;                 // 0x00
-        V value;                    // 0x08
-    };
-
-    Dummy* getNext(Dummy* i, K key) const;
-
-    Pair* m_elem;                   // 0x00
-    int m_numElems;                 // 0x08
-    int m_hashMod;                  // 0x0c
-};
-
-// src: PC_PDB_2019 0x141a91e20
-template <>
-Dummy* hkPointerMultiMap<unsigned char, hkProcess*>::getNext(Dummy* i, unsigned char key) const
-{
-    int index = (int)(__int64)i + 1;
-    for (;;)
-    {
-        for (; index <= m_hashMod; ++index)
-        {
-            size_t k = m_elem[index].key;
-            if (k == (size_t)-1)
-                return (Dummy*)(__int64)(m_hashMod + 1);
-            if (k == key)
-                return (Dummy*)(__int64)index;
-        }
-        index = 0;
-    }
-}
-}   // namespace f4m_141a91e20
-
-// @f4 0x141a91ea0
-// hkPointerMultiMap<unsigned char,hkProcess *>::hasKey   hkpointermultimap.h:126
-namespace f4m_141a91eb0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0xc];
-    int mc; // +0xc
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-int hkMultiMap_findKey(void*, int, unsigned char);
-
-void* hkPointerMultiMap_hasKey(Object* apArg1, Object2* apArg2, unsigned char apArg3)
-{
-    apArg2->m0 = (hkMultiMap_findKey(apArg1, apArg3, apArg3) <= apArg1->mc);
-    return apArg2;
-}
-}   // namespace f4m_141a91eb0
-
 // @f4 0x141a91ee0
 // hkReplayStreamReader::isOk   hkcommandrouter.cpp:67
 namespace f4m_141a91ef0 {
@@ -414,15 +345,3 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
     return nbytes;
 }
 }   // namespace f4m_141a91f20
-
-// @f4 0x141a92020
-// hkPointerMultiMap<unsigned char,hkProcess *>::remove   hkpointermultimap.h:168
-namespace f4m_141a92030 {
-void hkMultiMap_remove(void*, void*, int);
-
-void* hkPointerMultiMap_remove(void* apArg1, void* apArg2, unsigned char apArg3)
-{
-    hkMultiMap_remove(apArg1, apArg2, apArg3);
-    return apArg2;
-}
-}   // namespace f4m_141a92030

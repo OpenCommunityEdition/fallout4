@@ -16,99 +16,167 @@
 #include <typeinfo>
 #include <intrin.h>
 
-// @f4 0x1402f6ab0
-// BGSTypedKeywordValue<4>::Load   bgskeyword.h:261
-namespace f4m_1402f6ac0 {
-class TESForm {
-public:
-    virtual void Unknown();
+// @f4 0x1402f58c0
+// BGSTypedKeywordValueArray<4>::~BGSTypedKeywordValueArray<4>   bgskeyword.h:377
+namespace f4m_1402f58d0 {
+struct MemoryManager;
+
+struct HeapArray
+{
+    void* storage;
+    uint32_t capacity;
 };
 
-class BGSKeyword : public TESForm {
-public:
-    virtual void Unknown();
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+inline void FreeStorage(void* storage)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    MemoryManager_Deallocate(&DAT_1438cc980, storage, false);
+}
+
+void BGSTypedKeywordValueArray_dtor(HeapArray* array)
+{
+    FreeStorage(array->storage);
+    array->storage = 0;
+    array->capacity = 0;
+}
+}   // namespace f4m_1402f58d0
+
+// @f4 0x1402f5920
+// BGSTypedKeywordValueArray<5>::~BGSTypedKeywordValueArray<5>   bgskeyword.h:377
+namespace f4m_1402f5930 {
+struct Object
+{
+    void* link;
+    uint32_t unknown008;
 };
 
-// The keyword slot table a form id is resolved through.
-struct KeywordSlotArray {
-    void** slots;
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+
+void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
+void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
+
+void BGSTypedKeywordValueArray_dtor_2(Object* object)
+{
+    void* link = object->link;
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    MemoryManager_Deallocate(DAT_1438cc980, link, NULL);
+    object->link = NULL;
+    object->unknown008 = 0;
+}
+}   // namespace f4m_1402f5930
+
+// @f4 0x1402f6120
+// BGSTypedKeywordValueArray<4>::Clear   bgskeyword.h:383
+namespace f4m_1402f6130 {
+struct Object
+{
+    void* link;
+    uint32_t unknown008;
+};
+
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+
+void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
+void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
+
+void BGSTypedKeywordValueArray_Clear(Object* object)
+{
+    void* link = object->link;
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    MemoryManager_Deallocate(DAT_1438cc980, link, NULL);
+    object->link = NULL;
+    object->unknown008 = 0;
+}
+}   // namespace f4m_1402f6130
+
+// @f4 0x1402f6180
+// BGSTypedKeywordValueArray<5>::Clear   bgskeyword.h:383
+namespace f4m_1402f6190 {
+struct Object
+{
+    void* link;
+    uint32_t unknown008;
+};
+
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+
+void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
+void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
+
+void BGSTypedKeywordValueArray_Clear_2(Object* object)
+{
+    void* link = object->link;
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+    MemoryManager_Deallocate(DAT_1438cc980, link, NULL);
+    object->link = NULL;
+    object->unknown008 = 0;
+}
+}   // namespace f4m_1402f6190
+
+// @f4 0x1402f63a0
+// BGSTypedKeywordValueArray<4>::FindKeyword   bgskeyword.h:397
+namespace f4m_1402f63b0 {
+extern "C" void* BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint32_t b);
+
+struct Cls_1402f63b0 {
+    uint16_t* data;
+    uint32_t unk08;
+};
+
+extern "C" uint32_t BGSTypedKeywordValueArray_FindKeyword_2(Cls_1402f63b0* self, void* target)
+{
+    uint32_t idx = 0xFFFFFFFFU;
+    uint32_t i = 0;
+    if (self->unk08 > 0) {
+        do {
+            uint16_t v = self->data[i];
+            void* r = BGSKeyword_GetTypedKeywordByIndex(4, v);
+            if (r == target) {
+                idx = i;
+                i = self->unk08;
+            }
+            ++i;
+        } while (i < self->unk08);
+    }
+    return idx;
+}
+}   // namespace f4m_1402f63b0
+
+// @f4 0x1402f6800
+// BGSTypedKeywordValueArray<4>::HasKeyword   bgskeyword.h:414
+namespace f4m_1402f6810 {
+struct TESForm;
+TESForm* BGSKeyword_GetTypedKeywordByIndex(uint32_t type, uint16_t id);
+
+struct FormIDList {
+    bool BGSTypedKeywordValueArray_HasKeyword_2(TESForm* form);
+
+    uint16_t* ids;
     uint32_t count;
 };
 
-void* TESForm_GetFile(KeywordSlotArray* array, int32_t index);
-void TESForm_AddCompileIndex(uint32_t* id, void* entry);
-void* TESForm_GetFormByNumericID(uint32_t formID);
-uint16_t BGSKeyword_GetIndexForTypedKeyword(void* keyword, uint32_t mode);
-
-// Resolves a form id to its keyword and stores the keyword's index in the slot array.  src: reasoned name
-void LoadKeywordSlot(uint16_t* out, uint32_t formID, KeywordSlotArray* array)
-{
-    TESForm* form = (TESForm*)(uintptr_t)formID;      // the id is carried in the reference until it resolves
-    uint32_t id = (uint32_t)(uintptr_t)form;
-    if (id && array) {
-        TESForm_AddCompileIndex(&id, TESForm_GetFile(array, -1));
-        form = dynamic_cast<BGSKeyword*>((TESForm*)TESForm_GetFormByNumericID(id));
-    }
-    if (form)
-        *out = BGSKeyword_GetIndexForTypedKeyword(form, 4);
-}
-}   // namespace f4m_1402f6ac0
-
-// @f4 0x1402f6b30
-// BGSTypedKeywordValue<5>::Load   bgskeyword.h:261
-namespace f4m_1402f6b40 {
-extern unsigned char DAT_1436cb140[];
-extern unsigned char DAT_1436cdf48[];
-__int64 TESForm_GetFormByNumericID(int);
-__int64 TESForm_GetFile(__int64, int);
-void TESForm_AddCompileIndex(__int64, __int64);
-__int64 BGSKeyword_GetIndexForTypedKeyword(__int64, int);
-__int64 RTDynamicCast(__int64, int, __int64, __int64, int);
-
-__int64 BGSTypedKeywordValue_Load_4(__int64 a0, int a1, __int64 a2)
-{
-    __int64 v1002;
-    __int64 v1003;
-    int v_lh1;
-    unsigned int v1004;
-    __int64 v1005;
-    __int64 v1010;
-    __int64 v1019;
-    __int64 v1020;
-    unsigned int v1034;
-    __int64 v1039;
-    __int64 v1048;
-    __int64 v1049;
-    unsigned int v1050;
-    __int64 v1051;
-    unsigned int v1064;
-    __int64 v1065;
-    v1002 = (unsigned int)((unsigned int)(a1));
-    v1003 = (__int64)((__int64)(a0));
-    v_lh1 = (int)((unsigned int)(v1002));
-    if ((unsigned int)(a1) != (unsigned int)0) {
-        if ((__int64)(a2) != (__int64)0) {
-            v1004 = (unsigned int)((int)(-1));
-            v1005 = (__int64)((__int64)(a2));
-            v1010 = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
-            v1019 = (__int64)((__int64)&v_lh1);
-            v1020 = (__int64)(v1010);
-            TESForm_AddCompileIndex((__int64)(v1019), (__int64)(v1020));
-            v1034 = (unsigned int)(v_lh1);
-            v1039 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
-            v1048 = (__int64)((__int64)DAT_1436cdf48);
-            v1049 = (__int64)((__int64)DAT_1436cb140);
-            v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)(v1039);
-            v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
+// Whether the form is one of the listed type-4 forms.
+bool FormIDList::BGSTypedKeywordValueArray_HasKeyword_2(TESForm* form) {
+    uint32_t index = 0xffffffff;
+    for (uint32_t i = 0; i < count; ++i) {
+        if (BGSKeyword_GetTypedKeywordByIndex(4, ids[i]) == form) {
+            index = i;
+            i = count;
         }
     }
-    if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)((int)5);
-        v1065 = (__int64)(v1002);
-        v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
-        *(unsigned short*)((char*)(v1003)) = (unsigned short)((unsigned short)(v1002));
-    }
-    return (__int64)(v1002);
+    return index != 0xffffffff;
 }
-}   // namespace f4m_1402f6b40
+}   // namespace f4m_1402f6810

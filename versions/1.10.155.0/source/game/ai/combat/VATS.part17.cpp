@@ -7043,25 +7043,6 @@ void* VATSCameraContext_GetNextCamera(List_140fec340* list, void* key)
 }
 }   // namespace f4m_140fec340
 
-// @f4 0x140fec360
-// BGSCameraShot::GetNoTracer   bgscamerashot.h:182
-namespace f4m_140fec370 {
-struct Self140fec370 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
-    void* f50; void* f58; void* f60;
-    int f68;
-    unsigned int low : 4;
-    unsigned int value : 1;
-};
-
-// src: reasoned - flag bit 4 of the dword at 0x6c
-bool BGSCameraShot_GetNoTracer(Self140fec370* self)
-{
-    return self->value ? true : false;
-}
-}   // namespace f4m_140fec370
-
 // @f4 0x140fec890
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Insert   bstarray.inl:745
 namespace f4m_140fec8a0 {

@@ -3288,20 +3288,6 @@ int BShkbAnimationGraph_QFootIKEnabled(Object* apArg1)
 }
 }   // namespace f4m_14080a720
 
-// @f4 0x14080a720
-// TESRace::QFootIKUseWorldRaycasts   tesrace.h:507
-namespace f4m_14080a730 {
-struct UnkObject_14080a730 {
-    uint8_t unk000[0x1a0];
-    uint32_t flags;      
-};
-
-bool TESRace_QFootIKUseWorldRaycasts(UnkObject_14080a730* obj)
-{
-    return (obj->flags >> 17) & 1;
-}
-}   // namespace f4m_14080a730
-
 // @f4 0x14080a730
 // CachedRaycastData::QFree   bgsfootikraycastinterfacedb.cpp:80
 namespace f4m_14080a740 {
@@ -4119,42 +4105,6 @@ void bhkConvert_init_fBS2HkScaleSC()
     fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142a6c480
-
-// @f4 0x142a6c490
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a6c4a0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6c4a0
-
-// @f4 0x142a6c4b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a6c4c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c4c0
-
-// @f4 0x142a6c4d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a6c4e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6c4e0
 
 // @f4 0x142a6c4f0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

@@ -9,41 +9,6 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 
-// @f4 0x141cd5900
-// <lambda_615dbdd53a56f09678465ff604e9a184>::<lambda_615dbdd53a56f09678465ff604e9a184>   bsmodeldb.h:365
-namespace f4m_141cd5910 {
-struct PointerPair141cd5910 {
-    PointerPair141cd5910(void* a_first, void* a_second);
-    void* first;
-    void* second;
-};
-
-// src: reasoned name (two-pointer pair constructor)
-PointerPair141cd5910::PointerPair141cd5910(void* a_first, void* a_second) : first(a_first), second(a_second)
-{
-}
-}   // namespace f4m_141cd5910
-
-// @f4 0x141cd5920
-// <lambda_615dbdd53a56f09678465ff604e9a184>::operator()   bsmodeldb.h:365
-namespace f4m_141cd5930 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-extern "C" bool lambda_615dbdd5_op_call(void** self, void** node)
-{
-    void* a = *self;
-    void* fn = reinterpret_cast<void*>(&BSTSmartPointerPrivate_IfHelperDummy);
-    void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*node == nullptr) ? nullptr : fn;
-    if (r9 == r8) {
-        void** slot = reinterpret_cast<void**>(self[1]);
-        *slot = node;
-    }
-    void** slot2 = reinterpret_cast<void**>(self[1]);
-    return *slot2 == nullptr;
-}
-}   // namespace f4m_141cd5930
-
 // @f4 0x141cd5ab0
 // BSParticleSystemManager::~BSParticleSystemManager   bsparticlesystemmanager.cpp:44
 namespace f4m_141cd5ac0 {
@@ -1791,182 +1756,6 @@ void* CullChildMarkersOn3D_f(void* object, bool flag)
 }
 }   // namespace f4m_141cd6ab0
 
-// @f4 0x141cd6ad0
-// <lambda_0434e04d234a1efabd4a68030a0e92ca>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141cd6ae0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_0434e04d_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141cd6ae0
-
-// @f4 0x141cd6b60
-// <lambda_30d21a7c2ff2c8aee975f3d69ce424d8>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141cd6b70 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry141cd6b70 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager141cd6b70 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager141cd6b70* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry141cd6b70* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_30d21a7c_op_call(void* context, Entry141cd6b70** item)
-{
-    EntryManager141cd6b70* manager = DAT_1458cd0a0;
-    Entry141cd6b70* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_141cd6b70
-
-// @f4 0x141cd6bb0
-// <lambda_30d21a7c2ff2c8aee975f3d69ce424d8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141cd6bc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_30d21a7c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141cd6bc0
-
-// @f4 0x141cd6c10
-// ClearArray<BSParticleSystemManager::QueuedMPS,BSTArrayHeapAllocator>   bstarrayalg.h:137
-namespace f4m_141cd6c20 {
-struct Element;
-
-struct ElementList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Element** begin() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data); }
-    Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void BSParticleSystemManager_QueuedMPS_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
-
-// Destroys and frees every element, then optionally releases the array's storage.
-void ClearArray_f(ElementList* list, bool freeStorage)
-{
-    for (Element* element : *list) {
-        if (element) {
-            BSParticleSystemManager_QueuedMPS_dtor(element);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, element, false);
-        }
-    }
-    if (list->allocator.data) {
-        if (freeStorage)
-            list->allocator.Deallocate();
-        list->base.size = 0;
-    }
-}
-}   // namespace f4m_141cd6c20
-
-// @f4 0x141cd6d10
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BSParticleSystemManager::QueuedMPS> >   bstarray.h:676
-namespace f4m_141cd6d20 {
-// BSTArray_ForEach: destroys every item an array points to with BSParticleSystemManager_QueuedMPS_dtor and returns its memory to the heap;
-// empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
-// bound by name.
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-class Item;
-
-void BSParticleSystemManager_QueuedMPS_dtor(Item* item);
-
-struct ItemArray
-{
-    bool empty() const { return base.size == 0; }
-    Item** begin() { return empty() ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return empty() ? 0 : static_cast<Item**>(allocator.data) + base.size; }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_ForEach(ItemArray* items)
-{
-    for (Item* item : *items)
-    {
-        if (item)
-        {
-            BSParticleSystemManager_QueuedMPS_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_141cd6d20
-
 // @f4 0x141cd6da0
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::CullChildMarkersFunctor>   bsnodevisitation.h:394
 namespace f4m_141cd6db0 {
@@ -2012,29 +1801,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
     return result;
 }
 }   // namespace f4m_141cd6db0
-
-// @f4 0x141cd6e80
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_141cd6e90 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_141cd6e90
 
 // @f4 0x141cd6f00
 // BSParticleSystemManager::QueuedMPS::QueuedMPS   bsparticlesystemmanager.h:108
@@ -2141,56 +1907,6 @@ BSParticleSystemManager::QueuedMPS::QueuedMPS(ModelHandle& aHandle, BSValueNode*
 {
 }
 }   // namespace f4m_141cd6f10
-
-// @f4 0x141cd6fb0
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::~BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141cd6fc0 {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSParticleSystemManager_QueuedMPSPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141cd6fc0
-
-// @f4 0x141cd7140
-// BSContainer::ArrayElementDeleter<BSParticleSystemManager::QueuedMPS>::operator()   bstarrayalg.h:114
-namespace f4m_141cd7150 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSParticleSystemManager_QueuedMPS_dtor(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        BSParticleSystemManager_QueuedMPS_dtor(apArg2, apArg2);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    }
-    return 1;
-}
-}   // namespace f4m_141cd7150
 
 // @f4 0x141cd7190
 // `anonymous namespace'::CullChildMarkersFunctor::operator()   bsparticlesystemmanager.cpp:146
@@ -2337,95 +2053,6 @@ Object* BSParticleSystemManager_scalar_deleting_destructor(Object* apArg1, int a
     return apArg1;
 }
 }   // namespace f4m_141cd7260
-
-// @f4 0x141cd7300
-// BSParticleSystemManager::QueuedMPS::`scalar deleting destructor'
-namespace f4m_141cd7310 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSParticleSystemManager_QueuedMPS_dtor(void*, int);
-
-void* BSParticleSystemManager_QueuedMPS_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSParticleSystemManager_QueuedMPS_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cd7310
-
-// @f4 0x141cd7370
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141cd7380 {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add(BSTEventSinkAnimationDataCleanupEvent* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(item);
-    }
-    return index;
-}
-}   // namespace f4m_141cd7380
-
-// @f4 0x141cd73e0
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141cd73f0 {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSParticleSystemManager_QueuedMPSPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSParticleSystemManager_QueuedMPS*));
-}
-}   // namespace f4m_141cd73f0
-
-// @f4 0x141cd7420
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141cd7430 {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSParticleSystemManager_QueuedMPSPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141cd7430
 
 // @f4 0x141cd7460
 // NiParticles::GetActiveVertexCount   niparticles.h:39
@@ -2582,41 +2209,6 @@ const NiRTTI* BSParticleSystemManager::GetRTTI() const
 }
 }   // namespace f4m_141cd7520
 
-// @f4 0x141cd7530
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141cd7540 {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSParticleSystemManager_QueuedMPSPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSParticleSystemManager_QueuedMPS*));
-}
-}   // namespace f4m_141cd7540
-
-// @f4 0x141cd7590
-// BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_141cd75a0 {
-void BSTArray_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
-}   // namespace f4m_141cd75a0
-
 // @f4 0x141cd75f0
 // BSParticleSystemManager::RemoveMasterParticleSystem   bsparticlesystemmanager.h:81
 namespace f4m_141cd7600 {
@@ -2652,19 +2244,6 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_2(uint64_t arg1, uin
     }
 }
 }   // namespace f4m_141cd7600
-
-// @f4 0x142af4d10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142af4d20 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af4d20
 
 // @f4 0x142af4d20
 // `dynamic initializer for 'BSParticleSystemManager::ms_RTTI''   bsparticlesystemmanager.cpp:17
@@ -2716,16 +2295,6 @@ void BSReadWriteLock_ctor(void *object);
 
 void init_ParticleSystemManagerLock() { BSReadWriteLock_ctor(&DAT_14609a038); }
 }   // namespace f4m_142af4d70
-
-// @f4 0x142bfe6e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bfe6f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfe6f0
 
 // @f4 0x142bfe6f0
 // `dynamic atexit destructor for 'BSParticleSystemManager::spInstance''

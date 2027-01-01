@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureActivate.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSDeferredPathHelper;
+class __declspec(dllexport) BGSProcedureActivate;
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) CustomActorPackageData;
@@ -11,9 +13,26 @@ class __declspec(dllexport) ActorState;
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementquerypathingstate.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/custompackages/custompackage.h"
+#include "shared/ai/bgsdeferredpathhelper.h"
+#include "shared/ai/bgsprocedureactivate.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iprocedure.h"
+#include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
 
+template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
+template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::BSTDerivedCreator();
+template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
+template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::~BSTDerivedCreator();
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template IProcedure * BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Create() const;
+template void BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Destroy(IProcedure const *) const;
+template BSFixedString const & BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>::QType() const;

@@ -2641,28 +2641,3 @@ void BSNavmeshMath::Intersect2(float const* const aV0, float const* const aV1, f
     aIntersection1[2] = diff[2] + aV0[2];
 }
 }   // namespace f4m_1424caa90
-
-// @f4 0x142b390d0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b390e0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b390e0
-
-// @f4 0x142b390f0
-// `dynamic initializer for 'DEG_360''   bscoremath.h:58
-namespace f4m_142b39100 {
-extern float DEG_1_f;
-extern float DAT_142c66a6c;
-extern float DEG_360_f;
-
-void init_DEG_360()
-{
-	DEG_360_f = DAT_142c66a6c * DEG_1_f;
-}
-}   // namespace f4m_142b39100

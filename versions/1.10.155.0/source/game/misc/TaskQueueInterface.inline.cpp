@@ -18,21 +18,22 @@ class __declspec(dllexport) NiSwitchNode;
 #include "shared/animation/ragdollsystemutils.h"
 #include "shared/misc/vatseffectcontrol.h"
 
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>();
-template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>(NiPointer<NiNode> const &, NiPointer<NiNode> const &);
-template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>::~BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>();
-template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>();
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::BSTScatterTableEntry(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy> *, NiPointer<NiNode> const &, NiPointer<NiNode> const &);
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator();
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::BSTSetKeyValuePolicy(NiPointer<NiNode> const &, NiPointer<NiNode> const &);
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator();
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy();
 template NiPointer<BSTextureSet> & NiPointer<BSTextureSet>::operator=(BSTextureSet *);
 template BSTextureSet * NiPointer<BSTextureSet>::Acquire(BSTextureSet *);
-template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
-template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy> *) const;
-template VatsEffectTarget * BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy> *) const;
+template VatsEffectTarget * BSTSmartPointer<VatsEffectTarget, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::QEmpty() const;
-template NiPointer<NiNode> const & BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>::QKey() const;
+template NiPointer<NiNode> const & BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::QKey() const;
 template NiPointer<NiNode> const & BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::QKey() const;
-template NiPointer<NiNode> const & BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>::QValue() const;
+template NiPointer<NiNode> const & BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::QValue() const;
 template NiPointer<NiNode> const & BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::QValue() const;
 template void NiPointer<BSTextureSet>::Release(BSTextureSet *);
-template void BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>::SetValue(NiPointer<NiNode> const &);
+template void BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::SetValue(NiPointer<NiNode> const &);
 template void BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::SetValue(NiPointer<NiNode> const &);

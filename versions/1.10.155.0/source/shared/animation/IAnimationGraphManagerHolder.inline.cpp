@@ -9,15 +9,15 @@
 
 template NiAVObject *&& std::move<NiAVObject *&>(NiAVObject *&);
 template BSScrapArray<NiAVObject *>::BSScrapArray(unsigned int);
-template BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::BSScrapArray(unsigned int);
+template BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>>::BSScrapArray(unsigned int);
 template BSTArray<NiAVObject *, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::~BSTArray();
-template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::~BSTArray();
+template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSStaticStringT<260> const & BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<NiAVObject *, BSScrapArrayAllocator>::Add(NiAVObject *&&);
-template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<NiAVObject *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-template bool BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void BSTSmartPointerIntrusiveRefCount<BSAnimationGraphChannel>::Release(BSAnimationGraphChannel *);

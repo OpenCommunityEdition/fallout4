@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BeamProjectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) NiPSysCylinderEmitter;
 class __declspec(dllexport) NiAVObject;
 
@@ -12,6 +13,7 @@ class __declspec(dllexport) NiAVObject;
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/niparticle/nipsyscylinderemitter.h"
+#include "shared/tesforms/objects/bgsprojectile.h"
 
 template void BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSProceduralGeomEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSProceduralGeomEvent> *const &);
 template unsigned int Find<BSTEventSink<BSProceduralGeomEvent> *, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSProceduralGeomEvent> *>(BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSProceduralGeomEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *> const &);

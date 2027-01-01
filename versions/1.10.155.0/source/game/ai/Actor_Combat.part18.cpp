@@ -12296,46 +12296,6 @@ uint32_t BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator
 }
 }   // namespace f4m_140e0d590
 
-// @f4 0x140e0d5c0
-// CombatUtilities::CheckMeleeRange   combatutilities.h:217
-namespace f4m_140e0d5d0 {
-class Actor;
-
-// A private stand-in, cut to what this function uses.
-// src: PC_PDB_2019 0x140e0d5d0 (class names)
-// src: PDB 1.10.155 (CheckDistanceProxy's members, its constructor and parameter names)
-class CombatUtilities
-{
-public:
-    class CheckDistanceProxy
-    {
-    public:
-        CheckDistanceProxy(float distanceSquared, float offsetDistance)
-            : fDistanceSquared(distanceSquared), fOffsetDistance(offsetDistance)
-        {
-        }
-
-        float fDistanceSquared;
-        float fOffsetDistance;
-    };
-
-    // src: PC_PDB_2019 0x1410b6b70
-    static float CalculateMeleeDistanceSquared(const Actor*, const Actor*);
-    // src: PC_PDB_2019 0x1410aea20
-    static float GetAttackerTargetExtents(const Actor*, const Actor*);
-    // src: PC_PDB_2019 0x140e0d5d0
-    static CheckDistanceProxy CheckMeleeRange(const Actor* attacker, const Actor* target);
-};
-
-// src: PC_PDB_2019 0x140e0d5d0 (function name)
-// src: PDB 1.10.155 (parameter names)
-CombatUtilities::CheckDistanceProxy CombatUtilities::CheckMeleeRange(const Actor* attacker, const Actor* target)
-{
-    return CheckDistanceProxy(CalculateMeleeDistanceSquared(attacker, target),
-                              GetAttackerTargetExtents(attacker, target));
-}
-}   // namespace f4m_140e0d5d0
-
 // @f4 0x140e0d620
 // BSTArray<BSTEventSink<Bleedout::Event> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140e0d630 {
@@ -12429,76 +12389,6 @@ void BSTArray<T, Alloc>::DestructItems(unsigned int aiStartIndex, unsigned int a
 
 template void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 }   // namespace f4m_140e0d6b0
-
-// @f4 0x140e0d720
-// TESObjectWEAP::GetIsMinorCrime   tesobjectweap.h:885
-namespace f4m_140e0d730 {
-struct FlagSource_140e0d730
-{
-    uint8_t unk000[0x110];
-    uint32_t flags;     
-};
-
-struct FlagOwner_140e0d730
-{
-    uint8_t unk000[0x2a8];
-    uint32_t flags;     
-};
-
-bool TESObjectWEAP_GetIsMinorCrime(FlagOwner_140e0d730* owner, FlagSource_140e0d730* source)
-{
-    uint32_t flags = source ? source->flags : owner->flags;
-    return ((flags >> 4) & 1) ? true : false;
-}
-}   // namespace f4m_140e0d730
-
-// @f4 0x140e0d740
-// TESObjectWEAP::GetNPCsUseAmmo   tesobjectweap.h:906
-namespace f4m_140e0d750 {
-class TESObjectWEAP
-{
-public:
-    struct InstanceData
-    {
-        char m_lead[0x110];
-    unsigned int m_prefix : 1;
-    unsigned int m_bit : 1;
-    };
-    bool GetNPCsUseAmmo(const InstanceData* apData) const;
-    char m_lead[0x2a8];
-    unsigned int m_prefix : 1;
-    unsigned int m_bit : 1;
-};
-// src: PC_PDB_2019 0x140e0d750
-bool TESObjectWEAP::GetNPCsUseAmmo(const InstanceData* apData) const
-{
-    if (apData)
-        return apData->m_bit ? true : false;
-    return m_bit ? true : false;
-}
-}   // namespace f4m_140e0d750
-
-// @f4 0x140e0d760
-// TESObjectWEAP::GetNonHostile   tesobjectweap.h:935
-namespace f4m_140e0d770 {
-struct FlagHolder_140e0d770
-{
-    uint8_t unk000[0x110];
-    uint32_t flags;     
-};
-
-struct Owner_140e0d770
-{
-    uint8_t unk000[0x2a8];
-    uint32_t flags;     
-};
-
-bool TESObjectWEAP_GetNonHostile(Owner_140e0d770* owner, FlagHolder_140e0d770* holder)
-{
-    uint32_t flags = holder ? holder->flags : owner->flags;
-    return ((flags >> 12) & 1) ? true : false;
-}
-}   // namespace f4m_140e0d770
 
 // @f4 0x140e0d7d0
 // BSTArray<BSTEventSink<Bleedout::Event> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478

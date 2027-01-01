@@ -607,51 +607,6 @@ extern "C" void BSTSingletonSDMBase_InitSDM()
 }
 }   // namespace f4m_141b0a450
 
-// @f4 0x141b0a4a0
-// BSTSingletonSDM<BSCompanionAutodiscover,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b0a4b0 {
-class SharedObjectForShutdown {
-public:
-    virtual void Destroy(bool releaseStorage);
-};
-extern SharedObjectForShutdown* DAT_145aa46f0;
-
-// src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM() {
-    if (DAT_145aa46f0) {
-        DAT_145aa46f0->Destroy(false);
-        DAT_145aa46f0 = nullptr;
-    }
-}
-}   // namespace f4m_141b0a4b0
-
-// @f4 0x141b0a4d0
-// BSTSingletonSDMBase<BSTSDMTraits<BSCompanionAutodiscover,BSTSingletonSDMOpStaticBuffer<BSCompanionAutodiscover> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b0a4e0 {
-// BSCompanionAutodiscover: the singleton object (destroyed through its virtual destructor).
-class BSCompanionAutodiscover {
-public:
-    virtual ~BSCompanionAutodiscover();
-};
-
-extern BSCompanionAutodiscover* g_145aa46f0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSCompanionAutodiscover,BSTSingletonSDMOpStaticBuffer<BSCompanionAutodiscover>>>
-struct BSCompanionAutodiscoverSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSCompanionAutodiscoverSDMBase::KillSDM()
-{
-    if (g_145aa46f0) {
-        g_145aa46f0->~BSCompanionAutodiscover();
-        g_145aa46f0 = nullptr;
-    }
-}
-}   // namespace f4m_141b0a4e0
-
 // @f4 0x142aec760
 // `dynamic initializer for 'BSCompanionAutodiscover::IS_BUSY_KEY''   bscompanionautodiscover.cpp:19
 namespace f4m_142aec770 {

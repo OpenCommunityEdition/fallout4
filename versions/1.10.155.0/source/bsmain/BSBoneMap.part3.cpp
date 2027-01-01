@@ -668,46 +668,6 @@ void BSTScatterTableBase_ForEachImpl(Table* table, void* visitor)
 }
 }   // namespace f4m_141cddba0
 
-// @f4 0x141cddc30
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,NiAVObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:342
-namespace f4m_141cddc40 {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
-
-struct HashTableHeader_141cddc40
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt(HashTableHeader_141cddc40* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
-{
-    HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace f4m_141cddc40
-
 // @f4 0x141cddca0
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::FillBoneMapFunctor>   bsnodevisitation.h:394
 namespace f4m_141cddcb0 {

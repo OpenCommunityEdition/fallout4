@@ -195,46 +195,6 @@ bool lambda_3b9aff89(ManagedObject* const& object)
 }
 }   // namespace f4m_1416ab790
 
-// @f4 0x1416ab9b0
-// BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<S   bstscattertable.h:342
-namespace f4m_1416ab9c0 {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
-
-struct HashTableHeader_1416ab9c0
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_2(HashTableHeader_1416ab9c0* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
-{
-    HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace f4m_1416ab9c0
-
 // @f4 0x1416ac210
 // AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton   animationstancedatasingleton.cpp:32
 namespace f4m_1416ac220 {

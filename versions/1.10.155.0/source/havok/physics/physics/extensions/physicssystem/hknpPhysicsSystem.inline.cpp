@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpPhysicsSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBitField;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -7,6 +9,7 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -51,6 +54,8 @@ template hkArrayBase<hknpMotionId>::hkArrayBase();
 template hkArrayBase<hknpMotionPropertiesId>::hkArrayBase();
 template hkArrayBase<hkRefPtr<hkReferencedObject const>>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpMaterial>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::hkBitFieldBase(int, hkBitFieldValue::Initialized);
+template hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>::hkBitFieldStorage(int, int);
 template hkFlags<hknpMotionProperties::FlagsEnum, unsigned int>::hkFlags();
 template hkLocalArray<int>::hkLocalArray(int);
 template hkLocalArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::hkLocalArray(int);

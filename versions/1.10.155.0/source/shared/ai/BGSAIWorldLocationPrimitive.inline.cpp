@@ -38,17 +38,17 @@ class __declspec(dllexport) NiRefObject;
 #include "shared/pathfinding/pathing/pathfind.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
-template BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy>::BSAutoLock(BSReadWriteLock &);
+template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::BSAutoLock(BSReadWriteLock &);
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::BSAutoLockWriteLockPolicy();
 template BSUntypedPointerHandle<21, 5>::BSUntypedPointerHandle();
 template NiPointer<BSHandleRefObject>::NiPointer();
-template BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy>::~BSAutoLock();
+template BSAutoLock<BSReadWriteLock, ::BSAutoLockWriteLockPolicy>::~BSAutoLock();
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::~BSAutoLockWriteLockPolicy();
 template NiPointer<BSHandleRefObject>::~NiPointer();
 template NiPointer<BSHandleRefObject> & NiPointer<BSHandleRefObject>::operator=(BSHandleRefObject *);
 template bool BSUntypedPointerHandle<21, 5>::operator==(BSUntypedPointerHandle<21, 5> const &) const;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::Acquire(BSHandleRefObject *);
-template ExtraDataList * BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template ExtraDataList * BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IncrementAge();
 template bool BSUntypedPointerHandle<21, 5>::IsBitwiseNull() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IsInUse() const;
@@ -57,7 +57,7 @@ template void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock &
 template unsigned int BSUntypedPointerHandle<21, 5>::QAge() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::QAge() const;
 template unsigned int BSUntypedPointerHandle<21, 5>::QIndex() const;
-template Pathing & BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template Pathing & BSTSingletonSDM<Pathing, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template Pathing & BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::QInstance();
 template Pathing *& BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::QInstancePtr();
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::QNextFreeEntry() const;

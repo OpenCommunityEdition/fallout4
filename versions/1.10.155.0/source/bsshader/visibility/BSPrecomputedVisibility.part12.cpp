@@ -3191,76 +3191,6 @@ void BSResource_EntryBucketQueue_Process(SlotRing* ring, NodeSink* sink)
 }
 }   // namespace f4m_1427b30f0
 
-// @f4 0x1427b31d0
-// BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *,NiAVObject *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiAVObject *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *   bstscattertable.h:438
-namespace f4m_1427b31e0 {
-struct ScatterEntry_1427b31e0 {
-    uint64_t key;
-    ScatterEntry_1427b31e0* next;
-
-    ScatterEntry_1427b31e0(const uint64_t& newKey, ScatterEntry_1427b31e0* nextEntry)
-        : key(newKey), next(nextEntry) {}
-};
-
-struct ScatterTable_1427b31e0;
-extern ScatterEntry_1427b31e0* BSTScatterTableKernel_GetNewEntry(ScatterTable_1427b31e0* table, ScatterEntry_1427b31e0* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable_1427b31e0 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_1427b31e0* sentinel;
-
-    // src: reasoned name (insert 8-byte key into scatter set without growing)
-    bool InsertEntry(ScatterEntry_1427b31e0* entries, uint32_t hash, const uint64_t* key);
-};
-
-bool ScatterTable_1427b31e0::InsertEntry(ScatterEntry_1427b31e0* entries, uint32_t hash, const uint64_t* key) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_1427b31e0* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_1427b31e0(*key, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_1427b31e0* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterEntry_1427b31e0* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key, 0);
-                    ScatterEntry_1427b31e0* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_1427b31e0(*key, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_1427b31e0), entry, sizeof(ScatterEntry_1427b31e0));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_1427b31e0(*key, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1427b31e0
-
 // @f4 0x1427b3980
 // BSPrecomputedVisibility::BackgroundQuery::BackgroundQuery   bsprecomputedvisibility.cpp:972
 namespace f4m_1427b3990 {
@@ -4107,55 +4037,6 @@ void BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAll
 }
 }   // namespace f4m_1427b5400
 
-// @f4 0x1427b55b0
-// BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *,NiAVObject *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiAVObject *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *,N   bstscattertable.h:1133
-namespace f4m_1427b55c0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct _1427b55c0_Entry {
-    uint64_t val;
-    _1427b55c0_Entry* next;
-};
-
-struct _1427b55c0_Table {
-    uint32_t f00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t f0c;
-    _1427b55c0_Entry* sentinel;
-    uint64_t f18;
-    _1427b55c0_Entry* entries;
-
-    // Looks up a 64-bit key in the scatter table and stores it on hit.
-    // src: reasoned name
-    bool Find_1427b55c0(const uint64_t* key, uint64_t* out);
-};
-
-bool _1427b55c0_Table::Find_1427b55c0(const uint64_t* key, uint64_t* out) {
-    uint32_t h;
-    BSCRC32_GenerateCRC(&h, *key, 0);
-    _1427b55c0_Entry* found = 0;
-    if (entries) {
-        _1427b55c0_Entry* cur = &entries[h & (capacity - 1)];
-        if (cur && cur->next) {
-            uint64_t k = *key;
-            do {
-                if (cur->val == k) {
-                    found = cur;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur && cur != sentinel);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *out = found->val;
-    }
-    return ok;
-}
-}   // namespace f4m_1427b55c0
-
 // @f4 0x1427b5730
 // BSPrecomputedVisibility::GetOcclusionObjectID   bsprecomputedvisibility.h:330
 namespace f4m_1427b5740 {
@@ -4286,76 +4167,6 @@ void BSTArray_Remove(FUN_1427b5d20_Array* array, uint32_t index, uint32_t count)
     }
 }
 }   // namespace f4m_1427b5d20
-
-// @f4 0x1427b5f30
-// BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *,NiAVObject *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiAVObject *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *   bstscattertable.h:370
-namespace f4m_1427b5f40 {
-struct SetEntry
-{
-    uint64_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_1427b5f40
 
 // @f4 0x1427b61b0
 // BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380

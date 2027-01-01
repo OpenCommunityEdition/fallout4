@@ -25,21 +25,6 @@
 #include <dxgiformat.h>
 #include <immintrin.h>
 
-// @f4 0x1401851e0
-// BSTArray<BGSDecalEmitter *,BSTArrayHeapAllocator>::BSTArray<BGSDecalEmitter *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1401851f0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1401851f0
-
 // @f4 0x14018a590
 // hknpRayCastQueryResult::getPosition   hknpcollisionresult.inl:77
 namespace f4m_14018a5a0 {

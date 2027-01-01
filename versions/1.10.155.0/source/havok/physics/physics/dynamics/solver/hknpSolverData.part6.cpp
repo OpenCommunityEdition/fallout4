@@ -1536,84 +1536,6 @@ hkArrayOut_1418f5820<T, A>::~hkArrayOut_1418f5820()
 template hkArrayOut_1418f5820<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkArrayOut_1418f5820();
 }   // namespace f4m_1418f5820
 
-// @f4 0x1418f5a00
-// hknpGrid<hknpCsAtomJacRange>::~hknpGrid<hknpCsAtomJacRange>
-namespace f4m_1418f5a10 {
-// src: PC_PDB_2019 0x140060630 (twin 0x1418f5a10)
-
-struct hkMemoryAllocator_1418f5a10 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1418f5a10 {
-    uint64_t f[8];
-};
-
-template <typename T>
-struct hkArray_1418f5a10 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1418f5a10*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1418f5a10<Elem_1418f5a10>;
-}   // namespace f4m_1418f5a10
-
-// @f4 0x1418f5a60
-// hknpGrid<hknpCsContactJacRange>::~hknpGrid<hknpCsContactJacRange>
-namespace f4m_1418f5a70 {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418f5a70)
-
-struct hkMemoryAllocator_1418f5a70 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1418f5a70 {
-    uint64_t f[10];
-};
-
-template <typename T>
-struct hkArray_1418f5a70 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray_1418f5a70() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1418f5a70*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1418f5a70<Elem_1418f5a70>;
-}   // namespace f4m_1418f5a70
-
 // @f4 0x1418f5c30
 // hknpCdPairStream::~hknpCdPairStream
 namespace f4m_1418f5c40 {
@@ -1651,84 +1573,6 @@ void hknpCdPairStream_dtor(Object* apArg1)
     apArg1->m2c = 0x80000000;
 }
 }   // namespace f4m_1418f5c40
-
-// @f4 0x1418f5ca0
-// hknpCsAtomJacGrid::~hknpCsAtomJacGrid
-namespace f4m_1418f5cb0 {
-// src: PC_PDB_2019 0x140060630 (twin 0x1418f5cb0)
-
-struct hkMemoryAllocator_1418f5cb0 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1418f5cb0 {
-    uint64_t f[8];
-};
-
-template <typename T>
-struct hkArray_1418f5cb0 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1418f5cb0*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1418f5cb0<Elem_1418f5cb0>;
-}   // namespace f4m_1418f5cb0
-
-// @f4 0x1418f5d00
-// hknpCsContactJacGrid::~hknpCsContactJacGrid
-namespace f4m_1418f5d10 {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418f5d10)
-
-struct hkMemoryAllocator_1418f5d10 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_1418f5d10 {
-    uint64_t f[10];
-};
-
-template <typename T>
-struct hkArray_1418f5d10 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray_1418f5d10() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_1418f5d10*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_1418f5d10<Elem_1418f5d10>;
-}   // namespace f4m_1418f5d10
 
 // @f4 0x1418f6080
 // hknpSolverData::ThreadData::`scalar deleting destructor'
@@ -1785,34 +1629,6 @@ void* target_1418f60e0(void* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1418f60e0
-
-// @f4 0x1418f6120
-// hknpSolverData::`scalar deleting destructor'
-namespace f4m_1418f6130 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpSolverData_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-void* target_1418f6130(void* self, uint32_t flags) {
-    hknpSolverData_dtor(self);
-    if ((flags & 1) && self) {
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x160);
-    }
-    return self;
-}
-}   // namespace f4m_1418f6130
 
 // @f4 0x1418f6170
 // hkArrayBase<hknpSolverData::ThreadData>::_clearAndDeallocate   hkarray.inl:169

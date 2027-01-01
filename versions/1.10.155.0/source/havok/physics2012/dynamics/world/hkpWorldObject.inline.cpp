@@ -13,4 +13,5 @@ template hkArray<hkSimpleProperty, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkSimpleProperty>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkSimpleProperty>::hkArrayBase();
 template hkSimpleProperty & hkArrayBase<hkSimpleProperty>::operator[](int);
+template void hkArrayBase<hkSimpleProperty>::removeAtAndCopy(int);
 #endif

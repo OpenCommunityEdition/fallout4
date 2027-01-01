@@ -11,7 +11,6 @@
 "?createTask@f4m_1419e19c0@@YAXAEAV?$hkArray@U?$hkHandle@G$0PPPP@UTaskIdDiscriminant@hkTaskGraph@f4m_1419e19c0@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@UhknpSolverSchedulerTask@f4m_1419e19c0@@UhkContainerHeapAllocator@@@@AEAV?$hkLocalArray@UDependency@hkTaskGraph@f4m_1419e19c0@@@1@PEAVhknpSolverStepInfo@1@W4ProcessType@hknpSolverSchedulerTaskData@1@EEEE@Z": "createTask"
 },
 "4": {
-"??0?$hkArray@EUhkContainerHeapAllocator@f4m_1419e1f90@@@f4m_1419e1f90@@QEAA@H@Z": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QEAA@H@Z",
 "??0hknpSolveTaskContext@f4m_1419e2140@@QEAA@XZ": "??0hknpSolveTaskContext@@QEAA@XZ",
 "??4hkStringBuf@f4m_1419e08a0@@QEAAAEAV01@PEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "??_7hknpSolverSchedulerTask@f4m_1419e1720@@6B@": "??_7hknpSolverSchedulerTask@@6B@",
@@ -40,7 +39,6 @@
 "?hkArray_expandOne@f4m_1419e2750@@YAPEAUTaskEntry_1419e2750@1@PEAUTaskEntryArray_1419e2750@1@@Z": "?expandOne@?$hkArray@UhknpSolverSchedulerTask@@UhkContainerHeapAllocator@@@@QEAAAEAUhknpSolverSchedulerTask@@XZ",
 "?hkArray_reserve@f4m_1419e2840@@YAPEAUHashSlot@1@PEAUHashTable@1@PEAU21@H@Z": "?reserve@?$hkArray@UCellInfo@?A0x6fd71d6e@@UhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419e1720@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_1419e1f90@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419e26f0@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419e2750@@3PEAXEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419e2840@@3PEAXEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

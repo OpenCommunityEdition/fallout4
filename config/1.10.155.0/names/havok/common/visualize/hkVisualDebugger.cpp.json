@@ -50,7 +50,6 @@
 },
 "4": {
 "??1hkStringPtr@f4m_1419c5880@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hkStringPtr@f4m_1419c8070@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "?DAT_142dc3d58@f4m_1419c5450@@3EA": "??_7hkMemoryTrackStreamWriter@@6B@",
 "?SupressPollForNewClient@hkVisualDebugger@f4m_1419c6960@@QEAAX_N@Z": "?SupressPollForNewClient@hkVisualDebugger@@QEAAX_N@Z",
 "?addTrackedObject@hkVisualDebugger@f4m_1419c5b70@@QEAAXPEAXAEBVhkClass@@PEBD_K@Z": "?addTrackedObject@hkVisualDebugger@@QEAAXPEAXAEBVhkClass@@PEBD_K@Z",
@@ -104,7 +103,6 @@
 "?hkVisualDebugger_endCapture@f4m_1419c5700@@YAXPEAUContainer_1419c5700@1@@Z": "?endCapture@hkVisualDebugger@@QEAAXXZ",
 "?hkVisualDebugger_writeStep@f4m_1419c5760@@YAPEAXPEAXHM@Z": "?writeStep@hkVisualDebugger@@IEAAXHM@Z",
 "?indexOf@?$hkArrayBase@VhkStringPtr@f4m_1419c7d90@@@f4m_1419c7d90@@QEBAHAEBVhkStringPtr@2@HH@Z": "?indexOf@?$hkArrayBase@VhkStringPtr@@@@QEBAHAEBVhkStringPtr@@HH@Z",
-"?removeAtAndCopy@?$hkArrayBase@VhkStringPtr@f4m_1419c8070@@@f4m_1419c8070@@QEAAXH@Z": "?removeAtAndCopy@?$hkArrayBase@VhkStringPtr@@@@QEAAXH@Z",
 "?removeTrackedObject@hkVisualDebugger@f4m_1419c5c40@@QEAAXPEAX@Z": "?removeTrackedObject@hkVisualDebugger@@QEAAXPEAX@Z",
 "?removeTrackedObjectCallback@hkVisualDebugger@f4m_1419c68e0@@QEAAXP6AXPEAXPEBVhkClass@@VhkBool@@_K0@Z@Z": "?removeTrackedObjectCallback@hkVisualDebugger@@QEAAXP6AXPEAXPEBVhkClass@@VhkBool@@_K0@Z@Z",
 "?shutdown@hkVisualDebugger@f4m_1419c5760@@QEAAXXZ": "?shutdown@hkVisualDebugger@@QEAAXXZ",

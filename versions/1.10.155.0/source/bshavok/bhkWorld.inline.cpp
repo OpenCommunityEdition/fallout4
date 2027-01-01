@@ -15,6 +15,8 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermultimap/hkmultimap.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
 #include "havok/source/cloth/cloth/job/fullcloth/hclfullclothjob.h"
@@ -22,13 +24,11 @@
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
+#include "havok/source/common/base/container/pointermultimap/hkmultimap.h"
 #include "havok/source/common/base/thread/task/hktaskqueue.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
-#ifdef BETAVERSION
-#include "havok/common/base/types/hkbasetypes.h"
-#endif
 
 template unsigned int Find<bhkIWorldStepListener *, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *>, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &, unsigned int, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *> const &);
 template unsigned int Find<bhkIWorldStepListener *, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &);
@@ -36,14 +36,14 @@ template void hkArrayUtil::destruct<hclFullClothJob>(hclFullClothJob *, int, hkT
 template BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0> * hkAlignedAllocate<BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>>(int, int, int);
 template void hkAlignedDeallocate<BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>>(BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0> *);
 template bhkIWorldStepListener *&& std::move<bhkIWorldStepListener *&>(bhkIWorldStepListener *&);
-template BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>::BSAutoLock(BSReadWriteLock *);
+template BSAutoLock<BSReadWriteLock, ::BSAutoLockReadLockPolicy>::BSAutoLock(BSReadWriteLock *);
 template BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::BSTArrayConstIterator(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> const *);
 template BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::BSTArrayConstIterator(hkRefPtr<hclClothInstance> const *);
 template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::BSTArrayIterator(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> *);
-template BSTSingletonSDM<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>();
+template BSTSingletonSDM<hknpBackfaceCollisionModifier, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>::BSTSingletonSDMOpStaticBuffer();
 template BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::PtrMultiProdCons();
 template hkArray<hclFullClothJob, hkContainerHeapAllocator>::hkArray();
@@ -53,11 +53,11 @@ template BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocato
 template BSTArrayConstIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::~BSTArrayIterator();
-template BSTSingletonSDM<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::~BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>();
+template BSTSingletonSDM<hknpBackfaceCollisionModifier, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>::~BSTSingletonSDMOpStaticBuffer();
 template hkArrayBase<hclFullClothJob>::~hkArrayBase();
-template BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> & BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>::operator=(BSReadWriteLock &);
+template BSAutoLock<BSReadWriteLock, ::BSAutoLockReadLockPolicy> & BSAutoLock<BSReadWriteLock, ::BSAutoLockReadLockPolicy>::operator=(BSReadWriteLock &);
 template BSTAtomicValue<int volatile> & BSTAtomicValue<int volatile>::operator=(int);
 template BSTAtomicValue<unsigned int volatile> & BSTAtomicValue<unsigned int volatile>::operator=(unsigned int);
 template bool BSTArrayConstIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>>::operator!=(BSTArrayConstIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>> const &) const;
@@ -83,12 +83,12 @@ template void BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::Destruct
 template void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template int volatile BSTAtomicValue<int volatile>::Get() const;
 template int BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::GetNumElements() const;
-template void BSTSingletonSDM<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<bhkBipedOrientationController, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<hknpBackfaceCollisionModifier, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::InitSDM();
-template void BSTSingletonSDM<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<bhkBipedOrientationController, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<hknpBackfaceCollisionModifier, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::KillSDM();
 template void BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -109,10 +109,17 @@ template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeap
 template BSTArrayConstIterator<hkRefPtr<hclClothInstance>> BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::end() const;
 template unsigned int const * hkArrayBase<unsigned int>::end() const;
 template hclClothInstance ** hkArrayBase<hclClothInstance *>::end();
+template unsigned int hkMultiMapOperations<unsigned int>::equal(unsigned int, unsigned int);
 template int hkArrayBase<hclFullClothJob>::getCapacity() const;
+template Dummy * hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getNext(Dummy *, unsigned int) const;
 template int hkArrayBase<hclClothInstance *>::getSize() const;
 template int hkArrayBase<hclFullClothJob>::getSize() const;
+template unsigned int hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getValue(Dummy *) const;
+template unsigned int hkMultiMapOperations<unsigned int>::hash(unsigned int, unsigned int);
 template int hkArrayBase<hclClothInstance *>::indexOf(hclClothInstance *const &, int, int) const;
+template void hkMultiMapOperations<unsigned int>::invalidate(unsigned int &);
+template hkBool hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template unsigned int hkMultiMapOperations<unsigned int>::isValid(unsigned int);
 template void hkRefPtr<hkTaskQueue>::setAndDontIncrementRefCount(hkTaskQueue *);
 template void hkRefPtr<hknpBroadPhaseConfig>::setAndDontIncrementRefCount(hknpBroadPhaseConfig *);
 template hclClothInstance * hkRefPtr<hclClothInstance>::val() const;

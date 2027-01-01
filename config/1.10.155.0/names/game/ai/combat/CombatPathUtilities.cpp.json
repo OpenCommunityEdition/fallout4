@@ -481,9 +481,6 @@
 "?CombatPathingSolution_FindClosestPoint@CurveSearch@f4m_1411f9780@@QEBA?AVNiPoint3@@AEBUCurveSample@2@AEBV3@@Z": "?FindClosestPoint@CombatPathingSolution@@QEBA?AVNiPoint3@@AEBUSegment@1@AEBV2@@Z",
 "?DAT_143724338@f4m_1411f9780@@3IA": "?iCombatPathingSplineSubSegmentCount@@3V?$SettingT@VGameSettingCollection@@@@A+0x8"
 },
-"8": {
-"?CombatUtilities_CheckDistanceCloser@f4m_1411fd110@@YA_NPEAUNiPoint3@1@00@Z": "??$CheckDistanceCloser@VNiPoint3@@V1@V1@@CombatUtilities@@SA_NAEBVNiPoint3@@00@Z"
-},
 "9": {
 "?CombatPathingSolution_ForEachPathSegment@CombatPathingSolution@f4m_141200930@@QEBA?AW4ForEachResult@BSContainer@2@AEBVLocationNearPathFunctor@2@@Z": "??$ForEachPathSegment@V<lambda_3d75c1aca4dd167f2c1083dedfa87ff6>@@@CombatPathingSolution@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_3d75c1aca4dd167f2c1083dedfa87ff6>@@@Z",
 "?ComputeLocationFromParameter@BSPathingSolution@f4m_141200930@@QEBA_NMAEAVNiPoint3A@@@Z": "?ComputeLocationFromParameter@BSPathingSolution@@QEBA_NMAEAVNiPoint3A@@@Z",

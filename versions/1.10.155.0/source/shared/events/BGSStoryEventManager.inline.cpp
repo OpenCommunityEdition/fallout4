@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSStoryEventMember;
 
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "shared/events/bgsstoryevent.h"
@@ -11,6 +12,7 @@ class __declspec(dllexport) BGSStoryEventMember;
 template unsigned int BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, void const *>(unsigned int, void const *);
 template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::ConstructItems<unsigned int, void const *>(unsigned int, unsigned int, unsigned int, void const *);
 template BGSRegisteredStoryEvent && std::move<BGSRegisteredStoryEvent &>(BGSRegisteredStoryEvent &);
+template BSStringT<char, -1, ::DynamicMemoryManagementPol>::BSStringT(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
 template BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 template BSTSingletonImplicit<BGSStoryEventManager>::BSTSingletonImplicit();

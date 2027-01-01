@@ -69,7 +69,6 @@
 "?TESFile_GetChunkDataStructStream@f4m_140559300@@YA_NPEAURecordStream@1@PEAURecordEntry@1@@Z": "??$GetChunkDataStructStream@UVariation@TESShout@@@TESFile@@QEAA_NAEAUVariation@TESShout@@@Z",
 "?TESFile_GetTESChunk@TESFile@f4m_1405585b0@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
 "?TESFile_GetTESForm@TESFile@f4m_1405585b0@@QEAAEXZ": "?GetTESForm@TESFile@@QEAA?AW4ENUM_FORM_ID@@XZ",
-"?TESForm_GetUnlocked@f4m_1405597b0@@YA_NPEBURecord_1405597b0@1@@Z": "?GetUnlocked@TESForm@@QEBA_NXZ",
 "?TESForm_LoadForm@TESForm@f4m_1405585b0@@QEAAXPEAVTESFile@2@@Z": "?LoadForm@TESForm@@QEAAXPEAVTESFile@@@Z",
 "?TESForm_LoadSoundTagComponent@TESForm@f4m_1405585b0@@QEAAXPEAVTESFile@2@@Z": "?LoadSoundTagComponent@TESForm@@QEAAXPEAVTESFile@@@Z",
 "?TESForm_LoadVMData@TESForm@f4m_1405585b0@@QEAAXPEAVTESFile@2@@Z": "?LoadVMData@TESForm@@QEBAXPEAVTESFile@@@Z",

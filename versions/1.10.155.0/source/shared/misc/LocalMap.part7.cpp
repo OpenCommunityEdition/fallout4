@@ -1328,39 +1328,6 @@ void ScopedCull_dtor(uint64_t arg1)
 }
 }   // namespace f4m_1401df780
 
-// @f4 0x1401df7e0
-// BSTSmartPointer<LocalMapCamera::DefaultState,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_1401df7f0 {
-struct RefObject
-{
-    virtual void unknown000(uint32_t decrement) = 0;
-    uint8_t unknown008[0x8];
-    long refCount;
-};
-
-struct RefPointerSlot
-{
-    RefObject* pointer;
-};
-
-RefPointerSlot* BSTSmartPointer_op_assign(RefPointerSlot* self, RefObject* source)
-{
-    RefObject* previous = self->pointer;
-    if (source != previous)
-    {
-        if (source != NULL)
-            _InterlockedIncrement(&source->refCount);
-        self->pointer = source;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown000(1);
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1401df7f0
-
 // @f4 0x1401df8f0
 // NiPointer<BSShaderAccumulator>::operator BSShaderAccumulator *   nismartpointer.h:125
 namespace f4m_1401df900 {
@@ -1859,18 +1826,6 @@ void* Object_1401e0660::ImageSpaceManager_GetEffect(uint32_t a_index)
     return data[a_index];
 }
 }   // namespace f4m_1401e0660
-
-// @f4 0x1401e0670
-// BSTSmartPointer<LocalMapCamera::DefaultState,BSTSmartPointerIntrusiveRefCount>::GetPtr   bstsmartpointer.h:76
-namespace f4m_1401e0680 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1401e0680 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTSmartPointer_GetPtr(Owner_1401e0680* p) { return p->value; }
-}   // namespace f4m_1401e0680
 
 // @f4 0x1401e0680
 // BSGraphics::GetRendererShadowState   bsgraphicsrenderer.inl:61

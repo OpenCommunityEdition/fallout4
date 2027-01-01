@@ -2463,115 +2463,6 @@ bool lambda_bbfb1cf4(void* const& item)
 }
 }   // namespace f4m_14061c820
 
-// @f4 0x14061cd00
-// BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopic *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTo   bstscattertable.h:438
-namespace f4m_14061cd10 {
-struct HashEntry
-{
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
-extern HashEntry* BSTScatterTableKernel_GetNewEntry(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
-{
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
-}
-
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
-{
-    HashEntry* entry = start;
-    do {
-        if (entry->key == *key) {
-            return entry;
-        }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Construct(bucket, key, value, table->chainEnd);
-            --table->freeCount;
-            inserted = true;
-        } else {
-            HashEntry* found = Find(table, bucket, key);
-            if (found) {
-                found->value = *value;
-                inserted = true;
-            } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry(table, entries);
-                if (freeEntry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-                    if (bucket == home) {
-                        Construct(freeEntry, key, value, bucket->next);
-                        bucket->next = freeEntry;
-                    } else {
-                        while (home->next != bucket) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Construct(bucket, key, value, table->chainEnd);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_14061cd10
-
-// @f4 0x14061ce70
-// BSTScatterTableBase<BSTScatterTableTraits<TESTopic *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESTopic *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopi   bstscattertable.h:1058
-namespace f4m_14061ce80 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash(ScatterTable* table);
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash(table);
-    }
-}
-}   // namespace f4m_14061ce80
-
 // @f4 0x14061d1c0
 // TESTopic::InfoTree::InfoTree   testopic.cpp:153
 namespace f4m_14061d1d0 {
@@ -2773,27 +2664,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_14061df20
 
-// @f4 0x14061e510
-// TESTopicInfo::QDoAllBeforeRepeating   testopicinfo.h:381
-namespace f4m_14061e520 {
-// Reasoned: true while bit 11 of the 16-bit flags at 0x44 is clear.
-struct FUN_14061e520_Object
-{
-    bool TESTopicInfo_QDoAllBeforeRepeating() const;
-    bool IsBit11() const { return bit11 ? true : false; }
-
-    uint8_t  unk00[0x44];
-    uint16_t unkLow : 11; // 0x44
-    uint16_t bit11 : 1;
-    uint16_t unkHigh : 4;
-};
-
-bool FUN_14061e520_Object::TESTopicInfo_QDoAllBeforeRepeating() const
-{
-    return IsBit11() ? false : true;
-}
-}   // namespace f4m_14061e520
-
 // @f4 0x14061e530
 // TESTopic::InfoTree::QFirstChild   testopic.cpp:204
 namespace f4m_14061e540 {
@@ -2844,26 +2714,6 @@ bool FlagHolder_14061e560::BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) cons
 	return (m_flags & (1u << a_bit)) ? true : false;
 }
 }   // namespace f4m_14061e560
-
-// @f4 0x14061e560
-// TESTopicInfo::QHasSaidOnceBeforeRepeat   testopicinfo.h:435
-namespace f4m_14061e570 {
-// Reasoned: bit 15 of the 16-bit flags at 0x44.
-struct FUN_14061e570_Object
-{
-    bool IsTop() const { return top ? true : false; }
-    bool TESTopicInfo_QHasSaidOnceBeforeRepeat() const;
-
-    uint8_t  unk00[0x44];
-    uint16_t unkLow : 15; // 0x44
-    uint16_t top : 1;
-};
-
-bool FUN_14061e570_Object::TESTopicInfo_QHasSaidOnceBeforeRepeat() const
-{
-    return IsTop();
-}
-}   // namespace f4m_14061e570
 
 // @f4 0x14061e5b0
 // TESTopic::InfoTree::Node::QLeft   testopic.cpp:123

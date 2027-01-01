@@ -14,6 +14,7 @@ class __declspec(dllexport) hkaFootstepAnalysisInfo;
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkaFootstepAnalysisInfo>>(hkRefPtr<hkaFootstepAnalysisInfo> *, int, hkRefPtr<hkaFootstepAnalysisInfo> const &, hkTrait::TraitBool<0>);
 template hkRefPtr<hkaFootstepAnalysisInfo> const * hkAddByteOffsetConst<hkRefPtr<hkaFootstepAnalysisInfo>>(hkRefPtr<hkaFootstepAnalysisInfo> const *, __int64);
 template hkArray<char, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArray<float, hkContainerHeapAllocator>::hkArray(int, float const &);
 template hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<char>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>::hkArrayBase();

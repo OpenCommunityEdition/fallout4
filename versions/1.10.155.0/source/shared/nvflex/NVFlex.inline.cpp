@@ -6,6 +6,7 @@ class __declspec(dllexport) Setting;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) BSTimer;
+namespace NVFlex { class __declspec(dllexport) Simulation; }
 
 #include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
@@ -13,9 +14,12 @@ class __declspec(dllexport) BSTimer;
 #include "bscore/bstsingleton.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/nvflex/debrisinstancemanager.h"
+#include "shared/nvflex/debrisrenderer.h"
 #include "shared/nvflex/nvflex.local.h"
+#include "shared/nvflex/simulation.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #ifdef BETAVERSION
@@ -25,43 +29,56 @@ class __declspec(dllexport) BSTimer;
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const &>(unsigned int, unsigned int, NVFlex::SpawnCreatureEvent const &);
 template void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnDebrisEvent const &>(unsigned int, unsigned int, NVFlex::SpawnDebrisEvent const &);
 template void BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnExplosionEvent const &>(unsigned int, unsigned int, NVFlex::SpawnExplosionEvent const &);
+template NVFlex::Simulation *&& std::move<NVFlex::Simulation *&>(NVFlex::Simulation *&);
+template BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<NVFlex::Simulation *>::BSTArrayConstIterator(NVFlex::Simulation *const *);
 template BSTArrayConstIterator<NVFlex::SpawnCreatureEvent>::BSTArrayConstIterator(NVFlex::SpawnCreatureEvent const *);
 template BSTArrayConstIterator<NVFlex::SpawnDebrisEvent>::BSTArrayConstIterator(NVFlex::SpawnDebrisEvent const *);
 template BSTArrayConstIterator<NVFlex::SpawnExplosionEvent>::BSTArrayConstIterator(NVFlex::SpawnExplosionEvent const *);
+template BSTArrayIterator<NVFlex::Simulation *>::BSTArrayIterator(NVFlex::Simulation **);
 template BSTArrayIterator<NVFlex::SpawnCreatureEvent>::BSTArrayIterator(NVFlex::SpawnCreatureEvent *);
 template BSTArrayIterator<NVFlex::SpawnDebrisEvent>::BSTArrayIterator(NVFlex::SpawnDebrisEvent *);
 template BSTArrayIterator<NVFlex::SpawnExplosionEvent>::BSTArrayIterator(NVFlex::SpawnExplosionEvent *);
 template NiPointer<NVFlex::DebrisInstanceManager>::NiPointer();
+template BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<NVFlex::Simulation *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<NVFlex::SpawnCreatureEvent>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<NVFlex::SpawnDebrisEvent>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<NVFlex::SpawnExplosionEvent>::~BSTArrayConstIterator();
+template BSTArrayIterator<NVFlex::Simulation *>::~BSTArrayIterator();
 template BSTArrayIterator<NVFlex::SpawnCreatureEvent>::~BSTArrayIterator();
 template BSTArrayIterator<NVFlex::SpawnDebrisEvent>::~BSTArrayIterator();
 template BSTArrayIterator<NVFlex::SpawnExplosionEvent>::~BSTArrayIterator();
 template NiPointer<NVFlex::DebrisInstanceManager> & NiPointer<NVFlex::DebrisInstanceManager>::operator=(NVFlex::DebrisInstanceManager *);
 template bool NiPointer<NVFlex::DebrisInstanceManager>::operator==(NVFlex::DebrisInstanceManager *) const;
 template bool SettingT<INIPrefSettingCollection>::operator==(bool) const;
+template bool BSTArrayConstIterator<NVFlex::Simulation *>::operator!=(BSTArrayConstIterator<NVFlex::Simulation *> const &) const;
 template bool BSTArrayConstIterator<NVFlex::SpawnCreatureEvent>::operator!=(BSTArrayConstIterator<NVFlex::SpawnCreatureEvent> const &) const;
 template bool BSTArrayConstIterator<NVFlex::SpawnDebrisEvent>::operator!=(BSTArrayConstIterator<NVFlex::SpawnDebrisEvent> const &) const;
 template bool BSTArrayConstIterator<NVFlex::SpawnExplosionEvent>::operator!=(BSTArrayConstIterator<NVFlex::SpawnExplosionEvent> const &) const;
+template NVFlex::Simulation *& BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<NVFlex::DebrisInstanceManager>::operator NVFlex::DebrisInstanceManager *() const;
+template unsigned int BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::Add(NVFlex::Simulation *&&);
 template unsigned int BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::Add(NVFlex::SpawnCreatureEvent const &);
 template unsigned int BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::Add(NVFlex::SpawnDebrisEvent const &);
 template unsigned int BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::Add(NVFlex::SpawnExplosionEvent const &);
+template unsigned int BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::Clear(bool);
 template NVFlex::DebrisInstanceManager * NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>::Create();
 template void NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>::Destroy(NVFlex::DebrisInstanceManager *);
+template void BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -69,9 +86,11 @@ template void BSTSingletonSDM<NVFlex::DebrisInstanceManager, NVFlex::SingletonSD
 template void BSTSingletonSDMBase<BSTSDMTraits<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>>>::InitSDM();
 template void BSTSingletonSDM<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>>>::KillSDM();
+template BSTArrayIterator<NVFlex::Simulation *> BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NVFlex::SpawnCreatureEvent> BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NVFlex::SpawnDebrisEvent> BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NVFlex::SpawnExplosionEvent> BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<NVFlex::Simulation *> BSTArray<NVFlex::Simulation *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NVFlex::SpawnCreatureEvent> BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NVFlex::SpawnDebrisEvent> BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NVFlex::SpawnExplosionEvent> BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::end();

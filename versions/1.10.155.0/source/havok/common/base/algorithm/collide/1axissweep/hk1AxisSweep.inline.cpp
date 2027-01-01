@@ -4,5 +4,6 @@
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+template hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::hkArray(int);
 template hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::~hkArray();
 template void hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::clearAndDeallocate();

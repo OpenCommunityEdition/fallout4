@@ -7,10 +7,10 @@
 
 template GameScript::SoundCallbackMgr * BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>::Create();
 template void BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>::Destroy(GameScript::SoundCallbackMgr *);
-template void BSTSingletonSDM<GameScript::SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<GameScript::SoundCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameScript::SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>>>::InitSDM();
 template bool BSScript::SelfTraits<BGSSoundDescriptorForm>::IsValid(BGSSoundDescriptorForm *&);
-template void BSTSingletonSDM<GameScript::SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<GameScript::SoundCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameScript::SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>>>::KillSDM();
 template void * BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>::QBuffer();
 template BGSSoundDescriptorForm * BSScript::SelfTraits<BGSSoundDescriptorForm>::TypeToPointer(BGSSoundDescriptorForm *&);

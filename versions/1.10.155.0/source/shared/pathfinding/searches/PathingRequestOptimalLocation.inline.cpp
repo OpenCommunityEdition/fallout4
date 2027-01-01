@@ -8,12 +8,12 @@ class __declspec(dllexport) PathingRequestOptimalLocation;
 #include "bssystem/bstfactory.h"
 #include "shared/pathfinding/searches/pathingrequestoptimallocation.h"
 
-template AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestOptimalLocation, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>::BSTDerivedCreator();
-template AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
+template AutoRegisterCreator<PathingRequestOptimalLocation, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestOptimalLocation, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>::~BSTDerivedCreator();
 template void BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

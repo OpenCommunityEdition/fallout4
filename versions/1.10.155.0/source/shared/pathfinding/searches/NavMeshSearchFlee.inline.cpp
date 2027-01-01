@@ -13,8 +13,8 @@ class __declspec(dllexport) BSPathingSearchParameters;
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
 
-template BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::GetLast();
 template unsigned __int64 AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::QKey() const;
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::QStartNode();

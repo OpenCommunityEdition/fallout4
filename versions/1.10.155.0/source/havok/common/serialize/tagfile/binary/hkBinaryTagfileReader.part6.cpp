@@ -324,60 +324,6 @@ template<> void Reader::readObjectIntoValue<hkDataArray_Value>(hkDataArray_Value
 }
 }   // namespace f4m_1417e3080
 
-// @f4 0x1417e3550
-// hkArray<float,hkContainerTempAllocator>::hkArray<float,hkContainerTempAllocator>   hkarray.inl:540
-namespace f4m_1417e3560 {
-// The heap every buffer's block comes from.
-class Allocator;
-
-extern uint32_t hkContainerTempAllocator_s_alloc;
-
-// The heap's interface as this function uses it: a virtual buffer request that
-// takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap_1417e3560 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
-};
-
-// A block of 32-bit items with its item count and its capacity, whose top bit
-// says the block is not the array's to free.
-struct ItemArray_1417e3560 {
-    enum { kNotOwned = 0x80000000 };
-
-    // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap_1417e3560& heap, int& count)
-    {
-        int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
-        count = byteCount / static_cast<int>(sizeof(uint32_t));
-        return block;
-    }
-
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
-};
-
-// Builds an array of count items in a block from the heap and returns it.
-ItemArray_1417e3560* hkArray_ctor(ItemArray_1417e3560* array, int count)
-{
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray_1417e3560::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray_1417e3560::Allocate(*reinterpret_cast<BufferHeap_1417e3560*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), count)
-        : 0;
-    array->size = size;
-    array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray_1417e3560::kNotOwned);
-    return array;
-}
-}   // namespace f4m_1417e3560
-
 // @f4 0x1417e3ef0
 // hkPointerMap<int,`anonymous namespace'::Reader::ForwardReferences *,hkContainerHeapAllocator>::~hkPointerMap<int,`anonymous namespace'::Reader::ForwardReferences *,hkContainerHeapAllocator>   hkpointermap.h:123
 namespace f4m_1417e3f00 {

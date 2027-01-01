@@ -25,6 +25,8 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<22>();
 template void hkMemUtil::memCpyOneAligned<32, 16>(void *, void const *);
 template void hkAlgorithm::swap<int>(int &, int &);
 template void hkAlgorithm::swap<hkSimdFloat32>(hkSimdFloat32 &, hkSimdFloat32 &);
+template hkArray<int, hkContainerTempAllocator>::hkArray(int);
+template hkArray<int, hkContainerTempAllocator>::hkArray(int, int const &);
 template hkArray<unsigned int, hkContainerTempAllocator>::hkArray();
 template hkArray<hkArray<int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::hkArrayBase();

@@ -3,5 +3,5 @@
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 
-template BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestSafeStraightLine *);
+template BSTSmartPointer<PathingRequestSafeStraightLine, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestSafeStraightLine *);
 template PathingRequestSafeStraightLine * BSTSmartPointerIntrusiveRefCount<PathingRequestSafeStraightLine>::Acquire(PathingRequestSafeStraightLine *);

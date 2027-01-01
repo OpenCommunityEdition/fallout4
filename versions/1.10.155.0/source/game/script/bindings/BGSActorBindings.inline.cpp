@@ -48,12 +48,12 @@ template BSTArrayIterator<BGSEquipSlot const *>::BSTArrayIterator(BGSEquipSlot c
 template BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSEquipSlot const *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BGSEquipSlot const *>::~BSTArrayIterator();
-template BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> &&);
 template bool BSTArrayConstIterator<BGSEquipSlot const *>::operator!=(BSTArrayConstIterator<BGSEquipSlot const *> const &) const;
 template void BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTSingletonSDMOpStaticBuffer<GameScript::PathingCallbackMgr>::Destroy(GameScript::PathingCallbackMgr *);
 template void BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTSingletonSDM<GameScript::PathingCallbackMgr, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<GameScript::PathingCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<GameScript::PathingCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::PathingCallbackMgr>>>::KillSDM();
 template BSTArrayIterator<BGSEquipSlot const *> BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BGSEquipSlot const *> BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::end();

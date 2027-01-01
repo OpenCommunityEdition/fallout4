@@ -11,6 +11,7 @@ template void hkArrayUtil::construct<hkJobQueue::CustomJobTypeSetup>(hkJobQueue:
 template void hkArrayUtil::destruct<hkJobQueue::CustomJobTypeSetup>(hkJobQueue::CustomJobTypeSetup *, int, hkTrait::TraitBool<0>);
 template hkJobQueue::JobQueueEntry * hkAllocateChunk<hkJobQueue::JobQueueEntry>(int, int);
 template void hkDeallocateChunk<hkJobQueue::JobQueueEntry>(hkJobQueue::JobQueueEntry *, int, int);
+template hkArray<int, hkContainerHeapAllocator>::hkArray(hkArray<int, hkContainerHeapAllocator> const &);
 template hkArray<hkJobQueue::CustomJobTypeSetup, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkJobQueue::CustomJobTypeSetup>::hkArrayBase();
 template hkEnum<hkJobSpuType, unsigned char>::hkEnum();

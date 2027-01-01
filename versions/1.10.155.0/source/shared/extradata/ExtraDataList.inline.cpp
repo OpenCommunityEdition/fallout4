@@ -11,6 +11,7 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"
@@ -38,6 +39,7 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/alchemyitem.h"
 #include "shared/magic/enchantmentitem.h"
+#include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
@@ -73,7 +75,7 @@ template void BSTArray<NiAVObject *, BSTArrayHeapAllocator>::ConstructItems<NiAV
 template void BSTArray<TESForm *, BSTArrayHeapAllocator>::ConstructItems<TESForm *const &>(unsigned int, unsigned int, TESForm *const &);
 template void BSTArray<BGSKeyword const *, BSTArrayHeapAllocator>::ConstructItems<BGSKeyword const *const &>(unsigned int, unsigned int, BGSKeyword const *const &);
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::ConstructItems<SubgraphHandle const &>(unsigned int, unsigned int, SubgraphHandle const &);
-template void BSTArray<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const &);
+template void BSTArray<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<bool, BSTArrayHeapAllocator>::ConstructItems<bool const &>(unsigned int, unsigned int, bool const &);
 template bool BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::CopyTo<SubGraphData, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &) const;
 template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::CopyTo<BSFixedString, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &) const;
@@ -94,8 +96,8 @@ template bool TESForm::InitItemTT<BGSGodRays, TESForm::DefaultFormIDResolver<BGS
 template bool TESForm::InitItemTT<TESWorldSpace, TESForm::DefaultFormIDResolver<TESWorldSpace>>(TESWorldSpace *&, unsigned int &, TESForm *);
 template bool IsInArray<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>, BSTArrayHeapAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSTArrayHeapAllocator> const &, BGSKeyword const *const &, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *> const &);
 template bool IsInArray<BGSKeyword const *, BSTArrayHeapAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSTArrayHeapAllocator> const &, BGSKeyword const *const &);
-template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>::KillTable<void (unsigned int const &, unsigned int const &)>(void (&)(unsigned int const &, unsigned int const &), bool);
-template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, NiPoint3 const &)>(void (&)(BSFixedString const &, NiPoint3 const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::KillTable<void (unsigned int const &, unsigned int const &)>(void (&)(unsigned int const &, unsigned int const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, NiPoint3 const &)>(void (&)(BSFixedString const &, NiPoint3 const &), bool);
 template bool BGSLoadGameBuffer::LoadFormID<BGSSoundCategory const>(BGSSoundCategory const *&);
 template bool BGSLoadGameBuffer::LoadFormID<BGSSoundOutput const>(BGSSoundOutput const *&);
 template bool BGSLoadGameBuffer::LoadFormID<AlchemyItem>(AlchemyItem *&);
@@ -122,6 +124,8 @@ template bool RemoveFirstEqualFast<BGSKeyword const *, ArrayEqualFunctor<BGSKeyw
 template bool RemoveFirstEqualFast<BGSKeyword const *, BSTArrayHeapAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSTArrayHeapAllocator> &, BGSKeyword const *const &);
 template void BGSSaveGameBuffer::SaveSimpleData<char>(char);
 template void BGSSaveGameBuffer::SaveSimpleData<short>(short);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *, unsigned int, unsigned int const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor &);
 template ExtraDataList const *&& std::move<ExtraDataList const *&>(ExtraDataList const *&);
 template BSSimpleList<Crime *>::BSSimpleList(Crime *const &);
 template BSTArray<unsigned int, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -132,8 +136,8 @@ template BSTArray<TESForm *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSKeyword const *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>();
-template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>();
+template BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::BSTArray();
+template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 template BSTArray<BSFixedString, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<bool, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<16> *);
@@ -143,32 +147,34 @@ template BSTArrayConstIterator<BSTTuple<BSFixedString, BSFixedString>>::BSTArray
 template BSTArrayConstIterator<FACTION_RANK>::BSTArrayConstIterator(FACTION_RANK const *);
 template BSTArrayConstIterator<FACTION_RANK>::BSTArrayConstIterator(BSTArrayConstIterator<FACTION_RANK> const &);
 template BSTArrayConstIterator<SubgraphHandle>::BSTArrayConstIterator(SubgraphHandle const *);
-template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const *);
-template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>> const &);
+template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTArrayIterator<BGSLocationRefType *>::BSTArrayIterator(BGSLocationRefType **);
 template BSTArrayIterator<NiAVObject *>::BSTArrayIterator(NiAVObject **);
 template BSTArrayIterator<BSTTuple<BSFixedString, BSFixedString>>::BSTArrayIterator(BSTTuple<BSFixedString, BSFixedString> *);
 template BSTArrayIterator<FACTION_RANK>::BSTArrayIterator(FACTION_RANK *);
 template BSTArrayIterator<FACTION_RANK>::BSTArrayIterator(BSTArrayIterator<FACTION_RANK> const &);
-template BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> *);
-template BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>> const &);
+template BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> *);
+template BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template BSTDefaultScatterTable<unsigned int, unsigned int>::BSTDefaultScatterTable(unsigned int);
-template BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable>::BSTHashMap(unsigned int);
-template BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScatterTable<unsigned int, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScatterTable<unsigned int, unsigned int>>>(unsigned int);
-template BSTScatterTable<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
-template BSTScatterTable<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
-template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>(unsigned int);
-template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>(unsigned int);
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator();
-template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>(unsigned int);
-template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>(unsigned int);
-template BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy>::BSTSet(unsigned int);
-template BSTSetBase<BSTSetTraits<unsigned int, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::BSTSetBase(unsigned int);
+template BSTHashMap<unsigned int, unsigned int, ::BSTDefaultScatterTable>::BSTHashMap(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScatterTable<unsigned int, unsigned int>>>::BSTHashMapBase(unsigned int);
+template BSTScatterTable<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
+template BSTScatterTable<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase(unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableBase(unsigned int);
+template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *, unsigned int const &, unsigned int const &);
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator();
+template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel(unsigned int);
+template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableKernel(unsigned int);
+template BSTSet<unsigned int, ::BSTScatterTableDefaultHashPolicy>::BSTSet(unsigned int);
+template BSTSetBase<BSTSetTraits<unsigned int, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::BSTSetBase(unsigned int);
+template BSTSetKeyValuePolicy<unsigned int, unsigned int>::BSTSetKeyValuePolicy(unsigned int const &, unsigned int const &);
 template BSTSmallArray<SubGraphData, 1>::BSTSmallArray();
 template BSTSmallArray<SubgraphHandle, 1>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<112>::BSTSmallArrayHeapAllocator();
-template BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
-template BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<ActorCause>::NiPointer();
 template NiPointer<AddCellGrassTask>::NiPointer(NiPointer<AddCellGrassTask> const &);
 template NiPointer<AddCellGrassTask>::NiPointer(AddCellGrassTask *);
@@ -179,18 +185,20 @@ template NiPointer<BSMultiBoundRoom>::NiPointer(BSMultiBoundRoom *);
 template NiPointer<BSPortal>::NiPointer(NiPointer<BSPortal> const &);
 template NiPointer<BSPortal>::NiPointer(BSPortal *);
 template NiPointer<NiNode>::NiPointer(NiPointer<NiNode> const &);
+template BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiAVObject **, BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSSimpleList<Crime *>::~BSSimpleList();
 template BSTArray<float, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSLocationRefType *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<DECAL_CREATION_DATA *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiAVObject *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<TESForm *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSKeyword const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::~BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>();
-template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::~BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>();
+template BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112>>::~BSTArray();
+template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8>>::~BSTArray();
 template BSTArray<BSFixedString, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<bool, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>>::~BSTArrayAllocatorFunctor();
@@ -199,31 +207,31 @@ template BSTArrayConstIterator<NiAVObject *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<BSFixedString, BSFixedString>>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<FACTION_RANK>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<SubgraphHandle>::~BSTArrayConstIterator();
-template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BGSLocationRefType *>::~BSTArrayIterator();
 template BSTArrayIterator<NiAVObject *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<BSFixedString, BSFixedString>>::~BSTArrayIterator();
 template BSTArrayIterator<FACTION_RANK>::~BSTArrayIterator();
-template BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
+template BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
 template BSTDefaultScatterTable<BSFixedString, NiPoint3>::~BSTDefaultScatterTable();
-template BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable>::~BSTHashMap();
-template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPoint3, BSTDefaultScatterTable<BSFixedString, NiPoint3>>>::~BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPoint3, BSTDefaultScatterTable<BSFixedString, NiPoint3>>>();
-template BSTScatterTable<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
-template BSTScatterTable<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
-template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>();
-template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTHashMap<BSFixedString, NiPoint3, ::BSTDefaultScatterTable>::~BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPoint3, BSTDefaultScatterTable<BSFixedString, NiPoint3>>>::~BSTHashMapBase();
+template BSTScatterTable<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTable<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultKVStorage<BSFixedString, NiPoint3>::~BSTScatterTableDefaultKVStorage();
-template BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>::~BSTScatterTableEntry();
-template BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
-template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>, 8>>();
-template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTSetBase<BSTSetTraits<unsigned int, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::~BSTSetBase();
+template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>::~BSTScatterTableEntry();
+template BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
+template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableKernel();
+template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTSetBase<BSTSetTraits<unsigned int, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::~BSTSetBase();
 template BSTSetKeyValuePolicy<unsigned int, unsigned int>::~BSTSetKeyValuePolicy();
-template BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
-template BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTTuple<BSFixedString, BSFixedString>::~BSTTuple();
 template NiPointer<ActorCause>::~NiPointer();
 template NiPointer<AddCellGrassTask>::~NiPointer();
@@ -231,11 +239,11 @@ template NiPointer<BSMultiBound>::~NiPointer();
 template NiPointer<BSMultiBoundRoom>::~NiPointer();
 template NiPointer<BSPortal>::~NiPointer();
 template BSTArrayIterator<FACTION_RANK> const & BSTArrayIterator<FACTION_RANK>::operator=(BSTArrayIterator<FACTION_RANK> const &);
-template BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>> const &);
-template BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> &&);
-template BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::operator=(TBO_InstanceData *);
+template BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> const & BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::operator=(BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::operator=(TBO_InstanceData *);
 template BSUntypedPointerHandle<21, 5> const & BSUntypedPointerHandle<21, 5>::operator=(unsigned int);
 template NiPointer<ActorCause> & NiPointer<ActorCause>::operator=(ActorCause *);
 template NiPointer<AddCellGrassTask> & NiPointer<AddCellGrassTask>::operator=(NiPointer<AddCellGrassTask> const &);
@@ -247,6 +255,7 @@ template NiPointer<BSOcclusionShape> & NiPointer<BSOcclusionShape>::operator=(BS
 template NiPointer<BSPortal> & NiPointer<BSPortal>::operator=(BSPortal *);
 template NiPointer<NiLight> & NiPointer<NiLight>::operator=(NiPointer<NiLight> const &);
 template NiPointer<NiNode> & NiPointer<NiNode>::operator=(NiNode *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
 template bool BSUntypedPointerHandle<21, 5>::operator==(int) const;
 template bool NiPointer<AddCellGrassTask>::operator==(AddCellGrassTask *) const;
 template bool BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -255,4 +264,9 @@ template bool BSTArrayConstIterator<NiAVObject *>::operator!=(BSTArrayConstItera
 template bool BSTArrayConstIterator<BSTTuple<BSFixedString, BSFixedString>>::operator!=(BSTArrayConstIterator<BSTTuple<BSFixedString, BSFixedString>> const &) const;
 template bool BSTArrayConstIterator<FACTION_RANK>::operator!=(BSTArrayConstIterator<FACTION_RANK> const &) const;
 template bool BSTArrayConstIterator<SubgraphHandle>::operator!=(BSTArrayConstIterator<SubgraphHandle> const &) const;
-template bool BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>> const &) const;
+template bool BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> const &) const;
+template bool BSUntypedPointerHandle<21, 5>::operator!=(BSUntypedPointerHandle<21, 5> const &) const;
+template bool BSUntypedPointerHandle<21, 5>::operator!=(int) const;
+template bool BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template float & BSTArray<float, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSLocationRefType *& BSTArray<BGSLocationRefType *, BSTArrayHeapAllocator>::operator[](unsigned int);

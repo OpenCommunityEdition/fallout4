@@ -16426,27 +16426,6 @@ uint64_t * hknpCompoundShapeKeyMask_scalar_deleting_destructor(uint64_t *argumen
 }
 }   // namespace f4m_141570f30
 
-// @f4 0x141570f60
-// hknpShapeKeyMask::`scalar deleting destructor'
-namespace f4m_141570f70 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142c4a7c0[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpShapeKeyMask_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142c4a7c0);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_141570f70
-
 // @f4 0x141571040
 // hknpStaticCompoundShapeKeyMask::`scalar deleting destructor'
 namespace f4m_141571050 {

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLoadedReferenceCollection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSLoadedReferenceCollection;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiPoint3;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 

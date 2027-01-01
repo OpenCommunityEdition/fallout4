@@ -66,6 +66,7 @@ template hkBool hkLocalArray<hkAabb16>::wasReallocated() const;
 #ifdef BETAVERSION
 template void hkArrayUtil::construct<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkAlgorithm::swap<int>(int &, int &);
+template hkArray<int, hkContainerTempAllocator>::hkArray(int);
 template hkResult hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
 template int const * hkArrayBase<int>::begin() const;

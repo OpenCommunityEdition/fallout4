@@ -110,6 +110,7 @@ template void hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::pushBackUnchecked(hkgpIndexedMeshDefinitions::Triangle *const &);
 template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::removeAt(int);
 template void hkArrayBase<hkgpIndexedMesh::EdgeMatch>::removeAt(int);
+template void hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::removeAtAndCopy(int);
 template hkResult hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator>::reserve(int);
 template void hkPointerMap<hkgpIndexedMeshDefinitions::Vertex const *, int, hkContainerHeapAllocator>::reserve(int);
 template void hkPointerMap<unsigned __int64, hkgpIndexedMeshDefinitions::Vertex *, hkContainerHeapAllocator>::reserve(int);

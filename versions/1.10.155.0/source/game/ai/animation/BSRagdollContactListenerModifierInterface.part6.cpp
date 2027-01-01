@@ -16,54 +16,6 @@
 #include <cstdlib>
 #include <cstring>
 
-// @f4 0x140f9e120
-// BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>,NiPointer<bhkPhysicsSystem>,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem> >,BSTScatterTableHea   bstscattertable.h:1098
-namespace f4m_140f9e130 {
-struct KeyObject;
-
-void BSCRC32_GenerateCRC(uint32_t& crc, const KeyObject* value, uint32_t seed);
-
-// Reference-counted key held by pointer.
-struct KeyPointer
-{
-    KeyObject* object;
-};
-
-struct ScatterEntry
-{
-    KeyObject* key;
-    ScatterEntry* next;
-};
-
-// Hash table keyed by an object pointer (entries at +0x20).
-struct KeyedTable
-{
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t unk0C;
-    ScatterEntry* sentinel;
-    void* unk18;
-    ScatterEntry* entries;
-
-    int BSTScatterTableKernel_SetAtIfNotPresent(ScatterEntry* table, uint32_t hash, const KeyPointer& key, const void* value, const void* extra);
-    void BSTScatterTableBase_Rehash();
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl(const KeyPointer& key, const void* value, const void* extra);
-};
-
-// Inserts the key, growing the table until the insert finds room.
-bool KeyedTable::BSTScatterTableBase_SetAtIfNotPresentImpl(const KeyPointer& key, const void* value, const void* extra)
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC(crc, key.object, 0);
-    uint32_t hash = crc;
-    int result;
-    while ((result = BSTScatterTableKernel_SetAtIfNotPresent(entries, hash, key, value, extra)) == 0)
-        BSTScatterTableBase_Rehash();
-    return result == 1;
-}
-}   // namespace f4m_140f9e130
-
 // @f4 0x140f9eed0
 // hkRefPtr<hknpRagdoll>::~hkRefPtr<hknpRagdoll>   hkrefptr.inl:61
 namespace f4m_140f9eee0 {

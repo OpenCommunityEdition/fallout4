@@ -32,6 +32,7 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "havok/source/behavior/custom/modifier/bslimbik/bsilimbikmodifiersingleton.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsgamebryosequencegeneratorholdersingleton.h"
+#include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/animation/bslimbikmodifierutility.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesidleform.h"
@@ -47,11 +48,11 @@ template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template TESIdleForm * GetFormAsTypeChecked<TESIdleForm>(TESForm *);
-template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>(BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>> const &);
-template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>();
-template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
+template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::BSTArray(BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>> const &);
+template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::BSTArray();
+template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree();
+template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTScrapSet<SubgraphIdentifier>::BSTScrapSet();
 template BSTSmallArray<SubgraphHandle, 2>::BSTSmallArray(BSTSmallArray<SubgraphHandle, 2> const &);
@@ -60,10 +61,10 @@ template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(AnimationGraphData::WeightedClipData *, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
-template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::~BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>();
-template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
-template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
+template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::~BSTArray();
+template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
+template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase();
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template BSTScrapSet<SubgraphIdentifier>::~BSTScrapSet();
 template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -83,6 +84,7 @@ template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet
 template AnimationClipDataSingleton * BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>::Create();
 template BGSAnimationSubGraphDataSingleton * BSTSingletonSDMOpStaticBuffer<BGSAnimationSubGraphDataSingleton>::Create();
 template BGSGamebryoSequenceGeneratorHolderSingleton * BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>::Create();
+template BGSSynchronizedAnimationManager * BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>::Create();
 template BSLimbIKModifierUtility * BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::Create();
 template BSStateMachineCallbackSingleton * BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::Create();
 template BSiStateTaggingListenerSingleton * BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::Create();
@@ -90,6 +92,7 @@ template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet
 template void BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>::Destroy(AnimationClipDataSingleton *);
 template void BSTSingletonSDMOpStaticBuffer<BGSAnimationSubGraphDataSingleton>::Destroy(BGSAnimationSubGraphDataSingleton *);
 template void BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>::Destroy(BGSGamebryoSequenceGeneratorHolderSingleton *);
+template void BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>::Destroy(BGSSynchronizedAnimationManager *);
 template void BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::Destroy(BSLimbIKModifierUtility *);
 template void BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::Destroy(BSiStateTaggingListenerSingleton *);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::DestructItems(unsigned int, unsigned int);
@@ -99,29 +102,33 @@ template NiQuaternion const * BSTInterpolatorData<NiQuaternion>::GetItemData() c
 template NiQuaternion * BSTInterpolatorData<NiQuaternion>::GetItemDataRW() const;
 template unsigned short const * BSTInterpolatorData<NiPoint3>::GetTimeData() const;
 template unsigned short * BSTInterpolatorData<NiPoint3>::GetTimeDataRW() const;
-template void BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<AnimationClipDataSingleton, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BGSSynchronizedAnimationManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSiStateTaggingListenerSingleton, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer<BGSAnimationSubGraphDataSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager, BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::InitSDM();
 template bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::InitialReserve(unsigned int);
 template bool BSTInterpolatorData<NiQuaternion>::IsValid() const;
 template bool BSTInterpolatorData<NiQuaternion>::IsZeroBased() const;
-template void BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<AnimationClipDataSingleton, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BGSSynchronizedAnimationManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSiStateTaggingListenerSingleton, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer<BGSAnimationSubGraphDataSingleton>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BGSSynchronizedAnimationManager, BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::KillSDM();
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -132,16 +139,17 @@ template AnimationGraphData::WeightedClipData const * BSTObjectArena<AnimationGr
 template void * BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSAnimationSubGraphDataSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<BGSSynchronizedAnimationManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::QBuffer();
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer<AnimationClipDataSingleton>>>::QInitialized();
-template BGSGamebryoSequenceGeneratorHolderSingleton & BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSBehaviorGraphSwapSingleton & BSTSingletonSDM<BSBehaviorGraphSwapSingleton, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSLimbIKModifierUtility & BSTSingletonSDM<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSStateMachineCallbackSingleton & BSTSingletonSDM<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSiStateTaggingListenerSingleton & BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSGamebryoSequenceGeneratorHolderSingleton & BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSBehaviorGraphSwapSingleton & BSTSingletonSDM<BSBehaviorGraphSwapSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSLimbIKModifierUtility & BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSStateMachineCallbackSingleton & BSTSingletonSDM<BSStateMachineCallbackSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSiStateTaggingListenerSingleton & BSTSingletonSDM<BSiStateTaggingListenerSingleton, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BGSGamebryoSequenceGeneratorHolderSingleton & BSTSingletonSDMBase<BSTSDMTraits<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer<BGSGamebryoSequenceGeneratorHolderSingleton>>>::QInstance();
 template BSBehaviorGraphSwapSingleton & BSTSingletonSDMBase<BSTSDMTraits<BSBehaviorGraphSwapSingleton, BSTSingletonSDMOpStaticBuffer<BSBehaviorGraphSwapSingleton>>>::QInstance();
 template BSLimbIKModifierUtility & BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::QInstance();

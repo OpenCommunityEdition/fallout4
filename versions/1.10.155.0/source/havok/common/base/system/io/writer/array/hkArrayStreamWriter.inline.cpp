@@ -25,4 +25,5 @@ template void hkArrayBase<unsigned char *>::clear();
 template void hkArray<unsigned char *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<unsigned char *>::getCapacity() const;
 template void hkArray<unsigned char *, hkContainerHeapAllocator>::pushBack(unsigned char *const &);
+template void hkArrayBase<unsigned char *>::removeAtAndCopy(int);
 template void hkArrayBase<char>::setSizeUnchecked(int);

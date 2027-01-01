@@ -34,7 +34,7 @@ template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehavior
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>>::BSTSingletonImplicit();
 template CombatBehaviorContext<CombatBehaviorContextBow>::CombatBehaviorContext();
 template CombatBehaviorStaticBlackboard<CombatBehaviorContextBow, CombatBehaviorContextBase>::CombatBehaviorStaticBlackboard();
-template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
+template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::CombatBehaviorTreeCreateContextNode1(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObjectBase();
@@ -42,7 +42,7 @@ template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<Co
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatBehaviorContext<CombatBehaviorContextBow>::~CombatBehaviorContext();
 template CombatBehaviorStaticBlackboard<CombatBehaviorContextBow, CombatBehaviorContextBase>::~CombatBehaviorStaticBlackboard();
-template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::~CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>();
+template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::~CombatBehaviorTreeCreateContextNode1();
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::~CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::~CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::~CombatBehaviorTreeNodeObjectBase();

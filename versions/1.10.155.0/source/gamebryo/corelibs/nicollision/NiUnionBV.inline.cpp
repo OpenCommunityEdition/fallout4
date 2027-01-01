@@ -7,9 +7,9 @@ class __declspec(dllexport) NiUnionBV;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>::NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>(unsigned int, unsigned int);
+template NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<NiBoundingVolume *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>::~NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>();
+template NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>::~NiTArray();
 template NiTPrimitiveArray<NiBoundingVolume *>::~NiTPrimitiveArray();
 template unsigned int NiTArray<NiBoundingVolume *, NiTMallocInterface<NiBoundingVolume *>>::AddFirstEmpty(NiBoundingVolume *const &);
 template NiBoundingVolume ** NiTMallocInterface<NiBoundingVolume *>::Allocate(unsigned int);

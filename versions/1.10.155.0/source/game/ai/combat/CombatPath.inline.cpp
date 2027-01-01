@@ -31,7 +31,7 @@ template bool BSPathingStreamRead::Read<BSPathingGoal>(BSPathingGoal &);
 template bool BSPathingStreamWrite::Write<BSPathingGoal>(BSPathingGoal const &);
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::BSTArrayConstIterator(BSTTuple<BGSWorldLocation, float> const *);
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::~BSTArrayConstIterator();
-template BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSActorPathingMessageQueue, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> const &) const;
 template BSTTuple<BGSWorldLocation, float> & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSWorldLocation, float> const & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int) const;

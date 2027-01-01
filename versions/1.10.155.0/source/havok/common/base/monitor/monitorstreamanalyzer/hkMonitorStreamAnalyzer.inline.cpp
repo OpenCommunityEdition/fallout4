@@ -49,6 +49,7 @@ template void hkDeallocateStack<hkMonitorStreamAnalyzer::Node *>(hkMonitorStream
 template void hkAlgorithm::quickSort<hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(hkMonitorStreamAnalyzerPrintByTypeInfo const *, hkMonitorStreamAnalyzerPrintByTypeInfo const *)>(hkMonitorStreamAnalyzerPrintByTypeInfo **, int, bool (*)(hkMonitorStreamAnalyzerPrintByTypeInfo const *, hkMonitorStreamAnalyzerPrintByTypeInfo const *));
 template void hkAlgorithm::quickSortRecursive<hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(hkMonitorStreamAnalyzerPrintByTypeInfo const *, hkMonitorStreamAnalyzerPrintByTypeInfo const *)>(hkMonitorStreamAnalyzerPrintByTypeInfo **, int, int, bool (*)(hkMonitorStreamAnalyzerPrintByTypeInfo const *, hkMonitorStreamAnalyzerPrintByTypeInfo const *));
 template hkArray<char, hkContainerDebugAllocator>::hkArray();
+template hkArray<double, hkContainerHeapAllocator>::hkArray(int, double const &);
 template hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>::hkArray(hkMonitorStreamAnalyzer::Node **, int, int);
 template hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerTempAllocator>::hkArray();
@@ -160,6 +161,7 @@ template void hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>::clear
 template void hkArray<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::copy(hkMonitorStreamAnalyzer::Node **, hkMonitorStreamAnalyzer::Node *const *, int);
 template hkArrayBase<hkMonitorStreamAnalyzer::Node *> & hkArrayBase<hkMonitorStreamAnalyzer::Node *>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkMonitorStreamAnalyzer::Node *> const &, hkTrait::TraitBool<1>);
+template char * hkArrayBase<char>::expandByUnchecked(int);
 template hkResult hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::get(char const *, unsigned int *) const;
 template hkResult hkPointerMap<void const *, char const *, hkContainerHeapAllocator>::get(void const *, char const **) const;
 template int hkArrayBase<double>::getCapacity() const;

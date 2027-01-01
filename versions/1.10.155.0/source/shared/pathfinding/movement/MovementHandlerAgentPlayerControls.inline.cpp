@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentPlayerControls.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Movement { struct __declspec(dllexport) MaxSpeeds; }
+class __declspec(dllexport) MovementVector;
 namespace MovementLargeDelta { struct __declspec(dllexport) CurrentState; }
 namespace MovementLargeDelta { struct __declspec(dllexport) DesiredState; }
 namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
@@ -21,6 +22,7 @@ struct __declspec(dllexport) IMovementSetPlayerControls;
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementlargedelta.h"
+#include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -42,12 +44,12 @@ template IMovementSelectIdle * IMovementControllerRegisterInterface::GetInterfac
 template bool BSPathingStreamRead::Read<bool>(bool &);
 template bool BSPathingStreamRead::ReadEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT &);
 template bool BSPathingStreamWrite::WriteEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT);
-template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::BSTDerivedCreator();
-template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
+template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::~AutoRegisterMovementAgentCreator();
 template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::Create() const;

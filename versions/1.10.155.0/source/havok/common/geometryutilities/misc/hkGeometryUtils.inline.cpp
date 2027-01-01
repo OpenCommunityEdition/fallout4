@@ -26,6 +26,9 @@ template void hkAlgorithm::quickSort<weldVerticesVirtualNs::VertexRef, hkAlgorit
 template void hkAlgorithm::quickSort<triInfo, sortByIndex>(triInfo *, int, sortByIndex);
 template void hkAlgorithm::quickSort<triInfo, sortByKey>(triInfo *, int, sortByKey);
 template void hkAlgorithm::swap<unsigned int>(unsigned int &, unsigned int &);
+template hkArray<hkRadixSort::SortData32, hkContainerHeapAllocator>::hkArray(int);
+template hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::hkArray(int);
+template hkArray<triInfo, hkContainerTempAllocator>::hkArray(int);
 template hkArrayBase<weldVerticesVirtualNs::VertexRef>::hkArrayBase();
 template hkArrayBase<triInfo>::hkArrayBase();
 template hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::~hkArray();
@@ -47,6 +50,7 @@ template void hkArrayBase<weldVerticesVirtualNs::VertexRef>::clear();
 template void hkArrayBase<triInfo>::clear();
 template void hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<triInfo, hkContainerTempAllocator>::clearAndDeallocate();
+template hkGeometry::Triangle * hkArrayBase<hkGeometry::Triangle>::expandByUnchecked(int);
 template int hkArrayBase<weldVerticesVirtualNs::VertexRef>::getCapacity() const;
 template int hkArrayBase<triInfo>::getCapacity() const;
 template int hkArrayBase<triInfo>::getSize() const;

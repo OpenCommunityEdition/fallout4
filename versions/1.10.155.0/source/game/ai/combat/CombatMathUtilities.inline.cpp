@@ -1385,7 +1385,7 @@ template void CombatMathUtilities::SetShapeLocation<CombatMathUtilities::Cone>(C
 template void CombatMathUtilities::SetShapeLocation<CombatMathUtilities::HalfSpace>(CombatMathUtilities::Shape &, NiPoint3 const &);
 template void CombatMathUtilities::SetShapeLocation<CombatMathUtilities::Point>(CombatMathUtilities::Shape &, NiPoint3 const &);
 template void CombatMathUtilities::SetShapeLocation<CombatMathUtilities::Sphere>(CombatMathUtilities::Shape &, NiPoint3 const &);
-template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>();
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::BSTArray();
 template BSTArrayConstIterator<CombatMathUtilities::GenericShape>::BSTArrayConstIterator(BSTArrayConstIterator<CombatMathUtilities::GenericShape> const &);
 template BSTArrayIterator<CombatMathUtilities::GenericShape>::BSTArrayIterator(CombatMathUtilities::GenericShape *);
 template BSTArrayIterator<CombatMathUtilities::GenericShape>::BSTArrayIterator(BSTArrayIterator<CombatMathUtilities::GenericShape> const &);
@@ -1427,7 +1427,7 @@ template CombatMathUtilities::SweptShape<CombatMathUtilities::Point>::SweptShape
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Point>::SweptShape(CombatMathUtilities::Point const &, NiPoint3 const &, bool);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>::SweptShape(CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere> const &);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>::SweptShape(CombatMathUtilities::Sphere const &, NiPoint3 const &, bool);
-template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::~BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>();
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
 template BSTArrayIterator<CombatMathUtilities::GenericShape>::~BSTArrayIterator();
 template BSTSmallArray<NiPoint3, 4>::~BSTSmallArray();
 template BSTArrayIterator<CombatMathUtilities::GenericShape> const & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator=(BSTArrayIterator<CombatMathUtilities::GenericShape> const &);

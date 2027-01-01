@@ -9,4 +9,4 @@ namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 #include "bssystem/bstsmartpointer.h"
 
 template void BSSwap<BSScript::IComplexType *>(BSScript::IComplexType *&, BSScript::IComplexType *&);
-template BSScript::StructTypeInfo * BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template BSScript::StructTypeInfo * BSTSmartPointer<BSScript::StructTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;

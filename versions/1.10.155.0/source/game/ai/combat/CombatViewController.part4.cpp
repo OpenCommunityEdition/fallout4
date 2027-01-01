@@ -1023,26 +1023,6 @@ bool lambda_ea34f255(ManagedObject* const& object)
 }
 }   // namespace f4m_1409bce30
 
-// @f4 0x1409bce90
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath,void,CombatPathStateChangeEvent const &>::CreateDelegate<&CombatViewControllerPath::ProcessEvent>   combatdelegate.h:88
-namespace f4m_1409bcea0 {
-void CombatPtr_ctor(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction(void);
-
-struct Object {
-    uint8_t pad0[0x10];
-    void* vtable;
-};
-
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate(void* apArg1)
-{
-    CombatPtr_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction;
-    return apArg1;
-}
-}   // namespace f4m_1409bcea0
-
 // @f4 0x1409bcec0
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatViewControllerPath,void,CombatPathStateChangeEvent const &>::EvaluateFunction<&CombatViewControllerPath::ProcessEvent>   combatdelegate.h:88
 namespace f4m_1409bced0 {

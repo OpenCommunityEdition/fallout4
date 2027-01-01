@@ -3718,56 +3718,6 @@ bool lambda_7404c88b(ManagedObject* const& object)
 }
 }   // namespace f4m_142857e30
 
-// @f4 0x142857eb0
-// FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal *,int __cdecl(BSDeferredDecal::BSDFDecal *,BSDeferredDecal::BSDFDecal *),BSScrapArrayAllocator,BSDeferredDecal::BSDFDecal *>   bstarrayalg.inl:286
-namespace f4m_142857ec0 {
-class BSDeferredDecal { public: class BSDFDecal; };
-class BSScrapArrayAllocator
-{
-public:
-    void* m_scrapHeap;
-    void* data;
-    unsigned int capacity;
-};
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(this->data)[i]; }
-};
-template<class T, class Compare, class Allocator, class Value>
-unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>&, const Value&, Compare&);
-// src: PC_PDB_2019 0x142857ec0
-template<>
-unsigned int FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, int(BSDeferredDecal::BSDFDecal*, BSDeferredDecal::BSDFDecal*), BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal*>(const BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>& arArray, BSDeferredDecal::BSDFDecal* const& arValue, int(&arFunctor)(BSDeferredDecal::BSDFDecal*, BSDeferredDecal::BSDFDecal*))
-{
-    unsigned int end = arArray.size;
-    if (end)
-    {
-        unsigned int start = 0;
-        --end;
-        while (start != end)
-        {
-            unsigned int middle = start + ((end - start) >> 1);
-            if (arFunctor(arValue, arArray[middle]) < 0)
-            {
-                if (middle <= start)
-                    break;
-                end = middle - 1;
-            }
-            else
-                start = middle + 1;
-        }
-        if (arFunctor(arValue, arArray[start]) < 0)
-            return start;
-        if (start == arArray.size - 1)
-            return ~0u;
-        return start + 1;
-}
-    return ~0u;
-}
-}   // namespace f4m_142857ec0
-
 // @f4 0x142857f60
 // BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::ForEach<<lambda_013b46da927b473b7e31c8b1de839da0> >   bstarray.h:700
 namespace f4m_142857f70 {
@@ -4175,63 +4125,6 @@ void Manager::ShadowSceneNode_ForEachDecal(void* value)
 }
 }   // namespace f4m_142858160
 
-// @f4 0x1428581e0
-// SortedInsertLast<BSDeferredDecal::BSDFDecal *,int __cdecl(BSDeferredDecal::BSDFDecal *,BSDeferredDecal::BSDFDecal *),BSScrapArrayAllocator>   bstarrayalg.inl:355
-namespace f4m_1428581f0 {
-namespace BSDeferredDecal
-{
-    class BSDFDecal;
-}
-
-// The engine's dynamic array.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-    unsigned int Add(const T& aValue)
-    {
-        unsigned int uiCapacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(T));
-        if (uiIndex != (unsigned int)-1) {
-            ConstructItems<const T&>(uiIndex, 1, aValue);
-        }
-        return uiIndex;
-    }
-    bool Insert(unsigned int auiIndex, const T& aValue);
-private:
-    template <class P0>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0);
-        }
-    }
-};
-
-template <class T, class Functor, class Allocator, class Key>
-unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, const Key& arValue, Functor& arFunctor);
-
-template <class T, class Functor, class Allocator>
-unsigned int SortedInsertLast(BSTArray<T, Allocator>& arArray, const T& arValue, Functor& arFunctor);
-
-typedef int DecalCompare(BSDeferredDecal::BSDFDecal*, BSDeferredDecal::BSDFDecal*);
-
-// src: PC_PDB_2019 0x1428581f0
-template <>
-unsigned int SortedInsertLast<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrapArrayAllocator>(
-    BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>& arArray, BSDeferredDecal::BSDFDecal* const& aValue,
-    DecalCompare& arFunctor)
-{
-    unsigned int uiIndex = FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal*>(arArray, aValue, arFunctor);
-    if (uiIndex == (unsigned int)-1) {
-        return arArray.Add(aValue);
-    }
-    arArray.Insert(uiIndex, aValue);
-    return uiIndex;
-}
-}   // namespace f4m_1428581f0
-
 // @f4 0x142858280
 // BSVisit::TraverseScenegraphGeometries<<lambda_0c5e14d161c3425ef3ae8145bcc7f14c> >   bsnodevisitation.h:165
 namespace f4m_142858290 {
@@ -4572,68 +4465,6 @@ struct Lambda_142858650
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<Lambda_142858650>(NiAVObject*, Lambda_142858650&);
 }   // namespace f4m_142858650
 
-// @f4 0x142858710
-// BSScrapArray<BSDeferredDecal::BSDFDecal *>::BSScrapArray<BSDeferredDecal::BSDFDecal *>   bsscraparray.inl:35
-namespace f4m_142858720 {
-class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSDeferredDecal::BSDFDecal*>: a BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>.
-class BSDeferredDecal_BSDFDecalPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSDeferredDecal_BSDFDecalPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSDeferredDecal_BSDFDecalPtrScrapArray* BSDeferredDecal_BSDFDecalPtrScrapArray::BSScrapArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSDeferredDecal_BSDFDecal*));
-    return this;
-}
-}   // namespace f4m_142858720
-
-// @f4 0x142858780
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>   bstarray.inl:56
-namespace f4m_142858790 {
-class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>
-class BSDeferredDecal_BSDFDecalPtrScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSDeferredDecal_BSDFDecalPtrScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSDeferredDecal_BSDFDecalPtrScrapBSTArray* BSDeferredDecal_BSDFDecalPtrScrapBSTArray::BSTArray(uint32_t count)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSDeferredDecal_BSDFDecal*));
-    return this;
-}
-}   // namespace f4m_142858790
-
 // @f4 0x142858860
 // BSGeometryListCullingProcess::BSGeometryListCullingProcess   bsgeometrylistcullingprocess.h:55
 namespace f4m_142858870 {
@@ -4734,38 +4565,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_142858bc0
-
-// @f4 0x142858be0
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::~BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_142858bf0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_142858bf0
 
 // @f4 0x142858c50
 // BSTArray<BSCullingGroup,BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<BSCullingGroup,BSTAlignedHeapArrayAllocator<16>::Allocator>   bstarray.inl:155
@@ -4937,29 +4736,6 @@ void* ImageSpaceEffectParam::BSImagespaceShaderCopyParam_scalar_deleting_destruc
 }
 }   // namespace f4m_142859010
 
-// @f4 0x142859060
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_142859070 {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_142859070
-
 // @f4 0x1428590c0
 // BSTArray<BSCullingGroup,BSTAlignedHeapArrayAllocator<16>::Allocator>::Add   bstarray.inl:616
 namespace f4m_1428590d0 {
@@ -4979,53 +4755,6 @@ uint32_t AppendDefaultAlignedEntryOfSize170(uint8_t* fields) {
     return index;
 }
 }   // namespace f4m_1428590d0
-
-// @f4 0x142859120
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_142859130 {
-struct BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
-class ScrapHeap;
-
-// BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>
-struct BSDeferredDecal_BSDFDecalPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSDeferredDecal_BSDFDecalPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSDeferredDecal_BSDFDecal*));
-}
-}   // namespace f4m_142859130
-
-// @f4 0x1428591f0
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142859200 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_2(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_2(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_142859200
 
 // @f4 0x142859250
 // BSTArray<BSCullingGroup,BSTAlignedHeapArrayAllocator<16>::Allocator>::Clear   bstarray.inl:1188
@@ -5114,15 +4843,6 @@ void BSTArray_ConstructDefaultItems(Arr_142859320* arr, uint32_t start, uint32_t
 }
 }   // namespace f4m_142859320
 
-// @f4 0x142859420
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_142859430 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_142859430
-
 // @f4 0x142859440
 // BSTArray<BSCullingGroup,BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems   bstarray.inl:1452
 namespace f4m_142859450 {
@@ -5205,85 +4925,6 @@ const void* BGSProcedureRangeExecState::BSGeometryListCullingProcess_GetRTTI() c
     return &BSGeometryListCullingProcess_ms_RTTI;
 }
 }   // namespace f4m_142859510
-
-// @f4 0x142859510
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_142859520 {
-class PointerScrapArray_142859520 : public BSScrapArrayAllocator
-{
-public:
-    void BSTArray_InitialReserve(uint32_t count);
-
-    BSTArrayBase base;      // 0x18
-};
-
-// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// Reserves room for count pointers.
-void PointerScrapArray_142859520::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, count, sizeof(void*));
-}
-}   // namespace f4m_142859520
-
-// @f4 0x142859550
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::Insert   bstarray.inl:745
-namespace f4m_142859560 {
-// The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;      // 0x00
-    void* items;          // 0x08
-    uint32_t capacity;    // 0x10
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-// The engine's array whose storage comes from a scrap heap.  src: reasoned name
-class ScrapArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;    // 0x18
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-bool BSTArray_Insert(ScrapArray* array, uint32_t position, void* const& entry)
-{
-    ScrapArrayAllocatorFunctor allocator(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
-                                  array->capacity, position, sizeof(void*));
-    if (inserted)
-    {
-        void** slot = static_cast<void**>(array->items) + position;
-        if (slot)
-            *slot = entry;
-    }
-    return inserted;
-}
-}   // namespace f4m_142859560
-
-// @f4 0x1428595d0
-// BSTArray<BSDeferredDecal::BSDFDecal *,BSScrapArrayAllocator>::InsertUninitialized   bstarray.inl:1024
-namespace f4m_1428595e0 {
-struct Array_1428595e0 {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-uint32_t BSTArrayBase_InsertUninitialized(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Adds count uninitialized 8-byte items to the scrap-heap array (BSTArrayBase_InsertUninitialized).
-uint32_t BSTArray_InsertUninitialized(Array_1428595e0* array, uint32_t count)
-{
-    uint32_t capacity = array->allocator.capacity;
-    void* data = array->allocator.data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    return BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, count, 8);
-}
-}   // namespace f4m_1428595e0
 
 // @f4 0x142859780
 // BSImagespaceShaderLensFlare::QueueLight   bsimagespaceshaderlensflare.h:195

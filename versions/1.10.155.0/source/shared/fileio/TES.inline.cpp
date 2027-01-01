@@ -1,14 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TES.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace LoadingStatusChanged { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) TES;
 class __declspec(dllexport) GridArray;
 class __declspec(dllexport) AddCellGrassTask;
 class __declspec(dllexport) TESWaterSystem;
-class __declspec(dllexport) TES;
+class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) NiNode;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESWorldSpace;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) TESObjectLAND;
@@ -28,6 +31,15 @@ class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSPerformanceTimer;
 class __declspec(dllexport) NiPoint3;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSPrecisionTimer;
+class __declspec(dllexport) BSLight;
+class __declspec(dllexport) NiTexture;
+namespace BSResource { class __declspec(dllexport) Stream; }
+namespace BSResource { class __declspec(dllexport) StreamBase; }
+class __declspec(dllexport) BSTriShape;
+class __declspec(dllexport) Main;
+#endif
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsperformancetimer.h"
@@ -65,6 +77,7 @@ class __declspec(dllexport) NiPoint3;
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshadermanager.h"
+#include "bsshader/shadowscenenode.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bssystem/bstsmartpointer.h"
 #include "bssystemutilities/bssystemutility.h"
@@ -94,12 +107,13 @@ class __declspec(dllexport) NiPoint3;
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tes.local.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesmodeldb.h"
-#include "shared/havok/exteriorcellsingleton.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/havok/focollisionlistener.h"
 #include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/gridarray.h"
@@ -119,6 +133,21 @@ class __declspec(dllexport) NiPoint3;
 #include "shared/tesforms/world/tesworldspace.h"
 #include "shared/water/bgsautowater.h"
 #include "shared/water/teswater.h"
+#ifdef BETAVERSION
+#include "bscore/bsprecisiontimer.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstscraphashmap.h"
+#include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourcestreambase.h"
+#include "bsshader/bslight.h"
+#include "bsshader/bstreenode.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystemmonitor/bssystemmonitor.h"
+#include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "shared/regions/tesregion.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -173,16 +202,18 @@ template BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::BST
 template BSTArrayConstIterator<TESObjectCELL *>::BSTArrayConstIterator(TESObjectCELL *const *);
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayConstIterator(BSTTuple<TESActorBase *, unsigned short> const *);
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>> const &);
+template BSTArrayConstIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::BSTArrayConstIterator(NiPointer<BSDeferredDecal::BSDFDecal> const *);
 template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::BSTArrayIterator(BSTEventSink<CellAttachDetachEvent> **);
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::BSTArrayIterator(BSTEventSink<LoadingStatusChanged::Event> **);
 template BSTArrayIterator<TESObjectCELL *>::BSTArrayIterator(TESObjectCELL **);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayIterator(BSTTuple<TESActorBase *, unsigned short> *);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayIterator(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> const &);
+template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::BSTArrayIterator(NiPointer<BSDeferredDecal::BSDFDecal> *);
 template BSTEventSink<PositionPlayerEvent>::BSTEventSink();
 template BSTEventSource<CellAttachDetachEvent>::BSTEventSource();
 template BSTEventSource<LoadingStatusChanged::Event>::BSTEventSource();
 template BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::BSTSingletonImplicit();
-template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(TESModelDB::TESQueuedHandles *);
+template BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(TESModelDB::TESQueuedHandles *);
 template BSTTuple<TESActorBase *, unsigned short>::BSTTuple(TESActorBase *const &, unsigned short const &);
 template BSTTuple<TESActorBase *, unsigned short>::BSTTuple();
 template NiPointer<BSFadeNode>::NiPointer(BSFadeNode *);
@@ -215,14 +246,16 @@ template BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::~BSTArray
 template BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<TESObjectCELL *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::~BSTArrayIterator();
 template BSTArrayIterator<TESObjectCELL *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::~BSTArrayIterator();
+template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::~BSTArrayIterator();
 template BSTEventSink<PositionPlayerEvent>::~BSTEventSink();
 template BSTEventSource<CellAttachDetachEvent>::~BSTEventSource();
 template BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::~BSTSingletonImplicit();
-template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
 template BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>::~Entry();
 template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>::~Entry();
 template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>::~Entry();
@@ -237,7 +270,7 @@ template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BG
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits>>, 512>::StreamRequest::~StreamRequest();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest::~StreamRequest();
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> const & BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::operator=(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> const &);
-template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::operator=(TESModelDB::TESQueuedHandles *);
+template BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<TESModelDB::TESQueuedHandles, ::BSTSmartPointerGamebryoRefCount>::operator=(TESModelDB::TESQueuedHandles *);
 template NiPointer<BSFadeNode> & NiPointer<BSFadeNode>::operator=(BSFadeNode *);
 template NiPointer<ImageSpaceModifierInstance> & NiPointer<ImageSpaceModifierInstance>::operator=(NiPointer<ImageSpaceModifierInstance> const &);
 template NiPointer<NiAVObject> & NiPointer<NiAVObject>::operator=(NiPointer<NiAVObject> const &);
@@ -249,6 +282,7 @@ template bool BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::oper
 template bool BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *> const &) const;
 template bool BSTArrayConstIterator<TESObjectCELL *>::operator!=(BSTArrayConstIterator<TESObjectCELL *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::operator!=(BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>> const &) const;
+template bool BSTArrayConstIterator<NiPointer<BSDeferredDecal::BSDFDecal>>::operator!=(BSTArrayConstIterator<NiPointer<BSDeferredDecal::BSDFDecal>> const &) const;
 template BSTEventSink<CellAttachDetachEvent> *const & BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LoadingStatusChanged::Event> *const & BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESBoundObject *const & BSTArray<TESBoundObject *, BSScrapArrayAllocator>::operator[](unsigned int) const;
@@ -278,7 +312,7 @@ template unsigned int BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHe
 template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::AddUninitialized();
-template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::CallFactoryCreate(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, char const *, BSMaterialDB::DBTraits::ArgsType const &, BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSIntToType<0>);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::CallFactoryCreate(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> &, char const *, BSMaterialDB::DBTraits::ArgsType const &, BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSIntToType<0>);
 template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::Clear(bool);
@@ -324,11 +358,11 @@ template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BS
 template struct Emit<const NiPointer<NiDirectionalLight> & (Sun::*)() const, &Sun::GetSunLight>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetThreadAllowChanges>;
 template void SettingT<INIPrefSettingCollection>::InitCollection();
-template void BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BGSAutoWater, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<ModelLoader, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<TESDataHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<TESIdleManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<TESWaterSystem, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::InitSDM();
@@ -340,11 +374,11 @@ template bool BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::InsertUninitiali
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::IsBlack(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template bool NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::IsEmpty() const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::IsRed(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
-template void BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BGSAutoWater, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<ModelLoader, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<TESDataHandler, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<TESIdleManager, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<TESWaterSystem, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::KillSDM();
@@ -376,20 +410,19 @@ template void * BSTSingletonSDMOpStaticBuffer<TESIdleManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<TESWaterSystem>::QBuffer();
 template INIPrefSettingCollection & SettingT<INIPrefSettingCollection>::QCollection();
 template bool BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::QInitialized();
-template ExteriorCellSingleton & BSTSingletonExplicit<ExteriorCellSingleton>::QInstance();
 template CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton & BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::QInstance();
-template BGSAutoWater & BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BGSGrassManager & BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template Calendar & BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template FOCollisionListener & BSTSingletonSDM<FOCollisionListener, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template MenuControls & BSTSingletonSDM<MenuControls, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template MessageMenuManager & BSTSingletonSDM<MessageMenuManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSPrecomputedVisibility::MultiCellVisibilityData & BSTSingletonSDM<BSPrecomputedVisibility::MultiCellVisibilityData, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template NavMeshObstacleManager & BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template PipboyDataManager & BSTSingletonSDM<PipboyDataManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template SubtitleManager & BSTSingletonSDM<SubtitleManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template TESWaterSystem & BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template UIMessageQueue & BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSAutoWater & BSTSingletonSDM<BGSAutoWater, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSGrassManager & BSTSingletonSDM<BGSGrassManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template Calendar & BSTSingletonSDM<Calendar, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template FOCollisionListener & BSTSingletonSDM<FOCollisionListener, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MenuControls & BSTSingletonSDM<MenuControls, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MessageMenuManager & BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSPrecomputedVisibility::MultiCellVisibilityData & BSTSingletonSDM<BSPrecomputedVisibility::MultiCellVisibilityData, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template NavMeshObstacleManager & BSTSingletonSDM<NavMeshObstacleManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template PipboyDataManager & BSTSingletonSDM<PipboyDataManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template SubtitleManager & BSTSingletonSDM<SubtitleManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template TESWaterSystem & BSTSingletonSDM<TESWaterSystem, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template UIMessageQueue & BSTSingletonSDM<UIMessageQueue, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BGSAutoWater & BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::QInstance();
 template BGSGrassManager & BSTSingletonSDMBase<BSTSDMTraits<BGSGrassManager, BSTSingletonSDMOpStaticBuffer<BGSGrassManager>>>::QInstance();
 template Calendar & BSTSingletonSDMBase<BSTSDMTraits<Calendar, BSTSingletonSDMOpStaticBuffer<Calendar>>>::QInstance();
@@ -433,7 +466,6 @@ template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BS
 template BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
 template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
 template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
-template ExteriorCellSingleton *& BSTSingletonExplicit<ExteriorCellSingleton>::QinstancePtr();
 template void BSTEventSource<CellAttachDetachEvent>::RegisterSink(BSTEventSink<CellAttachDetachEvent> *);
 template void BSTEventSource<LoadingStatusChanged::Event>::RegisterSink(BSTEventSink<LoadingStatusChanged::Event> *);
 template void BSTSmartPointerGamebryoRefCount<TESModelDB::TESQueuedHandles>::Release(TESModelDB::TESQueuedHandles *);
@@ -494,9 +526,126 @@ template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> BSTArray<
 template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>> BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *> BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<NiPointer<BSDeferredDecal::BSDFDecal>> BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::end();
 template NiTexture * NiPointer<NiTexture>::getPtr() const;
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, unsigned int &) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSFixedString>(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSFixedString &) const;
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSFixedString const &)>(void (&)(unsigned int const &, BSFixedString const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, unsigned int const &)>(void (&)(BSFixedString const &, unsigned int const &), bool);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSFixedString const &, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template BSTDefaultScrapScatterTable<unsigned int, BSFixedString>::BSTDefaultScrapScatterTable();
+template BSTDefaultScrapScatterTable<BSFixedString, unsigned int>::BSTDefaultScrapScatterTable();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>::BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::BSTHashMapBase();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
+template BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::BSTScatterTableDefaultKVStorage(unsigned int const &, BSFixedString const &);
+template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
+template BSTScrapHashMap<unsigned int, BSFixedString>::BSTScrapHashMap();
+template BSTScrapHashMap<BSFixedString, unsigned int>::BSTScrapHashMap();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template BSTDefaultScrapScatterTable<unsigned int, BSFixedString>::~BSTDefaultScrapScatterTable();
+template BSTDefaultScrapScatterTable<BSFixedString, unsigned int>::~BSTDefaultScrapScatterTable();
+template BSTEventSink<BSSysMonFrameCaptured>::~BSTEventSink();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::~BSTHashMapBase();
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
+template BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::~BSTScatterTableDefaultKVStorage();
+template BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::~BSTScatterTableDefaultKVStorage();
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator();
+template BSTScrapHashMap<unsigned int, BSFixedString>::~BSTScrapHashMap();
+template BSTScrapHashMap<BSFixedString, unsigned int>::~BSTScrapHashMap();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSFixedString const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(unsigned int const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
+template NiPointer<TESWaterObject> & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::Begin();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl();
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, BSFixedString const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, unsigned int const &);
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::End();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl();
+template BSResource::ErrorCode BSResource::EntryDB<BSMaterialDB::DBTraits>::Force(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> const &);
+template NiPointer<BSTreeNode> const & BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template BSFixedString const & BSTArray<BSFixedString, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>::GetAt(unsigned int const &, BSFixedString &) const;
+template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::GetAt(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSFixedString &, unsigned int &) const;
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::GetAt(BSFixedString const &, unsigned int &) const;
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template TESObjectCELL *const & NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::GetAt(unsigned int) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, BSFixedString &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, unsigned int &) const;
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
+template unsigned int NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::GetSize() const;
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
+template bool NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::IsEmpty() const;
+template bool BSSimpleList<TESRegion *>::IsInList(TESRegion *const &) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, BSFixedString const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, unsigned int const &);
+template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::QKey() const;
+template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QKey() const;
+template unsigned int const & BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template BSFixedString const & BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template BSFixedString const & BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::QValue() const;
+template unsigned int const & BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QValue() const;
+template BSFixedString const & BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template unsigned int const & BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::RemoveAll();
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>::SetAt(unsigned int const &, BSFixedString const &);
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::SetAt(BSFixedString const &, unsigned int const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BSFixedString const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, unsigned int const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::SetValue(BSFixedString const &);
+template void BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::SetValue(unsigned int const &);
+template void BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>::SetValue(BSFixedString const &);
+template void BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
+template NiAVObject * NiPointer<NiAVObject>::getPtr() const;
+#endif

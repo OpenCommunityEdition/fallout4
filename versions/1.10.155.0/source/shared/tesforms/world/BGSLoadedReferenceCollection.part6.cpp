@@ -2066,33 +2066,6 @@ void QuickSort_f(SortList* list, void* context)
 }
 }   // namespace f4m_14037bd20
 
-// @f4 0x14037bf00
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTSc   bstscattertable.h:1058
-namespace f4m_14037bf10 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_14037bf10
-
 // @f4 0x14037c210
 // FindObjectIterator::ObjectData::ObjectData   bgsloadedreferencecollection.h:81
 namespace f4m_14037c220 {
@@ -2177,22 +2150,6 @@ void* BGSLoadedReferenceCollection_scalar_deleting_destructor(void* object, uint
     return object;
 }
 }   // namespace f4m_14037c850
-
-// @f4 0x14037ccf0
-// TESForm::GetNoAIAcquire   tesform.h:525
-namespace f4m_14037cd00 {
-struct Record_14037cd00
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
-};
-unsigned char TESForm_GetNoAIAcquire(const Record_14037cd00* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 25);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_14037cd00
 
 // @f4 0x14037cfb0
 // BSTHashMapBase<BSTHashMapTraits<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTDefaultScatterTable<unsigned int,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>   bsthashmap.h:238

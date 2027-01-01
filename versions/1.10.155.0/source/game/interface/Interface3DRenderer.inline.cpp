@@ -20,6 +20,7 @@ class __declspec(dllexport) ImageSpaceEffectHUDGlass;
 #include "bsshader/imagespaceeffecthudglass.h"
 #include "bsshader/imagespaceeffectscalableambientobscurancecs.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/shadowscenenode.h"
 #include "bsshader/uishaderfxinfo.h"
 #include "game/interface/interface3drenderer.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
@@ -42,16 +43,19 @@ template unsigned int Find<NiPointer<BSGeometry>, ArrayEqualFunctor<NiPointer<BS
 template unsigned int Find<NiPointer<BSGeometry>, BSTArrayHeapAllocator, NiPointer<BSGeometry>>(BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> const &, NiPointer<BSGeometry> const &);
 template BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray();
 template BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<UIShaderFXInfo>::BSTArrayConstIterator(UIShaderFXInfo const *);
 template BSTArrayIterator<UIShaderFXInfo>::BSTArrayIterator(UIShaderFXInfo *);
+template NiPointer<ShadowSceneNode>::NiPointer();
 template BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::~BSTArray();
-template BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>();
+template BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray();
 template BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<UIShaderFXInfo>::~BSTArrayConstIterator();
 template BSTArrayIterator<UIShaderFXInfo>::~BSTArrayIterator();
+template NiPointer<ShadowSceneNode>::~NiPointer();
+template NiPointer<ShadowSceneNode> & NiPointer<ShadowSceneNode>::operator=(ShadowSceneNode *);
 template bool BSTArrayConstIterator<UIShaderFXInfo>::operator!=(BSTArrayConstIterator<UIShaderFXInfo> const &) const;
 template Interface3D::Renderer *& BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template Interface3D::Renderer *const & BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -61,6 +65,7 @@ template NiPointer<BSGeometry> const & BSTArray<NiPointer<BSGeometry>, BSTArrayH
 template bool ArrayEqualFunctor<Interface3D::Renderer *, Interface3D::Renderer *>::operator()(Interface3D::Renderer *const &, Interface3D::Renderer *const &) const;
 template bool ArrayEqualFunctor<NiPointer<BSGeometry>, NiPointer<BSGeometry>>::operator()(NiPointer<BSGeometry> const &, NiPointer<BSGeometry> const &) const;
 template void std::_Func_class<void, Interface3D::Renderer *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(Interface3D::Renderer *) const;
+template ShadowSceneNode * NiPointer<ShadowSceneNode>::Acquire(ShadowSceneNode *);
 template unsigned int BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Add(Interface3D::Renderer *const &);
 template unsigned int BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::Add(Interface3D::Renderer::LightParams const &);
 template unsigned int BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::Add(NiPointer<BSGeometry> const &);
@@ -76,6 +81,7 @@ template void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator
 template void BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void NiPointer<ShadowSceneNode>::Release(ShadowSceneNode *);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<UIShaderFXInfo> BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin();

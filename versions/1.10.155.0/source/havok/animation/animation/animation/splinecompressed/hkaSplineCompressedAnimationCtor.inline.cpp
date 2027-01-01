@@ -11,6 +11,7 @@
 template void hkArrayUtil::constructWithCopy<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams *, int, hkaSplineCompressedAnimation::TrackCompressionParams const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams *, int, hkTrait::TraitBool<0>);
 template hkaSplineCompressedAnimation::TrackCompressionParams const * hkAddByteOffsetConst<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams const *, __int64);
+template hkArray<float, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::hkArrayBase();
 template hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, unsigned char>::hkEnum();

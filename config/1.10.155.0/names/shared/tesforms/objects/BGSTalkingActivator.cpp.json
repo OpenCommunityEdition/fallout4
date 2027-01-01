@@ -109,8 +109,6 @@
 "?TESForm_SetInitialized@f4m_140305f90@@YAXPEAUBGSTalkingActivator@1@H@Z": "?SetInitialized@TESForm@@QEAAX_N@Z",
 "?TESObjectACTI_ClearData@BGSTalkingActivator@f4m_140305ec0@@QEAAXXZ": "?ClearData@TESObjectACTI@@UEAAXXZ",
 "?TESObjectACTI_InitializeData@f4m_140305e00@@YAXPEAUTalkingActivator@1@@Z": "?InitializeData@TESObjectACTI@@UEAAXXZ",
-"?TESObjectACTI_IsHeadingMarker@f4m_140306c80@@YAEPEBURecord_140306c80@1@@Z": "?IsHeadingMarker@TESObjectACTI@@UEBA_NXZ",
-"?TESObjectACTI_IsHeadtrackMarker@f4m_140306c90@@YAEPEBVBGSMovableStatic@1@@Z": "?IsHeadtrackMarker@TESObjectACTI@@UEBA_NXZ",
 "?TESObjectACTI_LoadActivatorData@f4m_140305f90@@YAXPEAUBGSTalkingActivator@1@PEAVTESFile@1@@Z": "?LoadActivatorData@TESObjectACTI@@QEAAXPEAVTESFile@@@Z",
 "?TESObjectACTI_LoadGame@f4m_1403063e0@@YA_KXZ": "?LoadGame@TESObjectACTI@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESObjectACTI_SaveGame@f4m_140306390@@YA_KXZ": "?SaveGame@TESObjectACTI@@UEAAXPEAVBGSSaveFormBuffer@@@Z",

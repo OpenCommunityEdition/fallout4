@@ -102,7 +102,6 @@
 "?TESBipedModelForm_GetWorldTESModel@f4m_140053010@@YAPEAXPEAX@Z": "?GetWorldTESModel@TESBipedModelForm@@SAPEAVBGSModelMaterialSwap@@PEAVTESForm@@PEAVTESObjectREFR@@@Z",
 "?TESDataHandler_bSaveLoad@f4m_140052c90@@3EA": "?bSaveLoad@TESDataHandler@@1_NA",
 "?TESDataHandler_bSaveLoad@f4m_140052d30@@3EA": "?bSaveLoad@TESDataHandler@@1_NA",
-"?TESForm_GetTemporary@f4m_1400540d0@@YAEPEBURecord_1400540d0@1@@Z": "?GetTemporary@TESForm@@QEBA_NXZ",
 "?TESModel_ClearDataComponent@f4m_140052c90@@YA_KXZ": "?ClearDataComponent@TESModel@@UEAAXXZ",
 "?TESModel_ClearDataComponent@f4m_140052d30@@YA_KXZ": "?ClearDataComponent@TESModel@@UEAAXXZ",
 "?TESModel_dtor@f4m_140052c90@@YA_K_K@Z": "??1TESModel@@UEAA@XZ",

@@ -40,15 +40,15 @@ template ConsoleCommand & BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::opera
 template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template BSStringT<char, -1, DynamicMemoryManagementPol> & BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::GetFirst();
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::GetFirst();
 template struct Emit<unsigned int (Script::*)() const, &Script::GetTextLength>;
 template bool BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInitialized();
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
+template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
+template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
 
 #ifdef BETAVERSION
-template BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount>::operator=(BSGUIOverlay *);
+template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSGUIOverlay *);
 template BSGUIOverlay * BSTSmartPointerIntrusiveRefCount<BSGUIOverlay>::Acquire(BSGUIOverlay *);
 #endif

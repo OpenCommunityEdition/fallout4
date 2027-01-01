@@ -16583,33 +16583,6 @@ void BSTScatterTableBase_SetAtImpl_2(ScatterTable* table, const uint64_t* key, u
 }
 }   // namespace f4m_1405ca1c0
 
-// @f4 0x1405ca2f0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCharacterMorph::Transform,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatt   bstscattertable.h:1058
-namespace f4m_1405ca300 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_4(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_4(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_4(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_4(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_4(object);
-}
-}   // namespace f4m_1405ca300
-
 // @f4 0x1405ca380
 // BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *,float,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESNPC const *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC   bstscattertable.h:1058
 namespace f4m_1405ca390 {

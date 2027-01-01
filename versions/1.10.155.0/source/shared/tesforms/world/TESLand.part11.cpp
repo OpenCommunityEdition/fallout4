@@ -4513,39 +4513,6 @@ TESObjectCELL* LandChildCell::TESObjectLAND_GetSaveParentCell() const
 }
 }   // namespace f4m_1403aa810
 
-// @f4 0x1403aa850
-// TESObjectCELL::HasReferences   tesobjectcell.h:855
-namespace f4m_1403aa860 {
-// TESObjectCELL_HasReferences: whether the 32-bit value at +0x80 is not zero.
-// src: reasoned (name unknown)
-struct Object_1403aa860 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint32_t value;  // 80
-
-    bool TESObjectCELL_HasReferences();
-};
-
-bool Object_1403aa860::TESObjectCELL_HasReferences()
-{
-    return value != 0;
-}
-}   // namespace f4m_1403aa860
-
 // @f4 0x1403aa880
 // TESObjectCELL::IsNodeCulled   tesobjectcell.h:1327
 namespace f4m_1403aa890 {

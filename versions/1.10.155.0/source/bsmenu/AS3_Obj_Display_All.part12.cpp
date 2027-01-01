@@ -1,63 +1,68 @@
-// @f4 0x14223d280
-// Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter *,Scaleform::GFx::AS3::Value>   as3_marshalling.h:1209
 #include "f4_common.h"
+#define _VARIADIC_MAX 10
+#include <algorithm>
+#include <stdarg.h>
+#include <string.h>
 
-class AS3Value_14223d290
-{
-public:
-    AS3Value_14223d290() throw() : flags(0), bonus(0) {}
-    ~AS3Value_14223d290() throw()
-    {
-        if (IsRefCounted())
-            Release();
-    }
+// @f4 0x14223e440
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::BitmapData,24,0,long>   as3_marshalling.h:195
+namespace f4m_1425a7810 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_4() { return 0; }
+}   // namespace f4m_1425a7810
 
-    enum KindType
-    {
-        kNamespace = 9
-    };
+// @f4 0x14223e450
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::BitmapData,27,1,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *>   as3_marshalling.h:195
+namespace f4m_1425a7820 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_5() { return 0; }
+}   // namespace f4m_1425a7820
 
-    KindType GetKind() const { return KindType(flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
-    bool IsWeakRef() const { return (flags >> 9) & 1; }
+// @f4 0x14223e460
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::BitmapData,27,2,Scaleform::GFx::AS3::Instances::fl_geom::Point *>   as3_marshalling.h:195
+namespace f4m_1425a7830 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_6() { return 0; }
+}   // namespace f4m_1425a7830
 
-    void Release()
-    {
-        if (IsWeakRef())
-            AS3_Value_ReleaseWeakRef();
-        else
-            AS3_Value_ReleaseInternal();
-    }
+// @f4 0x14223e930
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject,14,0,Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>   as3_marshalling.h:195
+namespace f4m_1425a78b0 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_16() { return 0; }
+}   // namespace f4m_1425a78b0
 
-    void AS3_Value_ReleaseInternal() throw();   // ReleaseInternal
-    void AS3_Value_ReleaseWeakRef() throw();   // ReleaseWeakRef
+// @f4 0x14223e960
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer,6,0,Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>   as3_marshalling.h:195
+namespace f4m_1425a78e0 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_17() { return 0; }
+}   // namespace f4m_1425a78e0
 
-    uint32_t flags;     // 0x00
-    void* bonus;        // 0x08
-    void* object;       // 0x10
-    void* extra;        // 0x18
-};
+// @f4 0x14223e970
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer,7,1,long>   as3_marshalling.h:195
+namespace f4m_1425a78f0 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_18() { return 0; }
+}   // namespace f4m_1425a78f0
 
-extern char AS3_fl_filters_BitmapFilterTI;   // target type info for the conversion
+// @f4 0x14223e980
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer,7,0,Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>   as3_marshalling.h:195
+namespace f4m_1425a7900 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_19() { return 0; }
+}   // namespace f4m_1425a7900
 
-void AS3_Impl_CoerceInternal(void* vm, void* type, AS3Value_14223d290* result, const AS3Value_14223d290* source) throw();
+// @f4 0x14223e990
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer,8,0,Scaleform::GFx::AS3::Instances::fl_geom::Point *>   as3_marshalling.h:195
+namespace f4m_1425a7910 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_20() { return 0; }
+}   // namespace f4m_1425a7910
 
-namespace Scaleform { namespace GFx { namespace AS3 {
-
-class VM;
-namespace Instances { namespace fl_filters { class BitmapFilter; } }
-typedef ::AS3Value_14223d290 Value;
-
-template <class To, class From>
-void Convert(VM& vm, To& to, const From& from);
-
-// src: PC_PDB_2019 0x14223d290
-template <>
-void Convert<Instances::fl_filters::BitmapFilter*, Value>(VM& vm, Instances::fl_filters::BitmapFilter*& to, const Value& from)
-{
-    Value r;
-    AS3_Impl_CoerceInternal(&vm, &AS3_fl_filters_BitmapFilterTI, &r, &from);
-    to = (Instances::fl_filters::BitmapFilter*)r.object;
-}
-
-} } }
+// @f4 0x14223e9a0
+// Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer,9,0,Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>   as3_marshalling.h:195
+namespace f4m_1425a7920 {
+// Returns zero.
+int AS3_Impl_GetMethodDefArg_21() { return 0; }
+}   // namespace f4m_1425a7920

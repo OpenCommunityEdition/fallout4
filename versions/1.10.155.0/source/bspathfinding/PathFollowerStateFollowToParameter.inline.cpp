@@ -4,5 +4,5 @@
 #include "bspathfinding/movementmodifiers.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> const &);
-template WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>::WeightedModifier(BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> const &, float);
+template BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount> const &);
+template WeightedModifier<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::WeightedModifier(BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount> const &, float);

@@ -12,14 +12,14 @@
 
 template bool BSPathingStreamRead::Read<BSTArray<BSPathingGoal, BSTArrayHeapAllocator>>(BSTArray<BSPathingGoal, BSTArrayHeapAllocator> &);
 template bool BSPathingStreamWrite::Write<BSTArray<BSPathingGoal, BSTArrayHeapAllocator>>(BSTArray<BSPathingGoal, BSTArrayHeapAllocator> const &);
-template AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyHover, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSPathingGoal>::BSTArrayConstIterator(BSPathingGoal const *);
 template BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>::BSTDerivedCreator();
-template AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
+template AutoRegisterCreator<PathingRequestFlyHover, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyHover, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTArrayConstIterator<BSPathingGoal>::~BSTArrayConstIterator();
 template BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>::~BSTDerivedCreator();

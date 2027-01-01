@@ -9,8 +9,8 @@ class __declspec(dllexport) BGSEntryPointFunctionDataActivateChoice;
 #include "game/interface/menus/multiactivatemenu.h"
 #include "shared/tesforms/character/bgsentrypointfunction.h"
 
-template unsigned __int64 BSStrrchr<char, -1, DynamicMemoryManagementPol>(BSStringT<char, -1, DynamicMemoryManagementPol> const &, char);
-template BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::operator=(IMultiActivateUser *);
+template unsigned __int64 BSStrrchr<char, -1, ::DynamicMemoryManagementPol>(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &, char);
+template BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMultiActivateUser, ::BSTSmartPointerIntrusiveRefCount>::operator=(IMultiActivateUser *);
 template BGSEntryPointFunctionDataActivateChoice *& BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
 template IMultiActivateUser * BSTSmartPointerIntrusiveRefCount<IMultiActivateUser>::Acquire(IMultiActivateUser *);
 template void BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::Clear(bool);

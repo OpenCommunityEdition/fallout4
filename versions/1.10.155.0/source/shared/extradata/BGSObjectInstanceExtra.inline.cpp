@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSObjectInstanceExtra.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSObjectInstanceExtra;
 class __declspec(dllexport) BSExtraData;
 struct __declspec(dllexport) INSTANCE_FILTER;
 class __declspec(dllexport) NiAVObject;
@@ -42,7 +43,6 @@ class __declspec(dllexport) TES;
 #include "bsmain/bsdatabuffer.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bstsmartpointer.h"
-#include "game/ai/processlists.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
@@ -54,6 +54,7 @@ class __declspec(dllexport) TES;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
@@ -90,17 +91,19 @@ template void BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::ConstructItem
 template void BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::ConstructItems<BGSMod::Template::Item const *>(unsigned int, unsigned int, BGSMod::Template::Item const *);
 template unsigned int Find<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *>, BSScrapArrayAllocator, BGSKeyword *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> const &, BGSKeyword *const &, unsigned int, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *> const &);
 template unsigned int Find<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> const &, BGSKeyword *const &);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSAttachParentArray const *>(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword *const &, BGSAttachParentArray const *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSAttachParentArray const *>(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword *const &, BGSAttachParentArray const *&) const;
 template BGSKeyword * GetFormAsTypeChecked<BGSKeyword>(TESForm *);
 template BGSAttachParentArray * TESForm::GetFormComponentT<BGSAttachParentArray>();
 template BGSInstanceNamingRulesForm const * TESForm::GetFormComponentT<BGSInstanceNamingRulesForm>() const;
 template BGSMod::Template::Items const * TESForm::GetFormComponentT<BGSMod::Template::Items>() const;
-template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSKeyword *const &, BGSAttachParentArray const *const &)>(void (&)(BGSKeyword *const &, BGSAttachParentArray const *const &), bool);
+template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSKeyword *const &, BGSAttachParentArray const *const &)>(void (&)(BGSKeyword *const &, BGSAttachParentArray const *const &), bool);
 template bool RemoveFirstEqual<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *>, BSScrapArrayAllocator, BGSKeyword *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword *const &, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *> const &);
 template bool RemoveFirstEqual<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword *const &);
 template void BGSSaveGameBuffer::SaveSimpleData<unsigned char>(unsigned char);
 template void BGSSaveGameBuffer::SaveSimpleData<unsigned short>(unsigned short);
 template void BGSSaveGameBuffer::SaveSimpleData<unsigned int>(unsigned int);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSKeyword *const &, BGSAttachParentArray const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BGSKeyword *const &, BGSAttachParentArray const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template char * BSTDataBuffer<1, BSDataBufferHeapAllocator>::_GetBuffer<char>(unsigned int) const;
 template char * BSTDataBuffer<2, BSDataBufferHeapAllocator>::_GetBuffer<char>(unsigned int) const;
 template BGSMod::ObjectIndexData * BSTDataBuffer<1, BSDataBufferHeapAllocator>::_GetBuffer<BGSMod::ObjectIndexData>(unsigned int) const;
@@ -117,14 +120,15 @@ template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::BSTArrayConst
 template BSTDataBuffer<1, BSDataBufferHeapAllocator>::BSTDataBuffer(BSTDataBuffer<1, BSDataBufferHeapAllocator> const &);
 template BSTDataBuffer<1, BSDataBufferHeapAllocator>::BSTDataBuffer(unsigned int);
 template BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>::BSTDefaultScrapScatterTable();
-template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>();
-template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::BSTHashMapBase();
+template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<BGSKeyword *>::BSTScatterTableDefaultHashPolicy();
 template BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::BSTScatterTableDefaultKVStorage(BGSKeyword *const &, BGSAttachParentArray const *const &);
-template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, BGSKeyword *const &, BGSAttachParentArray const *const &);
+template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<BGSKeyword *, BGSAttachParentArray const *>::BSTScrapHashMap();
-template BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template NiPointer<NiAVObject>::NiPointer();
 template NiPointer<NiNode>::NiPointer(NiNode *);
 template BSTDataBuffer<1, BSDataBufferHeapAllocator>::Block::Block(unsigned char, unsigned int);
@@ -136,86 +140,93 @@ template BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::
 template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::~BSTArrayConstIterator();
 template BSTDataBuffer<1, BSDataBufferHeapAllocator>::~BSTDataBuffer();
 template BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>::~BSTDefaultScrapScatterTable();
-template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::~BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>();
-template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::~BSTHashMapBase();
+template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<BGSKeyword *>::~BSTScatterTableDefaultHashPolicy();
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
-template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator();
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<BGSKeyword *, BGSAttachParentArray const *>::~BSTScrapHashMap();
-template BSStringT<char, -1, DynamicMemoryManagementPol> & BSStringT<char, -1, DynamicMemoryManagementPol>::operator=(char const *);
+template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSStringT<char, -1, ::DynamicMemoryManagementPol>::operator=(char const *);
 template NiPointer<NiAVObject> & NiPointer<NiAVObject>::operator=(NiAVObject *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BGSAttachParentArray const *const &);
 template bool BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator!=(BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> const &) const;
 template BGSKeyword *& BSTArray<BGSKeyword *, BSScrapArrayAllocator>::operator[](unsigned int);
 template BGSMod::Template::Item *const & BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiPointer<NiAVObject>::operator NiAVObject *() const;
+template bool ArrayEqualFunctor<BGSKeyword const *, BGSKeyword *>::operator()(BGSKeyword const *const &, BGSKeyword *const &) const;
 template NiAVObject * NiPointer<NiAVObject>::Acquire(NiAVObject *);
 template NiNode * NiPointer<NiNode>::Acquire(NiNode *);
 template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::AddUninitialized();
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template unsigned __int64 DynamicMemoryManagementPol<char, -1>::Allocate(unsigned __int64, char *&);
 template void BSTArray<BGSKeyword *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
-template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, BGSKeyword *const &, BGSAttachParentArray const *const &);
+template void BSStringT<char, -1, ::DynamicMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void DynamicMemoryManagementPol<char, -1>::Deallocate(char *&);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BGSKeyword *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTDataBuffer<1, BSDataBufferHeapAllocator>::FreeBuffer();
 template bool BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::GetAt(BGSKeyword *const &, BGSAttachParentArray const *&) const;
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword *const &) const;
 template NiPointer<NiAVObject> const & NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::GetAt(unsigned int) const;
-template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSKeyword *const &, BGSAttachParentArray const *&) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSKeyword *const &, BGSAttachParentArray const *&) const;
 template bool NiTFlags<unsigned __int64, NiAVObject>::GetBit(unsigned __int64) const;
 template BGSKeyword * BGSTypedKeywordValue<2>::GetKeyword() const;
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *);
-template TBO_InstanceData * BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *);
+template TBO_InstanceData * BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::GetSize() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<BGSKeyword *>::Hash(BGSKeyword *const &) const;
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *, unsigned int);
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
-template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template bool BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSKeyword *const &, BGSAttachParentArray const *const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSKeyword *const &, BGSAttachParentArray const *const &);
 template char * BSTDataBuffer<1, BSDataBufferHeapAllocator>::QEnd() const;
 template char * BSTDataBuffer<2, BSDataBufferHeapAllocator>::QEnd() const;
 template unsigned char BSTDataBuffer<1, BSDataBufferHeapAllocator>::Block::QID() const;
 template unsigned char BSTDataBuffer<2, BSDataBufferHeapAllocator>::Block::QID() const;
-template ModelLoader & BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template ProcessLists & BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template ModelLoader & BSTSingletonSDM<ModelLoader, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ModelLoader & BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::QInstance();
-template ProcessLists & BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::QInstance();
 template ModelLoader *& BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::QInstancePtr();
-template ProcessLists *& BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::QInstancePtr();
 template BGSKeyword *const & BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::QKey() const;
-template BGSKeyword *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::QKey() const;
-template unsigned __int64 BSStringT<char, -1, DynamicMemoryManagementPol>::QMaxLength() const;
+template BGSKeyword *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template unsigned __int64 BSStringT<char, -1, ::DynamicMemoryManagementPol>::QMaxLength() const;
 template unsigned int BSTDataBuffer<1, BSDataBufferHeapAllocator>::Block::QSize() const;
 template unsigned int BSTDataBuffer<2, BSDataBufferHeapAllocator>::Block::QSize() const;
 template char * BSTDataBuffer<1, BSDataBufferHeapAllocator>::QStart() const;
 template char * BSTDataBuffer<2, BSDataBufferHeapAllocator>::QStart() const;
-template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template unsigned int BSTDataBuffer<1, BSDataBufferHeapAllocator>::QTotalSize() const;
 template unsigned int BSTDataBuffer<2, BSDataBufferHeapAllocator>::QTotalSize() const;
 template BGSAttachParentArray const *const & BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::QValue() const;
-template BGSAttachParentArray const *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::QValue() const;
-template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
-template bool BSStringT<char, -1, DynamicMemoryManagementPol>::Set(char const *, unsigned __int64);
+template BGSAttachParentArray const *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template bool BSStringT<char, -1, ::DynamicMemoryManagementPol>::Set(char const *, unsigned __int64);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSAttachParentArray const *, BSTDefaultScrapScatterTable<BGSKeyword *, BGSAttachParentArray const *>>>::SetAt(BGSKeyword *const &, BGSAttachParentArray const *const &);
-template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSKeyword *const &, BGSAttachParentArray const *const &);
-template void BSStringT<char, -1, DynamicMemoryManagementPol>::SetLength(unsigned __int64);
-template void BSStringT<char, -1, DynamicMemoryManagementPol>::SetMaxLength(unsigned __int64);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSKeyword *const &, BGSAttachParentArray const *const &);
+template void BSStringT<char, -1, ::DynamicMemoryManagementPol>::SetLength(unsigned __int64);
+template void BSStringT<char, -1, ::DynamicMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::SetValue(BGSAttachParentArray const *const &);
-template void BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::SetValue(BGSAttachParentArray const *const &);
+template void BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::SetValue(BGSAttachParentArray const *const &);
+template BSTDataBuffer<1, BSDataBufferHeapAllocator>::Block * BSTDataBuffer<1, BSDataBufferHeapAllocator>::_GetBlock(unsigned char, unsigned int &) const;
+template BSTDataBuffer<2, BSDataBufferHeapAllocator>::Block * BSTDataBuffer<2, BSDataBufferHeapAllocator>::_GetBlock(unsigned char, unsigned int &) const;
 template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION
 template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::RHandleType();
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSMod::Attachment::Instance const **, BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template bool BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;

@@ -4,6 +4,7 @@ class __declspec(dllexport) MenuTopicManager;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) BGSSceneActionPlayerDialogue;
+class __declspec(dllexport) TESTopicInfo;
 class __declspec(dllexport) BGSScene;
 
 #include "bscore/bstsingleton.h"
@@ -14,8 +15,9 @@ class __declspec(dllexport) BGSScene;
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionplayerdialogue.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/character/testopicinfo.h"
 
-template ViewCaster & BSTSingletonSDM<ViewCaster, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template ViewCaster & BSTSingletonSDM<ViewCaster, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ViewCaster & BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstance();
 template ViewCaster *& BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstancePtr();
 template void NiTFlags<unsigned int, BGSScene>::SetBit(bool, unsigned int);

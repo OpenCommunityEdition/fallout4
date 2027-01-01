@@ -1249,27 +1249,6 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction(void* self,
 }
 }   // namespace f4m_1410a48f0
 
-// @f4 0x1410a4fd0
-// CombatDelegate<void __cdecl(CombatUnreachableTargetAddedEvent const &)>::CombatDelegate<void __cdecl(CombatUnreachableTargetAddedEvent const &)>   combatdelegate.h:87
-namespace f4m_1410a4fe0 {
-extern "C" {
-    void CombatPtr_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    void* unk_field_2;
-    uint64_t unk_field_3;
-};
-
-TargetObject* CombatDelegate_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
-    return self;
-}
-}   // namespace f4m_1410a4fe0
-
 // @f4 0x1410a5470
 // CombatTargetSelectorFixed::~CombatTargetSelectorFixed
 namespace f4m_1410a5480 {

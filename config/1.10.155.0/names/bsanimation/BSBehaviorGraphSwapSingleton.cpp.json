@@ -139,9 +139,6 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?InitializeGraphSwapData@BSBehaviorGraphSwapSingleton@@QEAA_NAEAVBShkbAnimationGraph@@AEAUBSSpinLock@@AEBVhkbContext@@@Z": "?InitializeGraphSwapData@BSBehaviorGraphSwapSingleton@@QEAA_NAEAVBShkbAnimationGraph@@AEAVBSSpinLock@@AEBVhkbContext@@@Z"
 },
-"7": {
-"?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "8": {
 "?BSAnimationGraphManager_ForEachAnimationGraph@@YAXAEBVBSAnimationGraphManager@@AEAUlambda_9f609f42a18d705985ccca5b40baa3d7@@@Z": "??$ForEachAnimationGraph@V<lambda_9f609f42a18d705985ccca5b40baa3d7>@@@BSAnimationGraphManager@@QEBAXAEBV<lambda_9f609f42a18d705985ccca5b40baa3d7>@@@Z",
 "?BSSubBehaviorGraphSingleton_GetDataIfLoaded@@YAPEBUSharedBehaviorGraphData@@PEAVBSSubBehaviorGraphSingleton@@AEBUSubgraphHandle@@AEBW4IO_TASK_PRIORITY@@@Z": "?GetDataIfLoaded@BSSubBehaviorGraphSingleton@@QEBAPEBUSharedBehaviorGraphData@@AEBUSubgraphHandle@@AEBW4IO_TASK_PRIORITY@@@Z",

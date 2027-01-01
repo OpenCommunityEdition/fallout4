@@ -777,158 +777,6 @@ int lambda_11361579_op_call(C* self, void** ppB)
 }
 }   // namespace f4m_140013840
 
-// @f4 0x140013960
-// Shuffle<unsigned int,BSScrapArrayAllocator>   bstarrayalg.inl:471
-namespace f4m_140013960 {
-namespace BSRandom {
-    uint32_t UnsignedInt(uint32_t max);
-}
-
-struct Array18 {
-    uint64_t pad00;
-    uint32_t* data;
-    uint64_t pad10;
-    uint32_t size;
-};
-
-extern "C" void Shuffle_f(Array18* self) {
-    if (self->size > 1) {
-        for (uint32_t i = self->size - 1; i > 0; --i) {
-            uint32_t j = BSRandom::UnsignedInt(i + 1);
-            uint32_t* a = &self->data[i];
-            uint32_t* b = &self->data[j];
-            uint32_t tmp = *a;
-            *a = *b;
-            *b = tmp;
-        }
-    }
-}
-}   // namespace f4m_140013960
-
-// @f4 0x1400139c0
-// AutoRegisterCreator<BGSProcedurePlayIdle,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::AutoRegisterCreator<BGSProcedurePlayIdle,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >   bstcreatefactory.h:124
-namespace f4m_1400139c0 {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const DAT_142c4a330;
-// vtable of AutoRegisterCreator<BGSProcedurePlayIdle, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const DAT_142c4a350;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSProcedurePlayIdle, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedurePlayIdle(const void** creator, const BSFixedString& key)
-{
-    *creator = &DAT_142c4a330;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl(static_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, key, &self);
-    *creator = &DAT_142c4a350;
-    return creator;
-}
-}   // namespace f4m_1400139c0
-
-// @f4 0x140013a10
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>,B   bstfactory.h:205
-namespace f4m_140013a10 {
-class BSFixedString;
-struct ProcedureFactoryTable;
-
-struct PlayIdleFactory
-{
-    const void* dispatch;
-};
-
-struct ProcedureFactoryManager
-{
-    void* dispatch;
-
-    ProcedureFactoryTable* Table()
-    {
-        return reinterpret_cast<ProcedureFactoryTable*>(this + 1);
-    }
-};
-
-extern const uint8_t DAT_142c4a330[];
-
-ProcedureFactoryManager* BSTSingletonImplicit_QInstance();
-void BSTScatterTableBase_SetAtImpl(ProcedureFactoryTable* registry, const BSFixedString& name,
-    PlayIdleFactory* const* factory);
-
-PlayIdleFactory* AutoRegisterFactory_ctor(PlayIdleFactory* factory, const BSFixedString& name)
-{
-    factory->dispatch = DAT_142c4a330;
-    PlayIdleFactory* entry = factory;
-    ProcedureFactoryManager* manager = BSTSingletonImplicit_QInstance();
-    BSTScatterTableBase_SetAtImpl(manager->Table(), name, &entry);
-    return factory;
-}
-}   // namespace f4m_140013a10
-
-// @f4 0x140013a70
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>
-namespace f4m_140013a70 {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedurePlayIdleParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray_140013a70 {
-    ParamArray_140013a70()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray_140013a70();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParamList_140013a70 {
-    ParamList_140013a70() { flag = false; }
-
-    ParamArray_140013a70 array;  // 00
-    bool                 flag;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParamList_140013a70  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>::BGSProcedureTyped();
-}   // namespace f4m_140013a70
-
 // @f4 0x140013bc0
 // ActionOutput::ActionOutput   bgsactiondata.h:121
 namespace f4m_140013bc0 {
@@ -958,66 +806,6 @@ void *ObjStub::InitializeMembers()
     return this;
 }
 }   // namespace f4m_140013bc0
-
-// @f4 0x140013ce0
-// BGSProcedurePlayIdle::BGSProcedurePlayIdle   bgsprocedureplayidle.h:55
-namespace f4m_140013ce0 {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedurePlayIdle)
-
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct BGSProcedureBaseArray
-{
-    BGSProcedureBaseArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : unknown20(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    BGSProcedureBaseArray unknown08;
-    bool unknown20;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedurePlayIdle : public BGSProcedureBase
-{
-public:
-    BGSProcedurePlayIdle();
-};
-
-BGSProcedurePlayIdle::BGSProcedurePlayIdle()
-{
-}
-}   // namespace f4m_140013ce0
 
 // @f4 0x140013d50
 // TESActionData::TESActionData   tesactiondata.h:27
@@ -1155,135 +943,6 @@ TESActionData::~TESActionData()
 }
 }   // namespace f4m_140013f30
 
-// @f4 0x140013fd0
-// AutoRegisterCreator<BGSProcedurePlayIdle,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'
-namespace f4m_140013fd0 {
-class IProcedure;
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterCreator<BGSProcedurePlayIdle, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedurePlayIdle_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, creator, 0);
-    }
-    return creator;
-}
-}   // namespace f4m_140013fd0
-
-// @f4 0x140014020
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'
-namespace f4m_140014020 {
-class IProcedure;
-
-// Interface for factory creators producing objects of type T0.
-template <class T0>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterFactory_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_ScalarDeletingDestructor(IBSTCreator<IProcedure>* object, uint32_t flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140014020
-
-// @f4 0x140014070
-// BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,BGSPackageDataTargetSelector>::`scalar deleting destructor'
-namespace f4m_140014070 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49858;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSPackageDataTypeCheck_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49858;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140014070
-
-// @f4 0x1400140c0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::`scalar deleting destructor'
-namespace f4m_1400140c0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSProcedureBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSProcedureTyped_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSProcedureBase_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1400140c0
-
 // @f4 0x140014120
 // BGSTypedItem<BGSProcedurePlayIdleExecState,IProcedureTreeExecState>::`scalar deleting destructor'
 namespace f4m_140014120 {
@@ -1318,40 +977,6 @@ void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_
 }
 }   // namespace f4m_140014120
 
-// @f4 0x140014170
-// BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>::`scalar deleting destructor'
-namespace f4m_140014170 {
-class IProcedure;
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-
-// src: RTTI (BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure> vtable slot 0,
-// the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePlayIdle_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, creator, 0);
-    }
-    return creator;
-}
-}   // namespace f4m_140014170
-
 // @f4 0x1400141c0
 // BSTEventSink<TESPickNewIdleEvent>::`scalar deleting destructor'
 namespace f4m_1400141c0 {
@@ -1385,40 +1010,6 @@ void* BSTEventSink_scalar_deleting_destructor(PolymorphicObject* object, uint32_
     return object;
 }
 }   // namespace f4m_1400141c0
-
-// @f4 0x140014290
-// BGSProcedurePlayIdle::`scalar deleting destructor'
-namespace f4m_140014290 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedurePlayIdle, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedurePlayIdle
-{
-public:
-	virtual ~BGSProcedurePlayIdle() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedurePlayIdle_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BGSProcedurePlayIdle::BGSProcedurePlayIdle_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BGSProcedurePlayIdle::~BGSProcedurePlayIdle();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140014290
 
 // @f4 0x1400142f0
 // BGSProcedurePlayIdleExecState::`scalar deleting destructor'
@@ -1545,33 +1136,6 @@ void BGSActionData::CopyTo(BGSActionData& result) const
     ActionOutput::CopyTo(result);
 }
 }   // namespace f4m_140014490
-
-// @f4 0x140014630
-// BSTDerivedCreator<BGSProcedurePlayIdle,IProcedure>::Destroy   bstcreatefactory.h:111
-namespace f4m_140014630 {
-class BGSProcedurePlayIdle;
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSProcedurePlayIdle* Create();
-    virtual void Destroy(IProcedure* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Destroy(IProcedure* object)
-{
-    delete object;
-}
-}   // namespace f4m_140014630
 
 // @f4 0x140014660
 // BGSActionData::DoIt   bgsactiondata.h:163
@@ -1818,47 +1382,6 @@ bool Actor_GetBit(const Record_1400146b0* record, unsigned int mask)
 }
 }   // namespace f4m_1400146b0
 
-// @f4 0x1400146c0
-// BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,BGSPackageDataTargetSelector>::GetDefaultTypeName   ipackagedata.h:148
-namespace f4m_1400146c0 {
-// Shared type-check object for target-selector package data.
-extern uint8_t kPackageDataTargetSelectorTypeName_f[];
-
-// src: RTTI (BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,1>, virtual function slot 2)
-struct BGSPackageDataTypeCheckTargetSelector {
-    virtual void* BGSPackageDataTypeCheck_GetDefaultTypeName();
-};
-
-// Returns the shared type-check object.
-void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetDefaultTypeName()
-{
-    return kPackageDataTargetSelectorTypeName_f;
-}
-}   // namespace f4m_1400146c0
-
-// @f4 0x1400146d0
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::GetParamRequired   bgsprocedure.h:354
-namespace f4m_1400146d0 {
-struct ByteEntry
-{
-    uint8_t value;
-    uint8_t pad[23];
-};
-
-extern "C" ByteEntry DAT_1436cbc58[];
-
-class ByteTable
-{
-public:
-    uint8_t BGSProcedureTyped_GetParamRequired(uint32_t index);
-};
-
-uint8_t ByteTable::BGSProcedureTyped_GetParamRequired(uint32_t index)
-{
-    return DAT_1436cbc58[index].value;
-}
-}   // namespace f4m_1400146d0
-
 // @f4 0x1400146f0
 // Actor::GetShouldRotateToTrack   actor.h:757
 namespace f4m_1400146f0 {
@@ -1869,24 +1392,6 @@ struct Obj {
 
 unsigned Actor_GetShouldRotateToTrack(Obj* self) { return (self->m_value >> 22) & 1; }
 }   // namespace f4m_1400146f0
-
-// @f4 0x140014700
-// BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,BGSPackageDataTargetSelector>::GetTypeName   ipackagedata.h:143
-namespace f4m_140014700 {
-// Shared type-check object for target-selector package data.
-extern uint8_t kPackageDataTargetSelectorTypeName_f[];
-
-// src: RTTI (BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,1>, virtual function slot 1)
-struct BGSPackageDataTypeCheckTargetSelector {
-    virtual void* BGSPackageDataTypeCheck_GetTypeName();
-};
-
-// Returns the shared type-check object.
-void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetTypeName()
-{
-    return kPackageDataTargetSelectorTypeName_f;
-}
-}   // namespace f4m_140014700
 
 // @f4 0x140014710
 // NiAVObject::GetWorldRotate   niavobject.inl:327
@@ -1924,129 +1429,6 @@ unsigned char* NiAVObject_GetWorldTranslate(unsigned char* object)
     return object + 0xa0;
 }
 }   // namespace f4m_140014720
-
-// @f4 0x140014820
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::QExpectedParamName   bgsprocedure.h:342
-namespace f4m_140014820 {
-extern void* kProcedurePlayIdleParamTypes_f[];
-
-void* BGSProcedureTyped_QExpectedParamName(unsigned int, unsigned int index)
-{
-    return kProcedurePlayIdleParamTypes_f[(uint64_t)index * 3];
-}
-}   // namespace f4m_140014820
-
-// @f4 0x140014840
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::QExpectedParamType   bgsprocedure.h:336
-namespace f4m_140014840 {
-extern void* DAT_1436cbc50[];
-
-void* BGSProcedureTyped_QExpectedParamType(unsigned int, unsigned int index)
-{
-    return DAT_1436cbc50[(uint64_t)index * 3];
-}
-}   // namespace f4m_140014840
-
-// @f4 0x140014860
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::QExpectedParamTypeName   bgsprocedure.h:348
-namespace f4m_140014860 {
-struct TestObject
-{
-    virtual void first() = 0;
-    virtual void second() = 0;
-};
-
-extern TestObject* DAT_1436cbc50[];
-
-void BGSProcedureTyped_QExpectedParamTypeName(unsigned int, unsigned int index)
-{
-    DAT_1436cbc50[(uint64_t)index * 3]->second();
-}
-}   // namespace f4m_140014860
-
-// @f4 0x140014880
-// BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,BGSPackageDataTargetSelector>::QInstanceS   ipackagedata.h:153
-namespace f4m_140014880 {
-// src: RTTI vtable ??_7?$BGSPackageDataTypeCheck@VBGSPackageDataTargetSelector@@V1@@@6B@
-class BGSPackageDataTargetSelector {};
-template<class A, class B> class BGSPackageDataTypeCheck { public: virtual void f() {} };
-typedef BGSPackageDataTypeCheck<BGSPackageDataTargetSelector, BGSPackageDataTargetSelector> T;
-extern int DAT_1458cea88;
-extern char QInstanceS_2_destroy_Instance;
-extern T DAT_1458cea80;
-void atexit_f(void* a);
-
-void* BGSPackageDataTypeCheck_QInstanceS()
-{
-    if (!(DAT_1458cea88 & 1)) {
-        DAT_1458cea88 = DAT_1458cea88 | 1;
-        DAT_1458cea80.BGSPackageDataTypeCheck::BGSPackageDataTypeCheck();
-        atexit_f(&QInstanceS_2_destroy_Instance);
-    }
-    return &DAT_1458cea80;
-}
-}   // namespace f4m_140014880
-
-// @f4 0x140014900
-// BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::QType   bgsprocedure.h:313
-namespace f4m_140014900 {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedurePlayIdleParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes> {
-public:
-    virtual const BSFixedString& BGSProcedureTyped_QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>::BGSProcedureTyped_QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName;
-}
-}   // namespace f4m_140014900
-
-// @f4 0x140014910
-// BGSTypedItem<BGSProcedurePlayIdleExecState,IProcedureTreeExecState>::QType   bgstypeditem.h:46
-namespace f4m_140014910 {
-struct StaticTypeIdentity;
-extern const StaticTypeIdentity BGSTypedItem_TypeName;
-
-class BGSProcedurePlayIdleExecState;
-class IProcedureTreeExecState;
-
-template <class Item, class Base>
-class BGSTypedItem;
-
-template <>
-class BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState> {
-public:
-    virtual const void* BGSTypedItem_QType() const;
-};
-
-const void* BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>::BGSTypedItem_QType() const
-{
-    return &BGSTypedItem_TypeName;
-}
-}   // namespace f4m_140014910
-
-// @f4 0x140014920
-// BGSPackageDataPointerTemplate<IPackageData,PackageTarget,kPackageDataTargetSelectorTypeName>::QTypeS   bgsnamedpackagedata.h:554
-namespace f4m_140014920 {
-extern uint8_t kPackageDataTargetSelectorTypeName_f[];
-
-// Returns the address of a static object.
-void* BGSPackageDataPointerTemplate_QTypeS()
-{
-    return kPackageDataTargetSelectorTypeName_f;
-}
-}   // namespace f4m_140014920
 
 // @f4 0x140014930
 // BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::QTypeS   bgsprocedure.h:314
@@ -2184,70 +1566,6 @@ int init_MaxKeyValue_4()
     return atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_1429a0730
-
-// @f4 0x1429a0730
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_1429a0740 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_ProcedureTypeName();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_2;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_ProcedureTypeName() {
-    BSFixedString_ctor_2(&BGSProcedureTyped_ProcedureTypeName_2);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_1429a0740
-
-// @f4 0x1429a0750
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_1429a0760 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_ProcedureTypeName_2();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_ProcedureTypeName_2() {
-    BSFixedString_ctor_2(&BGSProcedureTyped_ProcedureTypeName);
-    atexit_f(destroy_ProcedureTypeName_2);
-}
-}   // namespace f4m_1429a0760
-
-// @f4 0x1429a0770
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_1429a0780 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName();
-extern uint64_t BGSTypedItem_TypeName_2;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName() {
-    BSFixedString_ctor_2(&BGSTypedItem_TypeName_2);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_1429a0780
-
-// @f4 0x1429a0790
-// `dynamic initializer for 'BGSTypedItem<BGSProcedurePlayIdleExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_1429a07a0 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName_2();
-extern uint64_t BGSTypedItem_TypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName_2() {
-    BSFixedString_ctor_2(&BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName_2);
-}
-}   // namespace f4m_1429a07a0
 
 // @f4 0x1429a07b0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
@@ -2601,50 +1919,6 @@ void destroy_MaxKeyValue_8()
 }
 }   // namespace f4m_142b51ac0
 
-// @f4 0x142b51ac0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142b51ad0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
-}   // namespace f4m_142b51ad0
-
-// @f4 0x142b51ad0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::ProcedureTypeName''
-namespace f4m_142b51ae0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName_4() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142b51ae0
-
-// @f4 0x142b51ae0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142b51af0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_12() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace f4m_142b51af0
-
-// @f4 0x142b51af0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedurePlayIdleExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142b51b00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_13() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace f4m_142b51b00
-
 // @f4 0x142b51b00
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''
 namespace f4m_142b51b10 {
@@ -2743,20 +2017,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_22() { BSFixedString_dtor(&BGSTypedItem_TypeName_11); }
 }   // namespace f4m_142b51b90
-
-// @f4 0x142b51b90
-// `BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,BGSPackageDataTargetSelector>::QInstanceS'::`2'::`dynamic atexit destructor for 'Instance''
-namespace f4m_142b51ba0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c49858;
-extern void* DAT_1458cea80;
-
-void QInstanceS_2_destroy_Instance_2()
-{
-    DAT_1458cea80 = &DAT_142c49858;
-}
-}   // namespace f4m_142b51ba0
 
 // @f4 0x142b51ba0
 // `BGSProcedurePlayIdle::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedurePlayIdle''

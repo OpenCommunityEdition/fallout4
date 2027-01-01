@@ -7,9 +7,9 @@
 #endif
 
 #ifdef BETAVERSION
-template NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>::NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>(unsigned int, unsigned int);
+template NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<NiParticleSystem *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>::~NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>();
+template NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>::~NiTArray();
 template NiTPrimitiveArray<NiParticleSystem *>::~NiTPrimitiveArray();
 template NiParticleSystem ** NiTMallocInterface<NiParticleSystem *>::Allocate(unsigned int);
 template void NiTMallocInterface<NiParticleSystem *>::Deallocate(NiParticleSystem **);

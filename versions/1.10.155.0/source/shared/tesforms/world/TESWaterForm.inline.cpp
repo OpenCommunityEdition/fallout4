@@ -35,6 +35,6 @@ template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESWaterForm, 87, 29, 7>
 template char const * ConcreteObjectFormFactory<TESWaterForm, 87, 29, 7>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESWaterForm, 87, 29, 7>::GetObjectType() const;
 template unsigned int const BSStreamer::BaseT<BSStreamer::ScrapAllocator>::InBuffer() const;
-template BSMaterialManager & BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSMaterialManager & BSTSingletonSDM<BSMaterialManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSMaterialManager & BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>::QInstance();
 template BSMaterialManager *& BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>::QInstancePtr();

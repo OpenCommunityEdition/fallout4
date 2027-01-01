@@ -4,60 +4,6 @@
 #include <xmmintrin.h>
 #include <cstdint>
 
-// @f4 0x141798000
-// hkArray<hknpBodyId,hkContainerTempAllocator>::hkArray<hknpBodyId,hkContainerTempAllocator>   hkarray.inl:540
-namespace f4m_141798010 {
-// The heap every buffer's block comes from.
-class Allocator;
-
-extern uint32_t hkContainerTempAllocator_s_alloc;
-
-// The heap's interface as this function uses it: a virtual buffer request that
-// takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap_141798010 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
-};
-
-// A block of 32-bit items with its item count and its capacity, whose top bit
-// says the block is not the array's to free.
-struct ItemArray_141798010 {
-    enum { kNotOwned = 0x80000000 };
-
-    // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap_141798010& heap, int& count)
-    {
-        int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
-        count = byteCount / static_cast<int>(sizeof(uint32_t));
-        return block;
-    }
-
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
-};
-
-// Builds an array of count items in a block from the heap and returns it.
-ItemArray_141798010* hkArray_ctor(ItemArray_141798010* array, int count)
-{
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray_141798010::kNotOwned);
-    int size = count;
-    uint32_t* block = count != 0
-        ? ItemArray_141798010::Allocate(*reinterpret_cast<BufferHeap_141798010*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), count)
-        : 0;
-    array->size = size;
-    array->data = block;
-    array->capacityAndFlags = count != 0 ? count : static_cast<int>(ItemArray_141798010::kNotOwned);
-    return array;
-}
-}   // namespace f4m_141798010
-
 // @f4 0x1417984c0
 // hkLocalBuffer<KeyCenter2>::hkLocalBuffer<KeyCenter2>   hklocalbuffer.h:69
 namespace f4m_1417984d0 {

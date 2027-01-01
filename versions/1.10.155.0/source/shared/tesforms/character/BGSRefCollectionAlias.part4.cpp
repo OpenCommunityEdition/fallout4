@@ -809,16 +809,6 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_destructor(un
 }
 }   // namespace f4m_1402ac8d0
 
-// @f4 0x1402ac920
-// BGSRefAlias::ClearExternalQuest   bgsrefalias.h:211
-namespace f4m_1402ac930 {
-struct S { char pad[0x20]; uint16_t type; char pad2[6]; void* ptr; };
-void BGSRefAlias_ClearExternalQuest(S* self)
-{
-    if (self->type == 5) self->ptr = 0;
-}
-}   // namespace f4m_1402ac930
-
 // @f4 0x1402ac940
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
 namespace f4m_1402ac950 {
@@ -886,19 +876,6 @@ void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t dest, uint32_t source, u
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x4);
 }
 }   // namespace f4m_1402ac9d0
-
-// @f4 0x1402aca20
-// BGSRefAlias::QExternalQuest   bgsrefalias.h:207
-namespace f4m_1402aca30 {
-struct Obj {
-    char m_pad_0x0[0x20];
-    unsigned short m_type;
-    char m_pad_0x22[0x6];
-    void* m_value;
-};
-
-void* BGSRefAlias_QExternalQuest(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
-}   // namespace f4m_1402aca30
 
 // @f4 0x1402aca70
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::Remove   bstarray.inl:1040

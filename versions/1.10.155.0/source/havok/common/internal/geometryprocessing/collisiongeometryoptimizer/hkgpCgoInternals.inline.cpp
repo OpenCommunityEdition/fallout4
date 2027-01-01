@@ -29,5 +29,6 @@ template unsigned int hkAlgorithm::less<float>::operator()(float const &, float 
 template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::_reserve(hkMemoryAllocator &, int);
 template hkgpCgo::ClusterData * hkArrayBase<hkgpCgo::ClusterData>::begin();
 template int hkArrayBase<hkgpCgo::ClusterData>::getSize() const;
+template void hkArrayBase<hkgpCgo::ClusterData>::removeAtAndCopy(int);
 template hkResult hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<int, hkContainerHeapAllocator>::swap(hkArray<int, hkContainerHeapAllocator> &);

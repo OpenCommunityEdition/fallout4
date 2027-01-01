@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) NiNode;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSNonReentrantSpinLock;
@@ -24,6 +25,7 @@ class __declspec(dllexport) BSNonReentrantSpinLock;
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectcell_priv.h"
 #ifdef BETAVERSION

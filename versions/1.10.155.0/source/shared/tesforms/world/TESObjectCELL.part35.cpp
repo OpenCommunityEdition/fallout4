@@ -24582,95 +24582,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt(
 }
 }   // namespace f4m_1403d1760
 
-// @f4 0x1403d18c0
-// BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *,bhkPhysicsSystem *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>,BSTScatterTableScrapAllocator<BST   bstscattertable.h:438
-namespace f4m_1403d18d0 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_2(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_2(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_2(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_2(
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    cur->value = *value;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_2(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            entry,
-                            sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1403d18d0
-
 // @f4 0x1403d1a30
 // BSTScatterTableKernel<BSTScatterTableTraits<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI,BSTSma   bstscattertable.h:438
 namespace f4m_1403d1a40 {
@@ -24819,33 +24730,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
     }
 }
 }   // namespace f4m_1403d1be0
-
-// @f4 0x1403d1c60
-// BSTScatterTableBase<BSTScatterTableTraits<bhkPhysicsSystem *,bhkPhysicsSystem *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>,BSTScatterTableScrapAllocator<BSTSc   bstscattertable.h:1058
-namespace f4m_1403d1c70 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_2(table);
-    }
-}
-}   // namespace f4m_1403d1c70
 
 // @f4 0x1403d1cf0
 // BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI,BSTSmart   bstscattertable.h:1058

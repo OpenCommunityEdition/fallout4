@@ -6633,23 +6633,6 @@ void bhkCharacterController_SetMultipleStepSpeed(float value)
 }
 }   // namespace f4m_14010d5b0
 
-// @f4 0x14010d5d0
-// TESObjectCELL::SetNodeCulled   tesobjectcell.h:1328
-namespace f4m_14010d5e0 {
-// TESObjectCELL_SetNodeCulled: 27 bytes. Sets or clears one bit of a global bit field.
-
-extern "C" unsigned int TESObjectCELL_iNodeCullFlags;
-
-void TESObjectCELL_SetNodeCulled(unsigned int bit, bool value)
-{
-    unsigned int mask = 1u << bit;
-    if (value)
-        TESObjectCELL_iNodeCullFlags |= mask;
-    else
-        TESObjectCELL_iNodeCullFlags &= ~mask;
-}
-}   // namespace f4m_14010d5e0
-
 // @f4 0x14010d660
 // bhkWorld::SetRecFunction   bhkworld.h:432
 namespace f4m_14010d670 {

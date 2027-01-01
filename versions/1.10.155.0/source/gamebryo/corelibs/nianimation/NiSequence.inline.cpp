@@ -10,12 +10,12 @@ class __declspec(dllexport) NiSequence;
 
 template NiPointer<NiTransformController>::NiPointer(NiPointer<NiTransformController> const &);
 template NiPointer<NiTransformController>::NiPointer();
-template NiTArray<char *, NiTMallocInterface<char *>>::NiTArray<char *, NiTMallocInterface<char *>>(unsigned int, unsigned int);
-template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>(unsigned int, unsigned int);
+template NiTArray<char *, NiTMallocInterface<char *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::NiTArray(unsigned int, unsigned int);
 template NiTObjectArray<NiPointer<NiTransformController>>::NiTObjectArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<char *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiTArray<char *, NiTMallocInterface<char *>>::~NiTArray<char *, NiTMallocInterface<char *>>();
-template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::~NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>();
+template NiTArray<char *, NiTMallocInterface<char *>>::~NiTArray();
+template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::~NiTArray();
 template NiTObjectArray<NiPointer<NiTransformController>>::~NiTObjectArray();
 template NiTPrimitiveArray<char *>::~NiTPrimitiveArray();
 template NiPointer<NiTransformController> & NiPointer<NiTransformController>::operator=(NiPointer<NiTransformController> const &);

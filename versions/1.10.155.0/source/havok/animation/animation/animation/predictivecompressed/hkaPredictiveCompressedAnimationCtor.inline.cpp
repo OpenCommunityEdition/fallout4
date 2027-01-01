@@ -26,6 +26,7 @@ template hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const * hkA
 #ifdef BETAVERSION
 template hkArray<short, hkContainerTempAllocator>::hkArray();
 template hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::hkArray();
+template hkArray<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>, hkContainerHeapAllocator>::hkArray(int, hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int> const &);
 template hkArrayBase<hkArray<short, hkContainerTempAllocator>>::hkArrayBase();
 template hkArrayBase<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>::hkArrayBase();
 template hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>::hkEnum(hkaPredictiveCompressedAnimation::StorageClass);

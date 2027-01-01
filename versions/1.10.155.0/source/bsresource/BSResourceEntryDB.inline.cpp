@@ -17,7 +17,7 @@ namespace BSResource { class __declspec(dllexport) StreamBase; }
 #include "bsresource/bsresourcestreambase.h"
 #endif
 
-template bool BSResource::SDirectory2::Retrieve<BSResource::SDirectory2::ReaderHandlePolicy>(BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> const &, BSResource::ID const &, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &);
+template bool BSResource::SDirectory2::Retrieve<BSResource::SDirectory2::ReaderHandlePolicy>(BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> const &, BSResource::ID const &, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> &);
 template BSResource::EntryBucketQueue<BSResource::IEntryDB::PostFlushNotify, 8>::EntryBucketQueue();
 template BSResource::EntryQueue<BSResource::IEntryDB::PostFlushNotify>::EntryQueue();
 template BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::WriterHandlePolicy>::~BSTSmartPointer();
@@ -34,6 +34,6 @@ template void BSResource::EntryBucketQueue<BSResource::IEntryDB::PostFlushNotify
 template void BSResource::SDirectory2::WriterHandlePolicy<BSResource::SDirectory2::Cursor>::Release(BSResource::SDirectory2::Cursor *);
 
 #ifdef BETAVERSION
-template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator==<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &) const;
-template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator!=<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>::operator!=<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 #endif

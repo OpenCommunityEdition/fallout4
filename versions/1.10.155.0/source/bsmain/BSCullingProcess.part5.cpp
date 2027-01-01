@@ -3000,44 +3000,6 @@ void BSFadeNode_ForEachGeomArrayItem(Owner_141ccf510* owner, Context_141ccf510* 
 }
 }   // namespace f4m_141ccf510
 
-// @f4 0x141ccf8e0
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141ccf8f0 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor68ByteEntries(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x68);
-    return fields;
-}
-}   // namespace f4m_141ccf8f0
-
-// @f4 0x141ccf940
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141ccf950 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor28ByteEntries(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x28);
-    return fields;
-}
-}   // namespace f4m_141ccf950
-
 // @f4 0x141ccfbd0
 // CullingJob::BatchCull::BatchCull   bscullingprocess.cpp:864
 namespace f4m_141ccfbe0 {
@@ -3166,133 +3128,6 @@ extern "C" Cls_141ccfe70* CullingJob_SubGroupScrapHeap_ctor(Cls_141ccfe70* self)
     return self;
 }
 }   // namespace f4m_141ccfe70
-
-// @f4 0x141ccfea0
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::~BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141ccfeb0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-class CullingJob
-{
-public:
-    class BatchCull
-    {
-    public:
-        // An element of the array; its fields are not identified yet.
-        struct BatchParam
-        {
-            uint64_t unk00;
-            uint64_t unk08;
-            uint64_t unk10;
-            NiPointer<NiRefObject> unk18;
-            uint64_t unk20;
-            uint64_t unk28;
-            uint64_t unk30;
-            uint64_t unk38;
-            uint64_t unk40;
-            uint64_t unk48;
-            uint64_t unk50;
-            uint64_t unk58;
-            uint64_t unk60;
-        };
-    };
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray();
-
-    void Clear(bool freeMemory)
-    {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            if (freeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-};
-
-// Destroys every element, frees the block, and destroys the bases.
-// src: PC_PDB_2019 0x141ccfeb0
-template <class T, class Allocator>
-BSTArray<T, Allocator>::~BSTArray()
-{
-    Clear(true);
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-
-template BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::~BSTArray();
-}   // namespace f4m_141ccfeb0
-
-// @f4 0x141ccff20
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::~BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141ccff30 {
-struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CullingJob_BatchCull_CullParamArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141ccff30
 
 // @f4 0x141cd0170
 // CullingJob::BatchCull::~BatchCull   bscullingprocess.cpp:873
@@ -3677,24 +3512,6 @@ uint32_t BatchParamArray::Add()
 }
 }   // namespace f4m_141cd07b0
 
-// @f4 0x141cd0830
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_141cd0840 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 40);
-}
-}   // namespace f4m_141cd0840
-
 // @f4 0x141cd0870
 // CullingJob::BatchCull::AddGroupToBatch   bscullingprocess.cpp:883
 namespace f4m_141cd0880 {
@@ -3803,44 +3620,6 @@ void BSCullingGroup_AddP1Node(void* self, void* arg2, void* arg3)
     NiNode_ForEachChild(arg2, &context, arg3);
 }
 }   // namespace f4m_141cd09e0
-
-// @f4 0x141cd0a00
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141cd0a10 {
-struct CullingJob_BatchCull_BatchParam;  // CullingJob::BatchCull::BatchParam
-
-// BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_BatchParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CullingJob_BatchCull_BatchParamArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 104  /* sizeof(CullingJob::BatchCull::BatchParam) */);
-}
-}   // namespace f4m_141cd0a10
-
-// @f4 0x141cd0a40
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141cd0a50 {
-struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
-
-// BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CullingJob_BatchCull_CullParamArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(CullingJob::BatchCull::CullParam) */);
-}
-}   // namespace f4m_141cd0a50
 
 // @f4 0x141cd0a80
 // BSTObjectArena<CullingJob::SubGroup,BSCullingGroup::CullerArenaAlloc,16>::Allocate   bstobjectarena.h:160
@@ -4589,119 +4368,6 @@ void BatchCull::BatchProcessNodeCuller(void *apData) {
 } // namespace CullingJob
 }   // namespace f4m_141cd11f0
 
-// @f4 0x141cd1630
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141cd1640 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-class CullingJob
-{
-public:
-    class BatchCull
-    {
-    public:
-        // An element of the array; its fields are not identified yet.
-        struct BatchParam
-        {
-            uint64_t unk00;
-            uint64_t unk08;
-            uint64_t unk10;
-            NiPointer<NiRefObject> unk18;
-            uint64_t unk20;
-            uint64_t unk28;
-            uint64_t unk30;
-            uint64_t unk38;
-            uint64_t unk40;
-            uint64_t unk48;
-            uint64_t unk50;
-            uint64_t unk58;
-            uint64_t unk60;
-        };
-    };
-};
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Clear(bool freeMemory);
-};
-
-// Destroys every element, optionally frees the block, and empties the array.
-// src: PC_PDB_2019 0x141cd1640
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool freeMemory)
-{
-    T* items = static_cast<T*>(this->data);
-    if (items) {
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i) {
-            items[i].~T();
-        }
-        if (freeMemory) {
-            this->Deallocate();
-        }
-        size = 0;
-    }
-}
-
-template void BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::Clear(bool);
-}   // namespace f4m_141cd1640
-
-// @f4 0x141cd16b0
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141cd16c0 {
-struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
-
-// BSTArray<CullingJob::BatchCull::CullParam, BSTArrayHeapAllocator>
-struct CullingJob_BatchCull_CullParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CullingJob_BatchCull_CullParamArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141cd16c0
-
 // @f4 0x141cd1700
 // BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::Clear   bstobjectarena.h:367
 namespace f4m_141cd1710 {
@@ -5047,74 +4713,6 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_Destroy_2(void* self)
 }
 }   // namespace f4m_141cd1c30
 
-// @f4 0x141cd1c50
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141cd1c60 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
-
-// Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-// A 104-byte element that holds one counted object.
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    NiPointer<NiRefObject> object;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-};
-
-// The storage of an array of the elements.
-struct ItemArray {
-    void BSTArray_DestructItems(uint32_t index, uint32_t count);
-
-    Item* data;
-};
-
-// Ends count elements starting at an index, dropping the objects they hold.
-void ItemArray::BSTArray_DestructItems(uint32_t index, uint32_t count)
-{
-    Item* item = &data[index];
-    for (uint32_t i = 0; i < count; ++i) {
-        item->~Item();
-        ++item;
-    }
-}
-}   // namespace f4m_141cd1c60
-
 // @f4 0x141cd26b0
 // BSCullingProcess::GetRTTI   bscullingprocess.h:381
 namespace f4m_141cd26c0 {
@@ -5131,22 +4729,6 @@ const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
     return &BSCullingProcess_ms_RTTI;
 }
 }   // namespace f4m_141cd26c0
-
-// @f4 0x141cd2710
-// BSTSingletonSDM<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141cd2720 {
-extern unsigned char DAT_146098ee0[];
-extern void* DAT_146098e30;
-void* CullingJob_BatchCull_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_146098e30 == 0)
-    {
-        DAT_146098e30 = CullingJob_BatchCull_ctor(DAT_146098ee0);
-    }
-}
-}   // namespace f4m_141cd2720
 
 // @f4 0x141cd2740
 // BSTSingletonSDM<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -5192,22 +4774,6 @@ void BSTSingletonSDM_InitSDM_3()
 }
 }   // namespace f4m_141cd27b0
 
-// @f4 0x141cd2800
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141cd2810 {
-extern unsigned char DAT_146098ee0[];
-extern void* DAT_146098e30;
-void* CullingJob_BatchCull_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_146098e30 == 0)
-    {
-        DAT_146098e30 = CullingJob_BatchCull_ctor(DAT_146098ee0);
-    }
-}
-}   // namespace f4m_141cd2810
-
 // @f4 0x141cd2830
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::InitSDM   bstsingleton.h:101
 namespace f4m_141cd2840 {
@@ -5251,64 +4817,6 @@ void BSTSingletonSDMBase_InitSDM_3()
     }
 }
 }   // namespace f4m_141cd28a0
-
-// @f4 0x141cd28f0
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141cd2900 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 104);
-}
-}   // namespace f4m_141cd2900
-
-// @f4 0x141cd2930
-// BSTArray<CullingJob::BatchCull::CullParam,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141cd2940 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_2(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_2(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 40);
-}
-}   // namespace f4m_141cd2940
-
-// @f4 0x141cd29c0
-// BSTSingletonSDM<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141cd29d0 {
-extern void* DAT_146098e30;
-void CullingJob_BatchCull_dtor(void*);
-
-void BSTSingletonSDM_KillSDM()
-{
-    if (DAT_146098e30 != 0)
-    {
-        CullingJob_BatchCull_dtor(DAT_146098e30);
-        DAT_146098e30 = 0;
-    }
-}
-}   // namespace f4m_141cd29d0
 
 // @f4 0x141cd29f0
 // BSTSingletonSDM<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -5356,22 +4864,6 @@ void BSTSingletonSDM_KillSDM_3()
 }
 }   // namespace f4m_141cd2a30
 
-// @f4 0x141cd2a50
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141cd2a60 {
-extern void* DAT_146098e30;
-void CullingJob_BatchCull_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM()
-{
-    if (DAT_146098e30 != 0)
-    {
-        CullingJob_BatchCull_dtor(DAT_146098e30);
-        DAT_146098e30 = 0;
-    }
-}
-}   // namespace f4m_141cd2a60
-
 // @f4 0x141cd2a80
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::KillSDM   bstsingleton.h:128
 namespace f4m_141cd2a90 {
@@ -5418,21 +4910,6 @@ void BSTSingletonSDMBase_KillSDM_3()
 }
 }   // namespace f4m_141cd2ac0
 
-// @f4 0x141cd2b40
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_141cd2b50 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-};
-int BSTArray_QAllocSize(const UnknownRecord* record)
-{
-    return record->unk08;
-}
-}   // namespace f4m_141cd2b50
-
 // @f4 0x141cd2b50
 // BSCuller::QBeginGroupingAlphas   bscullingprocess.h:118
 namespace f4m_141cd2b60 {
@@ -5467,23 +4944,6 @@ void* BSFadeNode_FlattenedGeometryData_QBound(void* p)
 }
 }   // namespace f4m_141cd2b70
 
-// @f4 0x141cd2b70
-// BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull>::QBuffer   bstsingleton.h:212
-namespace f4m_141cd2b80 {
-extern char DAT_146098ee0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() const
-{
-    return &DAT_146098ee0;
-}
-}   // namespace f4m_141cd2b80
-
 // @f4 0x141cd2b80
 // BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap>::QBuffer   bstsingleton.h:212
 namespace f4m_141cd2b90 {
@@ -5500,23 +4960,6 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_2(
     return &DAT_146098e40;
 }
 }   // namespace f4m_141cd2b90
-
-// @f4 0x141cd2b90
-// BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap>::QBuffer   bstsingleton.h:212
-namespace f4m_141cd2ba0 {
-extern char DAT_146098f30;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer_3() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_3() const
-{
-    return &DAT_146098f30;
-}
-}   // namespace f4m_141cd2ba0
 
 // @f4 0x141cd2ba0
 // BSCullingGroup::QCallFadeNodeOnVisible   bscullingprocess.h:308
@@ -5571,17 +5014,6 @@ unsigned int GetObjectByteStateFlag(void* object)
 }
 }   // namespace f4m_141cd2c10
 
-// @f4 0x141cd2c10
-// BSTSingletonSDM<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141cd2c20 {
-extern void* DAT_146098e30;
-
-void* BSTSingletonSDM_QInstance()
-{
-    return DAT_146098e30;
-}
-}   // namespace f4m_141cd2c20
-
 // @f4 0x141cd2c20
 // BSTSingletonSDM<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
 namespace f4m_141cd2c30 {
@@ -5593,28 +5025,6 @@ void* BSTSingletonSDM_QInstance_2()
 }
 }   // namespace f4m_141cd2c30
 
-// @f4 0x141cd2c30
-// BSTSingletonSDM<CullingJob::SubGroupScrapHeap,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_141cd2c40 {
-extern void* DAT_146098e38;
-
-void* BSTSingletonSDM_QInstance_3()
-{
-    return DAT_146098e38;
-}
-}   // namespace f4m_141cd2c40
-
-// @f4 0x141cd2c40
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull> > >::QInstance   bstsingleton.h:138
-namespace f4m_141cd2c50 {
-extern void* DAT_146098e30;
-
-void* BSTSingletonSDMBase_QInstance()
-{
-    return DAT_146098e30;
-}
-}   // namespace f4m_141cd2c50
-
 // @f4 0x141cd2c50
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::QInstance   bstsingleton.h:138
 namespace f4m_141cd2c60 {
@@ -5625,34 +5035,6 @@ void* BSTSingletonSDMBase_QInstance_2()
     return DAT_146098e28;
 }
 }   // namespace f4m_141cd2c60
-
-// @f4 0x141cd2c60
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap,BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap> > >::QInstance   bstsingleton.h:138
-namespace f4m_141cd2c70 {
-extern void* DAT_146098e38;
-
-void* BSTSingletonSDMBase_QInstance_3()
-{
-    return DAT_146098e38;
-}
-}   // namespace f4m_141cd2c70
-
-// @f4 0x141cd2c70
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::BatchCull,BSTSingletonSDMOpStaticBuffer<CullingJob::BatchCull> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141cd2c80 {
-extern char DAT_146098e30;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr() const
-{
-    return &DAT_146098e30;
-}
-}   // namespace f4m_141cd2c80
 
 // @f4 0x141cd2c80
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::CullerArenaScrapHeap,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap> > >::QInstancePtr   bstsingleton.h:81
@@ -5670,23 +5052,6 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_2() con
     return &DAT_146098e28;
 }
 }   // namespace f4m_141cd2c90
-
-// @f4 0x141cd2c90
-// BSTSingletonSDMBase<BSTSDMTraits<CullingJob::SubGroupScrapHeap,BSTSingletonSDMOpStaticBuffer<CullingJob::SubGroupScrapHeap> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_141cd2ca0 {
-extern char DAT_146098e38;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMBase_QInstancePtr_3() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_3() const
-{
-    return &DAT_146098e38;
-}
-}   // namespace f4m_141cd2ca0
 
 // @f4 0x141cd2cc0
 // BSCuller::QObj   bscullingprocess.h:125

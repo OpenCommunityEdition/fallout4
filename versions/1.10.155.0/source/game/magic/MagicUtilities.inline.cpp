@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MagicItemDataCollector;
 class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) EffectItem;
 
 #include "game/magic/magicutilities.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/magic/effectitem.h"
 

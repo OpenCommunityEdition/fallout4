@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace TESHarvestEvent { struct __declspec(dllexport) ItemHarvested; }
 struct __declspec(dllexport) PickRefStateChangedEvent;
+class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESProduceForm;
 class __declspec(dllexport) NiAlphaProperty;
 
@@ -30,7 +31,7 @@ template unsigned int Find<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHea
 template TESProduceForm * TESForm::GetFormComponentT<TESProduceForm>();
 template bool TESForm::InitItemT<TESBoundObject>(TESBoundObject *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESBoundObject, TESForm::DefaultFormIDResolver<TESBoundObject>>(TESBoundObject *&, unsigned int &, TESForm *);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, ArrayEqualFunctor<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTEventSink<TESHarvestEvent::ItemHarvested> *>, BSTArrayHeapAllocator, BSTEventSink<TESHarvestEvent::ItemHarvested> *>(BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator> const &, BSTEventSink<TESHarvestEvent::ItemHarvested> *const &, ArrayEqualFunctor<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTEventSink<TESHarvestEvent::ItemHarvested> *> const &);
 template bool IsInArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator, BSTEventSink<TESHarvestEvent::ItemHarvested> *>(BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator> const &, BSTEventSink<TESHarvestEvent::ItemHarvested> *const &);
@@ -47,8 +48,8 @@ template BSTArrayIterator<BSTEventSink<PickRefStateChangedEvent> *>::BSTArrayIte
 template BSTEventSource<TESHarvestEvent::ItemHarvested>::BSTEventSource();
 template BSTEventSource<PickRefStateChangedEvent>::BSTEventSource();
 template BSTOptional<bool>::BSTOptional(bool &&);
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<bool>::BSTValueEvent(bool &&);
 template BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
@@ -61,8 +62,8 @@ template BSTArrayIterator<BSTEventSink<TESHarvestEvent::ItemHarvested> *>::~BSTA
 template BSTArrayIterator<BSTEventSink<PickRefStateChangedEvent> *>::~BSTArrayIterator();
 template BSTEventSource<PickRefStateChangedEvent>::~BSTEventSource();
 template BSTOptional<bool>::~BSTOptional();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<bool>::~BSTValueEvent();
 template BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::~EventSource();
@@ -85,7 +86,7 @@ template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefS
 template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<bool>::DestructValue();
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::KillSDM();
 template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -98,7 +99,7 @@ template void * BSTOptional<bool>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>::QBuffer();
 template bool BSTOptional<bool>::QHasValue() const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::QInitialized();
-template BSTGlobalEvent::EventSource<PickRefStateChangedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<PickRefStateChangedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<PickRefStateChangedEvent> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::QInstance();
 template BSTGlobalEvent::EventSource<PickRefStateChangedEvent> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>>>::QInstancePtr();
 template bool & BSTOptional<bool>::QValue();

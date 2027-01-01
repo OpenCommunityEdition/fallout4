@@ -973,56 +973,6 @@ int hkArrayBase<T>::indexOf(const T& t, int startIdx, int endIdx) const
 template int hkArrayBase<hkStringPtr>::indexOf(const hkStringPtr& t, int startIdx, int endIdx) const;
 }   // namespace f4m_1419c7d90
 
-// @f4 0x1419c8060
-// hkArrayBase<hkStringPtr>::removeAtAndCopy   hkarray.inl:215
-namespace f4m_1419c8070 {
-class hkStringPtr
-{
-    char* m_string;
-
-public:
-    ~hkStringPtr();
-};
-
-namespace hkMemUtil
-{
-    // Copies numBytes bytes, one 8-byte word at a time, from the lowest address up.
-    inline void memCpy8(void* dst, const void* src, int numBytes)
-    {
-        unsigned __int64* d = static_cast<unsigned __int64*>(dst);
-        const unsigned __int64* s = static_cast<const unsigned __int64*>(src);
-        int word = 0;
-        for (int i = 0; i < numBytes; i += 8)
-        {
-            d[word] = s[word];
-            ++word;
-        }
-    }
-}
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void removeAtAndCopy(int index);
-};
-
-// src: PC_PDB_2019 0x1419c8070
-template <>
-void hkArrayBase<hkStringPtr>::removeAtAndCopy(int index)
-{
-    m_data[index].~hkStringPtr();
-    m_size--;
-    // Shift the following elements down by one, keeping their order.
-    hkMemUtil::memCpy8(m_data + index, m_data + index + 1, (m_size - index) * (int)sizeof(hkStringPtr));
-}
-}   // namespace f4m_1419c8070
-
 // @f4 0x1419c8100
 // hkStopwatch::start   hkstopwatch.inl:26
 namespace f4m_1419c8110 {

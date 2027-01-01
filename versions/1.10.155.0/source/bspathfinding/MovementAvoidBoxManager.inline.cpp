@@ -6,11 +6,11 @@
 #include "bspathfinding/movementavoidboxmanager.local.h"
 
 template BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::BSTArray();
-template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>();
+template BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>();
+template BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::~BSTSingletonSDMOpStaticBuffer();
 template MovementAvoidBoxOperation & BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template MovementAvoidBoxOperation const & BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::operator[](unsigned int) const;

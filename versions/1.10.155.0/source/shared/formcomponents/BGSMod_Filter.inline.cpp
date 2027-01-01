@@ -12,4 +12,4 @@ template BSTStaticPrimitiveArray<char> * BSTStaticPrimitiveArray<char>::Create(u
 template char * BSTStaticPrimitiveArray<char>::QBuffer();
 template char const * BSTStaticPrimitiveArray<char>::QBuffer() const;
 template unsigned int BSTStaticPrimitiveArray<char>::QSize() const;
-template char const * BSStringT<char, -1, DynamicMemoryManagementPol>::QString() const;
+template char const * BSStringT<char, -1, ::DynamicMemoryManagementPol>::QString() const;

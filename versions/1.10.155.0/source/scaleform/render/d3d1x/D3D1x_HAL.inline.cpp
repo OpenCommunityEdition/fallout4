@@ -63,6 +63,9 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::Render::RenderTarget>::Ptr(Scaleform::Ptr<Scaleform::Render::RenderTarget> &);
+template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<int>() const;
+template Scaleform::Render::Rect<int>::operator Scaleform::Render::Rect<float>() const;
+template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<float>() const;
 template Scaleform::Render::D3D1x::Uniform::UniformType const Scaleform::Alg::Max<Scaleform::Render::D3D1x::Uniform::UniformType>(Scaleform::Render::D3D1x::Uniform::UniformType, Scaleform::Render::D3D1x::Uniform::UniformType);
 template void Scaleform::Alg::Swap<Scaleform::Ptr<Scaleform::Render::RenderTarget>>(Scaleform::Ptr<Scaleform::Render::RenderTarget> &, Scaleform::Ptr<Scaleform::Render::RenderTarget> &);
 template Scaleform::List<Scaleform::Render::FenceFrame, Scaleform::Render::FenceFrame>::List();

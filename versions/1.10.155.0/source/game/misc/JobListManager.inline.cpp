@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for JobListManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) RunAnimationsParams;
 class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) PipboyDataManager;
 
@@ -24,6 +25,7 @@ class __declspec(dllexport) PipboyDataManager;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tempeffects/bsdismember.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/water/bgswateraudio.h"
 
 template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::ConstructItems<JobListManager::ManagerJL *const &>(unsigned int, unsigned int, JobListManager::ManagerJL *const &);
@@ -33,8 +35,8 @@ template JobListManager::ManagerJL *&& std::move<JobListManager::ManagerJL *&>(J
 template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<JobListManager::ManagerJL *>::BSTArrayConstIterator(JobListManager::ManagerJL *const *);
 template BSTArrayIterator<JobListManager::ManagerJL *>::BSTArrayIterator(JobListManager::ManagerJL **);
-template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>();
+template BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::BSTSingletonSDMOpStaticBuffer();
 template std::_Unique_ptr_base<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>, 1>::_Unique_ptr_base(JobListManager::ManagerJL *);
 template std::default_delete<JobListManager::ManagerJL>::default_delete();
@@ -42,8 +44,8 @@ template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListM
 template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<JobListManager::ManagerJL *>::~BSTArrayConstIterator();
 template BSTArrayIterator<JobListManager::ManagerJL *>::~BSTArrayIterator();
-template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::~BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>();
+template BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::~BSTSingletonSDMOpStaticBuffer();
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::~Entry();
 template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::~unique_ptr();
@@ -62,20 +64,20 @@ template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Dest
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::FlushReleaseQueue();
 template void BSResource::EntryDB<BSMaterialDB::DBTraits>::FlushReleases(bool);
 template NiPointer<NiAVObject> const & BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
-template void BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::InitSDM();
-template void BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::KillSDM();
 template bool BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *&);
 template void * BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::QBuffer();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInitialized();
-template AttractionObjectLOSManager & BSTSingletonSDM<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template BSThreadStagesManager & BSTSingletonSDM<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template MovementAvoidBoxManager & BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template MovementAvoidanceManager & BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template JobListManager::ServingThread & BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template AttractionObjectLOSManager & BSTSingletonSDM<AttractionObjectLOSManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSThreadStagesManager & BSTSingletonSDM<BSThreadStagesManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MovementAvoidBoxManager & BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MovementAvoidanceManager & BSTSingletonSDM<MovementAvoidanceManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template JobListManager::ServingThread & BSTSingletonSDM<JobListManager::ServingThread, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template AttractionObjectLOSManager & BSTSingletonSDMBase<BSTSDMTraits<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>>>::QInstance();
 template BSThreadStagesManager & BSTSingletonSDMBase<BSTSDMTraits<BSThreadStagesManager, BSTSingletonSDMOpStaticBuffer<BSThreadStagesManager>>>::QInstance();
 template MovementAvoidBoxManager & BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInstance();

@@ -74,7 +74,6 @@
 "?AddCompileIndex@TESForm@f4m_140050ef0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGSKeyword_QRestrictedKeyword@f4m_140052a80@@YAEPEBURecord_140052a80@1@@Z": "?QRestrictedKeyword@BGSKeyword@@QEBA_NXZ",
 "?BGSLocalizedString_ctor@f4m_140051600@@YAXPEAVBSFixedString@1@@Z": "??0BGSLocalizedString@@QEAA@XZ",
 "?BGSMod_Container_GetData@f4m_1400528f0@@YAXPEAX@Z": "?GetData@Container@BGSMod@@QEBAAEAUData@12@AEAU312@@Z",
 "?BGSMod_Container_Set@f4m_140050c80@@YAXPEAUSub_140050c80@1@@Z": "?Set@Container@BGSMod@@QEAAXAEBUData@12@@Z",

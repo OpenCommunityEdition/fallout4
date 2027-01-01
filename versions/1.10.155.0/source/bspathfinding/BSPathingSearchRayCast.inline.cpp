@@ -8,12 +8,12 @@
 #include "bspathfinding/movementmessagejump.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageJump *);
-template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>();
+template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageJump *);
+template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<576> *);
 template BSTSmallArray<BSPathingNode, 8>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<576>::BSTSmallArrayHeapAllocator();
-template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::~BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>();
+template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::~BSTArrayAllocatorFunctor();
 template BSNavmeshEdgeLocation const & BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template MovementMessageJump * BSTSmartPointerIntrusiveRefCount<MovementMessageJump>::Acquire(MovementMessageJump *);

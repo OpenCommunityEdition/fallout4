@@ -24,7 +24,6 @@ template void hkArrayUtil::destruct<hkArray<hkgpIndexedMesh::EdgeMatch, hkContai
 template hkSimdFloat32 const hkSimdFloat32::getConstant<51>();
 template unsigned __int64 * hkAllocateStack<unsigned __int64>(int, char const *);
 template void hkDeallocateStack<unsigned __int64>(unsigned __int64 *, int);
-template void hkAlgorithm::swap<hkGeometryProcessing::IsoVertex>(hkGeometryProcessing::IsoVertex &, hkGeometryProcessing::IsoVertex &);
 template hkLocalArray<unsigned __int64>::hkLocalArray(int);
 template hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkgpIndexedMesh::SetInfos, hkContainerHeapAllocator>::~hkArray();

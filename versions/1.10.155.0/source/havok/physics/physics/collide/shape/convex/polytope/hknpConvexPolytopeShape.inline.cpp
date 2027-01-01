@@ -25,5 +25,6 @@ template int * hkArrayBase<int>::begin();
 template unsigned char const * hkRelArray<unsigned char>::begin() const;
 template unsigned short hkRelArray<unsigned char>::getOffset() const;
 template unsigned short hkRelArray<unsigned char>::getSize() const;
+template void hkArrayBase<unsigned char>::removeAtAndCopy(int);
 template void hkRefPtr<hkgpConvexHull>::setAndDontIncrementRefCount(hkgpConvexHull *);
 template void hkArray<unsigned char, hkContainerHeapAllocator>::setSize(int);

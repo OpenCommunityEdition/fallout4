@@ -17,7 +17,7 @@ class __declspec(dllexport) MessageMenuManager;
 #include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
 
-template BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator> const &);
+template BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator> const &);
 template void ClearArray<MessageBoxData, BSTArrayHeapAllocator>(BSTArray<MessageBoxData *, BSTArrayHeapAllocator> &, bool);
 template void BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::ConstructItems<MessageBoxData *const &>(unsigned int, unsigned int, MessageBoxData *const &);
 template unsigned int FindFirstGreaterEqualSorted<MessageBoxData *, int (MessageBoxData const *, MessageBoxData const *), BSTArrayHeapAllocator, MessageBoxData *>(BSTArray<MessageBoxData *, BSTArrayHeapAllocator> const &, MessageBoxData *const &, int (&)(MessageBoxData const *, MessageBoxData const *));
@@ -29,19 +29,19 @@ template BSContainer::ArrayElementDeleter<MessageBoxData>::ArrayElementDeleter()
 template BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<MessageBoxData *>::BSTArrayConstIterator(MessageBoxData *const *);
 template BSTArrayIterator<MessageBoxData *>::BSTArrayIterator(MessageBoxData **);
-template BSTSingletonSDM<MessageMenuManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>();
+template BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::BSTSingletonSDMOpStaticBuffer();
-template BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IMessageBoxCallback *);
-template BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IMessageBoxCallback *);
+template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<MessageBoxData *>::~BSTArrayConstIterator();
 template BSTArrayIterator<MessageBoxData *>::~BSTArrayIterator();
-template BSTSingletonSDM<MessageMenuManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>();
+template BSTSingletonSDM<MessageMenuManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<MessageMenuManager>::~BSTSingletonSDMOpStaticBuffer();
-template BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IMessageBoxCallback, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTArrayConstIterator<MessageBoxData *>::operator!=(BSTArrayConstIterator<MessageBoxData *> const &) const;
 template MessageBoxData *const & BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<MessageBoxData>::operator()(MessageBoxData *);
@@ -53,6 +53,6 @@ template bool BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::Insert(unsigned
 template bool BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template void BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::RemoveLast();
 template BSTArrayIterator<MessageBoxData *> BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::begin();
-template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayIterator<MessageBoxData *> BSTArray<MessageBoxData *, BSTArrayHeapAllocator>::end();
-template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end() const;
+template BSTArrayConstIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end() const;

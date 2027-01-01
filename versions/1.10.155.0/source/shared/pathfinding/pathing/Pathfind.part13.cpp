@@ -217,28 +217,6 @@ void AllocatorArray::BSTArray_dtor_4()
 }
 }   // namespace f4m_140772e20
 
-// @f4 0x140774810
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<PathingCellInfo,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
-namespace f4m_140774820 {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate(ArrayAllocator*, uint32_t count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
-}
-}   // namespace f4m_140774820
-
 // @f4 0x140774960
 // BSTArray<BSFastNavmeshTriLocation,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140774970 {

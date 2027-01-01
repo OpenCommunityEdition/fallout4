@@ -2439,27 +2439,6 @@ Handle_140c76d40 Object_140c76d40::ReferenceEffect_QTarget()
 }
 }   // namespace f4m_140c76d40
 
-// @f4 0x140c76d40
-// BGSArtObjectCloneTask::SetFlag   bgsartobject.h:105
-namespace f4m_140c76d50 {
-// An object with 32-bit flags at +0xc8.  src: reasoned name
-struct Flags {
-    char unknown000[0xc8];
-    uint32_t bits;
-
-    void BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on);
-};
-
-// Sets or clears the masked flags.
-void Flags::BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on)
-{
-    if (on)
-        bits |= mask;
-    else
-        bits &= ~mask;
-}
-}   // namespace f4m_140c76d50
-
 // @f4 0x140c76d60
 // ModelReferenceEffect::SetFlag   modelreferenceeffect.h:98
 namespace f4m_140c76d70 {

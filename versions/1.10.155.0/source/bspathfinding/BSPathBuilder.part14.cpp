@@ -1972,46 +1972,6 @@ void BSTArray_ConstructItems(int64_t argument1,uint64_t argument2,uint32_t argum
 }
 }   // namespace f4m_1425281a0
 
-// @f4 0x142528290
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTS   bstscattertable.h:342
-namespace f4m_1425282a0 {
-struct HashEntry
-{
-    unsigned int key;
-    unsigned int pad04;
-    void* value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    HashEntry* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
-{
-    HashEntry* found = 0;
-    HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next != 0) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace f4m_1425282a0
-
 // @f4 0x1425283b0
 // AutoRegisterPathBuilderFactory<BSPathingRequest,`anonymous namespace'::PathBuilderBSPathingRequest>::AutoRegisterPathBuilderFactory<BSPathingRequest,`anonymous namespace'::PathBuilderBSPathingRequest>   bspathfind.h:553
 namespace f4m_1425283c0 {

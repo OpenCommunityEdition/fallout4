@@ -490,27 +490,3 @@ BSAttachTechniques::BSAttachTechnique* BSAttachTechniques::GetTechnique(BSFixedS
     return pTechnique;
 }
 }   // namespace f4m_141cc0cd0
-
-// @f4 0x142af48d0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142af48e0 {
-void BSAttachTechniques_destroy_AttachTechniqueM();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142af48e0
-
-// @f4 0x142bfe510
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bfe520 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_14384e390;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_14384e390); }
-}   // namespace f4m_142bfe520

@@ -8,10 +8,10 @@
 
 template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTEventSource<BGSFootstepEvent>::BSTEventSource();
-template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>();
+template BSTSingletonSDM<BGSFootstepManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::~BSTArray();
-template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>();
+template BSTSingletonSDM<BGSFootstepManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::~BSTSingletonSDMOpStaticBuffer();

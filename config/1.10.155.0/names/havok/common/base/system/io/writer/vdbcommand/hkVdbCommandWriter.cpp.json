@@ -9,9 +9,6 @@
 "?hkOArchive_write8u@f4m_141a9e170@@YAXPEAVhkOArchive@1@E@Z": "?write8u@hkOArchive@@QEAAXE@Z",
 "?writeCommand@hkVdbCommandWriter@f4m_141a9e170@@IEAAXVhkBool@2@@Z": "?writeCommand@hkVdbCommandWriter@@IEAAXVhkBool@@@Z"
 },
-"3": {
-"?hkContainerDebugAllocator_s_alloc@hkContainerDebugAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerDebugAllocator@@2UAllocator@1@A"
-},
 "4": {
 "?DAT_142c4a7c0@f4m_141a9e020@@3QBQEBXB": "??_7hkBaseObject@@6B@",
 "?DAT_142e055a8@f4m_141a9e020@@3QBQEBXB": "??_7hkVdbCommandWriter@@6B@",

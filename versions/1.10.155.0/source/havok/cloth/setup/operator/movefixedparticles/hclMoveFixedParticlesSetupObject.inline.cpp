@@ -23,6 +23,7 @@ template void hkArrayUtil::destruct<hkArray<hclMoveParticlesOperator::VertexPart
 template hclMoveParticlesOperator::VertexParticlePair const * hkAddByteOffsetConst<hclMoveParticlesOperator::VertexParticlePair>(hclMoveParticlesOperator::VertexParticlePair const *, __int64);
 template void hkAlgorithm::quickSort<hclMoveParticlesOperator::VertexParticlePair, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &)>(hclMoveParticlesOperator::VertexParticlePair *, int, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &));
 template void hkAlgorithm::quickSortRecursive<hclMoveParticlesOperator::VertexParticlePair, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &)>(hclMoveParticlesOperator::VertexParticlePair *, int, int, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &));
+template hkArray<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray(int);
 template hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::hkArrayBase();
 template hkArray<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::~hkArrayBase();

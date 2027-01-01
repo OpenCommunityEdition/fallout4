@@ -4744,21 +4744,6 @@ void ScriptVariable_dtor(Object* object)
 }
 }   // namespace f4m_1404e5ef0
 
-// @f4 0x1404e5f40
-// BSStringT<char,-1,DynamicMemoryManagementPol>::operator=   bsstring.h:543
-namespace f4m_1404e5f50 {
-uint64_t BSStringT_Set(uint64_t, uint64_t, uint32_t);
-
-extern unsigned char DAT_142c4bb83[];
-
-uint64_t BSStringT_op_assign(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(DAT_142c4bb83), 0);
-    return arg1;
-}
-}   // namespace f4m_1404e5f50
-
 // @f4 0x1404e61d0
 // SCRIPT_REFERENCED_OBJECT::`scalar deleting destructor'
 namespace f4m_1404e61e0 {

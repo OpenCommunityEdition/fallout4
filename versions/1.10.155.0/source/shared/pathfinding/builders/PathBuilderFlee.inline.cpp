@@ -16,4 +16,4 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add<NiPoint3, BSNavmeshInfo const *>(NiPoint3, BSNavmeshInfo const *);
 template void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::ConstructItems<NiPoint3, BSNavmeshInfo const *>(unsigned int, unsigned int, NiPoint3, BSNavmeshInfo const *);
-template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();

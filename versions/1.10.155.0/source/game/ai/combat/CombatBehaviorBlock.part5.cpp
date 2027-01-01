@@ -1219,18 +1219,6 @@ extern "C" void CombatBehaviorFunc1_op_lessbool(FUN_1410f4540_Struct* self)
 }
 }   // namespace f4m_1410f4580
 
-// @f4 0x1410f46c0
-// CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock,bool (__cdecl CombatBehaviorContextBlock::*)(void)const> > >   combatbehaviortree.h:72
-namespace f4m_1410f46d0 {
-void CombatBehaviorTree_AddValueNodeT(void* apThis);
-
-void* CombatBehaviorTree_AddValueNode(void* apThis)
-{
-	CombatBehaviorTree_AddValueNodeT(apThis);
-	return apThis;
-}
-}   // namespace f4m_1410f46d0
-
 // @f4 0x1410f46e0
 // CombatBehaviorTree::AddValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock,bool (__cdecl CombatBehaviorContextBlock::*)(void)const> > >   combatbehaviortree.inl:86
 namespace f4m_1410f46f0 {
@@ -1546,40 +1534,6 @@ Object* CombatBehaviorTreeConditionalNode_ctor(Object* apThis, Arg1* apArg1, uns
 }
 }   // namespace f4m_1410f52c0
 
-// @f4 0x1410f5570
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock,bool (__cdecl CombatBehaviorContextBlock::*)(void)const> > >::CombatBehaviorTreeV   combatbehaviortreenode.h:281
-namespace f4m_1410f5580 {
-struct BehaviorNode;
-struct ContextBlock {};
-struct StringEntry;
-
-typedef bool (ContextBlock::*ContextPredicate)() const;
-
-struct BehaviorValueNode
-{
-    const void* dispatch;
-    StringEntry* name;
-    BehaviorNode* parent;
-    BehaviorNode** children;
-    uint32_t childCount;
-    uint64_t value;
-    ContextPredicate predicate;
-};
-
-extern const char DAT_142d69858;
-
-void CombatBehaviorTreeNode_ctor(BehaviorValueNode* node);
-
-BehaviorValueNode* CombatBehaviorTreeValueNodeT_ctor(BehaviorValueNode* node, const ContextPredicate* predicate, uint64_t value)
-{
-    CombatBehaviorTreeNode_ctor(node);
-    node->value = value;
-    node->dispatch = &DAT_142d69858;
-    node->predicate = *predicate;
-    return node;
-}
-}   // namespace f4m_1410f5580
-
 // @f4 0x1410f5650
 // CombatBehaviorContextBlock::CombatBehaviorContextBlock   combatbehaviorblock.h:29
 namespace f4m_1410f5660 {
@@ -1650,39 +1604,6 @@ void* CombatBehaviorTreeConditionalNode_scalar_deleting_destructor(void* apArg1,
     return apArg1;
 }
 }   // namespace f4m_1410f5820
-
-// @f4 0x1410f5cf0
-// CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock,bool (__cdecl CombatBehaviorContextBlock::*)(void)const> > >::`scalar deleting de
-namespace f4m_1410f5d00 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatBehaviorContextBlock;
-
-template <class T> class CombatBehaviorExpression;
-
-template <class T0, class T1> class CombatBehaviorMemberFunc;
-
-template <class T0, class T1> class CombatBehaviorTreeValueNodeT;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>* object);  // CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>'s destructor
-
-// src: RTTI (slot 0 of CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>'s vtable, .?AV?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextBlock@@P81@EBA_NXZ@@@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>* object, unsigned int flags)
-{
-    CombatBehaviorTreeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1410f5d00
 
 // @f4 0x1410f5db0
 // CombatBehaviorContext<CombatBehaviorContextMelee>::Abort   combatbehaviorcontext.inl:23

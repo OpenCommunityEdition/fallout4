@@ -26,6 +26,7 @@ template bool BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>::CopyTo<BSNavm
 template unsigned int Find<unsigned short, ArrayEqualFunctor<unsigned short, unsigned short>, BSTArrayHeapAllocator, unsigned short>(BSTArray<unsigned short, BSTArrayHeapAllocator> const &, unsigned short const &, unsigned int, ArrayEqualFunctor<unsigned short, unsigned short> const &);
 template unsigned int Find<unsigned short, ArrayEqualFunctor<unsigned short, unsigned int>, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned short, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, ArrayEqualFunctor<unsigned short, unsigned int> const &);
 template unsigned int Find<unsigned short, BSTArrayHeapAllocator, unsigned short>(BSTArray<unsigned short, BSTArrayHeapAllocator> const &, unsigned short const &);
+template unsigned int Find<unsigned short, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned short, BSTArrayHeapAllocator> const &, unsigned int const &);
 
 #ifdef BETAVERSION
 template bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::CopyTo<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>(BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> &) const;

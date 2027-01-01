@@ -2,8 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ActorValueInfo;
 class __declspec(dllexport) ActorValue;
-class __declspec(dllexport) MobIterOperator;
 
-#include "game/ai/processlists.h"
 #include "shared/ai/actorvalue.h"
 

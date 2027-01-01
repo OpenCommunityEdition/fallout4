@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "game/script/eventhandlers/bgsgamescriptwaiteventhandler.h"
 
-template BSTSingletonSDM<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>::BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>();
+template BSTSingletonSDM<GameScript::WaitEventHandler, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>::~BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>();
+template BSTSingletonSDM<GameScript::WaitEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>::~BSTSingletonSDMOpStaticBuffer();

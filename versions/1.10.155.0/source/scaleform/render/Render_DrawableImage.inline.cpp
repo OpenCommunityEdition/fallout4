@@ -18,6 +18,8 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_types2d.h"
 
 template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Ptr<Scaleform::Render::ImageBase> &);
+template Scaleform::Render::Rect<long>::operator Scaleform::Render::Rect<int>() const;
+template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<long>() const;
 template Scaleform::Render::DICommand_ApplyFilter * Scaleform::Construct<Scaleform::Render::DICommand_ApplyFilter>(void *, Scaleform::Render::DICommand_ApplyFilter const &);
 template Scaleform::Render::DICommand_Compare * Scaleform::Construct<Scaleform::Render::DICommand_Compare>(void *, Scaleform::Render::DICommand_Compare const &);
 template Scaleform::Render::DICommand_CopyChannel * Scaleform::Construct<Scaleform::Render::DICommand_CopyChannel>(void *, Scaleform::Render::DICommand_CopyChannel const &);

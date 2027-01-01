@@ -26,6 +26,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combattacticalutilities.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -36,6 +37,7 @@ template unsigned int BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>
 template unsigned int BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::Add<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere);
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::Cone>(CombatMathUtilities::Cone const &);
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere const &, unsigned short, CombatFlagsT<char>);
+template float CombatUtilities::CalculateDistance<NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &);
 template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::ConstructItems<CombatMathUtilities::GenericShape const &>(unsigned int, unsigned int, CombatMathUtilities::GenericShape const &);
 template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::ConstructItems<CombatMathUtilities::Cone>(unsigned int, unsigned int, CombatMathUtilities::Cone);
 template void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<NiPoint3, float>(unsigned int, unsigned int, NiPoint3, float);
@@ -44,7 +46,7 @@ template void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManage
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &) const;
 template BSScrapArray<BSTTuple<NiPoint3, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>();
+template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<320> *);
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::BSTArrayConstIterator(BSFastNavmeshEdgeHandle const *);
 template BSTSmallArray<CombatMathUtilities::GenericShape, 2>::BSTSmallArray();
@@ -56,7 +58,7 @@ template CombatMathUtilities::ShapeT<CombatMathUtilities::Cone>::ShapeT();
 template CombatMathUtilities::ShapeT<CombatMathUtilities::Point>::ShapeT();
 template BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::~BSTArray();
-template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::~BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>();
+template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::~BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::~BSTArrayAllocatorFunctor();
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::~BSTArrayConstIterator();
 template BSTSmallArray<CombatMathUtilities::GenericShape, 2>::~BSTSmallArray();

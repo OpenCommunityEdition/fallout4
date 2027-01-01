@@ -2317,15 +2317,6 @@ void* TESObjectBOOK_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140337f10
 
-// @f4 0x140338150
-// OBJ_BOOK::IsFlagSet   tesobjectbook.h:116
-namespace f4m_140338160 {
-bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t bit)
-{
-    return (*flags & (1 << bit)) != 0;
-}
-}   // namespace f4m_140338160
-
 // @f4 0x140338170
 // OLD_DATA::IsFlagSet   tesobjectbook.cpp:179
 namespace f4m_140338180 {

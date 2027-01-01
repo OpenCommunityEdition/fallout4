@@ -103,3 +103,5 @@ template void hkArrayBase<void (*)(void *, hkClass const *, hkBool, unsigned __i
 template void hkArrayBase<void *>::removeAt(int);
 template void hkArrayBase<hkVisualDebuggerClient>::removeAt(int);
 template void hkArrayBase<hkVisualDebuggerTrackedObject>::removeAt(int);
+template void hkArrayBase<hkProcessContext *>::removeAtAndCopy(int);
+template void hkArrayBase<hkStringPtr>::removeAtAndCopy(int);

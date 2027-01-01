@@ -4,6 +4,6 @@
 #include "bsshader/bsmaterialmanager.h"
 
 template BSMaterialManager * BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::Create();
-template void BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BSMaterialManager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>::InitSDM();
 template void * BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::QBuffer();

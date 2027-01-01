@@ -14,13 +14,13 @@ template void BSTArray<TESRegion *, BSTArrayHeapAllocator>::ConstructItems<TESRe
 template bool BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::CopyTo<TESRegionSound *, BSTArrayHeapAllocator>(BSTArray<TESRegionSound *, BSTArrayHeapAllocator> &) const;
 template BSTArrayConstIterator<TESRegion *>::BSTArrayConstIterator(TESRegion *const *);
 template BSTArrayIterator<TESRegion *>::BSTArrayIterator(TESRegion **);
-template BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>::BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>();
+template BSTSingletonSDM<PlayerRegionState, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<PlayerRegionState>::BSTSingletonSDMOpStaticBuffer();
 template BSTArrayConstIterator<TESRegion *>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESRegion *>::~BSTArrayIterator();
-template BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>::~BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>();
+template BSTSingletonSDM<PlayerRegionState, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<PlayerRegionState, BSTSingletonSDMOpStaticBuffer<PlayerRegionState>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<PlayerRegionState>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<TESRegion *>::operator!=(BSTArrayConstIterator<TESRegion *> const &) const;
 template TESRegionSound *& BSTArray<TESRegionSound *, BSTArrayHeapAllocator>::operator[](unsigned int);

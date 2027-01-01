@@ -1482,28 +1482,6 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 }   // namespace f4m_1404c1730
 
-// @f4 0x1404c1780
-// BGSSoundOutput::QPlayThroughController   bgssoundoutput.h:215
-namespace f4m_1404c1790 {
-struct Record_1404c1790
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int flags;
-};
-unsigned char BGSSoundOutput_QPlayThroughController(const Record_1404c1790* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1404c1790
-
 // @f4 0x1429d0870
 // `anonymous namespace'::`dynamic initializer for 'fAbsoluteMaxDistC''   bgssoundoutput.cpp:41
 namespace f4m_1429d0880 {

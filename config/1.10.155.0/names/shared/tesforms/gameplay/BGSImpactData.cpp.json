@@ -17,7 +17,6 @@
 "??_R0?AVTESForm@f4m_1404abee0@@@8": "??_R0?AVTESForm@@@8",
 "?BGSAudio_GetSoundDescriptor@f4m_1404abee0@@YAPEAVBGSSoundDescriptorForm@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
 "?BGSImpactData_GetSoundLevelValue@f4m_1404ac130@@YAXPEA_K@Z": "?GetSoundLevelValue@BGSImpactData@@QEBAHXZ",
-"?BGSImpactData_GetUseTextureSetDecalData@f4m_1404ac690@@YA_NPEBURecord_1404ac690@1@@Z": "?GetUseTextureSetDecalData@BGSImpactData@@QEBA_NXZ",
 "?BGSImpactData_InitItemImpl@BGSImpactData@f4m_1404abee0@@QEAAXXZ": "?InitItemImpl@BGSImpactData@@UEAAXXZ",
 "?BGSImpactData_InitializeData@BGSImpactData@f4m_1404ab9d0@@QEAAXXZ": "?InitializeData@BGSImpactData@@UEAAXXZ",
 "?BGSImpactData_Load@Impact@f4m_1404aba30@@QEAA_NPEAVTESFile@2@@Z": "?Load@BGSImpactData@@UEAA_NPEAVTESFile@@@Z",

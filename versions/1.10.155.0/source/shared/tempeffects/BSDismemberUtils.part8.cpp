@@ -4892,40 +4892,6 @@ void BSDismember_MeatCapData_Init(S_1402a1780* self)
 }
 }   // namespace f4m_1402a1780
 
-// @f4 0x1402a17f0
-// BGSBodyPart::IsMeatCapSeverPart   bgsbodypart.h:155
-namespace f4m_1402a1800 {
-struct Flags
-{
-	char pad00[0x114];
-	unsigned char ucLow : 4;
-	unsigned char ucField : 1;
-};
-
-bool BGSBodyPart_IsMeatCapSeverPart(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1402a1800
-
-// @f4 0x1402a1800
-// BGSBodyPart::IsSeverablePart   bgsbodypart.h:148
-namespace f4m_1402a1810 {
-struct Object_1402a1810
-{
-    bool BGSBodyPart_IsSeverablePart() const;
-
-    uint8_t unk00[0x114];
-    bool flag : 1; // 0x114, bit 0
-};
-
-// Whether flag bit 0 is set.
-bool Object_1402a1810::BGSBodyPart_IsSeverablePart() const
-{
-    return flag;
-}
-}   // namespace f4m_1402a1810
-
 // @f4 0x1402a18f0
 // BSDismember::FindLoopFunctor::QConnected   bsdismemberutils.cpp:757
 namespace f4m_1402a1900 {

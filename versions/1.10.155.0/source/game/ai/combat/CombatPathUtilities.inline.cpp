@@ -10,12 +10,14 @@ namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/combatutilities.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
 template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator> const &);
 template unsigned int BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::Add<unsigned int, float, NiPoint3>(unsigned int, float, NiPoint3);
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add<BSPathingLocation, unsigned char>(BSPathingLocation, unsigned char);
+template bool CombatUtilities::CheckDistanceCloser<NiPoint3, NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &, NiPoint3 const &);
 template void BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple3<unsigned int, float, NiPoint3> const &>(unsigned int, unsigned int, BSTTuple3<unsigned int, float, NiPoint3> const &);
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BGSWorldLocation, float> const &>(unsigned int, unsigned int, BSTTuple<BGSWorldLocation, float> const &);
 template void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<NiPoint3, float> const &>(unsigned int, unsigned int, BSTTuple<NiPoint3, float> const &);

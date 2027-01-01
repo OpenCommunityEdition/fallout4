@@ -15,7 +15,7 @@ template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocat
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template unsigned int Find<BSTEventSink<CompanionMenuEnabled> *, ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *>, BSTArrayHeapAllocator, BSTEventSink<CompanionMenuEnabled> *>(BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator> const &, BSTEventSink<CompanionMenuEnabled> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *> const &);
 template unsigned int Find<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator, BSTEventSink<CompanionMenuEnabled> *>(BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator> const &, BSTEventSink<CompanionMenuEnabled> *const &);
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template bool IsInArray<BSTEventSink<CompanionMenuEnabled> *, ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *>, BSTArrayHeapAllocator, BSTEventSink<CompanionMenuEnabled> *>(BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator> const &, BSTEventSink<CompanionMenuEnabled> *const &, ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *> const &);
 template bool IsInArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator, BSTEventSink<CompanionMenuEnabled> *>(BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator> const &, BSTEventSink<CompanionMenuEnabled> *const &);
@@ -26,8 +26,8 @@ template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *>::BSTArrayIterato
 template BSTEventSource<CompanionMenuEnabled>::BSTEventSource();
 template BSTOptional<bool>::BSTOptional(bool const &);
 template BSTOptional<bool>::BSTOptional();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::BSTSingletonSDMOpStaticBuffer();
 template BSTValueEvent<bool>::BSTValueEvent(bool const &);
 template BSTValueEvent<bool>::BSTValueEvent();
@@ -36,8 +36,8 @@ template BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::
 template BSTArrayConstIterator<BSTEventSink<CompanionMenuEnabled> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *>::~BSTArrayIterator();
 template BSTEventSource<CompanionMenuEnabled>::~BSTEventSource();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled>::~EventSource();
 template bool BSTArrayConstIterator<BSTEventSink<CompanionMenuEnabled> *>::operator!=(BSTArrayConstIterator<BSTEventSink<CompanionMenuEnabled> *> const &) const;
@@ -51,7 +51,7 @@ template void BSTOptional<bool>::Create(bool const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::Destroy(BSTGlobalEvent::EventSource<CompanionMenuEnabled> *);
 template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTOptional<bool>::IsEqualValue(bool const &) const;
-template void BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::KillSDM();
 template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<CompanionMenuEnabled>::Notify(CompanionMenuEnabled const &);
@@ -59,7 +59,7 @@ template BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled>:
 template void const * BSTOptional<bool>::QBuffer() const;
 template void * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::QBuffer();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::QInitialized();
-template BSTGlobalEvent::EventSource<CompanionMenuEnabled> & BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSTGlobalEvent::EventSource<CompanionMenuEnabled> & BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::QInstance();
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::QInstancePtr();
 template bool const & BSTOptional<bool>::QValue() const;

@@ -15,30 +15,6 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 
-// @f4 0x14027d9b0
-// BSTScatterTableBase<BSTScatterTableTraits<NiPoint3,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPoint3>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3,un   bstscattertable.h:1058
-namespace f4m_14027d9c0 {
-struct A {
-    uint8_t pad0[0x20];
-    uint64_t x;
-};
-
-void BSCRC32_GenerateCRC(void* dst, uint64_t src, uint32_t size, uint32_t flag);
-uint8_t BSTScatterTableKernel_SetAt(A* a, uint64_t x, uint32_t c, uint64_t d, uint64_t e, uint64_t f);
-void BSTScatterTableBase_Rehash(A* a);
-
-void BSTScatterTableBase_SetAtImpl(A* self, uint64_t b, uint64_t c, uint64_t d)
-{
-    uint32_t v;
-    BSCRC32_GenerateCRC(&v, b, 0xc, 0);
-    uint32_t n = v;
-    while (!BSTScatterTableKernel_SetAt(self, self->x, n, b, c, d))
-    {
-        BSTScatterTableBase_Rehash(self);
-    }
-}
-}   // namespace f4m_14027d9c0
-
 // @f4 0x14027e600
 // hkGeometry::~hkGeometry
 namespace f4m_14027e610 {

@@ -590,24 +590,6 @@ void hkBitFieldImpl_inplaceBitwiseOp_2(BitFieldWords* ret, const BitFieldWords* 
 }
 }   // namespace f4m_141872e90
 
-// @f4 0x141872f20
-// hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int> > >::assignAll<0>   hkbitfield.inl:87
-namespace f4m_141872f30 {
-struct DataBuffer
-{
-    uint32_t* data;
-    uint32_t count;
-};
-
-void hkBitFieldBase_assignAll(DataBuffer* buffer)
-{
-    const int32_t count = static_cast<int32_t>(buffer->count);
-    uint32_t* data = buffer->data;
-    for (int32_t i = count - 1; i >= 0; --i)
-        *data++ = 0;
-}
-}   // namespace f4m_141872f30
-
 // @f4 0x141873180
 // hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int> > >::assignRange   hkbitfield.inl:96
 namespace f4m_141873190 {

@@ -817,26 +817,6 @@ void* BGSAIWorldLocationPointRadius_scalar_deleting_destructor(void* object, uin
 }
 }   // namespace f4m_1400087e0
 
-// @f4 0x140008880
-// TESObjectCELL::GetWorldSpace   tesobjectcell.h:1053
-namespace f4m_140008880 {
-struct AIWorldLocation  // src: field offsets from the executable
-{
-    uint8_t pad00[0x40];
-    uint8_t flags;
-    uint8_t pad41[0x87];
-    void* linkedLocation;
-};
-
-// TESObjectCELL_GetWorldSpace: return the linked location unless the disabled bit is set.
-void* TESObjectCELL_GetWorldSpace(AIWorldLocation* self)
-{
-    if (self->flags & 1)
-        return nullptr;
-    return self->linkedLocation;
-}
-}   // namespace f4m_140008880
-
 // @f4 0x14299fe50
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_14299fe60 {

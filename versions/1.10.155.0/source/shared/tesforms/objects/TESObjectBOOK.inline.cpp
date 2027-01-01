@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectBOOK.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BooksRead { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) TESObjectBOOK;
+struct __declspec(dllexport) OBJ_BOOK;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"

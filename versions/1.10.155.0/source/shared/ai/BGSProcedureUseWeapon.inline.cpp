@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureUseWeapon.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSProcedureUseWeapon;
 class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) BGSEquipIndex;
 
@@ -7,20 +8,32 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsttuple.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/ai/aiprocess.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/ai/bgsprocedureuseweapon.h"
+#include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iprocedure.h"
+#include "shared/ai/iproceduretreeitem.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
 template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::Add<NiPointer<BGSAttackData>, float>(NiPointer<BGSAttackData>, float);
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::ConstructItems<NiPointer<BGSAttackData>, float>(unsigned int, unsigned int, NiPointer<BGSAttackData>, float);
+template AutoRegisterCreator<BGSProcedureUseWeapon, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BSScrapArray<BSTTuple<NiPointer<BGSAttackData>, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTTuple<NiPointer<BGSAttackData>, float>::BSTTuple(NiPointer<BGSAttackData> const &, float const &);
+template BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::BSTDerivedCreator();
 template NiPointer<EquippedItemData>::NiPointer();
+template AutoRegisterCreator<BGSProcedureUseWeapon, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::~BSTArray();
+template BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::~BSTDerivedCreator();
 template BSTEventSink<WeaponFiredEvent>::~BSTEventSink();
 template BSTTuple<NiPointer<BGSAttackData>, float>::~BSTTuple();
 template NiPointer<EquippedItemData> & NiPointer<EquippedItemData>::operator=(NiPointer<EquippedItemData> const &);
@@ -28,7 +41,9 @@ template BSTTuple<NiPointer<BGSAttackData>, float> & BSTArray<BSTTuple<NiPointer
 template InteractionUtils::InteractionCombatData const & BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::Clear(bool);
+template IProcedure * BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::Create() const;
+template void BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::Destroy(IProcedure const *) const;
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template BSFixedString const & BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>::QType() const;
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);

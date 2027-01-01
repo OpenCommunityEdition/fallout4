@@ -247,33 +247,6 @@ void* CharacterCollisionHandler_scalar_deleting_destructor(Object* apArg1, unsig
 }
 }   // namespace f4m_140f24b00
 
-// @f4 0x140f24b50
-// bhkCharacterCollisionHandler::`scalar deleting destructor'
-namespace f4m_140f24b60 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-extern char DAT_142d47298[];
-extern char* DAT_145ad2f70;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* bhkCharacterCollisionHandler_scalar_deleting_destructor(char* arg0, uint8_t arg1)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d47298;
-    DAT_145ad2f70 = 0;
-    if ((arg1 & 1) != 0) {
-        int value1 = DAT_1438cce00;
-        if (value1 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(arg0, false);
-    }
-    return arg0;
-}
-}   // namespace f4m_140f24b60
-
 // @f4 0x142aae410
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aae420 {

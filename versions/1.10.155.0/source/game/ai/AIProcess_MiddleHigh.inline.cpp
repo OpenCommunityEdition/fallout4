@@ -61,8 +61,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template bool BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator==<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const &) const;
-template bool BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator!=<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator==<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!=<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSFixedString, BSScrapArrayAllocator>::Add<BSFixedString const &>(BSFixedString const &);
 template unsigned int BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool const>(BSFixedString const &, BSFixedString const &, SubgraphIdentifier const &, bool);
 template unsigned int BGSStoryEventManager::AddEvent<BGSArrestEvent>(BGSArrestEvent const &);
@@ -76,7 +76,7 @@ template bool IsInObjectArena<SubgraphIdentifier, ArrayEqualFunctor<SubgraphIden
 template bool IsInObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, SubgraphIdentifier, 32>(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32> const &, SubgraphIdentifier const &);
 template bool BGSLoadGameBuffer::LoadFormID<TESAmmo>(TESAmmo *&);
 template BSBitField<BSBitFieldHeapAllocator>::BSBitField(unsigned int, bool);
-template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<CommandedActorData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<EquippedItem, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<CommandedActorData>::BSTArrayConstIterator(CommandedActorData const *);
@@ -90,24 +90,24 @@ template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Itera
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<CommandedActorData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<EquippedItem, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<CommandedActorData>::~BSTArrayConstIterator();
 template BSTArrayIterator<CommandedActorData>::~BSTArrayIterator();
 template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
-template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::~BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>();
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::~BSTTuple();
 template NiPointer<EquippedWeaponData>::~NiPointer();
-template BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> &&);
-template BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(IAnimationStanceData *);
+template BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator=(IAnimationStanceData *);
 template NiPointer<BSCloneReserver> & NiPointer<BSCloneReserver>::operator=(BSCloneReserver *);
 template NiPointer<EquippedWeaponData> & NiPointer<EquippedWeaponData>::operator=(EquippedWeaponData *);
-template bool BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator==(IAnimationStanceData const *) const;
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator==(IAnimationStanceData const *) const;
 template bool BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<CommandedActorData>::operator!=(BSTArrayConstIterator<CommandedActorData> const &) const;
-template bool BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator!=(IAnimationStanceData const *) const;
+template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!=(IAnimationStanceData const *) const;
 template bool NiPointer<EquippedWeaponData>::operator!=(EquippedWeaponData *) const;
 template bool BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;

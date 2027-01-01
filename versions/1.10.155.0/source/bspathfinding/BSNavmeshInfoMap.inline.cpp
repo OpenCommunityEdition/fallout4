@@ -7,21 +7,21 @@
 #include "bspathfinding/bsnavmeshinfomap.h"
 
 template BSScrapList<BSNavmeshInfo const *>::BSScrapList();
-template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::BSTList();
+template BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::BSTList();
 template BSTListScrapAllocator<BSNavmeshInfo const *>::BSTListScrapAllocator();
 template BSTSingletonExplicit<BSNavmeshInfoMap>::BSTSingletonExplicit();
-template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::~BSTList();
+template BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::~BSTList();
 template BSTSingletonExplicit<BSNavmeshInfoMap>::~BSTSingletonExplicit();
-template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::AddBack(BSTListNode<BSNavmeshInfo const *> *);
+template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::AddBack(BSTListNode<BSNavmeshInfo const *> *);
 template BSTListNode<BSNavmeshInfo const *> * BSTListScrapAllocator<BSNavmeshInfo const *>::Allocate();
-template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::Clear();
+template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::Clear();
 template void BSTListNode<BSNavmeshInfo const *>::ConstructT(BSNavmeshInfo const *const &);
-template bool BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::CreateList();
-template BSTListNode<BSNavmeshInfo const *> * BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::CreateNode(BSNavmeshInfo const *const &);
+template bool BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::CreateList();
+template BSTListNode<BSNavmeshInfo const *> * BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::CreateNode(BSNavmeshInfo const *const &);
 template void BSTListScrapAllocator<BSNavmeshInfo const *>::Deallocate(BSTListNode<BSNavmeshInfo const *> *);
-template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::DestroyList();
+template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::DestroyList();
 template void BSTListNode<BSNavmeshInfo const *>::DestroyT();
-template BSNavmeshInfo const *const & BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::GetFirst() const;
-template bool BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::QEmpty() const;
-template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::Remove(BSTListNode<BSNavmeshInfo const *> *);
-template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::RemoveFirst();
+template BSNavmeshInfo const *const & BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::GetFirst() const;
+template bool BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::QEmpty() const;
+template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::Remove(BSTListNode<BSNavmeshInfo const *> *);
+template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::RemoveFirst();

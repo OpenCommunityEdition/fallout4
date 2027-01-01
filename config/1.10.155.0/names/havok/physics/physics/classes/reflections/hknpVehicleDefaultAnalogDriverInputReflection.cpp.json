@@ -1,7 +1,5 @@
 {
 "2": {
-"?DAT_142c4a7c0@f4m_141e07fd0@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_142c4a7c0@f4m_141e07fe0@@3PAEA": "??_7hkBaseObject@@6B@",
 "?DAT_142e931a0@f4m_141e07fa0@@3PAEA": "??_7hknpVehicleDriverInputStatus@@6B@",
 "?DAT_142e931d0@f4m_141e07f80@@3PAEA": "??_7hknpVehicleDriverInput@@6B@",
 "?DAT_142e93200@f4m_141e07f30@@3EA": "??_7hknpVehicleDriverInputAnalogStatus@@6B@",
@@ -42,18 +40,14 @@
 "?hknpVehicleDriverInputAnalogStatusClass_f@f4m_142b12030@@3PAEA": "?hknpVehicleDriverInputAnalogStatusClass@@3VhkClass@@B",
 "?hknpVehicleDriverInputAnalogStatusTypeInfo_f@f4m_142b120a0@@3PEBDEB": "?hknpVehicleDriverInputAnalogStatusTypeInfo@@3VhkTypeInfo@@B",
 "?hknpVehicleDriverInputAnalogStatus_ctor@f4m_141e07f90@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleDriverInputAnalogStatus@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleDriverInputAnalogStatus_dtor@f4m_141e07fd0@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleDriverInputAnalogStatus@@UEAA@XZ",
 "?hknpVehicleDriverInputClass@f4m_142b11f60@@3PAEA": "?hknpVehicleDriverInputClass@@3VhkClass@@B",
 "?hknpVehicleDriverInputStatusClass@f4m_142b12030@@3PAEA": "?hknpVehicleDriverInputStatusClass@@3VhkClass@@B",
 "?hknpVehicleDriverInputStatus_ctor@f4m_141e07fa0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleDriverInputStatus@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hknpVehicleDriverInputStatus_dtor@f4m_141e07fe0@@YAPEAXPEAUObject@1@@Z": "??1hknpVehicleDriverInputStatus@@UEAA@XZ",
 "?hknpVehicleDriverInput_ctor@f4m_141e07f80@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleDriverInput@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hknpVehicleDefaultAnalogDriverInputClass@f4m_142b11f60@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultAnalogDriverInputClass''",
 "?init_hknpVehicleDefaultAnalogDriverInputTypeInfo@f4m_142b11fd0@@YAXXZ": "`dynamic initializer for 'hknpVehicleDefaultAnalogDriverInputTypeInfo''",
 "?init_hknpVehicleDriverInputAnalogStatusClass@f4m_142b12030@@YAXXZ": "`dynamic initializer for 'hknpVehicleDriverInputAnalogStatusClass''",
 "?init_hknpVehicleDriverInputAnalogStatusTypeInfo@f4m_142b120a0@@YAXXZ": "`dynamic initializer for 'hknpVehicleDriverInputAnalogStatusTypeInfo''",
-"?target_141e08210@f4m_141e08210@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleDriverInputAnalogStatus@@UEAAPEAXI@Z",
-"?target_141e08270@f4m_141e08270@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpVehicleDriverInputStatus@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

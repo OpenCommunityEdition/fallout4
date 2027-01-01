@@ -24,4 +24,4 @@ template BSSimpleList<SCRIPT_LINE *> * BSSimpleList<SCRIPT_LINE *>::GetNext() co
 template struct Emit<BSSimpleList<SCRIPT_LINE *> * (ScriptCompileData::*)(), &ScriptCompileData::GetScriptLineList>;
 template bool BSSimpleList<SCRIPT_LINE *>::IsEmpty() const;
 template struct Emit<void (Script::*)(bool), &Script::SetIsCompiled>;
-template int BSStringT<char, -1, DynamicMemoryManagementPol>::StrCmp(char const *, bool) const;
+template int BSStringT<char, -1, ::DynamicMemoryManagementPol>::StrCmp(char const *, bool) const;

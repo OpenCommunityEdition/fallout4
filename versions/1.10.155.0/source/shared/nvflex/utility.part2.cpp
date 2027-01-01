@@ -119,63 +119,6 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator>&, const NVFlex::ArrayQuickSortFunctorNiPoint3&, unsigned int, unsigned int);
 }   // namespace f4m_14027d1e0
 
-// @f4 0x14027d650
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPoint3>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3,   bstscattertable.h:342
-namespace f4m_14027d660 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-
-    bool Equals(const Point3& other) const
-    {
-        return other.x == x && y == other.y && z == other.z;
-    }
-};
-
-struct PointEntry
-{
-    Point3 point;
-    PointEntry* next;
-};
-
-struct PointSet
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    PointEntry* chainEnd;
-
-    bool BSTScatterTableKernel_GetAt(PointEntry* buckets, uint32_t hash, const Point3& point) const;
-};
-
-bool PointSet::BSTScatterTableKernel_GetAt(PointEntry* buckets, uint32_t hash, const Point3& point) const
-{
-    PointEntry* found = 0;
-    if (buckets)
-    {
-        PointEntry* entry = buckets + ((capacity - 1) & hash);
-        if (entry && entry->next)
-        {
-            for (;;)
-            {
-                if (entry->point.Equals(point))
-                {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry || entry == chainEnd)
-                    break;
-            }
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace f4m_14027d660
-
 // @f4 0x14027f3f0
 // NiQuaternion::Normalize   niquaternion.inl:231
 namespace f4m_14027f400 {

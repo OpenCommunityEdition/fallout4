@@ -9,9 +9,9 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::NiTArray(unsigned int, unsigned int);
 template NiTObjectArray<NiPointer<NiAVObject>>::NiTObjectArray(unsigned int, unsigned int);
-template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::~NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>();
+template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::~NiTArray();
 template NiTObjectArray<NiPointer<NiAVObject>>::~NiTObjectArray();
 template unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::Add(NiPointer<NiAVObject> const &);
 template unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::AddFirstEmpty(NiPointer<NiAVObject> const &);

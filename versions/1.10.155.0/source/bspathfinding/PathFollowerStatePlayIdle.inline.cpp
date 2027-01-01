@@ -6,4 +6,4 @@
 
 template bool BSPathingStreamRead::ReadEnum<PathFollowerStatePlayIdle::STATE>(PathFollowerStatePlayIdle::STATE &);
 template bool BSPathingStreamWrite::WriteEnum<PathFollowerStatePlayIdle::STATE>(PathFollowerStatePlayIdle::STATE);
-template BSTSmartPointer<PathIdleData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathIdleData, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathIdleData, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathIdleData, ::BSTSmartPointerIntrusiveRefCount> const &);

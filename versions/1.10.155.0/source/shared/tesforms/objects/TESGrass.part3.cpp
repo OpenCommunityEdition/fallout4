@@ -681,60 +681,6 @@ TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
 }
 }   // namespace f4m_14031af00
 
-// @f4 0x14031aff0
-// TESGrass::GetFitToSlope   tesgrass.h:167
-namespace f4m_14031b000 {
-// Reasoned: bit 2 of the signed flag byte at 0xb4.
-struct FUN_14031b000_Object
-{
-    bool TESGrass_GetFitToSlope() const;
-
-    uint8_t unk000[0xb4];
-    char    flags; // 0xb4
-};
-
-bool FUN_14031b000_Object::TESGrass_GetFitToSlope() const
-{
-    return (((uint32_t)flags >> 2) & 1) ? true : false;
-}
-}   // namespace f4m_14031b000
-
-// @f4 0x14031b0e0
-// TESGrass::GetUniformScaling   tesgrass.h:164
-namespace f4m_14031b0f0 {
-// Reasoned: bit 1 of the signed flag byte at 0xb4.
-struct FUN_14031b0f0_Object
-{
-    bool TESGrass_GetUniformScaling() const;
-
-    uint8_t unk000[0xb4];
-    char    flags; // 0xb4
-};
-
-bool FUN_14031b0f0_Object::TESGrass_GetUniformScaling() const
-{
-    return (((uint32_t)flags >> 1) & 1) ? true : false;
-}
-}   // namespace f4m_14031b0f0
-
-// @f4 0x14031b0f0
-// TESGrass::GetVertexLighting   tesgrass.h:161
-namespace f4m_14031b100 {
-struct Object_14031b100
-{
-    bool TESGrass_GetVertexLighting() const;
-
-    uint8_t unk00[0xB4];
-    bool flag : 1; // 0xB4, bit 0
-};
-
-// Whether flag bit 0 is set.
-bool Object_14031b100::TESGrass_GetVertexLighting() const
-{
-    return flag;
-}
-}   // namespace f4m_14031b100
-
 // @f4 0x14031b110
 // TESGrass::SetDistanceFromWaterLevel   tesgrass.h:127
 namespace f4m_14031b120 {

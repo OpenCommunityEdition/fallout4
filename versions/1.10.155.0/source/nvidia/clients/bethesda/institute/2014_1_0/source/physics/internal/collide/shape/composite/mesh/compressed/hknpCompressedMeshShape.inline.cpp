@@ -11,13 +11,6 @@
 #include "havok/common/base/math/header/hkmathheaderenums.h"
 #endif
 
-template <class Function, Function pFunction>
-struct Emit {
-    static Function pAddress;
-};
-template <class Function, Function pFunction>
-Function Emit<Function, pFunction>::pAddress = pFunction;
-
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::LoadCast<unsigned __int64>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
 template short * hkMemoryAllocator::_bufAlloc<short>(int &);
@@ -37,5 +30,4 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<20>();
 #ifdef BETAVERSION
 template hkVector4ComparisonMask::Mask hkVector4fComparison::getMask<1>() const;
 template void hkMemUtil::memCpyOneAligned<12, 4>(void *, void const *);
-template struct Emit<void (hkVector4fComparison::*)(), &hkVector4fComparison::set<0>>;
 #endif

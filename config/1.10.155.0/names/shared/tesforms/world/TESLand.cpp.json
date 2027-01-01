@@ -547,7 +547,6 @@
 "?TESObjectCELL_GetDataXandY@f4m_1403a0810@@YAX_K00@Z": "?GetDataXandY@TESObjectCELL@@QEBAXAEAH0@Z",
 "?TESObjectCELL_GetDataY@TESObjectCELL_1403a5e10@f4m_1403a5e10@@QEBAHXZ": "?GetDataY@TESObjectCELL@@QEBAHXZ",
 "?TESObjectCELL_GetHideLand@f4m_1403a6a60@@YAHPEBVTESObjectCELL@1@I@Z": "?GetHideLand@TESObjectCELL@@QEBA?AW4QUAD_HIDE_STATE@1@I@Z",
-"?TESObjectCELL_HasReferences@Object_1403aa860@f4m_1403aa860@@QEAA_NXZ": "?HasReferences@TESObjectCELL@@QEBA_NXZ",
 "?TESObjectCELL_IsNodeCulled@f4m_1403aa890@@YA_NI@Z": "?IsNodeCulled@TESObjectCELL@@SA_NW4CELL_CULL_NODE@1@@Z",
 "?TESObjectCELL_ShowGrass@f4m_1403a9200@@YAXPEAX@Z": "?ShowGrass@TESObjectCELL@@QEAAX_N@Z",
 "?TESObjectCELL_iNodeCullFlags@f4m_1403a2230@@3IB": "?iNodeCullFlags@TESObjectCELL@@0HA",

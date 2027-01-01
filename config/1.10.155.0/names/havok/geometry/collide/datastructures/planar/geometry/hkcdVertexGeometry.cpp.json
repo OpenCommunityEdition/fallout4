@@ -68,7 +68,6 @@
 "hkcdVertexGeometry_VPolygonCollectionBase_ctor": "??0VPolygonCollectionBase@hkcdVertexGeometry@@QEAA@XZ"
 },
 "13": {
-"??$quickSortRecursive@UVertexLinePair@hkcdVertexGeometryImpl@f4m_141fe5740@@P6A_NAEBU123@0@Z@hkAlgorithm@f4m_141fe5740@@YAXPEAUVertexLinePair@hkcdVertexGeometryImpl@1@HHP6A_NAEBU231@1@Z@Z": "??$quickSortRecursive@UVertexLinePair@hkcdVertexGeometryImpl@@P6A_NAEBU12@0@Z@hkAlgorithm@@YAXPEAUVertexLinePair@hkcdVertexGeometryImpl@@HHP6A_NAEBU12@1@Z@Z",
 "??$quickSortRecursive@UVertexPlanePair@hkcdVertexGeometryImpl@f4m_141fe58f0@@UVertexPlanePairLess@23@@hkAlgorithm@f4m_141fe58f0@@YAXPEAUVertexPlanePair@hkcdVertexGeometryImpl@1@HHUVertexPlanePairLess@31@@Z": "??$quickSortRecursive@UVertexPlanePair@hkcdVertexGeometryImpl@@UVertexPlanePairLess@2@@hkAlgorithm@@YAXPEAUVertexPlanePair@hkcdVertexGeometryImpl@@HHUVertexPlanePairLess@2@@Z",
 "??3VPolygonCollectionBase@hkcdVertexGeometry@f4m_141fe6b90@@SAXPEAX_K@Z": "??3VPolygonCollectionBase@hkcdVertexGeometry@@SAXPEAX_K@Z",
 "??RVertexPlanePairLess@hkcdVertexGeometryImpl@f4m_141fe6d80@@QEBAIAEBUVertexPlanePair@12@0@Z": "??RVertexPlanePairLess@hkcdVertexGeometryImpl@@QEBAIAEBUVertexPlanePair@1@0@Z",

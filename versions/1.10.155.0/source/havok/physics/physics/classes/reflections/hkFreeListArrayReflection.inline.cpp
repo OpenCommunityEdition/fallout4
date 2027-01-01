@@ -11,6 +11,7 @@
 
 template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::hkFreeListArray(hkFinishLoadedObjectFlag);
 template void * hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::operator new(unsigned __int64, void *);
 template void * hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void *);
 template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::operator delete(void *, unsigned __int64);

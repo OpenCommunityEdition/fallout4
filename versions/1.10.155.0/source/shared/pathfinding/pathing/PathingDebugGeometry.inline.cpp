@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 struct __declspec(dllexport) AngleSinCos;
+struct __declspec(dllexport) AngleSinCosArc;
 #endif
 
 #ifdef BETAVERSION

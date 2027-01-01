@@ -12832,29 +12832,6 @@ void* hknpBSWorld_scalar_deleting_destructor(Object* apArg1, unsigned int apArg2
 }
 }   // namespace f4m_141d7a180
 
-// @f4 0x141d7a220
-// hknpBackfaceCollisionModifier::`scalar deleting destructor'
-namespace f4m_141d7a230 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142cbe828[];
-extern uint64_t DAT_1459d6e00;
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  DAT_1459d6e00 = 0;
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142cbe828);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
-  }
-  return argument1;
-}
-}   // namespace f4m_141d7a230
-
 // @f4 0x141d7a350
 // BSTArray<DeferredPhysicsWorld::Command<hknpSetBodyMassCommand>,BSTAlignedHeapArrayAllocator<16>::Allocator>::Add   bstarray.inl:602
 namespace f4m_141d7a360 {
@@ -15122,53 +15099,6 @@ void bhkBlockStreamAllocator_getMemoryStatistics(bhkBlockStreamAllocator<2048>* 
     obj->getMemoryStatistics(statsOut);
 }
 }   // namespace f4m_141d7d890
-
-// @f4 0x141d7d8f0
-// hkMultiMap<unsigned int,unsigned int,hkMultiMapOperations<unsigned int>,hkContainerHeapAllocator>::getNext   hkmultimap.h:248
-namespace f4m_141d7d900 {
-class Dummy;
-
-template <class KEY>
-struct hkMultiMapOperations;
-
-template <class KEY, class VAL, class OPS, class ALLOCATOR>
-class hkMultiMap
-{
-public:
-    Dummy* getNext(Dummy* iterator, KEY key) const;
-
-private:
-    struct MapElement
-    {
-        KEY key;
-        VAL value;
-    };
-
-    MapElement* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
-
-// src: PC_PDB_2019 0x141d7d900
-template <>
-Dummy* hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getNext(
-    Dummy* iterator, unsigned int key) const
-{
-    int index = static_cast<int>(reinterpret_cast<intptr_t>(iterator)) + 1;
-    for (;;) {
-        for (; index <= m_hashMod; ++index) {
-            const unsigned int entryKey = m_elem[index].key;
-            if (entryKey == static_cast<unsigned int>(-1)) {
-                return reinterpret_cast<Dummy*>(static_cast<intptr_t>(m_hashMod + 1));
-            }
-            if (entryKey == key) {
-                return reinterpret_cast<Dummy*>(static_cast<intptr_t>(index));
-            }
-        }
-        index = 0;
-    }
-}
-}   // namespace f4m_141d7d900
 
 // @f4 0x141d7da10
 // hkMultiMap<unsigned int,unsigned int,hkMultiMapOperations<unsigned int>,hkContainerHeapAllocator>::insert   hkmultimap.cxx:184

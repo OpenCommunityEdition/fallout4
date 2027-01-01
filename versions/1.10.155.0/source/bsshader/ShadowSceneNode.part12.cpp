@@ -3308,35 +3308,6 @@ int CompareLightLum_f(const void* left, const void* right)
 }
 }   // namespace f4m_1428140a0
 
-// @f4 0x142814170
-// <lambda_59a0ba7fde215b0f4231242ef5f93691>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142814180 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_59a0ba7f_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142814180
-
 // @f4 0x142814200
 // <lambda_79393ea8af8dc5740c9efafae1f5e40e>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_142814210 {
@@ -3363,49 +3334,6 @@ bool lambda_79393ea8(void* apArg)
 	return true;
 }
 }   // namespace f4m_142814230
-
-// @f4 0x142814250
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::Add<BSDeferredDecal::BSDFDecal *>   bstarray.inl:629
-namespace f4m_142814260 {
-// An object counted by reference (the count at +8).
-struct CountedObject
-{
-	void* vtable;
-	volatile long refCount;
-};
-
-// A counting pointer to it: taking the pointer adds a reference.
-struct CountedPointer
-{
-	CountedObject* object;
-
-	CountedPointer(CountedObject* a_object) : object(a_object)
-	{
-		if (object)
-			_InterlockedIncrement(&object->refCount);
-	}
-};
-
-// A BSTArray of counting pointers.
-struct CountedPointerArray
-{
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-
-	uint32_t BSTArray_Add(CountedObject* a_object);
-};
-
-// Appends a counting pointer to the object: one slot is added at the end, then the pointer is built in it. Returns
-// the slot's index, or 0xFFFFFFFF when the array could not grow.
-uint32_t CountedPointerArray::BSTArray_Add(CountedObject* a_object)
-{
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
-	if (index != 0xFFFFFFFF)
-		new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(a_object);
-	return index;
-}
-}   // namespace f4m_142814260
 
 // @f4 0x142814510
 // `anonymous namespace'::AddFadeNodeHelper<1>   shadowscenenode.cpp:2240
@@ -3445,48 +3373,6 @@ void PassesCombinedCheck(void* first, void* second) {
     BSLight_AddFadeNode(first, second);
 }
 }   // namespace f4m_142814570
-
-// @f4 0x142814cf0
-// Find<NiPointer<BSDeferredDecal::BSDFDecal>,ArrayEqualFunctor<NiPointer<BSDeferredDecal::BSDFDecal>,BSDeferredDecal::BSDFDecal *>,BSTArrayHeapAllocator,BSDeferredDecal::BSDFDecal *>   bstarrayalg.h:197
-namespace f4m_142814d00 {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
-// Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_3(Arr* arr, void* key, uint32_t start)
-{
-    int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_142814d00
-
-// @f4 0x142814d40
-// Find<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator,BSDeferredDecal::BSDFDecal *>   bstarrayalg.h:220
-namespace f4m_142814d50 {
-// The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
-
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_4(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_142814d50
 
 // @f4 0x142815f10
 // ShadowSceneNode::UpdateQueuedObjectLightingListT<1>   shadowscenenode.cpp:2364
@@ -3607,23 +3493,6 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_2(FadeOwner* self, FadeEntr
 
 }   // namespace f4m_142815fe0
 
-// @f4 0x142816900
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_142816910 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_4: construct the array allocator and base, then return it.
-void* BSTArray_ctor_4(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_142816910
-
 // @f4 0x142816a20
 // BSScrapArray<BSMultiBoundRoom *>::~BSScrapArray<BSMultiBoundRoom *>
 namespace f4m_142816a30 {
@@ -3688,58 +3557,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
 }
 }   // namespace f4m_142816a60
 
-// @f4 0x142816b20
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::~BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_142816b30 {
-struct Counted_142816b30
-{
-    virtual ~Counted_142816b30();
-    virtual void DeleteThis();
-
-    volatile long refCount; // 0x08
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
-
-// An array of counted pointers.
-struct Array_142816b30 : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void BSTArray_dtor_4();
-};
-
-// Destructor: releases every element and frees the storage.
-void Array_142816b30::BSTArray_dtor_4()
-{
-    if (data)
-    {
-        Counted_142816b30** element = static_cast<Counted_142816b30**>(data);
-        uint32_t count = size;
-        if (count)
-        {
-            uint64_t remaining = count;
-            do
-            {
-            Counted_142816b30* object = *element;
-            if (object)
-            {
-                long count = _InterlockedDecrement(&object->refCount);
-                if (count == 0)
-                {
-                    object->DeleteThis();
-                }
-            }
-                ++element;
-            } while (--remaining);
-        }
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_142816b30
-
 // @f4 0x142816c60
 // BSLight::operator new   bslight.h:205
 namespace f4m_142816c70 {
@@ -3800,36 +3617,6 @@ void BSDeferredDecal_BSDFDecal_op_delete(void* block)
 }
 }   // namespace f4m_142816d10
 
-// @f4 0x142816f50
-// NiPointer<BSDeferredDecal::BSDFDecal>::`scalar deleting destructor'
-namespace f4m_142816f60 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_142816f60
-
 // @f4 0x142817030
 // BSDeferredDecal::BSDFDecal::`scalar deleting destructor'
 namespace f4m_142817040 {
@@ -3877,102 +3664,6 @@ void* ShadowSceneNode_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1428170a0
-
-// @f4 0x1428173e0
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1428173f0 {
-struct NiPointerBSDeferredDecal_BSDFDecal;  // NiPointer<BSDeferredDecal::BSDFDecal>
-
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>
-struct NiPointerBSDeferredDecal_BSDFDecalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSDeferredDecal_BSDFDecalArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSDeferredDecal::BSDFDecal>) */);
-}
-}   // namespace f4m_1428173f0
-
-// @f4 0x142817550
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142817560 {
-struct RefBase_142817560 {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
-struct Elem8_142817560 {
-    RefBase_142817560* obj;
-};
-struct Elem16_142817560 {
-    RefBase_142817560* obj;
-    uint64_t unk08;
-};
-
-struct ScrapArr_142817560 {
-    Elem8_142817560* data;
-    uint64_t cap;
-    uint32_t size;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_3(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr_142817560::BSTArray_Clear_3(bool freeMem) {
-    Elem8_142817560* p = data;
-    if (p) {
-        if (size) {
-            size_t i = size;
-            do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (freeMem) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_142817560
-
-// @f4 0x1428176b0
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1428176c0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void BSTArray_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
-{
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
-	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_1428176c0
 
 // @f4 0x1428177f0
 // ShadowSceneNode::GetRTTI   shadowscenenode.h:143
@@ -4025,92 +3716,6 @@ bool NiCullingProcess_IsExactKindOf_2(void* self, Object_1428178a0* other)
 }
 }   // namespace f4m_1428178a0
 
-// @f4 0x142817950
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_142817960 {
-struct NiPointerBSDeferredDecal_BSDFDecal;  // NiPointer<BSDeferredDecal::BSDFDecal>
-
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>
-struct NiPointerBSDeferredDecal_BSDFDecalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSDeferredDecal_BSDFDecalArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(NiPointer<BSDeferredDecal::BSDFDecal>) */);
-}
-}   // namespace f4m_142817960
-
-// @f4 0x142817c50
-// BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_142817c60 {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
-
-class BSDeferredDecal {
-public:
-    class BSDFDecal : public NiRefObject {};
-};
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void Remove(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x142817c60
-void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Remove(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    typedef NiPointer<BSDeferredDecal::BSDFDecal> Item;
-    if (aiHowMany == size) {
-        Item* item = static_cast<Item*>(data);
-        if (item) {
-            const unsigned total = size;
-            for (unsigned i = 0; i < total; ++i)
-                item[i].~Item();
-            size = 0;
-        }
-    } else {
-        Item* item = static_cast<Item*>(data) + aiIndex;
-        if (aiHowMany) {
-            size_t count = aiHowMany;
-            do {
-                item->~Item();
-                ++item;
-            } while (--count);
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(Item));
-        size -= aiHowMany;
-    }
-}
-}   // namespace f4m_142817c60
-
 // @f4 0x142b4b540
 // `dynamic initializer for 'ShadowSceneNode::HEMISPHERE_FOV_RAD''   shadowscenenode.cpp:88
 namespace f4m_142b4b550 {
@@ -4123,18 +3728,6 @@ void init_HEMISPHERE_FOV_RAD()
 	ShadowSceneNode_HEMISPHERE_FOV_RAD = DAT_142c54434 * DEG_TO_RAD;
 }
 }   // namespace f4m_142b4b550
-
-// @f4 0x142b4b560
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142b4b570 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4b570
 
 // @f4 0x142b4b570
 // `dynamic initializer for 'ShadowSceneNode::OMNI_FOV_RAD''   shadowscenenode.cpp:89
@@ -4181,16 +3774,6 @@ int init_kTempFrustum()
     return atexit_f(destroy_kTempFrustum);
 }
 }   // namespace f4m_142b4b620
-
-// @f4 0x142c08f90
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c08fa0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c08fa0
 
 // @f4 0x142c08fe0
 // `anonymous namespace'::`dynamic atexit destructor for 'kTempFrustum''

@@ -7,8 +7,8 @@
 
 #ifdef BETAVERSION
 template int BSLimit<int>(int, int, int);
-template BSTPoint3<short, BSTPointDefaultOps<short>>::BSTPoint3<short, BSTPointDefaultOps<short>>(short, short, short);
-template BSTPoint3<short, BSTPointDefaultOps<short>>::BSTPoint3<short, BSTPointDefaultOps<short>>();
+template BSTPoint3<short, BSTPointDefaultOps<short>>::BSTPoint3(short, short, short);
+template BSTPoint3<short, BSTPointDefaultOps<short>>::BSTPoint3();
 template BSTPoint3Base<short>::BSTPoint3Base(BSTPoint3Base<short> const &);
 template BSTPoint3Base<short>::BSTPoint3Base(short, short, short);
 template BSTPoint3Base<short>::BSTPoint3Base();

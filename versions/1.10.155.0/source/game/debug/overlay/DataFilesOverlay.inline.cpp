@@ -18,7 +18,7 @@ template TESFile *& BSTArray<TESFile *, BSTArrayHeapAllocator>::operator[](unsig
 template unsigned int & BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator[](unsigned int);
 template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> & BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator-=(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &);
 template void BSTPointDefaultOps<unsigned int>::ComponentSub(BSTPoint2Base<unsigned int> &, BSTPoint2Base<unsigned int> const &, BSTPoint2Base<unsigned int> const &);
-template MenuCursor & BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MenuCursor & BSTSingletonSDM<MenuCursor, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MenuCursor & BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::QInstance();
 template MenuCursor *& BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::QInstancePtr();
 template void BSTArray<TESFile *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);

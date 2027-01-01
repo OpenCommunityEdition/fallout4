@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkTask;
 struct __declspec(dllexport) hknpSolverSchedulerTaskData;
 
+#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -17,6 +18,7 @@ struct __declspec(dllexport) hknpSolverSchedulerTaskData;
 
 template hkTaskGraph::Dependency * hkAllocateStack<hkTaskGraph::Dependency>(int, char const *);
 template void hkDeallocateStack<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int);
+template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray(int);
 template hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>::hkEnum(hknpSolverSchedulerTaskData::ProcessType);
 template hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>::hkEnum();
 template hkLocalArray<hkTaskGraph::Dependency>::hkLocalArray(int);

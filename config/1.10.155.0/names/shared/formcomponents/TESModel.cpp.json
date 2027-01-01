@@ -196,5 +196,17 @@
 "TESModel_ClearDataComponent": "?ClearDataComponent@TESModel@@UEAAXXZ",
 "TESModel_LoadModelChildDataChunk": "?LoadModelChildDataChunk@TESModel@@SAXPEAV1@PEAVTESFile@@@Z",
 "TESModel_LoadModelChildDataChunkIntoArrays": "?LoadModelChildDataChunkIntoArrays@TESModel@@SAXAEAPEAUID@BSResource@@AEAE1AEAPEAI101PEAVTESFile@@@Z"
+},
+"5": {
+"??__EbUseOptimizedTextureLoading@f4m_1429ac8b0@@YAXXZ": "`dynamic initializer for 'bUseOptimizedTextureLoading''",
+"??__EbWarnOnMissingFileEntry@f4m_1429ac910@@YAXXZ": "`dynamic initializer for 'bWarnOnMissingFileEntry''",
+"??__FbUseOptimizedTextureLoading@f4m_142b58170@@YAXXZ": "`dynamic atexit destructor for 'bUseOptimizedTextureLoading''",
+"??__FbWarnOnMissingFileEntry@f4m_142b581b0@@YAXXZ": "`dynamic atexit destructor for 'bWarnOnMissingFileEntry''",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?bUseOptimizedTextureLoading@f4m_1429ac8b0@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseOptimizedTextureLoading@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bUseOptimizedTextureLoading@f4m_142b58170@@3V?$SettingT@VINISettingCollection@@@@A": "?bUseOptimizedTextureLoading@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bWarnOnMissingFileEntry@f4m_1429ac910@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMissingFileEntry@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bWarnOnMissingFileEntry@f4m_142b581b0@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMissingFileEntry@@3V?$SettingT@VINISettingCollection@@@@A",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

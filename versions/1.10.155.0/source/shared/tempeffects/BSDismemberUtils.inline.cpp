@@ -11,6 +11,7 @@ class __declspec(dllexport) BSFlattenedBoneTree;
 class __declspec(dllexport) NiPlane;
 class __declspec(dllexport) BSFlattenedBoneRef;
 namespace BSSkin { class __declspec(dllexport) Instance; }
+class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) BSTAlignedHeapArrayAllocatorBase;
 namespace BSDismember { class __declspec(dllexport) DismembermentData; }
 class __declspec(dllexport) TESModel;
@@ -41,6 +42,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tempeffects/bsdismemberutils.local.h"
+#include "shared/tesforms/character/bgsbodypart.h"
 
 template unsigned int BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add<BSSubIndexTriShape *>(BSSubIndexTriShape *);
 template BSDismember::DismembermentData * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Allocate<BSDismember::DismembermentData::InitParams>(BSDismember::DismembermentData::InitParams const &);
@@ -55,16 +57,16 @@ template BSScrapArray<unsigned int>::BSScrapArray(BSScrapArray<unsigned int> con
 template BSScrapArray<BSDismember::ConnectedTRI>::BSScrapArray();
 template BSScrapArray<BSDismember::SortedBoneData>::BSScrapArray();
 template BSStaticStringT<4096>::BSStaticStringT();
-template BSStringT<char, 4096, FixedLengthMemoryManagementPol>::BSStringT();
+template BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::BSStringT();
 template BSTArray<unsigned int, BSScrapArrayAllocator>::BSTArray(BSTArray<unsigned int, BSScrapArrayAllocator> const &);
 template BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<NiTransform const *>::BSTArrayConstIterator(NiTransform const *const *);
 template BSTArrayConstIterator<BSDismember::ConnectedTRI>::BSTArrayConstIterator(BSDismember::ConnectedTRI const *);
 template BSTArrayIterator<BSDismember::ConnectedTRI>::BSTArrayIterator(BSDismember::ConnectedTRI *);
-template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>();
-template BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>();
-template BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>();
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
+template BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
+template BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::BSTObjectArena();
 template BSTObjectArenaScrapAlignAlloc<16>::BSTObjectArenaScrapAlignAlloc();
 template FixedLengthMemoryManagementPol<char, 4096>::FixedLengthMemoryManagementPol();
 template NiPointer<BSSubIndexTriShape>::NiPointer(BSSubIndexTriShape *);
@@ -72,13 +74,13 @@ template std::allocator<std::_Func_class<BSContainer::ForEachResult, BSFlattened
 template std::allocator<std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator();
 template BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page::Page(BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page **&);
 template BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Page::Page(BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Page **&);
-template BSStringT<char, 4096, FixedLengthMemoryManagementPol>::~BSStringT();
+template BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<NiTransform const *>::~BSTArrayConstIterator();
 template BSTArrayConstIterator<BSDismember::ConnectedTRI>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSDismember::ConnectedTRI>::~BSTArrayIterator();
-template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>();
-template BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>();
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
+template BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
 template BSTObjectArenaScrapAlignAlloc<16>::~BSTObjectArenaScrapAlignAlloc();
 template FixedLengthMemoryManagementPol<char, 4096>::~FixedLengthMemoryManagementPol();
 template NiPointer<BSSubIndexTriShape>::~NiPointer();
@@ -104,11 +106,11 @@ template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32
 template void BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 template void BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 template void BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::ClearFront(bool);
-template void BSStringT<char, 4096, FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
+template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void BSTObjectArenaScrapAlignAlloc<16>::Deallocate(void *) const;
 template void FixedLengthMemoryManagementPol<char, 4096>::Deallocate(char *&);
 template void BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSStringT<char, 4096, FixedLengthMemoryManagementPol>::Init();
+template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::Init();
 template char const * BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page const *);
 template char const * BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page const *);
 template char const * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::PageEnd(BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Page const *);
@@ -119,22 +121,22 @@ template __m128 DirectX::Internal::PermuteHelper<224, 0, 1, 0, 0>::Permute(__m12
 template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::QEmpty() const;
-template unsigned __int64 BSStringT<char, 4096, FixedLengthMemoryManagementPol>::QMaxLength() const;
+template unsigned __int64 BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QSize() const;
 template unsigned int BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::QSize() const;
-template char const * BSStringT<char, 4096, FixedLengthMemoryManagementPol>::QString() const;
+template char const * BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::QString() const;
 template void NiPointer<BSSubIndexTriShape>::Release(BSSubIndexTriShape *);
 template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 template void BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 template void BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::RemoveHeadPage(bool);
 template void * BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Reserve();
 template void * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Reserve();
-template int BSStringT<char, 4096, FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
-template bool BSStringT<char, 4096, FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
-template void BSStringT<char, 4096, FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
-template void BSStringT<char, 4096, FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template int BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
+template bool BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
+template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
+template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template void BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
-template int BSStringT<char, 4096, FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
+template int BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template bool std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<BSContainer::ForEachResult, BSFlattenedBoneTree const &, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();

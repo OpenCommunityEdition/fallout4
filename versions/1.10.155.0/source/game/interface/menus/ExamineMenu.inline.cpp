@@ -104,7 +104,7 @@ template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAll
 template void BSTEventSource<ShowingFeaturedItemVaultBoyEvent>::Notify(ShowingFeaturedItemVaultBoyEvent const &);
 template BSEventNotifyControl BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::ProcessEvent(BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent> const &, BSTEventSource<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *);
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::QAllocSize() const;
-template MenuCursor & BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template MenuCursor & BSTSingletonSDM<MenuCursor, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template MenuCursor & BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::QInstance();
 template MenuCursor *& BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::QInstancePtr();
 template unsigned int BGSTypedKeywordValueArray<2>::QSize() const;

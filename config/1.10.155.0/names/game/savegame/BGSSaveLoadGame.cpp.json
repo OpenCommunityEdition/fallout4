@@ -592,7 +592,6 @@
 "?Swap@BGSSaveLoadFormIDMap@f4m_140cdfab0@@QEAAXAEAV12@@Z": "?Swap@BGSSaveLoadFormIDMap@@QEAAXAEAV1@@Z",
 "?TESDataHandler_IsFormIDCreated@f4m_140cdce40@@YA_NPEAXI@Z": "?IsFormIDCreated@TESDataHandler@@QEAA_NI@Z",
 "?TESDataHandler_ReleaseForm@f4m_140cde0e0@@YAXPEAX@Z": "?ReleaseForm@TESDataHandler@@QEAAXPEAVTESForm@@@Z",
-"?TESFileCollection_GetSmallFile@Object_140ce3660@f4m_140ce3660@@QEAAPEAXI@Z": "?GetSmallFile@TESFileCollection@@QEBAPEAVTESFile@@I@Z",
 "?TESFileCollection_dtor@Owner@f4m_140cdbb20@@QEAAXXZ": "??1TESFileCollection@@QEAA@XZ",
 "?TESFile_AdjustFormIDFileIndex@f4m_140cde410@@YAXPEAXPEAI@Z": "?AdjustFormIDFileIndex@TESFile@@QEBAXAEAI@Z",
 "?TESForm_IsCreated@f4m_140cde0e0@@YA_NPEAX@Z": "?IsCreated@TESForm@@QEBA_NXZ",

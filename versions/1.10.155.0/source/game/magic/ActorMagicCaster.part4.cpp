@@ -5127,19 +5127,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a945a0
 
-// @f4 0x142a945a0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_142a945b0 {
-void BSAttachTechniques_destroy_AttachTechniqueM();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void BSAttachTechniques_init_AttachTechniqueM()
-{
-    atexit_f(BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_142a945b0
-
 // @f4 0x142a945f0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142a94600 {
@@ -5348,17 +5335,6 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bd4900
-
-// @f4 0x142bd4900
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142bd4910 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1437864c8;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM() { BSTScatterTableBase_dtor(&DAT_1437864c8); }
-}   // namespace f4m_142bd4910
 
 // @f4 0x142bd4910
 // `anonymous namespace'::`dynamic atexit destructor for 'reticuleController''

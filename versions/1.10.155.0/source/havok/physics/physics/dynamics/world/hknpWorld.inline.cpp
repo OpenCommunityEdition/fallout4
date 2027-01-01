@@ -9,7 +9,6 @@
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
-#include "havok/source/physics/physics/hknptypes.h"
 
 template void hkArrayUtil::construct<hkTaskGraph::TaskInfo>(hkTaskGraph::TaskInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hknpDeactivationState>(hknpDeactivationState *, int, hkTrait::TraitBool<0>);
@@ -20,4 +19,3 @@ template void hkArrayUtil::destruct<hkTaskGraph::Dependency>(hkTaskGraph::Depend
 template void hkArrayUtil::destruct<hkTaskGraph::TaskInfo>(hkTaskGraph::TaskInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpDeactivationState>(hknpDeactivationState *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkBlockStreamBase::LinkedRange>(hkBlockStreamBase::LinkedRange *, int, hkTrait::TraitBool<0>);
-template void hkArrayUtil::destruct<hknpCollisionCacheRange>(hknpCollisionCacheRange *, int, hkTrait::TraitBool<0>);

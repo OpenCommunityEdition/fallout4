@@ -21,8 +21,8 @@ template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<IsPipboyActive
 template BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *>::BSTArrayConstIterator(BSTEventSink<IsPipboyActiveEvent> *const *);
 template BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>::BSTArrayIterator(BSTEventSink<IsPipboyActiveEvent> **);
 template BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>::BSTEventSink();
-template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2<float, BSTPointDefaultOps<float>>(float, float);
-template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2<float, BSTPointDefaultOps<float>>();
+template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2(float, float);
+template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2();
 template BSTPoint2Base<float>::BSTPoint2Base(float, float);
 template BSTPoint2Base<float>::BSTPoint2Base();
 template BSTValueEventSource<IsPipboyActiveEvent>::BSTValueEventSource(bool const &);

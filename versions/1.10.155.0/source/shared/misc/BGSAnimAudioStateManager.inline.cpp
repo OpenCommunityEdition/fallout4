@@ -14,7 +14,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy>::BSAutoLock(BSSpinLock *);
+template BSAutoLock<BSSpinLock, ::BSAutoLockDefaultPolicy>::BSAutoLock(BSSpinLock *);
 template BSTArrayConstIterator<EquippedItem>::BSTArrayConstIterator(EquippedItem const *);
 template BSTArrayConstIterator<EquippedItem>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<EquippedItem>::operator!=(BSTArrayConstIterator<EquippedItem> const &) const;

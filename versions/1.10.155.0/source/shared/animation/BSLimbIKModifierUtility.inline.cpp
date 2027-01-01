@@ -7,10 +7,10 @@ class __declspec(dllexport) BSLimbIKModifierUtilityCastInfo;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/animation/bslimbikmodifierutility.h"
 
-template BSTSingletonSDM<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>();
+template BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>();
+template BSTSingletonSDM<BSLimbIKModifierUtility, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>::~BSTSingletonSDMOpStaticBuffer();
 template hkbBehaviorGraph * hkRefPtr<hkbBehaviorGraph>::val() const;

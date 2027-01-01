@@ -1427,46 +1427,6 @@ bool lambda_b0cc8873(ManagedObject* const& object)
 }
 }   // namespace f4m_1408c2680
 
-// @f4 0x1408c2840
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatMovementEvent const &>::CreateDelegate<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
-namespace f4m_1408c2850 {
-void CombatPtr_ctor(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction(void);
-
-struct Object {
-    uint8_t pad0[0x10];
-    void* vtable;
-};
-
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate(void* apArg1)
-{
-    CombatPtr_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction;
-    return apArg1;
-}
-}   // namespace f4m_1408c2850
-
-// @f4 0x1408c2870
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatPathStateChangeEvent const &>::CreateDelegate<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
-namespace f4m_1408c2880 {
-void CombatPtr_ctor(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_2(void);
-
-struct Object {
-    uint8_t pad0[0x10];
-    void* vtable;
-};
-
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_2(void* apArg1)
-{
-    CombatPtr_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_2;
-    return apArg1;
-}
-}   // namespace f4m_1408c2880
-
 // @f4 0x1408c28a0
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatMovementEvent const &>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
 namespace f4m_1408c28b0 {
@@ -1493,19 +1453,6 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction(void*, Arg1
 	CombatPositionMap_ReservePosition(DAT_145a5cd58, apArg1->u0, &apArg1->k8, 0);
 }
 }   // namespace f4m_1408c28b0
-
-// @f4 0x1408c28d0
-// CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatPathStateChangeEvent const &>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
-namespace f4m_1408c28e0 {
-void CombatPositionTracker_ProcessEvent(void*, void*);
-void* CombatPtr_GetObjectA(void*, void*);
-
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_2(void* apArg1, void* apArg2)
-{
-    void* result = CombatPtr_GetObjectA(apArg1, apArg2);
-    CombatPositionTracker_ProcessEvent(result, apArg2);
-}
-}   // namespace f4m_1408c28e0
 
 // @f4 0x1408c2900
 // BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key,CombatPosition,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>,BSTScatterTableHeapAllocator<BS   bstscattertable.h:1505
@@ -1633,54 +1580,6 @@ void PositionTable::BSTScatterTableBase_ForEachImpl<Work522c9eb8>(Work522c9eb8& 
     }
 }
 }   // namespace f4m_1408c2910
-
-// @f4 0x1408c2d60
-// BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key,CombatPosition,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>,BSTScatterTableHeapAllocator<BS   bstscattertable.h:1058
-namespace f4m_1408c2d70 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash(ScatterTable* table);
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash(table);
-    }
-}
-}   // namespace f4m_1408c2d70
-
-// @f4 0x1408c3130
-// CombatDelegate<void __cdecl(CombatMovementEvent const &)>::CombatDelegate<void __cdecl(CombatMovementEvent const &)>   combatdelegate.h:87
-namespace f4m_1408c3140 {
-extern "C" {
-    void CombatPtr_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    void* unk_field_2;
-    uint64_t unk_field_3;
-};
-
-TargetObject* CombatDelegate_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
-    return self;
-}
-}   // namespace f4m_1408c3140
 
 // @f4 0x1408c37f0
 // CombatPositionTracker::`scalar deleting destructor'

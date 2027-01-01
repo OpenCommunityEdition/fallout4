@@ -263,26 +263,6 @@ uint32_t BSNavmeshPtrArrayScrap::AddUninitialized()
 }
 }   // namespace f4m_1424d4990
 
-// @f4 0x1424d49c0
-// BSTArray<AngleSinCosArc,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424d49d0 {
-struct AngleSinCosArc;  // AngleSinCosArc
-class ScrapHeap;
-
-// BSTArray<AngleSinCosArc, BSScrapArrayAllocator>
-struct AngleSinCosArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t AngleSinCosArcArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(AngleSinCosArc) */);
-}
-}   // namespace f4m_1424d49d0
-
 // @f4 0x1424d4a00
 // BSTArray<BSPathSmootherPOVLink,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_1424d4a10 {

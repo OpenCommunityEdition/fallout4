@@ -3,4 +3,4 @@
 #include "bssystem/bstsmartpointer.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 
-template BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>::BSTSmartPointer(hkbBehaviorGraph *);
+template BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::BSTSmartPointer(hkbBehaviorGraph *);

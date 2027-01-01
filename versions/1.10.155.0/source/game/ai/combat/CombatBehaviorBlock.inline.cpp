@@ -20,6 +20,7 @@ class __declspec(dllexport) CombatBehaviorContextMelee;
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBash>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBlock>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBlockAttack>();
@@ -63,7 +64,7 @@ template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehavior
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>>::BSTSingletonImplicit();
 template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>::CombatBehaviorExpression(CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const> const &);
 template CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>::CombatBehaviorMemberFunc(bool (CombatBehaviorContextBlock::*)() const);
-template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &, CombatBehaviorContextMelee::ATTACK_TYPE const &);
+template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::CombatBehaviorTreeCreateContextNode2(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &, CombatBehaviorContextMelee::ATTACK_TYPE const &);
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBash>::CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBlock>::CombatBehaviorTreeNodeObject();
@@ -75,9 +76,10 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::CombatBehaviorTr
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>::CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>::CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>::CombatBehaviorTreeNodeObjectBase();
+template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>::CombatBehaviorTreeValueNodeT(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
-template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::~CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>();
+template CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>, CombatBehaviorContextMelee::ATTACK_TYPE>::~CombatBehaviorTreeCreateContextNode2();
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::~CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBash>::~CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBlock>::~CombatBehaviorTreeNodeObject();
@@ -89,6 +91,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::~CombatBehaviorT
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>::~CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>::~CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>::~CombatBehaviorTreeNodeObjectBase();
+template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextBlock, bool (CombatBehaviorContextBlock::*)() const>>>::~CombatBehaviorTreeValueNodeT();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>::Abort(CombatBehaviorThread *) const;

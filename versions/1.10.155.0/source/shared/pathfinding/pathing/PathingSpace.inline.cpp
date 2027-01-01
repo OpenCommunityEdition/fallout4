@@ -3,4 +3,4 @@
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/pathing/pathingspace.h"
 
-template BSTSmartPointer<PathingSpace, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingSpace *);
+template BSTSmartPointer<PathingSpace, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingSpace *);

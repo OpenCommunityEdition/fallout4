@@ -6196,36 +6196,6 @@ uint32_t ClearQwordOutputAt0AndReturn8_141c8a7b0(const void*, const void*, const
 }
 }   // namespace f4m_141c8a7b0
 
-// @f4 0x141c8a980
-// BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>,2>::GenerateKey   bsqueuedresourcecollection.h:182
-namespace f4m_141c8a990 {
-extern volatile long IOTask_iStaticCounter;
-extern volatile long IOTask_iStaticOffset;
-
-union QueueKey {
-    uint64_t value;
-    struct { uint16_t sequence; uint16_t serialLow; uint16_t serialHigh; uint8_t type; uint8_t priority; } parts;
-};
-
-namespace BSResource { template<class Traits> class EntryDB; }
-namespace BSStaticTriShapeDB { struct DBTraits; }
-template<class Database, unsigned Capacity>
-class BSQueuedResourceCollection {
-public:
-    virtual void GenerateKey();
-    QueueKey key;
-};
-
-// src: PC_PDB_2019 0x141c8a990
-template<>
-void BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::GenerateKey() {
-    const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
-    const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-}   // namespace f4m_141c8a990
-
 // @f4 0x141c8b450
 // BSStaticTriShapeDB::Index::OnClearRegistry   bsstatictrishapedb.cpp:368
 namespace f4m_141c8b460 {

@@ -6,12 +6,12 @@
 #include "bssystem/bstfactory.h"
 #include "shared/pathfinding/searches/pathingrequestrotate.h"
 
-template AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestRotate, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>::BSTDerivedCreator();
-template AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
+template AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestRotate, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>::~BSTDerivedCreator();
 template void BSTDerivedCreator<PathingRequestRotate, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

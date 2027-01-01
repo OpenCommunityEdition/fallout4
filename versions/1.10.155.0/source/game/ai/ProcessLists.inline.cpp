@@ -16,23 +16,23 @@
 #include "bspathfinding/imovementformidmanager.h"
 #endif
 
-template bool BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>::operator==<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &) const;
-template unsigned int AddUnique<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &);
+template bool BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator==<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &) const;
+template unsigned int AddUnique<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTempEffectParticle * BSBetaDyncast<BSTempEffectParticle *, BSTempEffect *>(BSTempEffect *);
 template void BSSwap<BSSpinLock *>(BSSpinLock *&, BSSpinLock *&);
-template void BSTArray<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &);
-template unsigned int Find<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>> const &);
-template unsigned int Find<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const &);
+template void BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
+template unsigned int Find<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template unsigned int Find<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSSpinLock *&& std::move<BSSpinLock *&>(BSSpinLock *&);
 template BSSimpleList<MuzzleFlash *>::BSSimpleList(MuzzleFlash *const &);
 template BSSimpleList<MuzzleFlash *>::BSSimpleList();
 template BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
-template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> const *);
-template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>> const &);
-template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> *);
-template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount>> const &);
+template BSTArray<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> *);
+template BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTArrayIterator<BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>> const &);
 
 #ifdef BETAVERSION
 template BSTSingletonExplicit<IMovementFormIDManager>::BSTSingletonExplicit();

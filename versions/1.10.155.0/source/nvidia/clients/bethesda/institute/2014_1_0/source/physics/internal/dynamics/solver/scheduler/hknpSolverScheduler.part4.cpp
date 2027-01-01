@@ -446,61 +446,6 @@ begin:
 }
 }   // namespace f4m_1419e1dd0
 
-// @f4 0x1419e1f80
-// hkArray<unsigned char,hkContainerHeapAllocator>::hkArray<unsigned char,hkContainerHeapAllocator>   hkarray.inl:540
-namespace f4m_1419e1f90 {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void* bufAlloc(int& reqNumBytesInOut);  // 18
-
-	template <class T> T* _bufAlloc(int& reqNumInOut)
-	{
-		const int SIZE_ELEM = sizeof(T);
-		int n = reqNumInOut * SIZE_ELEM;
-		void* p = bufAlloc(n);
-		reqNumInOut = n / SIZE_ELEM;
-		return static_cast<T*>(p);
-	}
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
-
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <class T, class Allocator> class hkArray
-{
-public:
-	enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-	hkArray(int n);
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419e1f90
-template <>
-hkArray<unsigned char, hkContainerHeapAllocator>::hkArray(int n)
-{
-	m_data = 0;
-	m_size = 0;
-	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	const int size = n;
-	unsigned char* p = 0;
-	if (n)
-		p = hkContainerHeapAllocator::get()._bufAlloc<unsigned char>(n);
-	m_data = p;
-	m_size = size;
-	m_capacityAndFlags = n ? n : DONT_DEALLOCATE_FLAG;
-}
-}   // namespace f4m_1419e1f90
-
 // @f4 0x1419e2130
 // hknpSolveTaskContext::hknpSolveTaskContext   hknpsimulationtaskcontext.h:58
 namespace f4m_1419e2140 {

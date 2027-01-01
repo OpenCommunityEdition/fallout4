@@ -7928,81 +7928,6 @@ void BSTScatterTableBase_KillTable_2(Map* m, DestroyFn fn, bool freeMem) {
 }
 }   // namespace f4m_140485440
 
-// @f4 0x1404854d0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned   bstscattertable.h:438
-namespace f4m_1404854e0 {
-struct ScatterEntry_1404854e0 {
-    uint32_t key;
-    uint8_t value;
-    ScatterEntry_1404854e0* next;
-
-    void Set(const uint32_t& newKey, const uint8_t& newValue, ScatterEntry_1404854e0* nextEntry) {
-        key = newKey;
-        value = newValue;
-        next = nextEntry;
-    }
-};
-
-struct ScatterTable_1404854e0;
-extern ScatterEntry_1404854e0* BSTScatterTableKernel_GetNewEntry(ScatterTable_1404854e0* table, ScatterEntry_1404854e0* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable_1404854e0 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_1404854e0* sentinel;
-
-    // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(ScatterEntry_1404854e0* entries, uint32_t hash, const uint32_t* key, const uint8_t* value);
-};
-
-bool ScatterTable_1404854e0::InsertEntry(ScatterEntry_1404854e0* entries, uint32_t hash, const uint32_t* key, const uint8_t* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_1404854e0* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_1404854e0* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterEntry_1404854e0* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry_1404854e0* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_1404854e0), entry, sizeof(ScatterEntry_1404854e0));
-                        home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1404854e0
-
 // @f4 0x140485640
 // BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESObjectREFR *>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<TE   bstscattertable.h:438
 namespace f4m_140485650 {
@@ -8084,33 +8009,6 @@ bool BSTScatterTableKernel_SetAt(HashTable* table, HashEntry* entries, uint32_t 
     return inserted;
 }
 }   // namespace f4m_140485650
-
-// @f4 0x1404857b0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned i   bstscattertable.h:1058
-namespace f4m_1404857c0 {
-struct Key {
-    uint32_t value;
-};
-
-struct Object {
-    char field_00[0x20];
-    void* field_20;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash(Object* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void* extra)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *id, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_2(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash(object);
-}
-}   // namespace f4m_1404857c0
 
 // @f4 0x140485840
 // BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESObjectREFR *>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESO   bstscattertable.h:1058

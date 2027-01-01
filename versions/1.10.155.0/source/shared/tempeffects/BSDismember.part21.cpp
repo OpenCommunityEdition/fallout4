@@ -9303,19 +9303,6 @@ uint64_t BSTPoint3_ctor(uint64_t value)
 }
 }   // namespace f4m_1402bbbf0
 
-// @f4 0x1402bbbf0
-// BSTPoint3Base<float>::BSTPoint3Base<float>   bstpointbase.h:36
-namespace f4m_1402bbc00 {
-struct S { float a; float b; float c; };
-S* BSTPoint3Base_ctor(S* self, float x, float y, float z)
-{
-    self->a = x;
-    self->b = y;
-    self->c = z;
-    return self;
-}
-}   // namespace f4m_1402bbc00
-
 // @f4 0x1402bbc10
 // BSTPoint3Base<float>::BSTPoint3Base<float>   bstpointbase.h:35
 namespace f4m_1402bbc20 {

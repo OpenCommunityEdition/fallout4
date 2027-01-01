@@ -43,7 +43,7 @@ template void BSTOptional<HUDModeType>::OnCreated();
 template void BSTOptional<HUDModeType>::OnDestructed();
 template void * BSTOptional<HUDModeType>::QBuffer();
 template bool BSTOptional<HUDModeType>::QHasValue() const;
-template FlatScreenModel & BSTSingletonSDM<FlatScreenModel, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template FlatScreenModel & BSTSingletonSDM<FlatScreenModel, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template FlatScreenModel & BSTSingletonSDMBase<BSTSDMTraits<FlatScreenModel, BSTSingletonSDMOpStaticBuffer<FlatScreenModel>>>::QInstance();
 template HUDModeType & BSTOptional<HUDModeType>::QValue();
 template void BSTOptional<HUDModeType>::SetValue(HUDModeType const &);

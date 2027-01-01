@@ -43348,95 +43348,6 @@ bool ScatterTable_140ed3fc0::InsertEntry(ScatterEntry_140ed3fc0* entries, uint32
 }
 }   // namespace f4m_140ed3fc0
 
-// @f4 0x140ed4120
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:438
-namespace f4m_140ed4130 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_2(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_3(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_3(
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    const uint64_t*    key,
-    const uint64_t*    value) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    cur->value = *value;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_2(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            entry,
-                            sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140ed4130
-
 // @f4 0x140ed47b0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStor   bstscattertable.h:438
 namespace f4m_140ed47c0 {
@@ -43688,33 +43599,6 @@ void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void
         BSTScatterTableBase_Rehash(object);
 }
 }   // namespace f4m_140ed4b80
-
-// @f4 0x140ed4c00
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1058
-namespace f4m_140ed4c10 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash_3(ScatterTable* table);
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_3(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_3(table);
-    }
-}
-}   // namespace f4m_140ed4c10
 
 // @f4 0x140ed4c90
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1058
@@ -51421,63 +51305,6 @@ Data_140edcac0& Data_140edcac0::PLAYER_TARGET_LOC_op_assign(const Data_140edcac0
 }
 }   // namespace f4m_140edcac0
 
-// @f4 0x140edcb40
-// BSStringT<char,260,FixedLengthMemoryManagementPol>::operator==   bsstring.h:563
-namespace f4m_140edcb50 {
-extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
-
-class BSStringT_260
-{
-public:
-    char buffer[0x108];
-    char* pString;
-
-    const char* c_str() const { return pString ? pString : ""; }
-    int Compare(const char* apString) const
-    {
-        if (!apString)
-            return pString ? 1 : 0;
-        return _stricmp(c_str(), apString);
-    }
-
-    bool operator==(const BSStringT_260& arString) const;
-};
-
-bool BSStringT_260::operator==(const BSStringT_260& arString) const
-{
-    const char* pOther = arString.c_str();
-    const char* pMine = c_str();
-    int iResult;
-    if (pOther)
-        iResult = _stricmp(pMine, pOther);
-    else
-        iResult = (pString != 0);
-    return iResult == 0;
-}
-}   // namespace f4m_140edcb50
-
-// @f4 0x140edcbd0
-// BSStringT<char,260,FixedLengthMemoryManagementPol>::operator!=   bsstring.h:569
-namespace f4m_140edcbe0 {
-extern const char DAT_142c4bb83[];
-template<class T,int Limit>class FixedLengthMemoryManagementPol {public:T pMemberString[Limit];};
-template<class T,int Limit,template<class,int>class Policy>class BSStringT:public Policy<T,Limit> {
-public:
- T* pString;unsigned short sLen,sMaxLen;
- const T* c_str()const{return pString?pString:DAT_142c4bb83;}
-  static int CompareValues(const T* safe,const T* text,const T* current) {
-  int result=0;if(text)result=_stricmp(safe,text);else result=current!=0;return result;
- }
- int Compare(const T* text)const {return CompareValues(c_str(),text,pString);}
- bool operator!=(const BSStringT&)const;
-};
-// src: PC_PDB_2019 0x140edcbe0
-template<>
-bool BSStringT<char,260,FixedLengthMemoryManagementPol>::operator!=(const BSStringT& arString)const {
- return Compare(arString.c_str())!=0;
-}
-}   // namespace f4m_140edcbe0
-
 // @f4 0x140eddd70
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSPointerHandle<T   bsthashmap.h:435
 namespace f4m_140eddd80 {
@@ -55752,23 +55579,6 @@ void BSTScatterTableKernel_ConstructEntry(uint64_t arg1, uint64_t arg2, uint64_t
 }
 }   // namespace f4m_140ee2030
 
-// @f4 0x140ee2040
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:209
-namespace f4m_140ee2050 {
-void BSTScatterTableKernel_ConstructEntry_2(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    if (apArg1 != nullptr)
-    {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
-
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
-    }
-}
-}   // namespace f4m_140ee2050
-
 // @f4 0x140ee2060
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:209
 namespace f4m_140ee2070 {
@@ -56664,25 +56474,6 @@ void BSTHashMapBase_GetAt(void* context, Record140ee2a00* const* record, uint32_
 }
 }   // namespace f4m_140ee2a00
 
-// @f4 0x140ee2a10
-// BSTHashMapBase<BSTHashMapTraits<TESQuest *,QuestTargetArray *,BSTDefaultScatterTable<TESQuest *,QuestTargetArray *> > >::GetAt   bsthashmap.h:211
-namespace f4m_140ee2a20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl(void*);
-
-void BSTHashMapBase_GetAt_2(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl(&apArg1->m8);
-}
-}   // namespace f4m_140ee2a20
-
 // @f4 0x140ee2a20
 // BSTHashMapBase<BSTHashMapTraits<TESFaction const *,CrimeGoldStruct,BSTDefaultScatterTable<TESFaction const *,CrimeGoldStruct> > >::GetAt   bsthashmap.h:211
 namespace f4m_140ee2a30 {
@@ -56889,60 +56680,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_10(TableEntry* table, uint32_
     return res;
 }
 }   // namespace f4m_140ee2c30
-
-// @f4 0x140ee2d20
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1133
-namespace f4m_140ee2d30 {
-void BSCRC32_GenerateCRC(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
-    uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
-    uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl(HashTable *table, const void **key, uint64_t *out)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
-    if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry)
-                    break;
-            } while (entry != table->end);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *out = found->value;
-
-    return result;
-}
-}   // namespace f4m_140ee2d30
 
 // @f4 0x140ee2dc0
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1133
@@ -72184,33 +71921,6 @@ void BSTScatterTableBase_SetAtImpl_9(HashMap_140ef5000* map, const uint32_t* key
     }
 }
 }   // namespace f4m_140ef5000
-
-// @f4 0x140ef5080
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1077
-namespace f4m_140ef5090 {
-struct HashMap_140ef5090
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_3(HashMap_140ef5090* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_3(HashMap_140ef5090* map);
-
-void BSTScatterTableBase_SetAtImpl_10(HashMap_140ef5090* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_3(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_3(map);
-}
-}   // namespace f4m_140ef5090
 
 // @f4 0x140ef5110
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1077

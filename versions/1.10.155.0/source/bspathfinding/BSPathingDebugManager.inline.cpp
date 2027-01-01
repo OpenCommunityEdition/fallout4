@@ -17,10 +17,10 @@ template unsigned int Find<NiPointer<NiNode>, ArrayEqualFunctor<NiPointer<NiNode
 template unsigned int Find<NiPointer<NiNode>, BSTArrayHeapAllocator, NiPointer<NiNode>>(BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> const &, NiPointer<NiNode> const &);
 template BSScrapArray<BSPathingLocation>::BSScrapArray();
 template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::BSTArray();
-template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::BSTSingletonSDMOpStaticBuffer();
-template BSTSingletonSDM<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
-template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>();
+template BSTSingletonSDM<BSPathingDebugManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::~BSTSingletonSDMOpStaticBuffer();
 template NiPointer<NiNode> & BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template bool ArrayEqualFunctor<NiPointer<NiNode>, NiPointer<NiNode>>::operator()(NiPointer<NiNode> const &, NiPointer<NiNode> const &) const;

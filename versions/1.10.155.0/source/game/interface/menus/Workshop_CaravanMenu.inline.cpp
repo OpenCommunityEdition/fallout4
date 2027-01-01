@@ -35,9 +35,9 @@ template std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::defau
 template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::unique_ptr(nsWS_Caravan::MessageData *);
 template std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::~unique_ptr();
 template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::~unique_ptr();
-template BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator=(BSScript::IVirtualMachine *);
-template bool BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::IVirtualMachine const *) const;
-template bool BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::IVirtualMachine const *) const;
+template BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSScript::IVirtualMachine *);
+template bool BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::IVirtualMachine const *) const;
+template bool BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::IVirtualMachine const *) const;
 template void std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>::operator()(Workshop_CaravanMenu::FXWorkshopCaravanMenu *) const;
 template void std::default_delete<nsWS_Caravan::MessageData>::operator()(nsWS_Caravan::MessageData *) const;
 template void std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::_Delete();

@@ -8,13 +8,13 @@
 #endif
 
 #ifdef BETAVERSION
-template unsigned int BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<PathingDoor *>(PathingDoor *);
-template void BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<PathingDoor *>(unsigned int, unsigned int, PathingDoor *);
-template BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
-template BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
-template BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template unsigned int BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
-template void BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::GetLast();
+template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<PathingDoor *>(PathingDoor *);
+template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<PathingDoor *>(unsigned int, unsigned int, PathingDoor *);
+template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::GetLast();
 #endif

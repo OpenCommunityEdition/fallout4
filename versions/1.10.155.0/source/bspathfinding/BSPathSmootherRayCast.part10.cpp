@@ -1075,18 +1075,6 @@ namespace
 }
 }   // namespace f4m_14252dd20
 
-// @f4 0x142b3bb80
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b3bb90 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b3bb90
-
 // @f4 0x142b3bba0
 // `anonymous namespace'::`dynamic initializer for 'fArccastAngleIncC''   bspathsmootherraycast.cpp:31
 namespace f4m_142b3bbb0 {

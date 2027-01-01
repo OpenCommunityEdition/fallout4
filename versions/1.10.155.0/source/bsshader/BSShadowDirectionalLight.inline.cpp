@@ -8,5 +8,5 @@ class __declspec(dllexport) NiCullingProcess;
 #include "bsshader/bsshadowdirectionallight.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 
-template BSTPoint2<int, BSTPointDefaultOps<int>>::BSTPoint2<int, BSTPointDefaultOps<int>>();
+template BSTPoint2<int, BSTPointDefaultOps<int>>::BSTPoint2();
 template BSTPoint2Base<int>::BSTPoint2Base();
