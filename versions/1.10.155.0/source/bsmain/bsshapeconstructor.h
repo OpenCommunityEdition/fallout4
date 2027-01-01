@@ -1,9 +1,9 @@
 #pragma once
+#include "bscore/bsscraparray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class NiColorA;
 class NiPoint3;
-template <class T> class BSScrapArray;
 
 class BSShapeConstructor {
 public:
@@ -165,11 +165,26 @@ protected:
 
 template <class T>
 class BSSupportedShapeConstructor : public BSShapeConstructor {
-    // TODO BSSupportedShapeConstructor: DEPENDENT BSSupportedShapeConstructor(const T &)
-    // TODO CreateTriangleData: DEPENDENT CreateTriangleData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
-    // TODO CreateWireData: DEPENDENT CreateWireData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
-    // TODO CreateVertexArray: DEPENDENT CreateVertexArray(BSScrapArray<NiPoint3> &)
-    // TODO operator=: DEPENDENT operator=(const BSSupportedShapeConstructor<T> &)
+public:
+    BSSupportedShapeConstructor(const T &arFunctor) : rFunctor(arFunctor) {}
+
+    // A sphere whose vertices the functor moves to the shape's surface.
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray) {
+        BSSphereConstructor Sphere(1.0f, 3);
+        Sphere.CreateTriangleData(arVertexArray, arColorArray, arIndicesArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); ++i)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
+    virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray) {
+        BSSphereConstructor Sphere(1.0f, 3);
+        Sphere.CreateWireData(arVertexArray, arColorArray, arBoolArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); ++i)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
 protected:
     const T &rFunctor;
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include <memory>
 #include "bscore/memorymanager.h"
 #include "bscore/win32/bsmemoryutility_win32.inl"
@@ -6,6 +7,9 @@
 #include "bssystem/bssystemenums.h"
 #include "bssystem/bstsmartpointer.h"
 #include <string.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSSystem/BSStorage.h"
 
 class BSStorage;
 namespace BSStorageDefs { class StreamBuffer; }
@@ -29,7 +33,10 @@ enum ErrorCode {
 
 class StreamBuffer {
 public:
-    StreamBuffer(unsigned __int64 aCapacity) : Capacity(aCapacity), Buffer(aCapacity, 8), pHead(static_cast<unsigned char *>(Buffer.QPtr())) {}
+    StreamBuffer(unsigned __int64 aCapacity) : Capacity(aCapacity), Buffer(aCapacity, 8) {
+        BSASSERT(69, aCapacity > sizeof(unsigned __int64), "StreamBuffer must have at least enough room to hold a 64bit value for performance reason.");
+        pHead = static_cast<unsigned char *>(Buffer.QPtr());
+    }
     const unsigned char *QBuffer() const { return static_cast<const unsigned char *>(Buffer.QPtr()); }
     unsigned __int64 QPosition() const { return pHead - QBuffer(); }
     unsigned __int64 QAvailableSize() const { return Capacity - QPosition(); }
@@ -121,7 +128,7 @@ public:
                 char *pString = static_cast<char *>(buffer.QPtr());
                 eResult = Read(uiLength, reinterpret_cast<unsigned char *>(pString));
                 pString[uiLength] = '\0';
-                arkValue = pString;
+                arkValue << pString;
             } else {
                 arkValue = BSFixedStringCS::QEmptyString();
             }
@@ -132,6 +139,7 @@ public:
     BSStorageDefs::ErrorCode WriteString(const char *akValue, bool abUseShortStrLen) {
         BSStorageDefs::ErrorCode eResult;
         unsigned int uiLength = akValue ? static_cast<unsigned int>(strlen(akValue)) : 0;
+        BSASSERT(278, !abUseShortStrLen || uiLength <= 0xFFFF, "String too long for short size header");
         if (QUseStreamBuffer()) {
             eResult = PrepareStreamBuffer(uiLength + (abUseShortStrLen ? sizeof(unsigned short) : sizeof(unsigned int)));
             if (eResult == BSStorageDefs::NONE)

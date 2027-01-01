@@ -64,7 +64,7 @@ public:
     BSFaceGenAnimationData::LIP_SYNC_STATE QLipSyncState() const { return ucLipSynchState; }
     bool TransitionToExpression(const BSFixedString & arExpression);
     const BSFixedString & GetEmotionalExpression() const;
-    unsigned int GetNumMorphs() const;
+    unsigned int GetNumMorphs() const { return 0x36; }
     void SetLidsToFollowEyes(float afEyeUpDown);
     bool Update(float afTime, bool abProceduralBlinking);
     void CopyDataForCharGen(BSFaceGenAnimationData * apOldData);
@@ -74,7 +74,7 @@ public:
     bool GetBlinkStatePreBlink() const { return eBlinkState == PreBlink; }
     float QBlinkTime() const { return fBlinkTime; }
     void ForceBlink() { fBlinkTime = 0; }
-    float QLidsFollowingEyes();
+    float QLidsFollowingEyes() { return fLidsFollowingEyes; }
     float GetSpeechMorphValue(unsigned int auiMorph) const;
     float GetEmotionalMorphValue(unsigned int auiMorph) const;
     static const NiRTTI ms_RTTI;

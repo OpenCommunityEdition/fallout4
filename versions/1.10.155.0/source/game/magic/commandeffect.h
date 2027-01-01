@@ -22,7 +22,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-    BSPointerHandle<Actor> QCommandedActor() const;
+    BSPointerHandle<Actor> QCommandedActor() const { return hCommandedActor; }
 protected:
     virtual void Start();
     virtual void Finish();

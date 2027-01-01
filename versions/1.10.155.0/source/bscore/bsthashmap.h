@@ -70,6 +70,14 @@ public:
         MapType::ClearEachImpl(aFunctor, abFreeMemory);
     }
 
+    template <class TargetTraits>
+    void CopyTo(BSTHashMapBase<TargetTraits> &arTarget) const {
+        if (static_cast<const void *>(this) != &arTarget) {
+            arTarget.Clear(false);
+            ForEach(CopyKV<TargetTraits>(&arTarget));
+        }
+    }
+
     unsigned int QSize() const { return MapType::QSizeImpl(); }
     unsigned int QAllocSize() const { return MapType::QAllocSizeImpl(); }
 

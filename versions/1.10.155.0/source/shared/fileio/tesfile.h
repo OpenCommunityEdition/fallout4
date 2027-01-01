@@ -246,7 +246,7 @@ public:
         MemoryManager::AutoScrapBuffer kvaluesBuf(uicount * sizeof(Value), 8);
         Key *pkeysBuf = static_cast<Key *>(kkeysBuf.QPtr());
         Value *pvaluesBuf = static_cast<Value *>(kvaluesBuf.QPtr());
-        arMap.Clear();
+        arMap.Clear(false);
         bool bres = GetChunkDataArray(pkeysBuf, uicount);
         if (bres) {
             NextChunk();

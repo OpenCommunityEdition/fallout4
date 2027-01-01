@@ -1220,9 +1220,7 @@ private:
 class InitializerGuard {
 public:
     InitializerGuard(Scaleform::GFx::AS3::VM & vm) : Resource(vm) {
-        
-            ++Resource.InInitializer;
-        
+        ++Resource.InInitializer;
     }
 
     ~InitializerGuard() { --Resource.InInitializer; }
@@ -1262,7 +1260,7 @@ inline CallFrame::CallFrame(const Scaleform::GFx::AS3::Value & invoker, Scalefor
         DefXMLNamespace = vm.GetDefXMLNamespace();
         vm.SetDefXMLNamespace(SPtr<Instances::fl::Namespace>());
     }
-    
+
 }
 
 inline const Scaleform::GFx::AS3::Abc::MethodBodyInfo & CallFrame::GetMethodBodyInfo() const {

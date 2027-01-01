@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "bscore/bscriticalsection.h"
 #include "bsresource/bsresourcestream.h"
@@ -6,6 +7,9 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nitexturedefs.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Gamebryo\\CoreLibs\\NiMain/NiTexture.h"
 
 class BSCriticalSection;
 class BSResourceNiBinaryStream;
@@ -39,8 +43,14 @@ public:
     virtual void SetTexture(NiTexture *) = 0;
     virtual bool GetTexture(const char *, NiPointer<NiTexture> &) = 0;
     virtual void Demand(const char *, NiPointer<NiTexture> &, bool, bool, NITEXTURE_READ_LEVEL, bool, bool, bool) = 0;
-    static void Install(ITextureDB *apHandler) { pHandler = apHandler; }
-    static void Uninstall(ITextureDB *apHandler) { pHandler = 0; }
+    static void Install(ITextureDB *apHandler) {
+        BSASSERT(67, !pHandler, "Not allowed to install two handlers.");
+        pHandler = apHandler;
+    }
+    static void Uninstall(ITextureDB *apHandler) {
+        BSASSERT(70, apHandler == pHandler, "Not allowed to uninstall what you don't know about.");
+        pHandler = 0;
+    }
     static ITextureDB &QInstance() { return *pHandler; }
     static ITextureDB *QInstancePtr() { return pHandler; }
 private:
@@ -98,7 +108,10 @@ public:
     BSGraphics::Texture **QRendererTexturePtr() { return &pRendererTexture; }
     void SetRendererTexture(BSGraphics::Texture *apRendererTexture) { pRendererTexture = apRendererTexture; }
     unsigned int QDesiredDegradeLevel() const { return DesiredDegradeLevel; }
-    void SetDesiredDegradeLevel(unsigned int auiDesiredDegradeLevel) { DesiredDegradeLevel = auiDesiredDegradeLevel; }
+    void SetDesiredDegradeLevel(unsigned int auiDesiredDegradeLevel) {
+        BSASSERT(140, auiDesiredDegradeLevel < 256, "Bad degrade level");
+        DesiredDegradeLevel = auiDesiredDegradeLevel;
+    }
     void SaveDesiredDegradeLevel() { SavedDegradeLevel = DesiredDegradeLevel; }
     unsigned int QSavedDegradeLevel() const { return SavedDegradeLevel; }
     bool QIsDDX() const { return m_bIsDDX; }

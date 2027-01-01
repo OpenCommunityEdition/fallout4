@@ -64,17 +64,17 @@ public:
     virtual bool Load(TESFile *apFile);
     TESCondition *GetConditions() { return &Conditions; }
     float GetGlobalTimeMult() const { return Data.fGlobalTimeMult; }
-    void SetGlobalTimeMult(float afVal);
+    void SetGlobalTimeMult(float afVal) { Data.fGlobalTimeMult = afVal; }
     float GetPlayerTimeMult() const { return Data.fPlayerTimeMult; }
-    void SetPlayerTimeMult(float afVal);
+    void SetPlayerTimeMult(float afVal) { Data.fPlayerTimeMult = afVal; }
     float GetTargetTimeMult() const { return Data.fTargetTimeMult; }
-    void SetTargetTimeMult(float afVal);
+    void SetTargetTimeMult(float afVal) { Data.fTargetTimeMult = afVal; }
     BGSCameraShot::CAM_OBJECT GetLocationObject() const { return Data.eLocation; }
-    void SetLocationObject(BGSCameraShot::CAM_OBJECT aeVal);
+    void SetLocationObject(BGSCameraShot::CAM_OBJECT aeVal) { Data.eLocation = aeVal; }
     BGSCameraShot::CAM_OBJECT GetTargetObject() const { return Data.eTarget; }
-    void SetTargetObject(BGSCameraShot::CAM_OBJECT aeVal);
+    void SetTargetObject(BGSCameraShot::CAM_OBJECT aeVal) { Data.eTarget = aeVal; }
     BGSCameraShot::CAM_ACTION GetCameraAction() const { return Data.eCameraAction; }
-    void SetCameraAction(BGSCameraShot::CAM_ACTION aeVal);
+    void SetCameraAction(BGSCameraShot::CAM_ACTION aeVal) { Data.eCameraAction = aeVal; }
     bool GetPosFollowsTarget() const { return (Data.iFlags & 0x1) ? true : false; }
     void SetPosFollowsTarget(bool);
     bool GetRotFollowsTarget() const { return (Data.iFlags & 0x2) ? true : false; }
@@ -92,15 +92,15 @@ public:
     bool GetKeepTargetSpring() const { return (Data.iFlags >> 7) & 1; }
     void SetKeepTargetSpring(bool);
     float GetMaxTime() const { return Data.fMaxTime; }
-    void SetMaxTime(float afNewMax);
+    void SetMaxTime(float afNewMax) { Data.fMaxTime = afNewMax; }
     float GetMinTime() const { return Data.fMinTime; }
-    void SetMinTime(float afNewMin);
+    void SetMinTime(float afNewMin) { Data.fMinTime = afNewMin; }
     float GetTargetPercentBetweenActors() const { return Data.fTargetPercentBetweenActors; }
-    void SetTargetPercentBetweenActors(float afVal);
+    void SetTargetPercentBetweenActors(float afVal) { Data.fTargetPercentBetweenActors = afVal; }
     float QNearTargetDistance() const { return Data.fNearTargetDistance; }
-    void SetNearTargetDistance(float afVal);
-    unsigned int QFlags() const;
-    void SetFlags(unsigned int auiNewFlags);
+    void SetNearTargetDistance(float afVal) { Data.fNearTargetDistance = afVal; }
+    unsigned int QFlags() const { return Data.iFlags; }
+    void SetFlags(unsigned int auiNewFlags) { Data.iFlags = auiNewFlags; }
     void InitCamera(TESObjectREFR *apAttackerRef, TESObjectREFR *apTargetRef, float afPlaybackTimer, BGSCameraShot::CAM_USER aeCamUser, float afTargetOffscreenBorder, float afTargetOffscreenSpring);
     bool IsInitialized() const;
     void FreeCamera();

@@ -23,16 +23,16 @@ public:
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const;
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QExtents() const;
     const BSTPoint2<int, BSTPointDefaultOps<int> > &QDimensions() const;
-    int QQuadSize() const;
+    int QQuadSize() const { return iQuadSize; }
     const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> *QCellArray() const;
-    unsigned int QQuadCount() const;
+    unsigned int QQuadCount() const { return QuadArray.QSize(); }
     const BGSLOSGenQuad *GetQuad(const NiPoint3 &arPoint) const;
     const BGSLOSGenQuad *GetQuad(unsigned int arPoint) const;
     const BGSLOSGenQuad *GetQuad(const BSTPoint2<int, BSTPointDefaultOps<int> > &arPoint) const;
     const BGSLOSGenQuad *GetNextQuad(const BGSLOSGenQuad *apQuad) const;
-    unsigned int QQuadGroupCount() const;
-    const BGSLOSGenQuadGroup *QQuadGroup(unsigned int auiQuadGroupIndex) const;
-    bool QInitialized() const;
+    unsigned int QQuadGroupCount() const { return QuadGroupArray.QSize(); }
+    const BGSLOSGenQuadGroup *QQuadGroup(unsigned int auiQuadGroupIndex) const { return &QuadGroupArray[auiQuadGroupIndex]; }
+    bool QInitialized() const { return QuadArray.QSize() != 0; }
     bool QInterior() const;
     bool Debug(const char *apInput);
     void CreateDebugGeometry(BSGeometryConstructor &arConstructor) const;

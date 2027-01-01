@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 class BSSoundMessage;
 class SoundMessageList;
@@ -20,8 +21,9 @@ public:
     template <class Functor>
     void ForEach(Functor &aFunctor) {
         BSSoundMessage *pcurr = pHead;
-        while (pcurr) {
-            aFunctor(pcurr);
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        while (pcurr && eresult == BSContainer::Continue) {
+            eresult = aFunctor(pcurr);
             pcurr = pcurr->GetNext();
         }
     }

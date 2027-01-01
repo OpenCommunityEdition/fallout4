@@ -43,7 +43,7 @@ public:
     virtual void Cancel(BS_TASK_STATE, void *);
     virtual bool GetDescription(char *apDescription, unsigned int aiBufferSize) const;
     virtual void GenerateKey();
-    const CELL_LOAD_DATA &QCellData() const;
+    const CELL_LOAD_DATA &QCellData() const { return CellData; }
     unsigned int GetKey() const;
     bool GetCanCancel();
     bool GetCanAttach();

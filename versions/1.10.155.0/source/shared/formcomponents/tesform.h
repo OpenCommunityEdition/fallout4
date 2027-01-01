@@ -381,7 +381,7 @@ public:
     void SetGlobalConstant(bool abValue);
     void SetChildCanUse(bool abChild);
     void SetPersistentFlag(bool abValue);
-    bool GetInitiallyDisabled() const;
+    bool GetInitiallyDisabled() const { return (iFormFlags &0x800) ? true : false; }
     bool GetDisabled() const { return (iFormFlags & 0x800) ? true : false; }
     void SetDisabled(bool abDisabled);
     bool GetDisabledOrDeleted() const { return GetDisabled() || GetDelete(); }
@@ -500,6 +500,8 @@ union SharedVal {
         float f;
     };
 };
+
+unsigned int GetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs, const TESForm *apForm);
 
 // Calls arFunc(form, value) for the pairs until it returns Stop.
 template <class Functor>

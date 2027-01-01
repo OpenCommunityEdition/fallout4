@@ -24,7 +24,7 @@ public:
     bool PickFirst(const NiPoint3 &arStart, const NiPoint3 &arEnd) const;
     bool PickClosest(const NiPoint3 &arStart, const NiPoint3 &arEnd, NiPoint3 &arHitPoint) const;
     unsigned int PickAll(const NiPoint3 &arStart, const NiPoint3 &arEnd, hknpAllHitsCollector &arCollector) const;
-    bhkWorld *QWorld() const;
+    bhkWorld *QWorld() const { return pWorld; }
 protected:
     bhkWorld *pWorld;
 };

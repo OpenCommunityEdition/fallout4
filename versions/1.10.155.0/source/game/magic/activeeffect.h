@@ -126,7 +126,7 @@ public:
     void Adjust(float afMultiplier, bool abOnlyHostile);
     void SetTarget(MagicTarget *apTarget) { pTarget = apTarget; }
     MagicTarget *QTarget() const { return pTarget; }
-    BSPointerHandle<Actor> QCaster() const;
+    BSPointerHandle<Actor> QCaster() const { return hCaster; }
     void SetSourceNode(NiNode *apSourceNode) { spSourceNode = apSourceNode; }
     NiNode *QSourceNode() const { return spSourceNode; }
     MagicItem *QSpell() const { return pSpell; }

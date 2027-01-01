@@ -23,11 +23,28 @@ public:
     virtual BSContainer::ForEachResult operator()(const BSIAudioEffectParameters *) const = 0;
 };
 
+// Passes the effects of a chain to a functor.
+template <class Functor>
+class BSIAudioEffectVisitor : public BSIAudioEffectVisitorBase {
+public:
+    BSIAudioEffectVisitor(const Functor &aFunctor) : rFunctor(aFunctor) {}
+    virtual BSContainer::ForEachResult operator()(const BSIAudioEffectParameters *apParameters) const { return rFunctor(apParameters); }
+
+private:
+    const Functor &rFunctor;
+};
+
 class BSIAudioEffectChain {
 public:
     virtual ~BSIAudioEffectChain();
     virtual unsigned int QEffectCount() const = 0;
     virtual const char * GetDebugID() const = 0;
+
+    template <class Functor>
+    void ForEachEffect(const Functor &aFunctor) const {
+        ForEachEffectImpl(BSIAudioEffectVisitor<Functor>(aFunctor));
+    }
+
 protected:
     virtual void ForEachEffectImpl(const BSIAudioEffectVisitorBase &) const = 0;
 };

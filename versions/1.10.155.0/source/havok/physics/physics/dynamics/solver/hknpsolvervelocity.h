@@ -10,14 +10,14 @@ class hknpSolverVelocity {
 public:
     typedef float AngularVelocityDataType;
     typedef hkHalf InvInertiasDataType;
-    template <class T>
-    static void setVelocities(const T &, const T &, hknpSolverVelocity **);
-    template <class T>
-    static void getAll(const hknpSolverVelocity **const, T &, T &, T &);
-    template <class T>
-    static void getAngularVelocities(const hknpSolverVelocity *, T &);
-    template <class T>
-    static void getLinearVelocities(const hknpSolverVelocity *, T &);
+    template <class VECTOR>
+    static void setVelocities(const VECTOR &linVels, const VECTOR &angVels, hknpSolverVelocity **velocitiesOut);
+    template <class VECTOR>
+    static void getAll(const hknpSolverVelocity **const velocities, VECTOR &linVelsOut, VECTOR &angVelsOut, VECTOR &invInertiasOut);
+    template <class VECTOR>
+    static void getAngularVelocities(const hknpSolverVelocity *velocities, VECTOR &angVelsOut);
+    template <class VECTOR>
+    static void getLinearVelocities(const hknpSolverVelocity *velocities, VECTOR &linVelsOut);
     void init();
     void getLinearVelocity(hkVector4f &velOut) const;
     void setLinearVelocity(const hkVector4f &);
@@ -45,12 +45,12 @@ private:
 class hknpSolverSumVelocity {
 public:
     typedef float AngularVelocityDataType;
-    template <class T>
-    static void getVelocities(const hknpSolverSumVelocity **const, T &, T &);
-    template <class T>
-    static void getAngularVelocities(const hknpSolverSumVelocity *, T &);
-    template <class T>
-    static void getLinearVelocities(const hknpSolverSumVelocity *, T &);
+    template <class VECTOR>
+    static void getVelocities(const hknpSolverSumVelocity **const velocities, VECTOR &linVelsOut, VECTOR &angVelsOut);
+    template <class VECTOR>
+    static void getAngularVelocities(const hknpSolverSumVelocity *velocities, VECTOR &angVelsOut);
+    template <class VECTOR>
+    static void getLinearVelocities(const hknpSolverSumVelocity *velocities, VECTOR &linVelsOut);
     void init();
     void getLinearVelocity(hkVector4f &velOut) const;
     void setLinearVelocity(const hkVector4f &);
@@ -80,3 +80,5 @@ private:
     hknpMotionPropertiesId m_motionPropertiesId;
     hkHalf m_angularSpeedLimit;
 };
+
+#include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.inl"

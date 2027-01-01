@@ -70,8 +70,8 @@ public:
     void OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType);
     void UpdateSpeaker();
     void SetSpeaker(TESObjectREFR *apRef);
-    BSPointerHandle<TESObjectREFR> QSpeaker() const;
-    BSPointerHandle<TESObjectREFR> QLastSpeaker() const;
+    BSPointerHandle<TESObjectREFR> QSpeaker() const { return hSpeaker; }
+    BSPointerHandle<TESObjectREFR> QLastSpeaker() const { return hLastSpeaker; }
     void SetLastSpeaker(Actor *apActor);
     bool GetSpeakerAsActor(Actor *&arpActor);
     void SpeakerShutMenu(TESObjectREFR *apRef, BGSScene *apCurrentScene, bool abShutMenu);

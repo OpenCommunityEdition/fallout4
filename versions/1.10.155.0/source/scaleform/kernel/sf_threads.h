@@ -122,7 +122,7 @@ private:
 
 class Event : public Scaleform::Waitable, public Scaleform::AcquireInterface {
 public:
-    Event(bool, bool);
+    Event(bool setInitially = false, bool manual = false);
     virtual ~Event();
     bool Wait(unsigned int);
     void SetEvent();

@@ -1,5 +1,6 @@
 #pragma once
 
+namespace BSResource { struct ID; }
 namespace BSTextureStreamer { struct TextureRequest; }
 
 namespace BSTextureStreamer {
@@ -24,5 +25,8 @@ private:
     BSTextureStreamer::TextureRequest *pHead;
     BSTextureStreamer::TextureRequest **ppTail;
 };
+
+// Asks for a texture before it is needed. False if it cannot be streamed.
+bool RequestPrefetch(const BSResource::ID &arID, unsigned int auiMipLevel, unsigned int auiPriority);
 
 }  // namespace BSTextureStreamer

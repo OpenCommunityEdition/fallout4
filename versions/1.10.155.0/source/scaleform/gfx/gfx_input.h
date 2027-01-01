@@ -215,7 +215,7 @@ public:
     }
 
     void AddCharTyped(unsigned long wcharCode, unsigned char keyboardIndex) {
-        AddKeyEvent(0, 0, wcharCode, true, KeyModifiers(0x80), keyboardIndex);
+        AddKeyEvent(0, 0, wcharCode, true, KeyModifiers(0), keyboardIndex);
     }
 
     void AddGamePadAnalogEvent(unsigned long, float, float, unsigned int);
@@ -433,11 +433,9 @@ public:
 class ButtonEventId : public Scaleform::GFx::EventId {
 public:
     ButtonEventId(unsigned long id, int controllerIdx, unsigned int rollOverCnt, unsigned char buttonId) : EventId(id) {
-        
-            RollOverCnt = static_cast<UByte>(rollOverCnt);
-            ControllerIndex = static_cast<char>(controllerIdx);
-            ButtonId = buttonId;
-        
+        RollOverCnt = static_cast<UByte>(rollOverCnt);
+        ControllerIndex = static_cast<char>(controllerIdx);
+        ButtonId = buttonId;
     }
 };
 

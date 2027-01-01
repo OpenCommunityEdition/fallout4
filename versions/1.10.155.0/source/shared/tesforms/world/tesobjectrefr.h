@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/objects/tesobjectstat.h"
 #include "bsmain/xinisetting.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "bscore/bsttuple.h"
@@ -249,6 +250,10 @@ struct LOADED_REF_DATA {
     short iUnderwaterCount;
 };
 
+class TESObjectSTAT;
+extern TESObjectSTAT *pBoundMarker;
+extern TESObjectSTAT *pRoomMarker;
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
 public:
     struct RemoveItemData {
@@ -498,9 +503,9 @@ protected:
     virtual ~TESObjectREFR();
 public:
     static void *operator new(unsigned __int64, void *);
-    static void *operator new(unsigned __int64 blocksize);
+    static void *operator new(unsigned __int64 blocksize) { return MemoryManager::Instance().AllocateAligned(blocksize, 16); }
     static void operator delete(void *, void *);
-    static void operator delete(void *ptr);
+    static void operator delete(void *ptr) { MemoryManager::Instance().DeallocateAligned(ptr); }
     bool QIsPlayer() const { return this == pPlayerRefr; }
     virtual void InitializeData();
     virtual void ClearData();
@@ -641,7 +646,7 @@ public:
     static bool IsNotMultiBoundRef(TESObjectREFR *, __int64);
     static bool IsWaterRef(TESObjectREFR *, __int64);
     static bool IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData);
-    bool IsMultiBoundRef();
+    bool IsMultiBoundRef() { return data.pObjectReference == pBoundMarker || data.pObjectReference == pRoomMarker; }
     static bool IsMultiBoundRef(TESObjectREFR *apRef, __int64 aiFilterData);
     static bool IsLight(TESObjectREFR *apRef, __int64) { return apRef->data.pObjectReference ? apRef->data.pObjectReference->GetFormType() == LIGH_ID : false; }
     void CheckAnimsNeedTransformUpdates(BSFadeNode &arRoot) const;
@@ -1085,7 +1090,10 @@ public:
     bool TracksLoadEvents() const;
     void PostAttach(bool abAnimCallback);
     bool Get3D(BSScrapArray<NiAVObject *> &ar3DA) const;
-    void AddModelHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle);
+    void AddModelHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle) {
+        if (pLoadedData)
+            pLoadedData->HandleList.Add(std::move(aHandle));
+    }
     void ClearModelHandles() {
         if (pLoadedData)
             pLoadedData->HandleList.Clear();
@@ -1299,7 +1307,7 @@ public:
     LOADED_REF_DATA *GetLoadedData() const { return pLoadedData; }
     TBO_InstanceData *GetInstanceData() const { return spExtraList->GetInstanceData(); }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
-    bool QPredestroyed() const;
+    bool QPredestroyed() const { return bPredestroyed; }
     void AttachEnchantmentVisuals(NiAVObject *ap3D, TESForm *apItemOverride, ExtraDataList *apExtra);
     bool QWantsDelete() const { return CheckInGameFormFlags(1); }
     void SetWantsDelete(bool abVal);

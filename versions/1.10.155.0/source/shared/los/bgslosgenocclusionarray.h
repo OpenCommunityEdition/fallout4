@@ -33,7 +33,7 @@ public:
     ~BGSLOSGenOcclusionArray();
     void Clear();
     void FindOcclusionData();
-    bool QInitialized() const;
+    bool QInitialized() const { return pOcclusionArray ? true : false; }
     unsigned char *QOcclusionColumn(int aiX, int aiY) const;
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QDimensions() const;
     bool Debug(const char *apInput);

@@ -141,8 +141,8 @@ public:
     }
     void SetPosition(const NiPoint3 & arPos);
     const NiPlane &GetReflectPlane() const { return ReflectWaterPlane; }
-    bool QActiveThisFrame();
-    CubeMapSide * QCubeMapSide(unsigned int auiWhichSide);
+    bool QActiveThisFrame() { return bActiveThisFrame; }
+    CubeMapSide *QCubeMapSide(unsigned int auiWhichSide) { return auiWhichSide < 6 ? &SortedCubeMapSideA[auiWhichSide] : 0; }
     static BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ExplosionsList;
 private:
     static bool bCull3rdPerson;
@@ -203,7 +203,7 @@ public:
     TESWaterNormals(TESWaterForm * apType, BSWaterShaderMaterial * apMaterial);
     virtual ~TESWaterNormals();
     void Update();
-    bool GetFlag(TESWaterNormals::eNormalsFlag aeFlag);
+    bool GetFlag(TESWaterNormals::eNormalsFlag aeFlag) { return (ucFlags &aeFlag) != 0; }
     void SetFlag(TESWaterNormals::eNormalsFlag aeFlag, bool abSetting) {
         if (abSetting)
             ucFlags |= aeFlag;
@@ -243,7 +243,7 @@ public:
     bool GetUseWaterReflections();
     NiNode * GetWaterRoot();
     void ClearWaterRoot();
-    TESWaterForm * GetCurrentWaterType();
+    TESWaterForm *GetCurrentWaterType() { return pCurrentWaterType; }
     void SetCurrentWaterType(TESWaterForm * apType);
     NiAVObject * GetWaterGeometry(TESObjectREFR * apWaterRef);
     bool IsWaterVisible() { return bWaterVisible; }
@@ -268,7 +268,7 @@ public:
     bool DisableWaterSystem(bool abFreeMemory, bool abFinal);
     bool GetPlayerUnderwater() const { return bUnderWater; }
     void SetPlayerUnderwater(bool abVal) { bUnderWater = abVal; }
-    float GetCameraWaterHeight() const;
+    float GetCameraWaterHeight() const { return fCameraWaterHeight; }
     void SetCameraWaterHeight(float);
     void SetUnderwaterVariables(bool abUnderwater, float afCameraZ);
     void ForceNextWaterUpdate() { bForceWaterUpdate = true; }
@@ -277,7 +277,7 @@ public:
     bool GetUseWaterDisplacements() const;
     bool GetWaterEnabled() const { return bWaterEnabled; }
     bool GetUseWaterLOD() const;
-    int GetLODWaterCount() const;
+    int GetLODWaterCount() const { return iLODWaterObjects; }
     void SkipNextUpdate();
     TESObjectCELL *GetLastWaterCell() { return pLastWaterCell; }
     void SetLastWaterCell(TESObjectCELL *apCell) { pLastWaterCell = apCell; }

@@ -29,12 +29,12 @@ public:
     ~BGSLOSGenLOSArray();
     void Clear();
     void FindLOS();
-    bool QInitialized() const;
+    bool QInitialized() const { return pLOSArray ? true : false; }
     BGSLOSGenLOSArray::LOS_RESULT GetLOS(const BGSLOSGenQuadGroup *auiLOSIndex1, const BGSLOSGenQuadGroup *auiLOSIndex2) const;
     BGSLOSGenLOSArray::LOS_RESULT GetLOS(const BGSLOSGenQuad *auiLOSIndex1, const BGSLOSGenQuad *auiLOSIndex2) const;
     BGSLOSGenLOSArray::LOS_RESULT GetLOS(unsigned int auiLOSIndex1, unsigned int auiLOSIndex2) const;
     bool Debug(const char *apInput);
-    bool QDrawLOSDebugGeometry() const;
+    bool QDrawLOSDebugGeometry() const { return bDrawLOSDebugGeometry; }
     void Save(BGSLOSGenFile *apFile) const;
     bool Load(BGSLOSGenFile *apFile);
 protected:

@@ -31,7 +31,12 @@ public:
     BGSSoundCategory *QParentCategory() const { return pParentCategory; }
     void SetParentCategory(BGSSoundCategory *);
     bool QMuteWhenSubmerged() const { return uiAppFlags & 1; }
-    void SetMuteWhenSubmerged(bool abMuteSubmerged);
+    void SetMuteWhenSubmerged(bool abMuteSubmerged) {
+        if (abMuteSubmerged)
+            uiAppFlags |= 1;
+        else
+            uiAppFlags &= ~1;
+    }
     bool QMenuCategory() const { return (uiAppFlags >> 1) & 1; }
     void SetMenuCategory(bool);
     bool QBlockSpeedChange() const { return (uiAppFlags >> 2) & 1; }

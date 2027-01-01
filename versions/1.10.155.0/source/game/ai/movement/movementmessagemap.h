@@ -1,10 +1,15 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstfreelist.h"
 #include "bscore/bststatichashmap.h"
 
 class Actor;
 class MovementMessage;
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\Movement/MovementMessageMap.h"
 
 // Which member function of an actor handles a class of movement messages, for up to iMaxHandlers classes. Never allocates.
 template <int iMaxHandlers>
@@ -25,6 +30,7 @@ public:
     public:
         MessageHandlerWrapper(DerivedTypeHandlerPtr apHandler) : pHandler(apHandler) {}
         virtual BSContainer::ForEachResult operator()(Actor &arActor, const MovementMessage &arMessage) {
+            BSASSERT(120, arMessage.GetMessageType() == DerivedType::GetClassType(), "Wrong message type");
             return (arActor.*pHandler)(static_cast<const DerivedType &>(arMessage));
         }
 
@@ -59,34 +65,44 @@ public:
     // Replaces the handler that the class has. Returns false without a handler, or without a place for it.
     template <class DerivedType>
     bool RegisterMessageHandler(BSContainer::ForEachResult (Actor::*apHandler)(const DerivedType &)) {
-        bool bresult = false;
         if (apHandler) {
             UnregisterMessageHandler<DerivedType>();
             FreeListElem *pfreeElem;
             if (MessageTypeWrappers.Allocate(pfreeElem)) {
                 new (&pfreeElem->Elem()) MessageHandlerWrapper<DerivedType>(apHandler);
-                bresult = MessageTypeToMessageHandlerWrapperMap.SetAt(DerivedType::GetClassType(), pfreeElem);
+                return MessageTypeToMessageHandlerWrapperMap.SetAt(DerivedType::GetClassType(), pfreeElem);
             }
+
+            BSWARNING(WARN_PATHFINDING,
+                      "Could not allocate freelist memory for this movement message handler. Do we need to increase the size of the map "
+                      "(currently %u)?",
+                      iMaxHandlers);
+        } else {
+            BSWARNING(WARN_PATHFINDING, "Attempting to register a nullptr handler, you should use UnregisterMessageHandler() instead");
         }
-        return bresult;
+
+        return false;
     }
 
     template <class DerivedType>
     bool UnregisterMessageHandler() {
-        bool bret = false;
-        FreeListElem *pprevElem;
-        if (MessageTypeToMessageHandlerWrapperMap.RemoveAt(DerivedType::GetClassType(), pprevElem)) {
+        FreeListElem *pprevElem = nullptr;
+        bool bret = MessageTypeToMessageHandlerWrapperMap.RemoveAt(DerivedType::GetClassType(), pprevElem);
+        if (bret)
             MessageTypeWrappers.Deallocate(pprevElem);
-            bret = true;
-        }
         return bret;
     }
 
     BSContainer::ForEachResult ProcessMessage(Actor &arActor, const MovementMessage &arMessage) const {
         BSContainer::ForEachResult eret = BSContainer::Continue;
         FreeListElem *pprevElem;
-        if (MessageTypeToMessageHandlerWrapperMap.GetAt(arMessage.GetType(), pprevElem) && pprevElem)
-            eret = (*GetHandlerWrapperFromFreeListElem(pprevElem))(arActor, arMessage);
+        if (MessageTypeToMessageHandlerWrapperMap.GetAt(arMessage.GetMessageType(), pprevElem)) {
+            if (pprevElem) {
+                eret = (*GetHandlerWrapperFromFreeListElem(pprevElem))(arActor, arMessage);
+            } else {
+                BSASSERT(255, false, "nullptr Wrapper in the Movement Message Map");
+            }
+        }
         return eret;
     }
 

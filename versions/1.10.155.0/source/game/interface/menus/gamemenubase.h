@@ -51,6 +51,7 @@ private:
     BSReadWriteLock CachedQuadsLock;
     BSTOptional<HUDModeType> MenuHUDMode;
 #ifdef BETAVERSION
+    void DebugDrawQuads();
     bool bPreviousDebugDrawQuads;
 #endif
 };

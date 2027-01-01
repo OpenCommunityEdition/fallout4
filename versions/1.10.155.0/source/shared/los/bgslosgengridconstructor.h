@@ -25,10 +25,10 @@ public:
     ~BGSLOSGenCellGrid();
     void AddQuadGroup(const BGSLOSGenQuadGroup *apQuadGroup);
     void SetReorderedQuadGroupIndex(unsigned int auiIndex, const BGSLOSGenQuadGroup *apQuadGroup);
-    TESObjectCELL *QCell() const;
-    unsigned int QQuadGroupCount() const;
-    const BGSLOSGenQuadGroup *QQuadGroup(unsigned int auiIndex) const;
-    const BGSLOSGenQuadGroup *QQuadGroupByIndex(unsigned int auiIndex) const;
+    TESObjectCELL *QCell() const { return pCell; }
+    unsigned int QQuadGroupCount() const { return QuadGroupArray.QSize(); }
+    const BGSLOSGenQuadGroup *QQuadGroup(unsigned int auiIndex) const { return QuadGroupArray[auiIndex]; }
+    const BGSLOSGenQuadGroup *QQuadGroupByIndex(unsigned int auiIndex) const { return QuadGroupArray[pQuadGroupNewIndexArray[auiIndex]]; }
     void SetGridData(BGSLOSQuadGrid *apGrid, BGSLOSData *apLOSData);
     void SetDimensions(const BSTPoint2<int, BSTPointDefaultOps<int> > &arDimensions);
     void SetMinGridCorner(const BSTPoint2<int, BSTPointDefaultOps<int> > &arMinGridCorner);
@@ -38,9 +38,9 @@ public:
     const BSTPoint2<int, BSTPointDefaultOps<int> > &QMinGridCorner() const;
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QMinCorner() const;
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QMaxCorner() const;
-    const BGSLOSGridData *QGridData() const;
-    unsigned short QReorderedIndex(unsigned int ausOldIndex) const;
-    unsigned short QOriginalIndex(unsigned int ausNewIndex) const;
+    const BGSLOSGridData *QGridData() const { return &GridData; }
+    unsigned short QReorderedIndex(unsigned int ausOldIndex) const { return pQuadGroupReorderedIndexArray[ausOldIndex]; }
+    unsigned short QOriginalIndex(unsigned int ausNewIndex) const { return pQuadGroupOriginalIndexArray[ausNewIndex]; }
     void TestGridParallel();
 protected:
     TESObjectCELL *pCell;
@@ -62,7 +62,7 @@ public:
     ~BGSLOSGenGridConstructor();
     void Clear();
     void ConstructGrid();
-    bool QInitialized() const;
+    bool QInitialized() const { return CellGridArray.QSize() != 0; }
     bool Debug(const char *apInput);
     void CreateDebugGeometry(BSGeometryConstructor &arConstructor) const;
     bool QDrawGridDebugGeometry() const;

@@ -1,10 +1,14 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include <float.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSGeometrySegmentData.h"
 
 class BSFixedString;
 class BSGeometrySegmentData;
@@ -26,8 +30,8 @@ public:
     BSGeometrySegmentFlagData() : BaseBoneName(SegmentBoneDisabledC) {}
 
     void SetAllSegmentBoneNames(const BSFixedString &arBoneName) {
-        BaseBoneName = arBoneName;
-        SegmentDeltas.Clear();
+        SetBaseBoneName(arBoneName);
+        SegmentDeltas.Clear(false);
     }
     void DisableAll() { SetAllSegmentBoneNames(SegmentBoneDisabledC); }
     void EnableAll();
@@ -65,7 +69,10 @@ public:
         : uiNumSegments(auiNumSegments), uiTotalNumSegments(auiTotalNumSegments), bProcessedCutOffsets(false) {
         pSegmentStarts = new unsigned int[auiNumSegments];
         pPerSegmentSharedData = new PerSegmentSharedData[auiTotalNumSegments];
-        ClearValidCutOffsets();
+        for (unsigned int i = 0; i < uiTotalNumSegments; ++i) {
+            for (unsigned int j = 0; j < 8; ++j)
+                pPerSegmentSharedData[i].fValidCutOffsets[j] = FLT_MAX;
+        }
     }
     ~BSGeometrySegmentSharedData() {
         delete[] pSegmentStarts;
@@ -112,7 +119,10 @@ public:
             }
             return false;
         }
-        bool Disable() { return ++ucDisabledCount != 0; }
+        bool Disable() {
+            BSASSERT(356, ucDisabledCount < 255, "ERROR: Segment disable count overflow");
+            return ++ucDisabledCount != 0;
+        }
 
         unsigned int uiStartIndex;
         unsigned int uiNumPrimitives;
@@ -232,20 +242,21 @@ private:
 
     // The place in pSegments. A sub segment of 255 stands for the segment itself.
     unsigned int GetArrayIndex(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
-        unsigned int uiResult = ~0u;
-        unsigned int uiSegment = RemapIndex(auiSegmentIndex);
-        if (uiSegment < uiNumSegments) {
+        auiSegmentIndex = RemapIndex(auiSegmentIndex);
+        unsigned int uiTargetArrayIndex = ~0u;
+        if (auiSegmentIndex < uiNumSegments) {
             if (spSharedData) {
-                unsigned int uiStart = spSharedData->pSegmentStarts[uiSegment];
+                unsigned int uiStart = spSharedData->pSegmentStarts[auiSegmentIndex];
                 if (auiSubSegmentIndex == 255)
-                    uiResult = uiStart;
+                    uiTargetArrayIndex = uiStart;
                 else if (pSegments[uiStart].uiChildCount > auiSubSegmentIndex)
-                    uiResult = uiStart + auiSubSegmentIndex + 1;
+                    uiTargetArrayIndex = uiStart + auiSubSegmentIndex + 1;
             } else if (auiSubSegmentIndex == 255) {
-                uiResult = uiSegment;
+                uiTargetArrayIndex = auiSegmentIndex;
             }
         }
-        return uiResult;
+        BSASSERT(421, uiTargetArrayIndex == ~0u || uiTargetArrayIndex < uiTotalNumSegments, "ERROR: invalid index returned from GetArrayIndex.");
+        return uiTargetArrayIndex;
     }
     void RemoveEmptySubSegments();
 public:

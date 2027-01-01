@@ -148,29 +148,29 @@ public:
     void SetPenetratesGeometry(bool);
     void SetContinuousUpdate(bool);
     void SetSeeksTarget(bool);
-    void SetGravity(float afValue);
-    void SetSpeed(float afValue);
-    void SetRange(float afValue);
+    void SetGravity(float afValue) { Data.fGravity = afValue; }
+    void SetSpeed(float afValue) { Data.fSpeed = afValue; }
+    void SetRange(float afValue) { Data.fRange = afValue; }
     void SetTracerFrequency(unsigned char);
-    void SetExplosionProximity(float afValue);
-    void SetExplosionTimer(float afValue);
-    void SetLight(TESObjectLIGH *apObject);
-    void SetMuzzleFlashLight(TESObjectLIGH *apObject);
-    void SetMuzzleFlashDuration(float afVal);
+    void SetExplosionProximity(float afValue) { Data.fExplosionProximity = afValue; }
+    void SetExplosionTimer(float afValue) { Data.fExplosionTimer = afValue; }
+    void SetLight(TESObjectLIGH *apObject) { Data.pLight = apObject; }
+    void SetMuzzleFlashLight(TESObjectLIGH *apObject) { Data.pMuzzleFlashLight = apObject; }
+    void SetMuzzleFlashDuration(float afVal) { Data.fMuzzleFlashDuration = afVal; }
     void SetExplosion(BGSExplosion *apObject) { Data.pExplosionType = apObject; }
     void SetMotionType(BGSProjectile::BGSProjectileFlags);
     void SetActiveSound(BGSSoundDescriptorForm *);
-    void SetCountdownSound(BGSSoundDescriptorForm *apObject);
-    void SetDeactivateSound(BGSSoundDescriptorForm *apObject);
+    void SetCountdownSound(BGSSoundDescriptorForm *apObject) { Data.pCountdownSound = apObject; }
+    void SetDeactivateSound(BGSSoundDescriptorForm *apObject) { Data.pDeactivateSound = apObject; }
     void SetSoundLevel(SOUND_LEVEL);
     void SetFadeOutTime(float);
-    void SetForce(float afValue);
+    void SetForce(float afValue) { Data.fForce = afValue; }
     void SetDefaultWeaponSource(TESObjectWEAP *);
-    void SetConeSpread(float afValue);
-    void SetCollisionRadius(float afValue);
-    void SetLifetime(float afValue);
-    void SetRelaunchInterval(float afValue);
-    void SetDecalData(BGSTextureSet *apTexSet);
+    void SetConeSpread(float afValue) { Data.fConeSpread = afValue; }
+    void SetCollisionRadius(float afValue) { Data.fCollisionRadius = afValue; }
+    void SetLifetime(float afValue) { Data.fLifetime = afValue; }
+    void SetRelaunchInterval(float afValue) { Data.fRelaunchInterval = afValue; }
+    void SetDecalData(BGSTextureSet *apTexSet) { Data.pDecalData = apTexSet; }
     void SetCollisionLayer(BGSCollisionLayer *);
     void SetVATSProjectile(BGSProjectile *);
     static float GetRelaunchInterval(const BGSProjectile *apProjectile);

@@ -46,7 +46,7 @@ public:
     bool SetTargetLocation(const NiPoint3 & arTargetLocation);
     bool QHasCorrection() const { return eCorrectionType != CORRECTION_TYPE_NONE; }
     MovementCorrection::CORRECTION_TYPE QCorrectionType() const { return eCorrectionType; }
-    float QCorrectionEndTime() const;
+    float QCorrectionEndTime() const { return BSMAX(fCorrectionEndTime, fCorrectionEndRotateTime); }
 private:
     bool ComputeCorrectionTargetPosVelAndIdle(const IMovementState & arState, MovementCorrectionData & arOutCorrection) const;
     bool ComputeCorrectionFixedDelta(const IMovementState & arState, MovementCorrectionData & arOutCorrection) const;

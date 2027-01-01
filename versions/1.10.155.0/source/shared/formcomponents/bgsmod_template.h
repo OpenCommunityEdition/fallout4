@@ -66,8 +66,10 @@ public:
     };
     Item(const BGSMod::Template::Item &arItem, BGSMod::Template::Item::Data &arData);
     Item(const BGSMod::Template::Item &arData);
-    Item(BGSMod::Template::Item::Data &arData);
-    Item();
+    Item(BGSMod::Template::Item::Data &arData) : pParentTemplate(0), pNameKeywordA(0), cKeywords(0), bDefault(false), bFullNameEditorOnly(false) { Set(arData); }
+    Item() :
+        pParentTemplate(0), pNameKeywordA(0), usParent(0xFFFF), cLevelMin(0), cLevelMax(0), cKeywords(0), cTierStartLevel(0), cAltLevelsPerTier(0), bDefault(false),
+        bFullNameEditorOnly(false) {}
     virtual ~Item() {
         cKeywords = 0;
         delete[] pNameKeywordA;
@@ -86,7 +88,20 @@ public:
         BGSMod::Container::GetData(arDest);
         return arDest;
     }
-    bool HasNameKeyword(const BGSKeyword *apKeyword) const;
+    bool HasNameKeyword(const BGSKeyword *apKeyword) const {
+        bool bfound = false;
+        if (cKeywords) {
+            BSASSERT(208, pNameKeywordA, "Null keyword array pointer");
+            for (unsigned int i = 0; i < cKeywords && !bfound; ++i)
+                bfound = pNameKeywordA[i] == apKeyword;
+        }
+        if (!bfound) {
+            const BGSMod::Template::Item *pparent = GetParentItem();
+            if (pparent)
+                bfound = pparent->HasNameKeyword(apKeyword);
+        }
+        return bfound;
+    }
     void SetFullNameEditorOnly(bool abTF) { bFullNameEditorOnly = abTF; }
     bool QFullNameEditorOnly() const { return bFullNameEditorOnly; }
     bool PassesFilter(const INSTANCE_FILTER &arFilter) const;

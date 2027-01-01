@@ -391,7 +391,11 @@ public:
     void SetTintingData(unsigned short ausID, float afValue, unsigned int auiColor);
     const BGSCharacterTint::Template::Groups *GetTintingTemplate() const;
     const BSTHashMap<unsigned int, float, BSTDefaultScatterTable> *QFaceMorphSliders() const;
-    void CopyMorphSlidersTo(BSTHashMap<unsigned int, float, BSTDefaultScatterTable> &arCopyTo) const;
+    void CopyMorphSlidersTo(BSTHashMap<unsigned int, float, BSTDefaultScatterTable> &arCopyTo) const {
+        arCopyTo.Clear(false);
+        if (pMorphSliderValues)
+            pMorphSliderValues->CopyTo(arCopyTo);
+    }
     void CopyMorphSlidersFrom(const BSTHashMap<unsigned int, float, BSTDefaultScatterTable> &arCopyFrom);
     static void InitMorphRegionDefinitions();
     float GetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION arcBoneName) const;
@@ -491,7 +495,18 @@ struct MergeHeadPartsFunctor {
         pHeadPartA(&arHeadPartA),
         puiUsedFlags(&auiUsedFlags) {
     }
-    BSContainer::ForEachResult operator()(BGSHeadPart *apPart) const;
+    BSContainer::ForEachResult operator()(BGSHeadPart *apPart) const {
+        if (apPart) {
+            bool bused = (*puiUsedFlags & (1 << apPart->QType())) != 0;
+            bool ballowed = !BGSHeadPart::GetMustHeadPartBeUnique(apPart->QType());
+            if (!bused || ballowed) {
+                AddUnique(*pHeadPartA, apPart);
+                *puiUsedFlags |= 1 << apPart->QType();
+                apPart->ForEachExtraHeadPart(TESNPCHelper::MergeHeadPartsFunctor(*pHeadPartA, *puiUsedFlags));
+            }
+        }
+        return BSContainer::Continue;
+    }
 private:
     TESNPCHelper::MergeHeadPartsFunctor &operator=(const TESNPCHelper::MergeHeadPartsFunctor &);
     BSScrapArray<BGSHeadPart *> *pHeadPartA;

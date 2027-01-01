@@ -1,7 +1,11 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiAdditionalGeometryData.inl"
 
 class NiRTTI;
 class NiStream;
@@ -26,10 +30,9 @@ public:
             SetConsistency(NiGeometryData::MUTABLE);
         }
         void SetConsistency(NiGeometryData::Consistency eConsistency) {
-            SetBit(false, CONSISTENCY_MASK);
-            SetBit(true, ConvertFromConsistency(eConsistency));
+            SetField(ConvertFromConsistency(eConsistency), CONSISTENCY_MASK, 0);
         }
-        NiGeometryData::Consistency GetConsistency() const { return ConvertToConsistency(m_uFlags.QFlags() & CONSISTENCY_MASK); }
+        NiGeometryData::Consistency GetConsistency() const { return ConvertToConsistency(GetField(CONSISTENCY_MASK, 0)); }
         void SetKeep(bool bKeep) { SetBit(bKeep, KEEP_MASK); }
         bool GetKeep() const { return GetBit(KEEP_MASK); }
         void LoadBinary(NiStream &kStream);
@@ -41,15 +44,23 @@ public:
             switch (ucFlags) {
             case CONSISTENCY_MUTABLE:
                 return NiGeometryData::MUTABLE;
+            case CONSISTENCY_STATIC:
+                return NiGeometryData::STATIC;
             default:
+                BSASSERT(70, false, "Invalid consistency found!");
                 return NiGeometryData::STATIC;
             }
         }
         unsigned char ConvertFromConsistency(NiGeometryData::Consistency eConsistency) const {
-            unsigned char ucFlags = CONSISTENCY_STATIC;
-            if (eConsistency == NiGeometryData::MUTABLE)
-                ucFlags = CONSISTENCY_MUTABLE;
-            return ucFlags;
+            switch (eConsistency) {
+            case NiGeometryData::MUTABLE:
+                return CONSISTENCY_MUTABLE;
+            case NiGeometryData::STATIC:
+                return CONSISTENCY_STATIC;
+            default:
+                BSASSERT(86, false, "Invalid consistency found!");
+                return CONSISTENCY_STATIC;
+            }
         }
         NiTFlags<unsigned char, NiAGDDataStream> m_uFlags;
     public:

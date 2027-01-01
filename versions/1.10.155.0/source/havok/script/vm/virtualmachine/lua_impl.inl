@@ -544,10 +544,10 @@ inline int lua_getmetatable(lua_State * state, int index) { return hksi_lua_getm
 inline int hksi_lua_setmetatable(lua_State * state, int index) {
     int none;
     HksObject * object = hks::indexToHksObjectSafe(state, index, none);
-    if (none)
-        return 1;
-    hks_obj_setmetatable(state, object, state->m_apistack.top - 1);
-    --state->m_apistack.top;
+    if (!none) {
+        hks_obj_setmetatable(state, object, state->m_apistack.top - 1);
+        --state->m_apistack.top;
+    }
     return 1;
 }
 

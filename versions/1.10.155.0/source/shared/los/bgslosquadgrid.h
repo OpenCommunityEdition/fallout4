@@ -11,7 +11,7 @@ public:
     virtual unsigned int GetQuadOffset(unsigned short) const = 0;
     virtual void CreateDebugGeometry(BSGeometryConstructor &, unsigned char *, unsigned short) const = 0;
     BGSLOSQuadGrid();
-    virtual ~BGSLOSQuadGrid();
+    virtual ~BGSLOSQuadGrid() {}
     const BSTPoint3<int, BSTPointDefaultOps<int> > & QMinCorner() const;
     const BSTPoint3<int, BSTPointDefaultOps<int> > & QMaxCorner() const;
     bool ContainsPoint(const BSTPoint3<int, BSTPointDefaultOps<int> > & arPoint) const;

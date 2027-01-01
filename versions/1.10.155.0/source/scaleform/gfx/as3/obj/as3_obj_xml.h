@@ -2,6 +2,7 @@
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/as3_value.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/kernel/sf_array.h"
@@ -24,13 +25,13 @@ namespace AS3 {
 
 class NamespaceArray {
 public:
-    NamespaceArray(Scaleform::MemoryHeap *);
+    NamespaceArray(Scaleform::MemoryHeap * pheap) : Namespaces(pheap) { }
     ~NamespaceArray();
     void Add(Scaleform::GFx::AS3::Instances::fl::Namespace &, bool);
     void AddUnique(const Scaleform::GFx::AS3::NamespaceArray &);
-    Scaleform::GFx::AS3::Instances::fl::Namespace & operator[](unsigned __int64) const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & Get(unsigned __int64) const;
-    unsigned __int64 GetSize() const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace & operator[](unsigned __int64 i) const { return *Namespaces[i]; }
+    Scaleform::GFx::AS3::Instances::fl::Namespace & Get(unsigned __int64 i) const { return *Namespaces[i]; }
+    unsigned __int64 GetSize() const { return Namespaces.GetSize(); }
     void Clear();
     bool Find(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
     bool FindByPrefix(const Scaleform::GFx::ASString &) const;
@@ -359,7 +360,7 @@ public:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     bool NameMatches(const Scaleform::GFx::AS3::Instances::fl::XMLAttr &) const;
     const Scaleform::GFx::ASString & GetData() const { return Data; }
-    void SetData(const Scaleform::GFx::ASString &);
+    void SetData(const Scaleform::GFx::ASString &data) { Data = data; }
     virtual Scaleform::GFx::AS3::Instances::fl::XML::Kind GetKind() const;
     virtual Scaleform::GFx::AS3::Instances::fl::Namespace & GetCurrNamespace() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::QName> GetQName();
@@ -381,9 +382,9 @@ class XMLElement : public Scaleform::GFx::AS3::Instances::fl::XML {
 public:
     class CallBack {
     public:
-        virtual ~CallBack();
+        virtual ~CallBack() { }
         virtual bool Call(unsigned __int64) = 0;
-        CallBack(Scaleform::GFx::AS3::Instances::fl::XMLElement &);
+        CallBack(Scaleform::GFx::AS3::Instances::fl::XMLElement &element) : Element(element) { }
     private:
         Scaleform::GFx::AS3::Instances::fl::XMLElement::CallBack & operator=(const Scaleform::GFx::AS3::Instances::fl::XMLElement::CallBack &);
     protected:
@@ -521,8 +522,8 @@ private:
     static void ProcessingInstructionExpatCallback(void *, const char *, const char *);
     static void DefaultExpatCallback(void *, const char *, int);
     void SetNodeKind(Scaleform::GFx::AS3::XMLParser::Kind);
-    void PushNodeKind(Scaleform::GFx::AS3::XMLParser::Kind);
-    void PopNodeKind();
+    void PushNodeKind(Scaleform::GFx::AS3::XMLParser::Kind kind) { KindStack.PushBack(kind); }
+    void PopNodeKind() { KindStack.PopBack(); }
     const char NsSep;  // 0x0
     Scaleform::GFx::AS3::XMLParser::Kind NodeKind;  // 0x4
     Scaleform::GFx::AS3::InstanceTraits::fl::XML & ITr;  // 0x8

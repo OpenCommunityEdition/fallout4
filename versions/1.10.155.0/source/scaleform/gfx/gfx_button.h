@@ -41,8 +41,8 @@ public:
         OUT_DOWN,
     };
     struct CharToRec {
-        CharToRec(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::ButtonRecord *);
-        CharToRec();
+        CharToRec(Scaleform::GFx::DisplayObjectBase * pch, const Scaleform::GFx::ButtonRecord * prec) : Char(pch), Record(prec) { }
+        CharToRec() { }
         Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase> Char;  // 0x0
         const Scaleform::GFx::ButtonRecord * Record;  // 0x8
     };
@@ -57,7 +57,7 @@ public:
     virtual void OnEventLoad();
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Button; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return pDef; }
     Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::DisplayObjectBase *) const;
     virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
@@ -78,15 +78,32 @@ public:
     virtual void PropagateNoAdvanceLocalFlag();
     virtual void SetVisible(bool);
     void CreateCharacters();
-    const Scaleform::GFx::AvmButtonBase * GetAvmButton() const;
-    Scaleform::GFx::AvmButtonBase * GetAvmButton();
+    const Scaleform::GFx::AvmButtonBase * GetAvmButton() const { return GetAvmObjImpl()->ToAvmButttonBase(); }
+    Scaleform::GFx::AvmButtonBase * GetAvmButton() { return GetAvmObjImpl()->ToAvmButttonBase(); }
     Scaleform::GFx::ButtonDef * GetButtonDef() const { return pDef; }
     Scaleform::Render::Rect<float> GetBoundsOfRecord(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::DisplayObjectBase *) const;
     Scaleform::Render::Rect<float> GetBoundsOfState(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::Button::ButtonState) const;
-    Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::Button::ButtonState);
-    const Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::Button::ButtonState) const;
-    const Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::ButtonRecord::MouseState) const;
-    Scaleform::Render::TreeContainer * GetStateRenderContainer(Scaleform::GFx::Button::ButtonState) const;
+    Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::Button::ButtonState state) { return States[state]; }
+    const Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::Button::ButtonState state) const { return States[state]; }
+    const Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::ButtonRecord::MouseState ms) const {
+        ButtonState state = Up;
+        switch (ms) {
+        case ButtonRecord::MouseUp:
+            break;
+        case ButtonRecord::MouseDown:
+            state = Down;
+            break;
+        case ButtonRecord::MouseOver:
+            state = Over;
+            break;
+        }
+        return GetCharacters(state);
+    }
+
+    Scaleform::Render::TreeContainer * GetStateRenderContainer(Scaleform::GFx::Button::ButtonState state) const {
+        return States[state].pRenNode;
+    }
+
     Scaleform::Ptr<Scaleform::Render::TreeContainer> CreateStateRenderContainer(Scaleform::GFx::Button::ButtonState);
     virtual void RemoveDisplayObject(Scaleform::GFx::DisplayObjectBase *);
     void SetDirtyFlag();

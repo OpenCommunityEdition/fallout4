@@ -36,11 +36,11 @@ public:
     bool QNewGameData() const;
     void CheckSpace(int aiRequestSize);
     void DataInit(int aiRequestSize);
-    unsigned int QTotalModSpaceKB() const;
+    unsigned int QTotalModSpaceKB() const { return _TotalModSpaceKB; }
     unsigned int QErrorNeededSpaceKB() const;
     GAMEDATA_STATUS QStatus() const;
     const char * QGameDataDir() const;
-    const char * QModsStagingDir() const;
+    const char * QModsStagingDir() const { return cModsStagingDirectory; }
     const char * QTempDownloadDir() const;
     const char * QCacheDrivePartitionPrefix(unsigned int auiPartitionIndex) const;
     unsigned int QNumCacheDrivePartitions() const;
@@ -48,10 +48,10 @@ public:
     const unsigned int QAttributes() const;
     bool QPatchBoot() const;
     const BSTArray<BSFixedString, BSTArrayHeapAllocator> & QPatchFiles() const;
-    bool QDLCNewlyInstalled() const;
-    void SetDLCNewlyInstalled(bool aIsNewlyInstalled);
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> & QDLCArchives() const;
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> & QDLCMasterFilesAndPlugins() const;
+    bool QDLCNewlyInstalled() const { return DLCNewlyInstalled; }
+    void SetDLCNewlyInstalled(bool aIsNewlyInstalled) { DLCNewlyInstalled = aIsNewlyInstalled; }
+    const BSTArray<BSFixedString, BSTArrayHeapAllocator> & QDLCArchives() const { return DLCArchives; }
+    const BSTArray<BSFixedString, BSTArrayHeapAllocator> & QDLCMasterFilesAndPlugins() const { return DLCMasterFilesAndPlugins; }
     void RemoveFromDLCArchiveList(const char *);
     void RemoveFromDLCMasterFilePluginList(const char *);
     static unsigned int GetCCFileCount();

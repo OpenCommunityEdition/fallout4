@@ -24,9 +24,15 @@ struct IObjectHandlePolicy;
 }
 
 namespace BSScript {
+namespace Internal {
+class CodeTasklet;
+}}
+
+namespace BSScript {
 
 class Object {
     template <class T> friend struct TypeTraits;
+    friend class Internal::CodeTasklet;
 
 public:
     typedef unsigned __int64 HandleType;

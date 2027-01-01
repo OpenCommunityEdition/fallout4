@@ -45,8 +45,11 @@ public:
     bool IsComputeShader() { return bIsComputeShader; }
     bool UseDynamicResolution() { return bUseDynamicResolution; }
     void SetDynamicResolution(bool abUseDynamicResolution) { bUseDynamicResolution = abUseDynamicResolution; }
-    void SetDynamicResolutionWholeEffect(bool abUseDynamicResolution);
-    ImageSpaceTexture * GetTexture(int aiIndex) const;
+    void SetDynamicResolutionWholeEffect(bool abUseDynamicResolution) {
+        for (unsigned int i = 0; i < pEffectList.GetSize(); ++i)
+            pEffectList.GetAt(i)->bUseDynamicResolution = abUseDynamicResolution;
+    }
+    ImageSpaceTexture * GetTexture(int aiIndex) const { return pTextures.GetAt(aiIndex); }
     void ApplyEffectTextures(int aiEffectIndex);
     void SetEffectCount(int aiCount);
     void SetEffect(int aiEffectIndex, ImageSpaceEffect * apEffect, ImageSpaceEffectParam * apParam, int aiOutput1, int aiOutput2, int aiOutput3, int aiOutput4);

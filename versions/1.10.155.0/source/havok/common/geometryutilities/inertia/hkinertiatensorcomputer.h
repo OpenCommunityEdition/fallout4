@@ -23,8 +23,12 @@ template <class T, class Allocator> class hkArray;
 struct hkMassProperties {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMassProperties);
     static const hkClass &staticClass();
-    hkMassProperties(hkFinishLoadedObjectFlag);
-    hkMassProperties();
+    hkMassProperties(hkFinishLoadedObjectFlag f) {}
+    hkMassProperties() : m_volume(0.0f), m_mass(0.0f) {
+        m_centerOfMass.setZero();
+        m_inertiaTensor.setZero();
+    }
+
     void scaleToDensity(const hkSimdFloat32 &);
     void scaleToMass(const hkSimdFloat32 &);
     static const hkInternalClassMember Members[];
@@ -37,7 +41,7 @@ struct hkMassProperties {
 struct hkMassElement {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMassElement);
     hkMassElement(const hkMassProperties &, const hkTransformf &);
-    hkMassElement();
+    hkMassElement() { m_transform.setIdentity(); }
     hkMassProperties m_properties;
     hkTransformf m_transform;
 };

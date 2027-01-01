@@ -56,7 +56,7 @@ private:
 
 struct ConstStringKey {
     ConstStringKey(const char *apString) : pChar(apString) {}
-    bool operator==(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &) const;
+    bool operator==(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &other) const { return strcmp(pChar, other.pChar) == 0; }
     bool operator!=(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &) const;
     const char * pChar;  // 0x0
 };
@@ -81,8 +81,8 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP Self;
     GlobalObjectCPP(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~GlobalObjectCPP();
-    const Scaleform::GFx::AS3::Value & GetValueArray(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    void SetValueArray(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::AS3::Value &);
+    const Scaleform::GFx::AS3::Value &GetValueArray(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return Values[ind.Get()]; }
+    void SetValueArray(Scaleform::GFx::AS3::AbsoluteIndex ind, const Scaleform::GFx::AS3::Value &v) { Values[ind.Get()].Assign(v); }
     const Scaleform::GFx::AS3::SlotInfo & AddFixedSlotValuePair(const Scaleform::GFx::ASString &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, const Scaleform::GFx::AS3::ClassTraits::Traits *, const Scaleform::GFx::AS3::Value &, unsigned __int64 &);
     void AddFixedSlot(Scaleform::GFx::AS3::Class &);
     const Scaleform::GFx::AS3::SlotInfo & AddFixedSlot(Scaleform::GFx::AS3::Class &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, unsigned __int64 &);
@@ -196,7 +196,7 @@ public:
     virtual Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const;
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> MakeInstance();
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
+    Scaleform::GFx::AS3::VMAbcFile &GetFile() const { return *File; }
     const Scaleform::GFx::AS3::Abc::ScriptInfo & GetScript() const { return Script; }
 private:
     Scaleform::GFx::AS3::InstanceTraits::fl::GlobalObjectScript & operator=(const Scaleform::GFx::AS3::InstanceTraits::fl::GlobalObjectScript &);
@@ -207,6 +207,14 @@ private:
 }  // namespace fl
 
 }  // namespace InstanceTraits
+
+inline VMAbcFile &Instances::fl::GlobalObjectScript::GetFile() const {
+    return static_cast<const InstanceTraits::fl::GlobalObjectScript &>(GetTraits()).GetFile();
+}
+
+inline const Abc::ScriptInfo &Instances::fl::GlobalObjectScript::GetScript() const {
+    return static_cast<const InstanceTraits::fl::GlobalObjectScript &>(GetTraits()).GetScript();
+}
 
 }  // namespace AS3
 

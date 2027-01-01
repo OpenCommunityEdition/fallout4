@@ -40,6 +40,7 @@ public:
     void initialize(hknpMotion *, int, hknpBodyManager *, hknpSpaceSplitter &);
     unsigned int getCapacity() const;
     const hknpMotion *getMotionBuffer() const;
+    const hknpMotion &getMotion(hknpMotionId id) const { return m_motions[id.value()]; }
     hknpMotion *accessMotionBuffer();
     bool isFull() const;
     hkBool relocateMotionBuffer(hknpMotion *, unsigned int);

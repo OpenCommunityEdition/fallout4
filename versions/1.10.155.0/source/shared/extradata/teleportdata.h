@@ -34,8 +34,13 @@ public:
     void GetTeleportWorldLocation(BGSWorldLocation &arOutTeleportWorld);
     TESForm *GetTeleportSpace();
     TESObjectCELL *QTransitionCell() const { return pTransitionCell; }
-    bool GetNoAlarm();
-    void SetNoAlarm(bool abVal);
+    bool GetNoAlarm() { return (cFlags &0x1) ? true : false; }
+    void SetNoAlarm(bool abVal) {
+        if (abVal)
+            cFlags |= 1;
+        else
+            cFlags &= ~1;
+    }
     bool GetInstant() { return (cFlags & 0x2) ? true : false; }
     void SetInstant(bool);
     bool GetRelativePosition() { return (cFlags & 0x4) ? true : false; }

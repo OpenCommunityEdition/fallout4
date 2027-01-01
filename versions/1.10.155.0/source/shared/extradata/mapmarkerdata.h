@@ -117,7 +117,12 @@ public:
     bool GetHidden() const;
     void SetHidden(bool abVal);
     bool GetUseLocName() const { return (cFlags >> 3) & 1; }
-    void SetUseLocName(bool abVal);
+    void SetUseLocName(bool abVal) {
+        if (abVal)
+            cFlags |= 8;
+        else
+            cFlags &= ~8;
+    }
     MARKER_TYPE GetMarkerType() const;
     void SetMarkerType(MARKER_TYPE aVal);
     unsigned char GetFlags() const { return cFlags; }

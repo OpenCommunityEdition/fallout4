@@ -43,10 +43,8 @@ public:
     virtual Scaleform::GFx::ResourceId GetBaseImageId() { return ResourceId(0); }
     virtual Scaleform::GFx::Resource::ResourceUse GetImageUse() { return UseType; }
     ImageResource(Scaleform::Render::Image * pimage, const Scaleform::GFx::ResourceKey & key, Scaleform::GFx::Resource::ResourceUse use) : pImage(NULL), UseType(use) {
-        
-            SetImage(pimage);
-            Key = key;
-        
+        SetImage(pimage);
+        Key = key;
     }
 
     ImageResource(Scaleform::Render::Image * pimage, Scaleform::GFx::Resource::ResourceUse use) : pImage(NULL), UseType(use) {
@@ -58,14 +56,12 @@ public:
     }
 
     ImageResource(Scaleform::Render::ImageBase * pimage, Scaleform::GFx::Resource::ResourceUse use) : pImage(NULL), UseType(use) {
-        
-            if (pimage) {
-                if (pimage->GetImageType() != Render::ImageBase::Type_ImageBase)
-                    SetImageSource(static_cast<Render::ImageSource *>(pimage));
-                else
-                    SetImage(static_cast<Render::Image *>(pimage));
-            }
-        
+        if (pimage) {
+            if (pimage->GetImageType() != Render::ImageBase::Type_ImageBase)
+                SetImageSource(static_cast<Render::ImageSource *>(pimage));
+            else
+                SetImage(static_cast<Render::Image *>(pimage));
+        }
     }
 
     virtual ~ImageResource() {

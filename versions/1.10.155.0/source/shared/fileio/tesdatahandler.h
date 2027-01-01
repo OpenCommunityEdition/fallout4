@@ -204,7 +204,7 @@ public:
     bool GetHasDesiredFiles();
     void SetHasDesiredFiles(bool);
     bool IsSavingLoading();
-    void SetCheckingModels(bool abNewbool);
+    void SetCheckingModels(bool abNewbool) { bCheckingModels = abNewbool; }
     bool GetCheckingModels();
     void SetLoadingFiles(bool abNewbool) { bLoadingFiles = abNewbool; }
     bool GetLoadingFiles() { return bLoadingFiles; }

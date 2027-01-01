@@ -178,7 +178,7 @@ public:
         void Init(TESObjectWEAP *apOwner);
     };
     static bool QAutomaticWeaponCombinationS() { return AutomaticWeaponCombinationS; }
-    static void SetAutomaticWeaponCombinationS(bool val);
+    static void SetAutomaticWeaponCombinationS(bool val) { AutomaticWeaponCombinationS = val; }
     static void RegisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> *apSink);
     static void UnregisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> *apSink);
     static void SendWeaponFiredEvent(WeaponFiredEvent &arEvt);
@@ -199,41 +199,63 @@ public:
     virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const {
         return apData ? static_cast<const TESObjectWEAP::InstanceData *>(apData)->pEquipSlot : BGSEquipType::pEquipSlot;
     }
-    unsigned short QAttackDamage(const TESObjectWEAP::InstanceData *apData) const;
-    void SetAttackDamage(unsigned short ausDamage);
+    unsigned short QAttackDamage(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? apData->usAttackDamage : WeaponData.usAttackDamage;
+    }
+    void SetAttackDamage(unsigned short ausDamage) { WeaponData.usAttackDamage = ausDamage; }
     unsigned int GetFormValue() const { return WeaponData.uiValue; }
-    void SetFormValue(unsigned int auiValue);
+    void SetFormValue(unsigned int auiValue) { WeaponData.uiValue = auiValue; }
     float GetFormWeight() const { return WeaponData.fWeight; }
-    void SetFormWeight(float afWeight);
+    void SetFormWeight(float afWeight) { WeaponData.fWeight = afWeight; }
     float GetReloadSpeed(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fReloadSpeed : WeaponData.fReloadSpeed;
     }
     void SetReloadSpeed(float);
     float GetSpeed(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->fSpeed : WeaponData.fSpeed; }
-    void SetSpeed(float afVal);
+    void SetSpeed(float afVal) { WeaponData.fSpeed = afVal; }
     float GetAttackDelay(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fAttackDelaySec : WeaponData.fAttackDelaySec;
     }
-    void SetAttackDelay(float afVal);
+    void SetAttackDelay(float afVal) { WeaponData.fAttackDelaySec = afVal; }
     float GetAttackDelayTime(const TESObjectWEAP::InstanceData *apData) const {
         return (apData ? apData->fAttackDelaySec : WeaponData.fAttackDelaySec) / (apData ? apData->fSpeed : WeaponData.fSpeed);
     }
     float GetReach(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->fReach : WeaponData.fReach; }
-    void SetReach(float afVal);
+    void SetReach(float afVal) { WeaponData.fReach = afVal; }
     bool IsAutomaticWeapon(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x8000) ? true : false) : ((WeaponData.uiFlags & 0x8000) ? true : false);
     }
-    void SetAutomaticWeapon(bool abVal);
+    void SetAutomaticWeapon(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x8000;
+        else
+            WeaponData.uiFlags &= ~0x8000;
+    }
     bool HasScope(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x200000) ? true : false) : ((WeaponData.uiFlags & 0x200000) ? true : false);
     }
-    void SetHasScope(bool abVal);
+    void SetHasScope(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x200000;
+        else
+            WeaponData.uiFlags &= ~0x200000;
+    }
     bool GetCantDrop(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x20000) ? true : false) : ((WeaponData.uiFlags & 0x20000) ? true : false);
     }
-    void SetCantDrop(bool abVal);
-    bool GetHideBackpack() const;
-    void SetHideBackpack(bool abVal);
+    void SetCantDrop(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x20000;
+        else
+            WeaponData.uiFlags &= ~0x20000;
+    }
+    bool GetHideBackpack() const { return (WeaponData.uiFlags &0x40000) != 0; }
+    void SetHideBackpack(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x40000;
+        else
+            WeaponData.uiFlags &= ~0x40000;
+    }
     bool IsEmbeddedWeapon() const { return (WeaponData.uiFlags >> 19) & 1; }
     void SetEmbeddedWeapon(bool);
     BGSMod::Attachment::Mod *QEmbeddedWeaponMod() const { return pEmbeddedWeaponMod; }
@@ -241,11 +263,11 @@ public:
     unsigned int GetAccuracyBonus(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->cAccuracyBonus : WeaponData.cAccuracyBonus;
     }
-    void SetAccuracyBonus(unsigned int auiVal);
+    void SetAccuracyBonus(unsigned int auiVal) { WeaponData.cAccuracyBonus = auiVal; }
     float GetAttackActionPointCost(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fAttackActionPointCost : WeaponData.fAttackActionPointCost;
     }
-    void SetAttackActionPointCost(float afVal);
+    void SetAttackActionPointCost(float afVal) { WeaponData.fAttackActionPointCost = afVal; }
     float GetFullPowerSeconds(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fFullPowerSeconds : WeaponData.fFullPowerSeconds;
     }
@@ -324,19 +346,24 @@ public:
     float GetCriticalDamageMult(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fCriticalDamageMult : WeaponData.fCriticalDamageMult;
     }
-    void SetCriticalDamageMult(float afVal);
+    void SetCriticalDamageMult(float afVal) { WeaponData.fCriticalDamageMult = afVal; }
     float GetCriticalChargeBonus(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fCriticalChargeBonus : WeaponData.fCriticalChargeBonus;
     }
-    void SetCriticalChargeBonus(float afVal);
+    void SetCriticalChargeBonus(float afVal) { WeaponData.fCriticalChargeBonus = afVal; }
     SpellItem *GetCriticalEffect(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pEffect : WeaponData.pEffect;
     }
-    void SetCriticalEffect(SpellItem *apVal);
+    void SetCriticalEffect(SpellItem *apVal) { WeaponData.pEffect = apVal; }
     bool GetCriticalEffectOnDeath(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x100) ? true : false) : ((WeaponData.uiFlags & 0x100) ? true : false);
     }
-    void SetCriticalEffectOnDeath(bool abVal);
+    void SetCriticalEffectOnDeath(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x100;
+        else
+            WeaponData.uiFlags &= ~0x100;
+    }
     void CollectSoundKeywords(BSScrapArray<const BGSKeyword *> &arOutArray, const TESObjectWEAP::InstanceData *apData) const;
     BGSSoundDescriptorForm *GetAttackSound(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pAttackSound : WeaponData.pAttackSound;
@@ -346,7 +373,9 @@ public:
         return apData ? apData->pAttackSound2D : WeaponData.pAttackSound2D;
     }
     void SetAttackSound2D(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackSound2D = apSnd; }
-    BGSSoundDescriptorForm *GetAttackLoop(const TESObjectWEAP::InstanceData *apData) const;
+    BGSSoundDescriptorForm *GetAttackLoop(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? apData->pAttackLoop : WeaponData.pAttackLoop;
+    }
     void SetAttackLoop(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackLoop = apSnd; }
     BGSSoundDescriptorForm *GetAttackFailSound(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pAttackFailSound : WeaponData.pAttackFailSound;
@@ -367,15 +396,15 @@ public:
     BGSSoundDescriptorForm *GetFastEquipSound(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pFastEquipSound : WeaponData.pFastEquipSound;
     }
-    void SetFastEquipSound(BGSSoundDescriptorForm *apSnd);
+    void SetFastEquipSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pFastEquipSound = apSnd; }
     float GetMinRange(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->fMinRange : WeaponData.fMinRange; }
-    void SetMinRange(float afRange);
+    void SetMinRange(float afRange) { WeaponData.fMinRange = afRange; }
     float GetMaxRange(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->fMaxRange : WeaponData.fMaxRange; }
-    void SetMaxRange(float afRange);
+    void SetMaxRange(float afRange) { WeaponData.fMaxRange = afRange; }
     float QOutOfRangeDamageMult(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->fOutOfRangeDamageMult : WeaponData.fOutOfRangeDamageMult;
     }
-    void SetOutOfRangeDamageMult(float afMult);
+    void SetOutOfRangeDamageMult(float afMult) { WeaponData.fOutOfRangeDamageMult = afMult; }
     float GetFiringRumbleLeftMotorStrength() const {
         return WeaponData.pRangedData ? WeaponData.pRangedData->fFiringRumbleLeftMotorStrength : 0.5f;
     }
@@ -399,7 +428,7 @@ public:
     WEAPONHITBEHAVIOR GetHitBehavior(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->eHitBehavior : WeaponData.eHitBehavior;
     }
-    void SetHitBehavior(WEAPONHITBEHAVIOR aeHB);
+    void SetHitBehavior(WEAPONHITBEHAVIOR aeHB) { WeaponData.eHitBehavior = aeHB; }
     BGSModelMaterialSwap *Get1stPersonModel() const { return p1stPersonModel; }
     void Set1stPersonModel(BGSModelMaterialSwap *apModel);
     float QColorRemappingIndex() const;
@@ -471,8 +500,15 @@ public:
         return WeaponData.eType == 7 || (apData != 0 ? apData->fFullPowerSeconds : WeaponData.fFullPowerSeconds) > 0.0f;
     }
     bool IsThrownWeapon() const { return WeaponData.eType == WEAPON_GRENADE || WeaponData.eType == WEAPON_MINE; }
-    bool GetIgnoreResist(const TESObjectWEAP::InstanceData *apData) const;
-    void SetIgnoreResist(bool abVal);
+    bool GetIgnoreResist(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? (apData->uiFlags &0x4000) ? true : false : (WeaponData.uiFlags &0x4000) ? true : false;
+    }
+    void SetIgnoreResist(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x4000;
+        else
+            WeaponData.uiFlags &= ~0x4000;
+    }
     virtual bool GetPlayable(const TBO_InstanceData *apData) const {
         return GetIsPlayable(static_cast<const TESObjectWEAP::InstanceData *>(apData));
     }
@@ -483,15 +519,37 @@ public:
     bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x1) ? true : false) : ((WeaponData.uiFlags & 0x1) ? true : false);
     }
-    void SetIsPlayerOnly(bool abVal);
+    void SetIsPlayerOnly(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 1;
+        else
+            WeaponData.uiFlags &= ~1;
+    }
     bool GetIsMinorCrime(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x10) ? true : false) : ((WeaponData.uiFlags & 0x10) ? true : false);
     }
-    void SetIsMinorCrime(bool abVal);
-    bool GetIsRangeFixed(const TESObjectWEAP::InstanceData *apData) const;
-    void SetIsRangeFixed(bool abVal);
+    void SetIsMinorCrime(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x10;
+        else
+            WeaponData.uiFlags &= ~0x10;
+    }
+    bool GetIsRangeFixed(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? (apData->uiFlags &0x20) ? true : false : (WeaponData.uiFlags &0x20) ? true : false;
+    }
+    void SetIsRangeFixed(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x20;
+        else
+            WeaponData.uiFlags &= ~0x20;
+    }
     bool GetPreventUseInNormalCombat() const { return (WeaponData.uiFlags >> 6) & 1; }
-    void SetPreventUseInNormalCombat(bool abVal);
+    void SetPreventUseInNormalCombat(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x40;
+        else
+            WeaponData.uiFlags &= ~0x40;
+    }
     bool GetNPCsUseAmmo(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x2) ? true : false) : ((WeaponData.uiFlags & 0x2) ? true : false);
     }
@@ -501,31 +559,60 @@ public:
         else
             WeaponData.uiFlags &= ~0x2;
     }
-    bool GetNoJamAfterReload() const;
-    void SetNoJamAfterReload(bool abVal);
-    bool GetOverrideDamageToWeaponMult() const;
-    void SetOverrideDamageToWeaponMult(bool abVal);
-    bool GetAlternateRumble(const TESObjectWEAP::InstanceData *apData) const;
-    void SetAlternateRumble(bool abVal);
+    bool GetNoJamAfterReload() const { return (WeaponData.uiFlags &0x4) != 0; }
+    void SetNoJamAfterReload(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 4;
+        else
+            WeaponData.uiFlags &= ~4;
+    }
+    bool GetOverrideDamageToWeaponMult() const { return (WeaponData.uiFlags &0x80) != 0; }
+    void SetOverrideDamageToWeaponMult(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x80;
+        else
+            WeaponData.uiFlags &= ~0x80;
+    }
+    bool GetAlternateRumble(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? (apData->uiFlags &0x400) ? true : false : (WeaponData.uiFlags &0x400) ? true : false;
+    }
+    void SetAlternateRumble(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x400;
+        else
+            WeaponData.uiFlags &= ~0x400;
+    }
     bool GetNonHostile(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x1000) ? true : false) : ((WeaponData.uiFlags & 0x1000) ? true : false);
     }
-    void SetNonHostile(bool abVal);
+    void SetNonHostile(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x1000;
+        else
+            WeaponData.uiFlags &= ~0x1000;
+    }
     bool GetBoundWeapon() const { return (WeaponData.uiFlags >> 13) & 1; }
-    void SetBoundWeapon(bool abVal);
-    float GetDamageToWeaponMult() const;
-    void SetDamageToWeaponMult(float afNewMult);
+    void SetBoundWeapon(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x2000;
+        else
+            WeaponData.uiFlags &= ~0x2000;
+    }
+    float GetDamageToWeaponMult() const { return WeaponData.fDamageToWeaponMult; }
+    void SetDamageToWeaponMult(float afNewMult) { WeaponData.fDamageToWeaponMult = afNewMult; }
     STAGGER_MAGNITUDE QStaggerValue(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->eStaggerValue : WeaponData.eStaggerValue;
     }
-    void SetStaggerValue(STAGGER_MAGNITUDE aeStagger);
+    void SetStaggerValue(STAGGER_MAGNITUDE aeStagger) { WeaponData.eStaggerValue = aeStagger; }
     SOUND_LEVEL GetSoundLevel(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->eSoundLevel : WeaponData.eSoundLevel;
     }
     int GetSoundLevelValue(const TESObjectWEAP::InstanceData *apData) const;
-    float QSoundLevelMult(const TESObjectWEAP::InstanceData *apData) const;
-    void SetSoundLevel(SOUND_LEVEL aeValue);
-    void SetSoundLevelMult(float afMult);
+    float QSoundLevelMult(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? apData->fSoundLevelMult : WeaponData.fSoundLevelMult;
+    }
+    void SetSoundLevel(SOUND_LEVEL aeValue) { WeaponData.eSoundLevel = aeValue; }
+    void SetSoundLevelMult(float afMult) { WeaponData.fSoundLevelMult = afMult; }
     COMBAT_WEAPON_TYPE GetCombatWeaponType(const TESObjectWEAP::InstanceData *apData) const;
     WEAPON_ATTACK_TYPE GetWeaponAttackType(const TESObjectWEAP::InstanceData *apData) const;
     const BSFixedString &GetFireNodeName() const;
@@ -537,7 +624,7 @@ public:
     unsigned short QAmmoCapacity(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->usAmmoCapacity : WeaponData.usAmmoCapacity;
     }
-    void SetAmmoCapacity(unsigned short ausCapacity);
+    void SetAmmoCapacity(unsigned short ausCapacity) { WeaponData.usAmmoCapacity = ausCapacity; }
     BGSAimModel *QAimModel(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pAimModel : WeaponData.pAimModel;
     }
@@ -547,7 +634,7 @@ public:
     }
     void SetZoomData(BGSZoomData *apZoomData) { WeaponData.pZoomData = apZoomData; }
     TESAmmo *QAmmo(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->pAmmo : WeaponData.pAmmo; }
-    void SetAmmo(TESAmmo *apAmmo);
+    void SetAmmo(TESAmmo *apAmmo) { WeaponData.pAmmo = apAmmo; }
     TESLevItem *QAddAmmoList(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->pNPCAddAmmoList : WeaponData.pNPCAddAmmoList;
     }
@@ -559,11 +646,21 @@ public:
     bool QChargingReload(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x8) ? true : false) : ((WeaponData.uiFlags & 0x8) ? true : false);
     }
-    void SetChargingReload(bool abVal);
+    void SetChargingReload(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 8;
+        else
+            WeaponData.uiFlags &= ~8;
+    }
     bool QBoltAction(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x400000) ? true : false) : ((WeaponData.uiFlags & 0x400000) ? true : false);
     }
-    void SetBoltAction(bool abVal);
+    void SetBoltAction(bool abVal) {
+        if (abVal)
+            WeaponData.uiFlags |= 0x400000;
+        else
+            WeaponData.uiFlags &= ~0x400000;
+    }
     bool QDisableShells(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x1000000) ? true : false) : ((WeaponData.uiFlags & 0x1000000) ? true : false);
     }
@@ -580,8 +677,10 @@ public:
         return apData ? ((apData->uiFlags & 0x800000) ? true : false) : ((WeaponData.uiFlags & 0x800000) ? true : false);
     }
     void SetSecondaryWeapon(bool);
-    float QSecondaryDamage(const TESObjectWEAP::InstanceData *apData) const;
-    void SetSecondaryDamage(float afDamage);
+    float QSecondaryDamage(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? apData->fSecondaryDamage : WeaponData.fSecondaryDamage;
+    }
+    void SetSecondaryDamage(float afDamage) { WeaponData.fSecondaryDamage = afDamage; }
     static float CalculateAttackDamage(const TESObjectWEAP::InstanceData &arData, const TESAmmo *apAmmo);
     float CalculateAttackDamage(const TESAmmo *apAmmo) const { return CalculateAttackDamage(WeaponData, apAmmo); }
     float GetShotsPerSecond(const TESObjectWEAP::InstanceData *apInstanceData) const;

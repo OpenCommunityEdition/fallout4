@@ -228,7 +228,7 @@ public:
     static bool CheckCompatibleWithArray(const BSGraphics::Texture * arLhs, const BSGraphics::Texture * apArray);
     bool CanTextureDegrade(BSGraphics::Texture * apTexture) const;
     void SetDegradesEnabled(bool abEnable);
-    unsigned int GetTextureDegradeLevel(const BSGraphics::Texture * apTexture) const;
+    unsigned int GetTextureDegradeLevel(const BSGraphics::Texture *apTexture) const { return apTexture->uiDegradeLevel; }
     unsigned int GetTextureMaxDegradeLevel(const BSGraphics::Texture * apTexture) const;
     bool TextureUpgrade(BSGraphics::Texture * apTexture, unsigned int auiDegradeLevel, bool abForce, BSGraphics::Texture *& apNewTexture);
     bool StreamingTextureUpgrade(BSGraphics::Texture * apTexture, unsigned int auiDegradeLevel, bool abForce, BSGraphics::Texture *& apNewTexture, BSTextureStreamer::ChunkDesc * apChunkOutA, BSTextureStreamer::ChunkReadDesc & arOutDesc);

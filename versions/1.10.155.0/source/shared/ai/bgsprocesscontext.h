@@ -169,12 +169,12 @@ class BGSProcedureTreeDebugInfoContext {
 public:
     BGSProcedureTreeDebugInfoContext(BGSProcedureTreeDebugInfoContext & arParentContext, IProcedureTreeExecState * apChildExecState);
     BGSProcedureTreeDebugInfoContext(Actor & arActor, const BGSPackageDataList & arPackageData, IDebugText & arDebugText, IProcedureTreeExecState * apExecState);
-    ~BGSProcedureTreeDebugInfoContext();
-    Actor & QActor() const;
-    const BGSPackageDataList & QPackageData() const;
-    IDebugText & QDebugText() const;
-    int QIndent() const;
-    IProcedureTreeExecState * QExecState() const;
+    ~BGSProcedureTreeDebugInfoContext() {}
+    Actor &QActor() const { return rDebugActor; }
+    const BGSPackageDataList &QPackageData() const { return rPackageData; }
+    IDebugText &QDebugText() const { return rDebugText; }
+    int QIndent() const { return iIndent; }
+    IProcedureTreeExecState *QExecState() const { return pExecState; }
 private:
     BGSProcedureTreeDebugInfoContext & operator=(const BGSProcedureTreeDebugInfoContext &);
     Actor & rDebugActor;  // 0x0
@@ -201,9 +201,9 @@ private:
 
 class BGSVisitProceduresGetSandboxExecState : public IVisitProcedures {
 public:
-    BGSVisitProceduresGetSandboxExecState();
+    BGSVisitProceduresGetSandboxExecState() : pResult(0) {}
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
-    IProcedureTreeExecState * QResult() const;
+    IProcedureTreeExecState *QResult() const { return pResult; }
 private:
     IProcedureTreeExecState * pResult;  // 0x8
 };

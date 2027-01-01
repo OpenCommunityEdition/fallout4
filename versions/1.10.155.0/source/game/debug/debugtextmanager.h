@@ -1,6 +1,10 @@
 #pragma once
 #include "bscore/bsspinlock.h"
+#include "bscore/memorycontexttracker.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Game/Debug/DebugTextManager.h"
 
 class DebugTextManager;
 class IDebugText;
@@ -10,7 +14,7 @@ class TESObjectREFR;
 class DebugTextManager {
 public:
     struct DTPEntry {
-        DTPEntry();
+        DTPEntry() : pfCreateFunction(nullptr) {}
         char pName[64];
         IDebugTextPage *(*pfCreateFunction)(TESObjectREFR *);
     };
@@ -22,22 +26,29 @@ public:
     typedef void (*PrintLineFunction)(const char *, ...);
     static void Initialize();
     static void Shutdown();
-    static DebugTextManager *Instance();
+
+    static DebugTextManager *Instance() {
+        AutoMemContext context(MC_DEBUG_SYSTEM, true, BS_FILE, 39);
+        if (!s_pInstance)
+            Initialize();
+        return s_pInstance;
+    }
+
     void RegisterDebugPage(const char *apPageName, IDebugTextPage *(*afCreate)(TESObjectREFR *));
     void OutputDebugPageNames();
     void NextScreenPage();
     void PreviousScreenPage();
     void NextScreenSubPage();
     void PreviousScreenSubPage();
-    int QScreenSubPage();
+    int QScreenSubPage() { return iScreenSubPage; }
     void SetScreenSubPage(int);
-    const char *GetScreenDebugPage();
+    const char *GetScreenDebugPage() { return RegisteredPages[uiScreenPage].pName; }
 protected:
     void SetScreenDebugPage(unsigned int apScreen, int auiSubPage);
 public:
     bool SetScreenDebugPage(const char *apScreen, unsigned int auiSubPage);
-    const int GetScreenDebugSubPage();
-    void SetScreenDebugSubPage(const int aiSubPage);
+    const int GetScreenDebugSubPage() { return iScreenSubPage; }
+    void SetScreenDebugSubPage(const int aiSubPage) { iScreenSubPage = aiSubPage; }
     void RenderScreenDebugPage(IDebugText *apDebugText);
     unsigned int AddTrackedDebugPage(const char *apScreen, TESObjectREFR *apReference);
     bool RemoveTrackedDebugPage(unsigned int aiPageId);
@@ -45,8 +56,8 @@ public:
     unsigned int GetTrackedDebugPageCount();
     void FillTrackedPageList(unsigned int *apList);
     void AddLogEntry(unsigned int auiFormID, const char *apString);
-    bool IsEventLogShown() const;
-    void ToggleEventLogShown();
+    bool IsEventLogShown() const { return bIsEventLogShown; }
+    void ToggleEventLogShown() { bIsEventLogShown = !bIsEventLogShown; }
 protected:
     DebugTextManager();
     ~DebugTextManager();

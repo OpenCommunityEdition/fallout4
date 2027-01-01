@@ -3,6 +3,7 @@
 #include "bscore/bstarray.h"
 #include "bsmain/nibslodnodeenums.h"
 #include "bsshader/bsshaderpropertylightdata.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -10,7 +11,6 @@
 
 class BSFadeNode;
 class BSFixedString;
-class BSGeometry;
 class BSLeafAnimNode;
 class BSTArrayHeapAllocator;
 class BSTreeNode;
@@ -40,7 +40,7 @@ public:
         DontTestFrustrum,
     };
     struct FlattenedGeometryData {
-        FlattenedGeometryData();
+        FlattenedGeometryData() : uiFlags(0) {}
         void SetFlags(unsigned int auiFlags, bool abTF) {
             if (abTF)
                 uiFlags |= auiFlags;
@@ -253,6 +253,24 @@ public:
 #ifdef BETAVERSION
     static unsigned int uiLightingUpdates;
 #endif
+
+    // Both stop when the functor returns false.
+    template <class Functor>
+    void ForEachGeometry(const Functor &aFunctor) const {
+        for (const FlattenedGeometryData &arData : kGeomArray) {
+            if (!aFunctor(arData.spGeometry))
+                break;
+        }
+    }
+
+    template <class Functor>
+    void ForEachGeomArrayItem(const Functor &aFunctor) const {
+        for (const FlattenedGeometryData &arData : kGeomArray) {
+            if (!aFunctor(arData))
+                break;
+        }
+    }
+
 protected:
     static float pfFadeOutMultiplierA[11];
     static BSFadeNode::AppFrustrumResult (*pApplicationDefinedFrustrumTest)(BSFadeNode *);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -15,10 +16,10 @@ public:
     struct Entry {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Entry);
         static const hkClass &staticClass();
-        Entry(hkFinishLoadedObjectFlag);
-        Entry();
-        unsigned short getKey() const;
-        void setKey(unsigned short);
+        Entry(hkFinishLoadedObjectFlag f) : m_object(f) {}
+        Entry() : m_key(0xffff), m_flags(0) {}
+        unsigned short getKey() const { return m_key; }
+        void setKey(unsigned short key) { m_key = key; }
         unsigned short getFlags() const;
         void setFlags(unsigned short);
         static const hkInternalClassMember Members[];
@@ -37,7 +38,10 @@ public:
     hkRefCountedProperties(const hkRefCountedProperties &);
     hkRefCountedProperties();
     ~hkRefCountedProperties();
-    void addProperty(unsigned short propertyKey, hkReferencedObject *propertyObject);
+    void addProperty(unsigned short propertyKey, hkReferencedObject *propertyObject) {
+        addPropertyInternal(propertyKey, propertyObject, REFERENCE_COUNT_INCREMENT);
+    }
+
     void removeAllProperties();
     void removeProperty(unsigned short);
     void replaceProperty(unsigned short, hkReferencedObject *);

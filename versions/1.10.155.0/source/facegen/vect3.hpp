@@ -5,7 +5,7 @@ template <class T> class FR2Vect3TC;
 template <class T>
 class FR2Vect3TC {
 public:
-    FR2Vect3TC(T, T, T);
+    FR2Vect3TC(T, T, T) : x(0), y(0), z(0) {}
     FR2Vect3TC(T);
     FR2Vect3TC();
     const T & operator[](unsigned int) const;

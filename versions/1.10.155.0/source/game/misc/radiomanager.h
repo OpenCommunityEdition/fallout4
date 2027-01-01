@@ -1,4 +1,10 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bsmain/bspointerhandle.h"
+
+class BGSSoundOutput;
+template <class T> class BSScrapArray;
+#endif
 
 class TESObjectREFR;
 namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
@@ -38,6 +44,35 @@ float QCurrentPlayerFreq();
 bool IsPlayerInOuterRange(float afTestFreq);
 bool IsPlayerListening(float afFreq);
 bool QPlayerRadioEnabled();
+#ifdef BETAVERSION
+struct TransmitterDebugData {
+    TransmitterDebugData(BSPointerHandle<TESObjectREFR> aRef, float aDist, float aFreq, bool aPlayerDetect)
+        : TransRef(aRef), Dist(aDist), Freq(aFreq), PlayerDetected(aPlayerDetect) {}
+
+    BSPointerHandle<TESObjectREFR> TransRef;
+    float Dist;
+    float Freq;
+    bool PlayerDetected;
+};
+
+struct ReceiverDebugData {
+    ReceiverDebugData(BSPointerHandle<TESObjectREFR> aRef, const BGSSoundOutput *apOutputModel, float aCurrFreq, float aTunedFreq,
+                      float aCurrVol, bool aIsOn, bool aIsPlayer)
+        : RcvrRef(aRef), pOutputModel(apOutputModel), CurrFreq(aCurrFreq), TunedFreq(aTunedFreq), CurrVol(aCurrVol), IsOn(aIsOn),
+          IsPlayer(aIsPlayer) {}
+
+    BSPointerHandle<TESObjectREFR> RcvrRef;
+    const BGSSoundOutput *pOutputModel;
+    float CurrFreq;
+    float TunedFreq;
+    float CurrVol;
+    bool IsOn;
+    bool IsPlayer;
+};
+
+void GetTransmitterDebugData(BSScrapArray<RadioManager::TransmitterDebugData> &arData);
+void GetReceiverDebugData(BSScrapArray<RadioManager::ReceiverDebugData> &arData);
+#endif
 void RegisterPipboyFrequencyDetectionSink(BSTEventSink<PipboyFrequencyDetectionEvent> *aSink);
 void RegisterPipboyRadioTuningSink(BSTEventSink<PipboyRadioTuningEvent> *aSink);
 void RegisterPipboyTransmitterDetectionSink(BSTEventSink<PipboyTransmitterDetectionEvent> *apSink);

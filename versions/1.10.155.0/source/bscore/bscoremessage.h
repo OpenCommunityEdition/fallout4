@@ -45,6 +45,8 @@ enum WARNING_TYPES {
 
 namespace BSCoreMessage {
 
+void Warning(WARNING_TYPES aeType, const char *pFormat, ...);
+
 enum MessageEventType {
     MET_ASSERT,
     MET_WARNING,

@@ -5,7 +5,20 @@ namespace BSGraphics { struct ShaderMacro; }
 
 class BSImagespaceShaderSAOBlurHCS : public BSImagespaceComputeShader {
 public:
-    BSImagespaceShaderSAOBlurHCS();
+    BSImagespaceShaderSAOBlurHCS() : BSImagespaceComputeShader("ISSAOBlurHCS") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderSAOBlurHCS";
+        pFXFilename = "ISSAOBlurCS";
+
+        RESERVE_NAMES(PixelConstantNamesA, 1);
+        PixelConstantNamesA.Add("g_ScreenInfos");
+
+        TextureNamesA.Add("source");
+
+        ucMinTempRegisters = 4;
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "AXIS_H";
         apMacros->Definition = "";
@@ -19,7 +32,20 @@ public:
 
 class BSImagespaceShaderSAOBlurVCS : public BSImagespaceComputeShader {
 public:
-    BSImagespaceShaderSAOBlurVCS();
+    BSImagespaceShaderSAOBlurVCS() : BSImagespaceComputeShader("ISSAOBlurVCS") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderSAOBlurVCS";
+        pFXFilename = "ISSAOBlurCS";
+
+        RESERVE_NAMES(PixelConstantNamesA, 1);
+        PixelConstantNamesA.Add("g_ScreenInfos");
+
+        TextureNamesA.Add("source");
+
+        ucMinTempRegisters = 4;
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "AXIS_V";
         apMacros->Definition = "";

@@ -45,7 +45,9 @@ protected:
 public:
     void addModifier(hknpCollisionFlags, hknpModifier *, Priority);
     void removeModifier(hknpModifier *);
-    unsigned int isFunctionRegistered(hknpModifier::FunctionType functionType, hknpCollisionFlags filter) const;
+    unsigned int isFunctionRegistered(hknpModifier::FunctionType functionType, hknpCollisionFlags filter) const {
+        return m_modifiersPerFunction[functionType].m_allEnablingFlags & filter.get();
+    }
     hknpCollisionFlags getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpMotionProperties *motionProperties) const;
     hknpCollisionFlags getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const;
     hknpCollisionFlags getCombinedBodyFlagsSafe(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const;

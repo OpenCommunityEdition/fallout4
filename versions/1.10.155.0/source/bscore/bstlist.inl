@@ -71,9 +71,7 @@ bool BSTList<T, Allocator>::AddBack() {
 
 template <class T, template <class> class Allocator>
 bool BSTList<T, Allocator>::AddBack(const T &aItem) {
-    if (!pList)
-        CreateList();
-    if (pList) {
+    if (pList || CreateList()) {
         BSTListNode<T> *pNode = CreateNode(aItem);
         if (pNode) {
             AddBack(pNode);
@@ -269,8 +267,8 @@ void BSTList<T, Allocator>::DeleteNode(BSTListNode<T> *apNode) {
 
 template <class T, template <class> class Allocator>
 void BSTList<T, Allocator>::AddFront(BSTListNode<T> *apNode) {
-    apNode->pNext = pList->pNext;
     apNode->pPrev = pList;
+    apNode->pNext = pList->pNext;
     pList->pNext->pPrev = apNode;
     pList->pNext = apNode;
 }

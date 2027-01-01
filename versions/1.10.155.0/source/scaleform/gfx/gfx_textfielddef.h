@@ -156,7 +156,7 @@ class StaticTextRecord : public Scaleform::NewOverrideBase<258> {
 public:
     class GlyphEntry {
     public:
-        GlyphEntry(unsigned int, float);
+        GlyphEntry(unsigned int gi = ~0u, float ga = 0) : GlyphIndex(gi), GlyphAdvance(ga) { }
         unsigned int GlyphIndex;  // 0x0
         float GlyphAdvance;  // 0x4
     };
@@ -174,9 +174,9 @@ public:
 class StaticTextRecordList {
 public:
     StaticTextRecordList() {}
-    ~StaticTextRecordList();
+    ~StaticTextRecordList() { Clear(); }
     void Clear();
-    unsigned int GetSize() const;
+    unsigned int GetSize() const { return static_cast<unsigned>(Records.GetSize()); }
     Scaleform::GFx::StaticTextRecord * AddRecord();
     Scaleform::ArrayLH<Scaleform::GFx::StaticTextRecord *, 258, Scaleform::ArrayDefaultPolicy> Records;  // 0x0
 };

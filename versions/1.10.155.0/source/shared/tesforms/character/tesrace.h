@@ -386,7 +386,7 @@ public:
         return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].pEquipSlot : 0;
     }
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const { return Find(EquipSlotArray, apEquipSlot); }
-    unsigned int GetEquipIndexCount() const;
+    unsigned int GetEquipIndexCount() const { return EquipSlotArray.QSize(); }
     const BSFixedString &GetEquipSlotNode(BGSEquipIndex aEquipIndex) const {
         return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].EquipSlotNode : BSFixedString::QEmptyString();
     }
@@ -492,7 +492,7 @@ public:
     const BSFixedString &GetBipedObjectNameFixedString(BIPED_OBJECT aiIndex) const;
     const char *GetBipedObjectName(BIPED_OBJECT aiIndex) const;
     unsigned int GetBipedObjectCount();
-    static const BSFixedString &QUnnamedBipedObjectString();
+    static const BSFixedString &QUnnamedBipedObjectString() { return strUnknownBipedObjectName; }
     const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex >= 32 ? 0 : pBipedObjectConditionA[aiIndex]; }
     BGSTextureSet *GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const;
     BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const {

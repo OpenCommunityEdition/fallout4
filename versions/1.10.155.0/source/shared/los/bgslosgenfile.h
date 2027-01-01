@@ -11,7 +11,7 @@ class BGSLOSGenFile {
 public:
     BGSLOSGenFile(const char *apFileName, bool abWrite);
     ~BGSLOSGenFile();
-    bool QValid();
+    bool QValid() { return pFile ? true : false; }
     void Write(const NiPoint3 &arData);
     void Write(const BSTPoint3<int, BSTPointDefaultOps<int> > &arData);
     void Write(const BSTPoint2<int, BSTPointDefaultOps<int> > &arData);

@@ -51,6 +51,7 @@ class TaskQueueInterface;
 class VatsEffectTarget;
 class bhkNPCollisionObject;
 class bhkWorld;
+namespace Json { class Value; }
 struct BSPackedTask;
 struct DISMEMBER_DATA;
 template <class T> class BGSObjectInstanceT;
@@ -273,6 +274,9 @@ public:
     void QueueDismemberLimb(const BSDismember::LimbInput &);
     void QueueObstacleDoorOpenClose(TESObjectREFR *apDoorRef, bool abOpen);
     void QueueCharacterReset3D(Actor *apActor, bool abReloadAll, unsigned int auiAdditionalFlags, unsigned int auiExcludeFlags);
+#ifdef BETAVERSION
+    void QueueCharacterApplyJSONData(Actor *apActor, Json::Value *apData);
+#endif
     void QueueSetOpenState(TESObjectREFR *apRef, bool abOpen, bool abSnap);
     void QueueActorSetPosition(Actor *apActor, TESObjectCELL *apCell, const NiPoint3 &aLocation, float afHeading, bool abUpdatePitchRoll,
                                bool aUpdate3dPosition);

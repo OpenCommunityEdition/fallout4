@@ -41,7 +41,7 @@ public:
     void Copy(PatrolRefData * apCopy);
     bool Compare(PatrolRefData * apCompare);
     void InitItem(TESForm * apOwner);
-    void SetTimeAtRef(float afTime);
+    void SetTimeAtRef(float afTime) { fTimeAtRef = afTime; }
     void SetOnPatrolIdle(TESIdleForm *);
     float GetTimeAtRef() const { return fTimeAtRef; }
     TESIdleForm * GetOnPatrolIdle();

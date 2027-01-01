@@ -50,7 +50,7 @@ public:
         return *this;
     }
     BSPathingGoal::GOAL_RADIUS_TYPE QRadiusType() const { return static_cast<BSPathingGoal::GOAL_RADIUS_TYPE>(Location.QClientByte() & 3); }
-    void SetRadiusType(BSPathingGoal::GOAL_RADIUS_TYPE aeType);
+    void SetRadiusType(BSPathingGoal::GOAL_RADIUS_TYPE aeType) { Location.SetClientByteMasked(aeType, GOAL_RADIUS_MASK); }
     void SetGoalRadius(float afRadius, BSPathingGoal::GOAL_RADIUS_TYPE aeType);
     void SetGoalRadius(float afRadius);
     float QGoalRadius() const { return fGoalRadius; }
@@ -88,7 +88,12 @@ public:
     }
     float QZDelta() const { return fZDelta; }
     void SetZDelta(float azDelta) { fZDelta = azDelta; }
-    void SetAngleToFace(float afTargetAngle, float afTolerance);
+    void SetAngleToFace(float afTargetAngle, float afTolerance) {
+        TargetPoint.x = afTargetAngle;
+        SetTargetType(FACE_TARGET_ANGLE);
+        if (afTolerance != FLT_MIN)
+            fTargetAngleTolerance = afTolerance;
+    }
     void SetPointToFace(const NiPoint3 & arPoint, float afTolerance);
     float QNormalizedSpeedAtGoal() const { return fNormalizedSpeedAtGoal; }
     void SetNormalizedSpeedAtGoal(float afSpeed) { fNormalizedSpeedAtGoal = afSpeed; }

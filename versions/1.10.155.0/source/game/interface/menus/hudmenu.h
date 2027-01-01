@@ -259,3 +259,13 @@ private:
     virtual void UpdateDisplayObject();
     BSTValueEventSink<PipboyLightEvent> ShowPipboyLightIndicator;
 };
+
+#ifdef BETAVERSION
+class HUDDebugWidget : public HUDComponentBase {
+public:
+    HUDDebugWidget(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+
+private:
+    virtual bool CanBeVisible() const;
+};
+#endif

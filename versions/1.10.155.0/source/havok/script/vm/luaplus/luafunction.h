@@ -2,14 +2,13 @@
 #include "havok/script/vm/luaplus/luaautoblock.h"
 #include "havok/script/vm/luaplus/luaobject.h"
 #include "havok/script/vm/luaplus/luapluscd.h"
+#include "havok/script/vm/luaplus/luastate.h"
 
 namespace hkbInternal { namespace LuaPlus { template <class T> class LuaFunction; }}
 
 namespace hkbInternal {
 
 namespace LuaPlus {
-
-void ReportError(lua_State * state);
 
 template <class T>
 class LuaFunction {

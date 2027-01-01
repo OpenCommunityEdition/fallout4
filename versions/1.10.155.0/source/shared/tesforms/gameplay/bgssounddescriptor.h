@@ -14,8 +14,8 @@ public:
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
 #ifdef BETAVERSION
-    virtual void SetFromJSON(const Json::Value &);
-    virtual void GetJSON(Json::Value &) const;
+    virtual void SetFromJSON(const Json::Value &arFromJSON) {}
+    virtual void GetJSON(Json::Value &arJSON) const {}
 #endif
 protected:
     virtual unsigned int DoGetType() const = 0;

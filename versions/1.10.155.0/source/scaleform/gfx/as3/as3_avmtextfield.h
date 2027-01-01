@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_avminteractiveobj.h"
+#include "scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/gfx_types.h"
@@ -22,7 +23,10 @@ class AvmTextField : public Scaleform::GFx::AS3::AvmInteractiveObj, public Scale
 public:
     struct CSSHolder : public Scaleform::GFx::TextField::CSSHolderBase {
         virtual bool HasASStyleSheet() const { return pASStyleSheet != 0; }
-        virtual const Scaleform::GFx::Text::StyleManager * GetTextStyleManager() const;
+        virtual const Scaleform::GFx::Text::StyleManager * GetTextStyleManager() const {
+            return pASStyleSheet ? pASStyleSheet->GetTextStyleManager() : NULL;
+        }
+
         Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> pASStyleSheet;  // 0x28
     };
     Scaleform::GFx::AS3::AvmTextField::CSSHolder * GetCSSData() const {
@@ -30,7 +34,7 @@ public:
     }
     AvmTextField(Scaleform::GFx::TextField *);
     virtual const char * GetDefaultASClassName() const { return "flash.text.TextField"; }
-    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
+    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase() { return static_cast<AvmInteractiveObj *>(this); }
     virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
     virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
     virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() {
@@ -51,9 +55,17 @@ public:
         return Scaleform::GFx::AS3::AvmDisplayObj::GetAbsolutePath(apString);
     }
     virtual unsigned int GetCursorType() const { return 0; }
-    virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType event, Scaleform::GFx::InteractiveObject * oldOrNewFocusCh, unsigned int controllerIdx, Scaleform::GFx::FocusMovedType fmt) {
+        AvmInteractiveObj::OnFocus(event, oldOrNewFocusCh, controllerIdx, fmt);
+    }
+
     virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
-    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
+    virtual bool OnKeyEvent(const Scaleform::GFx::EventId & id, int * pkeyMask) {
+        if (HasAS3Obj())
+            GetAS3Obj()->Dispatch(id, pDispObj);
+        return false;
+    }
+
     virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType aeFocusMovedType) const {
         if (aeFocusMovedType == Scaleform::GFx::GFx_FocusMovedByKeyboard)

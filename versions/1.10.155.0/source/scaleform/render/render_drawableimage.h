@@ -21,19 +21,19 @@ class DrawableImageContext : public Scaleform::RefCountBase<Scaleform::Render::D
 public:
     virtual void ExecuteNextCapture(Scaleform::Render::ContextImpl::RenderNotify *);
 private:
-    Scaleform::Render::DrawableImageContext * getThis();
+    DrawableImageContext *getThis() { return this; }
 public:
     DrawableImageContext(Scaleform::Render::ContextImpl::Context *, Scaleform::Render::ThreadCommandQueue *, const Scaleform::Render::Interfaces &);
     virtual ~DrawableImageContext();
     void SetQueue(Scaleform::Render::ThreadCommandQueue *);
-    Scaleform::Render::ThreadCommandQueue * GetQueue() const;
-    Scaleform::Render::ContextImpl::Context * GetControlContext() const;
+    ThreadCommandQueue *GetQueue() const { return pRTCommandQueue; }
+    ContextImpl::Context *GetControlContext() const { return pControlContext; }
     void GetRenderInterfacesRT(Scaleform::Render::Interfaces *);
     virtual void OnCapture();
     virtual void OnNextCapture(Scaleform::Render::ContextImpl::RenderNotify *);
     virtual void OnShutdown(bool);
     void AddTreeRootToKillList(Scaleform::Render::TreeRoot *);
-    bool IsShutdownComplete() const;
+    bool IsShutdownComplete() const { return !RContext || RContext->IsShutdownComplete(); }
 protected:
     void processTreeRootKillList();
     Scaleform::Lock * getLock();
@@ -71,13 +71,13 @@ public:
         Channel_Alpha = 8,
         Channel_RGB = 7,
     };
-    virtual Scaleform::Render::RenderTarget * GetRenderTarget() const;
+    virtual RenderTarget *GetRenderTarget() const { return pRT; }
     DrawableImage(Scaleform::Render::ImageFormat, Scaleform::Render::Size<unsigned long>, bool, Scaleform::Render::Color, Scaleform::Render::DrawableImageContext *);
     DrawableImage(bool, Scaleform::Render::ImageBase *, Scaleform::Render::DrawableImageContext *);
     virtual void Release();
     virtual ~DrawableImage();
-    bool IsTransparent() const;
-    Scaleform::Render::DrawableImageContext * GetContext() const;
+    bool IsTransparent() const { return Transparent; }
+    DrawableImageContext *GetContext() const { return pContext; }
     static bool MapImageSource(Scaleform::Render::ImageData *, Scaleform::Render::ImageBase *);
     void ApplyFilter(Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, Scaleform::Render::Filter *);
     static void CalcFilterRect(Scaleform::Render::Rect<float> *, const Scaleform::Render::Rect<long> &, Scaleform::Render::Filter *);
@@ -106,14 +106,14 @@ public:
     void SetPixel32(long, long, Scaleform::Render::Color);
     bool SetPixels(const Scaleform::Render::Rect<long> &, Scaleform::Render::DIPixelProvider &);
     void Threshold(Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, Scaleform::Render::DrawableImage::OperationType, unsigned long, unsigned long, unsigned long, bool);
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
-    virtual Scaleform::Render::ImageFormat GetFormat() const;
-    virtual unsigned int GetUse() const;
-    virtual Scaleform::Render::Size<unsigned long> GetSize() const;
-    virtual unsigned int GetMipmapCount() const;
+    virtual ImageBase::ImageType GetImageType() const { return Type_DrawableImage; }
+    virtual ImageFormat GetFormat() const { return Format; }
+    virtual unsigned GetUse() const { return 0; }
+    virtual Size<UInt32> GetSize() const { return ISize; }
+    virtual unsigned GetMipmapCount() const { return 1; }
     virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
-    virtual Scaleform::Render::Image * GetAsImage();
+    virtual Image *GetAsImage() { return this; }
     virtual void TextureLost(Scaleform::Render::Image::TextureLossReason);
 protected:
     bool createTextureFromManager(Scaleform::Render::HAL *, Scaleform::Render::TextureManager *);
@@ -127,7 +127,7 @@ protected:
     bool isMappedWithEmptyQueue() const;
     void addToCPUModifiedList();
     void addToGPUModifiedListRT();
-    bool isRenderableRT() const;
+    bool isRenderableRT() const { return pRT != 0; }
     bool ensureRenderableRT();
     void initialize(Scaleform::Render::ImageFormat, const Scaleform::Render::Size<unsigned long> &, Scaleform::Render::DrawableImageContext *);
     void setViewProj3DHelper(Scaleform::Render::TreeNode *, Scaleform::Render::TreeRoot *);

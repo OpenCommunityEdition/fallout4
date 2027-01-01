@@ -45,7 +45,7 @@ public:
     float GetModifierValue(BS_FACEGEN_MODIFIER aeModifier) const;
     float GetPhonemeValue(OC3Ent::Face::FxPhoneme aePhoneme) const;
 private:
-    int QStartingFrame() const;
+    int QStartingFrame() const { return iStartingFrame; }
     float GetStartingDelay() const {
         if (iStartingFrame < 0)
             return static_cast<float>(-iStartingFrame) * 0.033333335f;

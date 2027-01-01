@@ -21,8 +21,8 @@ public:
     virtual int message(Message, int, const char *, const char *, int) = 0;
     virtual void setEnabled(int, hkBool) = 0;
     virtual hkBool isEnabled(int) = 0;
-    virtual void setMinimumMessageLevel(Message msg);
-    virtual Message getMinimumMessageLevel();
+    virtual void setMinimumMessageLevel(Message msg) {}
+    virtual Message getMinimumMessageLevel() { return MESSAGE_ALL; }
     virtual void enableAll() = 0;
     virtual void sectionBegin(int id, const char *sectionName) {}
     virtual void sectionEnd() {}

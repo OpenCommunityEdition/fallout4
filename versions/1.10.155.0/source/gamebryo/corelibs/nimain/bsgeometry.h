@@ -1,9 +1,17 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+#undef BS_FILE
+#ifdef BS_ALT_BSGEOMETRY   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSGeometry.h"
+#else
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Gamebryo\\CoreLibs\\NiMain/BSGeometry.h"
+#endif
 
 class BSCombinedTriShape;
 class BSGeometry;
@@ -107,6 +115,7 @@ public:
     }
 
     static void SetVertexAttributeOffset(unsigned __int64 &auiVertexDesc, int aiAttrib, unsigned int auiOffset) {
+        BSASSERT(191, !(auiOffset & 3), "Invalid offset");
         if (aiAttrib != 0) {
             auiVertexDesc &= ~(0xFULL << (aiAttrib * 4 + 4));
             auiVertexDesc |= (unsigned __int64)auiOffset << (aiAttrib * 4 + 2);
@@ -122,10 +131,12 @@ public:
     }
 
     static void SetVertexSize(unsigned __int64 &auiVertexDesc, unsigned int auiSize) {
+        BSASSERT(208, !(auiSize & 3), "Invalid offset");
         auiVertexDesc &= ~0xF;
         auiVertexDesc |= auiSize >> 2;
     }
     static void SetVertexSize1(unsigned __int64 &auiVertexDesc, unsigned int auiSize) {
+        BSASSERT(214, !(auiSize & 3), "Invalid size");
         auiVertexDesc &= ~0xF0;
         auiVertexDesc |= (unsigned __int64)auiSize << 2;
     }

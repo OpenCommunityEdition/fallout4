@@ -53,12 +53,12 @@ public:
     bool IsValid() const;
     bool IsIncomplete() const { return bIncompletePath; }
     unsigned int GetVirtualNodeCount() const { return VirtualPathingNodes.QSize(); }
-    const BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex) const;
-    BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex);
+    const BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex) const { return &VirtualPathingNodes[aiIndex]; }
+    BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex) { return &VirtualPathingNodes[aiIndex]; }
     const BSVirtualPathingNode * GetFirstVirtualNode() const;
-    BSVirtualPathingNode * GetFirstVirtualNode();
+    BSVirtualPathingNode * GetFirstVirtualNode() { return &VirtualPathingNodes[0]; }
     const BSVirtualPathingNode * GetLastVirtualNode() const;
-    BSVirtualPathingNode * GetLastVirtualNode();
+    BSVirtualPathingNode * GetLastVirtualNode() { return &VirtualPathingNodes[VirtualPathingNodes.QSize() - 1]; }
     const BSVirtualPathingNode * GetFirstLoadedVirtualNode() const;
     const BSVirtualPathingNode * GetLastLoadedVirtualNode() const;
     bool QFirstVirtualNodeLoaded() const { return iFirstLoadedVirtualNodeIndex == 0; }

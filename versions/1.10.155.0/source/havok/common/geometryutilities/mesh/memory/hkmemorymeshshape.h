@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -20,8 +21,8 @@ public:
     struct Section {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Section);
         static const hkClass &staticClass();
-        Section(hkFinishLoadedObjectFlag);
-        Section();
+        Section(hkFinishLoadedObjectFlag f) : m_vertexBuffer(f), m_material(f), m_boneMatrixMap(f) {}
+        Section() : m_numPrimitives(0), m_indexBufferOffset(0) {}
         static const hkInternalClassMember Members[];
         hkRefPtr<hkMeshVertexBuffer> m_vertexBuffer;
         hkRefPtr<hkMeshMaterial> m_material;

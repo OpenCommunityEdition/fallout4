@@ -1,3 +1,6 @@
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiSwitchNode.inl"
+
 inline void NiSwitchNode::UpdateOnlyActiveChild(bool bUpdateOnlyActive) {
     SetBit(bUpdateOnlyActive, UPDATE_ONLY_ACTIVE_CHILD_MASK);
 }
@@ -25,5 +28,7 @@ inline void NiSwitchNode::SetIndex(int aIndex) {
         }
 
         m_iIndex = aIndex;
+    } else {
+        BSASSERT(37, false, "false");
     }
 }

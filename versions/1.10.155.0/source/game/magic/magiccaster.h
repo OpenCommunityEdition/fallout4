@@ -165,7 +165,10 @@ public:
     void SetCurrentSpell(MagicItem *apSpell);
     void ResetCurrentSpellCost() { fCurrentSpellCost = 1.0f; }
     float GetCurrentSpellCost();
-    BSPointerHandle<TESObjectREFR> QDesiredTarget();
+    BSPointerHandle<TESObjectREFR> QDesiredTarget() { return hDesiredTarget; }
+#ifdef BETAVERSION
+    const char *GetLastSpellCastText() const;
+#endif
     void SetDesiredTarget(TESObjectREFR *apDesiredTarget);
     void SelectSpell();
     void DeselectSpell();

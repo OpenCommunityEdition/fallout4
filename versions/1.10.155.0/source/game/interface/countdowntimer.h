@@ -21,8 +21,8 @@ public:
     bool QIsActiveAndCountingDown() const { return IsActive && appTimer.QTimeMS() < EndTime; }
     bool QIsActiveAndCountdownComplete() const { return IsActive && appTimer.QTimeMS() >= EndTime; }
     bool QIsActive() const { return IsActive; }
-    unsigned __int64 GetElapsedTime() const;
-    unsigned __int64 GetTimeLeft() const;
+    unsigned __int64 GetElapsedTime() const { return appTimer.QTimeMS() - StartTime; }
+    unsigned __int64 GetTimeLeft() const { return EndTime - appTimer.QTimeMS(); }
     bool operator==(const CountdownTimer &) const;
 private:
     unsigned __int64 StartTime;

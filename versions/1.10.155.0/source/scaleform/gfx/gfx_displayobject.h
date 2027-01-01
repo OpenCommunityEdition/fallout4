@@ -80,10 +80,8 @@ public:
     };
     struct PerspectiveDataType : public Scaleform::NewOverrideBase<322> {
         PerspectiveDataType() : FieldOfView(0), FocalLength(0) {
-            
-                ProjectionCenter.x = float(NumberUtil::NaN());
-                ProjectionCenter.y = float(NumberUtil::NaN());
-            
+            ProjectionCenter.x = float(NumberUtil::NaN());
+            ProjectionCenter.y = float(NumberUtil::NaN());
         }
 
         bool UpdateViewAndPerspectiveFromData() const { return FieldOfView != 0 || FocalLength != 0; }

@@ -12,6 +12,9 @@ class ImageSpaceEffectParam;
 class ImageSpaceShaderParam;
 namespace BSGraphics { struct ShaderMacro; }
 
+// Makes room for the names of uiCount more constants.
+#define RESERVE_NAMES(aNames, uiCount) aNames.SetAllocSize(BSMAX(aNames.QAllocSize(), aNames.QSize() + uiCount))
+
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     virtual void SetupComputeShaderResources(bool aUpdateConstantBuffers);

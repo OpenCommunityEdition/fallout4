@@ -3,6 +3,7 @@
 #include "bsaudio/bssoundmessagecontainers.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #ifdef BETAVERSION
@@ -97,7 +98,13 @@ public:
     void QueueMessage(BSSoundMessage * apMsgToQueue);
     SoundMessageList & GetMessageQueue() { return QueuedMessages; }
     bool HasQueuedMessages() const;
-    const BSFixedString & QDebugIdentifier() const;
+    const BSFixedString &QDebugIdentifier() const {
+#ifdef BETAVERSION
+        return DebugIdentifier;
+#else
+        return BSFixedString::QEmptyString();
+#endif
+    }
     const char * QDebugIDCString() const { return ""; }
     void SetID(unsigned int aiNewID) { uiSoundID = aiNewID; }
     unsigned int GetID() const { return uiSoundID; }
@@ -330,9 +337,9 @@ public:
     }
     BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors() { return MonitorsA; }
     const BSTSmallArray<BSAudioMonitor::Request, 3> & QMonitors() const { return MonitorsA; }
-    bool MatchesSoundHash(unsigned __int64 auiSoundHash) const;
-    bool MatchesSoundHash(BSGameSound * auiSoundHash) const;
-    unsigned __int64 GetSoundHash() const;
+    bool MatchesSoundHash(unsigned __int64 auiSoundHash) const { return GetSoundHash() == auiSoundHash; }
+    bool MatchesSoundHash(BSGameSound *auiSoundHash) const { return GetSoundHash() == auiSoundHash->GetSoundHash(); }
+    unsigned __int64 GetSoundHash() const { return (static_cast<unsigned __int64>(File.QDir()) << 32) | File.QFile(); }
     unsigned short Calc2DAttenuation() const;
     void SetReverbIndex(unsigned char aucReverbIndex) {
         if (ucReverbIndex != aucReverbIndex) {

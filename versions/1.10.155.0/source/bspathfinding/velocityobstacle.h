@@ -55,7 +55,7 @@ public:
     const VelocityObstacle::Polygon & operator=(const VelocityObstacle::Polygon & arPoly);
     void AddVertex(const NiPoint3 & arVertex);
     unsigned int QCount() const { return Vertices.QSize(); }
-    const NiPoint3 & QVert(unsigned int aiIndex) const;
+    const NiPoint3 & QVert(unsigned int aiIndex) const { return Vertices[aiIndex]; }
     const NiPoint3 & QBoundsMax() const { return BoundsMax; }
     const NiPoint3 & QBoundsMin() const { return BoundsMin; }
     bool GetSide(const NiPoint3 & arPointToTest) const;

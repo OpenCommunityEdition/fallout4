@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bsassert.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include <directxmath.h>
 
@@ -59,8 +60,7 @@ public:
     NiMatrix3 &Transpose(NiMatrix3 &arTrans) const;
     NiMatrix3 Transpose() const {
         NiMatrix3 trans;
-        trans.XMStore(DirectX::XMMatrixTranspose(XMLoad()));
-        return trans;
+        return Transpose(trans);
     }
     bool CloseEnough(const NiMatrix3 &arSrc, float afEpsilon) const {
         return m_pEntry[0].CloseEnough(arSrc.m_pEntry[0], afEpsilon) && m_pEntry[1].CloseEnough(arSrc.m_pEntry[1], afEpsilon) &&
@@ -94,12 +94,12 @@ public:
     void LoadBinary(NiStream &stream);
     void SaveBinary(NiStream &stream);
     __m128 QXMCol(unsigned int auiIndex) const {
-        BSASSERT(218, auiIndex < 3, "Column index %u out of range.", auiIndex);
+        BSASSERT(218, auiIndex <= 2, "Column index %u out of range.", auiIndex);
         return m_pEntry[auiIndex].QXMVector();
     }
 
     void SetXMCol(unsigned int auiIndex, const __m128 &arRow) {
-        BSASSERT(225, auiIndex < 3, "Column index %u out of range.", auiIndex);
+        BSASSERT(225, auiIndex <= 2, "Column index %u out of range.", auiIndex);
         m_pEntry[auiIndex].SetXMVector(arRow);
     }
 

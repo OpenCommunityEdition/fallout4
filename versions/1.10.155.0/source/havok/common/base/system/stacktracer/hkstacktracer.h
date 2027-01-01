@@ -27,10 +27,10 @@ public:
         typedef int TraceId;
         HK_DECLARE_PLACEMENT_ALLOCATOR();
         CallTree(const CallTree &);
-        CallTree(hkMemoryAllocator *);
+        CallTree(hkMemoryAllocator *a) : m_allocator(a), m_rootNode(-1), m_firstFreeNode(-1) {}
         void operator=(const CallTree &);
         ~CallTree();
-        void init(hkMemoryAllocator *);
+        void init(hkMemoryAllocator *a) { m_allocator = a; }
         void quit();
         int insertCallStack(const unsigned __int64 *, int);
         int insertCallStack(hkStackTracer &);

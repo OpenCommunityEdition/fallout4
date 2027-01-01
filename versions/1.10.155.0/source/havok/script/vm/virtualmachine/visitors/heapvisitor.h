@@ -47,13 +47,10 @@ public:
         }
 
         bool contains(const void * object) {
-            if (object < obj) {
-                if (left)
-                    return left->contains(object);
-            } else if (object > obj) {
-                if (right)
-                    return right->contains(object);
-            }
+            if (object < obj && left)
+                return left->contains(object);
+            if (object > obj && right)
+                return right->contains(object);
             return object == obj;
         }
 
@@ -221,7 +218,7 @@ protected:
     virtual void post(hkbInternal::hks::StructProto *&) {}
     virtual void post(hkbInternal::hks::ProtoList &) {}
 
-    bool onVisitedList(const void * object) { return visited && visited->contains(object); }
+    bool onVisitedList(const void * object) { return visited ? visited->contains(object) : false; }
 
     void addToVisitedList(const void * object) {
         Node * node = new (getMemoryExternal(m_state, sizeof(Node))) Node(object);

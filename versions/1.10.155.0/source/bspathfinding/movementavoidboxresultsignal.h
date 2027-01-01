@@ -1,7 +1,7 @@
 #pragma once
+#include "bspathfinding/bspathingdoor.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSPathingDoor;
 class MovementAvoidBoxResultSignal;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -14,7 +14,7 @@ public:
     };
     class Result {
     public:
-        Result(const MovementAvoidBoxResultSignal::Result &);
+        Result(const MovementAvoidBoxResultSignal::Result &) : eType(RESULT_INVALID) {}
         Result();
         const MovementAvoidBoxResultSignal::Result & operator=(const MovementAvoidBoxResultSignal::Result & arResult);
         MovementAvoidBoxResultSignal::RESULT_TYPE eType;  // 0x0
@@ -24,7 +24,7 @@ private:
     MovementAvoidBoxResultSignal(const MovementAvoidBoxResultSignal &);
 public:
     MovementAvoidBoxResultSignal();
-    ~MovementAvoidBoxResultSignal();
+    ~MovementAvoidBoxResultSignal() {}
     void Get(MovementAvoidBoxResultSignal::Result &);
     bool TryGet(MovementAvoidBoxResultSignal::Result & arRetValue);
     void Set(const MovementAvoidBoxResultSignal::Result & arValue);

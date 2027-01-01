@@ -57,12 +57,12 @@ class BSNavmeshObstacleCoverData : public NiRefObject {
 public:
     BSNavmeshObstacleCoverData();
     virtual ~BSNavmeshObstacleCoverData();
-    unsigned int QCoverEdgeCount() const;
+    unsigned int QCoverEdgeCount() const { return CoverEdgeArray.QSize(); }
     void AddCoverEdge(unsigned int auiEdgeIndex, const BSNavmeshCoverEdge & arCoverEdge);
     const BSNavmeshCoverEdge & QCoverEdge(unsigned int auiIndex) const;
     unsigned int QFlags() const;
     void SetFlags(unsigned int auiFlags);
-    bool QHasCoverData(unsigned int auiEdgeIndex) const;
+    bool QHasCoverData(unsigned int auiEdgeIndex) const { return (uiFlags & (1 << auiEdgeIndex)) > 0; }
 protected:
     BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;  // 0x10
     unsigned int uiFlags;  // 0x28

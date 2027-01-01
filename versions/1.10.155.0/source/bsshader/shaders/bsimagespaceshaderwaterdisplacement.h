@@ -23,7 +23,23 @@ public:
 
 class BSImagespaceShaderWaterDisplacementTexOffset : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterDisplacementTexOffset();
+    BSImagespaceShaderWaterDisplacementTexOffset() : BSImagespaceShader("ISWaterDisplacementTexOffset") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterDisplacementTexOffset";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("DisplaySampler");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "TEXCOORD_OFFSET";
         apMacros->Definition = "";
@@ -35,7 +51,17 @@ public:
 
 class BSImagespaceShaderWaterDisplacementWadingRipple : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterDisplacementWadingRipple();
+    BSImagespaceShaderWaterDisplacementWadingRipple() : BSImagespaceShader("ISWaterDisplacementWadingRipple") {
+        pTextures.SetSize(1);
+        pTechniqueName = "BSISWaterDisplacementWadingRipple";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(VertexConstantNamesA, 2);
+        VertexConstantNamesA.Add("TranslationMatrix0");
+        VertexConstantNamesA.Add("TranslationMatrix1");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "RIPPLE_MAKER_WADING";
         apMacros->Definition = "";
@@ -65,7 +91,23 @@ public:
 
 class BSImagespaceShaderWaterWadingHeightmap : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterWadingHeightmap();
+    BSImagespaceShaderWaterWadingHeightmap() : BSImagespaceShader("ISWaterWadingHeightmap") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterWadingHeightmap";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("HeightMap");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "HEIGHTMAP_WADING";
         apMacros->Definition = "";
@@ -77,7 +119,23 @@ public:
 
 class BSImagespaceShaderWaterRainHeightmap : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterRainHeightmap();
+    BSImagespaceShaderWaterRainHeightmap() : BSImagespaceShader("ISWaterRainHeightmap") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterRainHeightmap";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("HeightMap");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "HEIGHTMAP_RAIN";
         apMacros->Definition = "";
@@ -89,7 +147,24 @@ public:
 
 class BSImagespaceShaderWaterBlendHeightmaps : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterBlendHeightmaps();
+    BSImagespaceShaderWaterBlendHeightmaps() : BSImagespaceShader("ISWaterBlendHeightmaps") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterBlendHeightmaps";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("HeightMap01");
+        TextureNamesA.Add("HeightMap02");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "BLEND_HEIGHTMAPS";
         apMacros->Definition = "";
@@ -101,7 +176,23 @@ public:
 
 class BSImagespaceShaderWaterSmoothHeightmap : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterSmoothHeightmap();
+    BSImagespaceShaderWaterSmoothHeightmap() : BSImagespaceShader("ISWaterSmoothHeightmap") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterSmoothHeightmap";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("HeightMap");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "HEIGHTMAP_SMOOTH";
         apMacros->Definition = "";
@@ -113,7 +204,23 @@ public:
 
 class BSImagespaceShaderWaterDisplacementNormals : public BSImagespaceShader {
 public:
-    BSImagespaceShaderWaterDisplacementNormals();
+    BSImagespaceShaderWaterDisplacementNormals() : BSImagespaceShader("ISWaterDisplacementNormals") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSISWaterDisplacementNormals";
+        pFXFilename = "ISWaterDisplacement";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("Time");
+        PixelConstantNamesA.Add("BlendAmount");
+        PixelConstantNamesA.Add("TextureOffset");
+        PixelConstantNamesA.Add("fDamp");
+        PixelConstantNamesA.Add("RainVars");
+        PixelConstantNamesA.Add("WadingVars");
+
+        TextureNamesA.Add("DisplaceMap");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "NORMALS";
         apMacros->Definition = "";

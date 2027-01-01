@@ -11,6 +11,7 @@
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 #undef BS_FILE
 #ifdef BS_ALT_BGSMOD_OBJECT   // some objects found this header by another path

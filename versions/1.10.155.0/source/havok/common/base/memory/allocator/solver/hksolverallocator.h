@@ -11,7 +11,7 @@ public:
     struct Element {
         HK_DECLARE_POD_TYPE();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Element);
-        char *getEnd();
+        char *getEnd() { return m_start + m_size; }
         char *m_start;
         int m_size;
     };
@@ -24,9 +24,9 @@ public:
     virtual void *bufAlloc(int &);
     virtual void bufFree(void *, int);
     bool canAllocSingleBlock(int);
-    int getBufferSize() const;
+    int getBufferSize() const { return static_cast<int>(m_bufferEnd - m_bufferStart); }
     virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;
-    virtual int getAllocatedSize(const void *, int) const;
+    virtual int getAllocatedSize(const void *obj, int numBytes) const { return numBytes; }
     virtual void resetPeakMemoryStatistics();
 private:
     void *allocate(int &, bool);

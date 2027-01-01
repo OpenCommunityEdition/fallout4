@@ -1,6 +1,7 @@
 #pragma once
 #include "bsresource/bsresourceconstants.h"
 #include "bsshader/imagespacedata.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nirect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -8,7 +9,6 @@
 
 class BSFixedString;
 class BSReadWriteLock;
-class BSTriShape;
 class ImageSpaceEffect;
 class ImageSpaceEffectParam;
 class ImageSpaceManager;
@@ -359,7 +359,7 @@ public:
         else
             --ForceNoBokehDepthOfField;
     }
-    NiPointer<BSTriShape> QDynamicScreenTriShape() const;
+    NiPointer<BSTriShape> QDynamicScreenTriShape() const { return spDynamicScreenTriShape; }
 protected:
     void InitEffects();
     void InitGeometry();

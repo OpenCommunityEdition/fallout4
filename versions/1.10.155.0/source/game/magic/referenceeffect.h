@@ -34,7 +34,7 @@ public:
     ReferenceEffect();
     virtual ~ReferenceEffect();
     static void SetUpdating(bool abVal) { bUpdating = abVal; }
-    static bool QUpdating();
+    static bool QUpdating() { return bUpdating; }
 
     template <class EffectForm, class HitEffect>
     static HitEffect *InstantiateTransientHitEffect(TESObjectREFR *apTarget, EffectForm *apForm, float afTime, TESObjectREFR *apFacingTarget,
@@ -67,11 +67,11 @@ public:
     virtual bool GetManagerHandlesSaveLoad() const { return pController ? pController->GetManagerHandlesSaveLoad() : true; }
     ReferenceEffectController *QController() const { return pController; }
     void SetController(ReferenceEffectController *apController) { pController = apController; }
-    BSPointerHandle<TESObjectREFR> QTarget() const;
+    BSPointerHandle<TESObjectREFR> QTarget() const { return hTarget; }
     Actor *GetTargetActor();
     BSPointerHandle<TESObjectREFR> QAimAtTarget() const;
     bool CheckAge() const;
-    bool GetFinished() const;
+    bool GetFinished() const { return bFinished; }
     void SetFinished(bool abFinished) { bFinished = abFinished; }
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);

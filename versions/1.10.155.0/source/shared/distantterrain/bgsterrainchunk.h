@@ -75,7 +75,7 @@ public:
     ~BGSTerrainChunk();
     BSLightingShaderProperty * GetShadeProperty();
     BGSTerrainNode *GetOwningNode() { return pNode; }
-    BSGeometry * GetMesh();
+    BSGeometry *GetMesh() { return spLandMesh; }
     BSMultiBoundNode *GetNode() { return spNode; }
     BSMultiBoundNode *GetWaterNode() { return spWaterNode; }
     bool GetDoneLoading();
@@ -89,7 +89,7 @@ public:
     static void UpdateMultiBoundVisibility(const NiCamera * apCamera, BSCullingProcess & aCullProc);
     static void AttachWater(const bool abAttach);
     static void SetMapMode(const bool abSet);
-    static unsigned int GetCurrentChunkCount();
+    static unsigned int GetCurrentChunkCount() { return iChunkCount; }
     static unsigned int GetManagerChunkCount(BGSTerrainManager * apManager);
     bool QHidden() { return !spLandMesh || spLandMesh->GetAppCulled(); }
     void Hide();

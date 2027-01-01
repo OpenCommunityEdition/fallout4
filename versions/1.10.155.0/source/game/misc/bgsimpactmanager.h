@@ -92,7 +92,7 @@ public:
     };
     class IBGSImpactHarvester {
     public:
-        virtual ~IBGSImpactHarvester();
+        virtual ~IBGSImpactHarvester() {}
         virtual BSContainer::ForEachResult operator()(const BGSImpactManagerDebugDatum &) = 0;
     };
     struct CollisionSoundHistoryItem {
@@ -139,11 +139,11 @@ public:
     bool PlayImpactEffect(TESObjectREFR *apRefObject, const char *apString, const char *apNodeString, const NiPoint3A &aPickDir,
                           float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
     void KnockAreaEffect(TESObjectREFR *apRefObject, float afMagnitude, float afRadius);
-    void EnableDebugDataCollection(unsigned int auiLogSize);
-    void DisableDebugDataCollection();
-    void ChangeDebugLogLevel(bool abIncrease);
-    BGSImpactManager::ISDD_LOG_LEVEL GetDebugLogLevel();
-    void HarvestDebugData(BGSImpactManager::IBGSImpactHarvester &arHarvester);
+    void EnableDebugDataCollection(unsigned int auiLogSize) { DebugManager.Enable(auiLogSize); }
+    void DisableDebugDataCollection() { DebugManager.Disable(); }
+    void ChangeDebugLogLevel(bool abIncrease) { DebugManager.ChangeDebugLogLevel(abIncrease); }
+    BGSImpactManager::ISDD_LOG_LEVEL GetDebugLogLevel() { return DebugManager.GetDebugLogLevel(); }
+    void HarvestDebugData(BGSImpactManager::IBGSImpactHarvester &arHarvester) { DebugManager.Harvest(arHarvester); }
 private:
     bool CollisionSoundPlayedRecently(const BGSImpactManager::CollisionSoundHistoryItem &arSearchItem, unsigned __int64 auiCurrentTime);
     void ApplyActorKnockEffect(Actor *apActor, const NiPoint3 &arSourceLocation, float afMagnitude, float afRadiusSqr);

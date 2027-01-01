@@ -849,7 +849,8 @@ template <class Factory>
 template <class FunctorType>
 bool EntryDB<Factory>::DemandUserCreate(const HandleType &arHandle, const FunctorType &arCreate) {
     if (arHandle && this->DemandUserCreateAction(GetPtr(arHandle)) == EntryDBBaseUtil::RA_LOAD) {
-        StorageType data = arCreate();
+        StorageType data;
+        arCreate(data);
         arHandle->SetData(data);
         this->PostDemandEntryAction(GetPtr(arHandle));
         return true;

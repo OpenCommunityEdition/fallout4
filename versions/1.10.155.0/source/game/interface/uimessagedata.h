@@ -92,7 +92,7 @@ public:
         ActiveOverlay,
         None,
     };
-    ConsoleData(ConsoleData::DataType aeType);
+    ConsoleData(ConsoleData::DataType aeType) : Type(aeType), pString(nullptr), pFile(nullptr) {}
     ConsoleData() : Type(None), pString(nullptr), pFile(nullptr) {}
     virtual ~ConsoleData();
     ConsoleData::DataType Type;
@@ -207,7 +207,7 @@ struct FaderData : public IUIMessageData {
 class InventoryUpdateData : public IUIMessageData {
 public:
     InventoryUpdateData() : hInventoryRef(BSUntypedPointerHandle<21, 5>::hNull), pUpdateObj(nullptr) {}
-    const BSPointerHandle<TESObjectREFR> QInventoryRef() const;
+    const BSPointerHandle<TESObjectREFR> QInventoryRef() const { return hInventoryRef; }
     const TESBoundObject *QUpdateObj() const { return pUpdateObj; }
     void SetInventoryRef(const BSPointerHandle<TESObjectREFR> &ahRef) { hInventoryRef = ahRef; }
     void SetUpdateObj(const TESBoundObject *apObj) { pUpdateObj = apObj; }

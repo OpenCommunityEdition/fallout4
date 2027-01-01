@@ -100,16 +100,16 @@ public:
     LoadedReferenceMap *GetActorsMap() { return &ActorsMap; }
     LoadedReferenceMap *GetContainersMap() { return &ContainersMap; }
     LoadedReferenceMap *GetAttractionMap() { return &AttractionMap; }
-    LoadedReferenceMap *GetWeaponsMap();
-    LoadedReferenceMap *GetAmmoMap();
+    LoadedReferenceMap *GetWeaponsMap() { return &WeaponsMap; }
+    LoadedReferenceMap *GetAmmoMap() { return &AmmoMap; }
     LoadedReferenceMap *GetItemsMap() { return &ItemsMap; }
     LoadedReferenceMap *GetTeleportDoorMap() { return &TeleportDoorMap; }
     LoadedReferenceMap *GetFurnitureMap() { return &FurnitureMap; }
-    LoadedReferenceMap *GetIdleMarkerMap();
+    LoadedReferenceMap *GetIdleMarkerMap() { return &IdleMarkerMap; }
     LoadedReferenceMap *GetMovableStaticsMap() { return &MovableStaticsMap; }
     LoadedReferenceMap *GetFormTypeMap(ENUM_FORM_ID aeFormType);
     LoadedReferenceMap *GetHeadtrackTargetsMap() { return &HeadtrackTargetsMap; }
-    LoadedReferenceMap *GetPoweredItemsMap();
+    LoadedReferenceMap *GetPoweredItemsMap() { return &PoweredItemsMap; }
     LoadedReferenceMap *GetDestructibleObjectsMap() { return &DestructibleObjectsMap; }
     void GatherObjects(FindObjectIterator &arIterator, unsigned int auiFindFlags);
     void EnumTeleportDoorsCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) const;

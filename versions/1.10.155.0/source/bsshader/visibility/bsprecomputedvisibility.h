@@ -35,8 +35,11 @@ public:
         if (pBuffer)
             memset(pBuffer, 0, CurrentBufferSize);
     }
-    bool TestBit(const int aBitIndex);
-    void SetBit(const int aBitIndex);
+    bool TestBit(const int aBitIndex) { return pBuffer ? (pBuffer[aBitIndex >> 5] & (1 << (aBitIndex & 31))) != 0 : false; }
+    void SetBit(const int aBitIndex) {
+        if (pBuffer)
+            pBuffer[aBitIndex >> 5] |= 1 << (aBitIndex & 31);
+    }
 private:
     unsigned int * pBuffer;  // 0x0
     int CurrentBufferSize;  // 0x8

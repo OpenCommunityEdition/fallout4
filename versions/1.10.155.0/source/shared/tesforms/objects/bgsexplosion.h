@@ -96,7 +96,7 @@ public:
     float GetInnerRadius() const { return Data.fInnerRadius; }
     float GetOuterRadius() const { return Data.fOuterRadius; }
     BGSImpactDataSet *GetImpactDataSet() const { return Data.pImpactDataSet; }
-    SOUND_LEVEL GetSoundLevel() const;
+    SOUND_LEVEL GetSoundLevel() const { return Data.eSoundLevel; }
     int GetSoundLevelValue() const;
     BGSProjectile *QSpawnProjectile() const { return Data.pSpawnProjectile; }
     const NiPoint3 &QProjectileVector() const { return Data.ProjectileVector; }
@@ -105,21 +105,21 @@ public:
     BGSExplosion::KnockDownMode GetKnockDownMode() const { return static_cast<KnockDownMode>((Data.uiFlags >> 2) & 3); }
     float GetPlacedObjectFadeDelay() const { return Data.fPlacedObjectFadeDelay; }
     STAGGER_MAGNITUDE QStaggerValue() const { return Data.eStaggerMagnitude; }
-    void SetForce(float afValue);
-    void SetDamage(float afValue);
-    void SetVerticalOffsetMult(float afValue);
-    void SetLight(TESObjectLIGH *apObject);
-    void SetSound1(BGSSoundDescriptorForm *apObject);
-    void SetSound2(BGSSoundDescriptorForm *apObject);
-    void SetInnerRadius(float afValue);
+    void SetForce(float afValue) { Data.fForce = afValue; }
+    void SetDamage(float afValue) { Data.fDamage = afValue; }
+    void SetVerticalOffsetMult(float afValue) { Data.fVerticalOffsetMult = afValue; }
+    void SetLight(TESObjectLIGH *apObject) { Data.pLight = apObject; }
+    void SetSound1(BGSSoundDescriptorForm *apObject) { Data.pSound1 = apObject; }
+    void SetSound2(BGSSoundDescriptorForm *apObject) { Data.pSound2 = apObject; }
+    void SetInnerRadius(float afValue) { Data.fInnerRadius = afValue; }
     void SetOuterRadius(float);
-    void SetImageSpaceRadius(float afValue);
-    void SetImpactDataSet(BGSImpactDataSet *apObject);
-    void SetSoundLevel(int aiLevel);
-    void SetSpawnProjectile(BGSProjectile *apProjectile);
+    void SetImageSpaceRadius(float afValue) { Data.fImageSpaceRadius = afValue; }
+    void SetImpactDataSet(BGSImpactDataSet *apObject) { Data.pImpactDataSet = apObject; }
+    void SetSoundLevel(int aiLevel) { Data.eSoundLevel = static_cast<SOUND_LEVEL>(aiLevel); }
+    void SetSpawnProjectile(BGSProjectile *apProjectile) { Data.pSpawnProjectile = apProjectile; }
     void SetProjectileVector(const NiPoint3 &);
-    void SetProjectileSpread(float afSpread);
-    void SetProjectileCount(unsigned int auiCount);
+    void SetProjectileSpread(float afSpread) { Data.fProjectileSpread = afSpread; }
+    void SetProjectileCount(unsigned int auiCount) { Data.uiProjectileCount = auiCount; }
     void SetKnockDownMode(BGSExplosion::KnockDownMode);
     void SetStaggerValue(STAGGER_MAGNITUDE);
     bool IsFlagSet(BGSExplosion::BGSExplosionFlags aeFlag) const { return (Data.uiFlags & aeFlag) != 0; }
@@ -128,7 +128,7 @@ public:
     BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType);
     BGSImpactData *GetImpactData(unsigned int aehkMatType);
     TESBoundObject *QImpactPlacedObject() const { return Data.pImpactPlacedObject; }
-    void SetImpactPlacedObject(TESBoundObject *apObj);
+    void SetImpactPlacedObject(TESBoundObject *apObj) { Data.pImpactPlacedObject = apObj; }
     BGSExplosion::EXPLOSION_TYPE GetType() const { return static_cast<EXPLOSION_TYPE>((Data.uiFlags >> 7) & 1); }
     bool GetHandlesMagicFindTargets() const { return (Data.uiFlags >> 7) & 1; }
     void TestHavokLayer();

@@ -5,6 +5,7 @@
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_cxform.h"
+#include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_states.h"
 
@@ -30,7 +31,7 @@ public:
         Mask_Up = 8,
         Mask_All = 15,
     };
-    ButtonRecord();
+    ButtonRecord() : Flags(0) { }
     bool MatchMouseState(Scaleform::GFx::ButtonRecord::MouseState) const;
     bool Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
     bool IsHitTest() const;
@@ -61,13 +62,19 @@ public:
     void InitEmptyButtonDef() { }
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Button; }
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
-    void SetScale9Grid(const Scaleform::Render::Rect<float> &);
-    Scaleform::Render::Rect<float> GetScale9Grid() const;
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float morphRatio) const { return Render::Rect<float>(0); }
+    void SetScale9Grid(const Scaleform::Render::Rect<float> & r) {
+        if (!pScale9Grid)
+            pScale9Grid = SF_HEAP_AUTO_NEW(this) Scale9Grid(r);
+        else
+            *pScale9Grid = r;
+    }
+
+    Scaleform::Render::Rect<float> GetScale9Grid() const { return pScale9Grid ? pScale9Grid->Rect : Render::Rect<float>(0); }
     bool HasScale9Grid() const;
     virtual unsigned int GetResourceTypeCode() const { return 0x8100; }
-    const Scaleform::GFx::ButtonRecord & GetRecordAt(unsigned __int64) const;
-    unsigned __int64 GetRecordsCount() const;
+    const Scaleform::GFx::ButtonRecord & GetRecordAt(unsigned __int64 i) const { return ButtonRecords[i]; }
+    unsigned __int64 GetRecordsCount() const { return ButtonRecords.GetSize(); }
     const Scaleform::GFx::ButtonActionBase * GetButtonAction(unsigned __int64) const;
     unsigned __int64 GetButtonActionsCount() const;
     void AddButtonAction(Scaleform::GFx::ButtonActionBase *);

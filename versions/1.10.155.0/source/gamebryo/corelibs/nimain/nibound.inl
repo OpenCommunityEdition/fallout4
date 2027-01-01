@@ -13,6 +13,7 @@ inline void NiBound::SetCenter(float fX, float fY, float fZ) {
 
 inline void NiBound::SetRadius(float fRadius) {
     m_fRadius = fRadius;
+    BSASSERT(43, !_isnan(m_fRadius) && _finite(m_fRadius), "Bad radius set on NiBound in SetRadius.");
 }
 
 inline const NiPoint3 &NiBound::GetCenter() const {
@@ -26,6 +27,7 @@ inline float NiBound::GetRadius() const {
 inline void NiBound::SetCenterAndRadius(const NiPoint3 &kCenter, float fRadius) {
     m_kCenter = kCenter;
     m_fRadius = fRadius;
+    BSASSERT(62, !_isnan(m_fRadius) && _finite(m_fRadius), "Bad radius set on NiBound in SetCenterAndRadius.");
 }
 
 inline bool NiBound::operator!=(const NiBound &kBound) {
@@ -44,15 +46,17 @@ inline int NiBound::WhichSide(const NiPlane &kPlane) const {
 }
 
 inline void NiBound::Update(const NiBound &bound, const NiTransform &xform) {
-    m_kCenter = (xform.m_Rotate * bound.m_kCenter) * xform.m_fScale;
+    m_kCenter = xform.m_fScale * (xform.m_Rotate * bound.m_kCenter);
     m_kCenter += xform.m_Translate;
     m_fRadius = bound.m_fRadius * xform.m_fScale;
+    BSASSERT(153, !_isnan(m_fRadius) && _finite(m_fRadius), "Bad radius set on NiBound in Update.");
 }
 
 inline void NiBound::Update(const NiTransform &xform) {
-    m_kCenter = (xform.m_Rotate * m_kCenter) * xform.m_fScale;
+    m_kCenter = xform.m_fScale * (xform.m_Rotate * m_kCenter);
     m_kCenter += xform.m_Translate;
     m_fRadius *= xform.m_fScale;
+    BSASSERT(223, !_isnan(m_fRadius) && _finite(m_fRadius), "Bad radius set on NiBound in Update.");
 }
 
 inline const NiBound &NiBound::operator=(const NiBound &aRhs) {

@@ -45,15 +45,15 @@ protected:
 public:
     bool Generate(const char *apInput);
     bool Debug(const char *apInput);
-    TESObjectCELL *QCell() const;
-    const BGSLOSGenQuadGrid *QQuadGrid() const;
-    const BGSLOSGenOcclusionArray *QOcclusionArray() const;
-    const BGSLOSGenHavok *QHavokData() const;
-    const BGSLOSGenLOSArray *QLOSArray() const;
+    TESObjectCELL *QCell() const { return pCell; }
+    const BGSLOSGenQuadGrid *QQuadGrid() const { return &QuadGrid; }
+    const BGSLOSGenOcclusionArray *QOcclusionArray() const { return &OcclusionArray; }
+    const BGSLOSGenHavok *QHavokData() const { return &HavokData; }
+    const BGSLOSGenLOSArray *QLOSArray() const { return &LOSArray; }
     const BGSLOSGenGridConstructor *QGridConstructor() const;
-    const BGSLOSGenParallelTaskManager *QParallelTaskManager() const;
-    const BGSLOSGenQuad *QCentralQuad() const;
-    const NiPoint3 &QCentralPoint() const;
+    const BGSLOSGenParallelTaskManager *QParallelTaskManager() const { return &ParallelTaskManager; }
+    const BGSLOSGenQuad *QCentralQuad() const { return pCentralQuad; }
+    const NiPoint3 &QCentralPoint() const { return CentralPoint; }
     void Update();
     NiNode *QDebugGeometry() const;
     void CreateDebugGeometry();

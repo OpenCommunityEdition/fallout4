@@ -3,6 +3,7 @@
 #include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include <float.h>
 
 template <class T> class NiTPrimitiveArray;
 

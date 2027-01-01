@@ -81,14 +81,14 @@ public:
     Container(const BGSMod::Container &arCopy, const BGSMod::Container::Data &arData);
     Container(const BGSMod::Container &arCopy);
     Container(const BGSMod::Container::Data &arCopy);
-    Container();
+    Container() : BSTDataBuffer<2, BSDataBufferHeapAllocator>(0) {}
     void Set(const BGSMod::Container::Data &arData);
     void CollectAttachments(const INSTANCE_FILTER &arFilter, BSScrapArray<BGSMod::Attachment::Instance> &arOutModA, BSScrapArray<const BGSKeyword *> &arOutParentA, BSScrapArray<BSTTuple<const BGSKeyword *, unsigned int> > &arUsedParentsA) const;
     static BSTDataBuffer<1, BSDataBufferHeapAllocator> *MakeInstance(const BSScrapArray<const BGSMod::Container *> &arContA, BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32> *apModsA, TESForm *apParentForm, const INSTANCE_FILTER &arFilter);
     BGSMod::Attachment::Instance *Attachments(unsigned int &arCount) const {
         return GetBuffer<BGSMod::Attachment::Instance>(0, arCount);
     }
-    BGSMod::Property::Mod *PropertyMods(unsigned int &arCount) const;
+    BGSMod::Property::Mod *PropertyMods(unsigned int &arCount) const { return GetBuffer<BGSMod::Property::Mod>(1, arCount); }
     BGSMod::Container::Data &GetData(BGSMod::Container::Data &arDest) const {
         arDest.AttachmentA = Attachments(arDest.uiAttachmentCount);
         arDest.PropertyModA = PropertyMods(arDest.uiPropertyModCount);

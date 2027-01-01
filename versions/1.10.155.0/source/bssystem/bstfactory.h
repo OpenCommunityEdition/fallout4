@@ -4,7 +4,11 @@
 #include "bscore/bststatichashmap.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTFACTORY   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSSystem/BSTFactory.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bssystem\\BSTFactory.h"
+#endif
 
 // The factories of a kind, by name. Each registers itself with an AutoRegisterFactory.
 template <class T, class U, int V, template <class> class SingletonPolicy = BSTSingletonImplicit>
@@ -18,7 +22,7 @@ public:
     bool RegisterFactory(const T &arName, const U *apFactory) {
         BSASSERT(101, apFactory, "nullptr pointer passed in to RegisterFactory()");
         const U *pdummy = nullptr;
-        BSASSERT(105, !Factories.GetAt(arName, pdummy) || !pdummy,
+        BSASSERT(105, (Factories.GetAt(arName, pdummy), !pdummy),
                  "Registering a factory multiple times is not supported; have you accidentally placed an AutoCreateFactory in a header?");
         Factories.SetAt(arName, apFactory);
         return true;
@@ -45,6 +49,6 @@ template <class T, class FactoryManager>
 class AutoRegisterFactory : public T {
 public:
     AutoRegisterFactory(const typename FactoryManager::IdentifierT &aIdentifier) {
-        FactoryManager::QInstance().RegisterFactory(aIdentifier, this);
+        FactoryManager::QInstance().RegisterFactory(aIdentifier, static_cast<const T *>(this));
     }
 };

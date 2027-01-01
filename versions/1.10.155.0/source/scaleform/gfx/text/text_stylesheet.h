@@ -15,8 +15,13 @@ namespace Text {
 
 struct StyleKey {
     StyleKey(Scaleform::Render::Text::StyleManagerBase::KeyType, const Scaleform::String &);
-    StyleKey();
-    void Set(Scaleform::Render::Text::StyleManagerBase::KeyType, const Scaleform::String &);
+    StyleKey() : Type(Render::Text::StyleManagerBase::CSS_None) { }
+    void Set(Scaleform::Render::Text::StyleManagerBase::KeyType type, const Scaleform::String & value) {
+        Type = type;
+        Value = value;
+        HashValue = String::BernsteinHashFunction(Value.ToCStr(), Value.GetSize());
+    }
+
     Scaleform::Render::Text::StyleManagerBase::KeyType Type;  // 0x0
     Scaleform::StringLH Value;  // 0x8
     unsigned __int64 HashValue;  // 0x10
@@ -26,11 +31,11 @@ template <class T>
 class StyleHashFunc {
 public:
     typedef T ValueType;
-    // TODO operator(): DEPENDENT operator()(const T &)
-    // TODO GetCachedHash: DEPENDENT GetCachedHash(const T &)
-    // TODO SetCachedHash: DEPENDENT SetCachedHash(T &, DEPENDENT)
-    static const T & GetValue(const T &);
-    static T & GetValue(T &);
+    UPInt operator()(const T &key) const { return key.HashValue; }
+    static UPInt GetCachedHash(const T &key) { return key.HashValue; }
+    static void SetCachedHash(T &key, UPInt hash) { key.HashValue = hash; }
+    static const T &GetValue(const T &key) { return key; }
+    static T &GetValue(T &key) { return key; }
 };
 
 class StyleManager : public Scaleform::Render::Text::StyleManagerBase {
@@ -41,7 +46,7 @@ public:
         LoadingFinished,
         Error,
     };
-    StyleManager();
+    StyleManager() : State(Ready) { }
     virtual ~StyleManager();
     bool ParseCSS(const wchar_t *, unsigned __int64);
     bool ParseCSS(const char *, unsigned __int64);
@@ -53,17 +58,21 @@ public:
     void ClearStyles();
     void ClearStyle(Scaleform::Render::Text::StyleManagerBase::KeyType, const char *, unsigned __int64);
     void ClearStyle(Scaleform::Render::Text::StyleManagerBase::KeyType, const Scaleform::String &);
-    const Scaleform::GFx::Text::StyleKey & GetTempStyleKey(Scaleform::Render::Text::StyleManagerBase::KeyType, const Scaleform::String &) const;
+    const Scaleform::GFx::Text::StyleKey & GetTempStyleKey(Scaleform::Render::Text::StyleManagerBase::KeyType type, const Scaleform::String & value) const {
+        TempKey.Set(type, value);
+        return TempKey;
+    }
+
     bool IsReady() const;
-    bool IsLoading() const;
-    bool IsLoadingFinished() const;
-    bool IsError() const;
-    void SetState(Scaleform::GFx::Text::StyleManager::States);
-    void SetReady() const;
+    bool IsLoading() const { return State == Loading; }
+    bool IsLoadingFinished() const { return State == LoadingFinished; }
+    bool IsError() const { return State == Error; }
+    void SetState(Scaleform::GFx::Text::StyleManager::States state) { State = state; }
+    void SetReady() const { State = Ready; }
 private:
     Scaleform::HashUncachedLH<Scaleform::GFx::Text::StyleKey, Scaleform::Render::Text::Style *, Scaleform::GFx::Text::StyleHashFunc<Scaleform::GFx::Text::StyleKey>, 325> Styles;  // 0x8
-    Scaleform::GFx::Text::StyleKey TempKey;  // 0x10
-    Scaleform::GFx::Text::StyleManager::States State;  // 0x28
+    mutable Scaleform::GFx::Text::StyleKey TempKey;  // 0x10
+    mutable Scaleform::GFx::Text::StyleManager::States State;  // 0x28
 };
 
 }  // namespace Text

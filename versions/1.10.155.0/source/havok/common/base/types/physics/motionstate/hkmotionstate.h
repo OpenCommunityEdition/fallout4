@@ -16,10 +16,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMotionState);
     hkMotionState();
     void initMotionState(const hkVector4f &, const hkQuaternionf &);
-    const hkTransformf &getTransform() const;
+    const hkTransformf &getTransform() const { return m_transform; }
     hkTransformf &getTransform();
     hkSweptTransformf &getSweptTransform();
-    const hkSweptTransformf &getSweptTransform() const;
+    const hkSweptTransformf &getSweptTransform() const { return m_sweptTransform; }
     static const hkInternalClassMember Members[];
 protected:
     hkTransformf m_transform;

@@ -203,7 +203,10 @@ public:
     TESForm *QFormToLoad() const { return pFormToLoad; }
     TESBoundObject *QBound() const { return pBound; }
     TESObjectREFR *QTempREFR() const { return pTempRef; }
-    const BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1> &QModelHandles() const;
+    const BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1> &QModelHandles() const {
+        return QRequestedHandles();
+    }
+
     float QAlpha() const { return fAlpha; }
     void SetAlpha(float afAlpha) { fAlpha = afAlpha; }
     unsigned int QID() const { return uiUniqueIndex; }

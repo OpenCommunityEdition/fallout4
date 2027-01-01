@@ -16,7 +16,16 @@ public:
 
 class BSImagespaceShaderCopy : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopy();
+    BSImagespaceShaderCopy() : BSImagespaceShader("ISCopy") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopy";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = 0;
         apMacros->Definition = 0;
@@ -27,7 +36,18 @@ public:
 
 class BSImagespaceShaderCopyScaleBias : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopyScaleBias();
+    BSImagespaceShaderCopyScaleBias() : BSImagespaceShader("ISCopyScaleBias") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopyScaleBias";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+
+        VertexConstantNamesA.Add("ScaleBias");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "SCALE_BIAS";
         apMacros->Definition = "";
@@ -40,7 +60,16 @@ public:
 
 class BSImagespaceShaderCopyVisAlpha : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopyVisAlpha();
+    BSImagespaceShaderCopyVisAlpha() : BSImagespaceShader("ISCopyVisAlpha") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopyVisAlpha";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "VIS_ALPHA";
         apMacros->Definition = "";
@@ -53,7 +82,18 @@ public:
 
 class BSImagespaceShaderTextureMask : public BSImagespaceShader {
 public:
-    BSImagespaceShaderTextureMask();
+    BSImagespaceShaderTextureMask() : BSImagespaceShader("ISCopyTextureMask") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderTextureMask";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+
+        VertexConstantNamesA.Add("RotationMatrix");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "MASK";
         apMacros->Definition = "";
@@ -65,7 +105,18 @@ public:
 
 class BSImagespaceShaderGreyScale : public BSImagespaceShader {
 public:
-    BSImagespaceShaderGreyScale();
+    BSImagespaceShaderGreyScale() : BSImagespaceShader("ISCopyGreyScale") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderGreyScale";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+
+        PixelConstantNamesA.Add("ColorSelect");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "GREYSCALE";
         apMacros->Definition = "";
@@ -77,7 +128,16 @@ public:
 
 class BSImagespaceShaderDownsampleDepth : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDownsampleDepth();
+    BSImagespaceShaderDownsampleDepth() : BSImagespaceShader("ISCopyDownsampleDepth") {
+        pTextures.SetSize(1);
+        pTechniqueName = "BSImagespaceShaderDownsampleDepth";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
@@ -94,7 +154,17 @@ public:
 
 class BSImagespaceShaderCopyStencil : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopyStencil();
+    BSImagespaceShaderCopyStencil() : BSImagespaceShader("ISCopyStencil") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopyStencil";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Stencil");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int auiValue) { return BeginTechnique(0, 0, 0, 0); }
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
@@ -111,7 +181,17 @@ public:
 
 class BSImagespaceShaderCopyWaterMask : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopyWaterMask();
+    BSImagespaceShaderCopyWaterMask() : BSImagespaceShader("ISCopyWaterMask") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopyWaterMask";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Stencil");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int auiValue) { return BeginTechnique(0, 0, 0, 0); }
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
@@ -128,7 +208,17 @@ public:
 
 class BSImagespaceShaderCopyShadowMapToArray : public BSImagespaceShader {
 public:
-    BSImagespaceShaderCopyShadowMapToArray();
+    BSImagespaceShaderCopyShadowMapToArray() : BSImagespaceShader("ISCopyShadowMapToArray") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderCopyShadowMapToArray";
+        pFXFilename = "ISCopy";
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int auiValue) { return BeginTechnique(0, 0, 0, 0); }
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}

@@ -38,15 +38,15 @@ public:
     BSPathingLocation & QLocation() { return Location; }
     const BSPathingLocation & QLocation() const { return Location; }
     float QTangent() const { return Tangent; }
-    void SetTangent(const float aTangent);
+    void SetTangent(const float aTangent) { Tangent = aTangent; }
     BSPathingStart::START_TANGENT_TYPE QTangentType() const {
         return static_cast<BSPathingStart::START_TANGENT_TYPE>(Location.QClientByte() & 3);
     }
-    void SetTangentType(BSPathingStart::START_TANGENT_TYPE aeType);
+    void SetTangentType(BSPathingStart::START_TANGENT_TYPE aeType) { Location.SetClientByteMasked(aeType, START_TANGENT_MASK); }
     bool QSelected() const { return ((Location.QClientByte() >> 2) & 1) != 0; }
-    void SetSelected(bool aValue);
+    void SetSelected(bool aValue) { Location.SetClientByteMasked(aValue ? SELECTED : 0, SELECTED); }
     bool QStartsMoving() const { return ((Location.QClientByte() >> 3) & 1) != 0; }
-    void SetStartsMoving(bool aValue);
+    void SetStartsMoving(bool aValue) { Location.SetClientByteMasked(aValue ? STARTS_MOVING : 0, STARTS_MOVING); }
     bool ResolveNavMeshInfo();
     bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Location.ResolveNavMeshInfo(arFilter); }
     bool ResolveToClosestNavmeshAndTriangle();

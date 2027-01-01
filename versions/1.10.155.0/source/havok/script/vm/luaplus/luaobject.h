@@ -116,6 +116,11 @@ public:
     void RemoveFromLinkedList();
     void ChangeState(hkbInternal::LuaPlus::LuaState *);
     void SimplePush() const;
+private:
+    // RAW: without metamethods
+    template <class Key, int RAW> hkbInternal::LuaPlus::LuaObject GetByType(const Key key) const;
+    template <class Key, class Value, int RAW> void SetByType(const Key key, const Value value);
+public:
     hkbInternal::LuaPlus::LuaState * m_state;  // 0x0
     hkbInternal::HksObject m_object;  // 0x8
     hkbInternal::LuaPlus::LuaObject * m_next;  // 0x18

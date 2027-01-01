@@ -42,7 +42,7 @@ class BarterMenu : public ContainerMenuBase {
 public:
     struct ItemBarterData {
         ItemBarterData(const BarterMenu::ItemBarterData &) : CapsOwedByPlayer(0) {}
-        ItemBarterData();
+        ItemBarterData() : CapsOwedByPlayer(0) {}
 
         int GetBarterQuantity() const {
             int iQuantity = 0;

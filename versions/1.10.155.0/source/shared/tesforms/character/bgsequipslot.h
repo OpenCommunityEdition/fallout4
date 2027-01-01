@@ -66,30 +66,24 @@ public:
     template <class CheckFunctor, class Functor>
     BSContainer::ForEachResult ForEachBaseSlot(const CheckFunctor &arCheckSlotFunctor, const Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        if (ParentSlotA.QSize() > 0) {
-            if (arCheckSlotFunctor(this)) {
-                eresult = ParentSlotA.ForEach([&](const BGSEquipSlot *apEquipSlot) -> BSContainer::ForEachResult {
-                    return apEquipSlot->ForEachBaseSlot(arCheckSlotFunctor, arFunctor);
-                });
-            }
-        } else {
+        if (ParentSlotA.QSize())
+            eresult = arCheckSlotFunctor(this) ? ParentSlotA.ForEach([&](const BGSEquipSlot *apEquipSlot) -> BSContainer::ForEachResult {
+                return apEquipSlot->ForEachBaseSlot(arCheckSlotFunctor, arFunctor);
+            }) : BSContainer::Continue;
+        else
             eresult = arFunctor(this);
-        }
         return eresult;
     }
 
     template <class CheckFunctor, class Functor>
     BSContainer::ForEachResult ForEachSlot(const CheckFunctor &arCheckSlotFunctor, const Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        if (ParentSlotA.QSize() > 0 && !QUseAllParents()) {
-            if (arCheckSlotFunctor(this)) {
-                eresult = ParentSlotA.ForEach([&](const BGSEquipSlot *apEquipSlot) -> BSContainer::ForEachResult {
-                    return apEquipSlot->ForEachSlot(arCheckSlotFunctor, arFunctor);
-                });
-            }
-        } else {
+        if (ParentSlotA.QSize() && !QUseAllParents())
+            eresult = arCheckSlotFunctor(this) ? ParentSlotA.ForEach([&](const BGSEquipSlot *apEquipSlot) -> BSContainer::ForEachResult {
+                return apEquipSlot->ForEachSlot(arCheckSlotFunctor, arFunctor);
+            }) : BSContainer::Continue;
+        else
             eresult = arFunctor(this);
-        }
         return eresult;
     }
 protected:

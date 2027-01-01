@@ -1,14 +1,14 @@
 #pragma once
 #include <functional>
 #include "bscore/memorymanager.h"
+#include "bssystemutilities/bsgamedatasystemutility.h"
+#include "bssystemutilities/bsmsgdialogsystemutility.h"
+#include "bssystemutilities/bssavedatasystemutility.h"
+#include "bssystemutilities/bssysinfosystemutility.h"
 
 class BSCacheDriveSystemUtility;
 class BSDiscBootSystemUtility;
-class BSGameDataSystemUtility;
 class BSInputDevice;
-class BSMsgDialogSystemUtility;
-class BSSaveDataSystemUtility;
-class BSSysInfoSystemUtility;
 class BSSystemUtilitiesStrings;
 class BSSystemUtility;
 
@@ -105,11 +105,11 @@ public:
     const void * QTitleNetworkSignature();
     int QRegion();
     BSDiscBootSystemUtility & QDiscBootUtility();
-    BSMsgDialogSystemUtility & QMsgDialogUtility();
-    BSSaveDataSystemUtility & QSaveDataUtility();
-    BSSysInfoSystemUtility & QSystemInfoUtility();
+    BSMsgDialogSystemUtility & QMsgDialogUtility() { return BSMsgDialogSystemUtility::QInstance(); }
+    BSSaveDataSystemUtility & QSaveDataUtility() { return BSSaveDataSystemUtility::QInstance(); }
+    BSSysInfoSystemUtility & QSystemInfoUtility() { return BSSysInfoSystemUtility::QInstance(); }
     BSSystemUtilitiesStrings & QSystemStringsUtility();
-    BSGameDataSystemUtility & QGameDataUtility();
+    BSGameDataSystemUtility & QGameDataUtility() { return BSGameDataSystemUtility::QInstance(); }
     BSCacheDriveSystemUtility & QCacheDriveUtility();
     void SetEventNotificationCallback(void (*apCallback)(BSSystemUtility::EVENT_NOTIFICATION)) { pEventNotificationCallback = apCallback; }
     void SetFocusNotificationCallback(void (*)(bool));

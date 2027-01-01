@@ -1,4 +1,5 @@
 #pragma once
+#include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstarrayalg.h"

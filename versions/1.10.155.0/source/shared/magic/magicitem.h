@@ -135,7 +135,7 @@ public:
     bool IsLoading();
     void Unload(bool);
     void ForAllPreloadables(MagicItem::PreloadableVisitor & arVisitor);
-    unsigned int QPreloadCount() const;
+    unsigned int QPreloadCount() const { return uiPreloadCount; }
     static int GetSummonedCreatureLoadedCount();
     static void IncSummonedCreatureLoadedCount();
     static void DecSummonedCreatureLoadedCount();

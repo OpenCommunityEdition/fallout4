@@ -107,7 +107,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::CheckTypeTF SelfType;
     typedef Scaleform::GFx::AS3::Instances::ThunkFunction ParentType;
 protected:
-    CheckTypeTF(Scaleform::GFx::AS3::InstanceTraits::ThunkFunction &, const Scaleform::GFx::AS3::ThunkInfo &, const Scaleform::GFx::AS3::Class &);
+    CheckTypeTF(Scaleform::GFx::AS3::InstanceTraits::ThunkFunction &tr, const Scaleform::GFx::AS3::ThunkInfo &func, const Scaleform::GFx::AS3::Class &cls);
 public:
     virtual void ExecuteUnsafe(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void Execute(const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
@@ -177,8 +177,8 @@ public:
     Scaleform::GFx::ASString GetFunctionName(const Scaleform::GFx::AS3::Value &) const;
     static const Scaleform::GFx::AS3::ThunkInfo & GetApplyThunkInfo();
     static const Scaleform::GFx::AS3::ThunkInfo & GetCallThunkInfo();
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
-    Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const;
+    Scaleform::GFx::AS3::VMAbcFile &GetFile() const { return *File; }
+    Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const { return MethodInfoInd; }
     Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInfoInd() const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMBI() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType() const;
@@ -186,7 +186,7 @@ public:
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript & GetGOS() const;
 private:
     void RegisterSlots();
-    static const Scaleform::GFx::AS3::ThunkInfo & GetThunkInfo(unsigned __int64);
+    static const Scaleform::GFx::AS3::ThunkInfo &GetThunkInfo(UPInt ind) { return f[ind]; }
     static const Scaleform::GFx::AS3::TypeInfo * tit[5];
     static const Scaleform::GFx::AS3::ThunkInfo f[3];
     const Scaleform::GFx::AS3::Abc::MiInd MethodInfoInd;  // 0xf0
@@ -209,7 +209,7 @@ public:
     Scaleform::GFx::AS3::InstanceTraits::Thunk & GetThunkTraits() const { return *ThunkTraits; }
     Scaleform::GFx::AS3::InstanceTraits::ThunkFunction & GetThunkFunctionTraits() const { return *ThunkFunctionTraits; }
     Scaleform::GFx::AS3::InstanceTraits::MethodInd & GetMethodIndTraits() const { return *MethodIndTraits; }
-    Scaleform::GFx::AS3::InstanceTraits::VTableInd & GetVTableTraits() const;
+    Scaleform::GFx::AS3::InstanceTraits::VTableInd &GetVTableTraits() const { return *VTableTraits; }
     virtual bool Coerce(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
     bool CoerceValue(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
 private:
@@ -236,7 +236,7 @@ public:
 protected:
     Scaleform::GFx::AS3::ClassTraits::Function & GetClassTraits();
 public:
-    const Scaleform::GFx::AS3::ClassTraits::Function & GetClassTraits() const;
+    const Scaleform::GFx::AS3::ClassTraits::Function &GetClassTraits() const { return static_cast<const Scaleform::GFx::AS3::ClassTraits::Function &>(GetTraits()); }
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::Function> MakeInstance(Scaleform::GFx::AS3::VMAbcFile &, const unsigned long, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::ThunkFunction> MakeThunkFunction(const Scaleform::GFx::AS3::ThunkInfo &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::CheckTypeTF> MakeCheckTypeInstance(const Scaleform::GFx::AS3::Class &, const Scaleform::GFx::AS3::ThunkInfo &) const;
@@ -247,6 +247,18 @@ private:
 };
 
 }  // namespace Classes
+
+inline Instances::CheckTypeTF::CheckTypeTF(InstanceTraits::ThunkFunction &tr, const ThunkInfo &func, const Class &cls) :
+    ThunkFunction(tr, func), DataTypeClass(cls) {
+}
+
+inline const InstanceTraits::Function &Instances::Function::GetInstanceTraitsFunction() const {
+    return static_cast<const InstanceTraits::Function &>(GetTraits());
+}
+
+inline VMAbcFile &Instances::Function::GetFile() const { return GetInstanceTraitsFunction().GetFile(); }
+
+inline const Abc::Multiname &Instances::Function::GetReturnType() const { return GetInstanceTraitsFunction().GetReturnType(); }
 
 }  // namespace AS3
 

@@ -26,24 +26,39 @@ public:
     void Read(BSPathingStreamRead & arStream);
     void Write(BSPathingStreamWrite & arStream) const;
     BSPathingNode * Copy() const;
-    const BSPathingLocation & GetLocation() const;
-    void SetLocation(const BSPathingLocation & arLocation);
-    const NiPoint3 & GetTangent() const;
+    const BSPathingLocation & GetLocation() const { return Location; }
+    void SetLocation(const BSPathingLocation & arLocation) { Location = arLocation; }
+    const NiPoint3 & GetTangent() const { return Tangent; }
     void GetSplineKey(BSPathingSplineKey &) const;
     void CreateDrawNode(NiPointer<NiNode> &);
-    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & GetCell() const;
-    void SetTangent(const NiPoint3 & arTangent);
+    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & GetCell() const { return Location.GetCell(); }
+    void SetTangent(const NiPoint3 & arTangent) { Tangent = arTangent; }
     void SetActionAtNode(const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspActionAtNode);
     bool IsTeleportDoorNode() const;
     bool HasActionAtNode() const;
     void SetTeleportDoor(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor);
-    void SetTransitionFlag(bool abFlag);
+    void SetTransitionFlag(bool abFlag) {
+        if (abFlag)
+            Location.SetClientByte(Location.QClientByte() | 4);
+        else
+            Location.SetClientByte(Location.QClientByte() & ~4);
+    }
     bool IsTransitionNode() const;
-    void SetUnderwaterFlag(bool abFlag);
-    bool IsUnderwaterNode() const;
-    void SetWaypointNode(bool abFlag);
+    void SetUnderwaterFlag(bool abFlag) {
+        if (abFlag)
+            Location.SetClientByte(Location.QClientByte() | 0x10);
+        else
+            Location.SetClientByte(Location.QClientByte() & ~0x10);
+    }
+    bool IsUnderwaterNode() const { return ((Location.QClientByte() >> 4) & 1) != 0; }
+    void SetWaypointNode(bool abFlag) {
+        if (abFlag)
+            Location.SetClientByte(Location.QClientByte() | 8);
+        else
+            Location.SetClientByte(Location.QClientByte() & ~8);
+    }
     bool IsWaypointNode() const;
-    const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & GetActionAtNode() const;
+    const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & GetActionAtNode() const { return spActionAtNode; }
     bool GetActionAtNode(BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspRetAction) const;
     void PrintDebugText(IDebugText * apDebugText);
 private:

@@ -20,6 +20,7 @@ template <class T> class BSScrapArray;
 template <int T> class BSStaticStringT;
 
 class IAnimationGraphManagerHolder {
+    friend class IAnimationGraphManagerLoadingTask;
 protected:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool NotifyAnimationGraphImpl(const BSFixedString & arEventName);
@@ -140,7 +141,7 @@ protected:
     IAnimationGraphManagerLoadingTask(const BSStaticStringT<260> * apProjectFilenameA, unsigned int auiCount, IO_TASK_PRIORITY aePriority);
     IAnimationGraphManagerLoadingTask(const BSScrapArray<BSStaticStringT<260> > & apProjectFilename, IO_TASK_PRIORITY aePriority);
     IAnimationGraphManagerLoadingTask(const char * apProjectFilename, IO_TASK_PRIORITY aePriority);
-    void ClearCurrentManager(IAnimationGraphManagerHolder & arAnimationGraphManagerHolder);
+    void ClearCurrentManager(IAnimationGraphManagerHolder & arAnimationGraphManagerHolder) { arAnimationGraphManagerHolder.ClearAnimationGraphManager(); }
     void SetDefaultTargets();
 private:
     virtual void DoRequestHandles();

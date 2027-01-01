@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitpointerlist.h"
 
 class BSCullingProcess;
@@ -27,7 +28,6 @@ class NiFrustum;
 class NiLight;
 class NiNode;
 class NiPoint3;
-class NiTexture;
 template <class T> class NiTListItem;
 
 template <class T>
@@ -170,13 +170,13 @@ public:
     float QFalloffPower() const { return fRadius; }
     void SetCosSpotlightAngle(float afAngle) { fCenterAndHalfExtents[1] = afAngle; }
     float QCosSpotlightAngle() const { return fCenterAndHalfExtents[1]; }
-    void SetGoboTexture(NiTexture * apGoboTexture);
+    void SetGoboTexture(NiTexture * apGoboTexture) { spGoboTexture = apGoboTexture; }
     NiTexture * QGoboTexture() { return spGoboTexture; }
     void SetShapeCenterAndScale(float aCx, float aCy, float aCz, float aSx, float aSy, float aSz);
     const NiPoint3A QShapeCenter() { return NiPoint3A(fRadius, fSpotParam[1], fCenterAndHalfExtents[2]); }
     const NiPoint3A QShapeScale() { return NiPoint3A(fCenterAndHalfExtents[3], fCenterAndHalfExtents[4], fCenterAndHalfExtents[5]); }
     const NiMatrix3 & QShapeRotation() const { return kShapeRotation; }
-    void SetShapeRotation(const NiMatrix3 & aRotation);
+    void SetShapeRotation(const NiMatrix3 & aRotation) { kShapeRotation = aRotation; }
     void UpdateGoboProjection();
     unsigned int QLensFlareFrameCount() const { return LensFlareFrameCount; }
     void SetLensFlareFrameCount(unsigned int aCount) { LensFlareFrameCount = aCount; }

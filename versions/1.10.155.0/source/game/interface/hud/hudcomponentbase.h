@@ -36,6 +36,9 @@ public:
     bool IsWidgetDisplayEnabled() const;
     void OnRegisterFlashElements();
     bool QAreFlashElementsRegistered() const;
+#ifdef BETAVERSION
+    const char *QPerfStringLiteral() const { return pPerfStringLiteral; }
+#endif
 protected:
     float QFadePerSecond() const { return fFadePerSecond; }
     void SetFadePerSecond(float afFadePerSecond) { fFadePerSecond = afFadePerSecond; }

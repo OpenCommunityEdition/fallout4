@@ -137,7 +137,7 @@ public:
 protected:
     void SetContainerRef(BSPointerHandle<TESObjectREFR> ahContainerRef);
     void SetContainerMenuMode(ContainerMenuMode aeMode);
-    const BSPointerHandle<TESObjectREFR> &QContainerRef() const;
+    const BSPointerHandle<TESObjectREFR> &QContainerRef() const { return hContainerRef; }
     ContainerMenuMode QContainerMenuMode() const { return eMode; }
     bool QMenuOpening() const { return bMenuOpening; }
     void InspectItem();

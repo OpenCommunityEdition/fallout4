@@ -1,9 +1,17 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+
+#undef BS_FILE
+#ifdef BS_ALT_BSFLATTENEDBONETREE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSFlattenedBoneTree.h"
+#else
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Gamebryo\\CoreLibs\\NiMain/BSFlattenedBoneTree.h"
+#endif
 
 class BSFixedString;
 class BSFlattenedBoneRef;
@@ -220,28 +228,31 @@ protected:
 };
 
 inline NiAVObject *BSFlattenedBoneRef::DemandBoneNode() const {
+    BSASSERT(438, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     NiAVObject *pNode = spBaseObj;
     if (iBone >= 0 && pNode) {
         bool bDefer = false;
-        pNode = static_cast<BSFlattenedBoneTree *>(pNode)->GetOrCreateBoneNode(iBone, bDefer);
+        pNode = NiAssertCast(BSFlattenedBoneTree, pNode)->GetOrCreateBoneNode(iBone, bDefer);
     }
     return pNode;
 }
 
 inline const BSFixedString &BSFlattenedBoneRef::GetName() const {
+    BSASSERT(450, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     const BSFixedString &rEmpty = BSFixedString::QEmptyString();
     if (spBaseObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneName(iBone);
+            return NiAssertCast(BSFlattenedBoneTree, QBaseObject())->GetBoneName(iBone);
         return spBaseObj->GetName();
     }
     return rEmpty;
 }
 
 inline bool BSFlattenedBoneRef::GetParent(BSFlattenedBoneRef &arOutParent) const {
+    BSASSERT(491, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     if (spBaseObj) {
         if (iBone >= 0) {
-            arOutParent.SetBoneIndex(static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneParent(iBone));
+            arOutParent.SetBoneIndex(NiAssertCast(BSFlattenedBoneTree, QBaseObject())->GetBoneParent(iBone));
             arOutParent.SetBaseObject(spBaseObj);
             return true;
         }
@@ -255,64 +266,92 @@ inline bool BSFlattenedBoneRef::GetParent(BSFlattenedBoneRef &arOutParent) const
 }
 
 inline void BSFlattenedBoneRef::SetRotate(const NiMatrix3 &arRotate) const {
+    BSASSERT(569, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     if (spBaseObj) {
         if (iBone >= 0)
-            static_cast<BSFlattenedBoneTree *>(QBaseObject())->SetBoneRotate(iBone, arRotate);
+            NiAssertCast(BSFlattenedBoneTree, QBaseObject())->SetBoneRotate(iBone, arRotate);
         else
             spBaseObj->SetRotate(arRotate);
     }
 }
 
-inline const NiMatrix3 & BSFlattenedBoneRef::GetRotate() const {
+inline const NiMatrix3 &BSFlattenedBoneRef::GetRotate() const {
+    BSASSERT(618, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     if (spBaseObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneRotate(iBone);
+            return NiAssertCast(BSFlattenedBoneTree, QBaseObject())->GetBoneRotate(iBone);
         return spBaseObj->GetRotate();
     }
     return NiMatrix3::IDENTITY;
 }
 
-inline const NiTransform & BSFlattenedBoneRef::GetLocalTransform() const {
-    if (spBaseObj) {
+inline const NiTransform &BSFlattenedBoneRef::GetLocalTransform() const {
+    BSASSERT(728, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
+    NiAVObject *pObj = spBaseObj;
+    const NiTransform *pResult;
+    if (pObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneLocalTransform(iBone);
-        return spBaseObj->GetLocalTransform();
+            pResult = &NiAssertCast(BSFlattenedBoneTree, pObj)->GetBoneLocalTransform(iBone);
+        else
+            pResult = &pObj->GetLocalTransform();
+    } else {
+        pResult = &NiTransform::IDENTITY;
     }
-    return NiTransform::IDENTITY;
+    return *pResult;
 }
 
-inline const NiPoint3 & BSFlattenedBoneRef::GetWorldTranslate() const {
-    if (spBaseObj) {
+inline const NiPoint3 &BSFlattenedBoneRef::GetWorldTranslate() const {
+    BSASSERT(746, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
+    NiAVObject *pObj = spBaseObj;
+    const NiPoint3 *pResult;
+    if (pObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldTranslate(iBone);
-        return spBaseObj->GetWorldTranslate();
+            pResult = &NiAssertCast(BSFlattenedBoneTree, pObj)->GetBoneWorldTranslate(iBone);
+        else
+            pResult = &pObj->GetWorldTranslate();
+    } else {
+        pResult = &NiPoint3::ZERO;
     }
-    return NiPoint3::ZERO;
+    return *pResult;
 }
 
-inline const NiMatrix3 & BSFlattenedBoneRef::GetWorldRotate() const {
-    if (spBaseObj) {
+inline const NiMatrix3 &BSFlattenedBoneRef::GetWorldRotate() const {
+    BSASSERT(764, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
+    NiAVObject *pObj = spBaseObj;
+    const NiMatrix3 *pResult;
+    if (pObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldRotate(iBone);
-        return spBaseObj->GetWorldRotate();
+            pResult = &NiAssertCast(BSFlattenedBoneTree, pObj)->GetBoneWorldRotate(iBone);
+        else
+            pResult = &pObj->GetWorldRotate();
+    } else {
+        pResult = &NiMatrix3::IDENTITY;
     }
-    return NiMatrix3::IDENTITY;
+    return *pResult;
 }
 
-inline const NiTransform & BSFlattenedBoneRef::GetWorldTransform() const {
-    if (spBaseObj) {
+inline const NiTransform &BSFlattenedBoneRef::GetWorldTransform() const {
+    BSASSERT(800, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
+    NiAVObject *pObj = spBaseObj;
+    const NiTransform *pResult;
+    if (pObj) {
         if (iBone >= 0)
-            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldTransform(iBone);
-        return spBaseObj->GetWorldTransform();
+            pResult = &NiAssertCast(BSFlattenedBoneTree, pObj)->GetBoneWorldTransform(iBone);
+        else
+            pResult = &pObj->GetWorldTransform();
+    } else {
+        pResult = &NiTransform::IDENTITY;
     }
-    return NiTransform::IDENTITY;
+    return *pResult;
 }
 
 inline const BSFixedString &BSFlattenedBoneTree::GetBoneName(int aiBone) const {
+    BSASSERT(819, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     return pBoneA[aiBone].Name;
 }
 
 inline int BSFlattenedBoneTree::GetBoneParent(int aiBone) const {
+    BSASSERT(830, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     return pBoneA[aiBone].iParent;
 }
 
@@ -326,10 +365,12 @@ inline int BSFlattenedBoneTree::RecoverBoneIndex(const NiTransform *apBoneWorldT
         if (apBoneWorldTransform != &pBoneA[uiResult].World)
             uiResult = ~0ull;
     }
+    BSASSERT(853, uiResult + 1 <= 0x80000000ull, "BSFlattenedBoneTree::RecoverBoneIndex : Bone index is out of bounds.");
     return static_cast<int>(uiResult);
 }
 
 inline void BSFlattenedBoneTree::SetBoneTranslate(int aiBone, float x, float y, float z) {
+    BSASSERT(877, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     FlattenedBone &rBone = pBoneA[aiBone];
     if (rBone.spGBNode)
         rBone.spGBNode->SetTranslate(x, y, z);
@@ -338,6 +379,7 @@ inline void BSFlattenedBoneTree::SetBoneTranslate(int aiBone, float x, float y, 
 }
 
 inline void BSFlattenedBoneTree::SetBoneRotate(int aiBone, const NiMatrix3 &kRot) {
+    BSASSERT(914, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     FlattenedBone &rBone = pBoneA[aiBone];
     if (rBone.spGBNode)
         rBone.spGBNode->SetRotate(kRot);
@@ -345,35 +387,43 @@ inline void BSFlattenedBoneTree::SetBoneRotate(int aiBone, const NiMatrix3 &kRot
         rBone.Local.m_Rotate = kRot;
 }
 
-inline const NiMatrix3 & BSFlattenedBoneTree::GetBoneRotate(int aiBone) const {
+inline const NiMatrix3 &BSFlattenedBoneTree::GetBoneRotate(int aiBone) const {
+    BSASSERT(929, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     const FlattenedBone &rBone = pBoneA[aiBone];
     return rBone.spGBNode ? rBone.spGBNode->GetRotate() : rBone.Local.m_Rotate;
 }
 
 inline void BSFlattenedBoneTree::SetBoneScale(int aiBone, float fScale) {
+    BSASSERT(1007, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     FlattenedBone &rBone = pBoneA[aiBone];
     if (rBone.spGBNode)
         rBone.spGBNode->SetScale(fScale);
-    else
+    else {
+        BSASSERT(1019, fScale >= 0.0f, "No negative scales permitted");
         rBone.Local.m_fScale = fabs(fScale);
+    }
 }
 
-inline const NiTransform & BSFlattenedBoneTree::GetBoneLocalTransform(int aiBone) const {
+inline const NiTransform &BSFlattenedBoneTree::GetBoneLocalTransform(int aiBone) const {
+    BSASSERT(1034, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     const FlattenedBone &rBone = pBoneA[aiBone];
     return rBone.spGBNode ? rBone.spGBNode->GetLocalTransform() : rBone.Local;
 }
 
-inline const NiPoint3 & BSFlattenedBoneTree::GetBoneWorldTranslate(int aiBone) const {
+inline const NiPoint3 &BSFlattenedBoneTree::GetBoneWorldTranslate(int aiBone) const {
+    BSASSERT(1054, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     const FlattenedBone &rBone = pBoneA[aiBone];
     return rBone.spGBNode ? rBone.spGBNode->GetWorldTranslate() : rBone.World.m_Translate;
 }
 
-inline const NiMatrix3 & BSFlattenedBoneTree::GetBoneWorldRotate(int aiBone) const {
+inline const NiMatrix3 &BSFlattenedBoneTree::GetBoneWorldRotate(int aiBone) const {
+    BSASSERT(1074, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     const FlattenedBone &rBone = pBoneA[aiBone];
     return rBone.spGBNode ? rBone.spGBNode->GetWorldRotate() : rBone.World.m_Rotate;
 }
 
-inline const NiTransform & BSFlattenedBoneTree::GetBoneWorldTransform(int aiBone) const {
+inline const NiTransform &BSFlattenedBoneTree::GetBoneWorldTransform(int aiBone) const {
+    BSASSERT(1090, aiBone >= 0 && aiBone < iBoneCount, "Bone index out of range");
     const FlattenedBone &rBone = pBoneA[aiBone];
     return rBone.spGBNode ? rBone.spGBNode->GetWorldTransform() : rBone.World;
 }

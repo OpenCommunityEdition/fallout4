@@ -195,9 +195,9 @@ protected:
     void PickIdleMarker();
     bool ShouldPickNewProcedure(Actor * apActor);
     BGSSandbox::PROCEDURE GetSandboxProcedure() const { return eProcedure; }
-    BGSSandbox::ACTIVITY GetSandboxActivity() const;
-    float GetSandboxActivityStartTime() const;
-    float GetSandboxActivityDuration() const;
+    BGSSandbox::ACTIVITY GetSandboxActivity() const { return eActivity; }
+    float GetSandboxActivityStartTime() const { return fActivityStartHour; }
+    float GetSandboxActivityDuration() const { return fActivityDuration; }
     bool QUseOwnedOnly() const { return bUseOwnedOnly; }
     bool IsSceneFiller() const;
     bool CanPerformActivity() const;

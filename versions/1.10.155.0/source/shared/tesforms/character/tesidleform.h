@@ -76,7 +76,10 @@ public:
     const BSFixedString &QBehaviorGraphName() const { return BehaviorGraphName; }
     void SetBehaviorGraphName(const char *);
     const BSFixedString &QAnimEventName() const { return AnimEventName; }
-    const char *GetAnimEventNameString() const;
+    const char *GetAnimEventNameString() const {
+        const char *pname = AnimEventName.QString();
+        return pname ? pname : "";
+    }
     void SetAnimEventName(const char *apName) { AnimEventName = BSFixedString(apName); }
     const BSFixedString &QAnimFileName() const { return AnimFileName; }
     const char *GetAnimFileNameString() const;

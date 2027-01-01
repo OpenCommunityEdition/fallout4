@@ -453,7 +453,7 @@ protected:
 
 class BSSystemMonitorMessageMemoryCaptureEnd : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageMemoryCaptureEnd();
+    BSSystemMonitorMessageMemoryCaptureEnd() : BSSystemMonitorMessage(sizeof(*this), TYPE_REPLY_MEMORY_CAPTURE_END) {}
 protected:
     void DoEndianConvert();
 };
@@ -510,7 +510,7 @@ public:
         BSSystemMonitorMessageMemOps::MemOp::TYPE eType;  // 0x218
         MEM_CONTEXT eContext;  // 0x21c
     };
-    BSSystemMonitorMessageMemOps();
+    BSSystemMonitorMessageMemOps() : BSSystemMonitorMessage(sizeof(*this), TYPE_MEM_OPS), uiNumMemOps(0) {}
     unsigned int QNumMemOps() const { return uiNumMemOps; }
     const BSSystemMonitorMessageMemOps::MemOp & QMemOp(unsigned int) const;
     void AddMemOp(const BSSystemMonitorMessageMemOps::MemOp & arMemOpC);
@@ -527,12 +527,12 @@ public:
 
 class BSSystemMonitorMessageTextureInfoSendBegin : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageTextureInfoSendBegin();
+    BSSystemMonitorMessageTextureInfoSendBegin() : BSSystemMonitorMessage(sizeof(*this), TYPE_TEXTURE_INFO_SEND_BEGIN) {}
 };
 
 class BSSystemMonitorMessageTextureInfoSendEnd : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageTextureInfoSendEnd();
+    BSSystemMonitorMessageTextureInfoSendEnd() : BSSystemMonitorMessage(sizeof(*this), TYPE_TEXTURE_INFO_SEND_END) {}
 };
 
 class BSSystemMonitorMessageTextureInfoSendPacket : public BSSystemMonitorMessage {
@@ -594,12 +594,12 @@ public:
 
 class BSSystemMonitorMessageModelInfoSendBegin : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageModelInfoSendBegin();
+    BSSystemMonitorMessageModelInfoSendBegin() : BSSystemMonitorMessage(sizeof(*this), TYPE_MODEL_INFO_SEND_BEGIN) {}
 };
 
 class BSSystemMonitorMessageModelInfoSendEnd : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageModelInfoSendEnd();
+    BSSystemMonitorMessageModelInfoSendEnd() : BSSystemMonitorMessage(sizeof(*this), TYPE_MODEL_INFO_SEND_END) {}
 };
 
 class BSSystemMonitorMessageModelInfoSendPacket : public BSSystemMonitorMessage {
@@ -638,7 +638,8 @@ public:
 
 class BSSystemMonitorMessageScreenshotSize : public BSSystemMonitorMessage {
 public:
-    BSSystemMonitorMessageScreenshotSize(unsigned int aWidth, unsigned int aHeight);
+    BSSystemMonitorMessageScreenshotSize(unsigned int aWidth, unsigned int aHeight) :
+        BSSystemMonitorMessage(sizeof(*this), TYPE_SCREENSHOT_SIZE), Width(aWidth), Height(aHeight) {}
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
 protected:

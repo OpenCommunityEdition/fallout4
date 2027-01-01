@@ -38,31 +38,41 @@ public:
     void FixupNumericIDs(BSPathingNumericIDVisitor & arVisitor);
     unsigned int GetNavMeshID() const { return NavMeshID; }
     void SetNavMeshID(unsigned int);
-    bool HasNavMesh() const;
+    bool HasNavMesh() const { return pNavMesh != 0; }
     bool GetNavMesh(BSNavmesh *& aReturnNavMeshPtr) const;
     bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aReturnNavMeshPtr) const;
-    BSNavmesh * QNavMesh() const;
+    BSNavmesh * QNavMesh() const { return pNavMesh; }
     void SetNavMesh(BSNavmesh * apNavMesh);
-    bool HasBounds() const;
+    bool HasBounds() const { return pBounds != 0; }
     bool GetBounds(BSNavmeshBounds & arOutBounds) const;
     void SetBounds(BSNavmeshBounds * apBounds);
-    float GetPreferredPercent() const;
-    void SetPreferredPercent(float afPercent);
+    float GetPreferredPercent() const { return fPreferredPercent; }
+    void SetPreferredPercent(float afPercent) { fPreferredPercent = afPercent; }
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QCell() const;
     bool IsLoaded() const;
     bool IsAttached() const;
     bool ContainsAdjacentMesh(unsigned int auiID) const;
-    unsigned short QAdjacentMeshCount() const;
+    unsigned short QAdjacentMeshCount() const { return usAdjacentMeshCount + AdjacentDynamicMeshesA.QSize(); }
     unsigned int QAdjacentMesh(const unsigned short aIndex) const;
     unsigned short QConnectedDoorCount() const;
     const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & QConnectedDoor(unsigned short auiIndex) const;
-    bool IsPreferredByIndex(unsigned int auiIndex) const;
+    bool IsPreferredByIndex(unsigned int auiIndex) const { return auiIndex >= usPreferredStartIndex; }
     bool HasPrefferedConnections() const;
-    bool UnConnected() const;
-    void SetHasPrecomputedPaths(bool abSet);
+    bool UnConnected() const { return usConnectedDoorCount == 0 && QAdjacentMeshCount() == 0; }
+    void SetHasPrecomputedPaths(bool abSet) {
+        if (abSet)
+            uiFlags |= NAVMESHINFO_FLAG_HAS_PRECOMPUTED_PATHS;
+        else
+            uiFlags &= ~NAVMESHINFO_FLAG_HAS_PRECOMPUTED_PATHS;
+    }
     bool QHasPrecomputedPaths() const;
-    void SetIsTemporary(const bool abIsTemporary);
-    bool QIsTemporary() const;
+    void SetIsTemporary(const bool abIsTemporary) {
+        if (abIsTemporary)
+            uiFlags |= NAVMESHINFO_FLAG_TEMPORARY;
+        else
+            uiFlags &= ~NAVMESHINFO_FLAG_TEMPORARY;
+    }
+    bool QIsTemporary() const { return (uiFlags & NAVMESHINFO_FLAG_TEMPORARY) != 0; }
     void AddAdjacentDynamicMesh(const unsigned int aNavmeshID);
     void RemoveAdjacentDynamicMesh(const unsigned int aNavmeshID);
     void RemoveAdjacentMeshByIndex(unsigned short auiIndex);

@@ -98,7 +98,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void ApplyPerkEntry(Actor *apActor);
     virtual void RemovePerkEntry(Actor *apActor);
-    TESQuest *GetQuest() const;
+    TESQuest *GetQuest() const { return Data.pQuest; }
 protected:
     QuestPerkEntryData Data;
 };
@@ -111,7 +111,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void ApplyPerkEntry(Actor *apActor);
     virtual void RemovePerkEntry(Actor *apActor);
-    SpellItem *GetAbility() const;
+    SpellItem *GetAbility() const { return pAbility; }
 protected:
     SpellItem *pAbility;
 };

@@ -28,7 +28,9 @@ public:
         float m_minAnkleHeightMS;  // 0x2c
         float m_maxKneeAngleDegrees;  // 0x30
         float m_minKneeAngleDegrees;  // 0x34
+#if HK_SOURCE_STATE != 1  // not in the older sources
         float m_maxAnkleAngleDegrees;  // 0x38
+#endif
         short m_hipIndex;  // 0x3c
         short m_hipSiblingIndex;  // 0x3e
         short m_kneeIndex;  // 0x40

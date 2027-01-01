@@ -27,6 +27,8 @@ public:
 };
 
 class MasterTexture : public BSTextureArray::Texture {
+    friend class MasterTextureDB;
+
 public:
     struct IDToVirtualEntry {
         IDToVirtualEntry(const BSResource::ID &arID, unsigned int auiVirtualIndex);
@@ -70,6 +72,9 @@ private:
     BSTextureArray::MasterTexture::PhysicalEntry *GetFromLRU(unsigned int auiPriority);
     unsigned int GetVirtualIndex(const BSResource::ID &arID, bool abPrefetch);
     void RecycleVirtual(unsigned int auiIndex);
+    // Gives the texture a slice that stays in memory, and has the functor fill it.
+    template <class ActionFunctor>
+    unsigned int AddDataFromTexture(const BSResource::ID &arID, const ActionFunctor &arActionFunctor);
 public:
     virtual unsigned int AddDataFromTexture(const BSResource::ID &arID, BSGraphics::Texture *apRendererTexture);
     virtual unsigned int AddDataFromTexture(const BSResource::ID &arID);

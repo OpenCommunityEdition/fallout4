@@ -90,12 +90,12 @@ private:
         Lock();
         if (pFree) {
             apResult = pFree;
-            pFree = pFree->pNext;
+            pFree = apResult->pNext;
             apResult->pNext = nullptr;
             bAllocated = true;
         } else {
-            apResult = nullptr;
             bAllocated = false;
+            apResult = nullptr;
         }
         Unlock();
         return bAllocated;

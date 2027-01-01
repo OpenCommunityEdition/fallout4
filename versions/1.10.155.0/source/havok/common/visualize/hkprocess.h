@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/visualize/serialize/hkdisplayserializeostream.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -22,7 +23,7 @@ public:
     }
 
     virtual void consumeCommand(unsigned char) {}
-    virtual bool isOk();
+    virtual bool isOk() { return m_outStream && m_outStream->isOk(); }
     virtual void init() {}
     virtual void step(float) {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkProcess);

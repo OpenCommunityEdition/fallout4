@@ -21,7 +21,7 @@ public:
     static unsigned int GetClassType();
     virtual bool IsEqual(const BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount> & aspSpace) const;
     virtual bool GetFlightMaximumHeightAtPosition(const NiPoint3 & arPos, float afRadius, float & arfHeight) const;
-    TESWorldSpace * QWorldSpace() const;
+    TESWorldSpace *QWorldSpace() const { return eType == PATHING_SPACE_TYPE_WORLDSPACE ? pWorldSpace : 0; }
     TESObjectCELL * QInteriorCell() const;
 private:
     union {

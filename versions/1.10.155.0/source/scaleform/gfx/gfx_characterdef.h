@@ -12,9 +12,13 @@ namespace Scaleform {
 namespace GFx {
 
 struct Scale9Grid : public Scaleform::NewOverrideBase<258> {
-    Scale9Grid(const Scaleform::Render::Rect<float> &);
+    Scale9Grid(const Scaleform::Render::Rect<float> & r) : Rect(r) { }
     Scale9Grid() {}
-    Scaleform::GFx::Scale9Grid & operator=(const Scaleform::Render::Rect<float> &);
+    Scaleform::GFx::Scale9Grid & operator=(const Scaleform::Render::Rect<float> & r) {
+        Rect = r;
+        return *this;
+    }
+
     Scaleform::Render::Rect<float> Rect;  // 0x0
 };
 
@@ -37,8 +41,8 @@ public:
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const {
         return false;
     }
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
-    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float morphRatio) const { return Render::Rect<float>(0); }
+    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float morphRatio) const { return Render::Rect<float>(0); }
     virtual unsigned int GetVersion() const { return 0; }
     CharacterDef() {}
     virtual ~CharacterDef() {}

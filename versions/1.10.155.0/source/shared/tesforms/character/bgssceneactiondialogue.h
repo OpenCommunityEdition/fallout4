@@ -84,7 +84,16 @@ public:
         PlayerDialogueFOVOverrideMap.GetAt(this, data);
         return data.fFOV;
     }
-    void SetMaxDialogueFOV(float afFOV);
+    void SetMaxDialogueFOV(float afFOV) {
+        if (afFOV <= 0.0f) {
+            PlayerDialogueFOVOverrideMap.Remove(this);
+        } else {
+            FOVDATA data;
+            PlayerDialogueFOVOverrideMap.GetAt(this, data);
+            data.fFOV = afFOV;
+            PlayerDialogueFOVOverrideMap.SetAt(this, data);
+        }
+    }
     float GetFOVChangeRate() {
         FOVDATA data;
         PlayerDialogueFOVOverrideMap.GetAt(this, data);

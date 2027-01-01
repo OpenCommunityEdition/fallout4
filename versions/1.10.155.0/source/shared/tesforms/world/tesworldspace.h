@@ -11,6 +11,7 @@
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/testexture.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 

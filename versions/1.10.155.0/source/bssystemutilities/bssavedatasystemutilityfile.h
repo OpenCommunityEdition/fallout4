@@ -1,4 +1,5 @@
 #pragma once
+#include <string.h>
 #include "bssystem/bsfile.h"
 #include "bssystemutilities/bssavedatasystemutility.h"
 #include "bssystemutilities/bssavedatasystemutilityimage.h"
@@ -13,13 +14,13 @@ public:
     virtual void * QBuffer() = 0;
     BSSaveDataSystemUtilityFile(const char *, NiFile::OpenMode);
     virtual ~BSSaveDataSystemUtilityFile();
-    void SetDirectoryName(const char * apcName);
+    void SetDirectoryName(const char * apcName) { strcpy_s(cDirectoryName, apcName); }
     const char * QDirectoryName();
     void SetSingleSave(bool abSingleSave) { bSingleSave = abSingleSave; }
     bool QSingleSave();
-    void SetSubTitle(const char * apcSubTitle);
+    void SetSubTitle(const char * apcSubTitle) { strcpy_s(cSubTitle, apcSubTitle); }
     const char * QSubTitle();
-    void SetDetail(const char * apcDetail);
+    void SetDetail(const char * apcDetail) { strcpy_s(cDetail, apcDetail); }
     const char * QDetail();
     void SetCreateIconImagePath(const char *);
     const char * QCreateIconImagePath();

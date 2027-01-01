@@ -22,7 +22,7 @@ public:
     class ReaderAdapter : public hkStreamReader {
     public:
         HK_DECLARE_CLASS_ALLOCATOR(ReaderAdapter);
-        ReaderAdapter();
+        ReaderAdapter() : m_socket(0) {}
         virtual int read(void *, int);
         virtual hkBool isOk() const;
         hkSocket *m_socket;
@@ -30,7 +30,7 @@ public:
     class WriterAdapter : public hkStreamWriter {
     public:
         HK_DECLARE_CLASS_ALLOCATOR(WriterAdapter);
-        WriterAdapter();
+        WriterAdapter() : m_socket(0) {}
         virtual int write(const void *, int);
         virtual hkBool isOk() const;
         hkSocket *m_socket;
@@ -41,7 +41,7 @@ public:
     virtual int write(const void *, int) = 0;
     virtual hkResult connect(const char *, int) = 0;
     virtual hkResult listen(int) = 0;
-    virtual hkResult asyncSelect(void *, unsigned int, SOCKET_EVENTS);
+    virtual hkResult asyncSelect(void *hWnd, unsigned int msg, SOCKET_EVENTS events) { return HK_FAILURE; }
     virtual bool canRead() { return false; }
     virtual hkSocket *pollForNewClient() = 0;
     virtual void getAddress(hkStringBuf &, int &) const;

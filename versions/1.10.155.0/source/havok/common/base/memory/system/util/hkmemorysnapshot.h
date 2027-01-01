@@ -53,9 +53,9 @@ public:
     int addOverhead(int, const void *, int);
     void setRouterWiring(int, int, int, int, int);
     void setCallStack(int, const unsigned __int64 *, int);
-    const hkStackTracer::CallTree &getCallTree() const;
+    const hkStackTracer::CallTree &getCallTree() const { return m_callTree; }
     void sort();
-    const hkArrayBase<Allocation> &getAllocations() const;
+    const hkArrayBase<Allocation> &getAllocations() const { return m_allocations; }
     static void allocationDiff(const hkMemorySnapshot &, const hkMemorySnapshot &, hkArray<Allocation, hkContainerHeapAllocator> &, hkArray<Allocation, hkContainerHeapAllocator> &);
     void dumpAllocation(const Allocation &, hkOstream &) const;
 protected:

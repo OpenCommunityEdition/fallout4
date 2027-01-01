@@ -20,16 +20,16 @@ public:
     BSGraphics::TextureAddressMode QClampMode() const;
     void SetClampMode(BSGraphics::TextureAddressMode);
     const NiColorA & QFillColor() const;
-    void SetFillColor(const NiColorA & aColor);
-    float QBaseFillScale() const;
+    void SetFillColor(const NiColorA & aColor) { FillColor = aColor; }
+    float QBaseFillScale() const { return fBaseFillScale; }
     void SetBaseFillScale(float afBaseFillScale);
-    float QFillAlpha() const;
+    float QFillAlpha() const { return FillColor.a; }
     void SetFillAlpha(float afAlpha);
     float QBaseFillAlpha() const;
     void SetBaseFillAlpha(float afAlpha);
-    const NiColorA & QRimColor() const;
+    const NiColorA & QRimColor() const { return RimColor; }
     void SetRimColor(const NiColorA & aColor);
-    float QRimAlpha() const;
+    float QRimAlpha() const { return RimColor.a; }
     void SetRimAlpha(float afAlpha);
     float QBaseRimAlpha() const;
     void SetBaseRimAlpha(float afAlpha);
@@ -37,21 +37,21 @@ public:
     void SetUOffset(float afOffset);
     float QVOffset() const;
     void SetVOffset(float afOffset);
-    float QUScale() const;
+    float QUScale() const { return fUScale; }
     void SetUScale(float afScale);
-    float QVScale() const;
+    float QVScale() const { return fVScale; }
     void SetVScale(float afScale);
-    float QEdgeExponent() const;
+    float QEdgeExponent() const { return fEdgeExponent; }
     void SetEdgeExponent(float afEdgeExponent);
     float QBoundDiameter() const;
     void SetBoundDiameter(float afBoundDiameter);
-    NiAlphaProperty::AlphaFunction QAlphaSrcBlend() const;
+    NiAlphaProperty::AlphaFunction QAlphaSrcBlend() const { return eSrcBlend; }
     void SetAlphaSrcBlend(unsigned int auiBlend);
     NiAlphaProperty::AlphaFunction QAlphaDestBlend() const;
     void SetAlphaDestBlend(unsigned int auiBlend);
     BSGraphics::DepthStencilDepthMode QZTestFunc() const;
     void SetZTestFunc(BSGraphics::DepthStencilDepthMode aeTest);
-    unsigned int QAlphaTestRef() const;
+    unsigned int QAlphaTestRef() const { return ucAlphaTestRef; }
     void SetAlphaTestRef(unsigned int auiRef);
     void SetGrayscaleToColor(bool abGrayscaleToColor);
     bool QGrayscaleToColor() const;

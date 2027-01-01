@@ -82,21 +82,21 @@ public:
     }
     bool GetIAmInDialogue() const;
     void SetIAmInDialogue(bool);
-    bool GetForceBaseMorphs() const;
+    bool GetForceBaseMorphs() const { return (usFlags &0x1) != 0; }
     void SetForceBaseMorphs(bool abForceBaseMorph) {
         if (abForceBaseMorph)
             usFlags |= 1;
         else
             usFlags &= ~1;
     }
-    bool GetDisableMorphUpdates() const;
+    bool GetDisableMorphUpdates() const { return (usFlags &0x80) != 0; }
     void SetDisableMorphUpdates(bool abDisable) {
         if (abDisable)
             usFlags |= 0x80;
         else
             usFlags &= ~0x80;
     }
-    bool GetForceMorphUpdates() const;
+    bool GetForceMorphUpdates() const { return (usFlags &0x100) != 0; }
     void SetForceMorphUpdates(bool abForce) {
         if (abForce)
             usFlags |= 0x100;

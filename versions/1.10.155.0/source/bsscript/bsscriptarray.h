@@ -56,7 +56,7 @@ private:
     void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate,
                           const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
 public:
-    static const unsigned int uiMaxArraySizeC;
+    static const unsigned int uiMaxArraySizeC = 128;
 private:
     TypeInfo ElementType;
     mutable BSSpinLock ElementsLock;

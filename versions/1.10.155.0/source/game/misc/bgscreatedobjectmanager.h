@@ -24,8 +24,17 @@ public:
     struct BSTCreatedObjectSmartPointerPolicy {
         BSTCreatedObjectSmartPointerPolicy();
         ~BSTCreatedObjectSmartPointerPolicy();
-        static T *Acquire(T *apPtr);
-        static void Release(T *apPtr);
+
+        static T *Acquire(T *apPtr) {
+            if (apPtr && apPtr->IsCreated() && apPtr->GetFormType() == ALCH_ID)
+                BGSCreatedObjectManager::QInstance().IncrementRef(static_cast<AlchemyItem *>(apPtr));
+            return apPtr;
+        }
+
+        static void Release(T *apPtr) {
+            if (apPtr && apPtr->IsCreated() && apPtr->GetFormType() == ALCH_ID)
+                BGSCreatedObjectManager::QInstance().DecrementRef(static_cast<AlchemyItem *>(apPtr));
+        }
     };
     struct CreatedMagicItemData {
         CreatedMagicItemData(MagicItem *apCreatedItem, unsigned int auiCount) : pCreatedItem(apCreatedItem), uiCount(auiCount) {}

@@ -218,7 +218,7 @@ public:
         float fScore;  // 0x60
         ACQUIRE_RESULT eResult;  // 0x64
     };
-    CombatAcquireSearchDebugData(Actor * apAttacker, Actor * apTarget, const CombatRange & arAcquireRange);
+    CombatAcquireSearchDebugData(Actor *apAttacker = nullptr, Actor *apTarget = nullptr, const CombatRange &arAcquireRange = CombatRange::ZERO);
     virtual ~CombatAcquireSearchDebugData();
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

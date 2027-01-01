@@ -44,7 +44,7 @@ public:
         return static_cast<float>(usVertexArray[auiDirection]) * BSNavmeshCoverEdgeBase::VERTEX_POSITION_MULT;
     }
     unsigned char QHeight() const { return uiData & BSNavmeshCoverEdgeBase::HEIGHT_MASK.uiMask; }
-    bool QLedgeCover() const;
+    bool QLedgeCover() const { return QHeight() == BSNavmeshCoverEdgeBase::LEDGE_COVER_HEIGHT; }
     bool QMaxHeightCover() const;
     unsigned int QContinuous(unsigned int auiDirection) const;
     unsigned int QContinuous() const {
@@ -57,7 +57,7 @@ public:
     unsigned int QHasLOS() const {
         return (BSNavmeshCoverEdgeBase::LOS_MASK[0].uiMask | BSNavmeshCoverEdgeBase::LOS_MASK[1].uiMask) & uiData;
     }
-    unsigned int QLOSDistance(unsigned int auiDirection) const;
+    unsigned int QLOSDistance(unsigned int auiDirection) const { return QDataShifted(BSNavmeshCoverEdgeBase::LOS_MASK[auiDirection]); }
     unsigned int QExtendEdge(unsigned int auiDirection) const;
     static unsigned char GetCoverHeight(float afHeight, bool abRoundUp, bool abRoundDown);
     static unsigned short GetVertexPositionIndex(float afPosition);

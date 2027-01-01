@@ -9,7 +9,7 @@ class BSTArrayHeapAllocator;
 
 class BGSLOSGenParallelTask {
 public:
-    virtual ~BGSLOSGenParallelTask();
+    virtual ~BGSLOSGenParallelTask() {}
     virtual void RunTask() = 0;
 };
 

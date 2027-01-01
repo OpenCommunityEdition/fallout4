@@ -18,7 +18,7 @@ public:
     virtual void addType(const hkTypeInfo *, const hkClass *);
     virtual void reinitialize() = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkBuiltinTypeRegistry);
-    hkTypeInfoRegistry *getLoadedObjectRegistry();
+    hkTypeInfoRegistry *getLoadedObjectRegistry() { return getTypeInfoRegistry(); }
     static const hkTypeInfo *const StaticLinkedTypeInfos[0];
     static const hkClass *const StaticLinkedClasses[0];
 };

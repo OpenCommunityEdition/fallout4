@@ -20,13 +20,13 @@ struct BSNavmeshTriangle {
     void Read(BSPathingStreamRead & aStream);
     bool HasEdgeExtraInfo() const { return (TriangleFlags & 7) != 0; }
     unsigned char GetTraversalFlags() const { return ucTraversalFlags; }
-    void SetTraversalFlags(const unsigned char aucTraversalFlags);
-    void SetSingleTraversalFlag(const unsigned int auiTraversalFlag);
-    bool GetSingleTraversalFlag(const unsigned int auiTraversalFlag) const;
-    void ClearSingleTraversalFlag(const unsigned int auiTraversalFlag);
+    void SetTraversalFlags(const unsigned char aucTraversalFlags) { ucTraversalFlags = aucTraversalFlags; }
+    void SetSingleTraversalFlag(const unsigned int auiTraversalFlag) { ucTraversalFlags |= auiTraversalFlag; }
+    bool GetSingleTraversalFlag(const unsigned int auiTraversalFlag) const { return (ucTraversalFlags & auiTraversalFlag) != 0; }
+    void ClearSingleTraversalFlag(const unsigned int auiTraversalFlag) { ucTraversalFlags &= ~auiTraversalFlag; }
     void ToggleSingleTraversalFlag(const unsigned int);
     float GetHeight() const { return fHeight; }
-    void SetHeight(const float afHeight);
+    void SetHeight(const float afHeight) { fHeight = afHeight; }
     void GetVerts(unsigned short & i0, unsigned short & i1, unsigned short & i2) const {
         i0 = Vertices[0];
         i1 = Vertices[1];
@@ -75,7 +75,12 @@ struct BSNavmeshTriangle {
     unsigned short GetTriOrExtraInfo(int aiEdgeIndex) const { return Triangles[aiEdgeIndex]; }
     void SetTriOrExtraInfo(int, unsigned short);
     unsigned short GetObjectCount() const { return (TriangleFlags >> 13) & 7; }
-    void SetObjectCount(unsigned short aiCount);
+    void SetObjectCount(unsigned short aiCount) {
+        if (aiCount > 7)
+            aiCount = 7;
+        TriangleFlags &= ~0xE000;
+        TriangleFlags |= aiCount << 13;
+    }
     void ClearObjectCount();
     bool HasCover(unsigned int auiIndex) const;
     bool HasCover() const;

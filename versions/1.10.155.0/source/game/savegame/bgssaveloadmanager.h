@@ -119,7 +119,7 @@ public:
     void CalculateSaveGameNumbers(unsigned __int64 aPlayerID);
     bool HasSaveGames();
     void DeleteSaveGameList();
-    BSTArray<BGSSaveLoadFileEntry *> &GetSaveGameList();
+    BSTArray<BGSSaveLoadFileEntry *> &GetSaveGameList() { return SaveGameListA; }
     bool QIsSaveGameListBuilt() const { return bIsSaveListBuilt; }
     unsigned __int64 QSaveGameListBuildID() const { return SaveGameListBuildID; }
     unsigned int GetSaveGameCount() const { return iSaveGameCount; }

@@ -1,17 +1,23 @@
 #pragma once
 #include "bsaudio/bsaudiodefines.h"
+#include "bscore/win32/bsmemoryutility_win32.inl"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niobjectgarbage.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSSoundMessage;
-class NiPoint3;
 
 class BSSoundMessage {
 public:
     BSSoundMessage(const BSSoundMessage &);
-    BSSoundMessage(SOUND_MSG aeMsg, unsigned int auiID, __int64 aiData, void * apData, NiAVObject * apAVObjData, const NiPoint3 & aVec);
-    BSSoundMessage();
+    BSSoundMessage(SOUND_MSG aeMsg, unsigned int auiID, __int64 aiData, void *apData, NiAVObject *apAVObjData, const NiPoint3 &aVec) :
+        iData(aiData), pData(apData), spData(apAVObjData), pNext(nullptr), pPrev(nullptr), uiID(auiID), uiMessage(aeMsg), bitForwarded(0) {
+        *reinterpret_cast<NiPoint3 *>(vector3) = aVec;
+    }
+    BSSoundMessage() : iData(0), pData(nullptr), pNext(nullptr), pPrev(nullptr), uiID(0xFFFFFFFF), uiMessage(0), bitForwarded(0) {
+        BSmemset(vector3, 0, sizeof(vector3));
+    }
     ~BSSoundMessage() {
         if (spData)
             NiObjectGarbage::Add(NiPointer<NiRefObject>(static_cast<NiAVObject *>(spData)));
@@ -27,14 +33,27 @@ public:
     void SetIData(__int64 aiIn) { iData = aiIn; }
     void * QPData() const { return pData; }
     void SetPData(void * apIn) { pData = apIn; }
-    void QSPData(NiPointer<NiAVObject> & arspObjOut) const;
+    void QSPData(NiPointer<NiAVObject> &arspObjOut) const { arspObjOut = spData; }
     const NiPointer<NiAVObject> & QSPData() const { return spData; }
-    void SetSPData(const NiPointer<NiAVObject> & arspIn);
-    NiPoint3 GetVector3() const;
+    void SetSPData(const NiPointer<NiAVObject> &arspIn) {
+        if (spData)
+            NiObjectGarbage::Add(NiPointer<NiRefObject>(static_cast<NiAVObject *>(spData)));
+        spData = arspIn;
+    }
+    NiPoint3 GetVector3() const { return *reinterpret_cast<const NiPoint3 *>(vector3); }
     void SetVector3(const NiPoint3 &);
     unsigned short GetCurveValue(unsigned int auiIndex) const { return curve[auiIndex]; }
     void SetCurveValue(unsigned int auiIndex, unsigned short ausValue) { curve[auiIndex] = ausValue; }
-    const BSSoundMessage & operator=(const BSSoundMessage & arCopy);
+    const BSSoundMessage &operator=(const BSSoundMessage &arCopy) {
+        uiMessage = arCopy.uiMessage;
+        bitForwarded = arCopy.bitForwarded;
+        uiID = arCopy.uiID;
+        iData = arCopy.iData;
+        pData = arCopy.pData;
+        SetSPData(arCopy.spData);
+        BSmemcpy(vector3, sizeof(vector3), arCopy.vector3, sizeof(vector3));
+        return *this;
+    }
     void SetNext(BSSoundMessage * apNextMsg) { pNext = apNextMsg; }
     void SetPrev(BSSoundMessage * apPrevMsg) { pPrev = apPrevMsg; }
     BSSoundMessage * GetNext() const { return pNext; }

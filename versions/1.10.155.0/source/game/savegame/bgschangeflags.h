@@ -11,14 +11,14 @@ public:
     bool CheckFlags(int aiFlags) const { return (iFlags & aiFlags) != 0; }
     bool CheckFlagsExact(int) const;
     bool CheckFlagsExclusive(int aiFlags) const { return iFlags == aiFlags; }
-    int QFlags() const;
+    int QFlags() const { return iFlags; }
     void SetFlags(int aiFlags) { iFlags = aiFlags; }
     void AddFlags(int aiFlags) { iFlags |= aiFlags; }
     void RemoveFlags(int aiFlags) { iFlags &= ~aiFlags; }
     BGSChangeFlags GetDifference(int aiFlags) const { return BGSChangeFlags(iFlags & ~aiFlags); }
     operator int() const { return iFlags; }
     static const char *GetFlagName(int aiFlag, unsigned int aiFormType, bool abShortName);
-    static const char *GetShortFlagName(int aiFlag, unsigned int aiFormType);
+    static const char *GetShortFlagName(int aiFlag, unsigned int aiFormType) { return GetFlagName(aiFlag, aiFormType, true); }
     static bool IsForcedChange(int, unsigned int, unsigned int);
     bool ReduceToForcedChanges(TESForm *apForm);
     static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aiOldChangeFlags, BGSChangeFlags aiNewChangeFlags, unsigned int aiFormType,

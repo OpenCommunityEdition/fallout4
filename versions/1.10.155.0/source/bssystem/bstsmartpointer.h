@@ -4,7 +4,11 @@
 #include <intrin.h>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTSMARTPOINTER   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bssystem\\BSTSmartPointer.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSSystem/BSTSmartPointer.h"
+#endif
 
 namespace BSTSmartPointerPrivate {
     void IfHelperDummy();

@@ -114,7 +114,7 @@ public:
     bool FindAttackData(const BSFixedString & arEvent, NiPointer<BGSAttackData> & arspAttackData) const;
     bool GetBestAttackData(NiPointer<BGSAttackData> & arspAttackData) const;
     void SetDefaultDataRace(TESRace *);
-    TESRace * QDefaultDataRace() const;
+    TESRace *QDefaultDataRace() const { return pDefaultDataRace; }
     unsigned int QAttackDataCount() const { return AttackDataMap.QSize(); }
     static BGSAttackDataMap * GetAttackDataMap(TESForm * apForm);
     BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage> >, 8> >::ConstIterator Begin() const;

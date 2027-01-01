@@ -1,18 +1,18 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSLeafAnimNode;
 class BSMeshLODTriShape;
 class BSTArrayHeapAllocator;
-class BSTriShape;
 class NiAVObject;
 class NiNode;
 
 class BSMeshCombiner {
 public:
     struct ShapeEntry {
-        ShapeEntry();
+        ShapeEntry() : uiOffset(0), uiPrimCount(0) {}
         NiPointer<BSTriShape> spShape;  // 0x0
         unsigned short uiOffset;  // 0x8
         unsigned int uiPrimCount;  // 0xc

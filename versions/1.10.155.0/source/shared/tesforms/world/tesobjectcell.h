@@ -488,7 +488,7 @@ public:
     void SetWarnToLeave(bool abVal);
     bool GetFullySeen() { return (sCellFlags & 0x1) ? true : false; }
     void SetFullySeen(bool abVal);
-    bool GetHidden() const;
+    bool GetHidden() const { return (sCellFlags &0x400) ? true : false; }
     void SetHidden(bool);
     bool GetOffLimits();
     void SetOffLimits(bool abVal);
@@ -710,7 +710,7 @@ public:
     bool GetDetaching() const;
     bool GetUnloading() const { return cCellState == 1; }
     bool QSafeForEnumeration() const { return cCellState != 1 && cCellState != 2 && cCellState != 3; }
-    bool GetCellDetached();
+    bool GetCellDetached() { return bCellDetached; }
     void Detach(bool abDetachHavok, bool abDetachingDuringCellUnload);
     static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetAutoWaterReflectList();
     static BSNonReentrantSpinLock *GetAutoWaterListLock();

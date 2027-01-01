@@ -23,7 +23,7 @@ public:
     virtual void Finish();
     virtual void Update(float);
     void DoSummon();
-    BSPointerHandle<Actor> QSummonedCreature() const;
+    BSPointerHandle<Actor> QSummonedCreature() const { return hSummonedCreature; }
     bool GetBestSummonLocation(Actor *apOwnerActor, NiPoint3 &arReturnLocation);
     static float computeDesirability(Actor *summoner, const NiPoint3 &aLocation);
 

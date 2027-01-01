@@ -1,5 +1,13 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+
+#undef BS_FILE
+#ifdef BS_ALT_BSTRISHAPE   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Gamebryo\\CoreLibs\\NiMain/BSTriShape.h"
+#else
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSTriShape.h"
+#endif
 
 class BSTriShape;
 class NiCloningProcess;
@@ -23,7 +31,10 @@ public:
     virtual ~BSTriShape();
     unsigned int QTriangleCount() const { return TriangleCount; }
     unsigned int QVertexCount() const { return VertexCount; }
-    void SetVertexCount(unsigned int auiCount) { VertexCount = auiCount; }
+    void SetVertexCount(unsigned int auiCount) {
+        BSASSERT(43, auiCount < 0xFFFF, "Too many verts.");
+        VertexCount = auiCount;
+    }
     void SetTriangleCount(unsigned int auiCount) { TriangleCount = auiCount; }
     virtual BSTriShape *IsTriShape() { return this; }
 #ifdef BETAVERSION

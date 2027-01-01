@@ -9,7 +9,7 @@ struct hknpSolverInfo {
     void setTauAndDamping(float, float);
     void setStepInfo(const hkVector4f &, float, float, int, int);
     void setMaxTimDistance(float);
-    hkSimdFloat32 getRhsFactorInv() const;
+    hkSimdFloat32 getRhsFactorInv() const { return hkSimdFloat32::fromFloat(m_dampDivTau) * m_subStepDeltaTime; }
     float m_tau;
     float m_frictionTau;
     hkSimdFloat32 m_damping;

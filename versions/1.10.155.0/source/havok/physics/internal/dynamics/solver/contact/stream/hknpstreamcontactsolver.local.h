@@ -52,13 +52,13 @@ enum ModifierType {
 };
 
 struct JacAngular {
-    hkSimdFloat32 getEffMass() const;
-    hkSimdFloat32 getRhs() const;
-    void setEffMass(const hkSimdFloat32 &val);
-    void setRhs(const hkSimdFloat32 &val);
-    float *getEffMassPtr();
-    float *getRhsPtr();
-    float getRhsReal() const;
+    hkSimdFloat32 getEffMass() const { return m_angular[0].getComponent<3>(); }
+    hkSimdFloat32 getRhs() const { return m_angular[1].getComponent<3>(); }
+    void setEffMass(const hkSimdFloat32 &val) { m_angular[0].setComponent<3>(val); }
+    void setRhs(const hkSimdFloat32 &val) { m_angular[1].setComponent<3>(val); }
+    float *getEffMassPtr() { return &m_angular[0](3); }
+    float *getRhsPtr() { return &m_angular[1](3); }
+    float getRhsReal() const { return m_angular[1](3); }
     hkVector4f m_angular[2];
 };
 

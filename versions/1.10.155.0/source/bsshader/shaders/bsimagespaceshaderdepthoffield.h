@@ -5,7 +5,24 @@ namespace BSGraphics { struct ShaderMacro; }
 
 class BSImagespaceShaderDepthOfField : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDepthOfField();
+    BSImagespaceShaderDepthOfField() : BSImagespaceShader("ISDepthOfField") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderDepthOfField";
+        pFXFilename = "ISDepthOfField";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("dynamicResolutionParams");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blurred");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = 0;
         apMacros->Definition = 0;
@@ -15,7 +32,26 @@ public:
 
 class BSImagespaceShaderDepthOfFieldFogged : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDepthOfFieldFogged();
+    BSImagespaceShaderDepthOfFieldFogged() : BSImagespaceShader("ISDepthOfFieldFogged") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderDepthOfFieldFogged";
+        pFXFilename = "ISDepthOfField";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("dynamicResolutionParams");
+        PixelConstantNamesA.Add("params4");
+        PixelConstantNamesA.Add("params5");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blurred");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "FOGGED";
         apMacros->Definition = "";
@@ -27,7 +63,26 @@ public:
 
 class BSImagespaceShaderDepthOfFieldSplitScreen : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDepthOfFieldSplitScreen();
+    BSImagespaceShaderDepthOfFieldSplitScreen() : BSImagespaceShader("ISDepthOfFieldSplitScreen") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderDepthOfFieldSplitScreen";
+        pFXFilename = "ISDepthOfField";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("dynamicResolutionParams");
+        PixelConstantNamesA.Add("params4");
+        PixelConstantNamesA.Add("params5");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blurred");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = 0;
         apMacros->Definition = 0;
@@ -37,7 +92,24 @@ public:
 
 class BSImagespaceShaderDistantBlur : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDistantBlur();
+    BSImagespaceShaderDistantBlur() : BSImagespaceShader("ISDistantBlur") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderDistantBlur";
+        pFXFilename = "ISDepthOfField";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("dynamicResolutionParams");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blurred");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "DISTANT";
         apMacros->Definition = "";
@@ -49,7 +121,26 @@ public:
 
 class BSImagespaceShaderDistantBlurFogged : public BSImagespaceShader {
 public:
-    BSImagespaceShaderDistantBlurFogged();
+    BSImagespaceShaderDistantBlurFogged() : BSImagespaceShader("ISDistantBlurFogged") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderDistantBlurFogged";
+        pFXFilename = "ISDepthOfField";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("dynamicResolutionParams");
+        PixelConstantNamesA.Add("params4");
+        PixelConstantNamesA.Add("params5");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blurred");
+        TextureNamesA.Add("Depth");
+
+        uiVersion = 2;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "DISTANT";
         apMacros->Definition = "";

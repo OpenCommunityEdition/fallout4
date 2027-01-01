@@ -39,15 +39,15 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     static void ExecuteCommand(const char *apCommand);
     static void ExecuteQueuedCommand();
-    static void ResetTargetREFRDisplay();
-    static NiAVObject *GetTargetNonRef3D();
+    static void ResetTargetREFRDisplay() { SetTargetREFR(hPickRef); }
+    static NiAVObject *GetTargetNonRef3D() { return spNonRefPick3D; }
     static void SetTargetNonRef3D(NiAVObject *ap3D) { spNonRefPick3D = ap3D; }
-    static BSPointerHandle<TESObjectREFR> GetTargetREFR();
+    static BSPointerHandle<TESObjectREFR> GetTargetREFR() { return hPickRef; }
     static void SetTargetREFR(BSPointerHandle<TESObjectREFR> ahRef);
     static void SetScopeQuest(TESQuest *apQuest);
     static TESQuest *QScopeQuest() { return pScopeQuest; }
     static BSPointerHandle<TESObjectREFR> PickNextRef(bool abActorsOnly);
-    static void SetPrompt(const char *apPrompt);
+    static void SetPrompt(const char *apPrompt) { pPrompt = apPrompt; }
     static const char *QPrompt() { return pPrompt; }
     static void ToggleOpenConsole();
     static void CreateConsoleMenu();
@@ -56,7 +56,7 @@ public:
     static void KillSDM();
     static void ProcessHotkeyManagerInput();
     static Console::VMBridge *GetVMBridge(bool abCreate);
-    static void SetVMBridge(Console::VMBridge *apBridge);
+    static void SetVMBridge(Console::VMBridge *apBridge) { pVMBridge = apBridge; }
     static void CalculateConsolePickRefs();
     void DisplayRef(NiPointer<TESObjectREFR> &aspREFR);
     BSPointerHandle<TESObjectREFR> GetCurrentPickREFR();

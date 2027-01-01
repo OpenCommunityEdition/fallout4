@@ -34,7 +34,7 @@ protected:
 class TransitionState : public TESCameraState {
 public:
     TransitionState(TESCamera & arCamera, unsigned int auiID);
-    virtual void GetTranslation(NiPoint3 & arTranslation) const;
+    virtual void GetTranslation(NiPoint3 &arTranslation) const { arTranslation = Translation; }
     void SetTarget(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspTargetState, float afDuration);
     static void CorrectQuaternion(NiQuaternion & arQuat1, const NiQuaternion & arQuat2);
     float QProgress() const;

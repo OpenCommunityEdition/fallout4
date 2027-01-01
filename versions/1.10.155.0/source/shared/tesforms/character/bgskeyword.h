@@ -220,9 +220,10 @@ public:
             unsigned int uiindex = FindKeyword(apKeyword);
             if (uiindex != 0xFFFFFFFF) {
                 BGSTypedKeywordValue<T> *pnewarray = new BGSTypedKeywordValue<T>[uiSize - 1];
+                unsigned int uinew = 0;
                 for (unsigned int i = 0; i < uiSize; ++i) {
                     if (i != uiindex)
-                        pnewarray[i < uiindex ? i : i - 1].Copy(pArray[i], 0);
+                        pnewarray[uinew++].Copy(pArray[i], 0);
                 }
                 delete[] pArray;
                 pArray = pnewarray;

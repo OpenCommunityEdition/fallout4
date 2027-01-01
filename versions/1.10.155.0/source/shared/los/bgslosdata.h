@@ -7,8 +7,8 @@ public:
     virtual ~BGSLOSData();
     bool CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const;
     void GetFullLOSData(unsigned int auiOffset, unsigned char * apFullLOSData, unsigned int auiStartBit, unsigned int auiCount) const;
-    unsigned short QQuadOffset(unsigned int auiIndex) const;
-    bool QHasOffsets() const;
+    unsigned short QQuadOffset(unsigned int auiIndex) const { return pQuadGridOffsetArray[auiIndex]; }
+    bool QHasOffsets() const { return pQuadGridOffsetArray ? true : false; }
     unsigned short QIndexCount() const { return usIndexCount; }
 protected:
     void SetLOSData(unsigned char * apLOSData, unsigned int auiLOSDataSize, unsigned short ausIndexCount);

@@ -61,7 +61,7 @@ public:
     virtual bool Compare(const IPackageData *) const { return true; }
     virtual bool Validate(BGSPackageDataValidationContext &) const;
 #ifdef BETAVERSION
-    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const;
+    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const {}
 #endif
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const {}
     virtual const BSFixedString & QType() const;

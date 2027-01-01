@@ -210,7 +210,7 @@ public:
     BSShaderProperty::RenderPassArray * GetDebugRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode);
     BSShaderProperty::RenderPassArray * GetSilhouetteRenderPass(BSGeometry * apGeom);
     bool CompareFlags(BSShaderProperty *);
-    bool GetFlag(unsigned int auiFlag) const;
+    bool GetFlag(unsigned int auiFlag) const { return (ulFlags & (1ULL << auiFlag)) > 0; }
     unsigned int GetTwoSidedBatchRendererFlag() const;
     void SetFlags(unsigned __int64 auiFlags) { ulFlags = auiFlags; }
     unsigned __int64 QFlags() const { return ulFlags; }

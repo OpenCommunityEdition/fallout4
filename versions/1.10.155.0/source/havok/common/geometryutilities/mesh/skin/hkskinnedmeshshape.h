@@ -61,7 +61,7 @@ public:
     virtual const char *getName() const { return 0; }
     virtual void setName(const char *) {}
     virtual void addBoneSection(hkMeshShape *, hkHandle<unsigned short, 65535, BoneSetIdDiscriminant>, short);
-    virtual void addPart(const Part &);
+    virtual void addPart(const Part &p) {}
     virtual void sortParts() {}
     virtual hkHandle<unsigned short, 65535, BoneSetIdDiscriminant> addBoneSet(const short *, int);
     HK_DECLARE_CLASS_ALLOCATOR(hkSkinnedMeshShape);

@@ -191,7 +191,7 @@ public:
         unsigned char cFunctionType;
     };
     static bool HandleEntryPoint(BGSEntryPoint::ENTRY_POINT aeEntryPoint, Actor *apPerkOwner, ...);
-    static const char *GetEntryPointName(BGSEntryPoint::ENTRY_POINT aeEntryPoint);
+    static const char *GetEntryPointName(BGSEntryPoint::ENTRY_POINT aeEntryPoint) { return EntryPoints[aeEntryPoint].pEntryPointName; }
     static BGSEntryPoint::EntryPointParameters *GetEntryPointParameters(BGSEntryPoint::ENTRY_POINT);
     static unsigned char GetEntryPointFunctionType(BGSEntryPoint::ENTRY_POINT);
     static void SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams &arParams, BGSObjectInstance **apFilterForms);

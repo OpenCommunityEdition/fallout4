@@ -93,7 +93,7 @@ public:
     }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRunOnRef() const;
     void SetRunOnRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
-    unsigned int GetRunOnAlias() const;
+    unsigned int GetRunOnAlias() const { return Data.QObject() == CIO_QUESTALIAS ? Data.uiDataID : 0xFFFFFFFF; }
     CONDITIONITEMOBJECT GetObjectA() const { return Data.QObject(); }
     void SetObject(CONDITIONITEMOBJECT aeCheck);
     SCRIPT_OUTPUT GetConditionFunction() const { return static_cast<SCRIPT_OUTPUT>(Data.FunctionData.iFunction); }

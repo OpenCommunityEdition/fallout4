@@ -6,7 +6,9 @@ namespace BSGraphics { class StructuredBuffer; }
 class BSDecalStructuredBufferManager {
 public:
     struct DecalBuffersDesc {
-        DecalBuffersDesc(unsigned int aInputBufferElementSize, unsigned int aOutputBufferElementSize, unsigned int aElementCount, const void * apInputData);
+        DecalBuffersDesc(unsigned int aInputBufferElementSize, unsigned int aOutputBufferElementSize, unsigned int aElementCount, const void * apInputData) :
+            InputBufferElementSize(aInputBufferElementSize), OutputBufferElementSize(aOutputBufferElementSize),
+            ElementCount(aElementCount), pInputData(apInputData) {}
         unsigned int InputBufferElementSize;  // 0x0
         unsigned int OutputBufferElementSize;  // 0x4
         unsigned int ElementCount;  // 0x8

@@ -14,7 +14,7 @@ public:
         NiPoint3 GetLocation(float) const;
         void GetClosestPoint(const NiPoint3 & arPoint, NiPoint3 & arClosestPoint) const;
         float GetPosition(const NiPoint3 & arPos, float afHeight) const;
-        float SqrLength() const;
+        float SqrLength() const { return (Pos1 - Pos0).SqrLength(); }
         NiPoint3 Pos0;  // 0x0
         NiPoint3 Pos1;  // 0xc
     };

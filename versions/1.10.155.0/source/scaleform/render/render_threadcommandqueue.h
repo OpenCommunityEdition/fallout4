@@ -13,23 +13,23 @@ public:
 };
 
 struct Interfaces {
-    Interfaces(const Scaleform::Render::Interfaces &arInterfaces) :
-        pTextureManager(arInterfaces.pTextureManager),
-        pHAL(arInterfaces.pHAL),
-        pRenderer2D(arInterfaces.pRenderer2D),
-        RenderThreadID(arInterfaces.RenderThreadID) {
+    Interfaces() { Clear(); }
+    Interfaces(TextureManager *ptextureManager, HAL *phal, Renderer2D *prenderer2D, void *renderThreadId) :
+        pTextureManager(ptextureManager), pHAL(phal), pRenderer2D(prenderer2D), RenderThreadID(renderThreadId) { }
+    Interfaces(const Interfaces &other) :
+        pTextureManager(other.pTextureManager), pHAL(other.pHAL), pRenderer2D(other.pRenderer2D), RenderThreadID(other.RenderThreadID) { }
+
+    void Clear() {
+        pTextureManager = 0;
+        pHAL = 0;
+        pRenderer2D = 0;
+        RenderThreadID = 0;
     }
-    Interfaces(Scaleform::Render::TextureManager *apTextureManager, Scaleform::Render::HAL *apHAL, Scaleform::Render::Renderer2D *apRenderer2D, void *apBuffer) :
-        pTextureManager(apTextureManager),
-        pHAL(apHAL),
-        pRenderer2D(apRenderer2D),
-        RenderThreadID(apBuffer) {
-    }
-    void Clear();
-    Scaleform::Render::TextureManager * pTextureManager;  // 0x0
-    Scaleform::Render::HAL * pHAL;  // 0x8
-    Scaleform::Render::Renderer2D * pRenderer2D;  // 0x10
-    void * RenderThreadID;  // 0x18
+
+    TextureManager *pTextureManager;
+    HAL *pHAL;
+    Renderer2D *pRenderer2D;
+    void *RenderThreadID;
 };
 
 class ThreadCommandQueue {

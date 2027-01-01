@@ -49,7 +49,7 @@ enum SaveOptionBits {
 };
 
 struct SaveOptions : public hkFlags<hkSerializeUtil::SaveOptionBits, int> {
-    SaveOptions(hkSerializeUtil::SaveOptionBits b);
+    SaveOptions(hkSerializeUtil::SaveOptionBits b) : hkFlags<hkSerializeUtil::SaveOptionBits, int>(b) {}
     hkSerializeUtil::SaveOptions &useText(unsigned int);
     hkSerializeUtil::SaveOptions &useBinary(unsigned int);
     hkSerializeUtil::SaveOptions &useConcise(unsigned int);
@@ -63,7 +63,10 @@ enum LoadOptionBits {
 
 struct LoadOptions : public hkFlags<hkSerializeUtil::LoadOptionBits, int> {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LoadOptions);
-    LoadOptions(hkSerializeUtil::LoadOptionBits b);
+    LoadOptions(hkSerializeUtil::LoadOptionBits b) : hkFlags<hkSerializeUtil::LoadOptionBits, int>(b), m_classNameReg(0), m_typeInfoReg(0) {
+
+    }
+
     hkSerializeUtil::LoadOptions &useClassNameRegistry(const hkClassNameRegistry *);
     hkSerializeUtil::LoadOptions &useTypeInfoRegistry(const hkTypeInfoRegistry *useTypeInfo) {
         m_typeInfoReg = useTypeInfo;

@@ -44,12 +44,11 @@ public:
     virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
     virtual const char * GetAbsolutePath(Scaleform::String * ppath) const { return AvmDisplayObj::GetAbsolutePath(ppath); }
     virtual bool IsTabable() const {
-        const InteractiveObject *pobj = static_cast<const InteractiveObject *>(pDispObj);
-        if (!pobj->GetVisible())
+        if (!GetIntObj()->GetVisible())
             return false;
-        if (pobj->IsTabEnabledFlagDefined())
-            return pobj->IsTabEnabledFlagTrue();
-        return pobj->GetTabIndex() > 0;
+        if (GetIntObj()->IsTabEnabledFlagDefined())
+            return GetIntObj()->IsTabEnabledFlagTrue();
+        return GetIntObj()->GetTabIndex() > 0;
     }
 
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType event, Scaleform::GFx::InteractiveObject * oldOrNewFocusCh, unsigned int controllerIdx, Scaleform::GFx::FocusMovedType fmt) {

@@ -27,7 +27,7 @@ public:
         hkVector4f m_stepY;
     };
     struct IVertices {
-        virtual ~IVertices();
+        virtual ~IVertices() {}
         virtual int getNumVertices() const = 0;
         virtual void getVertex(int, hkVector4f &) const = 0;
         virtual bool isWeldingAllowed(int vertexA, int vertexB) const { return true; }

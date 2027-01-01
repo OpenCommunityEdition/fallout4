@@ -1979,7 +1979,7 @@ public:
     static bool GetProcessScripts();
     static void ClearAllProfilerTimers();
     void ClearProfilerTimer() { fProfilerTimer = 0.0f; }
-    void AddProfilerTime(float);
+    void AddProfilerTime(float afAddProfilerTime) { fProfilerTimer += afAddProfilerTime; }
     float GetProfilerTimer();
     static void DisplayDebugText(int, int *, int *);
     float GetQuestScriptGetSecondsBuffer() { return fQuestScriptGetSecondsBuffer; }

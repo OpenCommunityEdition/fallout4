@@ -62,8 +62,8 @@ struct hkMonitorStreamColorTable : public hkReferencedObject {
     struct ColorPair {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ColorPair);
         static const hkClass &staticClass();
-        ColorPair(hkFinishLoadedObjectFlag);
-        ColorPair(const char *, unsigned int);
+        ColorPair(hkFinishLoadedObjectFlag f) : m_colorName(f) {}
+        ColorPair(const char *colorName, unsigned int color) : m_colorName(colorName), m_color(color) {}
         ColorPair();
         static const hkInternalClassMember Members[];
         hkStringPtr m_colorName;
@@ -71,7 +71,7 @@ struct hkMonitorStreamColorTable : public hkReferencedObject {
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkMonitorStreamColorTable);
     static const hkClass &staticClass();
-    hkMonitorStreamColorTable(hkFinishLoadedObjectFlag);
+    hkMonitorStreamColorTable(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_colorPairs(f) {}
     hkMonitorStreamColorTable();
     unsigned int findColor(const char *);
     void addColor(const char *, unsigned int);
@@ -107,7 +107,11 @@ public:
     };
     struct CombinedThreadSummaryOptions {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CombinedThreadSummaryOptions);
-        CombinedThreadSummaryOptions();
+        CombinedThreadSummaryOptions() : m_indentationToFirstTimerValue(0), m_timerColumnWidth(16), m_tabSpacingForTimerNames(4), m_tabSpacingForTimerValues(2), m_displayPartialTree(false),
+      m_activeNode(0), m_rightArrowChar('>'), m_downArrowChar('_'), m_useTabsNotSpacesForColumns(false), m_showUnaccountedForTimes(false) {
+
+        }
+
         int m_indentationToFirstTimerValue;
         int m_timerColumnWidth;
         int m_tabSpacingForTimerNames;
@@ -131,12 +135,19 @@ public:
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Node);
         Node(const Node &);
-        Node();
+        Node() {}
         Node(Node *, const char *, Node::NodeType);
         void setTimers(const hkMonitorStreamFrameInfo &, const hkMonitorStream::MultiTimerCommand &);
         void setTimers(const hkMonitorStreamFrameInfo &, const hkMonitorStream::TimerCommand &, const hkMonitorStream::TimerCommand &);
         void createSelfTimer(const hkMonitorStreamFrameInfo &, Node *);
-        float valuesSum() const;
+        float valuesSum() const {
+            float sum = 0.0f;
+            for (int i = 0; i < 12; ++i) {
+                sum += m_value[i];
+            }
+            return sum;
+        }
+
         unsigned int countsSum() const;
         ~Node();
         float m_value[12];

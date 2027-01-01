@@ -1,4 +1,7 @@
 #pragma once
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathmanager.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
@@ -27,7 +30,7 @@ struct QUEST_TARGET_FILEDATA {
 class TESQuestTarget {
 public:
     struct REF_DATA {
-        REF_DATA();
+        REF_DATA() : hReference(BSUntypedPointerHandle<21, 5>::hNull) { ForceRebuildQueued = false; }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetReference(bool abAllowPickUpActor) const;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTrackingRef() const;
         TeleportPath _TeleportPath;

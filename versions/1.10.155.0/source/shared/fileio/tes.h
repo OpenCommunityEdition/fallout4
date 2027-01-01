@@ -311,16 +311,16 @@ public:
     void RunReferenceMovement();
     void RunAnimations(RunAnimationsParams &arParams) const;
     void SetAtmosphere(TESObjectCELL *apCell);
-    void SetTestAllCellsCallback(void (*apfnCallback)(TESObjectCELL *, void *, void *));
+    void SetTestAllCellsCallback(void (*apfnCallback)(TESObjectCELL *, void *, void *)) { pfnTACCallbackFunc = apfnCallback; }
     void SetTestAllCellsCallbackData(void *);
     void SetTestAllCellsRegionFilter(TESRegion *);
     void TestAllCells(short aiControl, unsigned short aMode, unsigned short aCurrentSet, unsigned short aTotalSets, const char *apCellListFile, const char *apSpecifiedWorld);
     void ReportCellResults(short aControl, bool aIsInitialCall, bool aDiagnostics);
     void TestSubmergedObjects();
     bool CellTestRunning() { return bRunningCellTests != false || bRunningCellTests2 != false; }
-    bool CellTestRunning2();
+    bool CellTestRunning2() { return bRunningCellTests2; }
     bool CellGraphicsTestRunning();
-    bool CellListGraphicsTestRunning();
+    bool CellListGraphicsTestRunning() { return bRunningCellListGraphicsTests; }
     bool SumbergedObjectTestRunning();
     void SetCellTestRunning(bool);
     void SetCellTestRunning2(bool);

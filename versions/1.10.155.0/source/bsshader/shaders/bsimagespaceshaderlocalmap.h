@@ -5,7 +5,21 @@ namespace BSGraphics { struct ShaderMacro; }
 
 class BSImagespaceShaderLocalMap : public BSImagespaceShader {
 public:
-    BSImagespaceShaderLocalMap();
+    BSImagespaceShaderLocalMap() : BSImagespaceShader("ISLocalMap") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderLocalMap";
+        pFXFilename = "ISLocalMap";
+
+        RESERVE_NAMES(PixelConstantNamesA, 1);
+        PixelConstantNamesA.Add("TexelSize");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Depth");
+        TextureNamesA.Add("Normals");
+
+        uiVersion = 3;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = 0;
         apMacros->Definition = 0;
@@ -15,7 +29,21 @@ public:
 
 class BSImagespaceShaderLocalMapCompanion : public BSImagespaceShader {
 public:
-    BSImagespaceShaderLocalMapCompanion();
+    BSImagespaceShaderLocalMapCompanion() : BSImagespaceShader("ISLocalMapCompanion") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderLocalMapCompanion";
+        pFXFilename = "ISLocalMap";
+
+        RESERVE_NAMES(PixelConstantNamesA, 1);
+        PixelConstantNamesA.Add("TexelSize");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Depth");
+        TextureNamesA.Add("Normals");
+
+        uiVersion = 3;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "SINGLE_CHANNEL";
         apMacros->Definition = "";

@@ -59,7 +59,7 @@ public:
     void SetTreeFlexibility(TESObjectTREE * apBaseTree, float afValue, BSTreeManager::etTreePart aeTreePart);
     unsigned int QLoadedTreeCount() const { return kSkinnedTreeList.QSize(); }
     BSTreeNode * QTree(unsigned int aiTreeIdx) const { return kSkinnedTreeList.GetAt(aiTreeIdx); }
-    float QLastUpdateTime() const;
+    float QLastUpdateTime() const { return fLastUpdateTime; }
     float QLodDist() const;
 protected:
     static SettingT<INISettingCollection> bEnableTrees;

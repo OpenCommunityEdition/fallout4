@@ -5,7 +5,27 @@ namespace BSGraphics { struct ShaderMacro; }
 
 class BSImagespaceShaderBokehDepthOfFieldPass1 : public BSImagespaceShader {
 public:
-    BSImagespaceShaderBokehDepthOfFieldPass1();
+    BSImagespaceShaderBokehDepthOfFieldPass1() : BSImagespaceShader("ISBokehBlur") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderBokehDepthOfFieldPass1";
+        pFXFilename = "ISBokehBlur";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("params4");
+
+        RESERVE_NAMES(VertexConstantNamesA, 1);
+        VertexConstantNamesA.Add("ScreenResolution");
+
+        TextureNamesA.Add("colorMap");
+        TextureNamesA.Add("colorMap2");
+        TextureNamesA.Add("depthMap");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "COC_GENERATION";
         apMacros->Definition = "";
@@ -17,7 +37,22 @@ public:
 
 class BSImagespaceShaderBokehDepthOfFieldPass2 : public BSImagespaceShader {
 public:
-    BSImagespaceShaderBokehDepthOfFieldPass2();
+    BSImagespaceShaderBokehDepthOfFieldPass2() : BSImagespaceShader("ISBokehBlurHoriz") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderBokehDepthOfFieldPass2";
+        pFXFilename = "ISBokehBlur";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("params4");
+
+        TextureNamesA.Add("colorMap");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "HORIZONTAL_BLUR";
         apMacros->Definition = "";
@@ -29,7 +64,22 @@ public:
 
 class BSImagespaceShaderBokehDepthOfFieldPass3 : public BSImagespaceShader {
 public:
-    BSImagespaceShaderBokehDepthOfFieldPass3();
+    BSImagespaceShaderBokehDepthOfFieldPass3() : BSImagespaceShader("ISBokehBlurVert") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderBokehDepthOfFieldPass3";
+        pFXFilename = "ISBokehBlur";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("params4");
+
+        TextureNamesA.Add("colorMap");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "VERTICAL_BLUR";
         apMacros->Definition = "";
@@ -41,7 +91,27 @@ public:
 
 class BSImagespaceShaderBokehDepthOfFieldPass4 : public BSImagespaceShader {
 public:
-    BSImagespaceShaderBokehDepthOfFieldPass4();
+    BSImagespaceShaderBokehDepthOfFieldPass4() : BSImagespaceShader("ISBokehBlurComposite") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderBokehDepthOfFieldPass4";
+        pFXFilename = "ISBokehBlur";
+
+        RESERVE_NAMES(PixelConstantNamesA, 4);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("params4");
+
+        RESERVE_NAMES(VertexConstantNamesA, 1);
+        VertexConstantNamesA.Add("ScreenResolution");
+
+        TextureNamesA.Add("colorMap");
+        TextureNamesA.Add("colorMap2");
+        TextureNamesA.Add("depthMap");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "COMPOSITE";
         apMacros->Definition = "";
@@ -53,7 +123,29 @@ public:
 
 class BSImagespaceShaderBokehDepthOfFieldPass4Fogged : public BSImagespaceShader {
 public:
-    BSImagespaceShaderBokehDepthOfFieldPass4Fogged();
+    BSImagespaceShaderBokehDepthOfFieldPass4Fogged() : BSImagespaceShader("ISBokehBlurCompositeFogged") {
+        pTextures.SetSize(4);
+        pTechniqueName = "BSImagespaceShaderBokehDepthOfFieldPass4";
+        pFXFilename = "ISBokehBlur";
+
+        RESERVE_NAMES(PixelConstantNamesA, 6);
+        PixelConstantNamesA.Add("params");
+        PixelConstantNamesA.Add("params2");
+        PixelConstantNamesA.Add("params3");
+        PixelConstantNamesA.Add("params4");
+        PixelConstantNamesA.Add("params5");
+        PixelConstantNamesA.Add("params6");
+
+        RESERVE_NAMES(VertexConstantNamesA, 1);
+        VertexConstantNamesA.Add("ScreenResolution");
+
+        TextureNamesA.Add("colorMap");
+        TextureNamesA.Add("colorMap2");
+        TextureNamesA.Add("depthMap");
+
+        uiVersion = 1;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "COMPOSITE";
         apMacros->Definition = "";

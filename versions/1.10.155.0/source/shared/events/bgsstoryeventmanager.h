@@ -39,8 +39,8 @@ class BGSStoryEventDebugText {
 public:
     BGSStoryEventDebugText(const BGSStoryEvent &arEvent, unsigned __int64 auiTimeStamp);
     BGSStoryEventDebugText();
-    const BGSStoryEvent &QEvent() const;
-    unsigned __int64 QTimeStamp() const;
+    const BGSStoryEvent &QEvent() const { return Event; }
+    unsigned __int64 QTimeStamp() const { return uiTimeStamp; }
 protected:
     BGSStoryEvent Event;
     unsigned __int64 uiTimeStamp;

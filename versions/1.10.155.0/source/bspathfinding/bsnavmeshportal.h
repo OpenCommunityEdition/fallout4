@@ -1,7 +1,7 @@
 #pragma once
+#include "bspathfinding/bspathingdoor.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSPathingDoor;
 class BSPathingNumericIDVisitor;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
@@ -36,9 +36,10 @@ struct BSNavmeshTriangleEdgePortal {
 };
 
 struct BSNavmeshTriangleDoorPortal {
-    BSNavmeshTriangleDoorPortal(const BSNavmeshTriangleDoorPortal & arPortal);
-    BSNavmeshTriangleDoorPortal();
-    ~BSNavmeshTriangleDoorPortal();
+    BSNavmeshTriangleDoorPortal(const BSNavmeshTriangleDoorPortal & arPortal) :
+        spDoor(arPortal.spDoor), iOwningTriangleIndex(arPortal.iOwningTriangleIndex) {}
+    BSNavmeshTriangleDoorPortal() : iOwningTriangleIndex(0xFFFF) {}
+    ~BSNavmeshTriangleDoorPortal() {}
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     void FixupNumericID(BSPathingNumericIDVisitor & arVisitor);
@@ -52,9 +53,9 @@ struct BSNavmeshTriangleDoorPortal {
 };
 
 struct BSNavmeshClosedDoorInfo {
-    BSNavmeshClosedDoorInfo(const BSNavmeshClosedDoorInfo & arPortal);
-    BSNavmeshClosedDoorInfo();
-    ~BSNavmeshClosedDoorInfo();
+    BSNavmeshClosedDoorInfo(const BSNavmeshClosedDoorInfo & arPortal) : spDoor(arPortal.spDoor), iTriangleIndex(arPortal.iTriangleIndex) {}
+    BSNavmeshClosedDoorInfo() : iTriangleIndex(0xFFFF) {}
+    ~BSNavmeshClosedDoorInfo() {}
     BSNavmeshClosedDoorInfo & operator=(const BSNavmeshClosedDoorInfo & arPortal);
     bool operator==(const BSNavmeshClosedDoorInfo & arPortal) const;
     bool operator!=(const BSNavmeshClosedDoorInfo &) const;

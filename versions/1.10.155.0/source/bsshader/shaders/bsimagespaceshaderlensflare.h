@@ -150,7 +150,12 @@ private:
 
 class BSImagespaceShaderLensFlareVisibility : public BSImagespaceShader {
 public:
-    BSImagespaceShaderLensFlareVisibility();
+    BSImagespaceShaderLensFlareVisibility() : BSImagespaceShader("LensFlareVis") {
+        uiVersion = 1;
+        pTechniqueName = "BSLensFlareVis";
+        pFXFilename = "LensFlare";
+        Initialize();
+    }
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
     virtual void SetupGeometry(BSRenderPass *);
     virtual void RestoreGeometry(BSRenderPass *);

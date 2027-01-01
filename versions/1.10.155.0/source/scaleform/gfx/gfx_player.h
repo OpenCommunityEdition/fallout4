@@ -384,17 +384,40 @@ public:
     };
     typedef Scaleform::GFx::Value::ObjectInterface::ObjVisitor ObjectVisitor;
     typedef Scaleform::GFx::Value::ObjectInterface::ArrVisitor ArrayVisitor;
-    Value(const Scaleform::GFx::Value & v);
+    Value(const Scaleform::GFx::Value & v) : pObjectInterface(NULL), Type(v.Type) {
+        mValue = v.mValue;
+        DataAux = v.DataAux;
+        if (v.IsManagedValue())
+            AcquireManagedValue(v);
+    }
+
     Value(const wchar_t * v) : pObjectInterface(0), Type(VT_StringW) { mValue.pString = reinterpret_cast<const char *>(v); }
     Value(const char * v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
     Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(double v);
+    Value(double v) : pObjectInterface(NULL), Type(VT_Number) { mValue.NValue = v; }
     Value(unsigned long v) : pObjectInterface(0), Type(VT_UInt) { mValue.IValue = v; }
     Value(long v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
     Value(Scaleform::GFx::Value::ValueType v) : pObjectInterface(0), Type(v) { mValue.pString = 0; }
     Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    ~Value();
-    const Scaleform::GFx::Value & operator=(const Scaleform::GFx::Value & src);
+    ~Value() {
+        if (IsManagedValue())
+            ReleaseManagedValue();
+        Type = VT_Undefined;
+    }
+
+    const Scaleform::GFx::Value & operator=(const Scaleform::GFx::Value & src) {
+        if (this != &src) {
+            if (IsManagedValue())
+                ReleaseManagedValue();
+            Type = src.Type;
+            mValue = src.mValue;
+            DataAux = src.DataAux;
+            if (src.IsManagedValue())
+                AcquireManagedValue(src);
+        }
+        return *this;
+    }
+
     bool operator==(const Scaleform::GFx::Value & other) const;
     Scaleform::String ToString() const;
     const wchar_t * ToStringW(wchar_t *, unsigned __int64) const;
@@ -515,7 +538,7 @@ public:
     bool GotoAndStop(const char * frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, true); }
     Scaleform::GFx::Movie * GetMovie() const;
 protected:
-    bool IsManagedValue() const { return (Type >> 6) & 1; }
+    bool IsManagedValue() const { return (static_cast<unsigned>(Type) >> 6) & 1; }
     void ChangeType(Scaleform::GFx::Value::ValueType type);
     void AcquireManagedValue(const Scaleform::GFx::Value & src) {
         Scaleform::GFx::Value::ObjectInterface * pObjectInterface2 = src.pObjectInterface;

@@ -72,7 +72,7 @@ public:
     int write(const char *, int);
     void printf(const char *, ...);
     void flush();
-    hkStreamWriter *getStreamWriter();
+    hkStreamWriter *getStreamWriter() { return m_writer; }
     void setStreamWriter(hkStreamWriter *);
     virtual const hkClass *getClassType() const;
 protected:

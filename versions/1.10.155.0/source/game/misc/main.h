@@ -154,16 +154,16 @@ public:
     void SetOnIdle(bool abValue) { bOnIdle = abValue; }
     bool GetOnIdle() { return bOnIdle; }
     HWND__ *GetWindow() { return hWnd; }
-    HINSTANCE__ *GetInstance();
+    HINSTANCE__ *GetInstance() { return hInstance; }
     unsigned int GetThread() const { return iThreadID; }
     static SceneGraph *GetWorldSceneGraph() { return spWorldRoot; }
     static NiNode *WorldRootNode();
     static NiCamera *WorldRootCamera();
     static BSMultiBoundNode *SkyRootNode();
     static NiNode *WeatherRootNode() { return spWeatherRoot; }
-    static SceneGraph *MenuRootNode();
+    static SceneGraph *MenuRootNode() { return spMenuRoot; }
     static NiCamera *MenuRootCamera();
-    static SceneGraph *MenuRootNode3D();
+    static SceneGraph *MenuRootNode3D() { return sp3DMenuRoot; }
     static NiCamera *MenuRootCamera3D();
     static void FreeMenuRootNode();
     static void FreeMenuRootNode3D();
@@ -229,6 +229,15 @@ protected:
     void EndScaleformRender();
     static void RenderUIFunc();
 public:
+#ifdef BETAVERSION
+    static void BeginStartUpTimer(const char *apEventName, const char *apContextName);
+    static float StopStartUpTimer(const char *apEventName);
+    static void OutputStartUpTimes(float afMinTime);
+    static void ClearStartUpTimes();
+    static void PostStartUpTimes();
+    static char *QCommandLine() { return gpCommandLine; }
+    static void SetCommandLine(const char *apCommandLine) { strcpy_s(gpCommandLine, sizeof(gpCommandLine), apCommandLine); }
+#endif
     static int iNumberLOSPicks;
     static int iNumberActorsDetection;
     static BSPointerHandle<TESObjectREFR> hDebugTextReference;

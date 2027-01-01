@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
@@ -14,7 +15,14 @@ class hkPackfileHeader {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPackfileHeader);
     static const hkClass &staticClass();
-    hkPackfileHeader();
+    hkPackfileHeader() {
+        hkString::memSet(this, -1, sizeof(*this));
+        m_magic[0] = 0x57e0e057;
+        m_magic[1] = 0x10c0c010;
+        m_contentsVersion[0] = 0;
+        m_flags = 0;
+    }
+
     hkPackfileSectionHeader *getSectionHeader(void *, int) const;
     const hkPackfileSectionHeader *getSectionHeader(const void *, int) const;
     hkResult readPredicates(hkStreamReader *, hkArray<unsigned short, hkContainerHeapAllocator> &) const;

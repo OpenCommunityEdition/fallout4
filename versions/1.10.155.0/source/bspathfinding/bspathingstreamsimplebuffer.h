@@ -42,6 +42,10 @@ class BSPathingStreamSimpleBufferWrite : public BSPathingStreamWrite {
     BSPathingStreamSimpleBufferWrite(const BSPathingStreamSimpleBufferWrite &);
 public:
     BSPathingStreamSimpleBufferWrite(char *, unsigned int);
+
+    template <unsigned int SIZE>
+    BSPathingStreamSimpleBufferWrite(char (&aBuffer)[SIZE]) : pBuffer(aBuffer), pPointer(aBuffer), uiBufferSize(SIZE) {}
+
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
     const char * QPointer() const;

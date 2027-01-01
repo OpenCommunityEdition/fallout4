@@ -1,6 +1,7 @@
 #pragma once
 #include "bspathfinding/bsnavmeshdef.h"
 #include "bspathfinding/bsnavmeshportal.h"
+#include "bspathfinding/bspathingdoor.h"
 
 class BSPathingNumericIDVisitor;
 class BSPathingStreamRead;
@@ -8,8 +9,8 @@ class BSPathingStreamWrite;
 struct BSNavmeshEdgeExtraInfo;
 
 struct BSNavmeshEdgeExtraInfo {
-    BSNavmeshEdgeExtraInfo(const BSNavmeshEdgeExtraInfo & aInfo);
-    BSNavmeshEdgeExtraInfo();
+    BSNavmeshEdgeExtraInfo(const BSNavmeshEdgeExtraInfo & aInfo) : eType(aInfo.eType), Portal(aInfo.Portal) {}
+    BSNavmeshEdgeExtraInfo() : eType(static_cast<EDGE_EXTRA_INFO_TYPE>(-1)) {}
     BSNavmeshEdgeExtraInfo & operator=(const BSNavmeshEdgeExtraInfo & aInfo) {
         eType = aInfo.eType;
         Portal.OtherMeshID = aInfo.Portal.OtherMeshID;

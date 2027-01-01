@@ -46,7 +46,10 @@ public:
     void Render();
     void Enable(bool abEnable) { bEnabled = abEnable; }
     bool QEnabled() { return bEnabled; }
-    void SetWorldTransforms(const NiPoint3 & aOffset, const NiMatrix3 & aRotate);
+    void SetWorldTransforms(const NiPoint3 & aOffset, const NiMatrix3 & aRotate) {
+        WorldOffset = aOffset;
+        WorldRotate = aRotate;
+    }
     static BSDistantObjectInstanceRenderer & QInstance();
     static void KillSDM();
 private:

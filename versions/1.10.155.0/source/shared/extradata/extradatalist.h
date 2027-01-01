@@ -375,6 +375,8 @@ enum EXTRA_DATA_TYPE {
 };
 
 class BSExtraData {
+    friend class BaseExtraList;
+
 public:
     virtual ~BSExtraData() {}
 private:
@@ -389,7 +391,7 @@ public:
     void SetFlags(unsigned short ausFlags, bool abTF) { usFlags = abTF ? usFlags | ausFlags : usFlags & ~ausFlags; }
     unsigned short GetFlags(unsigned short ausFlags) const { return usFlags & ausFlags; }
 protected:
-    void SetNext(BSExtraData *);
+    void SetNext(BSExtraData *apNext) { pNext = apNext; }
     BSExtraData *GetNext() const { return pNext; }
     BSExtraData *pNext;
     unsigned short usFlags;

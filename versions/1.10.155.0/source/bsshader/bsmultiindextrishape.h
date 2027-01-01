@@ -34,7 +34,7 @@ public:
     void SetUseAdditionalTriList(bool);
     bool QUseAdditionalTriList() const;
     const DirectX::XMFLOAT4X4 & QMaterialProjection() const { return MaterialProjection; }
-    void SetMaterialProjection(const DirectX::XMFLOAT4X4 & arProj);
+    void SetMaterialProjection(const DirectX::XMFLOAT4X4 & arProj) { MaterialProjection = arProj; }
     const NiColorA & QMaterialParams() const { return fMaterialParams; }
     void SetMaterialParams(const NiColorA & arParams) {
         fMaterialParams.r = arParams.r;

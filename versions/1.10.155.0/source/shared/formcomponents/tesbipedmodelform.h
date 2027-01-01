@@ -31,7 +31,7 @@ public:
     static const char *GetWorldModel(TESForm *apObj, TESObjectREFR *apRef);
     BGSModelMaterialSwap *GetWorldTESModel(SEX aeSex);
     static BGSModelMaterialSwap *GetWorldTESModel(TESForm *apObj, TESObjectREFR *apRef);
-    const char *GetIconDefaultPath();
+    const char *GetIconDefaultPath() { return inventoryIcon[0].GetDefaultPath(); }
     const char *GetMessageIconDefaultPath();
     void SetWorldModel(SEX aeSex, const char *apModelName);
     static void CalcFemaleFilename(const char *apMaleFilename, BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFemaleFilename);

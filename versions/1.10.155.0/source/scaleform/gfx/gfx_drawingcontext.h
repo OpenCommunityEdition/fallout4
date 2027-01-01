@@ -17,6 +17,15 @@ namespace Scaleform {
 namespace GFx {
 
 class DrawingContext : public Scaleform::RefCountBaseNTS<Scaleform::GFx::DrawingContext, 322>, public Scaleform::ListNode<Scaleform::GFx::DrawingContext> {
+    enum {
+        State_NewShapeFlag = 1,
+        State_FreshLineStyle,
+        State_FreshFillStyle = 4,
+        State_NeedEndPath = 8,
+        State_NeedClosePath = 0x10,
+        State_Dirty = 0x80
+    };
+
 public:
     class PackedShape : public Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> > {
     public:
@@ -54,9 +63,9 @@ public:
     void SetNoFill();
     void ChangeLineStyle(float, unsigned int, bool, unsigned int, unsigned int, unsigned int, float);
     bool NoLine() const;
-    bool IsEmpty() const;
-    bool IsDirty() const;
-    Scaleform::Render::TreeContainer * GetTreeNode();
+    bool IsEmpty() const { return !Shapes || Shapes->IsEmpty(); }
+    bool IsDirty() const { return (States & State_Dirty) != 0; }
+    Scaleform::Render::TreeContainer * GetTreeNode() { return pTreeContainer; }
     Scaleform::Render::ContextImpl::Context & GetRenderContext() const;
     void UpdateRenderNode();
 protected:
@@ -65,7 +74,7 @@ protected:
     void FinishPath();
     void SetLineStyle(float, unsigned int, bool, unsigned int, unsigned int, unsigned int, float);
     bool SameLineStyle(float, unsigned int, bool, unsigned int, unsigned int, unsigned int, float) const;
-    Scaleform::MemoryHeap * GetHeap() const;
+    Scaleform::MemoryHeap * GetHeap() const { return RenContext.GetHeap(); }
 private:
     Scaleform::GFx::DrawingContext & operator=(const Scaleform::GFx::DrawingContext &);
 protected:

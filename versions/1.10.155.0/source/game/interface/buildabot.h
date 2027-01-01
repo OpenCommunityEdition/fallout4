@@ -44,7 +44,7 @@ public:
     unsigned char QIndex() const { return ucIndex; }
     const BSTArray<const BGSMod::Attachment::Mod *> &QAvailableModA() const { return AvailableModA; }
     unsigned int GetModsAvailable() const { return AvailableModA.QSize() > 0; }
-    const BuildABot::ModTreeNode *QParent() const;
+    const BuildABot::ModTreeNode *QParent() const { return pParent; }
     const BSTArray<BuildABot::ModTreeNode *> &QChildrenA() const { return ChildrenA; }
 
     const BGSMod::Attachment::Mod *QSelectedMod() const {

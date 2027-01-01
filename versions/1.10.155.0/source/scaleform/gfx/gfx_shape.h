@@ -2,6 +2,7 @@
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_shapemeshprovider.h"
 
 namespace Scaleform { namespace GFx { class MovieDefImpl; class ResourceBinding; class ShapeBaseCharacterDef; }}
 namespace Scaleform { namespace Render { class ShapeDataInterface; class ShapeMeshProvider; class TreeNode; template <class T> class Rect; }}
@@ -14,10 +15,10 @@ namespace GFx {
 class PathAllocator : public Scaleform::NewOverrideBase<258> {
 public:
     struct Page {
-        const unsigned char * GetBufferPtr(unsigned int) const;
-        const unsigned char * GetBufferPtr() const;
-        unsigned char * GetBufferPtr(unsigned int);
-        unsigned char * GetBufferPtr();
+        const unsigned char * GetBufferPtr(unsigned int freeBytes) const { return GetBufferPtr() + PageSize - freeBytes; }
+        const unsigned char * GetBufferPtr() const { return reinterpret_cast<const UByte *>(this) + 12; }
+        unsigned char * GetBufferPtr(unsigned int freeBytes) { return GetBufferPtr() + PageSize - freeBytes; }
+        unsigned char * GetBufferPtr() { return reinterpret_cast<UByte *>(this) + 12; }
         Scaleform::GFx::PathAllocator::Page * pNext;  // 0x0
         unsigned long PageSize;  // 0x8
     };
@@ -32,7 +33,11 @@ public:
     static unsigned short GetPageOffset(const void *, const unsigned char *);
     unsigned short GetPageOffset(const unsigned char *) const;
     static const void * GetPagePtr(const unsigned char *, unsigned short);
-    static bool IsInPage(const void *, const unsigned char *);
+    static bool IsInPage(const void * ppage, const unsigned char * ppath) {
+        const Page *p = static_cast<const Page *>(ppage);
+        return ppath - p->GetBufferPtr() < static_cast<int>(p->PageSize);
+    }
+
     static const void * GetNextPage(const void *, const unsigned char **);
 private:
     Scaleform::GFx::PathAllocator::Page * pFirstPage;  // 0x0
@@ -46,10 +51,13 @@ public:
     virtual unsigned long ComputeGeometryHash() const = 0;
     virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const = 0;
     virtual Scaleform::Render::ShapeDataInterface * GetShape() = 0;
-    virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) const;
+    virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding & binding) const {
+        return pShapeMeshProvider;
+    }
+
     virtual bool NeedsResolving() const { return false; }
-    ShapeBaseCharacterDef();
-    virtual ~ShapeBaseCharacterDef();
+    ShapeBaseCharacterDef() { }
+    virtual ~ShapeBaseCharacterDef() { }
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Shape; }
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const = 0;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const = 0;

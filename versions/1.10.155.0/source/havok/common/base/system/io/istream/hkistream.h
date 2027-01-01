@@ -36,7 +36,7 @@ public:
     int getline(char *, int, char);
     hkIstream &get(char &);
     int read(void *, int);
-    hkStreamReader *getStreamReader();
+    hkStreamReader *getStreamReader() { return m_streamReader; }
     void setStreamReader(hkStreamReader *);
 protected:
     hkRefPtr<hkStreamReader> m_streamReader;

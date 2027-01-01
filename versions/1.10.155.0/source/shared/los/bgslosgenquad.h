@@ -29,25 +29,25 @@ public:
         ALL_DIRECTIONS = 255,
     };
     BGSLOSGenQuad(const BSTPoint2<int, BSTPointDefaultOps<int> > &arGridPoint, const NiPoint3 &arWorldCenter, unsigned short ausBaseHeight, unsigned short ausHeight, unsigned char aucValidDirections, TESObjectCELL *apCell, NiPoint3 *apQuadDirections);
-    BGSLOSGenQuad();
-    const NiPoint3 &QWorldCenter() const;
+    BGSLOSGenQuad() {}
+    const NiPoint3 &QWorldCenter() const { return WorldCenter; }
     const BSTPoint2<int, BSTPointDefaultOps<int> > &QGridPoint() const;
-    const NiPoint3 &QDirection(unsigned int auiDirection) const;
-    unsigned short QHeight() const;
-    unsigned short QBaseHeight() const;
+    const NiPoint3 &QDirection(unsigned int auiDirection) const { return Directions[auiDirection]; }
+    unsigned short QHeight() const { return usHeight; }
+    unsigned short QBaseHeight() const { return usBaseHeight; }
     unsigned char QValidDirections() const;
-    bool QValidDirection(BGSLOSGenQuad::DIRECTIONS aeDirection) const;
-    bool QAllDirectionsValid() const;
-    TESObjectCELL *QCell() const;
-    unsigned short QQuadIndex() const;
-    unsigned short QQuadGroupIndex() const;
-    unsigned short QNextQuadIndex() const;
-    unsigned short QPrevQuadIndex() const;
-    void SetQuadIndex(unsigned short ausIndex);
-    void SetQuadGroupIndex(unsigned short ausGroupIndex);
-    void SetNextQuadIndex(unsigned short ausIndex);
-    void SetPrevQuadIndex(unsigned short ausIndex);
-    void SetHeight(unsigned short ausHeight);
+    bool QValidDirection(BGSLOSGenQuad::DIRECTIONS aeDirection) const { return (ucValidDirections & (1 << aeDirection)) != 0; }
+    bool QAllDirectionsValid() const { return ucValidDirections == 0xFF; }
+    TESObjectCELL *QCell() const { return pCell; }
+    unsigned short QQuadIndex() const { return usQuadIndex; }
+    unsigned short QQuadGroupIndex() const { return usQuadGroupIndex; }
+    unsigned short QNextQuadIndex() const { return usNextQuadIndex; }
+    unsigned short QPrevQuadIndex() const { return usPrevQuadIndex; }
+    void SetQuadIndex(unsigned short ausIndex) { usQuadIndex = ausIndex; }
+    void SetQuadGroupIndex(unsigned short ausGroupIndex) { usQuadGroupIndex = ausGroupIndex; }
+    void SetNextQuadIndex(unsigned short ausIndex) { usNextQuadIndex = ausIndex; }
+    void SetPrevQuadIndex(unsigned short ausIndex) { usPrevQuadIndex = ausIndex; }
+    void SetHeight(unsigned short ausHeight) { usHeight = ausHeight; }
     static unsigned short ConvertBaseHeight(unsigned short ausBaseHeight);
     static unsigned short ConvertHeight(unsigned short ausHeight);
     void Save(BGSLOSGenFile *apFile) const;
@@ -70,12 +70,12 @@ protected:
 class BGSLOSGenQuadGroup : public BSTArray<const BGSLOSGenQuad *, BSTArrayHeapAllocator> {
 public:
     BGSLOSGenQuadGroup();
-    unsigned short QQuadGroupIndex() const;
-    void SetQuadGroupIndex(unsigned short ausQuadGroupIndex);
-    unsigned short QNextQuadGroupIndex() const;
-    void SetNextQuadGroupIndex(unsigned short ausNextQuadGroupIndex);
-    unsigned short QPrevQuadGroupIndex() const;
-    void SetPrevQuadGroupIndex(unsigned short ausPrevQuadGroupIndex);
+    unsigned short QQuadGroupIndex() const { return usQuadGroupIndex; }
+    void SetQuadGroupIndex(unsigned short ausQuadGroupIndex) { usQuadGroupIndex = ausQuadGroupIndex; }
+    unsigned short QNextQuadGroupIndex() const { return usNextQuadGroupIndex; }
+    void SetNextQuadGroupIndex(unsigned short ausNextQuadGroupIndex) { usNextQuadGroupIndex = ausNextQuadGroupIndex; }
+    unsigned short QPrevQuadGroupIndex() const { return usPrevQuadGroupIndex; }
+    void SetPrevQuadGroupIndex(unsigned short ausPrevQuadGroupIndex) { usPrevQuadGroupIndex = ausPrevQuadGroupIndex; }
     void Save(BGSLOSGenFile *apFile) const;
     void Load(BGSLOSGenFile *apFile);
 protected:

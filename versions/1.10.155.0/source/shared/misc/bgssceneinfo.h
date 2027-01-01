@@ -78,7 +78,7 @@ public:
     static void ClearTextureUserMap();
     static void ClearAnimated3DList();
     static void SetAggregateInstances(bool);
-    static bool GetAggregateInstances();
+    static bool GetAggregateInstances() { return bAggregateInstances; }
     static void SetIncludeAddons(bool);
     static bool GetIncludeAddons();
     static NiTMap<NiTexture *, bool> * pTextureIgnoreMap;

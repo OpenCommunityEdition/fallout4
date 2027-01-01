@@ -88,6 +88,7 @@ private:
     bool CheckTextures();
     void StartParticleShaders();
     bool QIsPushed() const { return uiPushCount != 0; }
+    unsigned int QPushedCount() const { return uiPushCount; }
     static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR> ahTarget, BSEffectShaderData *apData,
                                       TESEffectShader *apShader, NiAVObject *apAttachRoot);
 public:

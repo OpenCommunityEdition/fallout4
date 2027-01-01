@@ -13,7 +13,20 @@ public:
         VS_VIEWPORT_SIZE,
         NUM_VS_CONSTANTS,
     };
-    BSImagespaceShaderSSLRBlurH();
+    BSImagespaceShaderSSLRBlurH() : BSImagespaceShader("ISSSLRBlurH") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderSSLRBlurH";
+        pFXFilename = "ISSSLRBlur";
+
+        TextureNamesA.Add("SrcBuffer");
+        TextureNamesA.Add("SSRInfo");
+
+        RESERVE_NAMES(VertexConstantNamesA, 2);
+        VertexConstantNamesA.Add("ViewportSize");
+
+        uiVersion = 0;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
@@ -30,7 +43,17 @@ public:
 
 class BSImagespaceShaderSSLRBlurV : public BSImagespaceShader {
 public:
-    BSImagespaceShaderSSLRBlurV();
+    BSImagespaceShaderSSLRBlurV() : BSImagespaceShader("ISSSLRBlurV") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderSSLRBlurV";
+        pFXFilename = "ISSSLRBlur";
+
+        TextureNamesA.Add("SrcBuffer");
+        TextureNamesA.Add("SSRInfo");
+
+        uiVersion = 0;
+        Initialize();
+    }
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupGeometry(BSRenderPass *apRenderPass) {}

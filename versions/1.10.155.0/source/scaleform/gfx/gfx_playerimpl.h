@@ -190,10 +190,8 @@ public:
         WideStringStorage(const Scaleform::GFx::MovieImpl::WideStringStorage &);
     public:
         WideStringStorage(Scaleform::GFx::ASStringNode * pnode) : pNode(pnode) {
-            
-                pNode->AddRef();
-                UTF8Util::DecodeString(reinterpret_cast<wchar_t *>(pData), pNode->pData, pNode->Size);
-            
+            pNode->AddRef();
+            UTF8Util::DecodeString(reinterpret_cast<wchar_t *>(pData), pNode->pData, pNode->Size);
         }
 
         virtual ~WideStringStorage() { pNode->Release(); }

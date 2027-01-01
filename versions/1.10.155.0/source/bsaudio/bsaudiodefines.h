@@ -13,7 +13,9 @@ struct BSAudioCallbacks {
 };
 
 struct BSAudioInit {
-    BSAudioInit();
+    BSAudioInit() :
+        pExtIOInterface(nullptr), uiInitialCacheSize(0), uiMaxAudioCacheSize(0), uiMaxSizeForCachedSound(0), uiAudioHWThread(0),
+        uiStreamingThreshold(0xFFFFFFFF), fDefaultMasterVolume(1.0f), bRunDisabled(false), bEnableAudioCache(false), bEnableAsyncLoads(false) {}
     BSAudioCallbacks AudioCallbacks;  // 0x0
     BSFixedString SystemName;  // 0x18
     BSFixedString MissingAssetSoundFile;  // 0x20

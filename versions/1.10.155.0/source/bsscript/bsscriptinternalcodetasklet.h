@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscrapfunction.h"
 #include "bssystem/bstsmartpointer.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
 
@@ -6,7 +7,6 @@ class BSBitReader;
 class BSFixedString;
 class BSStorage;
 template <class T> class BSScrapArray;
-template <class T> class BSTThreadScrapFunction;
 
 namespace BSScript {
 class Array;
@@ -98,13 +98,13 @@ private:
     bool ValidateType(const ByteCode::Argument &aDestArgument, const TypeInfo &aDestType, const TypeInfo &aSourceType,
                       bool abAssignNoneOnMismatch, bool &arbForceNone);
     bool SetVariable(const ByteCode::Argument &aDestArgument, const ByteCode::Argument &aNewValue, bool aAssignNoneOnMismatch,
-                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar,
-                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc,
-                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
+                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar = nullptr,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc = nullptr,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc = nullptr);
     bool SetVariable(const ByteCode::Argument &aDestArgument, const Variable &aNewValue, bool aAssignNoneOnMismatch,
-                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar,
-                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc,
-                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
+                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar = nullptr,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc = nullptr,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc = nullptr);
     bool CastAndSetVariable(const ByteCode::Argument &arDestArgument, const Variable &akNewValue);
     Variable CastVariable(const TypeInfo &aTargetType, const Variable &aSource, bool abSilent) const;
     bool VarIsType(const TypeInfo &aTargetType, const Variable &aSource) const;

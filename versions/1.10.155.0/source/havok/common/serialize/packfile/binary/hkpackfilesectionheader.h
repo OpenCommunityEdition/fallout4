@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/serialize/resource/hkresource.h"
 
@@ -11,7 +12,7 @@ class hkPackfileSectionHeader {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPackfileSectionHeader);
     static const hkClass &staticClass();
-    hkPackfileSectionHeader();
+    hkPackfileSectionHeader() { hkString::memSet(this, 0, 8); }
     void *getStart(void *);
     int getDataSize() const { return m_localFixupsOffset; }
     int getLocalSize() const { return m_globalFixupsOffset - m_localFixupsOffset; }

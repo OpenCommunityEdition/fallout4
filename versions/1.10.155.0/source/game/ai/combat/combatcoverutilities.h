@@ -676,7 +676,7 @@ protected:
 
 class CombatMantlePathController : public CombatPathController {
 public:
-    CombatMantlePathController(CombatCoverLocation * apCoverLocation);
+    CombatMantlePathController(CombatCoverLocation *apCoverLocation = nullptr);
     virtual ~CombatMantlePathController();
     virtual void Start(CombatPath * apPath);
     virtual void Update(CombatPath * apPath);

@@ -63,7 +63,7 @@ protected:
     void SetCell(TESObjectCELL *apCell);
     void SetNavmesh(NavMesh *apNavmesh);
     void SetObstacleData(const BSNavmeshObstacleData *apObstacleData);
-    bool QGeneratingObstacleCover() const;
+    bool QGeneratingObstacleCover() const { return pObstacleData != 0; }
     bhkWorld *GetWorld() const;
     void UpdateCell();
     bool UpdateCentralLocation();

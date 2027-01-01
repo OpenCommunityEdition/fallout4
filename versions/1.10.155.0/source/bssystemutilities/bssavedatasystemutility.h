@@ -42,9 +42,14 @@ public:
     };
     class SaveDataEntry {
     public:
-        SaveDataEntry();
+        SaveDataEntry() :
+            NeedsSynchronization(false) {
+            cName[0] = 0;
+            LastModifiedTime.dwLowDateTime = 0;
+            LastModifiedTime.dwHighDateTime = 0;
+        }
         void SetName(const char * apcName);
-        const char * QName();
+        const char * QName() { return cName; }
         void SetLastModifiedTime(const _FILETIME &);
         const _FILETIME & QLastModifiedTime() const;
         void SetNeedsSync(bool);

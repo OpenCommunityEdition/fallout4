@@ -13,11 +13,11 @@ template <class T> class BSScrapArray;
 class BSNavmeshInfoMap : public BSTSingletonExplicit<BSNavmeshInfoMap> {
 public:
     struct IVisitor {
-        virtual ~IVisitor();
+        virtual ~IVisitor() {}
         virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo &) = 0;
     };
     struct IRecursiveVisitor {
-        virtual ~IRecursiveVisitor();
+        virtual ~IRecursiveVisitor() {}
         virtual BSContainer::ForEachResult TraversePortal(const BSNavmeshInfo &, const BSNavmeshInfo &, bool) = 0;
         virtual BSContainer::ForEachResult TraverseDoor(const BSNavmeshInfo &, const BSPathingDoor &, const BSPathingDoor &, const BSNavmeshInfo &) = 0;
     };

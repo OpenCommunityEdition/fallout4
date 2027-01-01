@@ -50,12 +50,15 @@ public:
     virtual void garbageCollectThread(hkMemoryRouter &);
     virtual void garbageCollectShared();
     virtual void garbageCollect();
-    virtual void advanceFrame();
-    virtual hkDebugMemorySystem *getDebugInterface();
-    virtual hkResult getMemorySnapshot(hkMemorySnapshot &) const;
-    virtual hkResult getAllocationCallStack(const void *, unsigned __int64 *, int &, unsigned __int64 &);
-    virtual void setHeapScrubValues(unsigned int, unsigned int);
-    virtual unsigned int isOk() const;
+    virtual void advanceFrame() {}
+    virtual hkDebugMemorySystem *getDebugInterface() { return 0; }
+    virtual hkResult getMemorySnapshot(hkMemorySnapshot &snapshot) const { return HK_FAILURE; }
+    virtual hkResult getAllocationCallStack(const void *obj, unsigned __int64 *callStack, int &callStackSize, unsigned __int64 &allocSize) {
+        return HK_FAILURE;
+    }
+
+    virtual void setHeapScrubValues(unsigned int allocValue, unsigned int freeValue) {}
+    virtual unsigned int isOk() const { return 1; }
     HK_DECLARE_PLACEMENT_ALLOCATOR();
     static void replaceInstance(hkMemorySystem *);
     static hkMemorySystem &getInstance();

@@ -13,9 +13,9 @@ public:
     LuaStackObject(hkbInternal::LuaPlus::LuaState &, int);
     LuaStackObject(hkbInternal::LuaPlus::LuaState *state, int stackIndex) : m_state(state), m_stackIndex(stackIndex) {}
     LuaStackObject();
-    hkbInternal::LuaPlus::LuaState * GetState() const;
-    hkbInternal::lua_State * GetCState() const;
-    operator int() const;
+    hkbInternal::LuaPlus::LuaState * GetState() const { return m_state; }
+    hkbInternal::lua_State * GetCState() const { return reinterpret_cast<hkbInternal::lua_State *>(m_state); }
+    operator int() const { return m_stackIndex; }
     int GetType() const;
     bool IsNil() const;
     bool IsTable() const;

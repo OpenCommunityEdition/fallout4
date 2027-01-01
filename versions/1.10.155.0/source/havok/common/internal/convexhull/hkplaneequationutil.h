@@ -11,7 +11,14 @@ class hkPlaneEquationUtil {
 public:
     struct IntersectionPoint {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IntersectionPoint);
-        void sort();
+        void sort() {
+            if (m_planeA > m_planeB) {
+                const int planeA = m_planeA;
+                m_planeA = m_planeB;
+                m_planeB = planeA;
+            }
+        }
+
         hkVector4f m_location;
         int m_planeA;
         int m_planeB;
@@ -19,7 +26,10 @@ public:
     };
     struct VisitedEdge {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VisitedEdge);
-        hkBool operator==(const VisitedEdge &);
+        hkBool operator==(const VisitedEdge &other) {
+            return (m_planeA == other.m_planeA && m_planeB == other.m_planeB) || (m_planeB == other.m_planeA && m_planeA == other.m_planeB);
+        }
+
         int m_planeA;
         int m_planeB;
         IntersectionPoint *m_fromPoint;
@@ -27,7 +37,7 @@ public:
     };
     struct hkpPlaneEqnIndexPair {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPlaneEqnIndexPair);
-        hkBool operator==(const hkpPlaneEqnIndexPair &);
+        hkBool operator==(const hkpPlaneEqnIndexPair &other) { return m_first == other.m_first && m_second == other.m_second; }
         int m_first;
         int m_second;
     };

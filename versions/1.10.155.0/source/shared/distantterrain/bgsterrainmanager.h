@@ -108,7 +108,7 @@ public:
     unsigned int QLockedTerrainLOD() { return uiLockedTerrainLOD; }
     unsigned int QLockedObjectLOD();
     static void LockUpdates(const bool abLock) { bLockedUpdates = abLock; }
-    static bool QLockedUpdates();
+    static bool QLockedUpdates() { return bLockedUpdates; }
     static void EnablePrecomputedVis(const bool abEnable) { bEnablePrecompVis = abEnable; }
     static bool QPrecomputedVisEnabled() { return bEnablePrecompVis; }
     static bool QCameraAboveMaxHeight() { return bCameraAboveMaxHeight; }

@@ -35,7 +35,7 @@ public:
     BGSStoryTeller();
     virtual ~BGSStoryTeller();
     virtual BSEventNotifyControl ProcessEvent(const TESQuestStageItemDoneEvent &, BSTEventSource<TESQuestStageItemDoneEvent> *);
-    unsigned int QNumberofRunningQuests() const;
+    unsigned int QNumberofRunningQuests() const { return RunningQuestsA.QSize(); }
     void AddStoryEvent(const BGSStoryEvent & aStoryEvent);
     void FindQuestsForEventsAndUpdate(BSJobs::JobList * apJobList);
     void FindQuestsForEvents();

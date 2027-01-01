@@ -7,6 +7,13 @@ namespace hkbInternal {
 
 namespace LuaPlus {
 
+extern void (*g_errorFunction)(hkbInternal::lua_State *, const char *);
+
+void RegisterErrorCallback(void (*callback)(hkbInternal::lua_State *, const char *));
+void ReportError(hkbInternal::lua_State * state);
+void ReportBadArgument(hkbInternal::lua_State * state, int narg);
+void ReportStackTrace(hkbInternal::lua_State * state, const char * message);
+
 class LuaState {
 public:
     enum DumpObjectTypes {

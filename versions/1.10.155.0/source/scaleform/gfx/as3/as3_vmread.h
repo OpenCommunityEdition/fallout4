@@ -58,10 +58,8 @@ private:
 struct ReadArgsObject : public Scaleform::GFx::AS3::ReadArgs {
     typedef Scaleform::GFx::AS3::ReadArgsObject SelfType;
     ReadArgsObject(Scaleform::GFx::AS3::VM & vm, unsigned long argc) : ReadArgs(vm, argc), ArgObject(GetOpStack().Back(), Value::NotRefCounted) {
-        
-            GetOpStack().Release0();
-            CheckObject(ArgObject);
-        
+        GetOpStack().Release0();
+        CheckObject(ArgObject);
     }
 
 private:
@@ -103,10 +101,8 @@ public:
 struct ReadArgsMnObject : public Scaleform::GFx::AS3::ReadArgsMn {
     typedef Scaleform::GFx::AS3::ReadArgsMnObject SelfType;
     ReadArgsMnObject(Scaleform::GFx::AS3::VMFile & file, unsigned long argc, const Scaleform::GFx::AS3::Abc::Multiname & mn) : ReadArgsMn(file, argc, mn), ArgObject(GetOpStack().Back(), Value::NotRefCounted) {
-        
-            GetOpStack().Release0();
-            CheckObject(ArgObject);
-        
+        GetOpStack().Release0();
+        CheckObject(ArgObject);
     }
 
 private:
@@ -178,10 +174,8 @@ public:
 struct ReadValueObject : public Scaleform::GFx::AS3::ReadValue {
     typedef Scaleform::GFx::AS3::ReadValueObject SelfType;
     ReadValueObject(Scaleform::GFx::AS3::VM & vm) : ReadValue(vm), ArgObject(GetOpStack().Back(), Value::NotRefCounted) {
-        
-            GetOpStack().Release0();
-            CheckObject(ArgObject);
-        
+        GetOpStack().Release0();
+        CheckObject(ArgObject);
     }
 
 private:
@@ -205,10 +199,8 @@ public:
 struct ReadValueMnObject : public Scaleform::GFx::AS3::ReadValueMn {
     typedef Scaleform::GFx::AS3::ReadValueMnObject SelfType;
     ReadValueMnObject(Scaleform::GFx::AS3::VMFile & file, const Scaleform::GFx::AS3::Abc::Multiname & mn) : ReadValueMn(file, mn), ArgObject(GetOpStack().Back(), Value::NotRefCounted) {
-        
-            GetOpStack().Release0();
-            CheckObject(ArgObject);
-        
+        GetOpStack().Release0();
+        CheckObject(ArgObject);
     }
 
 private:

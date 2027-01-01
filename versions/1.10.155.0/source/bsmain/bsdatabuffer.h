@@ -1,4 +1,5 @@
 #pragma once
+#include <new>
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 
@@ -54,7 +55,7 @@ public:
 
     unsigned int QTotalSize() const { return uiSize; }
     char *QStart() const { return pBuffer; }
-    char *QEnd() const { return pBuffer ? pBuffer + uiSize : 0; }
+    char *QEnd() const { return _GetBuffer<char>(uiSize); }
 
     // Only for a buffer that has no memory yet.
     bool SetSize(unsigned int auiSize) {
@@ -74,16 +75,17 @@ public:
     }
 
     template <class DataType> DataType *GetBuffer(unsigned char aucID, unsigned int &arCount) const {
-        DataType *presult = 0;
+        DataType *pbuffer;
         unsigned int uioffset;
         Block *pblock = _GetBlock(aucID, uioffset);
         if (pblock) {
-            presult = _GetBuffer<DataType>(uioffset);
+            pbuffer = _GetBuffer<DataType>(uioffset);
             arCount = pblock->QSize() / sizeof(DataType);
         } else {
+            pbuffer = 0;
             arCount = 0;
         }
-        return presult;
+        return pbuffer;
     }
 
     template <class DataType> DataType *AllocateBlock(unsigned char aucID, unsigned int auiCount) {
@@ -102,7 +104,8 @@ private:
     void _AllocateBuffer(unsigned int auiSize) {
         if (auiSize) {
             uiSize = auiSize;
-            pBuffer = U::Allocate(auiSize + sizeof(Block) * T);
+            unsigned int uiallocSize = auiSize + sizeof(Block) * T;
+            pBuffer = U::Allocate(uiallocSize);
             Block *pblocks = reinterpret_cast<Block *>(QEnd());
             for (unsigned int i = 0; i < T; ++i)
                 new (&pblocks[i]) Block();

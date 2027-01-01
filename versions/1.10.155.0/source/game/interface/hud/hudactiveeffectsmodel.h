@@ -44,7 +44,7 @@ struct PlayerActiveEffectData {
     float GetFullDuration() const;
     PipboyInventoryData::ITEM_ICON_ID QItemIconID() const;
     EffectIconColor QColor() const { return eColor; }
-    const BSTSmartPointer<ActiveEffect> &QEffect() const;
+    const BSTSmartPointer<ActiveEffect> &QEffect() const { return spEffect; }
 private:
     BSTSmartPointer<ActiveEffect> spEffect;
     PipboyInventoryData::ITEM_ICON_ID eEffectID;

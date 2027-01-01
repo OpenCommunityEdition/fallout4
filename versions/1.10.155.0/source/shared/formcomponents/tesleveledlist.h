@@ -142,7 +142,7 @@ public:
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    const LEVELED_OBJECT *GetLeveledList() const;
+    const LEVELED_OBJECT *GetLeveledList() const { return pLeveledListA; }
     LEVELED_OBJECT *GetLeveledList() { return pLeveledListA; }
     void CalculateCurrentForm(unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount, ContainerItemExtra *&apOutExtra, INSTANCE_FILTER &arOutInstanceFilter, bool abRecurse, LeveledListAllBelowForce aeAllBelowForce, bool abEpicLoot, bool abClampToPlayer);
     void AllocateNewLeveledListArray(unsigned char auiCount) {

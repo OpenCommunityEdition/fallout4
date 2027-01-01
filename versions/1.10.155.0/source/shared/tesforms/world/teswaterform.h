@@ -153,11 +153,11 @@ public:
     float QReflectionAmount() const { return Data.ReflectionAmount; }
     float QFresnelAmount() const { return Data.FresnelAmount; }
     float QSurfaceEffectFalloff() const { return Data.SurfaceEffectFalloff; }
-    float QDisplacementForce() const;
-    float QDisplacementVelocity() const;
-    float QDisplacementFalloff() const;
+    float QDisplacementForce() const { return Data.DisplacementForce; }
+    float QDisplacementVelocity() const { return Data.DisplacementVelocity; }
+    float QDisplacementFalloff() const { return Data.DisplacementFalloff; }
     float QDisplacementDampener() const { return Data.DisplacementDampener; }
-    float QDisplacementSize() const;
+    float QDisplacementSize() const { return Data.DisplacementSize; }
     unsigned int QReflectionColor() const { return Data.ReflectionWaterColor; }
     void SetReflectionColor(unsigned int, unsigned int, unsigned int);
     void SetReflectionColor(unsigned int);
@@ -165,8 +165,8 @@ public:
     float QSunSpecularMagnitude() const { return Data.SunSpecularMagnitude; }
     float QSparklePower() const { return Data.SunSparklePower; }
     float QSunSparkleMagnitude() const { return Data.SunSparkleMagnitude; }
-    float QLightRadius() const;
-    float QLightBrightness() const;
+    float QLightRadius() const { return Data.LightRadius; }
+    float QLightBrightness() const { return Data.LightBrightness; }
     float QShininess() const { return Data.Shininess; }
     float QNoiseWindDirection0() const { return Data.NoiseWindDirectionA[0]; }
     float QNoiseWindDirection1() const { return Data.NoiseWindDirectionA[1]; }

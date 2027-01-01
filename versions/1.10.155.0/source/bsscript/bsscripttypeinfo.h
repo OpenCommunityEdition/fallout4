@@ -12,7 +12,7 @@ namespace BSScript {
 
 class TypeInfo {
 public:
-    enum RawType : unsigned int {
+    enum RawType {
         NONE,
         OBJECT,
         STRING,
@@ -105,7 +105,7 @@ public:
 
 private:
     // A value above all raw types is a pointer to an object or structure type. Its lowest bit says that it is an array of them.
-    bool QIsTypePtr() const { return uData.eRawType >= ARRAY_TYPE_MAX; }
+    bool QIsTypePtr() const { return static_cast<unsigned int>(uData.eRawType) >= ARRAY_TYPE_MAX; }
 
     IComplexType *QComplexTypePtr() const {
         return QIsTypePtr() ? (QIsArrayType() ? reinterpret_cast<IComplexType *>(uData.uiComplexType & ~uiComplexTypeIsArrayFlagC)

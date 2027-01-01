@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bssystem/bstmessagequeue.h"
 #include <string.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSSystem/BSPackedTaskQueue.h"
 
 class BSPackedTaskQueue;
 class ScrapHeap;
@@ -30,16 +34,39 @@ public:
 private:
     BSPackedTaskQueue(const BSPackedTaskQueue &);
 public:
-    BSPackedTaskQueue(ScrapHeap *apScrapHeap, UNPACKFUNC apUnpackFunc) : Queue(apScrapHeap), pUnpackFunc(apUnpackFunc) {}
+    BSPackedTaskQueue(ScrapHeap *apScrapHeap, UNPACKFUNC apUnpackFunc)
+        : Queue(apScrapHeap), pUnpackFunc(apUnpackFunc)
+#ifdef BETAVERSION
+          , bProcessing(false)
+#endif
+    {}
     ~BSPackedTaskQueue() { Kill(); }
 
-    bool Enqueue(const BSPackedTask &arTask) { return Queue.Push(arTask); }
+    bool Enqueue(const BSPackedTask &arTask) {
+#ifdef BETAVERSION
+        if (bProcessing) {
+            BSWARNING(WARN_DEFAULT, "Adding task to processing queue: %p", this);
+            BSASSERT(151, false, "TaskQueue: Trying to add a task while processing");
+        }
+#endif
+        return Queue.Push(arTask);
+    }
 
     // Runs all tasks. The unpack function knows what their data means.
     bool Process() {
+#ifdef BETAVERSION
+        bProcessing = true;
+#endif
         BSPackedTask task;
-        while (Queue.TryPop(task))
-            pUnpackFunc(task);
+        bool bMore = true;
+        while (bMore) {
+            bMore = Queue.TryPop(task);
+            if (bMore)
+                pUnpackFunc(task);
+        }
+#ifdef BETAVERSION
+        bProcessing = false;
+#endif
         return false;
     }
 

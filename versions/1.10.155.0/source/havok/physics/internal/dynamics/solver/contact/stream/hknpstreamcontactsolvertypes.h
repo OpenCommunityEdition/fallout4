@@ -131,8 +131,8 @@ struct hknpStreamContactJacobianUtil {
     static void setSurfaceVelocity(const hknpSolverInfo &si, hknpStreamContactJacobian *jh, const hkVector4f &linVel, const hkVector4f &angVel);
     static void enableSticky(hknpStreamContactJacobian *jac, bool enable);
     static void calculateContactPointsPosition(const hknpSolverInfo &si, const hknpStreamContactJacobian *jh, const hknpMotion &motionA, const hknpMotion &motionB, hkcdManifold4 *manifoldOut);
-    static void calcDistances(const hknpStreamContactJacobian *jh, const hknpSolverInfo &si, float *distancesOut);
-    static void setDistances(const hknpSolverInfo &si, const float *distances, hknpStreamContactJacobian *jh);
+    static void calcDistances(const hknpStreamContactJacobian *jh, const hknpSolverInfo &si, float *__restrict distancesOut);
+    static void setDistances(const hknpSolverInfo &si, const float *distances, hknpStreamContactJacobian *__restrict jh);
     static unsigned char getCellIndexA(const hknpWorld *world, const hknpStreamContactJacobian *jh);
     static unsigned char getCellIndexB(const hknpWorld *world, const hknpStreamContactJacobian *jh);
     static int getTotalSize(const hknpStreamContactJacobian *jac);

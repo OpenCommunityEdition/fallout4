@@ -11,7 +11,8 @@ namespace BSResource {
 class AsyncStream : public BSResource::StreamBase {
 public:
     struct PacketAlignedBuffer {
-        PacketAlignedBuffer(void *apPacketBuffer, unsigned int auiBufferSize);
+        PacketAlignedBuffer(void *apPacketBuffer, unsigned int auiBufferSize) :
+            uiResultOffset(0), uiBufferSize(0), pPacketBuffer(0), uiDataRequestSize(0), uiDataSize(0), pDataStart(0) {}
         PacketAlignedBuffer();
         unsigned __int64 uiResultOffset;
         unsigned int uiBufferSize;

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremath.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
@@ -100,6 +101,18 @@ public:
     private:
         BSInputEnableManager::IDebugNameFunctor & operator=(const BSInputEnableManager::IDebugNameFunctor &);
     };
+
+    template <class FunctorType>
+    class DebugNameFunctor : public IDebugNameFunctor {
+    public:
+        DebugNameFunctor(const FunctorType &aFunctor) : rFunctor(aFunctor) {}
+        virtual ~DebugNameFunctor() {}
+        virtual void operator()(BSFixedString &arsDebugName) const { rFunctor(arsDebugName); }
+
+    private:
+        const FunctorType &rFunctor;
+    };
+
     struct ActiveDisableLayerInfo {
         ActiveDisableLayerInfo(unsigned int auiLayerID, const BSFixedString & asDebugName, unsigned int auiUserEventDisables, unsigned int auiOtherEventDisables);
         unsigned int uiLayerID;  // 0x0
@@ -155,6 +168,13 @@ public:
     void RegisterForLayerDestroyed(BSTEventSink<InputEnableLayerDestroyedEvent> * apSink);
     void UnregisterForLayerDestroyed(BSTEventSink<InputEnableLayerDestroyedEvent> * apSink);
     bool AllocateNewLayer(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> & arpNewLayer, const char * asDebugName);
+
+    // The functor makes the name, and is only called when the layers have names.
+    template <class FunctorType>
+    bool AllocateNewLayer(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> &arpNewLayer, const FunctorType &aFunctor) {
+        return AllocateNewLayerImpl(arpNewLayer, DebugNameFunctor<FunctorType>(aFunctor));
+    }
+
     bool IsLayerInUse(unsigned int auiLayerID);
     bool GetLayer(unsigned int auiLayerID, BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> & arpLayer);
     bool GetLayerFromIDAlways(unsigned int auiLayerID, BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> & arpNewLayer);
@@ -216,8 +236,8 @@ public:
     }
     void GetDebugName(BSFixedString & arsDebugName) const { BSInputEnableManager::QInstance().GetLayerDebugName(uiLayerID, arsDebugName); }
     void Reset() const;
-    void IncRef();
-    unsigned int DecRef();
+    void IncRef() { BSAtomicIncrement(uiRefCount); }
+    unsigned int DecRef() { return BSAtomicDecrement(uiRefCount); }
     bool QInUse() const { return uiRefCount > 1; }
 private:
     BSInputEnableLayer(const BSInputEnableLayer & auiLayerID);

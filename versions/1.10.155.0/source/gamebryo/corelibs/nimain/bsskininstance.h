@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstalignedheaparrayallocator.h"
@@ -8,6 +9,13 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+
+#undef BS_FILE
+#ifdef BS_ALT_BSSKININSTANCE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSSkinInstance.h"
+#else
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Gamebryo\\CoreLibs\\NiMain/BSSkinInstance.h"
+#endif
 
 class BSFlattenedBoneRef;
 class BSTArrayHeapAllocator;
@@ -89,7 +97,10 @@ public:
     const NiAVObject *QRootParent() const { return pRootParent; }
     unsigned int QNumBones() const { return BoneTransA.QSize(); }
     const BSTArray<const NiAVObject *, BSTArrayHeapAllocator> &QBones() const { return BoneA; }
-    const BoneData &QBoneData() const { return *spBoneData; }
+    const BoneData &QBoneData() const {
+        BSASSERT(147, spBoneData != 0, "Null BoneData Ptr");
+        return *spBoneData;
+    }
     const BSTArray<const NiTransform *, BSTArrayHeapAllocator> &QBoneTransforms() const { return BoneTransA; }
     void SetBoneWorldTransform(unsigned int auiIndex, const NiTransform *apTransform) { BoneTransA[auiIndex] = apTransform; }
     void SetBone(unsigned int auiIndex, const NiAVObject *apBone) {

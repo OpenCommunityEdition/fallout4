@@ -9,7 +9,22 @@ namespace BSGraphics { class Texture; struct ShaderMacro; }
 
 class BSImagespaceShaderHUDGlass : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlass();
+    BSImagespaceShaderHUDGlass() : BSImagespaceShader("ISHUDGlass") {
+        pTextures.SetSize(3);
+        pTechniqueName = "BSImagespaceShaderHUDGlass";
+        pFXFilename = "ISHUDGlass";
+
+        PixelConstantNamesA.SetAllocSize(PixelConstantNamesA.QSize() + 2);
+        PixelConstantNamesA.Add("TexelSize");
+        PixelConstantNamesA.Add("Params0");
+
+        TextureNamesA.Add("Image");
+        TextureNamesA.Add("Blur");
+
+        ucMinTempRegisters = 13;
+        uiVersion = 0;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = 0;
         apMacros->Definition = 0;
@@ -19,7 +34,16 @@ public:
 
 class BSImagespaceShaderHUDGlassDropShadow : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlassDropShadow();
+    BSImagespaceShaderHUDGlassDropShadow() : BSImagespaceShader("ISHUDGlassDS") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderHUDGlassDropShadow";
+        pFXFilename = "ISHUDGlass";
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 0;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "DROPSHADOW";
         apMacros->Definition = "";
@@ -31,7 +55,20 @@ public:
 
 class BSImagespaceShaderHUDGlassBlurY : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlassBlurY();
+    BSImagespaceShaderHUDGlassBlurY() : BSImagespaceShader("ISHUDGlassBY") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderHUDGlassBlurY";
+        pFXFilename = "ISHUDGlass";
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 0;
+
+        PixelConstantNamesA.SetAllocSize(PixelConstantNamesA.QSize() + 1);
+        PixelConstantNamesA.Add("TexelSize");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "BLURY";
         apMacros->Definition = "";
@@ -43,7 +80,20 @@ public:
 
 class BSImagespaceShaderHUDGlassBlurX : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlassBlurX();
+    BSImagespaceShaderHUDGlassBlurX() : BSImagespaceShader("ISHUDGlassBX") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderHUDGlassBlurX";
+        pFXFilename = "ISHUDGlass";
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 0;
+
+        PixelConstantNamesA.SetAllocSize(PixelConstantNamesA.QSize() + 1);
+        PixelConstantNamesA.Add("TexelSize");
+
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "BLURX";
         apMacros->Definition = "";
@@ -55,7 +105,19 @@ public:
 
 class BSImagespaceShaderHUDGlassMarkers : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlassMarkers();
+    BSImagespaceShaderHUDGlassMarkers() : BSImagespaceShader("ISHUDGlassMarkers"), pTexture(nullptr), fXOffset(0.0f), fYOffset(0.0f) {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderHUDGlassMarkers";
+        pFXFilename = "ISHUDGlass";
+
+        PixelConstantNamesA.SetAllocSize(PixelConstantNamesA.QSize() + 1);
+        PixelConstantNamesA.Add("Color");
+
+        TextureNamesA.Add("Image");
+
+        uiVersion = 0;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "MARKERS";
         apMacros->Definition = "";
@@ -92,7 +154,18 @@ public:
 
 class BSImagespaceShaderHUDGlassCopy : public BSImagespaceShader {
 public:
-    BSImagespaceShaderHUDGlassCopy();
+    BSImagespaceShaderHUDGlassCopy() : BSImagespaceShader("ISHUDGlassCopy") {
+        pTextures.SetSize(2);
+        pTechniqueName = "BSImagespaceShaderHUDGlasslear";
+        pFXFilename = "ISHUDGlass";
+
+        TextureNamesA.Add("Image");
+
+        PixelConstantNamesA.Add("Color");
+
+        uiVersion = 0;
+        Initialize();
+    }
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
         apMacros->Name = "COPY";
         apMacros->Definition = "";

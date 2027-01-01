@@ -12,6 +12,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "sdk/directx/include/d3dx9math.h"
 
 class BSBitFieldHeapAllocator;
@@ -39,7 +40,6 @@ class NiFrustumPlanes;
 class NiLight;
 class NiPoint3;
 class NiRTTI;
-class NiTexture;
 class ShadowSceneNode;
 template <class T> class BSBitField;
 namespace BSDeferredDecal { class BSDFDecal; }
@@ -57,7 +57,7 @@ public:
     static void * operator new(unsigned __int64 blocksize);
     static void operator delete(void *, void *);
     static void operator delete(void * ptr);
-    const BSMultiBound * QMultibound() const;
+    const BSMultiBound * QMultibound() const { return pMultibound; }
     const NiPoint3A & QOrigin() const;
     float QDecalWidth() const;
     float QDecalHeight() const;

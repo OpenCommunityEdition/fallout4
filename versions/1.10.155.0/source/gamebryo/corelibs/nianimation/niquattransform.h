@@ -14,12 +14,32 @@ public:
     NiQuatTransform() : m_kTranslate(INVALID_TRANSLATE), m_kRotate(INVALID_ROTATE), m_fScale(INVALID_SCALE) {}
 
     const NiPoint3 &GetTranslate() const { return m_kTranslate; }
-    void SetTranslate(const NiPoint3 &kTranslate) { m_kTranslate = kTranslate; }
+    void SetTranslate(const NiPoint3 &kTranslate) {
+#ifdef BETAVERSION
+        if (!_isnan(kTranslate.x) && _finite(kTranslate.x) &&
+            !_isnan(kTranslate.y) && _finite(kTranslate.y) &&
+            !_isnan(kTranslate.z) && _finite(kTranslate.z))
+#endif
+            m_kTranslate = kTranslate;
+    }
     const NiQuaternion &GetRotate() const { return m_kRotate; }
     void SetRotate(const NiMatrix3 &kRotate);
-    void SetRotate(const NiQuaternion &kRotate) { m_kRotate = kRotate; }
+    void SetRotate(const NiQuaternion &kRotate) {
+#ifdef BETAVERSION
+        if (!_isnan(kRotate.m_fX) && _finite(kRotate.m_fX) &&
+            !_isnan(kRotate.m_fY) && _finite(kRotate.m_fY) &&
+            !_isnan(kRotate.m_fZ) && _finite(kRotate.m_fZ) &&
+            !_isnan(kRotate.m_fW) && _finite(kRotate.m_fW))
+#endif
+            m_kRotate = kRotate;
+    }
     float GetScale() const { return m_fScale; }
-    void SetScale(float fScale) { m_fScale = fScale; }
+    void SetScale(float fScale) {
+#ifdef BETAVERSION
+        if (!_isnan(fScale) && _finite(fScale) && fScale > 1e-07f)
+#endif
+            m_fScale = fScale;
+    }
 
     // A part that the animation does not set is invalid: -FLT_MAX in one of its numbers.
     bool IsTranslateValid() const { return m_kTranslate.x != -FLT_MAX; }

@@ -412,7 +412,7 @@ public:
     virtual void ClearData();
     unsigned int QEnumCount() const { return uiEnumCount; }
     void AddEnumeration(const char * acName);
-    const char * GetEnumeratedName(unsigned int auiIndex) const;
+    const char *GetEnumeratedName(unsigned int auiIndex) const { return auiIndex < uiEnumCount ? sEnumNames[auiIndex] : 0; }
     int QFullCacheIndex() const { return iFullCacheIndex; }
     int QPermanentCacheIndex() const { return iPermanentCacheIndex; }
     float QDefaultValue() const { return fDefaultValue; }

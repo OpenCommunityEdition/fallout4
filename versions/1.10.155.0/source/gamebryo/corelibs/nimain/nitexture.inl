@@ -14,6 +14,9 @@ inline NiTexture::NiTexture() :
     m_bIsDDX(true),
     m_bIsSRGB(true) {
     AddTextureToList();
+#ifdef BETAVERSION
+    ++uiTotalTextureCount;
+#endif
 }
 
 inline void NiTexture::AddTextureToList() {

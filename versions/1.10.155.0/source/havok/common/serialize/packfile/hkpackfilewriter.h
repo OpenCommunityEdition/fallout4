@@ -27,7 +27,7 @@ public:
     struct Options {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Options);
         Options(const Options &);
-        Options();
+        Options() : m_userTag(0), m_writeMetaInfo(false), m_writeSerializedFalse(false), m_contentsVersion(0) {}
         unsigned int m_userTag;
         hkStructureLayout m_layout;
         hkBool m_writeMetaInfo;
