@@ -21,6 +21,9 @@ struct hkContainerHeapAllocator;
 class hkbRagdollDriver : public hkReferencedObject {
 public:
     struct KeyframeInfo {
+    static void setPhysicsToAnimationScale(float);
+    static void scalePose(bool, int, const hkQsTransformf *, hkQsTransformf *, float);
+    static void scaleTransf(bool, const hkQsTransformf &, hkQsTransformf &);
         hkVector4f m_targetPosition;  // 0x0
         hkQuaternionf m_targetRotation;  // 0x10
         hkBool m_isKeyframed;  // 0x20
@@ -39,9 +42,9 @@ public:
     const hkQsTransformf * getRagdollPoseWS();
     void setRagdollPoseFromHighResLocal(const hkQsTransformf *, int);
     void extractRagdollPose(const hkbContext &, hkbGeneratorOutput &, bool, int, int, int);
-    void preGenerate(const hkbContext &);
+    void preGenerate(const hkbContext &, float);
     void driveToPose(float, const hkbContext &, hkbGeneratorOutput &);
-    void postPhysics(const hkbContext &, hkbGeneratorOutput &);
+    void postPhysics(const hkbContext &, float, hkbGeneratorOutput &);
     void reset();
     void setReportingWhenKeyframed(int, bool);
     void addAttachedRigidBody(hkReferencedObject *);
@@ -53,7 +56,7 @@ protected:
     void mapHighResPoseLocalToLowResPoseWorld(const hkQsTransformf *, const hkQsTransformf &, hkQsTransformf *) const;
     void initRagdollPoseAndVelocity(const hkbContext &, const hkbGeneratorOutput &, float);
     void saveRagdollPoseHiResLocal(const hkbContext &, hkbGeneratorOutput &);
-    void updateRagdollPoseWS(const hkbContext &);
+    void updateRagdollPoseWS(const hkbContext &, float);
     void discardRagdollPoseWS();
     void addRagdollToWorld(const hkbContext &, hkbGeneratorOutput &, float);
 private:

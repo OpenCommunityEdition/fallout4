@@ -37,30 +37,45 @@ struct hkbNodeInfo {
         : m_nodeTemplate(0), m_nodeClone(nodeClone), m_behavior(0), m_rootwardmostParentClone(0), m_parentClone(0), m_index(-1),
           m_numParents(0), m_countParents(0), m_flags(FLAG_NONE) {}
 
-    bool ignoreEvents() const;
-    void setIgnoreEvents();
-    void clearIgnoreEvents();
-    void assignIgnoreEvents(bool);
-    bool isGenerator() const;
-    void assignIsGenerator(bool);
-    bool syncToParent() const;
-    void setSyncToParent();
-    void clearSyncToParent();
-    bool stopped() const;
-    void setStopped();
-    void clearStopped();
-    void assignStopped(bool);
-    bool hasActivateBeenCalled() const;
-    void setHasActivateBeenCalled();
-    void clearHasActivateBeenCalled();
-    void assignHasActivateBeenCalled(bool);
-    bool touched() const;
-    void setTouched();
-    void clearTouched();
-    bool isModifierEnabled() const;
-    void setIsModifierEnabled();
-    void clearIsModifierEnabled();
-    void assignIsModifierEnabled(bool);
+    bool ignoreEvents() const { return m_flags.anyIsSet(FLAG_IGNORE_EVENTS) != 0; }
+    void setIgnoreEvents() { m_flags.orWith(FLAG_IGNORE_EVENTS); }
+    void clearIgnoreEvents() { m_flags.clear(FLAG_IGNORE_EVENTS); }
+    void assignIgnoreEvents(bool value) {
+        m_flags.clear(FLAG_IGNORE_EVENTS);
+        m_flags.orWith(value ? FLAG_IGNORE_EVENTS : FLAG_NONE);
+    }
+    bool isGenerator() const { return m_flags.anyIsSet(FLAG_IS_GENERATOR) != 0; }
+    void assignIsGenerator(bool value) {
+        m_flags.clear(FLAG_IS_GENERATOR);
+        m_flags.orWith(value ? FLAG_IS_GENERATOR : FLAG_NONE);
+    }
+    bool syncToParent() const { return m_flags.anyIsSet(FLAG_SYNC_TO_PARENT) != 0; }
+    void setSyncToParent() { m_flags.orWith(FLAG_SYNC_TO_PARENT); }
+    void clearSyncToParent() { m_flags.clear(FLAG_SYNC_TO_PARENT); }
+    bool stopped() const { return m_flags.anyIsSet(FLAG_STOPPED) != 0; }
+    void setStopped() { m_flags.orWith(FLAG_STOPPED); }
+    void clearStopped() { m_flags.clear(FLAG_STOPPED); }
+    void assignStopped(bool value) {
+        m_flags.clear(FLAG_STOPPED);
+        m_flags.orWith(value ? FLAG_STOPPED : FLAG_NONE);
+    }
+    bool hasActivateBeenCalled() const { return m_flags.anyIsSet(FLAG_HAS_ACTIVATE_BEEN_CALLED) != 0; }
+    void setHasActivateBeenCalled() { m_flags.orWith(FLAG_HAS_ACTIVATE_BEEN_CALLED); }
+    void clearHasActivateBeenCalled() { m_flags.clear(FLAG_HAS_ACTIVATE_BEEN_CALLED); }
+    void assignHasActivateBeenCalled(bool value) {
+        m_flags.clear(FLAG_HAS_ACTIVATE_BEEN_CALLED);
+        m_flags.orWith(value ? FLAG_HAS_ACTIVATE_BEEN_CALLED : FLAG_NONE);
+    }
+    bool touched() const { return m_flags.anyIsSet(FLAG_TOUCHED) != 0; }
+    void setTouched() { m_flags.orWith(FLAG_TOUCHED); }
+    void clearTouched() { m_flags.clear(FLAG_TOUCHED); }
+    bool isModifierEnabled() const { return m_flags.anyIsSet(FLAG_IS_MODIFIER_ENABLED) != 0; }
+    void setIsModifierEnabled() { m_flags.orWith(FLAG_IS_MODIFIER_ENABLED); }
+    void clearIsModifierEnabled() { m_flags.clear(FLAG_IS_MODIFIER_ENABLED); }
+    void assignIsModifierEnabled(bool value) {
+        m_flags.clear(FLAG_IS_MODIFIER_ENABLED);
+        m_flags.orWith(value ? FLAG_IS_MODIFIER_ENABLED : FLAG_NONE);
+    }
     hkbNode * m_nodeTemplate;  // 0x0
     hkbNode * m_nodeClone;  // 0x8
     hkbBehaviorGraph * m_behavior;  // 0x10

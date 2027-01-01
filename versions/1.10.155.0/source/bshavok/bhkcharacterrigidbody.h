@@ -29,7 +29,7 @@ struct hknpCharacterSurfaceInfo;
 template <class T, class U> class BSTArray;
 
 struct bhkCharacterRigidBodyCinfo : public hknpCharacterRigidBodyCinfo {
-    bhkCharacterRigidBodyCinfo();
+    bhkCharacterRigidBodyCinfo() {}
 };
 
 class hknpBSCharacterRigidBody : public hknpCharacterRigidBody {
@@ -67,7 +67,10 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
 #endif
     bhkCharacterRigidBody(const bhkCharacterRigidBodyCinfo &);
-    bhkCharacterRigidBody();
+    bhkCharacterRigidBody() {
+        spCharRigidObject = 0;
+        ++uiCountS;
+    }
     virtual ~bhkCharacterRigidBody();
     hknpBSCharacterRigidBody *Gethk() const;
     void Init(const bhkCharacterRigidBodyCinfo &arInfo);
@@ -85,7 +88,11 @@ public:
     hknpBodyId GetBodyId() const;
     const hknpBody *GetSimulatedBody() const;
     void CheckSupport(const hkStepInfo &arStepInfo, hknpCharacterSurfaceInfo &arGround);
-    void SetListener(hknpCharacterRigidBodyListener *apListener);
+    void SetListener(hknpCharacterRigidBodyListener *apListener) {
+        hkReferencedObject *pCharRigidObject = spCharRigidObject;
+        if (pCharRigidObject)
+            static_cast<hknpCharacterRigidBody *>(pCharRigidObject)->setListener(apListener);
+    }
     bhkCharacterRigidBody *Getbhk(hknpCharacterRigidBody *);
     void AddContactConstraintImmediateMT(const hknpCharacterRigidBody::ContactPointInfo &arContactPoint, hknpSolverData *apSolverData, hknpBodyId aBodyId);
     static const NiRTTI ms_RTTI;

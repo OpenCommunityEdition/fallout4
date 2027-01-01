@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/objects/bgsmod_property.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
@@ -94,7 +95,11 @@ public:
         return arDest;
     }
     unsigned int GetNumOMods() const;
-    unsigned int GetNumPMods() const;
+    unsigned int GetNumPMods() const {
+        unsigned int uicount;
+        GetBuffer<BGSMod::Property::Mod>(1, uicount);
+        return uicount;
+    }
     bool Compare(const BGSMod::Container &arComp) const;
 protected:
     void SaveMods(BSStreamer::ScrapStreamer &arStream) const;

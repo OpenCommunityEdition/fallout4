@@ -22,7 +22,11 @@ public:
     BSPathingStart(const BSPathingLocation & arLocation, BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
     BSPathingStart(BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
     ~BSPathingStart() {}
-    const BSPathingStart & operator=(const BSPathingStart & arStart);
+    const BSPathingStart & operator=(const BSPathingStart & arStart) {
+        Location = arStart.Location;
+        Tangent = arStart.Tangent;
+        return *this;
+    }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     // The byte of the client stays: it holds the type of the tangent and the flags.
@@ -39,9 +43,9 @@ public:
         return static_cast<BSPathingStart::START_TANGENT_TYPE>(Location.QClientByte() & 3);
     }
     void SetTangentType(BSPathingStart::START_TANGENT_TYPE aeType);
-    bool QSelected() const;
+    bool QSelected() const { return ((Location.QClientByte() >> 2) & 1) != 0; }
     void SetSelected(bool aValue);
-    bool QStartsMoving() const;
+    bool QStartsMoving() const { return ((Location.QClientByte() >> 3) & 1) != 0; }
     void SetStartsMoving(bool aValue);
     bool ResolveNavMeshInfo();
     bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Location.ResolveNavMeshInfo(arFilter); }

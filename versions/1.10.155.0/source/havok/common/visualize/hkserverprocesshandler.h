@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -23,8 +24,8 @@ public:
     virtual hkResult selectProcess(int);
     virtual hkResult createProcess(int);
     virtual hkResult deleteProcess(int);
-    virtual int getProcessId(const char *);
-    virtual const char *getProcessName(int);
+    virtual int getProcessId(const char *name) { return hkProcessFactory::getInstance().getProcessId(name); }
+    virtual const char *getProcessName(int id) { return hkProcessFactory::getInstance().getProcessName(id); }
     virtual hkProcess *getProcessByName(const char *);
     virtual void getProcessesByType(int, hkArray<hkProcess *, hkContainerHeapAllocator> &);
     virtual void step(float);

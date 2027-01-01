@@ -98,7 +98,10 @@ public:
     static void RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape *apTriShape);
     void SetMaxFar(float afFar) { fMaxFar = afFar; }
     const BSMultiStreamInstanceTriShape::InstanceGroup *QGroup(unsigned int auiIndex) const;
-    void ShowGroup(unsigned int auiIndex, bool abShow) const;
+    void ShowGroup(unsigned int auiIndex, bool abShow) const {
+        if (GroupsA[auiIndex])
+            GroupsA[auiIndex]->bHidden = !abShow;
+    }
 private:
     const BSMultiStreamInstanceTriShape & operator=(const BSMultiStreamInstanceTriShape &);
 public:

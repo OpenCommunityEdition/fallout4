@@ -1,5 +1,9 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nianimation/niblendboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niblendfloatinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/nifloatinterpolator.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
 class NiBlendInterpolator;
@@ -72,3 +76,5 @@ protected:
     float fFracParticle;
     bool m_bLastActive;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysemitterctlr.inl"

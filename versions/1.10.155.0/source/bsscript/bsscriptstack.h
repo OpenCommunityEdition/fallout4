@@ -46,7 +46,7 @@ namespace BSScript {
 
 class IStackCallbackFunctor : public BSIntrusiveRefCounted {
 public:
-    virtual ~IStackCallbackFunctor() {}
+    virtual ~IStackCallbackFunctor();
     virtual void CallQueued() = 0;
     virtual void CallCanceled() = 0;
     virtual void StartMultiDispatch() = 0;
@@ -74,7 +74,7 @@ private:
 
 class IProfilePolicy {
 public:
-    virtual ~IProfilePolicy() {}
+    virtual ~IProfilePolicy();
     virtual void StackFramePushQueued(unsigned int, unsigned int,
                                       const BSTSmartPointer<Internal::IFuncCallQuery> &) = 0;
     virtual void StackFramePushed(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &,

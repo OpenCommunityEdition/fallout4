@@ -456,7 +456,7 @@ struct hknpSetMaterialFrictionCommand : public hknpApiCommand {
     hknpSetMaterialFrictionCommand(hknpMaterialId materialId, float dynamicFriction)
         : hknpApiCommand(hknpBodyId::invalid(), CMD_SET_MATERIAL_FRICTION, sizeof(hknpSetMaterialFrictionCommand)) {
         m_materialId = materialId;
-        m_dynamicFriction = dynamicFriction;
+        m_dynamicFriction.setReal<false>(dynamicFriction);
     }
     hknpMaterialId m_materialId;
     hkHalf m_dynamicFriction;
@@ -469,7 +469,7 @@ struct hknpSetMaterialRestitutionCommand : public hknpApiCommand {
     hknpSetMaterialRestitutionCommand(hknpMaterialId materialId, float restitution)
         : hknpApiCommand(hknpBodyId::invalid(), CMD_SET_MATERIAL_RESTITUTION, sizeof(hknpSetMaterialRestitutionCommand)) {
         m_materialId = materialId;
-        m_restitution = restitution;
+        m_restitution.setReal<false>(restitution);
     }
     hknpMaterialId m_materialId;
     hkHalf m_restitution;

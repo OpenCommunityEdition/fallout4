@@ -22,7 +22,7 @@ public:
     void enqueueAll(hkbEventQueue &);
     const hkbEvent dequeue();
     bool contains(const hkbEvent);
-    void clear();
+    void clear() { m_queue.clear(); }
 private:
     hkQueue<hkbEvent> m_queue;  // 0x0
 };

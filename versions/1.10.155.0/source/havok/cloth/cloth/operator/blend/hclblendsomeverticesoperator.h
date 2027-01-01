@@ -30,7 +30,7 @@ public:
     static const hkClass & staticClass();
     hclBlendSomeVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_blendEntries(flag) {}
     hclBlendSomeVerticesOperator();
-    virtual ~hclBlendSomeVerticesOperator();
+    virtual ~hclBlendSomeVerticesOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

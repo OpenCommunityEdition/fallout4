@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatdefs.h"
@@ -90,9 +91,9 @@ public:
     void SetSecondaryObject(const CombatAcquireObject &arObject) { SecondaryObject = arObject; }
 
     void ClearObject(const CombatAcquireObject &arObject) {
-        if (arObject.QObject() == Object.QObject())
+        if (Object.QObject() == arObject.QObject())
             Object.Clear();
-        else if (arObject.QObject() == SecondaryObject.QObject())
+        else if (SecondaryObject.QObject() == arObject.QObject())
             SecondaryObject.Clear();
     }
 

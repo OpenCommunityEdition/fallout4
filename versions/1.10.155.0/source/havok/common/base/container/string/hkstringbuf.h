@@ -32,7 +32,7 @@ public:
     operator const char *() const;
     const char *cString() const { return m_string.begin(); }
     int getLength() const { return m_string.getSize() - 1; }
-    char operator[](int) const;
+    char operator[](int aiValue) const { return m_string[aiValue]; }
     int indexOf(const char *, int, int) const;
     int indexOf(char, int, int) const;
     int indexOfCase(const char *) const;

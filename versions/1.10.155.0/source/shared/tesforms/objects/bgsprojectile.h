@@ -108,7 +108,7 @@ public:
     bool GetPenetratesGeometry() const { return (Data.iFlags & 0x800) ? true : false; }
     bool GetContinuousUpdate() const { return (Data.iFlags & 0x1000) ? true : false; }
     bool GetSeeksTarget() const { return (Data.iFlags & 0x2000) ? true : false; }
-    float GetGravity() const;
+    float GetGravity() const { return ((Data.iFlags & 0x20000) ? true : false) ? 1.0f : Data.fGravity; }
     float GetSpeed() const { return Data.fSpeed; }
     float QRange() const { return Data.fRange; }
     unsigned char GetTracerFrequency() const { return Data.ucTracerFrequency; }

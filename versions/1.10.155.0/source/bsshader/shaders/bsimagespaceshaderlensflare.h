@@ -75,7 +75,7 @@ protected:
 
 class BSLensFlareRenderData {
 public:
-    BSLensFlareRenderData();
+    BSLensFlareRenderData() : uiRefCount(0) {}
     const BSLensFlareSpriteRenderData * QSprite(int) const;
     BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator> & QSprites() { return Sprites; }
     void LoadTextures();
@@ -114,7 +114,15 @@ public:
     static void SetupVisLightData(const NiCamera & arCamera);
     static void InitLensFlare();
     static void ShutdownLensFlare();
-    static void SetSolarLensFlareDO(BSLensFlareRenderData * apSolarLensFlare_DO);
+    static void SetSolarLensFlareDO(BSLensFlareRenderData * apSolarLensFlare_DO) {
+        if (apSolarLensFlare_DO != pSolarLensFlare_DO) {
+            if (pSolarLensFlare_DO)
+                pSolarLensFlare_DO->ClearTextures();
+            pSolarLensFlare_DO = apSolarLensFlare_DO;
+            if (apSolarLensFlare_DO)
+                apSolarLensFlare_DO->LoadTextures();
+        }
+    }
     static void SetWeatherColor(const NiColor & aColor) { WeatherColor = aColor; }
 private:
     void SetupStaticParameters();
@@ -146,5 +154,11 @@ public:
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
     virtual void SetupGeometry(BSRenderPass *);
     virtual void RestoreGeometry(BSRenderPass *);
-    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros);
+    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
+        apMacros->Name = "VISIBILITY";
+        apMacros->Definition = "";
+        apMacros[1].Name = 0;
+        apMacros[1].Definition = 0;
+        return apMacros;
+    }
 };

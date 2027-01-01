@@ -13,8 +13,16 @@ class BSAlignBoneModifierInterface : public BSIAlignBoneModifierSingleton, publi
 public:
     BSAlignBoneModifierInterface();
     virtual ~BSAlignBoneModifierInterface();
-    static void InitSDM();
-    static void KillSDM();
+
+    static void InitSDM() {
+        BSTSingletonSDM::InitSDM();
+        SetInstance(&QInstance());
+    }
+
+    static void KillSDM() {
+        SetInstance(0);
+        BSTSingletonSDM::KillSDM();
+    }
 private:
     virtual void GetTargetInfoImpl(const hkbContext & arContext, BSAlignBoneModifier::CONTEXT aModifierContext, const char * apTargetBoneNameC, hkBool abMirrored, const hkQsTransformf & arWeapParentMSC, hkQsTransformf & arWeapMS, const hkQsTransformf & arWeapMirrorMSC, hkBool & arHasTarget, hkQsTransformf & arTargetMS);
 };

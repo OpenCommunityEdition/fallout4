@@ -121,6 +121,8 @@ public:
     hkbBehaviorGraph * cloneShallow(hkbGenerator *);
     hkbBehaviorGraph * cloneDeep(bool, bool, bool, hkVtableClassRegistry *, hkTypeInfoRegistry *, hkbGenerator *, hkPointerMap<hkbBehaviorGraph *, hkbBehaviorGraph *, hkContainerHeapAllocator> *);
     hkbGenerator * getRootGenerator() const { return m_rootGenerator; }
+    template <class T> void setVariableValueWord(int externalVariableId, T value, bool enforceBounds);
+    template <class T> void setVariableValueQuad(int externalVariableId, const T & value);
     bool isActive(const hkbNode * nodeTemplate) const;
     bool isActive() const { return m_isActive; }
     void setRootGenerator(hkbGenerator *);
@@ -157,6 +159,12 @@ public:
     void postGenerate(hkbBehaviorGraph::GenerateWorkingData &);
     void setActiveGeneratorLocalTime(const hkbContext &, hkbGenerator *, float);
     void startEchoOnSubgraph(float, hkbGenerator *);
+    // IS_CLONE: the node is the clone itself, not its template
+    template <bool IS_CLONE> hkbNodeInfo & accessNodeInfo(const hkbNode * node);
+    template <bool IS_CLONE> const hkbNodeInfo & getNodeInfo(const hkbNode * node) const;
+    template <bool IS_CLONE> hkbGeneratorSyncInfo & accessSyncInfo(const hkbGenerator * generator);
+    template <bool IS_CLONE> const hkbGeneratorSyncInfo & getSyncInfo(const hkbGenerator * generator) const;
+    template <bool IS_FROM_CLONE, bool IS_TO_CLONE> void copySyncInfo(const hkbGenerator * from, const hkbGenerator * to);
     const hkbNodeInfo & getNodeInfoIsCloneIffIsTransitionEffect(const hkbNode *) const;
     const hkbGeneratorSyncInfo & getSyncInfoIsCloneIffIsTransitionEffect(const hkbGenerator *) const;
     hkbNode * getNodeClone(hkbNode *) const;
@@ -195,7 +203,7 @@ private:
     void processGlobalTransitions(const hkbContext &, const hkbEvent);
     void processEventlessGlobalTransitions(const hkbContext &);
     bool processGlobalTransition(const hkbContext &, hkbBehaviorGraph::StateMachineInfo *, int);
-    int collectStateMachinesRootFirstInternal(hkbGenerator *, hkbBehaviorGraph *, int, int, hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator> &, bool &, hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator> &);
+    int collectStateMachinesRootFirstInternal(hkbGenerator *, hkbBehaviorGraph *, int, int, hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator> &, bool &, hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator> &, bool);
     void copyVariablesToMembersRoot(const hkbContext &, bool, bool);
     void computeTimestepForActiveNodes(const float, float *);
     void discardUnusedStateListenerClones();
@@ -205,14 +213,33 @@ private:
     void setSyncOnActiveNodes(hkPointerMap<short, const hkbNodeInternalStateInfo *, hkContainerHeapAllocator> &);
     void initCachedIdMaps(hkbCharacter &, hkbBehaviorGraph &);
     void setActiveGeneratorLocalTimeInternal(const hkbContext &, hkbNodeInfo &, float);
-    void startEchoOnSubgraphInternal(float, hkbNode *, hkArray<hkbNodeInfo *, hkContainerHeapAllocator> &);
+    bool startEchoOnSubgraphInternal(float, hkbNode *, hkArray<hkbNodeInfo *, hkContainerHeapAllocator> &, bool);
     void addRootNodeReference(const hkbContext &, hkbNode *);
     void removeRootNodeReference(const hkbContext &, hkbNode *);
     void computeUniqueNodeIdsInternal(int &, hkArray<hkbBehaviorGraph::GlobalTransitionData *, hkContainerHeapAllocator> &);
     hkbNode * addNodeReference(const hkbContext &, hkbNode *, bool);
     void removeNodeReference(const hkbContext &, hkbNode *);
+    void setNodeTouchedInternal(hkbNode *, hkArray<hkbNodeInfo *, hkContainerHeapAllocator> &);
     void requestUpdateActiveNodesInternal(const hkbContext &, hkbNode *, bool);
 public:
+    bool startEchoOnSubStateMachines(float, hkbGenerator *, hkbGenerator *);
+    static void traverseActiveStates(const hkbContext &, hkbNode *, bool);
+    void initializeGlobalTransitionDataFromGenerator(hkbGenerator &, hkbBehaviorGraph &, int, int, bool);
+    unsigned short QNumUniqueNodes() const { return m_nextUniqueId; }
+    void publicUpdateActiveNodes(const hkbContext & context) {
+        if (m_updateActiveNodes)
+            updateActiveNodes(context, 0);
+        updateSyncOnActiveNodes(context);
+    }
+    void publicClearAllJobs() { clearAllJobs(); }
+    hkbBehaviorGraph::GlobalTransitionData * publicGetGlobalTransitionData() const { return m_globalTransitionData; }
+    void publicDoGlobalTransition(const hkbContext & context, hkbBehaviorGraph::StateMachineInfo * stateMachineInfo, int stateId) {
+        processGlobalTransition(context, stateMachineInfo, stateId);
+    }
+    void setupUniqueNodeInfo(short numUniqueNodes) {
+        m_nextUniqueId = numUniqueNodes;
+        m_uniqueIdPool.clear();
+    }
     static const hkInternalClassMember Members[0];
     hkEnum<hkbBehaviorGraph::VariableMode, signed char> m_variableMode;  // 0x88
 private:
@@ -251,3 +278,5 @@ public:
     hkBool m_checkNodeValidity;  // 0x1ae
     hkBool m_stateOrTransitionChanged;  // 0x1af
 };
+
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.inl"

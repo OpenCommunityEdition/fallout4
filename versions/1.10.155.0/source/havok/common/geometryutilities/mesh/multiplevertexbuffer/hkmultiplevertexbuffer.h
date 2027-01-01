@@ -17,8 +17,8 @@ public:
     struct VertexBufferInfo {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VertexBufferInfo);
-        VertexBufferInfo(hkFinishLoadedObjectFlag);
-        VertexBufferInfo();
+        VertexBufferInfo(hkFinishLoadedObjectFlag f) : m_vertexBuffer(f) {}
+        VertexBufferInfo() : m_isLocked(false) {}
         static const hkInternalClassMember Members[];
         hkRefPtr<hkMeshVertexBuffer> m_vertexBuffer;
         hkMeshVertexBuffer::LockedVertices *m_lockedVertices;
@@ -48,9 +48,9 @@ public:
     hkMultipleVertexBuffer(hkFinishLoadedObjectFlag);
     hkMultipleVertexBuffer(const hkVertexFormat &, int);
     virtual hkMeshVertexBuffer *clone();
-    virtual bool isSharable();
-    virtual void getVertexFormat(hkVertexFormat &);
-    virtual int getNumVertices();
+    virtual bool isSharable() { return m_isSharable; }
+    virtual void getVertexFormat(hkVertexFormat &format) { format = m_vertexFormat; }
+    virtual int getNumVertices() { return m_numVertices; }
     virtual hkMeshVertexBuffer::LockResult lock(const hkMeshVertexBuffer::LockInput &, hkMeshVertexBuffer::LockedVertices &);
     virtual hkMeshVertexBuffer::LockResult partialLock(const hkMeshVertexBuffer::LockInput &, const hkMeshVertexBuffer::PartialLockInput &, hkMeshVertexBuffer::LockedVertices &);
     virtual void getElementVectorArray(const hkMeshVertexBuffer::LockedVertices &, int, float *);

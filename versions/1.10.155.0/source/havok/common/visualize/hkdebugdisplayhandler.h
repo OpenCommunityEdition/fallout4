@@ -55,7 +55,7 @@ public:
     virtual void lockForUpdate() {}
     virtual void unlockForUpdate() {}
     virtual hkResult addGeometryLazily(const hkReferencedObject *, hkDisplayGeometryBuilder *, const hkTransformf &, unsigned __int64, int, unsigned __int64);
-    virtual hkBool doesSupportHashes() const;
+    virtual hkBool doesSupportHashes() const { return hkBool(false); }
     virtual hkResult addGeometryHash(const hkReferencedObject *, hkDisplayGeometryBuilder *, const unsigned __int64 &, const hkAabb &, unsigned int, const hkTransformf &, unsigned __int64, int) {
         return hkResult(HK_FAILURE);
     }

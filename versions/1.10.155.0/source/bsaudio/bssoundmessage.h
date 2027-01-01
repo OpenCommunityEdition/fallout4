@@ -14,7 +14,7 @@ public:
     ~BSSoundMessage();
     SOUND_MSG QMessage() const;
     void SetMessage(SOUND_MSG aeNewMsg);
-    bool QForwarded() const;
+    bool QForwarded() const { return bitForwarded != 0; }
     void SetForwarded(bool abIn);
     unsigned int QID() const { return uiID; }
     void SetSID(unsigned int auiID) { uiID = auiID; }

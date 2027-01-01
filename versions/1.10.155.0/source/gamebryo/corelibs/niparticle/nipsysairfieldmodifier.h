@@ -66,3 +66,5 @@ protected:
     bool m_bEnableSpread;
     float m_fSpread;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysairfieldmodifier.inl"

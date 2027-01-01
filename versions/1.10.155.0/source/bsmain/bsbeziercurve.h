@@ -20,7 +20,7 @@ public:
             Position.z = arPos.z;
         }
         void SetApproximateDistance(float afApprox) { fApproximateDistance = afApprox; }
-        const NiPoint3 &QPosition() const;
+        const NiPoint3 &QPosition() const { return Position; }
         float QApproximateDistance() const { return fApproximateDistance; }
     protected:
         NiPoint3 Position;
@@ -40,7 +40,7 @@ public:
     float QApproximateLength() const;
     void AddSamplePoint(const NiPoint3 &arPoint);
     unsigned int QNumPoints() const { return PointsA.QSize(); }
-    const NiPoint3 &QPoint(unsigned int auiIndex) const;
+    const NiPoint3 &QPoint(unsigned int auiIndex) const { return PointsA[auiIndex]; }
     const BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> & QSamples() const { return SamplesA; }
     void GenerateDebugGeometry(NiPointer<NiNode> &arspNode, float afControlPointGeometryRadius, unsigned int auiNumDisplaySamples, float afSampleGeometryRadius) const;
 protected:

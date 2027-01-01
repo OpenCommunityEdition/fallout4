@@ -9,7 +9,11 @@
 #include "shared/misc/bipedanimdef.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSINVENTORYITEM   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/Misc/BGSInventoryItem.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\misc\\BGSInventoryItem.h"
+#endif
 
 class AlchemyItem;
 class BGSEquipSlot;
@@ -331,7 +335,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachExtraList(Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
+        for (const Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(pstack->QExtra());
         return eresult;
     }
@@ -339,7 +343,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachExtraList(const Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
+        for (const Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(pstack->QExtra());
         return eresult;
     }

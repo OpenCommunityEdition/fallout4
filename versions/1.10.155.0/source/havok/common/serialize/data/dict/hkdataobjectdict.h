@@ -94,7 +94,7 @@ public:
     virtual void castObject(hkDataObject &, const hkDataClass &);
     virtual void findObjectsByBaseClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
     virtual void findObjectsByExactClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
-    virtual hkTypeManager &getTypeManager();
+    virtual hkTypeManager &getTypeManager() { return m_typeManager; }
     ObjectTracker *m_tracker;
     hkMemoryAllocator *m_allocator;
     hkTypeManager m_typeManager;

@@ -18,7 +18,7 @@ public:
     void Rewind(unsigned int aiCount);
     void AddHistory(BGSSaveLoadHistory *apHistory);
     unsigned int GetCount() { return Notes.QSize(); }
-    const char *GetNote(unsigned int aiIndex) { return Notes[aiIndex]; }
+    const char *GetNote(unsigned int aiIndex) { return Notes.GetAt(aiIndex); }
     void Swap(BGSSaveLoadHistory &arRhs);
 private:
     const BGSSaveLoadHistory &operator=(const BGSSaveLoadHistory &);

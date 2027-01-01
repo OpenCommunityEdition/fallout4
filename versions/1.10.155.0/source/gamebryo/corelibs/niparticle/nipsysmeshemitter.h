@@ -99,3 +99,5 @@ protected:
     MeshEmissionType m_eEmissionType;
     NiPoint3A m_kEmitAxis;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysmeshemitter.inl"

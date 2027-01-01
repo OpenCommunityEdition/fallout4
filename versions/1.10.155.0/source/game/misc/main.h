@@ -281,3 +281,5 @@ protected:
     BSSaveDataSystemUtilityImage pSaveDataBackgroundImages[3];
     BSSaveDataSystemUtilityImage pSaveDataIconImages[3];
 };
+
+extern Main *appMain;

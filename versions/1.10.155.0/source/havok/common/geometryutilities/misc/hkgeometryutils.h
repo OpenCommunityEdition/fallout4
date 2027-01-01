@@ -30,7 +30,7 @@ public:
         virtual ~IVertices();
         virtual int getNumVertices() const = 0;
         virtual void getVertex(int, hkVector4f &) const = 0;
-        virtual bool isWeldingAllowed(int vertexA, int vertexB) const;
+        virtual bool isWeldingAllowed(int vertexA, int vertexB) const { return true; }
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IVertices);
     };
     enum GetGeometryInsideAabbMode {

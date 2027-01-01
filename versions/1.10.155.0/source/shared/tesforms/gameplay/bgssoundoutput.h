@@ -23,7 +23,7 @@ public:
             STEREO_RIGHT,
         };
         SpeakerArrays(const BGSSoundOutput::SpeakerArrays &);
-        SpeakerArrays();
+        SpeakerArrays() { memcpy_s(OutputsA, sizeof(OutputsA), defaultA, sizeof(defaultA)); }
         bool operator==(const BGSSoundOutput::SpeakerArrays &) const;
         bool operator!=(const BGSSoundOutput::SpeakerArrays &) const;
         const BGSSoundOutput::SpeakerArrays::SOURCE QArrayIndexForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const {

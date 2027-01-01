@@ -74,7 +74,7 @@ public:
     void SetParallaxShadows(bool);
     bool GetAlphaBlending() const { return DData.GetAlphaBlending(); }
     void SetAlphaBlending(bool);
-    bool GetMultiplicativeBlending() const;
+    bool GetMultiplicativeBlending() const { return DData.QMultiplicativeBlending(); }
     void SetMultiplicativeBlending(bool);
     bool GetAlphaTesting() const { return DData.GetAlphaTesting(); }
     void SetAlphaTesting(bool);

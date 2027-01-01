@@ -42,8 +42,8 @@ public:
     virtual void lockSection(int, unsigned char, hkMeshSection &) const;
     virtual void unlockSection(const hkMeshSection &) const;
     virtual const hkClass *getClassType() const;
-    virtual const char *getName() const;
-    virtual void setName(const char *);
+    virtual const char *getName() const { return m_name; }
+    virtual void setName(const char *name) { m_name = name; }
     static const hkInternalClassMember Members[];
 protected:
     hkArray<Section, hkContainerHeapAllocator> m_sections;

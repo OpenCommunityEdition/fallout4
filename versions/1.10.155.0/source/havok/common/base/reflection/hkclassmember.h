@@ -77,10 +77,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMember);
     static const hkClass &staticClass();
     const char *getName() const { return m_name; }
-    Type getType() const;
-    void setType(Type);
-    Type getSubType() const;
-    void setSubType(Type);
+    Type getType() const { return m_type; }
+    void setType(Type t) { m_type = t; }
+    Type getSubType() const { return m_subtype; }
+    void setSubType(Type t) { m_subtype = t; }
     Type getArrayType() const;
     int getSizeInBytes() const;
     int getAlignment() const;
@@ -98,8 +98,8 @@ public:
     void setEnumValue(void *, int) const;
     int getOffset() const { return m_offset; }
     void setOffset(int aiValue) { m_offset = static_cast<unsigned short>(aiValue); }
-    hkFlags<FlagValues, unsigned short> &getFlags();
-    const hkFlags<FlagValues, unsigned short> &getFlags() const;
+    hkFlags<FlagValues, unsigned short> &getFlags() { return m_flags; }
+    const hkFlags<FlagValues, unsigned short> &getFlags() const { return m_flags; }
     const hkVariant *getAttribute(const char *) const;
     static Type getTypeOf(const char *);
     static Type getSubtypeOf(const char *);

@@ -18,7 +18,7 @@ public:
     struct Chunk {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Chunk);
         Chunk();
-        Chunk(void *, int, HK_MEMORY_CLASS);
+        Chunk(void *p, int n, HK_MEMORY_CLASS c) : pointer(p), numBytes(n), memClass(c) {}
         void *pointer;
         int numBytes;
         HK_MEMORY_CLASS memClass;
@@ -30,15 +30,15 @@ public:
     virtual ~hkPackfileData();
     virtual void callDestructors();
     virtual void getImportsExports(hkArray<hkResource::Import, hkContainerHeapAllocator> &, hkArray<hkResource::Export, hkContainerHeapAllocator> &) const;
-    virtual const char *getName() const;
+    virtual const char *getName() const { return m_name; }
     void setName(const char *);
-    void disableDestructors();
+    void disableDestructors() { m_destructorsEnabled = 0; }
     virtual void *getContentsPointer(const char *, const hkTypeInfoRegistry *) const;
     virtual const char *getContentsTypeName() const;
     void addAllocation(void *);
     bool isDirty() const;
     void addChunk(void *, int, HK_MEMORY_CLASS);
-    void trackObject(void *, const char *);
+    void trackObject(void *object, const char *typeName) { m_trackedObjects.insert(object, typeName); }
     void addExport(const char *, void *);
     void removeExport(void *);
     void addImport(const char *, void **);

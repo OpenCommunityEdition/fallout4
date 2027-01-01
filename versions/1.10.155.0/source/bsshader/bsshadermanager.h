@@ -220,18 +220,18 @@ public:
     static void (*GetShaderErrorCallback())(const char *, const NiAVObject *);
     static void SetShaderErrorCallback(void (*apErrorFunc)(const char *, const NiAVObject *)) { pShaderErrorCallback = apErrorFunc; }
     static void ReportError(const char * apErrorString, const NiAVObject * apObject) {}
-    static void GarbageCollectorAdd(NiAVObject * apObject);
+    static void GarbageCollectorAdd(NiAVObject * apObject) { pGarbageCollectorCallback(apObject); }
     static void SetGarbageCollectorAddCallback(void (*apGarbageFunc)(NiAVObject *)) { pGarbageCollectorCallback = apGarbageFunc; }
-    static bool QGarbageCollectorCallbackSet();
+    static bool QGarbageCollectorCallbackSet() { return pGarbageCollectorCallback != 0; }
     static void SetTimerFunc(float (*apFunc)(int, bool)) { pTimerFunction = apFunc; }
     static void UpdateTimers(bool abMenuMode);
-    static float GetTimer(BSShaderManager::BSShaderTimerMode bDelta);
+    static float GetTimer(BSShaderManager::BSShaderTimerMode bDelta) { return St.fTimerValues[bDelta]; }
     static float GetTimer(bool bDelta);
     static unsigned int GetFrameCount() { return St.uiFrameCount; }
     static void SetStencilRenderTarget(unsigned int);
     static unsigned int QStencilRenderTarget();
     static BSShaderManager::State & QState() { return St; }
-    static bool GetInterior();
+    static bool GetInterior() { return St.bInterior; }
     static void SetInterior(bool abIsInterior);
     static float GetWindMagnitude();
     static void SetWindMagnitude(float afMagnitude) { fWindMagnitude = afMagnitude; }
@@ -250,15 +250,15 @@ public:
     static void SetPipboyFXTexture(NiTexture * apTexture) { St.spPipboyFXTexture = apTexture; }
     static void SetEmittanceRecurse(NiAVObject * apObject, const NiColor & aColor);
     static void SetExternalEmittanceRecurse(NiAVObject * apObject, NiColor * apColor);
-    static bool GetLiteBrite();
+    static bool GetLiteBrite() { return St.bLiteBrite; }
     static unsigned int QTextureTransformBufferIndex() { return St.uiTextureTransformCurrentBuffer; }
-    static unsigned int QTextureTransformFlipMode();
+    static unsigned int QTextureTransformFlipMode() { return St.uiTextureTransformFlipMode; }
     static void FlipTextureTransformBufferIndex() { St.uiTextureTransformCurrentBuffer ^= 1; }
     static void SetLiteBrite(bool abLiteBrite) { St.bLiteBrite = abLiteBrite; }
-    static void SetCurrentSceneGraph(unsigned char acSceneGraph);
+    static void SetCurrentSceneGraph(unsigned char acSceneGraph) { St.cSceneGraph = acSceneGraph; }
     static unsigned char GetCurrentSceneGraph() { return St.cSceneGraph; }
     static void SetShadowSceneNode(int aiIndex, ShadowSceneNode * apSSN);
-    static ShadowSceneNode * GetShadowSceneNode(int aiIndex);
+    static ShadowSceneNode * GetShadowSceneNode(int aiIndex) { return St.pShadowSceneNode[aiIndex]; }
     static void SetFogProperty(int aiShadowSceneNode, BSFogProperty * apFog);
     static BSFogProperty * GetFogProperty(int aiShadowSceneNode);
     static void GetTexture(const char * apFilename, bool abCheckHardDrive, NiPointer<NiTexture> & aspTexture, bool abCubeMap, bool abSRGB, bool abAllowDegrade);
@@ -269,7 +269,7 @@ public:
     static unsigned int GetRenderMode() { return usRenderMode; }
     static void SetDebugMode(BSShaderManager::etRenderMode aeDebugMode) { St.usDebugMode = aeDebugMode; }
     static void SetDebugChannels(unsigned int auiWriteMask);
-    static BSShaderManager::etRenderMode GetDebugMode();
+    static BSShaderManager::etRenderMode GetDebugMode() { return St.usDebugMode; }
     static unsigned int GetDebugChannels();
     static bool IsDebugColorMode();
     static void SetFlatAmbientColor(const NiColor & arColor);

@@ -8,7 +8,11 @@
 #include "shared/tesforms/objects/bgsmod_property.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSMOD_BRIDGE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\character\\../Objects/BGSMod_Bridge.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Bridge.h"
+#endif
 
 class BGSObjectInstanceExtra;
 class GameSettingCollection;

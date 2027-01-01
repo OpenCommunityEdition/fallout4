@@ -25,10 +25,10 @@ enum bhkCollisionQueryType {
 
 struct bhkCollisionQueryResultHandle {
     bhkCollisionQueryResultHandle(unsigned __int64 aullData, bhkCollisionQueryType aeType);
-    bhkCollisionQueryResultHandle();
-    unsigned __int64 GetHandleID() const;
-    bool IsValid() const;
-    bhkCollisionQueryType GetQueryType() const;
+    bhkCollisionQueryResultHandle() : ullData(0xFFFFFFFFFFFFFFFF) {}
+    unsigned __int64 GetHandleID() const { return ullData & 0x1FFFFFFFFFFFFFFF; }
+    bool IsValid() const { return ullData != 0xFFFFFFFFFFFFFFFF; }
+    bhkCollisionQueryType GetQueryType() const { return static_cast<bhkCollisionQueryType>(ullData >> 61); }
     void Invalidate() { ullData = 0xFFFFFFFFFFFFFFFF; }
     static unsigned __int64 QInvalidHandle() { return 0xFFFFFFFFFFFFFFFF; }
 private:
@@ -66,11 +66,15 @@ public:
     bhkCollisionQueryRequest(const hknpRayCastQuery &arQuery, unsigned char aucResultCount);
     bhkCollisionQueryRequest();
     ~bhkCollisionQueryRequest() {}
-    bhkCollisionQueryType GetQueryType() const;
+    bhkCollisionQueryType GetQueryType() const { return static_cast<bhkCollisionQueryType>(uiFlags & 7); }
     bool GetAllowMultipleHitPerCollidable() const;
     void SetAllowMultipleHitPerCollidable(bool);
     bool GetStopOnFirstHit() const;
-    void SetStopOnFirstHit(bool abStopOnFirstHit);
+    void SetStopOnFirstHit(bool abStopOnFirstHit) {
+        uiFlags &= ~0x80;
+        if (abStopOnFirstHit)
+            uiFlags |= 0x80;
+    }
     unsigned int GetResultCount() const;
     void SetResultCount(unsigned char aucResultCount);
     unsigned __int64 QCustomCollideLayers() const { return CustomCollideLayers; }
@@ -91,8 +95,12 @@ private:
         uiFlags |= aeQueryType;
     }
     void SetCollectorType(CollectorType);
-    bool GetUseLocalQueryObject() const;
-    void SetUseLocalQueryObject(bool abLocalQuery);
+    bool GetUseLocalQueryObject() const { return (uiFlags & 0x10000) != 0; }
+    void SetUseLocalQueryObject(bool abLocalQuery) {
+        uiFlags &= ~0x10000;
+        if (abLocalQuery)
+            uiFlags |= 0x10000;
+    }
     static const unsigned int uiCollectorMaskSC;
     static const unsigned int uiQueryMaskSC;
     static const unsigned int uiStopOnFirstHitSC;
@@ -112,7 +120,7 @@ private:
 };
 
 struct bhkCollisionQueryResult {
-    bhkCollisionQueryResult();
+    bhkCollisionQueryResult() : pCollisionResultA(0), uiResultSize(0), eQueryType(QT_INVALID) {}
     bool HasHit() const;
     unsigned int GetHitCount() const;
     bool FillCollector(hknpClosestHitCollector &arHitCollector) const;

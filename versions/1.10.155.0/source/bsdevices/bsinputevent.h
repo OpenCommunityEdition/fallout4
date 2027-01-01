@@ -60,7 +60,11 @@ protected:
 class IDEvent : public InputEvent {
 public:
     IDEvent();
-    virtual const BSFixedString & QUserEvent() const;
+    virtual const BSFixedString & QUserEvent() const {
+        if (bDisabled)
+            return DisabledEventSC;
+        return strUserEvent;
+    }
     const BSFixedString & QRawUserEvent() const { return strUserEvent; }
     void SetUserEvent(const BSFixedString & arstrEventName) { strUserEvent = arstrEventName; }
     bool QDisabled() const { return bDisabled; }

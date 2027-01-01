@@ -70,7 +70,7 @@ struct hkgpCgoInternal : public hkgpCgo {
         virtual void bind(hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Edge);
         virtual bool validTriangleSet(const hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *> &, const hkgpIndexedMeshDefinitions::Vertex *, const hkgpIndexedMeshDefinitions::Vertex *);
         virtual void removeTriangle(hkgpIndexedMeshDefinitions::Triangle *);
-        virtual void removeVertex(hkgpIndexedMeshDefinitions::Vertex *);
+        virtual void removeVertex(hkgpIndexedMeshDefinitions::Vertex *apVertex) {}
         hkgpCgoInternal *m_instance;
         VertexInfo *m_vertex;
     };

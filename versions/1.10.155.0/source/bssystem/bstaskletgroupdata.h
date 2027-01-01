@@ -1,6 +1,7 @@
 #pragma once
 
 class BSTaskletGroupData {
+    friend class BSTaskletGroup;
 public:
     virtual ~BSTaskletGroupData();
 private:

@@ -32,7 +32,7 @@ public:
     virtual const char *getName(hkStringBuf &) const = 0;
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkResourceBase);
-    hkResourceBase(hkFinishLoadedObjectFlag);
+    hkResourceBase(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkResourceBase() {}
     static const hkInternalClassMember Members[];
 };
@@ -42,7 +42,7 @@ public:
     struct Link {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         Link(void *, const hkClassMember *);
-        Link();
+        Link() {}
         const char *m_memberName;
         const char *m_externalId;
         hkClassMemberAccessor m_memberAccessor;
@@ -62,7 +62,7 @@ public:
     virtual ~hkResourceHandle() {}
 protected:
     hkResourceHandle() {}
-    hkResourceHandle(hkFinishLoadedObjectFlag);
+    hkResourceHandle(hkFinishLoadedObjectFlag f) : hkResourceBase(f) {}
 public:
     static const hkInternalClassMember Members[];
 };
@@ -88,7 +88,7 @@ public:
     void getPath(hkStringBuf &);
     virtual ~hkResourceContainer() {}
 protected:
-    hkResourceContainer(hkFinishLoadedObjectFlag);
+    hkResourceContainer(hkFinishLoadedObjectFlag f) : hkResourceBase(f) {}
     hkResourceContainer() {}
 public:
     static const hkInternalClassMember Members[];
@@ -110,8 +110,8 @@ public:
     struct ExternalLink {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExternalLink);
         static const hkClass &staticClass();
-        ExternalLink(hkFinishLoadedObjectFlag);
-        ExternalLink();
+        ExternalLink(hkFinishLoadedObjectFlag f) : m_memberName(f), m_externalId(f) {}
+        ExternalLink() {}
         static const hkInternalClassMember Members[];
         hkStringPtr m_memberName;
         hkStringPtr m_externalId;

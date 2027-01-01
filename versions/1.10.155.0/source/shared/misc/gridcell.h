@@ -95,9 +95,11 @@ public:
         for (unsigned int x = 0; x < iDimension && eresult == BSContainer::Continue; ++x) {
             for (unsigned int y = 0; y < iDimension && eresult == BSContainer::Continue; ++y) {
                 TESObjectCELL *pcell = Get(x, y)->pCell;
-                if (pcell && pcell->GetAttached() && (!apStartCell || apStartCell == pcell)) {
-                    apStartCell = 0;
-                    eresult = arFunctor(*pcell);
+                if (pcell && pcell->GetAttached()) {
+                    if (apStartCell && apStartCell == pcell)
+                        apStartCell = 0;
+                    if (!apStartCell)
+                        eresult = arFunctor(*pcell);
                 }
             }
         }
@@ -110,9 +112,11 @@ public:
         for (unsigned int x = 0; x < iDimension && eresult == BSContainer::Continue; ++x) {
             for (unsigned int y = 0; y < iDimension && eresult == BSContainer::Continue; ++y) {
                 TESObjectCELL *pcell = Get(x, y)->pCell;
-                if (pcell && pcell->GetAttached() && (!apStartCell || apStartCell == pcell)) {
-                    apStartCell = 0;
-                    eresult = arFunctor(*pcell);
+                if (pcell && pcell->GetAttached()) {
+                    if (apStartCell && apStartCell == pcell)
+                        apStartCell = 0;
+                    if (!apStartCell)
+                        eresult = arFunctor(*pcell);
                 }
             }
         }

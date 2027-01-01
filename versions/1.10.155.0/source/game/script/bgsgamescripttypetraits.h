@@ -1,6 +1,7 @@
 #pragma once
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsscript/bsscripttypetraits.h"
+#include "shared/formcomponents/tesformdef.h"
 
 namespace GameScript {
 namespace Internal {
@@ -17,7 +18,7 @@ private:
     BSInputEnableLayerWrapper(unsigned int);
     BSInputEnableLayerWrapper &operator=(const BSInputEnableLayerWrapper &);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = INPUT_ENABLE_LAYER_ID;
 };
 
 }  // namespace Internal

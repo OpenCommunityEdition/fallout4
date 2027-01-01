@@ -38,7 +38,7 @@ public:
     virtual void setDisplacementAmount(float) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshMaterial);
-    hkMeshMaterial(hkFinishLoadedObjectFlag);
+    hkMeshMaterial(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkMeshMaterial() {}
     static const hkInternalClassMember Members[];
 };
@@ -102,7 +102,7 @@ public:
     virtual void setName(const char *) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshShape);
-    hkMeshShape(hkFinishLoadedObjectFlag);
+    hkMeshShape(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkMeshShape() {}
     static const hkInternalClassMember Members[];
 };

@@ -6,7 +6,14 @@ public:
     virtual ~BSAudioListener() {}
     virtual void SetPosition(const NiPoint3 &) = 0;
     virtual void SetOrientation(const NiPoint3 &, const NiPoint3 &) = 0;
-    BSAudioListener();
+    BSAudioListener() :
+        ListenerPosition(NiPoint3::ZERO),
+        FrontOrientation(NiPoint3::UNIT_X),
+        TopOrientation(NiPoint3::UNIT_Z),
+        vVelocity(NiPoint3::ZERO),
+        uiTimeLastUpdated(0),
+        fVelocity(0.0f) {
+    }
     const NiPoint3 & GetPosition() const { return ListenerPosition; }
     const NiPoint3 & GetFrontOrientation() const { return FrontOrientation; }
     const NiPoint3 & GetTopOrientation() const { return TopOrientation; }

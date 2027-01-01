@@ -37,6 +37,7 @@
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgsmovementtype.h"
 #include "shared/tesforms/character/tesanimgroupdef.h"
+#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/testopicdef.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
@@ -772,9 +773,9 @@ public:
             uiFlags &= ~BOOL_DELAY_UPDATE_SCENEGRAPH;
     }
     bool CalculateIsFacingActor(TESObjectREFR * apTarget) const;
-    bool QNoBleedoutRecovery() const { return (uiFlags >> 5) & 1; }
+    bool QNoBleedoutRecovery() const { return GetFlag(BOOL_NO_BLEEDOUT_RECOVERY); }
     void SetNoBleedoutRecovery(bool abVal);
-    bool QNeedBleedOutAnimation() const { return (uiFlags >> 6) & 1; }
+    bool QNeedBleedOutAnimation() const { return GetFlag(BOOL_IN_BLEEDOUT_ANIMATION); }
     void SetNeedBleedOutAnimation(bool abVal) {
         if (abVal)
             uiFlags |= BOOL_IGNORE_CHANGE_ANIMATION_CALL;
@@ -804,7 +805,9 @@ public:
     float GetEquippedWeight() {
         if (IsOnMount())
             return 0.0f;
-        return fEquippedWeight < 0.0f ? CalcEquippedWeight() : fEquippedWeight;
+        if (fEquippedWeight < 0.0f)
+            return CalcEquippedWeight();
+        return fEquippedWeight;
     }
 
     void Jump(const float afRequestedJumpHeightC);
@@ -907,7 +910,7 @@ public:
     bool EnterFurniture();
     void StartFurnitureScaleAnim(float afNewScale);
     unsigned short GetLevel() const;
-    unsigned short GetActorLevel();
+    unsigned short GetActorLevel() { return static_cast<TESNPC *>(GetObjectReference())->GetLevel(); }
     void SetSpellPoints(int);
     void ModSpellPoints(int);
     bool DoDamage(float afHealthDamage, Actor * apSource);
@@ -955,7 +958,7 @@ public:
     bool SettleActorAtLocation();
     virtual void UpdateAnimation(float afDelta);
     bool ShouldSaveAnimationData() const;
-    bool IsAnimationUpdating() const { return (uiFlags >> 8) & 1; }
+    bool IsAnimationUpdating() const { return GetFlag(BOOL_SHOULD_ANIMGRAPH_UPDATE); }
     void UpdateAnimationMovement(float afDelta);
     void ClearAnimationStates();
     void ClearAttackStates();
@@ -1064,16 +1067,16 @@ public:
     float GetNormalizedDeceleration() const;
     float GetNormalizedAngleAcceleration() const;
     void CalculateMountPointClear();
-    bool IsMountPointClear() const { return (uiFlags >> 2) & 1; }
+    bool IsMountPointClear() const { return GetFlag(BOOL_IS_MOUNT_POINT_CLEAR); }
     void SetMountPointClear(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_MURDER_ALARM;
         else
             uiFlags &= ~BOOL_MURDER_ALARM;
     }
-    bool IsMountDismount() const { return (uiFlags >> 3) & 1; }
+    bool IsMountDismount() const { return GetFlag(BOOL_IS_GETTING_ONOFF_MOUNT); }
     void SetMountDismount(bool abFlag);
-    bool IsInRandomScene() const { return (uiFlags >> 4) & 1; }
+    bool IsInRandomScene() const { return GetFlag(BOOL_IN_RANDOM_SCENE); }
     void SetInRandomScene(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_HEADING_FIXED;
@@ -1098,23 +1101,23 @@ public:
         else
             uiFlags &= ~BOOL_USE_EMOTION;
     }
-    bool GetAngryAtPlayer() const { return (uiFlags >> 11) & 1; }
+    bool GetAngryAtPlayer() const { return GetFlag(BOOL_ANGRY_WITH_PLAYER); }
     void SetAngryAtPlayer(bool abFlag);
-    bool QCanSpeak() const { return (uiFlags >> 13) & 1; }
+    bool QCanSpeak() const { return GetFlag(BOOL_CAN_SPEAK); }
     void SetCanSpeak(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_FORCE_UPDATE_QUEST_TARGET;
         else
             uiFlags &= ~BOOL_FORCE_UPDATE_QUEST_TARGET;
     }
-    bool QMovementBlocked() const { return (uiFlags >> 27) & 1; }
+    bool QMovementBlocked() const { return GetFlag(BOOL_MOVEMENT_BLOCKED); }
     void SetMovementBlocked(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_GIVE_PLAYER_XP;
         else
             uiFlags &= ~BOOL_GIVE_PLAYER_XP;
     }
-    bool QUnderWater() const { return (uiFlags >> 31) & 1; }
+    bool QUnderWater() const { return GetFlag(BOOL_UNDERWATER); }
     void SetUnderWater(bool abFlag) {
         if (abFlag)
             uiFlags |= 0x80000000;
@@ -1123,7 +1126,7 @@ public:
     }
     bool QDoNotPadDuration() const;
     void SetDoNotPadDuration(bool abFlag) { SetBit(abFlag, BOOL_DONOTPADVOICE); }
-    bool QShouldForceOneAnimGraphUpdate() { return (uiFlags >> 17) & 1; }
+    bool QShouldForceOneAnimGraphUpdate() { return GetFlag(BOOL_FORCE_ONE_ANIMGRAPH_UPDATE); }
     bool QSayingPlayerHello() const { return GetFlag2(BOOL_SAYING_HELLO); }
     void SetSayingPlayerHello(bool abFlag) {
         if (abFlag)
@@ -1131,7 +1134,7 @@ public:
         else
             uiMoreFlags &= ~BOOL_DELAY_UPDATE_SCENEGRAPH;
     }
-    bool QRunEndResult() const { return (uiMoreFlags >> 1) & 1; }
+    bool QRunEndResult() const { return GetFlag2(BOOL_END_RESULT_RUN); }
     void SetRunEndResult(bool abFlag) {
         if (abFlag)
             uiMoreFlags |= BOOL_PROCESS_ME;
@@ -1144,23 +1147,23 @@ public:
         else
             uiMoreFlags &= ~BOOL_IGNORE_CHANGE_ANIMATION_CALL;
     }
-    bool QStartSceneInfoRun() const { return (uiMoreFlags >> 6) & 1; }
-    bool IsInDialoguewithPlayer() const { return (uiMoreFlags >> 3) & 1; }
-    bool QHoldScenePackage() const { return (uiMoreFlags >> 4) & 1; }
+    bool QStartSceneInfoRun() const { return GetFlag2(BOOL_HAS_INFO_START_SCENE_RUN); }
+    bool IsInDialoguewithPlayer() const { return GetFlag2(BOOL_IN_DIALOGUE_SCENE_PLAYER); }
+    bool QHoldScenePackage() const { return GetFlag2(BOOL_HAS_HOLD_PACKAGE_SCENE); }
     void SetHoldScenePackage(bool abFlag) {
         if (abFlag)
             uiMoreFlags |= BOOL_HEADING_FIXED;
         else
             uiMoreFlags &= ~BOOL_HEADING_FIXED;
     }
-    bool QFadingVoice() const { return (uiMoreFlags >> 7) & 1; }
+    bool QFadingVoice() const { return GetFlag2(BOOL_FADING_VOICE); }
     void SetFadingVoice(bool abFlag) {
         if (abFlag)
             uiMoreFlags |= BOOL_SOUND_FILE_DONE;
         else
             uiMoreFlags &= ~BOOL_SOUND_FILE_DONE;
     }
-    bool QAllowInstantFurniturePopinPlayerCell() const { return (uiFlags >> 28) & 1; }
+    bool QAllowInstantFurniturePopinPlayerCell() const { return GetFlag(BOOL_ALLOW_INSTANT_FURNITURE_POP_IN_PLAYER_CELL); }
     void SetAllowInstantFurniturePopinPlayerCell(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_SOUND_CALLBACK_SUCCESS;
@@ -1216,11 +1219,11 @@ public:
     bool IsMovementAnimationDriven() const;
     bool IsEssentialDown() const { return GetLifeState() == ACTOR_LIFE_STATE_ESSENTIAL_DOWN; }
     bool IsInBleedout() const { return GetLifeState() == ACTOR_LIFE_STATE_BLEEDOUT; }
-    bool IsUnconscious() const { return GetLifeState() == ACTOR_LIFE_STATE_UNCONSCIOUS; }
+    bool IsUnconscious() const { return GetLifeState() == ACTOR_LIFE_STATE_UNCONSCIOUS ? true : false; }
     void SetUnconscious(bool abFlag);
-    bool IsRestrained() const { return GetLifeState() == ACTOR_LIFE_STATE_RESTRAINED; }
+    bool IsRestrained() const { return GetLifeState() == ACTOR_LIFE_STATE_RESTRAINED ? true : false; }
     void SetRestrained(bool abFlag);
-    bool IsReanimated() const { return GetLifeState() == ACTOR_LIFE_STATE_REANIMATE; }
+    bool IsReanimated() const { return GetLifeState() == ACTOR_LIFE_STATE_REANIMATE ? true : false; }
     void SetReanimated(bool abFlag);
     bool ShouldBeRagdolled() const;
     void Reset3D(bool abReloadAll, unsigned int auiAdditionalFlags, bool abQueueReset, unsigned int auiExcludeFlags);
@@ -1242,7 +1245,7 @@ public:
     bool ChangeProcessLevel(PROCESS_TYPE aeProcessLevel);
     bool ChangeProcessLevel(bool & abDeleteMeOut, bool abImmediate, bool abNeedToAdd);
     PROCESS_TYPE GetDesiredProcessLevel() const;
-    bool ShouldAIProcessActor();
+    bool ShouldAIProcessActor() { return !GetInTempChangeList() && !IsStillLoading() && GetProcessMe() && pCurrentProcess; }
     bool GetProcessMe() const { return GetBit(BOOL_PROCESS_ME); }
     void SetProcessMe(bool abFlags, bool abStopVoice);
     bool QVoicePausedByScript() const { return GetBit(BOOL_VOICE_PAUSED_BY_SCRIPT); }
@@ -1354,7 +1357,7 @@ public:
     const NiPointer<BGSAttackDataMap> & GetAttackDataMap() const;
     bool IsInCombatWithActor(Actor * apActor) const;
     bool IsFleeing();
-    bool IsTrespassing() { return (uiFlags >> 12) & 1; }
+    bool IsTrespassing() { return GetFlag(BOOL_TRESPASSING); }
     void SetTrespassing();
     bool IsFollowing(Actor * apLeader);
     bool IsFollowing();
@@ -1376,7 +1379,7 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentMeleeAttackWeapon() const;
     BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
-    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon) const;
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon = BGSObjectInstanceT<TESObjectWEAP>()) const;
     BGSEquipIndex GetRangedWeaponEquipIndex() const;
     BGSEquipIndex GetCurrentMeleeAttackEquipIndex() const;
     BGSEquipIndex GetAttackEquipIndex(ATTACK_STATE_ENUM aeAttackState) const;
@@ -1570,14 +1573,14 @@ public:
     bool CanCast(MagicSystem::CastingSource aeSource) const;
     bool CanEquip() const;
     void StopAttack(BGSEquipIndex aEquipIndex);
-    bool QAttackingDisabled() const { return (uiFlags >> 20) & 1; }
+    bool QAttackingDisabled() const { return GetFlag(BOOL_ATTACKING_DISABLED); }
     void SetAttackingDisabled(bool abValue) {
         if (abValue)
             uiFlags |= BOOL_VOICE_PAUSED_BY_SCRIPT;
         else
             uiFlags &= ~BOOL_VOICE_PAUSED_BY_SCRIPT;
     }
-    bool QCastingDisabled() const { return (uiFlags >> 21) & 1; }
+    bool QCastingDisabled() const { return GetFlag(BOOL_CASTING_DISABLED); }
     void SetCastingDisabled(bool abValue) {
         if (abValue)
             uiFlags |= BOOL_WAS_IN_FRUSTUM;
@@ -1603,19 +1606,19 @@ public:
     bool IsPlayerTeammate() const { return GetBit(BOOL_PLAYER_TEAMMATE); }
     void SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayerXP);
     void SetAttackOnSight(bool abAttack);
-    bool QAttackOnSight() const { return (uiFlags >> 15) & 1; }
+    bool QAttackOnSight() const { return GetFlag(BOOL_ATTACK_ON_SIGHT); }
     void SetEssential(bool abEssential);
-    bool QEssential() const { return (uiFlags >> 18) & 1; }
+    bool QEssential() const { return GetFlag(BOOL_ESSENTIAL); }
     void SetProtected(bool abProtected);
-    bool QProtected() const { return (uiFlags >> 19) & 1; }
+    bool QProtected() const { return GetFlag(BOOL_PROTECTED); }
     void SetSceneRotationHeadTrack(bool abSceneHeadTrackRotation);
-    bool QSceneHeadTrackRotation() const { return (uiFlags >> 22) & 1; }
+    bool QSceneHeadTrackRotation() const { return GetFlag(BOOL_SCENE_HEADTRACK_ROTATION); }
     void SetCrimeSearch(bool abCrimeSearch);
     bool QCrimeSearch() const { return GetFlag(BOOL_CRIME_SEARCH); }
     void SetMovingIntoLoadedArea(bool abMoving);
-    bool QMovingIntoLoadedArea() const { return (uiFlags >> 25) & 1; }
+    bool QMovingIntoLoadedArea() const { return GetFlag(BOOL_MOVING_INTO_LOADED_AREA); }
     void SetNotShowOnStealthMeter(bool abShow);
-    bool QNotShowOnStealthMeter() const { return (uiFlags >> 26) & 1; }
+    bool QNotShowOnStealthMeter() const { return GetFlag(BOOL_DO_NOT_SHOW_0N_STEALTH_METER); }
     bool GetCanDoFavor(bool abWhileDown) const;
     void SetCanDoFavor(bool abCanDoFavor);
     bool QGivePlayerXP() const;
@@ -1626,49 +1629,49 @@ public:
         else
             uiMoreFlags &= ~BOOL_VOICE_FILE_DONE;
     }
-    bool QDisableNoncombatHealRateBonus() const { return (uiMoreFlags >> 8) & 1; }
+    bool QDisableNoncombatHealRateBonus() const { return GetFlag2(BOOL_DISABLE_NONCOMBAT_HEALRATE_BONUS); }
     void SetOnlyRunScenePackage(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_IN_TEMP_CHANGE_LIST;
         else
             uiMoreFlags &= ~BOOL_IN_TEMP_CHANGE_LIST;
     }
-    bool QOnlyRunScenePackage() { return (uiMoreFlags >> 9) & 1; }
+    bool QOnlyRunScenePackage() { return GetFlag2(BOOL_ONLY_RUN_SCENE_PACKAGE); }
     void SetNoCommandSceneState(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_FORCE_UPDATE_QUEST_TARGET;
         else
             uiMoreFlags &= ~BOOL_FORCE_UPDATE_QUEST_TARGET;
     }
-    bool QNoCommandSceneState() const { return (uiMoreFlags >> 13) & 1; }
+    bool QNoCommandSceneState() const { return GetFlag2(BOOL_NO_COMMAND_SCENE_STATE); }
     void SetEvalSceneStopCombat(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_SEARCHING_IN_COMBAT;
         else
             uiMoreFlags &= ~BOOL_SEARCHING_IN_COMBAT;
     }
-    bool QEvalSceneStopCombat() const { return (uiMoreFlags >> 14) & 1; }
+    bool QEvalSceneStopCombat() const { return GetFlag2(BOOL_EVAL_SCENE_STOP_COMBAT); }
     void SetDisableQueued(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_DO_NOT_RUN_SAY_TO_CALLBACK;
         else
             uiMoreFlags &= ~BOOL_DO_NOT_RUN_SAY_TO_CALLBACK;
     }
-    bool QDisableQueued() const { return (uiMoreFlags >> 10) & 1; }
+    bool QDisableQueued() const { return GetFlag2(BOOL_DISABLE_QUEUED); }
     void SetOnWaterNavmesh(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_DEAD_FLAG;
         else
             uiMoreFlags &= ~BOOL_DEAD_FLAG;
     }
-    bool QOnWaterNavmesh() const { return (uiMoreFlags >> 11) & 1; }
+    bool QOnWaterNavmesh() const { return GetFlag2(BOOL_ON_WATER_NAVMESH); }
     void SetSkipInventoryReset(bool abValue) {
         if (abValue)
             uiMoreFlags |= BOOL_FORCE_GREETING_PLAYER;
         else
             uiMoreFlags &= ~BOOL_FORCE_GREETING_PLAYER;
     }
-    bool QSkipInventoryReset() const { return (uiMoreFlags >> 12) & 1; }
+    bool QSkipInventoryReset() const { return GetFlag2(BOOL_SKIP_INVENTORY_RESET); }
     void UpdateGuardingBehavior();
     bool IsImmobile() const;
     bool IsOnCeiling() const;
@@ -2075,7 +2078,7 @@ public:
     void UnloadRaceData();
     void SwitchRace(TESRace * apRace, bool abTemporary, bool abCastPermanentMagic);
     void SetHasChargenSkeleton(bool abChargen, bool abSetUpdateFlag);
-    bool GetHasChargenSkeleton() const { return (uiMoreFlags >> 5) & 1; }
+    bool GetHasChargenSkeleton() const { return GetFlag2(BOOL_CHARGEN_SKELETON); }
     bool QRaceSwitchPending() const { return bRaceSwitchPending; }
     void SetRaceSwitchPending(bool abVal) { bRaceSwitchPending = abVal; }
     void ClearCachedActorValues(bool abResetBaseValues);
@@ -2144,7 +2147,7 @@ public:
         else
             uiFlags &= ~BOOL_GUARD;
     }
-    bool QCheckAddEffectDualCast() const { return (uiFlags >> 30) & 1; }
+    bool QCheckAddEffectDualCast() const { return GetFlag(BOOL_CHECK_ADD_EFFECT_DUAL_CAST); }
     void HandleKillBlowRecharge(Actor * apTarget, TESBoundObject * apItemUsed, MagicItem * apEnchantment, MagicSystem::CastingSource aeWhichHand);
     bool CanUseCover() const;
     bool CanEnterCover() const;
@@ -2268,7 +2271,7 @@ protected:
     void UpdateCastPowers(float afElapsedTime);
     void DeleteCastPowers();
     void AdjustSpeedToSyncToFurnitureEntry(float & arfSpeedToAdjust);
-    bool GetFlag(Actor::BOOL_FLAGS aeVal) const { return (uiFlags & (1 << aeVal)) != 0; }
+    bool GetFlag(Actor::BOOL_FLAGS aeVal) const { return uiFlags & (1 << aeVal) ? true : false; }
     void SetFlag(Actor::BOOL_FLAGS aeVal, bool abVal) {
         if (abVal)
             uiFlags |= 1 << aeVal;
@@ -2276,7 +2279,7 @@ protected:
             uiFlags &= ~(1 << aeVal);
     }
     void ClearFlag(Actor::BOOL_FLAGS aeVal) { uiFlags &= ~(1 << aeVal); }
-    bool GetFlag2(Actor::BOOL_FLAGS2 aeVal) const { return (uiMoreFlags & (1 << aeVal)) != 0; }
+    bool GetFlag2(Actor::BOOL_FLAGS2 aeVal) const { return uiMoreFlags & (1 << aeVal) ? true : false; }
     void SetFlag2(Actor::BOOL_FLAGS2 aeVal, bool abVal) {
         if (abVal)
             uiMoreFlags |= 1 << aeVal;
@@ -2368,7 +2371,7 @@ protected:
     void SetupGraphTweener(const NiPoint3 & arTargetLocation, const NiPoint3 & arTargetOrient);
     void Repath(bool aSkipIfComplete);
     void StartFlightActionEntry();
-    bool GetBribed() const { return (uiFlags >> 10) & 1; }
+    bool GetBribed() const { return GetFlag(BOOL_BRIBED_BY_PLAYER); }
     void SetBribed(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_DO_NOT_RUN_SAY_TO_CALLBACK;
@@ -2380,7 +2383,7 @@ protected:
     virtual void GetPhysicsTransform(NiTransform & arOutTransform) const;
 public:
     static bool bAllPointsVisible;
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = ACHR_ID;
 protected:
     NiTFlags<unsigned int, Actor> m_uFlags;  // 0x2d0
 public:

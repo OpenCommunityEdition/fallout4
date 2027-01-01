@@ -12,11 +12,11 @@ public:
     hkDisplayCapsule(const hkVector4f &, const hkVector4f &, float, int, int);
     virtual void buildGeometry();
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> &, hkMemoryAllocator &);
-    const hkVector4f &getTop();
-    const hkVector4f &getBottom();
-    float getRadius();
-    int getNumHeightSamples();
-    int getNumSides();
+    const hkVector4f &getTop() { return m_top; }
+    const hkVector4f &getBottom() { return m_bottom; }
+    float getRadius() { return m_radius; }
+    int getNumHeightSamples() { return m_numHeightSegments; }
+    int getNumSides() { return m_numSides; }
 protected:
     hkVector4f m_top;
     hkVector4f m_bottom;

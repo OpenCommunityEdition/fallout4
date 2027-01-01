@@ -66,7 +66,7 @@ enum MORPH_TYPE {
 
 struct FffTriMorphS {
     FffTriMorphS(const FffTriMorphS &);
-    FffTriMorphS();
+    FffTriMorphS() { cType = 2; }
     const BSFixedString & QName() const { return label; }
     unsigned int QType() const { return cType; }
     BSFixedString label;  // 0x0

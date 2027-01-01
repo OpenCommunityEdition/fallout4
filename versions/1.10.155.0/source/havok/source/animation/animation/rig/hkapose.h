@@ -22,6 +22,11 @@ public:
         PROPAGATE,
     };
     typedef unsigned int hkaPoseFlag;
+    enum BoneFlags {
+        BONE_LOCAL_DIRTY = 1,
+        BONE_MODEL_DIRTY = 2,
+        BONE_MARKED = 4,
+    };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaPose);
     hkaPose(hkaPose::PoseSpace, const hkaSkeleton *, const hkQsTransformf *, int);
     hkaPose(hkaPose::PoseSpace, const hkaSkeleton *, const hkArrayBase<hkQsTransformf> &);
@@ -58,12 +63,12 @@ public:
     hkaPose & operator=(const hkaPose &);
 private:
     void init(hkaPose::PoseSpace, const hkaSkeleton *, const hkArrayBase<hkQsTransformf> &);
-    int isFlagOn(int boneIdx, unsigned int enumToCheck) const { return m_boneFlags.begin()[boneIdx] & enumToCheck; }
+    int isFlagOn(int boneIdx, unsigned int enumToCheck) const;
     void setFlag(int, unsigned int) const;
     void clearFlag(int, unsigned int) const;
-    int isFlagOnExplicit(unsigned int auiValue, unsigned int auiValue2) const { return auiValue & auiValue2; }
-    void setFlagExplicit(unsigned int &arValue, unsigned int auiValue) const { arValue |= auiValue; }
-    void clearFlagExplicit(unsigned int &arValue, unsigned int auiValue) const { arValue &= ~auiValue; }
+    int isFlagOnExplicit(unsigned int auiValue, unsigned int auiValue2) const;
+    void setFlagExplicit(unsigned int &arValue, unsigned int auiValue) const;
+    void clearFlagExplicit(unsigned int &arValue, unsigned int auiValue) const;
     void clearInternalFlags() const;
     void makeAllChildrenLocalSpace(int) const;
     void makeFirstChildrenModelSpace(int) const;
@@ -75,10 +80,12 @@ public:
     hkBool checkPoseTransformsValidity() const;
 private:
     const hkaSkeleton * m_skeleton;  // 0x0
-    hkArray<hkQsTransformf, hkContainerHeapAllocator> m_localPose;  // 0x8
-    hkArray<hkQsTransformf, hkContainerHeapAllocator> m_modelPose;  // 0x18
-    hkArray<unsigned int, hkContainerHeapAllocator> m_boneFlags;  // 0x28
-    hkBool m_modelInSync;  // 0x38
-    hkBool m_localInSync;  // 0x39
+    mutable hkArray<hkQsTransformf, hkContainerHeapAllocator> m_localPose;  // 0x8
+    mutable hkArray<hkQsTransformf, hkContainerHeapAllocator> m_modelPose;  // 0x18
+    mutable hkArray<unsigned int, hkContainerHeapAllocator> m_boneFlags;  // 0x28
+    mutable hkBool m_modelInSync;  // 0x38
+    mutable hkBool m_localInSync;  // 0x39
     hkArray<float, hkContainerHeapAllocator> m_floatSlotValues;  // 0x40
 };
+
+#include "havok/animation/animation/rig/hkapose.inl"

@@ -35,6 +35,12 @@ public:
     float getWorldFromModelFeedback() const;
     void reset();
     const hkArray<hkbFootIkDriver::InternalLegData, hkContainerHeapAllocator> & getInternalLegData() const;
+    void getErrorOutTranslation(hkVector4f &) const;
+    void getAlignWithGroundRotation(hkQuaternionf &) const;
+    hkBool getHitSomething() const;
+    void setDisabled(hkBool);
+    void setTimestep(float);
+    float getTimestep();
 private:
     void disableFootIk();
     void setup(const hkbContext &, const hkaSkeleton &);
@@ -45,6 +51,7 @@ private:
     void adjustGroundNormalUsingAlignFractions(const hkbContext &, const hkQsTransformf &, hkVector4f &);
     bool computePlaneNormal(const hkVector4f * const, const int, const hkVector4f &, hkVector4f &);
     bool computePlaneForward(const hkVector4f * const, const int, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    void calcCentroid(const hkVector4f * const, const int, hkVector4f &);
     float computeError(float);
     static void computeAxis(const float, const hkVector4f &, hkVector4f &);
     hkArray<hkbFootIkDriver::InternalLegData, hkContainerHeapAllocator> m_internalLegData;  // 0x10

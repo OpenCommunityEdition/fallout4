@@ -11,7 +11,13 @@
 #include "shared/misc/bgslocalizedstring.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_ACTORVALUE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formulas\\../AI/ActorValue.h"
+#elif defined(BS_ALT2_ACTORVALUE)
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\magic\\../AI/ActorValue.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\ActorValue.h"
+#endif
 
 class Actor;
 class ActorValue;

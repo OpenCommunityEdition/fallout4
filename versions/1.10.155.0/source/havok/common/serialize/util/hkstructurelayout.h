@@ -22,7 +22,7 @@ public:
     hkStructureLayout(const LayoutRules &);
     hkStructureLayout();
     void computeMemberOffsetsInplace(hkClass &, hkPointerMap<const hkClass *, int, hkContainerHeapAllocator> &, unsigned int) const;
-    const LayoutRules &getRules() const;
+    const LayoutRules &getRules() const { return m_rules; }
     static const LayoutRules HostLayoutRules;
     static const LayoutRules MsvcWin32LayoutRules;
     static const LayoutRules MsvcXboxLayoutRules;

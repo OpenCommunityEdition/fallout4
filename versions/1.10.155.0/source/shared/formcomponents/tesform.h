@@ -222,8 +222,11 @@ public:
         return 0;
     }
 #endif
+#ifdef BETAVERSION
+    virtual const char *GetFormEditorID() const { return cFormEditorID.QString() ? cFormEditorID.QString() : ""; }
+    const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
+#else
     virtual const char *GetFormEditorID() const { return ""; }
-#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *apEditorID) { return true; }
 #endif
     virtual bool IsParentForm();

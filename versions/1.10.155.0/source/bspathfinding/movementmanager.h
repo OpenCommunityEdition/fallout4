@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#include "bspathfinding/imovementselectidle.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;

@@ -76,6 +76,7 @@ public:
     void setExtractedMotion(const hkaAnimatedReferenceFrame *);
     const hkaAnimatedReferenceFrame * getExtractedMotion() const { return m_extractedMotion; }
     void getFrameAndDelta(float, unsigned int &, float &) const;
+    const hkRefPtr<const hkaAnimatedReferenceFrame> & QExtractedMotion() const { return m_extractedMotion; }
     static const hkInternalClassMember Members[0];
 protected:
     hkEnum<hkaAnimation::AnimationType, int> m_type;  // 0x10

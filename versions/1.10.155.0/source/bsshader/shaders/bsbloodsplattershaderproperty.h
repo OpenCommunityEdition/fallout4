@@ -22,14 +22,14 @@ public:
     virtual int QShader() const;
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
-    virtual NiTexture * GetBaseTexture() const;
+    virtual NiTexture * GetBaseTexture() const { return spTexture[0]; }
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
     void LoadTexture(unsigned int auiIndex, const char * apFilename);
     BSGraphics::TextureAddressMode QClampMode() const;
     void SetClampNI(BSGraphics::TextureAddressMode);
-    NiTexture * QTexture(unsigned int auiIndex) const;
+    NiTexture * QTexture(unsigned int auiIndex) const { return spTexture[auiIndex]; }
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     float GetAlpha() const { return *pfFadeAlpha * fAlpha; }
     void SetAlphaSource(float * pfAlphaSource) { pfFadeAlpha = pfAlphaSource; }

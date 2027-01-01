@@ -25,7 +25,7 @@ public:
     virtual bool QPointWithin(const NiPoint3 &aPoint);
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound &aTargetBound);
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &aTargetBound);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(BSMultiBoundNode *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -42,10 +42,10 @@ public:
     virtual ~BSMultiBoundNode();
     virtual BSMultiBoundNode *IsMultiBoundNode();
     virtual void OnVisible(NiCullingProcess &kCuller);
-    BSMultiBound *QMultiBound();
+    BSMultiBound *QMultiBound() { return spMultiBound; }
     void SetMultiBound(BSMultiBound *apMultiBound);
-    BSCullingProcess::BSCPCullingType QCullingMode();
-    void SetCullingMode(BSCullingProcess::BSCPCullingType aCullingMode);
+    BSCullingProcess::BSCPCullingType QCullingMode() { return CullingMode; }
+    void SetCullingMode(BSCullingProcess::BSCPCullingType aCullingMode) { CullingMode = aCullingMode; }
     bool VisibleAgainstActiveOccluders(NiPoint3 &akViewPoint, NiCullingProcess &akCuller, BSOcclusionShape *apOccluder);
     virtual void UpdateWorldBound();
     virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
@@ -53,7 +53,7 @@ public:
     BSMultiBoundShape::BSMBCullResult QCullResult();
     static BSMultiBoundNode *FindMultiboundNode(NiAVObject *apObject);
     float QLastAccumTime();
-    void SetLastAccumTime(float afTime);
+    void SetLastAccumTime(float afTime) { fLastAccumTime = afTime; }
     static const NiRTTI ms_RTTI;
 #ifdef BETAVERSION
     static bool bOverrideMultibounds;

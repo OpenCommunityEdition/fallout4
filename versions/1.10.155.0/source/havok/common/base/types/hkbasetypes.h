@@ -94,10 +94,21 @@ public:
         return *this;
     }
 
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+    hkHalf() {}
+    explicit hkHalf(const float &f) { set<false>(f); }
+    explicit hkHalf(const double &d) { set<false>(static_cast<float>(d)); }
+
     hkHalf &operator=(const float &f) {
         set<false>(f);
         return *this;
     }
+
+    hkHalf &operator=(const double &d) {
+        set<false>(static_cast<float>(d));
+        return *this;
+    }
+#endif
 
     void store(float *f) const { *reinterpret_cast<int *>(f) = m_value << 16; }
     void store(double *f) const { *f = getDouble(); }
@@ -147,6 +158,10 @@ private:
 class hkFloat16 {
 public:
     static const hkClass &staticClass();
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+    hkFloat16() {}
+    explicit hkFloat16(const float &f);
+#endif
     hkFloat16 &operator=(const hkFloat16 &other) {
         m_value = other.m_value;
         return *this;

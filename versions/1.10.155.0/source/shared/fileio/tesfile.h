@@ -411,7 +411,16 @@ public:
     unsigned int AddSmallFile(TESFile *apFile) { return SmallFileA.Add(apFile); }
     TESFile *GetSmallFile(unsigned int auiIndex) const { return auiIndex < SmallFileA.QSize() ? SmallFileA[auiIndex] : 0; }
     unsigned int QSmallFileCount() const { return SmallFileA.QSize(); }
-    TESFile *GetFileForID(unsigned int auiFormID) const;
+    TESFile *GetFileForID(unsigned int auiFormID) const {
+        unsigned int uifile = auiFormID >> 24;
+        if (uifile == 0xFE) {
+            unsigned int uismall = (auiFormID >> 12) & 0xFFF;
+            if (uismall < SmallFileA.QSize())
+                return SmallFileA[uismall];
+        } else if (uifile < FileA.QSize())
+            return FileA[uifile];
+        return 0;
+    }
 
     template <class Functor>
     BSContainer::ForEachResult ForEachNormalFile(const Functor &arFunc) const { return FileA.ForEach(arFunc); }

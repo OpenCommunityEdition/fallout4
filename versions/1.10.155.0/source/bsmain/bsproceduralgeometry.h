@@ -30,7 +30,11 @@ public:
     const NiGeometryData::TPtrAllocation<NiPoint3> QNormals() const { return Normals; }
     const NiBound & QBound() const { return Bound; }
     bool QTangentSpace() const { return bTangentSpace; }
-    void SetBound(const NiBound &aBound);
+    void SetBound(const NiBound &aBound) {
+        float fRadius = aBound.m_fRadius;
+        Bound.m_kCenter = aBound.m_kCenter;
+        Bound.m_fRadius = fRadius;
+    }
     void SetFreeResources(bool abFreeResources) { bFreeResources = abFreeResources; }
 private:
     unsigned short usNumVerts;

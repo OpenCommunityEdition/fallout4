@@ -52,19 +52,21 @@ struct AnisotropicMetric {
         left->getAabb(leftAabb);
         hkAabb rightAabb;
         right->getAabb(rightAabb);
-        hkVector4f leftCenter;
-        leftCenter.setAdd(leftAabb.m_max, leftAabb.m_min);
-        hkVector4f rightCenter;
-        rightCenter.setAdd(rightAabb.m_max, rightAabb.m_min);
         hkVector4f leftExtent;
         leftExtent.setSub(leftAabb.m_max, leftAabb.m_min);
+        leftExtent.add(data.m_extent);
         hkVector4f rightExtent;
         rightExtent.setSub(rightAabb.m_max, rightAabb.m_min);
-        leftCenter.sub(data.m_center);
-        rightCenter.sub(data.m_center);
-        leftExtent.add(data.m_extent);
         rightExtent.add(data.m_extent);
-        return leftCenter.lengthSquared<3>() * leftExtent.horizontalAdd<3>() > rightCenter.lengthSquared<3>() * rightExtent.horizontalAdd<3>();
+        hkVector4f leftCenter;
+        leftCenter.setAdd(leftAabb.m_max, leftAabb.m_min);
+        leftCenter.sub(data.m_center);
+        hkVector4f rightCenter;
+        rightCenter.setAdd(rightAabb.m_max, rightAabb.m_min);
+        rightCenter.sub(data.m_center);
+        const hkSimdFloat32 leftCost = leftCenter.lengthSquared<3>() * leftExtent.horizontalAdd<3>();
+        const hkSimdFloat32 rightCost = rightCenter.lengthSquared<3>() * rightExtent.horizontalAdd<3>();
+        return leftCost > rightCost ? 1 : 0;
     }
 
     static const hkInternalClassMember Members[];

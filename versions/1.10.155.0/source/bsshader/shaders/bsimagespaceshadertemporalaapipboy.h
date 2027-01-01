@@ -11,5 +11,11 @@ public:
 class BSImagespaceShaderTemporalAAPowerArmorPipboy : public BSImagespaceShader {
 public:
     BSImagespaceShaderTemporalAAPowerArmorPipboy();
-    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros);
+    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
+        apMacros->Name = "POWERARMOR_PIPBOY";
+        apMacros->Definition = "";
+        apMacros[1].Name = 0;
+        apMacros[1].Definition = 0;
+        return apMacros;
+    }
 };

@@ -41,3 +41,5 @@ protected:
     NiOBBNode *m_pRight;
     unsigned int m_uiChangeStamp;
 };
+
+#include "gamebryo/corelibs/nicollision/niobbnode.inl"

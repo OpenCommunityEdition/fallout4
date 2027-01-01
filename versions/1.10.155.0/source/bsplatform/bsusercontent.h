@@ -18,7 +18,10 @@ public:
     void SetURL(const char * apURL) { sImageURL.Set(apURL, 0); }
     unsigned __int64 QSize() const { return uiImageSize; }
     void SetSize(unsigned __int64 auiSize) { uiImageSize = auiSize; }
-    void Clear();
+    void Clear() {
+        sImageURL.Set("", 0);
+        uiImageSize = 0;
+    }
 private:
     BSStringT<char, -1, DynamicMemoryManagementPol> sImageURL;  // 0x0
     unsigned __int64 uiImageSize;  // 0x10

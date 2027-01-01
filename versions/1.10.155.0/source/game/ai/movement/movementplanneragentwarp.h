@@ -57,7 +57,7 @@ public:
     virtual void OnNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest);
     virtual void OnPathComplete(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest);
     virtual void OnCommandModeTravel();
-    virtual void AllowPlayerDialogueWarping(bool aValue);
+    virtual void AllowPlayerDialogueWarping(bool aValue) { ForceWarpBehavior = aValue; }
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
     virtual void ResetStateToIdle();

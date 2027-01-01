@@ -53,7 +53,7 @@ public:
     void AccumulateShadowMap(BSShadowLight::ShadowMapData & aData, BSCullingGroup * apFullCuller);
     void RenderShadowMap(BSShadowLight::ShadowMapData & aData);
     unsigned int QMapCount() const { return uiShadowMapCount; }
-    int QShadowMap(unsigned int auiMapIndex) const;
+    int QShadowMap(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].iShadowMap; }
     int QShadowMapIndex(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].iShadowMapIndex; }
     virtual void GetProjection(unsigned int auiMapIndex, DirectX::XMFLOAT4X4A & aProjection) const;
     void QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes & akPlanes) const;

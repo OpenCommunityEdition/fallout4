@@ -30,7 +30,7 @@ public:
     static const hkClass & staticClass();
     hclMoveParticlesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexParticlePairs(flag) {}
     hclMoveParticlesOperator();
-    virtual ~hclMoveParticlesOperator();
+    virtual ~hclMoveParticlesOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

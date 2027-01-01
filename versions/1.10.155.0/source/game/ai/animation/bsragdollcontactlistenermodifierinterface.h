@@ -12,8 +12,17 @@ class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListen
 public:
     BSRagdollContactListenerModifierInterface();
     virtual ~BSRagdollContactListenerModifierInterface();
-    static void InitSDM();
-    static void KillSDM();
+
+    static void InitSDM() {
+        BSTSingletonSDM::InitSDM();
+        SetInstance(&QInstance());
+    }
+
+    static void KillSDM() {
+        SetInstance(0);
+        BSTSingletonSDM::KillSDM();
+    }
+
     void ProcessQueue();
     static bool ReleaseRagdoll(NiAVObject * ap3d);
 private:

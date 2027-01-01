@@ -18,7 +18,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class PathIdleData : public BSIntrusiveRefCounted {
     PathIdleData(const PathIdleData &);
 public:
-    PathIdleData();
+    PathIdleData() : StrafingZAngle(0.0f), UsingGoalAngle(false), StrafingIdle(false) {}
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
 private:

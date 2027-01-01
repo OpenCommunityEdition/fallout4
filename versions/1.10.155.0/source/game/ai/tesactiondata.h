@@ -11,7 +11,7 @@ class TESActionData : public BGSActionData {
 protected:
     TESActionData() {}
 public:
-    TESActionData(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR *apRef, BGSAction *apAction, TESObjectREFR *apTargetRef, ActionInput::Data aActionData)
+    TESActionData(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR *apRef, BGSAction *apAction, TESObjectREFR *apTargetRef = nullptr, ActionInput::Data aActionData = 0)
         : BGSActionData(aePriority, apRef, apAction, apTargetRef, aActionData) {}
     virtual BGSActionData * CreateCopy() const;
     virtual ActorState * GetActorState() const;

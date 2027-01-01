@@ -11,8 +11,16 @@ class BSPassByTargetTriggerModifierInterface : public BSIPassByTargetTriggerModi
 public:
     BSPassByTargetTriggerModifierInterface();
     virtual ~BSPassByTargetTriggerModifierInterface();
-    static void InitSDM();
-    static void KillSDM();
+
+    static void InitSDM() {
+        BSTSingletonSDM::InitSDM();
+        SetInstance(&QInstance());
+    }
+
+    static void KillSDM() {
+        SetInstance(0);
+        BSTSingletonSDM::KillSDM();
+    }
 private:
     virtual bool GetEnabledImpl(const hkbContext & arContext);
     virtual void GetInfoImpl(const hkbContext & arContext, hkVector4f & arActorPosition, hkVector4f & arTargetPosition);

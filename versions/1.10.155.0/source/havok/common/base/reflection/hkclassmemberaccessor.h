@@ -86,8 +86,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassAccessor);
     hkClassAccessor(hkVariant &);
     hkClassAccessor(void *, const hkClass *);
-    hkClassMemberAccessor member(const hkClassMember *) const;
-    hkClassMemberAccessor member(const char *) const;
+    hkClassMemberAccessor member(const hkClassMember *apClassMember) const {
+        return hkClassMemberAccessor(m_variant.m_object, apClassMember);
+    }
+    hkClassMemberAccessor member(const char *apString) const { return hkClassMemberAccessor(m_variant, apString); }
     const hkClass &getClass() const { return *m_variant.m_class; }
     void *getAddress() const { return m_variant.m_object; }
 private:

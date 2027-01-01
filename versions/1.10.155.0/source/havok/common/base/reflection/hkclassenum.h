@@ -34,7 +34,7 @@ public:
     hkClassEnum(const char *, const Item *, int);
     const char *getName() const { return m_name; }
     int getNumItems() const { return m_numItems; }
-    const Item &getItem(int) const;
+    const Item &getItem(int i) const { return m_items[i]; }
     hkResult getNameOfValue(int, const char **) const;
     hkResult getValueOfName(const char *, int *) const;
     hkResult decomposeFlags(int, hkArray<const char *, hkContainerHeapAllocator> &, int &) const;

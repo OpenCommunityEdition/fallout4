@@ -53,7 +53,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RawBufferDescriptor);
         static const hkClass &staticClass();
         HK_DECLARE_POD_TYPE();
-        RawBufferDescriptor(hkFinishLoadedObjectFlag);
+        RawBufferDescriptor(hkFinishLoadedObjectFlag f) {}
         RawBufferDescriptor();
         static const hkInternalClassMember Members[];
         __int64 m_offset;
@@ -78,7 +78,7 @@ public:
     virtual bool equals(const hkMeshTexture *) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshTexture);
     static const hkClass &staticClass();
-    hkMeshTexture(hkFinishLoadedObjectFlag);
+    hkMeshTexture(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkMeshTexture() {}
     static const hkInternalClassMember Members[];
 };

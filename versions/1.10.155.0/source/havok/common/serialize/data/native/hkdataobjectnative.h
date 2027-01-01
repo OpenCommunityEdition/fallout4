@@ -39,7 +39,7 @@ public:
     virtual hkDataClassImpl *findClass(const char *) const;
     virtual hkDataObject findObject(const hkDataObject_Handle &) const;
     hkDataObjectImpl *wrapObject(void *, const hkClass &) const;
-    virtual hkTypeManager &getTypeManager();
+    virtual hkTypeManager &getTypeManager() { return m_typeManager; }
     void setContents(void *, const hkClass &);
     void setClassRegistry(const hkClassNameRegistry *);
     void setVtableRegistry(const hkVtableClassRegistry *);

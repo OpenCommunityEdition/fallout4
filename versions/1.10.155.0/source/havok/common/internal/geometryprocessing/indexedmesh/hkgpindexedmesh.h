@@ -76,7 +76,7 @@ public:
     };
     struct EdgeBarrier {
         virtual ~EdgeBarrier();
-        virtual bool isBlocked(hkgpIndexedMeshDefinitions::Edge) const;
+        virtual bool isBlocked(hkgpIndexedMeshDefinitions::Edge aEdge) const { return false; }
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(EdgeBarrier);
     };
     struct IVertexRemoval {

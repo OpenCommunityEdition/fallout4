@@ -96,7 +96,7 @@ public:
     bool BoundWithinLightRadius(const NiBound & apBound, NiLight * apLight, float afRadiusScale) const;
     static void InitSDM();
     static void KillSDM();
-    NiLight * GetLight() const;
+    NiLight * GetLight() const { return spLight; }
     float GetLuminance() const;
     float UpdateLuminance(NiCamera * apCamera);
     float GetLuminanceAtPoint(const NiPoint3 & apPoint, NiLight * apIgnore);
@@ -112,7 +112,7 @@ public:
         bPointPosition.y = abDynamicPosition.y;
         bPointPosition.z = abDynamicPosition.z;
     }
-    NiPoint3A GetDynamicPosition() const;
+    NiPoint3A GetDynamicPosition() const { return bPointPosition; }
     float GetLODDimmer() const { return fLODDimmer; }
     unsigned int GetFrustumCull() { return usFrustumCull; }
     void SetFrustumCull(unsigned int uiCull) { usFrustumCull = uiCull; }
@@ -166,15 +166,15 @@ public:
     BSLight::eShape QShape() const { return kShape; }
     void SetShape(BSLight::eShape aShape, float afParamX, float afParamY, float afParamZ, float afParamHX, float afParamHY, float afParamHZ);
     NiPointer<BSGeometry> QRenderGeometry() const;
-    void SetFalloffPower(float afFalloffPower);
+    void SetFalloffPower(float afFalloffPower) { fRadius = afFalloffPower < 1.0f ? 1.0f : afFalloffPower; }
     float QFalloffPower() const { return fRadius; }
     void SetCosSpotlightAngle(float afAngle) { fCenterAndHalfExtents[1] = afAngle; }
     float QCosSpotlightAngle() const { return fCenterAndHalfExtents[1]; }
     void SetGoboTexture(NiTexture * apGoboTexture);
     NiTexture * QGoboTexture() { return spGoboTexture; }
     void SetShapeCenterAndScale(float aCx, float aCy, float aCz, float aSx, float aSy, float aSz);
-    const NiPoint3A QShapeCenter();
-    const NiPoint3A QShapeScale();
+    const NiPoint3A QShapeCenter() { return NiPoint3A(fRadius, fSpotParam[1], fCenterAndHalfExtents[2]); }
+    const NiPoint3A QShapeScale() { return NiPoint3A(fCenterAndHalfExtents[3], fCenterAndHalfExtents[4], fCenterAndHalfExtents[5]); }
     const NiMatrix3 & QShapeRotation() const { return kShapeRotation; }
     void SetShapeRotation(const NiMatrix3 & aRotation);
     void UpdateGoboProjection();

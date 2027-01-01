@@ -3,7 +3,7 @@
 
 class hkMallocAllocator : public hkMemoryAllocator {
 public:
-    hkMallocAllocator(int);
+    hkMallocAllocator(int aiValue) : m_align(aiValue), m_currentUsed(0), m_peakUse(0) {}
     virtual void *blockAlloc(int);
     virtual void blockFree(void *, int);
     virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;

@@ -94,7 +94,7 @@ public:
     typedef typename ShaderInterface::Shader Shader;
 
     StaticShaderManager(ProfileViews *prof) : Profiler(prof) { }
-    virtual ~StaticShaderManager();  // empty in the original; the compiler stops under wibo if the body is here
+    virtual ~StaticShaderManager() { }
 
     virtual typename ShaderDesc::ShaderVersion GetShaderVersion() const;
     unsigned GetNumberOfUniforms() const;

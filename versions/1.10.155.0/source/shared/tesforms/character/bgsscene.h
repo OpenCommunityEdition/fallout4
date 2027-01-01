@@ -286,7 +286,7 @@ public:
     unsigned int GetActorCount() const;
     const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorFlags() const;
     const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorProgressionFlags() const;
-    bool QFlagIsSet(BGSScene::Flag aeFlag) const;
+    bool QFlagIsSet(BGSScene::Flag aeFlag) const { return uiFlags & (1 << aeFlag); }
     void SetFlag(BGSScene::Flag aeFlag, bool abValue) {
         if (abValue)
             uiFlags |= 1 << aeFlag;

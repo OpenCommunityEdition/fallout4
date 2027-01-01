@@ -26,12 +26,15 @@ public:
     };
     class StripData {
     public:
-        int NormalizeIndex(int aiIndex);
-        int NextIndex(int aiIndex);
-        int PrevIndex(int aiIndex);
-        void IncFirstIndex();
-        void IncLastIndex();
-        void DecLastIndex();
+        int NormalizeIndex(int aiIndex) {
+            aiIndex %= usMaxPointCount;
+            return aiIndex < 0 ? aiIndex + usMaxPointCount : aiIndex;
+        }
+        int NextIndex(int aiIndex) { return NormalizeIndex(aiIndex + 1); }
+        int PrevIndex(int aiIndex) { return NormalizeIndex(aiIndex - 1); }
+        void IncFirstIndex() { iFirstIndex = NextIndex(iFirstIndex); }
+        void IncLastIndex() { iLastIndex = NextIndex(iLastIndex); }
+        void DecLastIndex() { iLastIndex = PrevIndex(iLastIndex); }
         PointData *pPointList;
         int usPointCount;
         int usHighestPointCount;
@@ -80,7 +83,7 @@ public:
     const NiPoint3 *GetPointNorms(unsigned short ausParticle, unsigned short ausPoint) const;
     int GetFirstIndex(unsigned short ausParticle) const { return pStripList[ausParticle].iFirstIndex; }
     int GetLastIndex(unsigned short) const;
-    int GetNextIndex(unsigned short ausParicle, int aiIndex);
+    int GetNextIndex(unsigned short ausParticle, int aiIndex) { return pStripList[ausParticle].NextIndex(aiIndex); }
 protected:
     void CreatePointData(unsigned short ausMaxNumParticles);
 public:

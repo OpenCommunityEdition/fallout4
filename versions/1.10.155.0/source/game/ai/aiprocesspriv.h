@@ -1,4 +1,5 @@
 #pragma once
+#include <limits.h>
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -60,8 +61,10 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
 struct ObjectstoAcquire {
-    ObjectstoAcquire(const ObjectstoAcquire & arOther);
-    ObjectstoAcquire();
+    ObjectstoAcquire(const ObjectstoAcquire &arOther)
+        : hRef(arOther.hRef), pObject(arOther.pObject), iamount(arOther.iamount), iWantValue(arOther.iWantValue), spExtra(arOther.spExtra), eType(arOther.eType),
+          bSteal(arOther.bSteal), bKill(arOther.bKill) {}
+    ObjectstoAcquire() : pObject(0), iamount(0), iWantValue(INT_MAX), eType(static_cast<ACQUIRE_TYPE>(-1)), bSteal(false), bKill(false) {}
     ~ObjectstoAcquire() {}
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
     TESBoundObject * pObject;  // 0x8

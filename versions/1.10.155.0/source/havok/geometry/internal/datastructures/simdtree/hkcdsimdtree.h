@@ -34,6 +34,10 @@ struct hkcdSimdTree : public hkBaseObject {
         void setChild(int index, const hkAabb &aabb, unsigned int data);
         void setChildData(int index, unsigned int data) { m_data[index] = data; }
         unsigned int getChildData(int index) const { return m_data[index]; }
+        template <int INDEX>
+        unsigned int getChildData() const {
+            return m_data[INDEX];
+        }
         void getLeaveClusterData(int, int, int &, int &) const;
         int getFlags() const;
         int countChildren() const;
@@ -48,7 +52,7 @@ struct hkcdSimdTree : public hkBaseObject {
         TransposedAabb();
         void splat(const hkAabb &aabb);
         void splat(const hkcdFourAabb &, int);
-        void gatherInner(hkAabb *aabb) const;
+        void gatherInner(hkAabb *__restrict aabb) const;
         void gatherOuter(hkAabb *) const;
     };
     struct TransposedPoint {
@@ -99,18 +103,20 @@ struct hkcdSimdTree : public hkBaseObject {
         virtual void getLeafAabb(unsigned int, hkAabb *) const = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ICustomRefit);
     };
-    template <class T>
-    void closestFromAabb(const hkAabb &, const hkSimdFloat32 &, T &, unsigned int) const;
-    template <class T>
-    void aabbOverlapsNearMiss(const hkAabb &, T &, hkAabb &, unsigned int) const;
-    template <class T>
-    void aabbOverlaps(const hkAabb &, T &, unsigned int) const;
-    template <class T>
-    void aabbCast(const hkcdRay &, const hkVector4f &, T &, bool, unsigned int) const;
-    template <class T>
-    void rayCast(const hkcdRay &, T &, bool, unsigned int) const;
-    template <class T>
-    void buildFromGenericTree(const T &);
+    template <class TREE>
+    void buildFromGenericTree(const TREE &tree);
+    template <class QUERY>
+    void rayCast(const hkcdRay &ray, QUERY &query, bool stopAtFirstHit, unsigned int root) const;
+    template <class QUERY>
+    void aabbCast(const hkcdRay &ray, const hkVector4f &halfExtents, QUERY &query, bool stopAtFirstHit, unsigned int root) const;
+    template <class QUERY>
+    void aabbOverlaps(const hkAabb &aabb, QUERY &query, unsigned int root) const;
+    template <class QUERY>
+    void aabbOverlaps(const TransposedAabb &aabb, QUERY &query, unsigned int root) const;
+    template <class QUERY>
+    void aabbOverlapsNearMiss(const hkAabb &aabb, QUERY &query, hkAabb &nmp, unsigned int root) const;
+    template <class QUERY>
+    void closestFromAabb(const hkAabb &aabb, const hkSimdFloat32 &maxDistanceSquared, QUERY &query, unsigned int root) const;
     virtual void checkIntegrity() const;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdSimdTree);
     static const hkClass &staticClass();
@@ -120,7 +126,7 @@ struct hkcdSimdTree : public hkBaseObject {
     void clear();
     int getMemoryFootPrint() const;
     bool isEmpty() const;
-    void getDomain(hkAabb *aabb) const;
+    void getDomain(hkAabb *__restrict aabb) const;
     int getDepth(unsigned int root) const;
     void buildFromAabbs(BuildContext &buildContext, const hkIntSpaceUtil &intSpace, const hkAabb16 *aabbs, int stride);
     void buildFromAabbs(BuildContext &buildContext, const hkAabb *aabbs);

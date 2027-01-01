@@ -162,7 +162,7 @@ public:
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
     virtual void FinishLoadGame();
-    MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE QCurrentState() const;
+    MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE QCurrentState() const { return eState; }
     virtual const BSFixedString & GetHandlerAgentType() const;
     virtual void RecalculateNextActionNode(float aParameter);
 private:

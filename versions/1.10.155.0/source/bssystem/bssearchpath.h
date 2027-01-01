@@ -7,5 +7,5 @@ public:
     BSSearchPath() {}
     virtual bool GetNextSearchPath(char *, unsigned int);
     static NiSearchPath *GetBSSearchPath();
-    static void InitCallback();
+    static void InitCallback() { NiSearchPath::SetSearchPathCreateCallback(GetBSSearchPath); }
 };

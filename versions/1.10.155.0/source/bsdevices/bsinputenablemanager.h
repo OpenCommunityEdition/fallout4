@@ -183,12 +183,19 @@ private:
 class BSInputEnableLayer {
 public:
     unsigned int QLayerID() const { return uiLayerID; }
-    bool UserEventEnabled(unsigned int auiUserEventFlags) const;
+    bool UserEventEnabled(unsigned int auiUserEventFlags) const {
+        return BSInputEnableManager::QInstance().UserEventEnabled(uiLayerID, auiUserEventFlags);
+    }
     void EnableUserEvent(unsigned int auiUserEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID) const {
         BSInputEnableManager::QInstance().EnableUserEvent(uiLayerID, auiUserEventFlags, abEnable, aeSenderID);
     }
-    bool OtherEventEnabled(unsigned int auiOtherEventFlags) const;
-    void EnableOtherEvent(unsigned int auiOtherEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID);
+    bool OtherEventEnabled(unsigned int auiOtherEventFlags) const {
+        bool bOtherEventEnabled = BSInputEnableManager::QInstance().OtherEventEnabled(uiLayerID, auiOtherEventFlags);
+        return bOtherEventEnabled;
+    }
+    void EnableOtherEvent(unsigned int auiOtherEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID) {
+        BSInputEnableManager::QInstance().EnableOtherEvent(uiLayerID, auiOtherEventFlags, abEnable, aeSenderID);
+    }
     void GetDebugName(BSFixedString & arsDebugName) const;
     void Reset() const;
     void IncRef();

@@ -98,8 +98,8 @@ public:
     bool GetMovementArbiterForStage(const BSFixedString & arStageIdentifier, BSTSmartPointer<MovementArbiter, BSTSmartPointerIntrusiveRefCount> & arRetManager) const;
     bool GetMovementArbiter(const BSFixedString & arArbiterIdentifier, BSTSmartPointer<MovementArbiter, BSTSmartPointerIntrusiveRefCount> & arRetArbiter) const;
     bool GetMovementAgent(const BSFixedString & arAgentIdentifier, BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> & arRetAgent) const;
-    unsigned int QArbiterCount() const;
-    unsigned int QAgentCount() const;
+    unsigned int QArbiterCount() const { return spArbitersA.QSize(); }
+    unsigned int QAgentCount() const { return spAgentsA.QSize(); }
 protected:
     unsigned int QID() const;
 private:

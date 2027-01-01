@@ -44,7 +44,7 @@ struct hkMonitorStreamFrameInfo {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMonitorStreamFrameInfo);
     static const hkClass &staticClass();
-    hkMonitorStreamFrameInfo(hkFinishLoadedObjectFlag);
+    hkMonitorStreamFrameInfo(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_heading(aFinishLoadedObjectFlag) {}
     hkMonitorStreamFrameInfo();
     static const hkInternalClassMember Members[];
     hkStringPtr m_heading;

@@ -17,7 +17,7 @@ public:
         m_kVelocity.y = arVel.y;
         m_kVelocity.z = arVel.z;
     }
-    void AddVelocity(const NiPoint3 &arValue);
+    void AddVelocity(const NiPoint3 &arValue) { m_kVelocity += arValue; }
     float QAge() const { return m_fAge; }
     void SetAge(float aAge) { m_fAge = aAge; }
     void AddAge(float aValue) { m_fAge = aValue + m_fAge; }

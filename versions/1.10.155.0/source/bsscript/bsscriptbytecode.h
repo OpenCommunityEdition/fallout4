@@ -230,7 +230,7 @@ public:
     };
     class InstructionFunctor {
     public:
-        virtual ~InstructionFunctor() {}
+        virtual ~InstructionFunctor();
         virtual BSContainer::ForEachResult operator()(Opcode, unsigned int, unsigned int) = 0;
         virtual BSContainer::ForEachResult operator()(const Argument &) = 0;
     private:

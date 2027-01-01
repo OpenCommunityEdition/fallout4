@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+#include "gamebryo/corelibs/nisystem/niallocator.h"
 
 class NiAllocator;
 class NiMemManager;
@@ -24,3 +25,5 @@ protected:
     static NiMemManager *ms_pkMemManager;
     NiAllocator *m_pkAllocator;
 };
+
+#include "gamebryo/corelibs/nisystem/nimemmanager.inl"

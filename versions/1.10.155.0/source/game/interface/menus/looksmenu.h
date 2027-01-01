@@ -147,3 +147,12 @@ private:
     bool RightMouseDrag;
     NiPoint2 OldMousePosition;
 };
+
+namespace LooksMenuUtils {
+
+void PreCacheCharGenData();
+void ClearCachedCharGenData();
+void ShowLooksMenu(TESObjectREFR *apTarget, unsigned int aMode, TESObjectREFR *apFemaleSpouse, TESObjectREFR *apMaleSpouse,
+                   TESObjectREFR *apVendor);
+
+}  // namespace LooksMenuUtils

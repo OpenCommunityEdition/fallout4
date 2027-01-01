@@ -4,7 +4,18 @@ class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 struct BSNavmeshTriangle {
-    void Clear();
+    void Clear() {
+        Vertices[0] = 0xFFFF;
+        Vertices[1] = 0xFFFF;
+        Vertices[2] = 0xFFFF;
+        Triangles[0] = 0xFFFF;
+        Triangles[1] = 0xFFFF;
+        Triangles[2] = 0xFFFF;
+        float fMinHeight = fMinHeightS;
+        TriangleFlags = 0;
+        ucTraversalFlags = 0;
+        fHeight = fMinHeight;
+    }
     void Write(BSPathingStreamWrite & aStream) const;
     void Read(BSPathingStreamRead & aStream);
     bool HasEdgeExtraInfo() const { return (TriangleFlags & 7) != 0; }

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/memorymanager.h"
 #include "shared/formcomponents/baseformcomponent.h"
 
 class BGSLoadFormBuffer;
@@ -12,7 +13,11 @@ class TESSpellList : public BaseFormComponent {
 public:
     struct SpellData {
         SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
-        ~SpellData();
+        ~SpellData() {
+            delete[] pSpellsA;
+            delete[] pLevSpellsA;
+            delete[] pShoutsA;
+        }
         SpellItem **pSpellsA;
         TESLevSpell **pLevSpellsA;
         TESShout **pShoutsA;
@@ -52,7 +57,15 @@ public:
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    void AllocateNewSpellList(unsigned int auiCount);
+    void AllocateNewSpellList(unsigned int auiCount) {
+        if (!pSpellData)
+            pSpellData = new SpellData;
+        if (!pSpellData->pSpellsA) {
+            pSpellData->pSpellsA = new SpellItem *[auiCount];
+            memset(pSpellData->pSpellsA, 0, auiCount * sizeof(SpellItem *));
+            pSpellData->uiNumSpells = auiCount;
+        }
+    }
 public:
     template <class Functor>
     void ForEachSpellItem(Functor &arVisitor) {

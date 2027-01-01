@@ -146,7 +146,7 @@ struct IObjectHandlePolicy {
 };
 
 struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter() {}
+    virtual ~IHandleReaderWriter();
     virtual unsigned short GetHandleVersion() const = 0;
     virtual bool WriteHandle(BSStorage &, unsigned __int64) const = 0;
     virtual bool ReadHandle(const BSStorage &, unsigned __int64 &) const = 0;

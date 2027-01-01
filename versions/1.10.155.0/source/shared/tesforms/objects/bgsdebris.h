@@ -1,4 +1,5 @@
 #pragma once
+#include "bsresource/bsresourceid.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bsmain/iomanagerdef.h"

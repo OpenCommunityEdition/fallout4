@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bsmain/setting.h"
@@ -58,7 +59,7 @@ public:
     }
     void GetGravityVelocity(NiPoint3 &aVelocityVectorOut) const;
     void GetParticleSize(NiPoint2 &) const;
-    bool QIsRain() const;
+    bool QIsRain() const { return Data[9].i == 0; }
     bool QIsSnow() const;
     const BSFixedString &GetMaterialName() const;
     virtual bool Load(TESFile *apFile);

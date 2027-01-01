@@ -60,7 +60,7 @@ class InstructionStream {
 public:
     class InstructionFunctor {
     public:
-        virtual ~InstructionFunctor() {}
+        virtual ~InstructionFunctor();
         virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int) = 0;
         virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &) = 0;
     private:

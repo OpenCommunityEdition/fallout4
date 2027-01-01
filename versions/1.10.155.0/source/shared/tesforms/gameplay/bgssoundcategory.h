@@ -62,7 +62,7 @@ public:
     bool QBranchPaused() const { return (usStateFlags >> 2) & 1; }
     bool QExclusivePaused() const { return (usStateFlags >> 3) & 1; }
 protected:
-    float CalcCategoryVolume() const;
+    float CalcCategoryVolume() const { return fSnapshotMult * QStaticMultiplier(); }
 public:
     static const unsigned int uiTypeID = SNCT_ID;
 protected:

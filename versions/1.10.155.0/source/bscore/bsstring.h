@@ -355,7 +355,7 @@ protected:
 private:
     void Init() {
         pString = nullptr;
-        sLen = 0;
+        SetLength(0);
         sMaxLen = 0;
     }
 

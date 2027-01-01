@@ -266,10 +266,10 @@ public:
             data.usFlags &= ~0x80;
     }
     bool QWaitingOnPromote() const { return spPromoteTask != 0; }
-    bool QIsStarting() const { return QEnabled() && (QWaitingOnStage() || pStartEventData); }
+    bool QIsStarting() const { return QEnabled() && (QWaitingOnStage() || QWaitingOnPromote()); }
     bool QIsStopping() const { return !QEnabled() && QWaitingOnStage(); }
     bool QIsStopped() const { return !QEnabled() && !QWaitingOnStage(); }
-    bool QRunning() const { return QEnabled() && !QWaitingOnStage() && !pStartEventData; }
+    bool QRunning() const { return QEnabled() && !QWaitingOnStage() && !QWaitingOnPromote(); }
     bool QEnabled() const { return data.usFlags & 1; }
     void SetEnabled(bool abEnabled);
     bool QAddIdleToHello() const { return (data.usFlags >> 2) & 1; }
@@ -368,8 +368,8 @@ public:
     void UpdateCurrentTargets(BSScrapArray<TESQuestTarget *> &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
     void UpdateCurrentTargets(QuestTargetArray &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
 #ifndef BETAVERSION
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char *GetFormEditorID() const;
+    virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
+    virtual const char *GetFormEditorID() const { return cFormEditorID.QString() ? cFormEditorID.QString() : ""; }
     virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     TESQuestStage *GetStage(unsigned short ausIndex) const;

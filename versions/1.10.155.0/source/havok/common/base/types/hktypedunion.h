@@ -40,7 +40,11 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTypedUnion);
     hkTypedUnion();
     void setObject(const void *, const hkClass *);
-    void setEnum(int, const hkClassEnum *);
+    void setEnum(int aiValue, const hkClassEnum *apClassEnum) {
+        m_type = hkClassMember::TYPE_ENUM;
+        m_elem.m_int32 = aiValue;
+        m_elem.m_variant.m_class = reinterpret_cast<const hkClass *>(apClassEnum);
+    }
     hkResult setSimple(const void *, const hkClassMember::Type);
     hkClassMember::Type getType() const;
     const Storage &getStorage() const;

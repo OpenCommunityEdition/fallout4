@@ -1,5 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 class BSStripPSysData;
 class NiBound;
@@ -48,3 +50,5 @@ protected:
     unsigned short m_usUpdateCount;
     NiBound *m_pkSkipBounds;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysboundupdatemodifier.inl"

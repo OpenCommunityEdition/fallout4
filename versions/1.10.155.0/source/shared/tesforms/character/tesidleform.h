@@ -102,8 +102,8 @@ public:
     bool ContainsChild(TESIdleForm *apChild);
     void DetachFromParent();
 #ifndef BETAVERSION
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char *GetFormEditorID() const;
+    virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
+    virtual const char *GetFormEditorID() const { return cFormEditorID.QString() ? cFormEditorID.QString() : ""; }
     virtual bool SetFormEditorID(const char *apEditorID);
 #endif
 protected:

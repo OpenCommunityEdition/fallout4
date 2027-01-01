@@ -14,6 +14,7 @@ const char *GetBDKLanguageFromBGSLanguage(const char *apLanguage);
 bnet::Platform GetBDKPlatform(BNetPlatform aePlatform);
 BNetPlatform GetBNetPlatform(bnet::Platform aePlatform);
 BNetPlatform GetCurrentPlatform();
+bnet::UgcType::AbuseType GetBDKAbuseType(BSUserContent::AbuseType aeAbuseType);
 
 bnet::UgcType::Sort GetBDKSortType(BSSearchParams::SearchOrder aeSearchOrder);
 bnet::UgcType::Order GetBDKSortOrder(BSSearchParams::SearchOrder aeSearchOrder);

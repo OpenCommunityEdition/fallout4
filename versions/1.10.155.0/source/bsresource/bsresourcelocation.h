@@ -41,7 +41,15 @@ protected:
     Location() : bMounted(false) {}
     void SetMounted(bool abMounted) { bMounted = abMounted; }
 public:
-    BSResource::ErrorCode Mount();
+    BSResource::ErrorCode Mount() {
+        if (!bMounted) {
+            BSResource::ErrorCode eDoMount = DoMount();
+            if (eDoMount == BSResource::EC_NONE)
+                bMounted = true;
+            return eDoMount;
+        }
+        return BSResource::EC_NONE;
+    }
     void Unmount() {
         if (bMounted)
             DoUnmount();

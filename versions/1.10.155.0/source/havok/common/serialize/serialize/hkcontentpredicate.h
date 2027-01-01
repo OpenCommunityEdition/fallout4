@@ -35,14 +35,17 @@ public:
     typedef bool (*PredicateFunctionType)(hkVariant);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContentPredicate);
     hkContentPredicate(hkEnum<PredicateIdEnum, unsigned short>, const char *, bool (*)(hkVariant));
-    static hkContentPredicate *getListHead();
-    static hkContentPredicate *findPredicate(unsigned short);
+    static hkContentPredicate *getListHead() { return m_head; }
+    static hkContentPredicate *findPredicate(unsigned short id) {
+        return findPredicate(hkEnum<PredicateIdEnum, unsigned short>(static_cast<PredicateIdEnum>(id)));
+    }
+
     static hkContentPredicate *findPredicate(hkEnum<PredicateIdEnum, unsigned short>);
     static void mergePredicateList(hkContentPredicate *);
     bool applyPredicate(hkVariant) const;
-    hkContentPredicate *getNext() const;
-    hkEnum<PredicateIdEnum, unsigned short> getId() const;
-    const char *getName() const;
+    hkContentPredicate *getNext() const { return m_next; }
+    hkEnum<PredicateIdEnum, unsigned short> getId() const { return m_id; }
+    const char *getName() const { return m_predicateName; }
 private:
     static hkContentPredicate *m_head;
     hkEnum<PredicateIdEnum, unsigned short> m_id;

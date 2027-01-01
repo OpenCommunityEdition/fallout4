@@ -28,16 +28,16 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkXmlLexAnalyzer);
     hkXmlLexAnalyzer(hkStreamReader *);
     Token advance();
-    hkSubString getLexeme(int, int) const;
-    hkSubString getLexeme() const;
+    hkSubString getLexeme(int start, int end) const { return m_buffer.getLexeme(start, end); }
+    hkSubString getLexeme() const { return hkSubString(m_buffer.getLexemeStart(), m_buffer.getLexemeEnd()); }
     int getLexemeStartIndex() const { return m_buffer.getLexemeStartIndex(); }
-    int getLexemeEndIndex() const;
+    int getLexemeEndIndex() const { return m_buffer.getLexemeEndIndex(); }
     void bufferCommit() { m_buffer.bufferCommit(); }
-    static hkBool isLetter(char);
+    static hkBool isLetter(char c) { return hkBool((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')); }
     static hkBool isDigit(char acValue) { return hkBool(static_cast<unsigned char>(acValue - 48) <= 9); }
-    static hkBool isHexDigit(char);
+    static hkBool isHexDigit(char c) { return hkBool((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')); }
     static hkBool isAlphaNumeric(char);
-    static hkBool isWhiteSpace(char);
+    static hkBool isWhiteSpace(char c) { return hkBool(c == ' ' || c == '\t' || c == '\n' || c == '\r'); }
 protected:
     Token _lexComment();
     Token _matchInBrackets();

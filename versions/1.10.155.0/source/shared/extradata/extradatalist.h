@@ -386,7 +386,7 @@ public:
     void SetExtraType(unsigned char acType) { cEtype = acType; }
     unsigned char GetExtraType() const { return cEtype; }
     bool Compare(const BSExtraData *apCompare) const;
-    void SetFlags(unsigned short ausFlags, bool abTF);
+    void SetFlags(unsigned short ausFlags, bool abTF) { usFlags = abTF ? usFlags | ausFlags : usFlags & ~ausFlags; }
     unsigned short GetFlags(unsigned short ausFlags) const { return usFlags & ausFlags; }
 protected:
     void SetNext(BSExtraData *);
@@ -789,7 +789,8 @@ public:
         if (pextra) {
             for (ExtraPowerLinks::Element &link : pextra->PowerLinksA) {
                 TESObjectREFR *pref = static_cast<TESObjectREFR *>(TESForm::GetFormByNumericID(link.FormID));
-                if (arFunc(pref ? pref->GetHandle() : BSPointerHandle<TESObjectREFR>(), link.LinkType) != BSContainer::Continue)
+                if (arFunc(BSPointerHandle<TESObjectREFR>(pref ? pref->GetHandle() : BSPointerHandle<TESObjectREFR>::hNull),
+                           link.LinkType) != BSContainer::Continue)
                     break;
             }
         }
@@ -801,7 +802,8 @@ public:
         if (pextra) {
             for (ExtraPowerLinks::Element &link : pextra->PowerLinksA) {
                 TESObjectREFR *pref = static_cast<TESObjectREFR *>(TESForm::GetFormByNumericID(link.FormID));
-                if (arFunc(pref ? pref->GetHandle() : BSPointerHandle<TESObjectREFR>(), link.LinkType) != BSContainer::Continue)
+                if (arFunc(BSPointerHandle<TESObjectREFR>(pref ? pref->GetHandle() : BSPointerHandle<TESObjectREFR>::hNull),
+                           link.LinkType) != BSContainer::Continue)
                     break;
             }
         }

@@ -34,7 +34,7 @@ public:
     void KillCustomIndexBuffer();
     virtual BSGraphics::IndexBuffer * GetCustomIndexBuffer() const { return pCustomIndexBuffer; }
     unsigned int QNumCustomIndices() const { return uiNumCustomIndices; }
-    virtual BSGeometrySegmentData *GetSegmentData() const;
+    virtual BSGeometrySegmentData *GetSegmentData() const { return spSegmentData; }
     virtual BSSubIndexTriShape * IsSubIndexTriShape() { return this; }
     virtual void SetSegmentData(BSGeometrySegmentData *apData);
     static void SetSystemDisabled(bool abDisable) { bDisableSegmentedTriShapes = abDisable; }

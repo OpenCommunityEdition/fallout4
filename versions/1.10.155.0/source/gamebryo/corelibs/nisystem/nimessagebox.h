@@ -9,3 +9,5 @@ public:
 protected:
     static unsigned int (*ms_pfnMessageBox)(const char *, const char *, void *);
 };
+
+#include "gamebryo/corelibs/nisystem/nimessagebox.inl"

@@ -8,6 +8,9 @@
 #include "bssystem/bssystemfile.h"
 #include <string.h>
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\savegame\\buffers\\BGSSaveLoadBuffer.h"
+
 class BGSSaveLoadBuffer {
     friend class BGSSaveLoadBufferPointer;
 
@@ -20,7 +23,7 @@ public:
     }
 
     void AllocateBuffer(unsigned int auiSize) {
-        AutoMemContext context(MC_GAME_SAVELOAD, false, __FILE__, __LINE__);
+        AutoMemContext context(MC_GAME_SAVELOAD, true, BS_FILE, 35);
         pBuffer = new char[auiSize];
     }
 
@@ -57,7 +60,7 @@ public:
 
     void AllocateBuffer(unsigned int auiSize) {
         uiSize = auiSize;
-        AutoMemContext context(MC_GAME_SAVELOAD, false, __FILE__, __LINE__);
+        AutoMemContext context(MC_GAME_SAVELOAD, true, BS_FILE, 85);
         pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         pBuffer = static_cast<char *>(pScrapHeap->Allocate(auiSize, 8));
     }

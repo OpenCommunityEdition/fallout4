@@ -20,8 +20,8 @@ struct UIShaderColors {
     UIShaderColors();
     bool HasAnyFXEnabled() const;
     bool HasBackgroundQuad() const { return EnabledStates & 1; }
-    bool HasColorEffects() const;
-    bool HasVerticalGradient() const;
+    bool HasColorEffects() const { return ((static_cast<unsigned int>(EnabledStates) >> 1) & 1) != 0; }
+    bool HasVerticalGradient() const { return ((static_cast<unsigned int>(EnabledStates) >> 2) & 1) != 0; }
     void ClearFlag(unsigned int aFlags) { EnabledStates &= ~aFlags; }
     void SetFlag(unsigned int aFlags) { EnabledStates |= aFlags; }
     void UpdateFlag(unsigned int aFlags, bool aSet) {

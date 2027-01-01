@@ -7,7 +7,11 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_VATSEFFECTCONTROL   // some objects found this header by another path
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\misc\\VatsEffectControl.h"
+#else
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/Misc/VatsEffectControl.h"
+#endif
 
 class BSGeometrySegmentData;
 class BSTArrayHeapAllocator;

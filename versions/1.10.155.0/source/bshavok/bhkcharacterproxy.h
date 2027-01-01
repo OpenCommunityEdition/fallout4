@@ -63,7 +63,7 @@ public:
     void syncBody();
     void setCollisionFilterInfo(CFilter aiFilter);
     CFilter getCollisionFilterInfo() const;
-    void setBodyId(hknpBodyId aBodyId);
+    void setBodyId(hknpBodyId aBodyId) { m_bodyId = aBodyId; }
     void RemoveEntityListeners();
 protected:
     void *m_userData;
@@ -95,8 +95,16 @@ public:
     hknpBodyId GethkBodyId() const;
     const hknpBody *GethkBody() const;
     void CheckSupport(const hkVector4f &arDirection, hknpCharacterSurfaceInfo &arGround);
-    void AddCharacterProxyListener(hknpCharacterProxyListener *apListener);
-    void RemoveCharacterProxyListener(hknpCharacterProxyListener *apListener);
+    void AddCharacterProxyListener(hknpCharacterProxyListener *apListener) {
+        hkReferencedObject *pProxyNP = spProxyNP;
+        if (pProxyNP)
+            static_cast<hknpCharacterProxy *>(pProxyNP)->addListener(apListener);
+    }
+    void RemoveCharacterProxyListener(hknpCharacterProxyListener *apListener) {
+        hkReferencedObject *pProxyNP = spProxyNP;
+        if (pProxyNP)
+            static_cast<hknpCharacterProxy *>(pProxyNP)->removeListener(apListener);
+    }
     bhkCharacterProxy *Getbhk(const hknpBodyId &);
     bhkCharacterProxy *Getbhk(hknpCharacterProxy *);
     void Integrate(hkStepInfo &arInfo, hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> *apObjectInteractionsOut);

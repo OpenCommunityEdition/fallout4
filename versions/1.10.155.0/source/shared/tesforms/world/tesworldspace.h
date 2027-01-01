@@ -91,8 +91,12 @@ public:
         short sY;
     };
     struct OFFSET_DATA {
-        OFFSET_DATA();
-        ~OFFSET_DATA();
+        OFFSET_DATA()
+            : pCellFileOffsets(0), pCellFileSizes(0), OffsetMinCoords(FLT_MAX, FLT_MAX), OffsetMaxCoords(-FLT_MAX, -FLT_MAX), iFileOffset(0) {}
+        ~OFFSET_DATA() {
+            delete[] pCellFileOffsets;
+            delete[] pCellFileSizes;
+        }
         unsigned int *pCellFileOffsets;
         unsigned int *pCellFileSizes;
         NiPoint2 OffsetMinCoords;

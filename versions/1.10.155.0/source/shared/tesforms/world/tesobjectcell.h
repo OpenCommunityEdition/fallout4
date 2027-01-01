@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/extradata/extradatalist.h"
 #include "shared/misc/xgamesetting.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "bscore/bsautolock.h"
@@ -290,7 +291,7 @@ public:
     static bool CheckOwnership(TESActorBase *apActorBase, TESForm *apOwner, int aiRank);
     const char *GetCellName() const { return ""; }
     virtual void GetFormDetailedString(char *apDest, unsigned int auiSize) const;
-    static const char *GetDefaultCellName();
+    static const char *GetDefaultCellName() { return sDefaultCellName.String(); }
     static void GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax, BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32> &arOUTOverlappingCellsA);
 private:
     const EXTERIOR_DATA *GetExteriorData() const;
@@ -442,9 +443,9 @@ public:
     void SetShowSky(bool);
     bool GetUseSkyLighting() const { return (sCellFlags & 0x100) ? true : false; }
     void SetUseSkyLighting(bool);
-    bool GetSkyLightShadows() const;
+    bool GetSkyLightShadows() const { return ((sCellFlags & 0x100) ? true : false) && ((sCellFlags & 0x800) ? true : false); }
     void SetSkyLightShadows(bool);
-    bool GetSkyLightDistantLODOnly() const;
+    bool GetSkyLightDistantLODOnly() const { return ((sCellFlags & 0x100) ? true : false) && ((sCellFlags & 0x1000) ? true : false); }
     void SetSkyLightDistantLODOnly(bool);
     bool GetPublic() { return (sCellFlags & 0x20) ? true : false; }
     void SetPublic(bool abVal);
@@ -663,7 +664,7 @@ public:
     NiNode *LightMarkerNode() const;
     NiNode *SoundMarkerNode() const;
     NiNode *CombinedObjectNode() const;
-    static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode);
+    static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode) { return iNodeCullFlags & (1 << aiNode); }
     static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal) {
         if (abVal)
             iNodeCullFlags |= 1 << aiNode;

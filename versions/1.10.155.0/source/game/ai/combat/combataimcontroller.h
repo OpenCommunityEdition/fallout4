@@ -49,7 +49,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class CombatAimControllerBase : public CombatObject {
 public:
-    CombatAimControllerBase(const CombatAimControllerBase &);
+    CombatAimControllerBase(const CombatAimControllerBase &arCombatAimControllerBase) {}
     CombatAimControllerBase() {}
     virtual ~CombatAimControllerBase();
 };

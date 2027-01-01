@@ -14,7 +14,9 @@ class CombatBehaviorContextBlock : public CombatBehaviorContextMelee {
 protected:
     CombatBehaviorContextBlock(CombatBehaviorContextBlock &);
 public:
-    CombatBehaviorContextBlock(const CombatInventoryItem * apEquippedItem, CombatBehaviorContextMelee::ATTACK_TYPE aeType);
+    CombatBehaviorContextBlock(const CombatInventoryItem * apEquippedItem, CombatBehaviorContextMelee::ATTACK_TYPE aeType) :
+        CombatBehaviorContextMelee(apEquippedItem, aeType) {
+    }
     CombatBehaviorContextBlock() {}
     void Enter();
     bool CheckStopBlocking() const;

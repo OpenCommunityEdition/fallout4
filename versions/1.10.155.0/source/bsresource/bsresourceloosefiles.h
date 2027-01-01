@@ -12,8 +12,12 @@ namespace BSResource {
 class LooseFileLocation : public BSResource::Location {
     LooseFileLocation(const BSResource::LooseFileLocation &apPrefix);
 public:
-    LooseFileLocation(const char *apPrefix, unsigned int auiMinimumAsyncPacketSize, bool abAsyncSupported);
-    LooseFileLocation(const char *apPrefix);
+    LooseFileLocation(const char *apPrefix, unsigned int auiMinimumAsyncPacketSize, bool abAsyncSupported) :
+        Prefix(apPrefix),
+        uiMinimumAsyncPacketSize(auiMinimumAsyncPacketSize),
+        bAsyncSupported(abAsyncSupported) {
+    }
+    LooseFileLocation(const char *apPrefix) : Prefix(apPrefix), uiMinimumAsyncPacketSize(0x10000), bAsyncSupported(false) {}
     virtual ~LooseFileLocation();
     const BSFixedString & QPrefix() const { return Prefix; }
     const bool QAsyncSupported() const;

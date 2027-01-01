@@ -13,7 +13,11 @@
 #include "shared/tesforms/character/bgskeyword.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSMOD_OBJECT   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\extradata\\../TESForms/Objects/BGSMod_Object.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Object.h"
+#endif
 
 class BGSKeyword;
 class ExtraDataList;

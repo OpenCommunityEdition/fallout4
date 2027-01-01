@@ -50,3 +50,5 @@ protected:
     NiParticleSystem *m_pkTarget;
     bool m_bActive;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.inl"

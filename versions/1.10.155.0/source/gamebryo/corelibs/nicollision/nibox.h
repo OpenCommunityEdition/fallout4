@@ -6,7 +6,16 @@ class NiStream;
 
 class NiBox {
 public:
-    NiBox();
+    NiBox() : m_kCenter(NiPoint3::ZERO) {
+        for (int i = 0; i < 9; i++) {
+            ((float *)m_akAxis)[i] = 0.0f;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            m_afExtent[i] = 0.0f;
+        }
+    }
+
     void GetPoint(NiPoint3 &result, float fP0, float fP1, float fP2) const;
     bool operator==(const NiBox &kBox) const;
     bool operator!=(const NiBox &kBox) const;

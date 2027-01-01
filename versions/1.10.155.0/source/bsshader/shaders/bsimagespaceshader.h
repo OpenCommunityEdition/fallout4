@@ -15,8 +15,8 @@ namespace BSGraphics { struct ShaderMacro; }
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     virtual void SetupComputeShaderResources(bool aUpdateConstantBuffers);
-    virtual void PreRender();
-    virtual void PostRender();
+    virtual void PreRender() {}
+    virtual void PostRender() {}
 protected:
     virtual void Initialize();
     virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros);

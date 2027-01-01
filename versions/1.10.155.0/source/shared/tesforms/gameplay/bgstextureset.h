@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/gameplay/decaldata.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsresource/bsresourceid.h"
 #include "bsshader/bsshaderdata.h"

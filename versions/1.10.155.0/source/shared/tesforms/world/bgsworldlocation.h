@@ -3,7 +3,11 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSWORLDLOCATION   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/TESForms/World/BGSWorldLocation.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\world\\BGSWorldLocation.h"
+#endif
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;

@@ -273,7 +273,13 @@ public:
         CC_OBJECT = 1001,
     };
     struct CheckGoodType {
-        CheckGoodType();
+        CheckGoodType() {
+            bCheckDangerous = true;
+            bCheckActors = true;
+            bCheckGround = true;
+            bCheckEnvironment = true;
+            bUseHitToleranceCheck = false;
+        }
         bool bCheckDangerous;
         bool bCheckActors;
         bool bCheckGround;
@@ -357,7 +363,7 @@ public:
     void Jump(float afHeight);
     void Swim(bool);
     void SetCollisionGroup(unsigned int aiGroup);
-    unsigned int GetCollisionGroup() const;
+    unsigned int GetCollisionGroup() const { return GetCollisionFilterInfo().GetGroup(); }
     void SetOrientationController(bhkICharOrientationController &arNewController);
     void ReleaseCachedCollisionObjects();
     void ClearCollectorData();
@@ -375,7 +381,7 @@ public:
     hknpCharacterState::hknpCharacterStateType GetState() const { return Context.getState(); }
     float QMaxSlope() const { return fMaxSlope; }
     bool QIsFlying() const;
-    bool QIsSwimming() const;
+    bool QIsSwimming() const { return GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0; }
     bool QInAirPreMove() const { return bInAirPreMove; }
     bool QUseZ() const;
     bool IsFlagSet(unsigned int auiFlags) const { return (iFlags & auiFlags) != 0; }
@@ -440,7 +446,10 @@ public:
         uiStickyCollisionGroup = auiGroup;
     }
     bool GetCurrentCollisions(BSScrapArray<const hknpBody *> &arColA);
-    bool HasPhysicsStepSubscriptions() const;
+    bool HasPhysicsStepSubscriptions() const {
+        bool bHasPhysicsStepSubscriptionsImpl = HasPhysicsStepSubscriptionsImpl();
+        return bHasPhysicsStepSubscriptionsImpl;
+    }
     bool AddPhysicsStepSubscriptions() { return AddPhysicsStepSubscriptionsImpl(); }
     bool RemovePhysicsStepSubscriptions() { return RemovePhysicsStepSubscriptionsImpl(); }
     void UpdateState();
@@ -505,7 +514,11 @@ public:
     bool CheckInsideOfObject();
     const BSBound &QCollisionBound() const;
     const BSBound &QBumperCollisionBound() const;
-    const BSBound &QCurrentCollisionBound() const;
+    const BSBound &QCurrentCollisionBound() const {
+        if (bUseBumper)
+            return BumperCollisionBound;
+        return CollisionBound;
+    }
     void SetSupportSurface(const hknpCharacterSurfaceInfo &);
     void ClearHurtfulHits();
     void SetSizeFlag(CHARACTER_SIZE aeSize) { eSize = aeSize; }
@@ -531,7 +544,10 @@ public:
     static bool IsHurtfulBody(const hknpBody &arBody, const hknpMotion &arBodyMotion);
     static float GetMinHurtfulMass() { return fMinHurtfulMass; }
     static void SetMinHurtfulMass(float afValue) { fMinHurtfulMass = afValue; }
-    static void SetGravFrictDampSpeed(float afSpeed);
+    static void SetGravFrictDampSpeed(float afSpeed) {
+        if (0.0f < afSpeed)
+            fGravFrictionDampSpeed = afSpeed;
+    }
     static float QCharControllerWarpDistSqr();
     static bool CheckLayerForGoodPos(COL_LAYER aeLayer, const CheckGoodType &arCheckType);
     static bool GetUseCharRB();

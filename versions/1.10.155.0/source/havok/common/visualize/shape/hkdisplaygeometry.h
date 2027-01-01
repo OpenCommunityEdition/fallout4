@@ -18,14 +18,17 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkDisplayGeometry);
     hkDisplayGeometry(hkDisplayGeometryType);
     virtual ~hkDisplayGeometry();
-    hkGeometry *getGeometry();
-    const hkGeometry *getGeometry() const;
-    const hkTransformf &getTransform() const;
-    void setTransform(const hkTransformf &);
+    hkGeometry *getGeometry() { return m_geometry; }
+    const hkGeometry *getGeometry() const { return m_geometry; }
+    const hkTransformf &getTransform() const { return m_transform; }
+    void setTransform(const hkTransformf &transform) { m_transform = transform; }
     void setTranslation(const hkVector4f &);
-    hkDisplayGeometryType getType() const;
+    hkDisplayGeometryType getType() const { return m_type; }
     void releaseGeometry();
-    void getWireframeGeometry(hkArray<hkVector4f, hkContainerHeapAllocator> &);
+    void getWireframeGeometry(hkArray<hkVector4f, hkContainerHeapAllocator> &lines) {
+        getWireframeGeometry(lines, hkContainerHeapAllocator().get(&lines));
+    }
+
 protected:
     hkGeometry *m_geometry;
     hkTransformf m_transform;

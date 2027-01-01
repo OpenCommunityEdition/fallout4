@@ -27,7 +27,7 @@ public:
     unsigned int getRandInt16(int);
     float getRandReal01();
     float getRandReal11() { return getRandReal01() * 2.0f - 1.0f; }
-    float getRandRange(float, float);
+    float getRandRange(float afValue, float afValue2) { return getRandReal01() * (afValue2 - afValue) + afValue; }
     void getRandomRotation(hkQuaternionf &);
     void getRandomRotation(hkRotationf &);
     void getRandomVector11(hkVector4f &);

@@ -68,7 +68,7 @@ struct SpawnExplosionData {
 
 class IExplosionFactory {
 public:
-    virtual ~IExplosionFactory();
+    virtual ~IExplosionFactory() {}
     virtual Explosion * Create(SpawnExplosionData &) = 0;
     IExplosionFactory() {}
     static IExplosionFactory * GetFactory(unsigned char aucType);
@@ -79,10 +79,12 @@ public:
 template <class T, int U>
 class ConcreteExplosionFactory : public IExplosionFactory {
     ConcreteExplosionFactory(const ConcreteExplosionFactory<T, U> &);
+
 public:
-    ConcreteExplosionFactory();
-    virtual ~ConcreteExplosionFactory();
-    virtual Explosion * Create(SpawnExplosionData & arData);
+    ConcreteExplosionFactory() { RegisterFactory(U, this); }
+    virtual ~ConcreteExplosionFactory() { UnregisterFactory(U); }
+    virtual Explosion *Create(SpawnExplosionData &arData) { return new T(arData); }
+
 private:
     ConcreteExplosionFactory<T, U> & operator=(const ConcreteExplosionFactory<T, U> &);
 };

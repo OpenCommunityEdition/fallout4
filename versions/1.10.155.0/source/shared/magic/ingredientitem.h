@@ -12,7 +12,11 @@
 #include "shared/magic/magicsystemdefs.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_INGREDIENTITEM   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/Magic/IngredientItem.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\magic\\IngredientItem.h"
+#endif
 
 class ActorValueInfo;
 class BGSKeyword;

@@ -82,7 +82,7 @@ public:
 private:
     PlayerInputHandler(const PlayerInputHandler & arData);
 public:
-    PlayerInputHandler(PlayerControlsData & arData);
+    PlayerInputHandler(PlayerControlsData & arData) : rData(arData), InQuickContainer(false) {}
     virtual ~PlayerInputHandler() {}
     void SetInQuickContainer(bool aInQuickContainer) { InQuickContainer = aInQuickContainer; }
     bool QInQuickContainer() const { return InQuickContainer; }

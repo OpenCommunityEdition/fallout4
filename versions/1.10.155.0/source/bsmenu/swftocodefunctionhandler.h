@@ -6,7 +6,7 @@ namespace Scaleform { namespace GFx { class Movie; class Value; }}
 class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {
 public:
     virtual void MapCodeObjectFunctions();
-    SWFToCodeFunctionHandler();
+    SWFToCodeFunctionHandler() {}
     virtual ~SWFToCodeFunctionHandler();
     void RegisterCodeObject(Scaleform::GFx::Movie & arMovie, Scaleform::GFx::Value & arMenuObj);
     void UnregisterCodeObject(Scaleform::GFx::Value & arMenuObj);

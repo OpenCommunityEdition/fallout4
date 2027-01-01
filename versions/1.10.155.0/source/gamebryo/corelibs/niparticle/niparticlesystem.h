@@ -2,6 +2,8 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/nitpointerlist.h"
+#include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
 class BSFixedString;
 class NiAVObject;
@@ -59,7 +61,11 @@ public:
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
-    void SetLODEmitScale(float afScale);
+    void SetLODEmitScale(float afScale) {
+        fLODLastEmitScale = fLODEmitScale;
+        fLODEmitScale = afScale;
+    }
+
     void SetLODSizeScale(float afScale) { fLODSizeScale = afScale; }
     void SetEmitScale(float afScale) { fEmitScale = afScale; }
     float QLODEmitScale() const { return fLODEmitScale; }
@@ -67,7 +73,7 @@ public:
     float QLODSizeScale() const { return fLODSizeScale; }
     float QEmitScale() const { return fEmitScale; }
     void *GetModifierListHeadPos() const { return m_kModifierList.GetHeadPos(); }
-    NiPSysModifier *GetNextModifier(void *&arIterator) const;
+    NiPSysModifier *GetNextModifier(void *&arIterator) const { return m_kModifierList.GetNext(arIterator); }
 protected:
     static void FindMinBeginKeyTimeRecursive(NiAVObject *pkObject, float &fMinTime);
     void PerformSystemReset();

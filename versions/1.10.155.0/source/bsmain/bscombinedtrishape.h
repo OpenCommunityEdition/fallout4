@@ -92,13 +92,13 @@ public:
     void SetTextureFileName(unsigned int aType, unsigned int aIndex, const BSFixedString &arFileName);
     const NiTexture *GetNiTexture(BSCombinedTriShape::TexTypes aTexType) const;
     NiTexture *GetNiTexture(BSCombinedTriShape::TexTypes aTexType) { return pStaticTextures[aTexType]; }
-    void SetParentNode(const NiNode *aNode, unsigned int i);
+    void SetParentNode(const NiNode *aNode, unsigned int i) { WorldDatas[i].pParentNode = aNode; }
     void SetModelBound(const NiBound &aBound, unsigned int i);
     const BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> &QWorldDatas() const;
     BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> & QWorldDatas() { return WorldDatas; }
     virtual BSCombinedTriShape * IsBSCombinedTriShape() { return this; }
     const unsigned int QNumObjects() const { return uiNumObjects; }
-    BSGraphics::Texture *GetEnvMapTexture(unsigned int idx);
+    BSGraphics::Texture *GetEnvMapTexture(unsigned int idx) { return EnvMapArray[idx]; }
     void CheckModelBounds();
     void UpdateMaterialData(BSCombinedTriShape::TextureArrayInfo &arInfos);
     void SetSubGeomLocalTransform(const NiTransform &arTransformation, unsigned int aOffset);

@@ -19,9 +19,17 @@ public:
     struct Options {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Options);
         Options(const Options &);
-        Options();
-        Options &useVerbose(hkBool);
-        Options &useExact(hkBool);
+        Options() : m_verbose(false), m_exact(true), m_writeSerializeIgnored(false) {}
+        Options &useVerbose(hkBool b) {
+            m_verbose = b;
+            return *this;
+        }
+
+        Options &useExact(hkBool b) {
+            m_exact = b;
+            return *this;
+        }
+
         Options &useWriteSerializeIgnored(hkBool);
         hkBool m_verbose;
         hkBool m_exact;

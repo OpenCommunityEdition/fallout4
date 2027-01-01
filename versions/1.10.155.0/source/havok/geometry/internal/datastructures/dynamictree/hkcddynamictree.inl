@@ -628,53 +628,57 @@ inline void Tree<STORAGE>::attachBranch(const hkcdDynamicTree::Tree<STORAGE> &br
 template <class STORAGE>
 inline typename STORAGE::Index Tree<STORAGE>::rotateLeft(typename STORAGE::Index node) {
     Node *lower = getNode(node);
-    if (lower->isInternal()) {
-        Node *upper = getNode(lower->getChild(1));
-        if (upper->isInternal()) {
-            const Index parent = lower->getParent();
-            Node *moved = getNode(upper->getChild(0));
-            moved->setParent(getIndex(lower));
-            lower->setChild(1, getIndex(moved));
-            lower->setParent(getIndex(upper));
-            upper->setChild(0, getIndex(lower));
-            upper->setParent(parent);
-            updateAabbFromChildren(getIndex(lower));
-            updateAabbFromChildren(getIndex(upper));
-            if (parent) {
-                replaceChild(parent, node, getIndex(upper));
-            } else {
-                m_root = getIndex(upper);
-            }
-            return getIndex(upper);
-        }
+    if (!lower->isInternal()) {
+        return 0;
     }
-    return 0;
+    Node *upper = getNode(lower->getChild(1));
+    if (!upper->isInternal()) {
+        return 0;
+    }
+
+    const Index parent = lower->getParent();
+    Node *moved = getNode(upper->getChild(0));
+    moved->setParent(getIndex(lower));
+    lower->setChild(1, getIndex(moved));
+    lower->setParent(getIndex(upper));
+    upper->setChild(0, getIndex(lower));
+    upper->setParent(parent);
+    updateAabbFromChildren(getIndex(lower));
+    updateAabbFromChildren(getIndex(upper));
+    if (parent) {
+        replaceChild(parent, node, getIndex(upper));
+    } else {
+        m_root = getIndex(upper);
+    }
+    return getIndex(upper);
 }
 
 template <class STORAGE>
 inline typename STORAGE::Index Tree<STORAGE>::rotateRight(typename STORAGE::Index node) {
     Node *lower = getNode(node);
-    if (lower->isInternal()) {
-        Node *upper = getNode(lower->getChild(0));
-        if (upper->isInternal()) {
-            const Index parent = lower->getParent();
-            Node *moved = getNode(upper->getChild(1));
-            moved->setParent(getIndex(lower));
-            lower->setChild(0, getIndex(moved));
-            lower->setParent(getIndex(upper));
-            upper->setChild(1, getIndex(lower));
-            upper->setParent(parent);
-            updateAabbFromChildren(getIndex(lower));
-            updateAabbFromChildren(getIndex(upper));
-            if (parent) {
-                replaceChild(parent, node, getIndex(upper));
-            } else {
-                m_root = getIndex(upper);
-            }
-            return getIndex(upper);
-        }
+    if (!lower->isInternal()) {
+        return 0;
     }
-    return 0;
+    Node *upper = getNode(lower->getChild(0));
+    if (!upper->isInternal()) {
+        return 0;
+    }
+
+    const Index parent = lower->getParent();
+    Node *moved = getNode(upper->getChild(1));
+    moved->setParent(getIndex(lower));
+    lower->setChild(0, getIndex(moved));
+    lower->setParent(getIndex(upper));
+    upper->setChild(1, getIndex(lower));
+    upper->setParent(parent);
+    updateAabbFromChildren(getIndex(lower));
+    updateAabbFromChildren(getIndex(upper));
+    if (parent) {
+        replaceChild(parent, node, getIndex(upper));
+    } else {
+        m_root = getIndex(upper);
+    }
+    return getIndex(upper);
 }
 
 // Rotates until the heights of the two children differ by no more than maxDelta, or by no less than before.

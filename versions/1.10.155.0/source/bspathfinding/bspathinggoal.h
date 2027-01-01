@@ -28,7 +28,14 @@ public:
         GOAL_HEIGHT_FIXED = 16,
         GOAL_HEIGHT_MASK = 16,
     };
-    BSPathingGoal(const BSPathingGoal & arGoal);
+    BSPathingGoal(const BSPathingGoal & arGoal) :
+        TargetPoint(arGoal.TargetPoint),
+        fTargetAngleTolerance(arGoal.fTargetAngleTolerance),
+        Location(arGoal.Location),
+        fZDelta(arGoal.fZDelta),
+        fGoalRadius(arGoal.fGoalRadius),
+        fNormalizedSpeedAtGoal(arGoal.fNormalizedSpeedAtGoal) {
+    }
     BSPathingGoal();
     ~BSPathingGoal() {}
     const BSPathingGoal & operator=(const BSPathingGoal & arGoal) {
@@ -64,7 +71,11 @@ public:
     void ComputeTargetAngle(const NiPoint3 & arLocation, const NiPoint3 & arEuler, float afLookingHeight, NiPoint3 & arRetAngle) const;
     void SetFacingTargetAngle(float);
     void ExtractFaceTarget(BSPathingFaceTarget & arOutFaceTarget) const;
-    void SetLocation(const BSPathingLocation & aDestination);
+    void SetLocation(const BSPathingLocation & aDestination) {
+        unsigned char ucClientByte = Location.QClientByte();
+        Location = aDestination;
+        Location.SetClientByte(ucClientByte);
+    }
     void SetLocationUnused();
     BSPathingLocation & QLocation() { return Location; }
     const BSPathingLocation & QLocation() const { return Location; }

@@ -91,7 +91,7 @@ public:
     BSResource::ErrorCode NextString() const;
     const char *QCurrentString() const;
     unsigned int QCurrentStringLength() const;
-    const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &QStream() const;
+    const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &QStream() const { return spStream; }
 private:
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     BSResource::Archive2::DataReader::DataLoader *pDataLoader;

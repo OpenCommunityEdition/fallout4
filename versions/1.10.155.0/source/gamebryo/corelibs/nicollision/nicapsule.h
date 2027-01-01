@@ -6,7 +6,7 @@ class NiStream;
 
 class NiCapsule {
 public:
-    NiCapsule();
+    NiCapsule() : m_fRadius(0.0f) {}
     bool operator==(const NiCapsule &kCapsule) const;
     bool operator!=(const NiCapsule &kCapsule) const;
     void LoadBinary(NiStream &kStream);

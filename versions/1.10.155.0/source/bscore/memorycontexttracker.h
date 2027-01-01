@@ -15,8 +15,11 @@ public:
 
 #ifdef BETAVERSION
     // These also check that both are called in the same thread, and that the contexts are left in order.
-    void Enter(MEM_CONTEXT memContext, bool overridable, const char *apFile, int aiLine);
-    void Leave();
+    void Enter(MEM_CONTEXT memContext, bool overridable, const char *apFile, int aiLine) {
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
 #else
     void Enter(MEM_CONTEXT memContext, bool overridable, const char *apFile, int aiLine) {
         iOldMemContext = QMemContext();

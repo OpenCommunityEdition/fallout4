@@ -13,4 +13,17 @@ enum FLAGS {
 
 bool Match(const char *apString, const char *apPattern, unsigned int aFlags);
 
+inline bool IsWildChar(char acChar) {
+    switch (acChar) {
+        case '*':
+        case '?':
+        case '[':
+        case ']':
+        case '^':
+            return true;
+    }
+
+    return false;
+}
+
 }

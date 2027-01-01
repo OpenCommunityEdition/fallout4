@@ -54,10 +54,10 @@ public:
     bool QPaused() const { return eTypeStatus == BSIMusicTrack::MS_PAUSED; }
     bool QFinishing() const { return eTypeStatus == BSIMusicTrack::MS_FINISHING; }
     bool QFinished() const { return eTypeStatus == BSIMusicTrack::MS_FINISHED; }
-    bool QPlaysOnce() const;
+    bool QPlaysOnce() const { return ((uiFlags & 1)) ? true : false; }
     bool QAbruptTransition() const { return (uiFlags & 2) ? true : false; }
-    bool QCycleTracks() const;
-    bool QUseTrackOrder() const;
+    bool QCycleTracks() const { return (uiFlags & 4) ? true : false; }
+    bool QUseTrackOrder() const { return (uiFlags & 8) ? true : false; }
     bool QRemovalQueued() const { return (uiFlags & 0x10) ? true : false; }
     bool QPlaysOverCurrent() const { return (uiFlags & 0x20) ? true : false; }
     bool QDoesntQueue() const { return (uiFlags & 0x40) ? true : false; }

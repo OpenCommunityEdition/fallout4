@@ -68,10 +68,10 @@ public:
     hkProcess *getCurrentProcessByName(const char *) const;
     void addContext(hkProcessContext *);
     void removeContext(hkProcessContext *);
-    const hkArray<hkVisualDebuggerTrackedObject, hkContainerHeapAllocator> &getTrackedObjects() const;
+    const hkArray<hkVisualDebuggerTrackedObject, hkContainerHeapAllocator> &getTrackedObjects() const { return m_trackedObjects; }
     void addTrackedObjectCallback(void (*)(void *, const hkClass *, hkBool, unsigned __int64, void *), void *);
     void removeTrackedObjectCallback(void (*)(void *, const hkClass *, hkBool, unsigned __int64, void *));
-    const hkVtableClassRegistry *getClassReg() const;
+    const hkVtableClassRegistry *getClassReg() const { return m_classReg; }
     void disableOverrideFrameTimeIfZero();
     void SupressPollForNewClient(bool);
 protected:

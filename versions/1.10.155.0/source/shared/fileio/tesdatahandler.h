@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/extradata/extradatalist.h"
 #include "bscore/bstarrayalg.h"
 #include <functional>
 #include "bscore/bssimplelist.h"
@@ -129,7 +130,7 @@ public:
     bool IsIndexValidForType(unsigned char aeType, unsigned int uiIndex);
     unsigned int GetSizeOfFormList(unsigned char aeType);
     void SortScriptList();
-    unsigned int GetAddonNodeCount();
+    unsigned int GetAddonNodeCount() { return arrayAddonNodes.GetSize(); }
     BGSAddonNode *GetAddonNode(unsigned int aiIndex);
     void AddAddonNode(BGSAddonNode *apAddonNode);
     void RemoveAddonNode(BGSAddonNode *apAddonNode);
@@ -175,7 +176,7 @@ public:
     void CreateThreadSafeFiles();
     int CountCheckedFiles(COUNT_TYPE type);
     unsigned int CountFiles();
-    unsigned int CountCompiled() const;
+    unsigned int CountCompiled() const { return CompiledFileCollection.QNormalFileCount(); }
     bool CompileFiles(bool abDownloadedContentOnly);
     bool ClearData();
     bool CheckModsLoaded(bool abEverModded);

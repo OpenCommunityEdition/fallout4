@@ -25,7 +25,7 @@ private:
     NavmeshBoundsBuildObstacleOperation(const NavmeshBoundsBuildObstacleOperation &);
 public:
     NavmeshBoundsBuildObstacleOperation();
-    ~NavmeshBoundsBuildObstacleOperation();
+    ~NavmeshBoundsBuildObstacleOperation() {}
 private:
     const NavmeshBoundsBuildObstacleOperation & operator=(const NavmeshBoundsBuildObstacleOperation &);
 public:

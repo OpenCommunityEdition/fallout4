@@ -28,8 +28,14 @@ struct ErrorDetails {
         ERRORID_MAX_ID,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ErrorDetails);
-    ErrorDetails();
-    void raiseError(ErrorID, const char *);
+    ErrorDetails() : id(ERRORID_NONE) {}
+    void raiseError(ErrorID errorId, const char *message) {
+        if (id == ERRORID_NONE) {
+            id = errorId;
+            defaultMessage = message;
+        }
+    }
+
     hkEnum<ErrorID, int> id;
     hkStringPtr defaultMessage;
 };
@@ -59,7 +65,11 @@ struct LoadOptions : public hkFlags<hkSerializeUtil::LoadOptionBits, int> {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LoadOptions);
     LoadOptions(hkSerializeUtil::LoadOptionBits b);
     hkSerializeUtil::LoadOptions &useClassNameRegistry(const hkClassNameRegistry *);
-    hkSerializeUtil::LoadOptions &useTypeInfoRegistry(const hkTypeInfoRegistry *);
+    hkSerializeUtil::LoadOptions &useTypeInfoRegistry(const hkTypeInfoRegistry *useTypeInfo) {
+        m_typeInfoReg = useTypeInfo;
+        return *this;
+    }
+
     const hkClassNameRegistry *getClassNameRegistry() const;
     const hkTypeInfoRegistry *getTypeInfoRegistry() const;
 protected:
@@ -71,7 +81,10 @@ struct FormatDetails {
     typedef hkHandle<int, -1, hkSerializeUtil::FormatDetails> PredicateResult;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FormatDetails);
     bool supportsPredicates() const;
-    bool supportsPredicate(hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>) const;
+    bool supportsPredicate(hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short> predicate) const {
+        return predicate < m_maxPredicateId;
+    }
+
     hkHandle<int, -1, hkSerializeUtil::FormatDetails> verifiesPredicate(hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>) const;
     hkEnum<hkSerializeUtil::FormatType, int> m_formatType;
     int m_formatVersion;

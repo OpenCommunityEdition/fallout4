@@ -16,10 +16,16 @@ public:
     BSImagespaceShaderSSLRBlurH();
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
-    virtual void SetupGeometry(BSRenderPass *);
-    virtual void RestoreGeometry(BSRenderPass *);
+    virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
+    virtual void RestoreGeometry(BSRenderPass *apRenderPass) {}
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
-    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros);
+    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
+        apMacros->Name = "HORIZONTAL";
+        apMacros->Definition = "";
+        apMacros[1].Name = 0;
+        apMacros[1].Definition = 0;
+        return apMacros;
+    }
 };
 
 class BSImagespaceShaderSSLRBlurV : public BSImagespaceShader {
@@ -27,8 +33,14 @@ public:
     BSImagespaceShaderSSLRBlurV();
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
-    virtual void SetupGeometry(BSRenderPass *);
-    virtual void RestoreGeometry(BSRenderPass *);
+    virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
+    virtual void RestoreGeometry(BSRenderPass *apRenderPass) {}
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
-    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros);
+    virtual BSGraphics::ShaderMacro * GetImagespaceFXMacros(BSGraphics::ShaderMacro * apMacros) {
+        apMacros->Name = "VERTICAL";
+        apMacros->Definition = "";
+        apMacros[1].Name = 0;
+        apMacros[1].Definition = 0;
+        return apMacros;
+    }
 };

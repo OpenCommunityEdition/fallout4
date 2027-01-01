@@ -52,7 +52,7 @@ public:
     void Clear();
     bool IsValid() const;
     bool IsIncomplete() const { return bIncompletePath; }
-    unsigned int GetVirtualNodeCount() const;
+    unsigned int GetVirtualNodeCount() const { return VirtualPathingNodes.QSize(); }
     const BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex) const;
     BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex);
     const BSVirtualPathingNode * GetFirstVirtualNode() const;
@@ -61,7 +61,7 @@ public:
     BSVirtualPathingNode * GetLastVirtualNode();
     const BSVirtualPathingNode * GetFirstLoadedVirtualNode() const;
     const BSVirtualPathingNode * GetLastLoadedVirtualNode() const;
-    bool QFirstVirtualNodeLoaded() const;
+    bool QFirstVirtualNodeLoaded() const { return iFirstLoadedVirtualNodeIndex == 0; }
     bool QLastVirtualNodeLoaded() const { return iLastLoadedVirtualNodeIndex == VirtualPathingNodes.QSize() - 1; }
     unsigned int GetNodeCount() const { return CurrentPathingNodes.QSize(); }
     const BSPathingNode * GetNode(unsigned int aiIndex) const { return &CurrentPathingNodes[aiIndex]; }
@@ -129,13 +129,15 @@ public:
     float FindMinimumTurnRadius(float afParameter, float afMaxLookAheadDistance);
     void PrintDebugText(IDebugText * apDebugText);
     void PresizeVirtualPathingNodes(unsigned int auiSize);
-    unsigned int AddVirtualPathingNode(const BSPathingLocation & arLocation, unsigned char aucFlags);
+    unsigned int AddVirtualPathingNode(const BSPathingLocation & arLocation, unsigned char aucFlags) {
+        return VirtualPathingNodes.Add(arLocation, aucFlags);
+    }
     unsigned int AddVirtualPathingNode(const BSPathingLocation & arLocation, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aucFlags);
     unsigned int AddVirtualPathingNode(const BSNavmeshInfo * apNavMeshInfo, const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor);
     unsigned int AddVirtualPathingNode(const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & aucFlags);
     unsigned int AddVirtualPathingNode(const NiPoint3 & arLocation, const BSNavmeshInfo * aucFlags);
     unsigned int AddVirtualPathingNode(const BSNavmeshInfo * apNavMeshInfo) { return VirtualPathingNodes.Add(apNavMeshInfo); }
-    unsigned int AddVirtualPathingNode(const BSPathingLocation & apNavMeshInfo);
+    unsigned int AddVirtualPathingNode(const BSPathingLocation & apNavMeshInfo) { return VirtualPathingNodes.Add(apNavMeshInfo); }
     void PresizePathingNodes(unsigned int auiSize);
     unsigned int AddPathingNode(const BSPathingNode & arNode) { return CurrentPathingNodes.Add(arNode); }
     unsigned int AddPathingNode(const BSPathingLocation &, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &, const NiPoint3 &);

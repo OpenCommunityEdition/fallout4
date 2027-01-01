@@ -39,7 +39,7 @@ public:
     hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag flag);
     hkbGeneratorSyncInfo(const hkbGeneratorSyncInfo &);
     hkbGeneratorSyncInfo();
-    void operator=(const hkbGeneratorSyncInfo &);
+    void operator=(const hkbGeneratorSyncInfo & other);
     void setUnsyncable();
     bool canSync() const { return 0.0f != m_duration; }
     bool isAdditive() const;
@@ -80,3 +80,5 @@ public:
     static const hkInternalClassMember Members[0];
     hkbGeneratorSyncInfo m_syncInfo;  // 0x10
 };
+
+#include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.inl"

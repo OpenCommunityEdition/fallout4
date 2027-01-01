@@ -17,7 +17,14 @@ struct ScriptVariable;
 template <class T, int U> class DynamicMemoryManagementPol;
 
 struct SCRIPT_WORD {
-    SCRIPT_WORD();
+    SCRIPT_WORD() {
+        uiRefObjectIndex = 0;
+        uiVariableID = 0;
+        cVariableType = 0;
+        eFunctionCode = static_cast<SCRIPT_OUTPUT>(0);
+        pForm = 0;
+        memset(pText, 0, sizeof(pText));
+    }
     char pText[512];
     unsigned int uiRefObjectIndex;
     char cVariableType;

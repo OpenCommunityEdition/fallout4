@@ -291,6 +291,17 @@ enum Sort {
     Alphabetical,
 };
 
+enum AbuseType {
+    GeneralAbuse,
+    OffensiveContent,
+    MaliciousContent,
+    Harassment,
+    PiracyOrStolen,
+    BadName,
+    Spam,
+    Misplaced,
+};
+
 enum Order {
     Default,
     Ascending,

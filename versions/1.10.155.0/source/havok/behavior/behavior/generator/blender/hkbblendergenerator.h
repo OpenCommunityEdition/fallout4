@@ -79,7 +79,7 @@ public:
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);
-    hkbBlenderGeneratorChild * getChild(int) const;
+    hkbBlenderGeneratorChild *getChild(int aiValue) const { return m_children[aiValue]; }
     void publicComputeEndInterval() { computeEndInterval(); }
 private:
     bool updateChildrenActiveFlags();

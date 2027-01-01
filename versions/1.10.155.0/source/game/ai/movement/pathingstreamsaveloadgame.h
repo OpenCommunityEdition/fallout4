@@ -1,10 +1,12 @@
 #pragma once
 #include "bscore/bsscraparray.h"
+#include "bscore/bsttuple.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bstpathingfactory.h"
-#include "bspathfinding/bstpathingfactory.h"
-#include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bstpathingsmartpointermap.h"
+#include "bspathfinding/imovementselectidle.h"
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -30,12 +32,12 @@ struct IMovementPlayIdleResultDummyFactory {
 };
 
 struct PathingStreamScrapMaps {
-    PathingStreamScrapMaps();
-    ~PathingStreamScrapMaps();
+    PathingStreamScrapMaps() { { pInstance = this; } }
+    ~PathingStreamScrapMaps() { pInstance = 0; }
     static PathingStreamScrapMaps &QInstance() { return *pInstance; }
     static bool QInitialized();
 private:
-    static PathingStreamScrapMaps * pInstance;
+    static __declspec(thread) PathingStreamScrapMaps *pInstance;
 public:
     BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>, BSScrapArrayAllocator> PathingRequestMap;  // 0x0
     BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryManager<BSPathingSolution, 64>, BSScrapArrayAllocator> PathingSolutionMap;  // 0x20

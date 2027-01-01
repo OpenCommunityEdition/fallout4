@@ -72,7 +72,11 @@ public:
         hkBool isClass(char *) const;
         hkBool isClass() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_CLASS); }
         hkBool isTuple() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_TUPLE); }
-        hkBool isVec() const;
+        hkBool isVec() const {
+            return hkBool(m_subType == SUB_TYPE_TUPLE && m_parent->m_subType == SUB_TYPE_REAL &&
+                          (m_extra.m_size == 4 || m_extra.m_size == 8 || m_extra.m_size == 12 || m_extra.m_size == 16));
+        }
+
         hkBool isArray() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_ARRAY); }
         hkBool isVoid() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_VOID); }
         hkBool isPointer() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_POINTER); }
@@ -80,14 +84,14 @@ public:
         hkBool isByte() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_BYTE); }
         hkBool isReal() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_REAL); }
         hkBool isCstring() const { return hkBool(m_subType == hkTypeManager::SUB_TYPE_CSTRING); }
-        hkBool isClassPointer() const;
+        hkBool isClassPointer() const { return hkBool(m_subType == SUB_TYPE_POINTER && m_parent->m_subType == SUB_TYPE_CLASS); }
         hkBool isValid() const { return hkBool(m_subType != hkTypeManager::SUB_TYPE_INVALID); }
         hkBool isTerminal() const;
         Type *findTerminal();
-        Type *getParent() const;
+        Type *getParent() const { return m_parent; }
         int getTupleSize() const;
         const char *getTypeName() const;
-        SubType getSubType() const;
+        SubType getSubType() const { return m_subType; }
         unsigned int calcHash() const;
         static void asText(const Type *, hkOstream &);
         void asText(hkOstream &) const;
@@ -114,14 +118,14 @@ public:
     hkBool isOwned(Type *) const;
     Type *copyType(Type *);
     Type *replaceClass(Type *, const char *);
-    Type *getHomogenousClass() const;
+    Type *getHomogenousClass() const { return m_homogenousClass; }
     void garbageCollect();
     Type *getVoid() const;
     Type *getByte() const;
     Type *getReal() const;
     Type *getCstringType() const;
     Type *getIntType() const;
-    Type *getSubType(SubType) const;
+    Type *getSubType(SubType type) const { return m_builtInTypes[type]; }
     Type *makePointer(Type *);
     Type *makeArray(SubType);
     Type *makeArray(Type *);

@@ -40,6 +40,8 @@ struct ILoader;
 struct IObjectHandlePolicy;
 struct LogEvent;
 struct StatsEvent;
+bool ZeroFunctionArguments(BSScrapArray<Variable> &arArgs);
+
 }
 
 namespace BSScript {
@@ -55,27 +57,27 @@ namespace BSScript {
 
 class IClientVM {
 public:
-    virtual ~IClientVM() {}
+    virtual ~IClientVM();
     virtual bool IsVMFrozen() const = 0;
     virtual void PreSave() = 0;
 };
 
 class IStackCallbackSaveInterface {
 public:
-    virtual ~IStackCallbackSaveInterface() {}
+    virtual ~IStackCallbackSaveInterface();
     virtual bool SaveStackCallback(BSStorage &, const BSTSmartPointer<IStackCallbackFunctor> &) const = 0;
     virtual bool LoadStackCallback(const BSStorage &, bool &, BSTSmartPointer<IStackCallbackFunctor> &) const = 0;
 };
 
 class ISavePatcherInterface {
 public:
-    virtual ~ISavePatcherInterface() {}
+    virtual ~ISavePatcherInterface();
     virtual void PatchStackFrame(StackFrame &, IVirtualMachine &) = 0;
 };
 
 class ITypeLinkedCallback {
 public:
-    virtual ~ITypeLinkedCallback() {}
+    virtual ~ITypeLinkedCallback();
     virtual void TypeLinked(const BSTSmartPointer<ObjectTypeInfo> &) = 0;
 };
 
@@ -84,7 +86,7 @@ public:
     typedef unsigned __int64 ObjectSaveHandle;
     typedef unsigned __int64 StructSaveHandle;
     typedef unsigned __int64 ArraySaveHandle;
-    virtual ~IVMSaveLoadInterface() {}
+    virtual ~IVMSaveLoadInterface();
     virtual bool SaveGame(BSStorage &, const IHandleReaderWriter &, bool) = 0;
     virtual bool LoadGame(const BSStorage &, const IHandleReaderWriter &, bool &, bool &) = 0;
     virtual void MarkSaveInvalid(BSStorage &) = 0;
@@ -114,7 +116,7 @@ public:
 
 class IVMDebugInterface {
 public:
-    virtual ~IVMDebugInterface() {}
+    virtual ~IVMDebugInterface();
     virtual void DumpRunningStacksToLog() = 0;
     virtual void DumpStackFrameToLog(unsigned int, unsigned int, bool) = 0;
     virtual void GetStackFrame(unsigned int, unsigned int, bool, BSFixedString &) = 0;
@@ -124,7 +126,7 @@ public:
 
 class IVirtualMachine : public BSIntrusiveRefCounted {
 public:
-    virtual ~IVirtualMachine() {}
+    virtual ~IVirtualMachine();
     virtual void SetLoader(ILoader *) = 0;
     virtual void SetLinkedCallback(ITypeLinkedCallback *) = 0;
     virtual void Update(float) = 0;

@@ -40,7 +40,12 @@ class CacheEvent {
     CacheEvent(const BSResource::CacheEvent &);
     CacheEvent();
 public:
-    CacheEvent(BSResource::CacheEventType aeType, const BSFixedString &arFile, float afValue, const BSFixedString &arStringValue);
+    CacheEvent(BSResource::CacheEventType aeType, const BSFixedString &arFile, float afValue, const BSFixedString &arStringValue) :
+        eType(aeType),
+        rFileName(arFile),
+        fValue(afValue),
+        rStringValue(arStringValue) {
+    }
 private:
     BSResource::CacheEvent & operator=(const BSResource::CacheEvent &);
 public:
@@ -87,7 +92,7 @@ public:
         Op(const BSFixedString &arPath, BSResource::Location &arSource);
         virtual ~Op();
     protected:
-        const BSFixedString &QPath() const;
+        const BSFixedString &QPath() const { return Path; }
         BSResource::LooseFileLocation *QDestination() const;
     private:
         virtual void OnValid(BSResource::CacheDrive &);
@@ -130,8 +135,8 @@ public:
         void AddOp(const BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> &arspOp, unsigned int auiPriority);
         bool QCancelled() const;
         unsigned int QMaxPacketAlign() const;
-        unsigned int QMaxBufferSize() const;
-        void Cancel();
+        unsigned int QMaxBufferSize() const { return uiMaximumBufferSize; }
+        void Cancel() { bCancel = true; }
         void InitialCachingComplete();
     private:
         void BeginCaching();

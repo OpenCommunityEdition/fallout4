@@ -44,7 +44,7 @@ public:
         USE_NIBOUND,
         COLLISIONMODE_POS,
     };
-    virtual NiPoint3 GetVelocity();
+    virtual NiPoint3 GetVelocity() { return NiPoint3::ZERO; }
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
     void CopyMembers(NiCollisionData *pkDest, NiCloningProcess &kCloning);

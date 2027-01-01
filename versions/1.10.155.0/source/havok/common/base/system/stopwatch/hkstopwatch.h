@@ -9,7 +9,12 @@ public:
     static unsigned __int64 getTicksPerSecond();
     static float secondsFromTicks(unsigned __int64);
     hkStopwatch(const char *);
-    void start();
+    void start() {
+        m_running_flag = true;
+        unsigned __int64 uiTickCounter = getTickCounter();
+        m_ticks_at_start = uiTickCounter;
+        m_ticks_at_split = uiTickCounter;
+    }
     void stop();
     void reset() {
         m_ticks_at_start = 0;
@@ -21,7 +26,17 @@ public:
     }
     hkBool isRunning() const { return m_running_flag; }
     const char *getName() const;
-    float getElapsedSeconds() const;
+    float getElapsedSeconds() const {
+        unsigned __int64 uiTicks_total = m_ticks_total;
+        unsigned __int64 uiValue = uiTicks_total;
+        if (m_running_flag) {
+            unsigned __int64 uiTickCounter = getTickCounter();
+            uiValue = uiTicks_total + (uiTickCounter - m_ticks_at_start);
+        }
+        unsigned __int64 uiTicksPerSecond = getTicksPerSecond();
+        float fDivide64 = divide64(uiValue, uiTicksPerSecond);
+        return fDivide64;
+    }
     float getSplitSeconds();
     unsigned __int64 getElapsedTicks() const;
     unsigned __int64 getSplitTicks();

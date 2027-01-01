@@ -16,8 +16,16 @@ class BSLookAtModifierInterface : public BSILookAtModifierSingleton, public BSTS
 public:
     BSLookAtModifierInterface();
     virtual ~BSLookAtModifierInterface();
-    static void InitSDM();
-    static void KillSDM();
+
+    static void InitSDM() {
+        BSTSingletonSDM::InitSDM();
+        SetInstance(&QInstance());
+    }
+
+    static void KillSDM() {
+        SetInstance(0);
+        BSTSingletonSDM::KillSDM();
+    }
 private:
     virtual void GetTargetInfoImpl(const hkbContext & arContextC, hkBool & arHasTarget, hkVector4f & arTargetLocation);
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext & arContext, hkVector4f & arLocation);

@@ -33,8 +33,18 @@ public:
             m_flags &= ~0x1;
             m_flags |= 2;
         }
-        void setVisited(bool);
-        void setLeaf(bool);
+        void setVisited(bool abValue) {
+            if (abValue)
+                m_flags |= 8;
+            else
+                m_flags &= ~0x8;
+        }
+        void setLeaf(bool abValue) {
+            if (abValue)
+                m_flags |= 4;
+            else
+                m_flags &= ~0x4;
+        }
         unsigned int getUserData() const { return m_userData & 0x1FFFFFFF; }
         void setUserData(unsigned int value) {
             m_userData &= ~0x1FFFFFFF;

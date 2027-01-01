@@ -15,8 +15,12 @@ public:
     };
     virtual ~hkProcess() {}
     virtual int getProcessTag() = 0;
-    virtual ProcessType getType() const;
-    virtual void getConsumableCommands(unsigned char *&, int &);
+    virtual ProcessType getType() const { return HK_PROCESS_TYPE_UNKNOWN; }
+    virtual void getConsumableCommands(unsigned char *&commands, int &n) {
+        commands = 0;
+        n = 0;
+    }
+
     virtual void consumeCommand(unsigned char) {}
     virtual bool isOk();
     virtual void init() {}

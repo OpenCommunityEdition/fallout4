@@ -65,7 +65,7 @@ public:
 class ExtraEditorID : public BSExtraData {
 public:
     ExtraEditorID(const char *apEditorID);
-    void Set(const char *apEditorID);
+    void Set(const char *apEditorID) { cEditorID = BSFixedString(apEditorID); }
     const char *Get() { return cEditorID.QString(); }
 private:
     BSFixedString cEditorID;

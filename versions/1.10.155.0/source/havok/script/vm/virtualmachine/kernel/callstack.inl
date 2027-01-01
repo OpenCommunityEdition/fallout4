@@ -62,9 +62,9 @@ inline HksObject * CallStack::functionCall(lua_State * state, int numExpectedRet
     ActivationRecord & record = pushRecord(state);
     record.m_base = state->m_apistack.base;
     record.m_numExpectedReturns = numExpectedReturns;
-    record.m_returnAddress = returnAddress;
     record.m_tailCallDepth = 0;
     record.m_numVarargs = 0;
+    record.m_returnAddress = returnAddress;
     if (IS_LUA)
         return adjustLuaParams(state, function->v.closure, function, top);
     HksObject * base = function + 1;

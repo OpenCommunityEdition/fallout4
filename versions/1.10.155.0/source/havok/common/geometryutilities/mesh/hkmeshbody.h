@@ -37,7 +37,7 @@ public:
     virtual void setName(const char *) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshBody);
-    hkMeshBody(hkFinishLoadedObjectFlag);
+    hkMeshBody(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkMeshBody() {}
     static const hkInternalClassMember Members[];
 };

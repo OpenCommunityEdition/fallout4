@@ -2,6 +2,7 @@
 
 class TESObjectREFR;
 namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template <class T> class BSTEventSink;
 
 namespace RadioManager {
 
@@ -30,5 +31,18 @@ struct PipboyRadioTuningEvent {
     float fFrequency;
     bool bTemporary;
 };
+
+void TunePlayerRadio(float afFreq, bool abTemporary);
+void EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound);
+float QCurrentPlayerFreq();
+bool IsPlayerInOuterRange(float afTestFreq);
+bool IsPlayerListening(float afFreq);
+bool QPlayerRadioEnabled();
+void RegisterPipboyFrequencyDetectionSink(BSTEventSink<PipboyFrequencyDetectionEvent> *aSink);
+void RegisterPipboyRadioTuningSink(BSTEventSink<PipboyRadioTuningEvent> *aSink);
+void RegisterPipboyTransmitterDetectionSink(BSTEventSink<PipboyTransmitterDetectionEvent> *apSink);
+void UnregisterPipboyFrequencyDetectionSink(BSTEventSink<PipboyFrequencyDetectionEvent> *aSink);
+void UnregisterPipboyRadioTuningSink(BSTEventSink<PipboyRadioTuningEvent> *aSink);
+void UnregisterPipboyTransmitterDetectionSink(BSTEventSink<PipboyTransmitterDetectionEvent> *apSink);
 
 }  // namespace RadioManager

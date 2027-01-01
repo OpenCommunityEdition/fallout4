@@ -24,7 +24,13 @@ class ShadowSceneNode;
 namespace BSGraphics { class OcclusionQuery; }
 
 struct SunOcclusionTest {
-    SunOcclusionTest();
+    SunOcclusionTest() {
+        pOcclusionQuery = 0;
+        bWaiting = false;
+        fPercentOccluded = 0.0f;
+        uiPixelCount = 0;
+        uiFrameCount = 0;
+    }
     BSGraphics::OcclusionQuery * pOcclusionQuery;  // 0x0
     float fPercentOccluded;  // 0x8
     unsigned int uiPixelCount;  // 0xc

@@ -4,6 +4,7 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
@@ -14,7 +15,6 @@
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
-class hkbBehaviorGraph;
 class hkbBindableCollector;
 class hkbCharacter;
 class hkbCondition;
@@ -307,14 +307,14 @@ private:
     void findValidTransitions(const hkbStateMachine *, short, int, int, bool, bool, bool, const hkbContext &, hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator> &);
     void findBestTransitions(const hkbBehaviorGraph &, int, int, int, bool, bool, hkbSymbolIdMap *, const hkbContext &, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> &);
     void findBestTransitions(const hkbStateMachine *, short, int, int, bool, bool, bool, const hkbContext &, hkArray<hkbStateMachine::TransitionInfoReference, hkContainerHeapAllocator> &);
-    void requestTransitions(const hkbContext &, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> &, int, bool, bool);
-    void beginTransition(const hkbContext &, hkbStateMachine::ProspectiveTransitionInfo &, bool);
+    void requestTransitions(const hkbContext &, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> &, int, bool, bool, bool);
+    void beginTransition(const hkbContext &, hkbStateMachine::ProspectiveTransitionInfo &, bool, bool);
     void endTransition(int, const hkbContext &, bool);
     void processEvent(const hkbContext &, int);
     void updateTransitions(const hkbContext &, int, bool);
     static void removeTransitionsToState(int, hkbStateMachine::TransitionInfoArray *);
     void removeTransitionsToState(int);
-    void setStateInternal(int, bool, const hkbContext &);
+    void setStateInternal(int, bool, const hkbContext &, bool);
     hkbStateMachine::TransitionInfo * addTransitionInternal(int, int, hkbTransitionEffect *, hkbCondition *, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
     void removeTransitionInternal(int, int, bool, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
     static void initTransitionInterval(const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
@@ -330,6 +330,8 @@ private:
     void updateTransitionIntervalsForEvent(int, const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
     void updateActiveTransitions(const hkbContext &);
     void setSyncVariable(const hkbContext &, int);
+    const hkbBehaviorGraph::StateMachineInfo * getNestedStateMachineInfo(const hkbBehaviorGraph &, int);
+    void setCurrentStateID(int);
     hkbStateMachine * getNestedStateMachineTemplate(const hkbBehaviorGraph &, int);
     bool isCurrentNestedStateId(const hkbStateMachine *, int);
     const hkbGenerator * getCurrentActiveChild() const;
@@ -344,6 +346,23 @@ public:
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);
+    hkbStateMachine * getNestedStateMachine(const hkbBehaviorGraph &, int);
+    void sendCurrentStateOnEnter(const hkbContext &);
+    void sendCurrentStateOnExit(const hkbContext &);
+    void publicFindBestTransitions(const hkbBehaviorGraph & behavior, int eventId, int fromStateId, int toStateId, bool arg4, bool arg5, hkbSymbolIdMap * eventIdMap, const hkbContext & context, hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator> & transitions) {
+        findBestTransitions(behavior, eventId, fromStateId, toStateId, arg4, arg5, eventIdMap, context, transitions);
+    }
+    void publicEndTransitions(const hkbContext & context) { endTransition(m_activeTransitions.getSize() - 1, context, false); }
+    void publicBeginTransition(const hkbContext & context, hkbStateMachine::ProspectiveTransitionInfo & transition, int) {
+        beginTransition(context, transition, false, false);
+    }
+    bool QEchoNextUpdate() const { return m_echoNextUpdate; }
+    void setEchoNextUpdate(hkBool echoNextUpdate) { m_echoNextUpdate = echoNextUpdate; }
+    const hkArray<unsigned char, hkContainerHeapAllocator> & getTransitionFlags() const { return m_transitionFlags; }
+    const hkArray<unsigned char, hkContainerHeapAllocator> & getWildcardTransitionFlags() const { return m_wildcardTransitionFlags; }
+    hkArray<unsigned char, hkContainerHeapAllocator> & accessTransitionFlags() { return m_transitionFlags; }
+    hkArray<unsigned char, hkContainerHeapAllocator> & accessWildcardTransitionFlags() { return m_wildcardTransitionFlags; }
+    int publicGetStartStateId(const hkbContext & context) { return getStartStateId(context); }
     static const hkInternalClassMember Members[0];
     hkbEvent m_eventToSendWhenStateOrTransitionChanges;  // 0x88
     hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;  // 0xa0

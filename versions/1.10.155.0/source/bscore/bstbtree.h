@@ -535,11 +535,13 @@ private:
                     eResult = IterateNode(*ppCurr, arFunctor);
                 if (eResult == BSContainer::Continue)
                     eResult = arFunctor(pEntry->QKey(), pEntry->QValue());
+                if (eResult != BSContainer::Continue)
+                    break;
                 ++pEntry;
                 ++ppCurr;
                 --uiEntry;
-            } while (uiEntry && eResult == BSContainer::Continue);
-            if (*ppCurr && eResult == BSContainer::Continue)
+            } while (uiEntry);
+            if (eResult == BSContainer::Continue && *ppCurr)
                 eResult = IterateNode(*ppCurr, arFunctor);
         }
         return eResult;

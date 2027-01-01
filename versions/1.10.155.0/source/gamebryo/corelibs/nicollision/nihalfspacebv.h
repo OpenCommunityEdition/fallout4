@@ -44,3 +44,5 @@ protected:
     NiPlane m_kPlane;
     NiPoint3 m_kCenter;
 };
+
+#include "gamebryo/corelibs/nicollision/nihalfspacebv.inl"

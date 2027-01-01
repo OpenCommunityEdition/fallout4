@@ -25,7 +25,11 @@ public:
     };
     struct Alloc {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Alloc);
-        void set(void *, int);
+        void set(void *p, int n) {
+            m_addr = p;
+            m_size = n;
+        }
+
         void *m_addr;
         int m_size;
     };

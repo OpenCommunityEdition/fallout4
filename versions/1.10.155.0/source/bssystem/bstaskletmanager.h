@@ -54,7 +54,7 @@ protected:
 private:
     BSTaskletManager(const BSTaskletManager &);
 protected:
-    BSTaskletManager();
+    BSTaskletManager() : bAvailable(false), bSignaled(false), InstanceSema(0, 1) {}
 private:
     const BSTaskletManager &operator=(const BSTaskletManager &);
     static int siNumStartup;

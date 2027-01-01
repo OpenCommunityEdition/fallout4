@@ -101,7 +101,10 @@ public:
     unsigned int QMenuModeCount() const;
     bool IsMenuVisible(const BSFixedString & aMenuName);
 protected:
-    bool GetMenuOpen(IMenu * apMenu);
+    bool GetMenuOpen(IMenu * apMenu) {
+        BSTArrayIterator<Scaleform::Ptr<IMenu> > kTArrayIterator;
+        return GetMenuOpen(apMenu, kTArrayIterator);
+    }
     bool GetMenuOpen(IMenu * apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> > & arIter);
 public:
     bool GetMenuOpen(const BSTArray<BSFixedString, BSTArrayHeapAllocator> & apMenu);

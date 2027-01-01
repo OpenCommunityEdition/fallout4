@@ -15,7 +15,10 @@ public:
     static const hkClass & staticClass();
     hkbTestIdSelector(hkFinishLoadedObjectFlag flag) : hkbCustomIdSelector(flag), m_string(flag) {}
     hkbTestIdSelector();
-    virtual bool canSelect(hkbNodeType);
+    virtual bool canSelect(hkbNodeType aeHkbNodeType) {
+        return aeHkbNodeType == HKB_NODE_TYPE_STATE_MACHINE || (aeHkbNodeType >= HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT &&
+            aeHkbNodeType <= static_cast<hkbNodeType>(63));
+    }
     virtual int selectCustomId(const hkbContext &, const hkbNode &, int) { return 0; }
     static const hkInternalClassMember Members[0];
     int m_int;  // 0x10

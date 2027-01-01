@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/substring/hksubstring.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -18,22 +19,50 @@ public:
     hkBool matchAndConsume(const char *);
     int getRow() const;
     int getColumn() const;
-    char getChar();
+    char getChar() {
+        char *pPos = m_pos;
+        if (*pPos == 0) {
+            read(256);
+            return *m_pos;
+        }
+        return *pPos;
+    }
     char getCharAt(int) const;
-    const char *getLexemeStart() const;
+    const char *getLexemeStart() const { return m_buffer.begin() + m_lexemeStart; }
     const char *getLexemeEnd() const { return m_pos; }
     const char *getCurrentPosition() const { return m_pos; }
     int getLexemeStartIndex() const { return m_lexemeStart - m_bufferStart; }
-    int getLexemeEndIndex() const;
-    hkSubString getLexeme(int, int) const;
+    int getLexemeEndIndex() const { return static_cast<int>(m_pos - m_buffer.begin()) - m_bufferStart; }
+    hkSubString getLexeme(int start, int end) const {
+        return hkSubString(m_buffer.begin() + m_bufferStart + start, m_buffer.begin() + m_bufferStart + end);
+    }
+
     char nextChar();
-    void advance(int);
-    void rewindChar();
+    void advance(int num) {
+        if (num <= getPostSize()) {
+            m_pos += num;
+        }
+    }
+
+    void rewindChar() {
+        if (m_pos > getLexemeStart()) {
+            m_pos--;
+        }
+    }
+
     void setLexemePosition(int);
     int getLexemePosition() const;
     int getBufferSize() const;
-    int getPostSize() const;
-    int requirePostSize(int);
+    int getPostSize() const { return m_buffer.getSize() - static_cast<int>(m_pos - m_buffer.begin()); }
+    int requirePostSize(int size) {
+        const int postSize = getPostSize();
+        if (size > postSize) {
+            read(size - postSize);
+            return getPostSize();
+        }
+        return postSize;
+    }
+
     int getPreSize() const;
     int ensureNumChars(int);
     int read(int);

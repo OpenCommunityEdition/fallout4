@@ -24,7 +24,7 @@ public:
         unsigned int uiFireRate;
     };
     struct RateOfFireData {
-        RateOfFireData();
+        RateOfFireData() : uiFireRate(0) {}
         bool operator==(const BGSAutoWeaponSoundDef::RateOfFireData &) const;
         bool operator!=(const BGSAutoWeaponSoundDef::RateOfFireData &) const;
         unsigned int uiFireRate;

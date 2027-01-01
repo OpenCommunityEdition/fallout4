@@ -14,6 +14,9 @@ namespace hks {
 
 namespace StructUtil {
 
+void throwTypeError(hkbInternal::lua_State *, const hkbInternal::hks::StructSlot *, const hkbInternal::HksObject *, const char *, ...);
+const hkbInternal::hks::StructProto * findProto(hkbInternal::lua_State *, unsigned int);
+
 // A slot position counts in blocks of eight: a word with the types, and seven values.
 inline unsigned __int64 posIndexToDataOffset(unsigned int posIndex) { return static_cast<unsigned __int64>(posIndex) * sizeof(hkbInternal::HksValue); }
 
@@ -237,3 +240,5 @@ protected:
 }  // namespace hks
 
 }  // namespace hkbInternal
+
+#include "havok/script/vm/virtualmachine/hksstruct.inl"

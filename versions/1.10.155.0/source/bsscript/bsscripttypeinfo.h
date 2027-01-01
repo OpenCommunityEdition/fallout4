@@ -68,10 +68,7 @@ public:
         return *this;
     }
 
-    void MakeNone() {
-        uData.uiComplexType = 0;
-        uData.eRawType = NONE;
-    }
+    void MakeNone() { uData.uiComplexType = 0; }
 
     RawType GetRawType() const;
     ObjectTypeInfo *GetObjectTypeInfo() const;

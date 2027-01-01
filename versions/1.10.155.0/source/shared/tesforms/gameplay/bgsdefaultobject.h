@@ -15,8 +15,18 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearDataComponent();
-    static void ClearAllDefaultObjects();
-    static void KillSDM();
+    static void ClearAllDefaultObjects() {
+        if (pAllObjectsA) {
+            for (unsigned int i = 0; i < pAllObjectsA->QSize(); ++i)
+                (*pAllObjectsA)[i]->pForm = 0;
+        }
+    }
+    static void KillSDM() {
+        if (pAllObjectsA) {
+            delete pAllObjectsA;
+            pAllObjectsA = 0;
+        }
+    }
     TESForm *QForm() const { return pForm; }
     void SetForm(TESForm *apForm) { pForm = apForm; }
 #ifndef BETAVERSION

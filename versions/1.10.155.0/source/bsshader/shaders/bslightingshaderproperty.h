@@ -103,7 +103,10 @@ public:
     NiColor * QEmitColorPtr() const { return pEmitColor; }
     float QEmitColorScale() const { return fEmitColorScale; }
     virtual const BSFixedString & GetRootName() const;
-    void SetEmitColor(const NiColor & akColor);
+    void SetEmitColor(const NiColor & akColor) {
+        NiColor *pEmitColor2 = pEmitColor;
+        *pEmitColor2 = akColor;
+    }
     void ReplaceEmitColor(NiColor * apColor);
     static void SetRefractionRecurse(NiAVObject * apObject, bool abEnable, float afRefractionPower, bool abTinted);
     float QSpecularLODFade() const;

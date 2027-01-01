@@ -1,5 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/niboolkey.h"
+#include "gamebryo/corelibs/nianimation/nifloatkey.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 
 class NiBoolKey;
@@ -53,3 +55,5 @@ protected:
     NiAnimationKey::KeyType m_eEmitterActiveKeyType;
     unsigned char m_ucEmitterActiveSize;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysemitterctlrdata.inl"

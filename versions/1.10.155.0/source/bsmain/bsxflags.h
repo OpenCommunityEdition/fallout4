@@ -44,7 +44,12 @@ public:
     BSXFlags(const int aValue);
     BSXFlags();
     virtual ~BSXFlags();
-    static unsigned int GetFlags(NiObjectNET *apObject, unsigned int aiFlags);
+    static unsigned int GetFlags(NiObjectNET *apObject, unsigned int aiFlags) {
+        BSXFlags *pFind = Find(apObject);
+        if (pFind)
+            return pFind->m_iValue & aiFlags;
+        return 0;
+    }
     unsigned int GetFlags(unsigned int aFlags) const { return m_iValue & aFlags; }
     void SetFlags(unsigned int aiFlags, bool abTF) {
         if (abTF)
@@ -55,21 +60,21 @@ public:
     void ClearFlags(unsigned int aiFlags) { m_iValue &= ~aiFlags; }
     bool QFlags(unsigned int aFlags) const { return (m_iValue & aFlags) != 0; }
     bool QAnimated() const { return (m_iValue & ANIMATED) != 0; }
-    bool QNeedsTransformUpdates() const;
-    bool QMagicShaderParticles() const;
+    bool QNeedsTransformUpdates() const { return ((static_cast<unsigned int>(m_iValue) >> 8) & 1) != 0; }
+    bool QMagicShaderParticles() const { return ((static_cast<unsigned int>(m_iValue) >> 10) & 1) != 0; }
     bool QHavok() const;
     bool QRagDoll() const;
     bool QComplex() const;
-    bool QAddon() const;
-    bool QEditorMarker() const;
-    bool QDynamic() const;
+    bool QAddon() const { return ((static_cast<unsigned int>(m_iValue) >> 4) & 1) != 0; }
+    bool QEditorMarker() const { return ((static_cast<unsigned int>(m_iValue) >> 5) & 1) != 0; }
+    bool QDynamic() const { return ((static_cast<unsigned int>(m_iValue) >> 6) & 1) != 0; }
     bool QArticulated() const;
     bool QExternalEmit() const;
-    bool QLights() const;
+    bool QLights() const { return ((static_cast<unsigned int>(m_iValue) >> 11) & 1) != 0; }
     bool QBreakable() const;
-    bool QSearchedBreakable() const;
-    bool QConveyor() const;
-    bool QSearchedConveyor() const;
+    bool QSearchedBreakable() const { return ((static_cast<unsigned int>(m_iValue) >> 13) & 1) != 0; }
+    bool QConveyor() const { return ((static_cast<unsigned int>(m_iValue) >> 14) & 1) != 0; }
+    bool QSearchedConveyor() const { return ((static_cast<unsigned int>(m_iValue) >> 15) & 1) != 0; }
     static const BSFixedString &Tag() { return TagS; }
     static BSXFlags *Find(NiObjectNET *apObject);
     virtual bool KeepForExport() const { return true; }

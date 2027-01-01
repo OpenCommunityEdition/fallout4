@@ -29,7 +29,7 @@ public:
 protected:
     void SetField(unsigned char, unsigned char, unsigned char);
     unsigned char GetField(unsigned char, unsigned char) const;
-    void SetBit(bool bVal, unsigned char uMask);
+    void SetBit(bool bVal, unsigned char uMask) { m_uFlags.SetBit(bVal, uMask); }
     bool GetBit(unsigned char uMask) const { return (m_uFlags.QFlags() & uMask) != 0; }
 public:
     BSValueNode(NiNode *apNode);
@@ -38,10 +38,10 @@ public:
     void SetValue(int aiVal) { iValue = aiVal; }
     virtual void SetAppCulled(bool bAppCulled);
     void ReserveAssociatedObject(NiObject *apObject);
-    void SetBillboardWorldZ(bool abBillboard);
+    void SetBillboardWorldZ(bool abBillboard) { m_uFlags.SetBit(abBillboard, 1); }
     bool GetBillboardWorldZ() { return (m_uFlags.QFlags() & 1) != 0; }
-    void SetUsePlayerAdjust(bool abTF);
-    bool GetUsePlayerAdjust();
+    void SetUsePlayerAdjust(bool abTF) { m_uFlags.SetBit(abTF, 2); }
+    bool GetUsePlayerAdjust() { return ((static_cast<unsigned int>(m_uFlags) >> 1) & 1) != 0; }
 protected:
     virtual void UpdateWorldData(NiUpdateData *apData);
 public:

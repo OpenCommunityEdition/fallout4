@@ -21,7 +21,11 @@ struct FileLoadData;
 #endif
 
 #undef BS_FILE
+#ifdef BS_ALT_TES   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\pathfinding\\navmeshinfo\\../../FileIO/TES.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\fileio\\TES.h"
+#endif
 
 class AddCellGrassTask;
 class BGSKeyword;

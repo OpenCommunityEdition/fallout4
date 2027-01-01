@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsttuple.h"
 #include "bsmain/iomanagerdef.h"
+#include "bsmain/queuedfiles.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/baseformcomponent.h"
@@ -88,7 +89,8 @@ struct SAVE_DESTRUCTIBLE_OBJECT_STAGE {
 
 class DestructibleObjectData {
 public:
-    DestructibleObjectData();
+    DestructibleObjectData()
+        : iHealth(0), cNumStages(0), cFlags(0), pStagesArray(0), pDamageTypesA(0), iReplacementModelRefCount(0) {}
     ~DestructibleObjectData();
     unsigned int iHealth;
     unsigned char cNumStages;

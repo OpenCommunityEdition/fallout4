@@ -29,7 +29,7 @@ public:
     struct Characters;
     struct Node : public hkReferencedObject {
         HK_DECLARE_CLASS_ALLOCATOR(Node);
-        Node(NodeType);
+        Node(NodeType nodeType) : type(nodeType) {}
         StartElement *asStart();
         EndElement *asEnd();
         Characters *asCharacters();

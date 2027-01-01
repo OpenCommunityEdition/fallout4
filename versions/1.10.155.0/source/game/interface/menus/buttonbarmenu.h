@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include "bscore/bscoremessage.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstvalueevent.h"
@@ -34,7 +35,7 @@ public:
     ButtonBarMenuUpdateEvent(const ButtonHintBar &arSourceButtonBar, ButtonBarMenuUpdateEvent::EventType aeEventType)
         : pSourceButtonBar(&arSourceButtonBar), eEventType(aeEventType) {}
 
-    const ButtonHintBar &QSourceButtonBar() const { return *pSourceButtonBar; }
+    const ButtonHintBar &QSourceButtonBar() const { return mustDeref(pSourceButtonBar); }
     ButtonBarMenuUpdateEvent::EventType QEventType() const { return eEventType; }
 private:
     const ButtonHintBar *pSourceButtonBar;

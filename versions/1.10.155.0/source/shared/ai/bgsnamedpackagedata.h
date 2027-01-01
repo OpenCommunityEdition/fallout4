@@ -13,7 +13,11 @@ class IDebugText;
 #endif
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSNAMEDPACKAGEDATA   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/AI/BGSNamedPackageData.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSNamedPackageData.h"
+#endif
 
 class BGSLoadFormBuffer;
 class BGSPackageDataList;

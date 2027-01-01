@@ -21,6 +21,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/magic/magicsystemdefs.h"
@@ -188,13 +189,14 @@ namespace WeaponAttack { struct Event; }
 
 class PlayerCommandTypeEvent : public BSTValueEvent<COMMAND_TYPE> {
 public:
-    PlayerCommandTypeEvent(COMMAND_TYPE aValue);
+    PlayerCommandTypeEvent(COMMAND_TYPE aValue) : BSTValueEvent<COMMAND_TYPE>(aValue) {}
     PlayerCommandTypeEvent(BSTValueEventFlag aValue) {}
 };
 
 class PlayerAutoAimActorEvent : public BSTValueEvent<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > > {
 public:
-    PlayerAutoAimActorEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arValue);
+    PlayerAutoAimActorEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arValue)
+        : BSTValueEvent<BSPointerHandle<Actor> >(arValue) {}
     PlayerAutoAimActorEvent(BSTValueEventFlag arValue) {}
 };
 
@@ -462,6 +464,8 @@ struct Event {
     int OldDifficulty;  // 0x0
     int NewDifficulty;  // 0x4
 };
+void RegisterSink(BSTEventSink<Event> *apSink);
+void UnregisterSink(BSTEventSink<Event> *apSink);
 
 }  // namespace PlayerDifficultySettingChanged
 
@@ -680,7 +684,24 @@ struct PLAYER_TARGET_LOC {
     void SaveData(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadData(BGSLoadFormBuffer * apLoadGameBuffer);
 private:
-    void Reset();
+    void Reset() {
+        pWorld = 0;
+        pInterior = 0;
+        pTransitionTel = 0;
+        Location = NiPoint3::ZERO;
+        Angle = NiPoint3::ZERO;
+        pWalkThroughDoor = 0;
+        pfnArrivalFunc = 0;
+        iArrivalFuncData = 0;
+        hFurnitureRef = BSUntypedPointerHandle<21, 5>::hNull;
+        hFastTravelMarker = BSUntypedPointerHandle<21, 5>::hNull;
+        fFastTravelDist = 0.0f;
+        bResetWeather = false;
+        bAllowAutoSave = true;
+        bSkyTransition = false;
+        bIsValid = false;
+        bPreventLoadMenu = false;
+    }
 public:
     TESWorldSpace * pWorld;  // 0x0
     TESObjectCELL * pInterior;  // 0x8
@@ -761,10 +782,7 @@ public:
     virtual unsigned int GetViolentCrimeGoldValue(const TESFaction * apFaction) const;
     virtual unsigned int GetNonViolentCrimeGoldValue(const TESFaction * apFaction) const;
     virtual void ClearAllCrimeGold(TESFaction * apFaction);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 blocksize);
-    static void operator delete(void *, void *);
-    static void operator delete(void * ptr);
+    NiAlignedNewDelete
     PlayerCharacter();
     virtual ~PlayerCharacter();
     void CreateJunkContainer();
@@ -1022,7 +1040,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetForceActivateRef() const { return hForceActivateRef; }
 
     void SetForceActivateRef(TESObjectREFR *apRef) {
-        hForceActivateRef = apRef ? apRef->GetHandle() : BSPointerHandle<TESObjectREFR>();
+        hForceActivateRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef);
     }
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLoopingActivateRef() const { return hLoopingActivateRef; }
@@ -1131,7 +1149,7 @@ public:
     int GetNumberOfFollowers();
     bool IsPlayerFollower(Actor * apActor);
     bool ShouldFollowerSupressIdleChatter() const { return bShouldFollowerSupressIdleChatter; }
-    void SetShouldFollowersSupressIdleChatter(bool abFlag);
+    void SetShouldFollowersSupressIdleChatter(bool abFlag) { bShouldFollowerSupressIdleChatter = abFlag; }
     void CheckIncrementedSkillAdvanceCount();
     void ResetInsufficientChargeMessage(unsigned char acWhich);
     void ShowInsufficientChargeMessage(BGSEquipIndex aEquipIndex);
@@ -1248,7 +1266,7 @@ public:
     void SetCurrentCommandTarget(TESObjectREFR * apTarget);
     COMMAND_TYPE QCurrentTargetCommandType() const { return eCurrentCommand; }
     void ClearCurrentTargetCommandType();
-    COMMAND_TYPE QCommandType() const;
+    COMMAND_TYPE QCommandType() const { return PlayerCurrentCommandType.QValue(); }
     void ClearCommandType() { PlayerCurrentCommandType.SetValueIfDifferent(COMMAND_NONE); }
     float QCommandTimer() const;
     void SetCommandTimer(float afTimer) { fCommandTimer = afTimer; }
@@ -1418,7 +1436,10 @@ protected:
     virtual void UpdateMotionDrivenState();
 
     void SetSleeping(int aiHours) {
-        uiSleepSeconds = BSMAX(aiHours * 3600, 0);
+        aiHours *= 3600;
+        if (aiHours < 0)
+            aiHours = 0;
+        uiSleepSeconds = aiHours;
         bIsSleeping = uiSleepSeconds != 0;
     }
 
@@ -1725,3 +1746,5 @@ protected:
     bool bPlayingTimeFrozen : 1;  // 0xe02
     bool bEverModded : 1;  // 0xe02
 };
+
+extern NiPointer<PlayerCharacter> pPlayer;

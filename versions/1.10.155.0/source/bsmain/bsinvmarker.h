@@ -57,7 +57,7 @@ public:
     virtual ~BSInvMarker();
     static const BSFixedString &Tag() { return TagS; }
     const InvMarkerData &QMark() const;
-    void SetMark(const InvMarkerData &arMark);
+    void SetMark(const InvMarkerData &arMark) { Mark = arMark; }
 protected:
     void Init();
 public:

@@ -14,7 +14,9 @@ public:
     static const hkClass & staticClass();
     hkaParameterizedReferenceFrame(hkFinishLoadedObjectFlag flag) : hkaDefaultAnimatedReferenceFrame(flag, REFERENCE_FRAME_PARAMETRIC) {}
     hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame *);
-    hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &);
+    hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &arMotionExtractionOptions) :
+        hkaDefaultAnimatedReferenceFrame(arMotionExtractionOptions, hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC) {
+    }
     hkaParameterizedReferenceFrame();
     virtual ~hkaParameterizedReferenceFrame() {}
     static const hkInternalClassMember Members[0];

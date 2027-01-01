@@ -53,19 +53,22 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     static bool QAlwaysReportTransform() { return bAlwaysReportTransform; }
     static void SetAlwaysReportTransform(bool);
-    static void SetTransChangeCallback(void (*apFunc)(bhkNPCollisionObjectBase *, unsigned int));
-    bool QNotify() const;
+    static void SetTransChangeCallback(void (*apFunc)(bhkNPCollisionObjectBase *, unsigned int)) { pTransChangeFunc = apFunc; }
+    bool QNotify() const { return ((static_cast<unsigned int>(m_uFlags) >> 2) & 1) != 0; }
     void SetNotify(bool abTF);
-    bool QSetLocal() const;
-    void SetSetLocal(bool abTF);
-    void LockMotion();
+    bool QSetLocal() const { return ((static_cast<unsigned int>(m_uFlags) >> 3) & 1) != 0; }
+    void SetSetLocal(bool abTF) { m_uFlags.SetBit(abTF, 8); }
+    void LockMotion() { LockMotionImpl(); }
 protected:
-    bhkNPCollisionObjectBase();
+    bhkNPCollisionObjectBase() {}
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;
     void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
     bool GetBit(unsigned short uMask) const { return (m_uFlags.QFlags() & uMask) != 0; }
-    void NotifyTransChange(unsigned int auiFlags);
+    void NotifyTransChange(unsigned int auiFlags) {
+        if (pTransChangeFunc)
+            pTransChangeFunc(this, auiFlags);
+    }
     void SetSceneGraphTransformAndNotify(const NiTransform &arTransf);
 public:
     static const NiRTTI ms_RTTI;
@@ -100,12 +103,12 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
     void SetReset(bool abTF) { m_uFlags.SetBit(abTF, 64); }
-    bool QReset() const;
-    bool QSyncOnUpdate() const;
+    bool QReset() const { return ((static_cast<unsigned int>(m_uFlags) >> 6) & 1) != 0; }
+    bool QSyncOnUpdate() const { return ((static_cast<unsigned int>(m_uFlags) >> 7) & 1) != 0; }
     void SetSyncOnUpdate(bool abTF) { m_uFlags.SetBit(abTF, 128); }
-    bool QDismemberedLimb() const;
+    bool QDismemberedLimb() const { return ((static_cast<unsigned int>(m_uFlags) >> 11) & 1) != 0; }
     void SetDismemberdLimb(bool abTF) { m_uFlags.SetBit(abTF, 2048); }
-    bool QAnimTargeted() const;
+    bool QAnimTargeted() const { return ((static_cast<unsigned int>(m_uFlags) >> 10) & 1) != 0; }
     void SetAnimTargeted(bool abTF) { m_uFlags.SetBit(abTF, 1024); }
     void SetMotionType(hknpMotionPropertiesId::Preset aeType) const;
     void ForceNoSync();
@@ -125,7 +128,7 @@ public:
     hknpBody *AccessBody();
     hknpBodyId GetBodyId() const;
     const hknpShape *GetShape() const;
-    bhkPhysicsSystem *QPhysicsSystem() const;
+    bhkPhysicsSystem *QPhysicsSystem() const { return spSystem; }
     const hknpBSWorld *GetWorld() const;
     hknpBSWorld *AccessWorld() const;
     bool GetLinearVelocity(hkVector4f &arLinVel) const;

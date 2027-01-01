@@ -44,31 +44,31 @@ public:
     void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) { hTarget = ahTarget; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const { return hTarget; }
     unsigned char QPreferredSpeed() const { return ucPreferredSpeed; }
-    bool GetPCContinue() const { return (iModifiedPackageFlag >> 9) & 1; }
-    bool GetUsePrefSpeed() const { return (iModifiedPackageFlag >> 13) & 1; }
-    bool GetAlwaysSneak() const { return (iModifiedPackageFlag >> 17) & 1; }
-    bool GetAllowsSwim() const { return (iModifiedPackageFlag >> 18) & 1; }
-    bool GetServicesEnabled() const { return (iModifiedPackageFlag & 0x1) != 0; }
-    bool GetCombatAlert() const { return !(iModifiedPackageFlag & 0x8000000) != 0; }
-    bool GetDrawWeaponFlag() const { return (iModifiedPackageFlag >> 23) & 1; }
-    bool GetForceUnequipWeapon() const { return (iModifiedPackageFlag >> 21) & 1; }
+    bool GetPCContinue() const { return iModifiedPackageFlag & 0x200 ? true : false; }
+    bool GetUsePrefSpeed() const { return iModifiedPackageFlag & 0x2000 ? true : false; }
+    bool GetAlwaysSneak() const { return iModifiedPackageFlag & 0x20000 ? true : false; }
+    bool GetAllowsSwim() const { return iModifiedPackageFlag & 0x40000 ? true : false; }
+    bool GetServicesEnabled() const { return iModifiedPackageFlag & 0x1 ? true : false; }
+    bool GetCombatAlert() const { return iModifiedPackageFlag & 0x8000000 ? false : true; }
+    bool GetDrawWeaponFlag() const { return iModifiedPackageFlag & 0x800000 ? true : false; }
+    bool GetForceUnequipWeapon() const { return iModifiedPackageFlag & 0x200000 ? true : false; }
     bool GetWearSleepOutfit() const;
-    bool QIgnoreCombat() const { return (iModifiedPackageFlag >> 20) & 1; }
-    bool QMaintainSpeedThroughGoal() const { return (iModifiedPackageFlag >> 3) & 1; }
-    bool QTreatAsPlayerFollower() const { return (iModifiedPackageFlag >> 4) & 1; }
-    bool GetRequestBlockIdles() const { return (iModifiedPackageFlag >> 8) & 1; }
-    bool GetLoadIntoFurniture() const { return !(iModifiedPackageFlag & 0x1000) != 0; }
-    bool GetFOEnableHellosToPlayer() const { return (iModifiedInterruptFlag & 0x1) != 0; }
-    bool GetFOEnableRandomConversations() const { return (iModifiedInterruptFlag & 0x2) != 0; }
-    bool GetFOEnableObserveCombatBehavior() const { return (iModifiedInterruptFlag & 0x4) != 0; }
-    bool GetFOEnableGreetCorpseBehavior() const { return (iModifiedInterruptFlag & 0x8) != 0; }
-    bool GetFOEnableReactionToPlayerActions() const { return (iModifiedInterruptFlag & 0x10) != 0; }
-    bool GetFOEnableFriendlyFireComments() const { return (iModifiedInterruptFlag & 0x20) != 0; }
-    bool GetFOEnableAggroRadiusBehavior() const { return (iModifiedInterruptFlag & 0x40) != 0; }
-    bool GetFOEnableIdleChatterBehavior() const { return (iModifiedInterruptFlag & 0x80) != 0; }
-    bool GetFOEnableAvoidRadiationBehavior() const { return (iModifiedInterruptFlag & 0x100) != 0; }
-    bool GetFOEnableWorldInteractions() const { return (iModifiedInterruptFlag >> 9) & 1; }
-    bool GetFOEnableIdleChatterOffforScene() const { return (iModifiedInterruptFlag >> 10) & 1; }
+    bool QIgnoreCombat() const { return iModifiedPackageFlag & 0x100000 ? true : false; }
+    bool QMaintainSpeedThroughGoal() const { return iModifiedPackageFlag & 0x8 ? true : false; }
+    bool QTreatAsPlayerFollower() const { return iModifiedPackageFlag & 0x10 ? true : false; }
+    bool GetRequestBlockIdles() const { return iModifiedPackageFlag & 0x100 ? true : false; }
+    bool GetLoadIntoFurniture() const { return iModifiedPackageFlag & 0x1000 ? false : true; }
+    bool GetFOEnableHellosToPlayer() const { return iModifiedInterruptFlag & 0x1 ? true : false; }
+    bool GetFOEnableRandomConversations() const { return iModifiedInterruptFlag & 0x2 ? true : false; }
+    bool GetFOEnableObserveCombatBehavior() const { return iModifiedInterruptFlag & 0x4 ? true : false; }
+    bool GetFOEnableGreetCorpseBehavior() const { return iModifiedInterruptFlag & 0x8 ? true : false; }
+    bool GetFOEnableReactionToPlayerActions() const { return iModifiedInterruptFlag & 0x10 ? true : false; }
+    bool GetFOEnableFriendlyFireComments() const { return iModifiedInterruptFlag & 0x20 ? true : false; }
+    bool GetFOEnableAggroRadiusBehavior() const { return iModifiedInterruptFlag & 0x40 ? true : false; }
+    bool GetFOEnableIdleChatterBehavior() const { return iModifiedInterruptFlag & 0x80 ? true : false; }
+    bool GetFOEnableAvoidRadiationBehavior() const { return iModifiedInterruptFlag & 0x100 ? true : false; }
+    bool GetFOEnableWorldInteractions() const { return iModifiedInterruptFlag & 0x200 ? true : false; }
+    bool GetFOEnableIdleChatterOffforScene() const { return iModifiedInterruptFlag & 0x400 ? true : false; }
     void SetPCContinue(bool);
     void SetUseMaxSpeed(bool abVal) {
         if (abVal)

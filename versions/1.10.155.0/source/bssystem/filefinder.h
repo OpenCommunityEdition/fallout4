@@ -25,12 +25,20 @@ public:
     FileFinder(const char *apBasePath, int aiFileLogging, bool abUseDDXTextures);
     ~FileFinder();
     static FileFinder &Finder() { return *pFinder; }
-    static FILE_LOCATION Locate(const char *apName, char *apFilePath, unsigned int aiFlags, unsigned int aiArchiveType);
-    static void AddPath(const char *apPath);
+    static FILE_LOCATION Locate(const char *apName, char *apFilePath, unsigned int aiFlags, unsigned int aiArchiveType) {
+        return pFinder ? pFinder->Exist(apName, apFilePath, aiFlags, aiArchiveType) : NOTFOUND;
+    }
+
+    static void AddPath(const char *apPath) {
+        if (pFinder) {
+            pFinder->_AddPath(apPath);
+        }
+    }
+
     static const char *GetPath(unsigned int);
     static unsigned int GetNumPaths();
     static void RemovePath(unsigned int);
-    static void Close();
+    static void Close() { delete pFinder; }
     static bool AccessFile(const char *apName, NiFile::OpenMode aeMode);
     static NiFile *GetFile(const char *apName, NiFile::OpenMode aeMode, unsigned int aiSize, unsigned int aiArchiveType);
     static NiFile *GetFile(const char *apName, NiFile::OpenMode aeMode, unsigned int aiSize);
@@ -40,9 +48,13 @@ public:
     static BSSimpleList<const char *> *BuildSingleFileList(const char *apSearchName, const char *apBaseFilename, unsigned int aiArchiveType, BSSimpleList<const char *> *apFileList);
     static BSSimpleList<const char *> *BuildSingleFileList(const char *apSearchName, const char *apBaseFilename, BSSimpleList<const char *> *apFileList);
     static void DeleteFileNameList(BSSimpleList<const char *> *&apFilenameList);
-    const char *Path(unsigned int aiIndex);
+    const char *Path(unsigned int aiIndex) { return PathA[aiIndex]; }
     unsigned int NumPaths() { return PathA.QSize(); }
-    void _RemovePath(unsigned int aiIndex);
+    void _RemovePath(unsigned int aiIndex) {
+        delete[] PathA[aiIndex];
+        PathA.RemoveFast(aiIndex);
+    }
+
     FILE_LOCATION Exist(const char *apName, char *apFilePath, unsigned int aiFlags, unsigned int aiArchiveType);
     void _AddPath(const char *apPath);
     static bool GetFileTime(const char *apFileName, _FILETIME &arFileTime, unsigned int aiArchiveType);

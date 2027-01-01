@@ -8,7 +8,7 @@ struct BSMultisoundComponent;
 template <class T> class BSScrapArray;
 
 struct BSMultisoundComponent {
-    BSMultisoundComponent();
+    BSMultisoundComponent() : bInitialized(false) {}
     BSISoundDescriptor::Resolution Res;  // 0x0
     BSSoundHandle Hndl;  // 0x58
     bool bInitialized;  // 0x60

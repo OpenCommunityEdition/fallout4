@@ -108,7 +108,7 @@ public:
     struct FanIncrementAndCheck {
         __forceinline FanIncrementAndCheck() : m_visited(false) {}
         bool operator()(Edge e) {
-            if ((e.end()->m_scratch += 1) > 1) {
+            if (++e.end()->m_scratch > 1.0f) {
                 m_visited = true;
             }
             return true;
@@ -251,7 +251,7 @@ public:
     Vertex transformChecked(const hkVector4f &, bool &) const;
     template <int I, int J>
     void swapCoordinates() {
-        for (int i = 0; i < m_pendings.getSize(); ++i) {
+        for (int i = 0, n = m_pendings.getSize(); i < n; ++i) {
             hkAlgorithm::swap(m_pendings[i].m_x[I], m_pendings[i].m_x[J]);
         }
     }
@@ -322,7 +322,8 @@ public:
 
     template <class T>
     void getFarthestVertex(const hkVector4f &point, hkVector4f &vertex) const {
-        hkSimdFloat32 best = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
+        hkSimdFloat32 best;
+        best.setZero();
         vertex = point;
         for (const Vertex *v = m_mesh.m_vertices.getFirst(); v; v = v->next()) {
             const hkVector4f x = T::get(this, v);

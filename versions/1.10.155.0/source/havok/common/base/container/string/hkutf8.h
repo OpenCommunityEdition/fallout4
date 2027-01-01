@@ -30,7 +30,7 @@ private:
 class Iterator {
 public:
     HK_DECLARE_PLACEMENT_ALLOCATOR();
-    Iterator(const char *);
+    Iterator(const char *apString) : m_utf8(reinterpret_cast<const unsigned char *>(apString)), m_current(0xFFFFFFFF) {}
     unsigned int current() { return m_current; }
     bool advance(int *);
 private:

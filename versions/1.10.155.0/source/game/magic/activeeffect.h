@@ -208,7 +208,7 @@ protected:
 private:
     unsigned short FindNextUniqueID() const;
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = 163;
 private:
     ActiveEffectReferenceEffectController HitEffectController;
     BSSoundHandle PersistentSound;

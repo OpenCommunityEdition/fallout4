@@ -31,8 +31,12 @@ public:
         char cParamA[32];  // 0x34
         char cTargetA[64];  // 0x54
     };
-    virtual ~BShkNonTransformController();
-    virtual bool Init(BShkNonTransformController::ConstructionInfo & arCInfo);
+    virtual ~BShkNonTransformController() {}
+    virtual bool Init(BShkNonTransformController::ConstructionInfo & arCInfo) {
+        uiSource = arCInfo.uiSource;
+        FindTarget(arCInfo.cTargetA, arCInfo.pRoot);
+        return true;
+    }
     virtual void Sync(const hkbGeneratorOutput &) = 0;
     virtual bool FindTarget(const char * apName, NiAVObject * apRoot);
     BShkNonTransformController() : uiSource(0) {}
@@ -41,7 +45,7 @@ public:
     static BShkNonTransformController * Create(BShkNonTransformController::ConstructionInfo & arInfo);
     static BShkNonTransformController * Create(const hkStringPtr & arName, unsigned int auiSource, NiAVObject * apRoot);
     static bool GetParamString(const hkStringPtr &, char *, unsigned int);
-    bool FindTarget(const BShkNonTransformController::ConstructionInfo & arCInfo);
+    bool FindTarget(const BShkNonTransformController::ConstructionInfo & arCInfo) { return FindTarget(arCInfo.cTargetA, arCInfo.pRoot); }
 protected:
     unsigned int uiSource;  // 0x8
     NiPointer<NiRefObject> spTarget;  // 0x10

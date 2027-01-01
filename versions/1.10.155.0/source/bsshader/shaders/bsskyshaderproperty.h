@@ -42,8 +42,8 @@ public:
     virtual ~BSSkyShaderProperty();
     virtual int QShader() const;
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
-    void SetTextureFile(const BSFixedString & aFilename);
-    virtual NiTexture * GetBaseTexture() const;
+    void SetTextureFile(const BSFixedString & aFilename) { TextureFilename = aFilename; }
+    virtual NiTexture * GetBaseTexture() const { return spTexture[0]; }
     NiTexture * GetTexture(unsigned int auiIndex) const { return spTexture[auiIndex]; }
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     void LoadTexture(unsigned int, const char *);

@@ -35,9 +35,12 @@ public:
     void discardSyncInfo();
     hkbGeneratorPartitionInfo & accessPartitionInfo() { return m_partitionInfo; }
     const hkbGeneratorPartitionInfo & getPartitionInfo() const { return m_partitionInfo; }
+    bool hasSyncInfo() const { return m_syncInfo != 0; }
     static const hkInternalClassMember Members[0];
 private:
     hkbGeneratorPartitionInfo m_partitionInfo;  // 0x50
     hkbGeneratorSyncInfo * m_syncInfo;  // 0x78
     signed char m_pad[4];  // 0x80
 };
+
+#include "havok/source/behavior/behavior/generator/hkbgenerator.inl"

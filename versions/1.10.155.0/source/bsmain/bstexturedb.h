@@ -60,7 +60,14 @@ struct DBTraits {
             bIsSRGB(aRhs.bIsSRGB),
             AllowDegrade(aRhs.AllowDegrade) {
         }
-        ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade);
+        ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade) :
+            uiLoadLevel(auiLoadLevel),
+            bIsCubeMap(abIsCubeMap),
+            bReplicateCubeMap(abReplicateCubeMap),
+            bIsDDX(abIsDDX),
+            bIsSRGB(abIsSRGB),
+            AllowDegrade(aAllowDegrade) {
+        }
         ArgsType() : uiLoadLevel(0), bIsCubeMap(false), bReplicateCubeMap(false), bIsDDX(false), bIsSRGB(false), AllowDegrade(true) {}
         ~ArgsType() {}
         const BSTextureDB::DBTraits::ArgsType & operator=(const BSTextureDB::DBTraits::ArgsType & aRhs) {
@@ -147,7 +154,11 @@ public:
         pCallback = apCallback;
     }
 protected:
-    virtual void DoOnCollectionFinished();
+    virtual void DoOnCollectionFinished() {
+        BSQueuedResourceCollectionBase::DoOnCollectionFinished();
+        if (pCallback)
+            pCallback(pArg);
+    }
 private:
     BSTextureDB::QueuedHandlesWithCallback & operator=(const BSTextureDB::QueuedHandlesWithCallback &);
     void *pArg;

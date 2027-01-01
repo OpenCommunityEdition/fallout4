@@ -40,7 +40,9 @@ public:
     BSNavmeshCoverEdge() {}
     unsigned short QVertex(unsigned int auiDirection) const { return usVertexArray[auiDirection]; }
     unsigned short QVertexIndex(unsigned int auiDirection) const;
-    float QVertexPosition(unsigned int auiDirection) const;
+    float QVertexPosition(unsigned int auiDirection) const {
+        return static_cast<float>(usVertexArray[auiDirection]) * BSNavmeshCoverEdgeBase::VERTEX_POSITION_MULT;
+    }
     unsigned char QHeight() const { return uiData & BSNavmeshCoverEdgeBase::HEIGHT_MASK.uiMask; }
     bool QLedgeCover() const;
     bool QMaxHeightCover() const;

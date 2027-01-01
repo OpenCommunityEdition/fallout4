@@ -101,7 +101,7 @@ public:
     const char * QDebugIDCString() const { return ""; }
     void SetID(unsigned int aiNewID) { uiSoundID = aiNewID; }
     unsigned int GetID() const { return uiSoundID; }
-    bool HasBeenOpened() const;
+    bool HasBeenOpened() const { return ((uiStateFlags >> 2) & 1) != 0; }
     void SetOpened(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_OPENED;
@@ -115,7 +115,7 @@ public:
         else
             uiStateFlags &= ~GSF_OPENING;
     }
-    bool IsAsyncOpening() const;
+    bool IsAsyncOpening() const { return ((uiStateFlags >> 1) & 1) != 0; }
     void SetAsyncOpening(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_ASYNC_OPENING;
@@ -123,49 +123,49 @@ public:
             uiStateFlags &= ~GSF_ASYNC_OPENING;
     }
     void OpenCanceled() { OpenResult(false); }
-    bool IsPlayable() const;
+    bool IsPlayable() const { return ((uiStateFlags >> 4) & 1) != 0; }
     void SetPlayable(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_PREPARED;
         else
             uiStateFlags &= ~GSF_PREPARED;
     }
-    bool IsValid() const;
+    bool IsValid() const { return ((uiStateFlags >> 3) & 1) != 0; }
     void SetValid(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_VALID;
         else
             uiStateFlags &= ~GSF_VALID;
     }
-    bool IsPlaying() const;
+    bool IsPlaying() const { return ((uiStateFlags >> 7) & 1) != 0; }
     void SetPlaying(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_PLAYING;
         else
             uiStateFlags &= ~GSF_PLAYING;
     }
-    bool IsInDecay() const;
+    bool IsInDecay() const { return ((uiStateFlags >> 12) & 1) != 0; }
     void SetIsInDecay(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_DECAY;
         else
             uiStateFlags &= ~GSF_DECAY;
     }
-    bool QPositionSet() const;
+    bool QPositionSet() const { return ((uiStateFlags >> 5) & 1) != 0; }
     void SetPositionSet(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_POSITION_SET;
         else
             uiStateFlags &= ~GSF_POSITION_SET;
     }
-    bool QFreqDirty() const;
+    bool QFreqDirty() const { return ((uiStateFlags >> 15) & 1) != 0; }
     void SetFreqDirty(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_FREQ_DIRTY;
         else
             uiStateFlags &= ~GSF_FREQ_DIRTY;
     }
-    bool IsPaused() const;
+    bool IsPaused() const { return ((uiStateFlags >> 9) & 1) != 0; }
     void SetPaused(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_PAUSED;
@@ -173,7 +173,7 @@ public:
             uiStateFlags &= ~GSF_PAUSED;
     }
     float GetVolume() const { return fCurrentVolume; }
-    bool IsInaudible() const;
+    bool IsInaudible() const { return ((uiStateFlags >> 13) & 1) != 0; }
     void SetInaudible(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_INAUDIBLE_STOP;
@@ -188,7 +188,7 @@ public:
         else
             uiStateFlags &= ~GSF_FADING;
     }
-    bool IsSoundFinished() const;
+    bool IsSoundFinished() const { return ((uiStateFlags >> 10) & 1) != 0; }
     void SetSoundFinished(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_FINISHED;
@@ -201,7 +201,7 @@ public:
         else
             uiStateFlags &= ~GSF_HAS_PLAYED;
     }
-    bool HasPlayed() const;
+    bool HasPlayed() const { return ((uiStateFlags >> 8) & 1) != 0; }
     void SetStreamReading(bool);
     bool QStreamReading() const { return (uiStateFlags & GSF_STREAM_READING) != 0; }
     void SetStreamInUse(bool abIn) {
@@ -210,31 +210,31 @@ public:
         else
             uiStateFlags &= ~GSF_STREAM_IN_USE;
     }
-    bool QStreamInUse() const;
+    bool QStreamInUse() const { return ((uiStateFlags >> 17) & 1) != 0; }
     void SetOwnsStream(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_OWNS_STREAM;
         else
             uiStateFlags &= ~GSF_OWNS_STREAM;
     }
-    bool QOwnsStream() const;
+    bool QOwnsStream() const { return ((uiStateFlags >> 18) & 1) != 0; }
     void SetExplicitPause(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_EXPLICIT_PAUSE;
         else
             uiStateFlags &= ~GSF_EXPLICIT_PAUSE;
     }
-    bool QExplicitPause() const;
+    bool QExplicitPause() const { return ((uiStateFlags >> 19) & 1) != 0; }
     unsigned int GetSize() const;
     bool IsSimpleLoop() const;
     bool IsLoopingSound() const {
         return (uiSoundTypeFlags & GSF_FADING) != 0 || (uiSoundTypeFlags & GSF_INAUDIBLE_STOP) != 0 || (uiSoundTypeFlags & GSF_DECAY) != 0;
     }
     bool IsEnvelopeLoop() const { return (uiSoundTypeFlags & GSF_INAUDIBLE_STOP) != 0 || (uiSoundTypeFlags & GSF_DECAY) != 0; }
-    bool IsEnvelopeLoopFast() const;
+    bool IsEnvelopeLoopFast() const { return ((uiSoundTypeFlags >> 12) & 1) != 0; }
     bool IsEnvelopeLoopSlow() const;
-    bool IsMusic() const;
-    bool IsOneShot() const;
+    bool IsMusic() const { return ((uiSoundTypeFlags >> 5) & 1) != 0; }
+    bool IsOneShot() const { return ((uiSoundTypeFlags >> 4) & 1) != 0; }
     void MakeOneShot() { uiSoundTypeFlags |= GSF_PREPARED; }
     void SetFreqVariance(unsigned char aucVary) { ucFreqVariance = aucVary; }
     unsigned char GetFreqVariance() const { return ucFreqVariance; }
@@ -247,8 +247,8 @@ public:
     bool QForcedAtListener() const {
         return (uiSoundTypeFlags & GSF_FINISHED) != 0 || ((uiSoundTypeFlags & GSF_ASYNC_OPENING) != 0 && (uiSoundTypeFlags & GSF_OPENED) == 0);
     }
-    bool QExternalLoad() const;
-    bool QProtectedOutput() const;
+    bool QExternalLoad() const { return ((uiSoundTypeFlags >> 14) & 1) != 0; }
+    bool QProtectedOutput() const { return ((uiSoundTypeFlags >> 15) & 1) != 0; }
     bool Is3DSound() const;
     bool Is2DRadiusSound() const;
     unsigned int GetSoundType() const { return uiSoundTypeFlags; }
@@ -280,9 +280,12 @@ public:
     unsigned short GetDistanceAttenuation() const;
     float GetLastDistanceToListener() const { return fDistanceToListener; }
     void SetDistanceToListener(float afnewDistance) { fDistanceToListener = afnewDistance; }
-    void SetBeamEnd(const NiPoint3 & arvIn);
+    void SetBeamEnd(const NiPoint3 & arvIn) {
+        vBeamEnd = arvIn;
+        uiStateFlags |= GSF_BEAM_POINT_SET;
+    }
     const NiPoint3 & GetBeamEnd() const { return vBeamEnd; }
-    bool IsValidBeam() const;
+    bool IsValidBeam() const { return ((uiStateFlags >> 6) & 1) != 0; }
     void SetValidBeam(bool abIn) {
         if (abIn)
             uiStateFlags |= GSF_BEAM_POINT_SET;

@@ -1,7 +1,7 @@
 #pragma once
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
-#include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
+#include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"

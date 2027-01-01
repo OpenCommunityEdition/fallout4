@@ -7,7 +7,7 @@ class NiSmallObjectAllocator;
 class NiFixedAllocator {
 public:
     struct Chunk {
-        Chunk();
+        Chunk() : m_pucData(0), m_ucFirstAvailableBlock(0), m_ucBlocksAvailable(0) {}
         void Init(unsigned __int64 stBlockSize, unsigned char ucBlocks);
         void *Allocate(unsigned __int64 stBlockSize);
         void Deallocate(void *p, unsigned __int64 stBlockSize);

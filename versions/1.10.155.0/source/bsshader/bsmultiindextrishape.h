@@ -43,7 +43,7 @@ public:
         fMaterialParams.a = arParams.a;
     }
     float QMaterialScale() const { return fMaterialScale; }
-    void SetMaterialScale(float afScale);
+    void SetMaterialScale(float afScale) { fMaterialScale = afScale < 0.0001f ? 0.0001f : afScale; }
     float QNormalDampener() const { return fNormalDampener; }
     void SetNormalDampener(float afDampen) { fNormalDampener = afDampen; }
     void SetFadeNode(BSFadeNode * apFadeNode);

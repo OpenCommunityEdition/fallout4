@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/memorycontexttracker.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -27,7 +28,10 @@ public:
     static const char *GetTextureName(TESForm *apObj, TESObjectREFR *apRef);
     const char *GetTextureName() const { return TextureName.QString(); }
     const BSFixedString &GetTextureNameFS() const { return TextureName; }
-    void SetTextureName(const char *apTextureName);
+    void SetTextureName(const char *apTextureName) {
+        AutoMemContext kcontext(MC_GAME_FORMS, true, __FILE__, 52);
+        TextureName << apTextureName;
+    }
     static void GetAsNormalFile(const char *aOutFilename, char *apTextureName);
     static const char *GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename, const char *apTextureName);
     static const char *NormalFileToRegularFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename, const char *apTextureName);

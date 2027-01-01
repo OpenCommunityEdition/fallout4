@@ -17,7 +17,7 @@ public:
     hkMemoryMeshVertexBuffer(const hkVertexFormat &, int);
     hkMemoryMeshVertexBuffer();
     virtual ~hkMemoryMeshVertexBuffer();
-    virtual void getVertexFormat(hkVertexFormat &);
+    virtual void getVertexFormat(hkVertexFormat &format) { format = m_format; }
     virtual int getNumVertices() { return m_numVertices; }
     virtual hkMeshVertexBuffer::LockResult lock(const hkMeshVertexBuffer::LockInput &, hkMeshVertexBuffer::LockedVertices &);
     virtual hkMeshVertexBuffer::LockResult partialLock(const hkMeshVertexBuffer::LockInput &, const hkMeshVertexBuffer::PartialLockInput &, hkMeshVertexBuffer::LockedVertices &);
@@ -27,7 +27,7 @@ public:
     virtual void setElementIntArray(const hkMeshVertexBuffer::LockedVertices &, int, const int *);
     virtual void unlock(const hkMeshVertexBuffer::LockedVertices &);
     virtual hkMeshVertexBuffer *clone();
-    virtual bool isSharable();
+    virtual bool isSharable() { return m_isSharable; }
     void getLockedVerticesBuffer(int, hkMeshVertexBuffer::LockedVertices::Buffer &);
     void getLockedVertices(int, int, hkMeshVertexBuffer::LockedVertices &);
     void setVertexFormat(const hkVertexFormat &);

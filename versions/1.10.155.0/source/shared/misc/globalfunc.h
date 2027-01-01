@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bsstring.h"
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -430,3 +433,86 @@ inline const BSFixedString &QSnapToDirectAtTarget() { return strSnapToDirectAtTa
 inline const BSFixedString &QDogNose() { return strDogNose; }
 
 }  // namespace FixedStrings
+
+// The value between aMin and aMax where arEval, which says on which side of it a value is, returns 0.
+template <class Functor>
+float BinarySearch(float aMin, float aMax, float aGranularity, const Functor &arEval) {
+    while (aMax - aMin > aGranularity) {
+        float mid = (aMin + aMax) * 0.5f;
+        int result = arEval(mid);
+        if (result >= 0)
+            aMax = mid;
+        if (result <= 0)
+            aMin = mid;
+    }
+    return (aMin + aMax) * 0.5f;
+}
+
+// Replaces <tag.subtag=label> in a text with what arReplaceFunc(tag, subtag, label) returns; 0 leaves it as it is. A subtag that ends
+// with Cap makes the first letter a capital.
+template <class Functor>
+void ReplaceTagsWithText(BSStringT<char, -1, DynamicMemoryManagementPol> &aInOutText, Functor &arReplaceFunc) {
+    if (strchr(aInOutText.QString(), '<')) {
+        unsigned int uibuffsize = aInOutText.QLength() + 1;
+        char *pbuffer = static_cast<char *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8));
+        BSstrcpy(pbuffer, uibuffsize, aInOutText.QString());
+        aInOutText = "";
+
+        char *ptext = pbuffer;
+        char *ptag = strchr(ptext, '<');
+        while (ptag) {
+            const char *pswaptext = 0;
+            char *ptagend = strchr(ptag, '>');
+            if (ptagend) {
+                *ptagend = 0;
+                char *psubtag = strchr(ptag, '.');
+                if (psubtag && psubtag > ptagend)
+                    psubtag = 0;
+                char *plabel = strchr(ptag, '=');
+                if (plabel && plabel > ptagend)
+                    plabel = 0;
+                if (psubtag)
+                    *psubtag++ = 0;
+                if (plabel)
+                    *plabel++ = 0;
+
+                bool bforcecap = false;
+                if (psubtag) {
+                    char *pcap = strstr(psubtag, "Cap");
+                    if (pcap) {
+                        bforcecap = true;
+                        *pcap = 0;
+                    }
+                }
+
+                pswaptext = arReplaceFunc(ptag + 1, psubtag, plabel);
+                if (pswaptext) {
+                    *ptag = 0;
+                    aInOutText += ptext;
+                    unsigned int uicapindex = 0;
+                    if (bforcecap)
+                        uicapindex = aInOutText.QLength();
+                    aInOutText += pswaptext;
+                    if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                        aInOutText.SetChar(uicapindex, toupper(static_cast<unsigned char>(*pswaptext)));
+                    ptext = ptagend + 1;
+                } else {
+                    *ptagend = '>';
+                    if (psubtag)
+                        psubtag[-1] = '.';
+                    if (plabel)
+                        plabel[-1] = '=';
+                }
+            }
+            if (!pswaptext) {
+                *ptag = 0;
+                aInOutText += ptext;
+                aInOutText += "<";
+                ptext = ptag + 1;
+            }
+            ptag = strchr(ptext, '<');
+        }
+        aInOutText += ptext;
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
+    }
+}

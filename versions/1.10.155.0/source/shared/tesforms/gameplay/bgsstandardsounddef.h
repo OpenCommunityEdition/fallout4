@@ -84,7 +84,7 @@ protected:
     virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
     unsigned char QBigRumbleSend() const { return (uiFlags & uiBigRumbleMaskC) >> 28; }
-    unsigned char QSmallRumbleSend() const;
+    unsigned char QSmallRumbleSend() const { return uiFlags >> 24 & 0xF; }
     unsigned char QSidechainSend() const { return (uiFlags >> 16); }
     void SetBigRumbleSend(unsigned char);
     void SetSmallRumbleSend(unsigned char);

@@ -19,7 +19,7 @@ private:
 
 struct ArchiveInfo {
     struct FileInfo {
-        FileInfo(const BSFixedString &aName, const unsigned __int64 aSize);
+        FileInfo(const BSFixedString &aName, const unsigned __int64 aSize) : Name(aName), Size(aSize) {}
         BSFixedString Name;
         unsigned __int64 Size;
     };

@@ -59,7 +59,7 @@ struct IMemoryPagePolicy {
         STRATEGY_ALLOC_CAN_WAIT,
         STRATEGY_ALLOC_IF_NEEDED,
     };
-    virtual ~IMemoryPagePolicy() {}
+    virtual ~IMemoryPagePolicy();
     virtual unsigned int MaximumPageSize() const = 0;
     virtual unsigned int MaximumStackDepth() const = 0;
     virtual AllocationStatus AllocatePage(unsigned int, NewPageStrategy, BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &) = 0;

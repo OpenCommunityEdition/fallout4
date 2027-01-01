@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/character/tesresponse.h"
 #include "bscore/bsassert.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
@@ -114,7 +115,14 @@ public:
     bool IsPlayerAddress() const { return m_Data.usFlags & 0x100; }
     void SetPlayerAddress(bool);
     bool QGroupTracksData() const { return m_Data.usFlags & 0x100; }
-    void SetGroupTracksData(bool abVal);
+    void SetGroupTracksData(bool abVal) {
+        if (GetHasSpokenFlag()) {
+            if (abVal)
+                m_Data.usFlags |= 0x100;
+            else
+                m_Data.usFlags &= ~0x100;
+        }
+    }
     bool IsRandom() const { return (m_Data.usFlags & 0x2) ? true : false; }
     void SetRandom(bool abVal) {
         if (abVal)

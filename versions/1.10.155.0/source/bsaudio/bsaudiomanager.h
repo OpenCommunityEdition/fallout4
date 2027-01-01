@@ -56,7 +56,7 @@ public:
         BSGameSound * GetSoundForID(unsigned int auiSoundID);
         bool PromoteNextBoss(BSTSmallArray<unsigned int, 2> & arFamily, BSGameSound & arOldBoss);
     public:
-        SyncedPlaybackManager();
+        SyncedPlaybackManager() {}
         ~SyncedPlaybackManager();
         void AddToFamily(unsigned int auiExisting, unsigned int auiNewMember);
         void Remove(BSGameSound & arSoundToRemove);
@@ -77,7 +77,7 @@ public:
     static void KillSDM();
     void Initialize(BSAudioInit & arAudioInitializer);
     void Shutdown();
-    bool IsAudioRunningDisabled() const;
+    bool IsAudioRunningDisabled() const { return ((uiStateFlags >> 5) & 1) != 0; }
     bool IsAudioInitialized() const { return (uiStateFlags & 1) != 0; }
     void SuspendAudioThread();
     void ResumeAudioThread();

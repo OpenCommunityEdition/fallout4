@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"

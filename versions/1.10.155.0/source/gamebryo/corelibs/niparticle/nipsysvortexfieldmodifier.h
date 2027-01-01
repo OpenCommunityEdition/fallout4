@@ -42,3 +42,5 @@ public:
 protected:
     NiPoint3 m_kDirection;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysvortexfieldmodifier.inl"

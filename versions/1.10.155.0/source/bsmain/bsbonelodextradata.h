@@ -54,7 +54,7 @@ public:
     virtual ~BSBoneLODExtraData();
     static const BSFixedString &QTag() { return TagS; }
     const unsigned int QNumBoneLOD() const { return BoneLODA.QSize(); }
-    const BSBoneLODTuple &QBoneLOD(unsigned int auiIndex) const;
+    const BSBoneLODTuple &QBoneLOD(unsigned int auiIndex) const { return BoneLODA[auiIndex]; }
     void AddBoneLODData(const unsigned int auiDistance, const BSFixedString &aBoneName);
     void AddBoneLODData(const BSBoneLODTuple &arBoneLOD);
     virtual bool KeepForExport() const { return true; }

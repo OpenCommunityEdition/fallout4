@@ -27,7 +27,9 @@ public:
     static float getBlueAsFloat(unsigned int);
     static unsigned int average(unsigned int, unsigned int);
     static unsigned int semiTransparent(unsigned int, int);
-    static unsigned int darken(unsigned int, int);
+    static unsigned int darken(unsigned int auiValue, int aiValue) {
+        return (~(((1 << aiValue) - 1) * 0x10101 | 0xFF000000) & auiValue) >> aiValue | (auiValue & ~0xFFFFFF);
+    }
     static int lighten(unsigned int, int);
     static unsigned int fromArgb(unsigned char, unsigned char, unsigned char, unsigned char);
     static unsigned int replaceAlpha(unsigned char aucValue, unsigned int auiValue) { return aucValue << 24 | (auiValue & 0xFFFFFF); }

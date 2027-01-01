@@ -85,7 +85,11 @@ public:
     virtual void Read(BSPathingStreamRead & aStream);
     virtual void Write(BSPathingStreamWrite & aStream) const;
     BSPathingLOSGridCell(BSNavmeshInfo * apNavMeshInfo, unsigned int aiGridIndex);
-    BSPathingLOSGridCell();
+    BSPathingLOSGridCell() {
+        bAllSeen = false;
+        pNavMeshInfo = 0;
+        iNavMeshGridCellIndex = 0xFFFFFFFF;
+    }
     void Setup(BSNavmeshInfo * apNavMeshInfo, unsigned int aiGridIndex);
     void CopyTo(BSPathingLOSGridCell & arCopy) const;
     bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspLOSMap);

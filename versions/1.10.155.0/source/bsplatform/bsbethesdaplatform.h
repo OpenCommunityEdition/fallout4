@@ -166,7 +166,7 @@ public:
     void InitFakeSteamPurchase(BSPlatform::Steam::Dev::CcPackType aCcPackType);
     void FinalizeFakeSteamPurchase();
     const char * GetCountryCode() const { return sCountryCode.QString(); }
-    const char * GetLanguageCode() const;
+    const char * GetLanguageCode() const { return sLanguageCode.QString(); }
     const char * GetAccountsURL() const;
     const char * GetModsURL() const;
     float GetRequestProgress(unsigned __int64 auiRequestId) const;

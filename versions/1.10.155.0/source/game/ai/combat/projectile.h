@@ -1,4 +1,5 @@
 #pragma once
+#include <limits.h>
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
@@ -10,7 +11,9 @@
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bshavok/bhkcollisionquery.h"
+#include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -109,7 +112,13 @@ private:
 
 class ProjectileLaunchData {
 public:
-    ProjectileLaunchData();
+    ProjectileLaunchData()
+        : Origin(NiPoint3::ZERO), ContactNormal(NiPoint3::ZERO), pProjectileBase(0), pShooter(0), pShooterCombatController(0), FromWeapon(0, 0), pFromAmmo(0),
+          EquipIndex(UINT_MAX), fZAngle(0.0f), fXAngle(0.0f), fYAngle(0.0f), pHomingTarget(0), pParentCell(0), pSpell(0),
+          eCastingSource(MagicSystem::CASTING_SOURCE_COUNT), pPoison(0), iArea(0), fPower(1.0f), fScale(1.0f), fConeOfFireRadiusMult(1.0f),
+          eTargetLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(-1)), bAlwaysHit(false), bNoDamageOutsideCombat(false), bAutoAim(false),
+          bUseOrigin(false), bDeferInitialization(false), bTracer(false), bForceConeOfFire(false), bIntentionalMiss(false), bAllow3D(true),
+          bPenetrates(false), bIgnoreNearCollisions(false) {}
     NiPoint3 Origin;  // 0x0
     NiPoint3 ContactNormal;  // 0xc
     BGSProjectile * pProjectileBase;  // 0x18
@@ -217,7 +226,11 @@ public:
         void Add(Projectile * apProjectile);
         void Update(RunAnimationsParams & aDelta);
         void Update(float aDelta);
-        bool ContainsProjectile(Projectile * apProjectile) const;
+
+        bool ContainsProjectile(Projectile *apProjectile) const {
+            return IsInArray(UnlimitedA, apProjectile) || IsInArray(LimitedA, apProjectile) || IsInArray(PendingA, apProjectile);
+        }
+
         void AddWobbleControl(Projectile * apProjectile);
         void RegisterForProjectileCreated(BSTEventSink<ProjectileBeginUpdateEvent> & arSink);
         void UnregisterForProjectileCreated(BSTEventSink<ProjectileBeginUpdateEvent> & arSink);
@@ -228,13 +241,13 @@ public:
         NiPointer<Projectile> Find(const ProjectileLaunchData &arData, const T &arFunctor) {
             BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> autoLock(ProjectileLock);
             NiPointer<Projectile> spProjectile;
-            unsigned int iindex = BSContainer::Find(UnlimitedA, arData, 0, arFunctor);
+            unsigned int iindex = ::Find(UnlimitedA, arData, 0, arFunctor);
             if (iindex < UnlimitedA.QSize()) {
-                spProjectile = UnlimitedA[iindex];
+                spProjectile = UnlimitedA[iindex].GetPtr();
             } else {
-                iindex = BSContainer::Find(LimitedA, arData, 0, arFunctor);
+                iindex = ::Find(LimitedA, arData, 0, arFunctor);
                 if (iindex < LimitedA.QSize())
-                    spProjectile = LimitedA[iindex];
+                    spProjectile = LimitedA[iindex].GetPtr();
             }
 
             return spProjectile;

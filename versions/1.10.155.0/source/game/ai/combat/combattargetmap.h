@@ -173,8 +173,9 @@ protected:
 
 class CombatTargetArc : public CombatTargetLocationAngle {
 public:
-    CombatTargetArc(CombatTargetLocation * afAngle, const CombatTargetLocationAngle & afWidth);
-    CombatTargetArc(float afAngle, float afWidth);
+    CombatTargetArc(CombatTargetLocation *afAngle, const CombatTargetLocationAngle &afWidth)
+        : CombatTargetLocationAngle(afWidth), pTargetLocation(afAngle) {}
+    CombatTargetArc(float afAngle, float afWidth) : CombatTargetLocationAngle(afAngle, afWidth), pTargetLocation(0) {}
     CombatTargetArc() {}
     CombatTargetLocation * QTargetLocation() const { return pTargetLocation; }
     bool QFree() const { return pTargetLocation == 0; }

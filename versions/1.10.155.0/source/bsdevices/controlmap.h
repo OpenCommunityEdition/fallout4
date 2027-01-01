@@ -15,7 +15,13 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 class ControlMap : public BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct UserEventMapping {
-        UserEventMapping();
+        UserEventMapping() :
+            iInputKey(-1),
+            byIndexInContext(0),
+            bRemappable(false),
+            bLinked(false),
+            eUserEventGroupFlag(UserEvents::UEF_ALL) {
+        }
         int QInputKey() const { return iInputKey; }
         BSFixedString EventID;  // 0x0
         int iInputKey;  // 0x8

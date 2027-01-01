@@ -9,13 +9,13 @@ template <class T, class U> struct BSTDefaultScatterTable;
 class BSInputDevice {
 public:
     struct InputButton {
-        InputButton();
+        InputButton() : fHeldDownSecs(0.0f), uiKeyCode(0) {}
         BSFixedStringCS strName;  // 0x0
         float fHeldDownSecs;  // 0x8
         unsigned int uiKeyCode;  // 0xc
     };
     struct InputButtonClearFunctor {
-        void operator()(unsigned int, BSInputDevice::InputButton *);
+        void operator()(unsigned int auiValue, BSInputDevice::InputButton *apInputButton) { delete apInputButton; }
     };
     virtual void Initialize() = 0;
     virtual void Poll(float) = 0;

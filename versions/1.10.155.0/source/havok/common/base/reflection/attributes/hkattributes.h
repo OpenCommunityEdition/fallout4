@@ -24,7 +24,12 @@ struct hkRangeRealAttribute {
 struct hkRangeInt32Attribute {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRangeInt32Attribute);
     static const hkClass &staticClass();
-    hkRangeInt32Attribute(int, int, int, int);
+    hkRangeInt32Attribute(int aiValue, int aiValue2, int aiValue3, int aiValue4) :
+        m_absmin(aiValue),
+        m_absmax(aiValue2),
+        m_softmin(aiValue3),
+        m_softmax(aiValue4) {
+    }
     static const hkInternalClassMember Members[];
     int m_absmin;
     int m_absmax;

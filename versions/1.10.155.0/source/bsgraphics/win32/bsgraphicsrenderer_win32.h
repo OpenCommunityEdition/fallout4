@@ -23,7 +23,14 @@ namespace BSGraphics { class Buffer; class ComputeShader; class ConstantGroup; c
 namespace BSGraphics {
 
 struct TextureHeader {
-    TextureHeader(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags);
+    TextureHeader(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags) {
+        uiWidth = static_cast<unsigned short>(auiWidth);
+        uiHeight = static_cast<unsigned short>(auiHeight);
+        uiMipCount = static_cast<unsigned char>(auiMipCount);
+        uiFormat = static_cast<unsigned char>(aeFormat);
+        uiFlags = static_cast<unsigned char>(auiFlags);
+        uiTilemode = 0;
+    }
     TextureHeader() : ui64(0) {}
     void Set(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int auiMipCount, unsigned int auiFlags) {
         uiWidth = auiWidth;

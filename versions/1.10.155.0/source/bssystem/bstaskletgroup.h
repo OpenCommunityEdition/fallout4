@@ -1,8 +1,8 @@
 #pragma once
+#include "bssystem/bstaskletgroupdata.h"
 
 class BSTasklet;
 class BSTaskletGroup;
-class BSTaskletGroupData;
 
 class BSTaskletGroup {
 public:
@@ -19,9 +19,19 @@ public:
     bool AttachTask(BSTasklet &, bool);
     bool Close();
     bool QComplete() const;
-    void WaitForCompletion(bool abPoll);
+    void WaitForCompletion(bool abPoll) {
+        if (pData && !pData->QComplete()) {
+            pData->WaitForCompletion(abPoll);
+        }
+    }
+
     void ForceProcess(float);
-    void Cancel();
+    void Cancel() {
+        if (pData) {
+            pData->Cancel();
+        }
+    }
+
 private:
     BSTaskletGroupData *pData;
 };

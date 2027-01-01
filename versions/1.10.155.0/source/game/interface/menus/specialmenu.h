@@ -47,3 +47,9 @@ private:
     BSSoundHandle hPerkSound;
     std::unique_ptr<BSGFxShaderFXTarget> pBackgroundBrackets_mc;
 };
+
+namespace nsSPECIALMenu {
+
+void ShowMenu();
+
+}  // namespace nsSPECIALMenu

@@ -26,7 +26,7 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
 #endif
     static NiObject *CreateObject();
-    BSMultiBoundSphere(const NiPoint3 &arCenter, float afRadius);
+    BSMultiBoundSphere(const NiPoint3 &arCenter, float afRadius) : Center(arCenter), Radius(afRadius) {}
     BSMultiBoundSphere();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
     const NiPoint3 & QCenter() const { return Center; }

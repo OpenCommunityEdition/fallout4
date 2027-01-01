@@ -24,8 +24,8 @@ public:
         void set(const char *, const hkVariant &);
         void set(const char *, void *, const hkClass *);
         const char *getTypeName() const;
-        const char *getName() const;
-        void *getObject() const;
+        const char *getName() const { return m_name; }
+        void *getObject() const { return m_variant.val(); }
         const hkClass *getClass() const;
         const hkRefVariant &getRefVariant() const;
         static const hkInternalClassMember Members[];
@@ -38,7 +38,7 @@ public:
     static const hkClass &staticClass();
     hkRootLevelContainer(hkFinishLoadedObjectFlag);
     hkRootLevelContainer(const hkRootLevelContainer &);
-    hkRootLevelContainer();
+    hkRootLevelContainer() {}
     ~hkRootLevelContainer();
     void *findObjectByType(const char *, const void *) const;
     void *findObjectByName(const char *, const void *) const;

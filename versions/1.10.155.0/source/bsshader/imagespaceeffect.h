@@ -11,7 +11,7 @@ class ImageSpaceTexture;
 class ImageSpaceEffect {
 public:
     struct EffectDesc {
-        EffectDesc();
+        EffectDesc() : StartEffect(0), LastEffect(0), pParentEffect(0), LabelWait(0), pWriteLabel(0) {}
         unsigned int StartEffect;  // 0x0
         unsigned int LastEffect;  // 0x4
         ImageSpaceEffect * pParentEffect;  // 0x8

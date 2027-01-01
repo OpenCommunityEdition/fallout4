@@ -164,7 +164,7 @@ private:
     void AdjustAttackDamage();
     void DetermineOutcome();
     float DetermineCriticalDamage();
-    static bool bPredictingBaseDamage;
+    static __declspec(thread) bool bPredictingBaseDamage;
     DamageImpactData ImpactData;  // 0x0
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAggressor;  // 0x40
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x44

@@ -51,7 +51,11 @@ public:
                 return m_trackIndexToPaletteIndex[aiValue];
             return 0;
         }
-        unsigned int getFloatTrackPaletteIndex(int) const;
+        unsigned int getFloatTrackPaletteIndex(int aiValue) const {
+            if (m_floatTrackIndexToPaletteIndex.getSize() > aiValue)
+                return m_floatTrackIndexToPaletteIndex[aiValue];
+            return 0;
+        }
     public:
         hkArray<hkaPredictiveCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator> m_parameterPalette;  // 0x0
         hkArray<unsigned int, hkContainerHeapAllocator> m_trackIndexToPaletteIndex;  // 0x10

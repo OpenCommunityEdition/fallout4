@@ -3,6 +3,8 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstset.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bssystem/bsfixedstring.h"
@@ -12,6 +14,12 @@
 #include "shared/tesforms/character/bgsrefcollectionalias.h"
 #include "shared/tesforms/world/tesobjectrefrdef.h"
 
+class Actor;
+class BGSBaseAlias;
+class BGSStoryEvent;
+class TESForm;
+class TESObjectREFR;
+
 namespace ScriptShared {
 
 static const BSFixedString sUserFlagConditional("conditional");
@@ -19,6 +27,9 @@ static const BSFixedString sUserFlagConditional("conditional");
 }  // namespace ScriptShared
 
 namespace GameScript {
+
+class FormOrInventoryObj;
+class RefrOrInventoryObj;
 
 struct SuspendedScript {
     SuspendedScript() : uiStackID(0) {}
@@ -31,6 +42,44 @@ struct SuspendedScript {
     unsigned int uiStackID;
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
+
+bool SaveSuspendedScriptArray(BSStorage &arkStorage, const BSTArray<SuspendedScript, BSTArrayHeapAllocator> &akSuspendedScripts);
+bool LoadSuspendedScriptArray(const BSStorage &akStorage, BSTArray<SuspendedScript, BSTArrayHeapAllocator> &arkSuspendedScripts);
+
+// Errors with the name of the object that they are about
+void LogFormError(const TESForm *apObj, const char *apError, BSScript::IVirtualMachine *apVM, unsigned int aStackID,
+                  BSScript::ErrorLogger::Severity aSeverity);
+void LogFormError(const TESForm *apFormOrContainer, unsigned short aUniqueID, const char *apError, BSScript::IVirtualMachine *apVM,
+                  unsigned int aStackID, BSScript::ErrorLogger::Severity aSeverity);
+void LogFormError(const RefrOrInventoryObj &aObj, const char *asError, BSScript::IVirtualMachine *apVM, unsigned int auiStackID,
+                  BSScript::ErrorLogger::Severity aeSeverity);
+void LogFormError(const FormOrInventoryObj &aObj, const char *asError, BSScript::IVirtualMachine *apVM, unsigned int auiStackID,
+                  BSScript::ErrorLogger::Severity aeSeverity);
+void LogAliasError(const BGSBaseAlias *apAlias, const char *apError, BSScript::IVirtualMachine *apVM, unsigned int aStackID,
+                   BSScript::ErrorLogger::Severity aSeverity);
+void LogHandleError(unsigned __int64 aObjHandle, const char *apError, BSScript::IVirtualMachine *apVM, unsigned int aStackID,
+                    BSScript::ErrorLogger::Severity aSeverity);
+
+bool WriteFormIDToSave(BSStorage &arkStorage, unsigned int auiFormID);
+bool ReadFormIDFromSave(const BSStorage &aStorage, unsigned int &arFormID);
+bool ReadFormIDFromSaveNoRemap(const BSStorage &aStorage, unsigned int &arFormID);
+
+void TranslateAndDispatchStoryEvent(unsigned __int64 ahTargetObj, const BGSStoryEvent &akEvent, BSScript::IVirtualMachine &arVM);
+
+bool DetectionLOSToTarget(Actor *apActorViewer, TESObjectREFR *apTargetRefr, bool &arbPickPerformed);
+bool DirectLOSToTarget(const TESObjectREFR *apViewerRefr, const BSFixedString &asViewerNode, TESObjectREFR *apTargetRefr,
+                       const BSFixedString &asTargetNode, bool &arbPickPerformed);
+bool CheckDetectionLOSValid(Actor *apViewer, TESObjectREFR *apTarget, BSScript::IVirtualMachine *apVM, unsigned int auiStackID);
+
+bool SaveObjectReferenceHandle(BSStorage &arkStorage, const BSPointerHandle<TESObjectREFR> &ahObj);
+bool LoadObjectReferenceHandle(const BSStorage &aStorage, BSPointerHandle<TESObjectREFR> &arObj, bool &arDataValid);
+
+bool CreateVarFromValue(unsigned __int64 ahObjToConvert, const BSTSmartPointer<BSScript::ObjectTypeInfo> &apTargetType,
+                        BSScript::IVirtualMachine &arVM, BSScript::Variable &arVarOut);
+
+bool SaveEmptyMap(BSStorage &arStorage);
+bool SaveEmptySet(BSStorage &arStorage);
+unsigned int GetQuestFormIDToTrack(const BSScript::IVirtualMachine &aVM);
 
 class SortBySaveIDFunctor {
     SortBySaveIDFunctor(const SortBySaveIDFunctor &aSaveLoadInterface);

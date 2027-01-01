@@ -192,9 +192,9 @@ public:
     float QRotationVelocity() const { return fRotationVelocity; }
     void SetRotationVelocity(float afVelocity) { fRotationVelocity = afVelocity; }
     float QDensity() const { return fDensity; }
-    void SetDensity(float afDensity);
+    void SetDensity(float afDensity) { fDensity = afDensity < 40.0f ? afDensity : 40.0f; }
     const NiPoint3 & QInstanceOffset(unsigned int aiIndex) const { return pInstanceOffset[aiIndex]; }
-    void SetInstanceOffset(unsigned int aiIndex, const NiPoint3 & aOffset);
+    void SetInstanceOffset(unsigned int aiIndex, const NiPoint3 & aOffset) { pInstanceOffset[aiIndex] = aOffset; }
     float QEnvCubeSize() const { return fEnvCubeSize; }
     void SetEnvCubeSize(const float afSize);
     const DirectX::XMMATRIX & QOcclusionWorldViewProj() const { return kOcclusionWorldViewProj; }

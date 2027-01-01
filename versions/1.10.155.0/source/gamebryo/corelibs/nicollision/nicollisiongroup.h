@@ -9,7 +9,18 @@ public:
     class Intersect {
     public:
         Intersect(NiAVObject *, NiAVObject *, NiAVObject *, NiAVObject *);
-        Intersect();
+        Intersect() :
+            pkRoot0(0),
+            pkRoot1(0),
+            pkObj0(0),
+            pkObj1(0),
+            fTime(0.0f),
+            kPoint(NiPoint3::ZERO),
+            kNormal0(NiPoint3::ZERO),
+            kNormal1(NiPoint3::ZERO),
+            appkTri1(0),
+            appkTri2(0) {}
+
         NiAVObject *pkRoot0;
         NiAVObject *pkRoot1;
         NiAVObject *pkObj0;
@@ -28,7 +39,15 @@ public:
             INTERSECT,
             NEED_TEST,
         };
-        Record(NiAVObject *pkRoot, NiAVObject *pkObject, int iMaxDepth, int iBinSize);
+        Record(NiAVObject *pkRoot, NiAVObject *pkObject, int iMaxDepth, int iBinSize) {
+            m_pkRoot = pkRoot;
+            m_pkObject = pkObject;
+            m_iMaxDepth = iMaxDepth;
+            m_iBinSize = iBinSize;
+            m_bLocked = false;
+            m_eIntersectCache = NEED_TEST;
+        }
+
         NiAVObject *GetRoot() { return m_pkRoot; }
         void SetAVObject(NiAVObject *);
         NiAVObject *GetAVObject() { return m_pkObject; }

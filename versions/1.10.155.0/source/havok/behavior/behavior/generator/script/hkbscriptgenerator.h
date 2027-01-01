@@ -31,7 +31,7 @@ public:
     virtual void updateSync(const hkbContext &);
     virtual bool canRecycleOutput() const;
     virtual void preUpdate(const hkbContext &, float);
-    float hasGenerateScript();
+    float hasGenerateScript() { return static_cast<float>(m_onGenerateScript.getLength() != 0); }
     static const hkInternalClassMember Members[0];
     hkRefPtr<hkbGenerator> m_child;  // 0x88
     hkStringPtr m_onActivateScript;  // 0x90

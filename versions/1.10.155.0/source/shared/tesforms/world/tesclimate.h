@@ -31,8 +31,8 @@ public:
     };
     TESClimate();
     virtual ~TESClimate();
-    const TESTexture *GetTexture(TESClimate::TextureType aeTxType) const;
-    const char *GetNightSkyModel() const;
+    const TESTexture *GetTexture(TESClimate::TextureType aeTxType) const { return aeTxType < 2 ? &txSkyObjects[aeTxType] : 0; }
+    const char *GetNightSkyModel() const { return mNightSky.GetModel(); }
     unsigned char GetTransTime(TESClimate::TransTime aeTT) const {
         if (static_cast<unsigned int>(aeTT) <= 3)
             return ucData[aeTT];

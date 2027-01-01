@@ -1,5 +1,6 @@
 #pragma once
 #include "shared/ai/tesconditiondef.h"
+#include "shared/ai/tesconditionitem.h"
 
 class Actor;
 class BGSPackageDataList;
@@ -92,23 +93,23 @@ public:
         bool bretval = true;
         aParamData.bOutDispFailure = false;
         if (pitem) {
+            ScriptScopeData scopeData(aParamData);
             bool bblockval = false;
             bool borblock = false;
-            ScriptScopeData scopeData(aParamData);
             while (pitem) {
-                if (borblock) {
+                if (!borblock) {
+                    bblockval = arIsTrueFunc(*pitem, aParamData);
+                    if (pitem->GetOr())
+                        borblock = true;
+                    else
+                        bretval &= bblockval;
+                } else {
                     if (!bblockval)
                         bblockval = arIsTrueFunc(*pitem, aParamData);
                     if (!pitem->GetOr()) {
                         borblock = false;
                         bretval &= bblockval;
                     }
-                } else {
-                    bblockval = arIsTrueFunc(*pitem, aParamData);
-                    if (pitem->GetOr())
-                        borblock = true;
-                    else
-                        bretval &= bblockval;
                 }
                 if (!(borblock | bretval))
                     break;

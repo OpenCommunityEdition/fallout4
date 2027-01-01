@@ -41,6 +41,9 @@
     BIND_INLINE_IMPL(2, mem, CLASS, CLASS *apSelf, OBJECT, NAME, (RETURN, P1, P2), (, P1 arg1, P2 arg2), __VA_ARGS__)
 #define BIND_INLINE_MEM_3(CLASS, OBJECT, NAME, RETURN, P1, P2, P3, ...)                                                                    \
     BIND_INLINE_IMPL(3, mem, CLASS, CLASS *apSelf, OBJECT, NAME, (RETURN, P1, P2, P3), (, P1 arg1, P2 arg2, P3 arg3), __VA_ARGS__)
+#define BIND_INLINE_MEM_5(CLASS, OBJECT, NAME, RETURN, P1, P2, P3, P4, P5, ...)                                                            \
+    BIND_INLINE_IMPL(5, mem, CLASS, CLASS *apSelf, OBJECT, NAME, (RETURN, P1, P2, P3, P4, P5),                                             \
+                     (, P1 arg1, P2 arg2, P3 arg3, P4 arg4, P5 arg5), __VA_ARGS__)
 
 #define BIND_INLINE_STATIC_0(OBJECT, NAME, RETURN, ...)                                                                                    \
     BIND_INLINE_IMPL(0, st, BSScript::StaticFunctionTag, void *, OBJECT, NAME, (RETURN), (), __VA_ARGS__)
@@ -51,3 +54,6 @@
 #define BIND_INLINE_STATIC_3(OBJECT, NAME, RETURN, P1, P2, P3, ...)                                                                        \
     BIND_INLINE_IMPL(3, st, BSScript::StaticFunctionTag, void *, OBJECT, NAME, (RETURN, P1, P2, P3), (, P1 arg1, P2 arg2, P3 arg3),        \
                      __VA_ARGS__)
+#define BIND_INLINE_STATIC_5(OBJECT, NAME, RETURN, P1, P2, P3, P4, P5, ...)                                                                \
+    BIND_INLINE_IMPL(5, st, BSScript::StaticFunctionTag, void *, OBJECT, NAME, (RETURN, P1, P2, P3, P4, P5),                               \
+                     (, P1 arg1, P2 arg2, P3 arg3, P4 arg4, P5 arg5), __VA_ARGS__)

@@ -384,9 +384,9 @@ private:
     bool ValidHead() const;
     void ExportFaceTexture();
     void ExportFaceGeometry(BSFaceGenNiNode *, BSFaceGenNiNode *, const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *);
-    TESNPC *QSoundCreature() const;
+    TESNPC *QSoundCreature() const { return ((actorData.iActorBaseFlags & 0x100) ? true : false) ? 0 : pSoundCreature; }
     void SetSoundCreature(TESNPC *apCreature);
-    CreatureSounds *QCreatureSounds() const;
+    CreatureSounds *QCreatureSounds() const { return ((actorData.iActorBaseFlags & 0x100) ? true : false) ? pCreatureSounds : 0; }
     CreatureSounds *GetOrCreateCreatureSounds();
 public:
     template <class Functor>
@@ -397,8 +397,9 @@ public:
             pworkingHeadPartsA = GetAlternateHeadPartList(this);
             uiworkingNumHeadParts = GetAlternateHeadPartListSize(this);
         }
-        for (unsigned int i = 0; i < uiworkingNumHeadParts; ++i)
-            t(pworkingHeadPartsA[i]);
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiworkingNumHeadParts && eresult == BSContainer::Continue; ++i)
+            eresult = t(pworkingHeadPartsA[i]);
     }
 public:
     static const unsigned int uiTypeID = NPC__ID;

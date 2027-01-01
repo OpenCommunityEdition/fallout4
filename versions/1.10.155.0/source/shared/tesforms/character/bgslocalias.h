@@ -23,8 +23,18 @@ public:
     BGSLocAlias(TESQuest *apQuest, unsigned int aiID);
     BGSLocAlias();
     virtual ~BGSLocAlias();
-    static const BGSLocAlias *IsLocAlias(const BGSBaseAlias *apBase);
-    static BGSLocAlias *IsLocAlias(BGSBaseAlias *apBase);
+    static const BGSLocAlias *IsLocAlias(const BGSBaseAlias *apBase) {
+        const BGSLocAlias *palias = 0;
+        if (apBase && apBase->QType() == Type)
+            palias = static_cast<const BGSLocAlias *>(apBase);
+        return palias;
+    }
+    static BGSLocAlias *IsLocAlias(BGSBaseAlias *apBase) {
+        BGSLocAlias *palias = 0;
+        if (apBase && apBase->QType() == Type)
+            palias = static_cast<BGSLocAlias *>(apBase);
+        return palias;
+    }
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(TESForm *apOwner);
     BGSLocation *QForcedLoc() const { return pForcedLoc; }

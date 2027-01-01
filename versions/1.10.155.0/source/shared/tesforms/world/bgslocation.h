@@ -84,7 +84,7 @@ struct UniqueNPCData {
 };
 
 struct SpecialRefData {
-    SpecialRefData();
+    SpecialRefData() : pType(0) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     static unsigned int GetSaveSize();
     const SpecialRefData &operator=(const SpecialRefData &);
@@ -98,7 +98,7 @@ struct SpecialRefMetaData {
         DISABLED,
         DESTROYED,
     };
-    bool GetFlag(SpecialRefMetaData::FLAG aeVal) const;
+    bool GetFlag(SpecialRefMetaData::FLAG aeVal) const { return uiFlags & (1 << aeVal); }
     void SetFlag(SpecialRefMetaData::FLAG aeVal, bool abVal) {
         if (abVal)
             uiFlags |= 1 << aeVal;

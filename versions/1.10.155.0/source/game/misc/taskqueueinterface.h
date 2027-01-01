@@ -344,7 +344,7 @@ public:
                                    BSPointerHandle<TESObjectREFR> ahToTarget, ActiveEffect &arEffect);
     void QueueBreakableParticleFX(unsigned int aMaterial, NiNode &arTarget);
     void QueueReplaceHeadPart(BSPointerHandle<Actor> ahActor, BGSHeadPart *apOldPart, BGSHeadPart *apNewPart);
-    void QueueRebuildBendableSpline(TESObjectREFR &arRef, bool aCreatePhysics, NiAVObject *apChildNode);
+    void QueueRebuildBendableSpline(TESObjectREFR &arRef, bool aCreatePhysics, NiAVObject *__restrict apChildNode);
     void QueueRepairWorkshopObject(TESObjectREFR &arRef);
     void QueueProcessWorkshopSwitchEvent(TESObjectREFR &arWorkshop, TESObjectREFR &arRef, bool aOpen);
     void QueueProcessWorkshopDestructionEvent(TESObjectREFR &arWorkshop, TESObjectREFR &arRef, bool aDestroyed, bool aRepaired);

@@ -74,7 +74,10 @@ public:
     void init(const hkcdVertex * AinA, const hkcdVertex * BinA, const hkVector4f * simplex);
     static void codeBegin();
     static void codeEnd();
-    void initialiseVibisilityTolerance();
+    void initialiseVibisilityTolerance() {
+        m_toleranceBorder = 1e-07f;
+        m_previousMinimumDistance = 3.40282e+38f;
+    }
     Triangle * findTriangleOnNearestPlane();
     Triangle * findTriangleNearestOrigin(Triangle * triangleOnNearestPlane);
     WingedEdgeStatus findVisibilityBoundaryEdges(Triangle * initialTriangle, const hkVector4f & pointOfView, hkPadSpu<int> & chainLength, hkPadSpu<Edge *> & edgeChain);

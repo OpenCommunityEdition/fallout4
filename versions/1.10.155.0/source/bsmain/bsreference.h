@@ -19,7 +19,7 @@ public:
 protected:
     BSReference(const char *apName) : pName(0) { SetName(apName); }
     BSReference() : pName(0) {}
-    virtual ~BSReference();
+    virtual ~BSReference() { SetName(0); }
     void SetName(const char *apName);
     const char *GetName() { return pName; }
 public:

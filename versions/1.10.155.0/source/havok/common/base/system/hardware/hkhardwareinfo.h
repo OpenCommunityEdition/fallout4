@@ -36,7 +36,10 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkHardwareInfo);
     hkHardwareInfo();
-    static bool hasFeatureSet(CpuFeature f0, CpuFeature f1, CpuFeature f2, CpuFeature f3);
+    static bool hasFeatureSet(CpuFeature f0, CpuFeature f1 = DUMMY, CpuFeature f2 = DUMMY, CpuFeature f3 = DUMMY) {
+        const unsigned int mask = (1 << f0) | (1 << f1) | (1 << f2) | (1 << f3);
+        return (hkSingleton<hkHardwareInfo>::s_instance->m_cpuFeatures & mask) == mask;
+    }
     static int getNumHardwareThreads() { return hkSingleton<hkHardwareInfo>::s_instance->m_numHardwareThreads; }
     static int calcNumHardwareThreads();
 protected:

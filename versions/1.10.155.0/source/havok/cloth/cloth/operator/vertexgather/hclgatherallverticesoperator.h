@@ -18,7 +18,7 @@ public:
     static const hkClass & staticClass();
     hclGatherAllVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexInputFromVertexOutput(flag) {}
     hclGatherAllVerticesOperator();
-    virtual ~hclGatherAllVerticesOperator();
+    virtual ~hclGatherAllVerticesOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

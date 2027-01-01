@@ -127,7 +127,16 @@ struct SavedLookAtModifierData {
     SavedLookAtModifierData()
         : bPrevLookAtTarget(false), bTargetOutsideLimitsPrev(false), bUseCustomRefPose(false), fRefPoseGain(0.0f), bSnapToTarget(false) {}
 
-    const BShkbUtils::SavedLookAtModifierData & operator=(const BShkbUtils::SavedLookAtModifierData & arSaved);
+    const BShkbUtils::SavedLookAtModifierData & operator=(const BShkbUtils::SavedLookAtModifierData & arSaved) {
+        bPrevLookAtTarget = arSaved.bPrevLookAtTarget;
+        bTargetOutsideLimitsPrev = arSaved.bTargetOutsideLimitsPrev;
+        bUseCustomRefPose = arSaved.bUseCustomRefPose;
+        fRefPoseGain = arSaved.fRefPoseGain;
+        bSnapToTarget = arSaved.bSnapToTarget;
+        arSaved.bonesA.CopyTo(bonesA);
+        arSaved.eyeBonesA.CopyTo(eyeBonesA);
+        return *this;
+    }
     bool bPrevLookAtTarget;  // 0x0
     bool bTargetOutsideLimitsPrev;  // 0x1
     bool bUseCustomRefPose;  // 0x2

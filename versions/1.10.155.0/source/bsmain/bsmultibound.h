@@ -29,7 +29,11 @@ public:
     static void IncFrameCount();
     unsigned int QBoundFrameCount() { return uiBoundFrameCount; }
     void IncBoundFrameCount();
-    BSMultiBoundShape::BSMBCullResult QCullResult();
+    BSMultiBoundShape::BSMBCullResult QCullResult() {
+        if (spShape)
+            return spShape->QCullResult();
+        return BSMultiBoundShape::BS_CULL_UNTESTED;
+    }
     BSMultiBoundShape *QShape() const { return spShape; }
     void SetShape(BSMultiBoundShape *apShape) { spShape = apShape; }
     bool GetPointWithin(const NiPoint3 &aPoint) const;

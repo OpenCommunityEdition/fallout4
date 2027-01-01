@@ -75,7 +75,11 @@ public:
         TYPE_FORCE_REQUEST_MEMALLOC_CAPTURE,
         NUM_TYPES,
     };
-    BSSystemMonitorMessage(unsigned int auiMsgSize, BSSystemMonitorMessage::TYPE aeType);
+    BSSystemMonitorMessage(unsigned int auiMsgSize, BSSystemMonitorMessage::TYPE aeType) {
+        uiMsgSize = auiMsgSize;
+        eType = aeType;
+        uiEndianFlag = 1;
+    }
     unsigned int QMsgSize() const { return uiMsgSize; }
     BSSystemMonitorMessage::TYPE QType() const { return eType; }
     static void EndianConvert(BSSystemMonitorMessage & aMessage);
@@ -535,7 +539,25 @@ class BSSystemMonitorMessageTextureInfoSendPacket : public BSSystemMonitorMessag
 public:
     struct TextureInfo {
         TextureInfo(const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo &);
-        TextureInfo();
+        TextureInfo() :
+            MemorySize(0),
+            TotalSize(0),
+            Height(0),
+            Width(0),
+            ArrayCount(0),
+            MipCount(0),
+            MinLOD(0),
+            RefCount(0) {
+            Format[0] = 0;
+            Format[1] = 0;
+            Format[2] = 0;
+            Format[3] = 0;
+            Format[4] = 0;
+            Format[5] = 0;
+            Format[6] = 0;
+            Format[7] = 0;
+            memset(this, 0, 256);
+        }
         const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & operator=(const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & arOther);
         static const unsigned int NameSizeC;
         static const unsigned int FormatSizeC;
@@ -584,7 +606,7 @@ class BSSystemMonitorMessageModelInfoSendPacket : public BSSystemMonitorMessage 
 public:
     struct ModelInfo {
         ModelInfo(const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo &);
-        ModelInfo();
+        ModelInfo() : VertexCount(0), TriangleCount(0), GeometryCount(0), Scale(0.0f), RefCount(0) { memset(this, 0, 256); }
         const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & operator=(const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & arOther);
         static const unsigned int NameSizeC;
         char Name[256];  // 0x0

@@ -24,7 +24,7 @@ public:
 protected:
     virtual unsigned int areMembersCompatible(const hkClassMember &, const hkClassMember &);
 private:
-    virtual const hkClass *lookupClass(const hkClass &);
+    virtual const hkClass *lookupClass(const hkClass &klass) { return &klass; }
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkObjectCopier);
     hkObjectCopier(const hkStructureLayout &, const hkStructureLayout &, hkFlags<ObjectCopierFlagBits, unsigned int>);

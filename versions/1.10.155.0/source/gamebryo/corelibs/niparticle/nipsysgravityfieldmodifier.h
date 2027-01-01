@@ -42,3 +42,5 @@ protected:
     NiPoint3 m_kDirection;
     NiPoint3 m_kUnitDirection;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysgravityfieldmodifier.inl"

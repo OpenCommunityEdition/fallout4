@@ -37,7 +37,7 @@ public:
             else
                 uiFlags &= ~0x1;
         }
-        bool QInFlight() const;
+        bool QInFlight() const { return ((uiFlags >> 1) & 1) != 0; }
         void SetInFlight(bool abFlying) {
             if (abFlying)
                 uiFlags |= 2;

@@ -85,7 +85,7 @@ public:
     virtual ~StaticTextureIndexed();
     virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc *apToLoadA, unsigned int auiLoadCount);
     void CopyFrom(BSTextureArray::StaticTextureIndexed *apToCopyFrom, bool shareMemory);
-    const BSResource::ID &GetSliceID(unsigned int aSlice) const;
+    const BSResource::ID &GetSliceID(unsigned int aSlice) const { return ContainedIDs[aSlice]; }
     unsigned int FindSlice(const BSResource::ID &arID) const;
 private:
     BSTArray<BSResource::ID, BSTArrayHeapAllocator> ContainedIDs;

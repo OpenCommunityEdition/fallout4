@@ -40,7 +40,7 @@ public:
     struct Part {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Part);
         static const hkClass &staticClass();
-        static bool less(const Part &, const Part &);
+        static bool less(const Part &a, const Part &b) { return a.m_meshSectionIndex < b.m_meshSectionIndex; }
         static const hkInternalClassMember Members[];
         int m_startVertex;
         int m_numVertices;

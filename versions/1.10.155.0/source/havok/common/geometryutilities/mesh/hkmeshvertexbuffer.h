@@ -80,7 +80,7 @@ struct hkVertexFormat {
     hkVertexFormat(hkFinishLoadedObjectFlag) {}
     ~hkVertexFormat() {}
     bool operator==(const hkVertexFormat &) const;
-    bool operator!=(const hkVertexFormat &) const;
+    bool operator!=(const hkVertexFormat &format) const { return !(*this == format); }
     void set(const hkVertexFormat &);
     void operator=(const hkVertexFormat &);
     void clear() { m_numElements = 0; }
@@ -129,7 +129,7 @@ public:
         ACCESS_ELEMENT_ARRAY = 8,
     };
     struct LockInput {
-        LockInput();
+        LockInput() : m_startVertex(0), m_numVertices(-1), m_noWait(false), m_contiguousAccess(false), m_lockFlags(3) {}
         int m_startVertex;
         int m_numVertices;
         hkBool m_noWait;
@@ -137,7 +137,7 @@ public:
         int m_lockFlags;
     };
     struct PartialLockInput {
-        PartialLockInput();
+        PartialLockInput() : m_numLockFlags(0) {}
         int m_numLockFlags;
         int m_elementIndices[32];
         unsigned char m_lockFlags[32];
@@ -155,7 +155,7 @@ public:
     virtual void unlock(const LockedVertices &) = 0;
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMeshVertexBuffer);
-    hkMeshVertexBuffer(hkFinishLoadedObjectFlag);
+    hkMeshVertexBuffer(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
     hkMeshVertexBuffer() {}
     static const hkInternalClassMember Members[];
 };

@@ -21,8 +21,8 @@ public:
 
     unsigned __int64 Read(unsigned __int64 auiBitCount) {
         BSASSERT(73, auiBitCount > 0 && auiBitCount < uiWordBitSizeC, "Invalid bit count in BSBitReader::Read");
-        unsigned __int64 uiresult = *pPtr >> uiBitOffset;
         unsigned __int64 uinewOffset = uiBitOffset + auiBitCount;
+        unsigned __int64 uiresult = *pPtr >> uiBitOffset;
         if (uinewOffset > uiWordBitSizeC) {
             unsigned __int64 uibitsRead = uiWordBitSizeC - uiBitOffset;
             uiresult += pPtr[1] << uibitsRead;

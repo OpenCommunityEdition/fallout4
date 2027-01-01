@@ -34,7 +34,7 @@ public:
     void SetQuest(TESQuest *apQuest);
     TESTopic *QStartingTopic() const { return pStartingTopic; }
     void SetStartingTopic(TESTopic *apStartingTopic);
-    bool QFlagIsSet(BGSDialogueBranch::Flag aeFlag) const;
+    bool QFlagIsSet(BGSDialogueBranch::Flag aeFlag) const { return uiFlags & (1 << aeFlag); }
     void SetFlag(BGSDialogueBranch::Flag aeFlag, bool abValue) {
         if (abValue)
             uiFlags |= 1 << aeFlag;

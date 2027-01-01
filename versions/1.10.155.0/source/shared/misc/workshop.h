@@ -6,6 +6,7 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+class PickRefUpdateEvent;
 class Actor;
 class BGSConstructibleObject;
 class BGSKeyword;
@@ -20,6 +21,7 @@ class TESObjectREFR;
 class TESWorldSpace;
 namespace PowerUtils { class PowerGrid; }
 namespace Workshop { class ExtraData; class WorkshopMenuNode; struct BuildableAreaEvent; struct ContextData; struct DeletedItemInfo; struct ItemDestroyedEvent; struct ItemGrabbedEvent; struct ItemMovedEvent; struct ItemPlacedEvent; struct ItemRepairedEvent; struct ItemScrappedEvent; struct PlacementStatusEvent; struct PowerOffEvent; struct PowerOnEvent; struct WorkshopModeEvent; }
+template <class T> class BSTEventSink;
 
 namespace Workshop {
 
@@ -267,5 +269,29 @@ public:
     unsigned short uiColumn;  // 0x46
     bool bSelected;  // 0x48
 };
+void RegisterForBuildableAreaEvent(BSTEventSink<BuildableAreaEvent> *apSink);
+void RegisterForItemDestroyed(BSTEventSink<ItemDestroyedEvent> *apSink);
+void RegisterForItemGrabbed(BSTEventSink<ItemGrabbedEvent> *apSink);
+void RegisterForItemMoved(BSTEventSink<ItemMovedEvent> *apSink);
+void RegisterForItemPlaced(BSTEventSink<ItemPlacedEvent> *apSink);
+void RegisterForItemRepaired(BSTEventSink<ItemRepairedEvent> *apSink);
+void RegisterForItemScrappedEvent(BSTEventSink<ItemScrappedEvent> *apSink);
+void RegisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent> *apSink);
+void RegisterForPlacementStatusEvent(BSTEventSink<PlacementStatusEvent> *apSink);
+void RegisterForPowerOff(BSTEventSink<PowerOffEvent> *apSink);
+void RegisterForPowerOn(BSTEventSink<PowerOnEvent> *apSink);
+void RegisterForWorkshopModeEvent(BSTEventSink<WorkshopModeEvent> *apSink);
+void UnregisterForBuildableAreaEvent(BSTEventSink<BuildableAreaEvent> *apSink);
+void UnregisterForItemDestroyed(BSTEventSink<ItemDestroyedEvent> *apSink);
+void UnregisterForItemGrabbed(BSTEventSink<ItemGrabbedEvent> *apSink);
+void UnregisterForItemMoved(BSTEventSink<ItemMovedEvent> *apSink);
+void UnregisterForItemPlaced(BSTEventSink<ItemPlacedEvent> *apSink);
+void UnregisterForItemRepaired(BSTEventSink<ItemRepairedEvent> *apSink);
+void UnregisterForItemScrappedEvent(BSTEventSink<ItemScrappedEvent> *apSink);
+void UnregisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent> *apSink);
+void UnregisterForPlacementStatusEvent(BSTEventSink<PlacementStatusEvent> *apSink);
+void UnregisterForPowerOff(BSTEventSink<PowerOffEvent> *apSink);
+void UnregisterForPowerOn(BSTEventSink<PowerOnEvent> *apSink);
+void UnregisterForWorkshopModeEvent(BSTEventSink<WorkshopModeEvent> *apSink);
 
 }  // namespace Workshop

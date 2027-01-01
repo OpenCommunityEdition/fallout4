@@ -141,14 +141,15 @@ struct EquipSlotData {
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList, public BGSSkinForm, public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPropertySheet, public BGSPreloadable {
 public:
     struct MOVEMENT_SPEED_OVERRIDE {
-        MOVEMENT_SPEED_OVERRIDE();
+        MOVEMENT_SPEED_OVERRIDE() : pMoveType(0), OverrideData() { memset(&OverrideData, 0, sizeof(OverrideData)); }
         const TESRace::MOVEMENT_SPEED_OVERRIDE &operator=(const TESRace::MOVEMENT_SPEED_OVERRIDE &);
         bool operator==(const TESRace::MOVEMENT_SPEED_OVERRIDE &) const;
         BGSMovementType *pMoveType;
         Movement::MaxSpeeds OverrideData;
     };
     struct FaceRelatedData {
-        FaceRelatedData();
+        FaceRelatedData()
+            : pTintingTemplate(0), pFaceDetailsTextureSetsA(0), pDefaultFaceDetailsTextureSet(0), pPresetNPCsA(0), pAvailableHairColorsA(0), pDefaultHairColor(0), pHeadPartsA(0), pMorphGroupsA(0), pFacialBoneRegionsA(0), pNeckFatFacialBoneRegion(0), kNeckFatAdjustmentScales(NiPoint3::ZERO) {}
         ~FaceRelatedData();
         void InitItem(TESForm *apOwnerForm, SEX aeSex);
         void ValidateData(TESForm *apOwnerForm, SEX aeSex);
@@ -209,7 +210,7 @@ public:
     bool GetTiltLeftRight() const { return (Data.iFlags & 0x10) != 0; }
     bool DoesSwim() const { return (Data.iFlags & 0x40) != 0; }
     bool FightsInWater() const;
-    bool GoesOverWater() const;
+    bool GoesOverWater() const { return ((Data.iFlags & 0x80) ? true : false) || ((Data.uiFlags2 & 0x4) ? true : false); }
     bool DoesWalk() const { return (Data.iFlags & 0x100) != 0; }
     bool DoesFly() const { return (Data.iFlags & 0x80) != 0; }
     bool IsImmobile() const { return (Data.iFlags & 0x200) != 0; }

@@ -9,6 +9,7 @@ class hclClothInstance;
 class hclCollidable;
 class hclWorldListener;
 class hkJobQueue;
+struct hclFullClothJob;
 struct hkContainerHeapAllocator;
 
 class hclWorld : public hkReferencedObject {
@@ -52,7 +53,7 @@ public:
 private:
     void allocateBuffers(void *, int);
     void _operatorSequenceInitStep(hkJobQueue *, float, bool, void *);
-    void _fullClothInitStep(hkJobQueue *, float, bool, void *);
+    void _fullClothInitStep(hkJobQueue *, float, bool, void *, hkArray<hclFullClothJob, hkContainerHeapAllocator> *);
     void _calcBufferStrategy(int, bool &, unsigned int &) const;
     void _checkForRaceConditions() const;
 public:

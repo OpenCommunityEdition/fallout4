@@ -85,7 +85,12 @@ private:
 struct DBTraits {
     class ArgsType {
     public:
-        ArgsType(bool * apLoadedToken, const BSFixedString & arDBDataType);
+        ArgsType(bool * apLoadedToken, const BSFixedString & arDBDataType) :
+            pLoadedToken(apLoadedToken),
+            DBDataType(arDBDataType) {
+            if (pLoadedToken)
+                *pLoadedToken = false;
+        }
         ArgsType() : pLoadedToken(0) {}
         ~ArgsType() {}
         const BShkbHkxDB::DBTraits::ArgsType & operator=(const BShkbHkxDB::DBTraits::ArgsType & aRhs) {

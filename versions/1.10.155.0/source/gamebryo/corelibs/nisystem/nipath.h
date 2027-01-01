@@ -15,6 +15,6 @@ public:
     static bool Standardize(char *pcPath);
     static void ReplaceInvalidFilenameCharacters(char *pcFilename, char cReplacement);
 protected:
-    static char *StripAbsoluteBase(char *pcAbsolutePath);
+    static char *StripAbsoluteBase(char *pcAbsolutePath) { return (char *)StripAbsoluteBase((const char *)pcAbsolutePath); }
     static const char *StripAbsoluteBase(const char *pcAbsolutePath);
 };

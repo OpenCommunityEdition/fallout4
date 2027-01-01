@@ -28,7 +28,7 @@ public:
     hkbStateChooserWrapper(hkFinishLoadedObjectFlag flag) : hkbCustomIdSelector(flag) {}
     hkbStateChooserWrapper(hkbStateChooser &);
     virtual ~hkbStateChooserWrapper();
-    virtual bool canSelect(hkbNodeType);
+    virtual bool canSelect(hkbNodeType aeHkbNodeType) { return aeHkbNodeType == HKB_NODE_TYPE_STATE_MACHINE; }
     virtual int selectCustomId(const hkbContext &, const hkbNode &, int);
     static const hkInternalClassMember Members[0];
 protected:

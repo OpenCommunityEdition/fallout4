@@ -21,7 +21,7 @@ public:
     virtual bool IsEqual(NiObject * pkObject);
     static NiObject * CreateObject();
     BSEyeCenterExtraData(const NiPoint3 * apCenter0, const NiPoint3 * apCenter1);
-    BSEyeCenterExtraData();
+    BSEyeCenterExtraData() {}
     const NiPoint3 * QData(unsigned int auiIndex) const;
     virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;

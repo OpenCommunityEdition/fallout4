@@ -46,6 +46,7 @@ public:
     static const hkClass & staticClass();
     hkbStringEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag), m_data(flag) {}
     hkbStringEventPayload() {}
+    virtual const hkClass * getClassType() const;
     static const hkInternalClassMember Members[0];
     hkStringPtr m_data;  // 0x10
 };

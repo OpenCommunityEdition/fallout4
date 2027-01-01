@@ -33,7 +33,7 @@ public:
     Token advance();
     hkXmlStreamParser(hkStreamReader *);
     hkSubString getBlockName() const;
-    Token getToken() const;
+    Token getToken() const { return m_token; }
     const hkArray<const char *, hkContainerHeapAllocator> &getKeys() const { return m_keys; }
     hkResult getValue(const char *, hkSubString &) const;
     hkResult getIntAttribute(const char *, int &) const;

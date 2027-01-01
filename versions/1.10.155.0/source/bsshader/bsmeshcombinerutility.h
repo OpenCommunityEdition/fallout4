@@ -72,10 +72,13 @@ public:
         bool Is32BitsPosition;  // 0x3d
     };
     struct AutoBuffer {
-        AutoBuffer(unsigned int aSize);
+        AutoBuffer(unsigned int aSize) { pBuffer = BSMeshCombinerUtility::TryScrapAlloc(aSize); }
         AutoBuffer(BSMeshCombinerUtility::AutoBuffer && aSize);
         AutoBuffer();
-        ~AutoBuffer();
+        ~AutoBuffer() {
+            if (pBuffer)
+                BSMeshCombinerUtility::TryScrapFree(pBuffer);
+        }
         const void * QPtr() const;
         void * QPtr() { return pBuffer; }
     private:

@@ -23,8 +23,11 @@ public:
     SEX GetSex();
     void SetSex(SEX aeSex);
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *apEditorID);
-    virtual const char *GetFormEditorID() const;
+    virtual bool SetFormEditorID(const char *apEditorID) {
+        cFormEditorID.Set(apEditorID);
+        return true;
+    }
+    virtual const char *GetFormEditorID() const { return cFormEditorID.QString() ? cFormEditorID.QString() : ""; }
 #endif
     static BGSVoiceType *QDefaultVoiceType(SEX aeSex);
     static const unsigned int uiTypeID = VTYP_ID;

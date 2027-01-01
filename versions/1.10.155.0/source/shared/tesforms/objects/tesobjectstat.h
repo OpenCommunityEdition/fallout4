@@ -32,7 +32,7 @@ public:
     virtual void ClearData();
     void SetIsSkyObject(bool abSetting);
     bool QIsSkyObject() const;
-    virtual bool IsHeadingMarker() const;
+    virtual bool IsHeadingMarker() const { return ((GetFormFlags() & 0x4) ? true : false) || GetFormID() == 0x34; }
     virtual bool GetPlayable(const TBO_InstanceData *) const { return true; }
     virtual bool IsHeadtrackMarker() const { return (GetFormFlags() & 0x400) ? true : false; }
     bool GetHasDirectionalMaterial() const { return data.pMaterialObj != 0; }

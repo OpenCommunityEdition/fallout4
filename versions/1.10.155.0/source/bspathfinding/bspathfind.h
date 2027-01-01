@@ -62,7 +62,7 @@ struct BSPathfindingTemporary : public T {
 };
 
 struct FindTriangleForLocationFilter {
-    virtual ~FindTriangleForLocationFilter();
+    virtual ~FindTriangleForLocationFilter() {}
     virtual bool IsValidTri(const NiPoint3 &, const BSNavmesh &, unsigned short, const NiPoint3 &) = 0;
 };
 

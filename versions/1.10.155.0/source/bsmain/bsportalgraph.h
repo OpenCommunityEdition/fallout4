@@ -33,7 +33,7 @@ public:
     virtual ~BSPortalGraphEntry();
     void SetRoomRoot(BSMultiBoundRoom *apRoom);
     BSMultiBoundRoom *QRoomRoot() { return spMultiBoundRoomRoot; }
-    const BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> &QRoomAccumList();
+    const BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> &QRoomAccumList() { return lMultiBoundRoomAccumList; }
     void ResetRoomAccumList();
     void AddRoomToAccumList(BSMultiBoundRoom *apRoom);
     void SetVisibility(BSPortalSharedNode *apRoom, BSCompoundFrustum *apCompoundFrustum) { AddVisibilityToMap(apRoom, apCompoundFrustum); }
@@ -43,8 +43,8 @@ public:
     void RemoveVisibility(BSPortalSharedNode *);
     void RemoveVisibility(BSMultiBoundRoom *);
     void ClearVisibility();
-    BSCompoundFrustum *QUnboundCompoundFrustum();
-    bool QVisibleUnboundSpace() const;
+    BSCompoundFrustum *QUnboundCompoundFrustum() { return &kCompoundFrustum; }
+    bool QVisibleUnboundSpace() const { return bVisibleUnboundSpace; }
     void SetVisibleUnboundSpace(bool abVisible) { bVisibleUnboundSpace = abVisible; }
     bool QEnableAccumulation() const { return bEnableAccumulation; }
     void SetEnableAccumulation(bool abEnable) { bEnableAccumulation = abEnable; }
@@ -53,8 +53,8 @@ public:
     BSPortalGraph *QPortalGraph() { return pPortalGraph; }
     void SetPortalGraph(BSPortalGraph *apPortalGraph);
     bool GetHasSharedVisibleRoom(BSPortalGraphEntry *apEntry) const;
-    unsigned int QWorldID() const;
-    void SetWorldID(unsigned int auiWorldID);
+    unsigned int QWorldID() const { return uiWorldID; }
+    void SetWorldID(unsigned int auiWorldID) { uiWorldID = auiWorldID; }
 protected:
     void AddVisibilityToMap(void *apSpace, BSCompoundFrustum *apCompoundFrustum);
     BSCompoundFrustum *GetVisibilityFromMap(const void *apSpace) const;

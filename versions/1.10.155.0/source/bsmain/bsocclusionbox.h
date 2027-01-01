@@ -19,7 +19,7 @@ public:
     void CopyMembers(BSOcclusionBox *pDest, NiCloningProcess &arProcess);
     BSOcclusionBox(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents, const NiMatrix3 &arRotation);
     BSOcclusionBox();
-    virtual ~BSOcclusionBox();
+    virtual ~BSOcclusionBox() { delete pMBShape; }
 #ifdef BETAVERSION
     virtual void MakeDebugGeom(const NiPoint3 &, NiNode *, const NiColorA &, bool);
     virtual unsigned int GetDebugGeomLineSize();
@@ -30,7 +30,11 @@ public:
     void UpdateVertices();
     void GetVertices(NiPoint3 *apPoints);
     bool UpdateFrustumPlanes(const NiCamera &aCamera);
-    const NiFrustumPlanes &GetFrustumPlanes(unsigned int auiPlane);
+    const NiFrustumPlanes &GetFrustumPlanes(unsigned int auiPlane) {
+        if (auiPlane == 0)
+            return *kCachedPlanes;
+        return kCachedPlanes[1];
+    }
     bool GetFrustumPlanes(const NiCamera &aCamera, NiFrustumPlanes &akPlanes0, NiFrustumPlanes &akPlanes1);
     const NiFrustumPlanes &QCachedPlanes(unsigned int auiIndex);
     bool WithinFrustum(const NiCamera &aCamera, const NiFrustumPlanes &aPlanes);

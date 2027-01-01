@@ -1,5 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nianimation/nicolordata.h"
+#include "gamebryo/corelibs/nianimation/nicolorkey.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
 class NiCloningProcess;
@@ -40,3 +42,5 @@ protected:
     float m_fLoKeyTime;
     float m_fHiKeyTime;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsyscolormodifier.inl"

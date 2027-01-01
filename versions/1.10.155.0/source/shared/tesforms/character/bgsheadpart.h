@@ -52,7 +52,7 @@ public:
     TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) { return &MorphsA[aeIndex]; }
     const TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) const { return &MorphsA[aeIndex]; }
     void SetMorph(BGSHeadPart::MorphIndex, const char *);
-    const char *GetChargenModel();
+    const char *GetChargenModel() { return ChargenModel.GetModel(); }
     BGSTextureSet *QTextureSet() const { return pTextureSet; }
     void SetTextureSet(BGSTextureSet *apTextureSet) { pTextureSet = apTextureSet; }
     BGSColorForm *QColorForm() const { return pColorForm; }
@@ -85,7 +85,10 @@ public:
             return cFormEditorID.QString();
         return "";
     }
-    virtual bool SetFormEditorID(const char *apEditorID);
+    virtual bool SetFormEditorID(const char *apEditorID) {
+        cFormEditorID << apEditorID;
+        return true;
+    }
     const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
 #endif
 protected:

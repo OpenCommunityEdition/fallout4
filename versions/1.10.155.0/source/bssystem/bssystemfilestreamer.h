@@ -17,7 +17,7 @@ struct AsyncParams {
     AsyncParams();
     ~AsyncParams();
     void Wait() const;
-    bool QCompleted() const;
+    bool QCompleted() const volatile { return uiSignal == uiSignalsToWait; }
     unsigned __int64 QBytesRead() const { return uiRead; }
     AsyncParams &Reset(unsigned int aPriority, bool abCache);
 private:
@@ -30,11 +30,15 @@ private:
 };
 
 struct ID {
-    ID(const ID &arRhs);
+    ID(const ID &arRhs) : uiID(arRhs.uiID) {}
     ID() : uiID(0xFFFFFFFF) {}
     ~ID();
-    ID operator=(const ID &arRhs);
-    operator unsigned int() const;
+    ID operator=(const ID &arRhs) {
+        uiID = arRhs.uiID;
+        return *this;
+    }
+
+    operator unsigned int() const { return uiID; }
 private:
     static const unsigned int uiInvalid;
     unsigned int uiID;

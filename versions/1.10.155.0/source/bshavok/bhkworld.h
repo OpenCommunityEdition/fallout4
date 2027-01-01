@@ -121,8 +121,8 @@ public:
     void detachBodies(const hknpBodyId *bodyIds, int numIds, hknpWorld::UpdateMassPropertiesMode updateMassProperties);
     void rebuildBodyCollisionCaches(hknpBodyId bodyId);
     hknpActionManager *getActionManager();
-    void *getUserData() const;
-    void setUserData(void *apData);
+    void *getUserData() const { return m_userData; }
+    void setUserData(void *apData) { m_userData = apData; }
     void markForWrite() const;
     void unmarkForWrite() const;
     void markForRead() const;
@@ -241,7 +241,11 @@ public:
     static bool IsActive(NiAVObject *apObject, bool abRecurse, bool abForce);
     static bool EnableCollision(NiAVObject *apObject, bool abEnable, bool abRecurse, bool abForce);
     static bhkWorld *Getbhk(const hknpWorld *apWorld);
-    static bhkWorld *Getbhk(const hknpBSWorld *apWorld);
+    static bhkWorld *Getbhk(const hknpBSWorld *apWorld) {
+        if (apWorld)
+            return static_cast<bhkWorld *>(apWorld->getUserData());
+        return 0;
+    }
     bool QAdded();
     static void SetRecFunction(bhkWorldNS::OBJECTACTION aeAction, void (*apFunc)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &)) {
         pRecFunctionA[aeAction] = apFunc;
@@ -411,7 +415,7 @@ public:
     void SetCustomCollideLayers(unsigned __int64 aCustomCollideLayers) { CustomCollideLayers = aCustomCollideLayers; }
     bool UsesCustomCollideLayers() const { return CustomCollideLayers != 0; }
     unsigned __int64 QCustomCollideLayers() const { return CustomCollideLayers; }
-    void SetQueryFlags(unsigned int uiFlags);
+    void SetQueryFlags(unsigned int uiFlags) { npCastQuery.m_flags = uiFlags; }
     void Reset();
     const hknpRayCastQuery &QQuery() const { return npCastQuery; }
     const hknpRayCastQueryResult &QResult() const { return npResult; }

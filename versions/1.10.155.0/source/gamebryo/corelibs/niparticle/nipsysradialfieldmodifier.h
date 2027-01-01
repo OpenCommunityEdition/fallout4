@@ -40,3 +40,5 @@ public:
 protected:
     float m_fRadialType;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysradialfieldmodifier.inl"

@@ -194,7 +194,9 @@ public:
     virtual BGSKeyword *GetDefaultKeyword() const;
     const TESObjectWEAP::InstanceData &QWeaponData() const { return WeaponData; }
     virtual const TESObjectWEAP::InstanceData *GetBaseInstanceData() const { return &WeaponData; }
-    virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
+    virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const {
+        return apData ? static_cast<const TESObjectWEAP::InstanceData *>(apData)->pEquipSlot : BGSEquipType::pEquipSlot;
+    }
     unsigned short QAttackDamage(const TESObjectWEAP::InstanceData *apData) const;
     void SetAttackDamage(unsigned short ausDamage);
     unsigned int GetFormValue() const { return WeaponData.uiValue; }
@@ -211,7 +213,9 @@ public:
         return apData ? apData->fAttackDelaySec : WeaponData.fAttackDelaySec;
     }
     void SetAttackDelay(float afVal);
-    float GetAttackDelayTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetAttackDelayTime(const TESObjectWEAP::InstanceData *apData) const {
+        return (apData ? apData->fAttackDelaySec : WeaponData.fAttackDelaySec) / (apData ? apData->fSpeed : WeaponData.fSpeed);
+    }
     float GetReach(const TESObjectWEAP::InstanceData *apData) const { return apData ? apData->fReach : WeaponData.fReach; }
     void SetReach(float afVal);
     bool IsAutomaticWeapon(const TESObjectWEAP::InstanceData *apData) const {
@@ -252,7 +256,9 @@ public:
         return apData ? apData->fAttackSeconds : WeaponData.fAttackSeconds;
     }
     void SetAttackSeconds(float afVal) { WeaponData.fAttackSeconds = afVal; }
-    float GetAttackTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetAttackTime(const TESObjectWEAP::InstanceData *apData) const {
+        return (apData ? apData->fAttackSeconds : WeaponData.fAttackSeconds) / (apData ? apData->fSpeed : WeaponData.fSpeed);
+    }
     float GetFireSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetFireSeconds(float afVal);
     float GetFireTime(const TESObjectWEAP::InstanceData *apData) const {
@@ -385,8 +391,18 @@ public:
     unsigned short QRank(const TESObjectWEAP::InstanceData *) const;
     WEAPON_TYPE QWeaponType() const { return static_cast<WEAPON_TYPE>(WeaponData.eType); }
     void SetWeaponType(WEAPON_TYPE aeType) { WeaponData.eType = aeType; }
-    static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);
-    bool IsTwoHandedWeapon() const;
+    static bool IsTwoHandedWeapon(WEAPON_TYPE aeType) {
+        bool bresult = false;
+        switch (aeType) {
+        case WEAPON_TWO_HAND_SWORD:
+        case WEAPON_TWO_HAND_AXE:
+        case WEAPON_BOW:
+            bresult = true;
+            break;
+        }
+        return bresult;
+    }
+    bool IsTwoHandedWeapon() const { return IsTwoHandedWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
     static bool IsOneHandedWeapon(WEAPON_TYPE aeType) { return static_cast<unsigned int>(aeType) <= 4 || aeType == WEAPON_STAFF; }
     bool IsOneHandedWeapon() const;
     static bool IsMeleeWeapon(WEAPON_TYPE aeType) {

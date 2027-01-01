@@ -12,7 +12,7 @@ class hkRelocationInfo {
 public:
     struct Local {
         HK_DECLARE_POD_TYPE();
-        Local(int, int);
+        Local(int from, int to) : m_fromOffset(from), m_toOffset(to) {}
     private:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Local);
     public:
@@ -22,7 +22,10 @@ public:
     struct Global {
         HK_DECLARE_POD_TYPE();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Global);
-        Global(int, void *, const hkClass *, unsigned int);
+        Global(int from, void *to, const hkClass *klass, unsigned int related) : m_fromOffset(from), m_toAddress(to), m_toClass(klass), m_related(related) {
+
+        }
+
         int m_fromOffset;
         void *m_toAddress;
         const hkClass *m_toClass;
@@ -31,14 +34,14 @@ public:
     struct Finish {
         HK_DECLARE_POD_TYPE();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Finish);
-        Finish(int, const char *);
+        Finish(int from, const char *name) : m_fromOffset(from), m_className(name) {}
         int m_fromOffset;
         const char *m_className;
     };
     struct Import {
         HK_DECLARE_POD_TYPE();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Import);
-        Import(int, const char *);
+        Import(int from, const char *name) : m_fromOffset(from), m_identifier(name) {}
         int m_fromOffset;
         const char *m_identifier;
     };

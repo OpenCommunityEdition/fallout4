@@ -1,6 +1,7 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -45,3 +46,5 @@ protected:
     BSFixedString m_kModifierName;
     NiPSysModifier *m_pkModifier;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.inl"

@@ -19,7 +19,7 @@ public:
     virtual unsigned int GetType() const;
     void LoadTextures(bool abCheckHD);
     BSGraphics::TextureAddressMode QClampMode() const { return static_cast<BSGraphics::TextureAddressMode>(ucTextureClampMode); }
-    float GetLightingInfluence() const;
+    float GetLightingInfluence() const { return static_cast<float>(ucLightingInfluence) * 0.003921569f; }
     static void CreateDefault();
     static void DestroyDefault();
 private:

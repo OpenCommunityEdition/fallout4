@@ -56,7 +56,10 @@ public:
     }
     void SetActionCanEnd(bool);
     bool QComplete() { return bActionComplete; }
-    void SetActionComplete(bool abDone);
+    void SetActionComplete(bool abDone) {
+        if (!abDone || !QIsLooping())
+            bActionComplete = abDone;
+    }
     bool GetInPhaseRange(unsigned int aiNum);
     bool QActive() const { return bActive; }
     void SetActive(bool abFlag) { bActive = abFlag; }

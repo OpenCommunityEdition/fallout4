@@ -10,7 +10,7 @@ public:
     BSImagespaceShaderSSLRRaytracing();
     virtual bool SetupTechnique(unsigned int);
     virtual void RestoreTechnique(unsigned int);
-    virtual void SetupGeometry(BSRenderPass *);
-    virtual void RestoreGeometry(BSRenderPass *);
+    virtual void SetupGeometry(BSRenderPass *apRenderPass) {}
+    virtual void RestoreGeometry(BSRenderPass *apRenderPass) {}
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
 };

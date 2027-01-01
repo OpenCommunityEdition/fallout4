@@ -17,7 +17,9 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class FreeCameraState : public TESCameraState {
 public:
-    FreeCameraState(TESCamera & arCamera, unsigned int auiID);
+    FreeCameraState(TESCamera &arCamera, unsigned int auiID)
+        : TESCameraState(arCamera, auiID), Translation(NiPoint3::ZERO), Rotation(BSTPoint2<float>::ZERO), UpDown(BSTPoint2<float>::ZERO), LeftThumbstick(BSTPoint2<float>::ZERO),
+          RightThumbstick(BSTPoint2<float>::ZERO), iWorldZDirection(0), bRunInput(false), bLockToZPlane(false) {}
     virtual ~FreeCameraState();
     virtual void Begin();
     virtual void End();

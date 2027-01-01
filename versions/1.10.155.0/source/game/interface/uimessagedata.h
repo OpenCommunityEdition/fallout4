@@ -168,9 +168,7 @@ struct FaderData : public IUIMessageData {
         FMF_SetImmediateWhiteFullFade,
     };
 
-    FaderData()
-        : DataFlags(0), fMinSeconds(0.0f), fFadeDurationSecs(1.0f), ucFaderDepth(UIDP_STANDARD), bFadeOut(true), bBlackFade(true),
-          bRemainVisible(false), bFreezeFrame(false), bBlockPlayerInput(true) {}
+    FaderData() { Init(); }
 
     void Init() {
         spCallback = nullptr;

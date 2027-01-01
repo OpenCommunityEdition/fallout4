@@ -72,6 +72,11 @@ public:
     hkpWorld * getWorld() const;
     hkaRagdollInstance * getRagdoll() const;
     void setWorld(hkpWorld *);
+    void setEventChangedNodeState() const;
+    bool getEventTriggeredTransition() const;
+    void setEventCausedStateMachineEcho() const;
+    void clearEventCausedStateMachineEcho() const;
+    bool getEventCausedStateMachineEcho() const;
     static const hkInternalClassMember Members[0];
     hkbCharacter * m_character;  // 0x0
     hkbBehaviorGraph * m_rootBehavior;  // 0x8

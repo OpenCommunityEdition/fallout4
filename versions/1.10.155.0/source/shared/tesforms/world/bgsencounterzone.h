@@ -61,7 +61,7 @@ public:
     unsigned int QAttachTime() const { return GameData.iAttachTime; }
     void SetAttachTime(unsigned int aiVal);
     bool ShouldCellRecalc(TESObjectCELL *apCell);
-    unsigned short QZoneLevel();
+    unsigned short QZoneLevel() { return GameData.sZoneLevel ? GameData.sZoneLevel : GetCalcedZoneLevel(); }
     void SetZoneLevel(unsigned short aiVal);
     unsigned short GetCalcedZoneLevel();
     void DetermineLevel();

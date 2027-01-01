@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include "bscore/bscoremessage.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
@@ -79,7 +80,7 @@ private:
 
     template <class HUDObject>
     void AddHUDObject(const char *apMemberName) {
-        Scaleform::GFx::Value &rHolder = pFilterHolder->AsGFxValue();
+        Scaleform::GFx::Value &rHolder = mustDeref(pFilterHolder).AsGFxValue();
         HUDObjectsA.Add(std::unique_ptr<HUDComponentBase>(new HUDObject(rHolder, apMemberName)));
         ShaderFXObjectsA.Add(HUDObjectsA.GetLast().get());
     }

@@ -45,15 +45,20 @@ public:
     struct HandlerArray : public Scaleform::NewOverrideBase<2> {
         typedef Scaleform::ArrayConstPolicy<0, 16, 1> SizePolicyType;
         typedef Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > HandlerArrayType;
-        HandlerArray();
-        void AddRef();
-        void Release();
+        HandlerArray() { RefCount = 1; }
+        void AddRef() { RefCount++; }
+        void Release() {
+            if (--RefCount == 0)
+                delete this;
+        }
         void CallWaitHandlers();
         Scaleform::AtomicInt<long> RefCount;  // 0x0
         Scaleform::Array<Scaleform::Waitable::HandlerStruct, 2, Scaleform::ArrayConstPolicy<0, 16, 1> > Handlers;  // 0x8
         Scaleform::Lock HandlersLock;  // 0x20
     };
     class CallableHandlers {
+        friend class Waitable;
+
     public:
         CallableHandlers() { pArray = 0; }
         void CallWaitHandlers() {
@@ -69,7 +74,12 @@ public:
     Waitable(bool);
     virtual ~Waitable();
     void CallWaitHandlers();
-    void GetCallableHandlers(Scaleform::Waitable::CallableHandlers *);
+    void GetCallableHandlers(CallableHandlers *phandlers) {
+        if (pHandlers) {
+            pHandlers->AddRef();
+            phandlers->pArray = *pHandlers;
+        }
+    }
     bool AddWaitHandler(void (*)(void *), void *);
     bool RemoveWaitHandler(void (*)(void *), void *);
     bool Wait(unsigned int);
@@ -82,11 +92,11 @@ class Mutex : public Scaleform::Waitable, public Scaleform::AcquireInterface {
 public:
     class Locker {
     public:
-        Locker(Scaleform::Mutex *);
+        Locker(Mutex *pmutex) : pMutex(pmutex) { pMutex->DoLock(); }
         ~Locker() { pMutex->Unlock(); }
         Scaleform::Mutex * pMutex;  // 0x0
     };
-    Mutex(bool, bool);
+    Mutex(bool recursive = true, bool multiWait = false);
     virtual ~Mutex();
     void DoLock();
     bool TryLock();
@@ -139,7 +149,7 @@ public:
     class Locker {
     public:
         Locker(Scaleform::Semaphore *, int);
-        ~Locker();
+        ~Locker() { pSemaphore->ReleaseSemaphore(Count); }
         Scaleform::Semaphore * pSemaphore;  // 0x0
         int Count;  // 0x8
     };
@@ -234,8 +244,8 @@ public:
             return this;
         return 0;
     }
-    virtual bool CanAcquire();
-    virtual bool TryAcquire();
+    virtual bool CanAcquire() { return IsSignaled(); }
+    virtual bool TryAcquire() { return IsSignaled(); }
 protected:
     void CleanupSystemThread();
     int PRun();

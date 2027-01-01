@@ -43,3 +43,5 @@ public:
 protected:
     NiTObjectArray<NiPointer<NiAVObject> > m_kMeshes;
 };
+
+#include "gamebryo/corelibs/niparticle/nipsysmeshupdatemodifier.inl"

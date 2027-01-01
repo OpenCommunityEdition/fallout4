@@ -34,7 +34,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class IStringForwarder {
 public:
-    virtual ~IStringForwarder();
+    virtual ~IStringForwarder() {}
     virtual void Forward(const char *) const = 0;
 };
 
@@ -1978,25 +1978,45 @@ public:
     static void SetProcessScripts(bool);
     static bool GetProcessScripts();
     static void ClearAllProfilerTimers();
-    void ClearProfilerTimer();
+    void ClearProfilerTimer() { fProfilerTimer = 0.0f; }
     void AddProfilerTime(float);
     float GetProfilerTimer();
     static void DisplayDebugText(int, int *, int *);
-    float GetQuestScriptGetSecondsBuffer();
+    float GetQuestScriptGetSecondsBuffer() { return fQuestScriptGetSecondsBuffer; }
     static void ClearCachedValues();
-    static void SetCrimeVictim(TESForm *apform);
+    static void SetCrimeVictim(TESForm *apform) { pCrimeVictim = apform; }
     static void ClearButtonPressed() {
         m_cButtonValue = 255;
         m_iButtonOwner = 0;
     }
     static void ClearOptimizations();
     static void ClearOptimizationsForVar(ScriptLocals *, unsigned int);
-    static const TESQuest *SetScopeQuest(const TESQuest *apQuest);
-    static const BGSStoryEvent *SetScopeEvent(const BGSStoryEvent *apEvent);
-    static Actor *SetScopeActor(Actor *apActor);
-    static TESObjectREFR *SetScopeRef(TESObjectREFR *apRef);
-    static TESObjectREFR *QScopeRef();
-    static const BGSPackageDataList *SetScopePackageDataList(const BGSPackageDataList *apPackDataList);
+    static const TESQuest *SetScopeQuest(const TESQuest *apQuest) {
+        const TESQuest *poldquest = pScopeQuest;
+        pScopeQuest = apQuest;
+        return poldquest;
+    }
+    static const BGSStoryEvent *SetScopeEvent(const BGSStoryEvent *apEvent) {
+        const BGSStoryEvent *poldEvent = pScopeEvent;
+        pScopeEvent = apEvent;
+        return poldEvent;
+    }
+    static Actor *SetScopeActor(Actor *apActor) {
+        Actor *pprevActor = pScopeActor;
+        pScopeActor = apActor;
+        return pprevActor;
+    }
+    static TESObjectREFR *SetScopeRef(TESObjectREFR *apRef) {
+        TESObjectREFR *pprevRef = pScopeRef;
+        pScopeRef = apRef;
+        return pprevRef;
+    }
+    static TESObjectREFR *QScopeRef() { return pScopeRef; }
+    static const BGSPackageDataList *SetScopePackageDataList(const BGSPackageDataList *apPackDataList) {
+        const BGSPackageDataList *ppackDataList = pScopePackageDataList;
+        pScopePackageDataList = apPackDataList;
+        return ppackDataList;
+    }
 protected:
     void ClearLocalVariableRefObjects();
     void ClearAllReferenceObjects();

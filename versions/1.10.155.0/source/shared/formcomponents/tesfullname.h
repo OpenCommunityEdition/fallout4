@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/memorycontexttracker.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/misc/bgslocalizedstring.h"
 
@@ -18,7 +19,10 @@ public:
     static unsigned int GetFullNameLength(TESForm *apObj);
     static const char *GetFullName(const TESForm *apObj);
     const BGSLocalizedString &GetFullNameString() const { return strFullName; }
-    void SetFullName(const char *apFullName);
+    void SetFullName(const char *apFullName) {
+        AutoMemContext kcontext(MC_GAME_FORMS, true, __FILE__, 67);
+        strFullName.SetString(apFullName);
+    }
     static void LoadFullNameChunk(TESFullName *apFullName, TESFile *apFile);
     static void ClearSparseFullNames();
     static void SetSparseFullName(TESForm *apForm, const BGSLocalizedString &arString);

@@ -2,7 +2,9 @@
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 
@@ -49,8 +51,12 @@ public:
     unsigned int QNumPoints() const { return ChildA.QSize(); }
     const BSFixedString QChild(unsigned int) const;
     static const BSFixedString &Tag() { return TagS; }
-    static BSConnectPoint::Children *FindWritable(const NiAVObject *);
-    static const BSConnectPoint::Children *Find(const NiAVObject *apObject);
+    static BSConnectPoint::Children *FindWritable(const NiAVObject *apObject) {
+        return apObject ? static_cast<Children *>(apObject->GetExtraData(TagS)) : nullptr;
+    }
+    static const BSConnectPoint::Children *Find(const NiAVObject *apObject) {
+        return apObject ? static_cast<const Children *>(apObject->GetExtraData(TagS)) : nullptr;
+    }
     void SetSkinned(bool abTF) { bSkinned = abTF; }
     bool QSkinned() const { return bSkinned; }
     virtual bool KeepForExport() const { return true; }
@@ -124,8 +130,12 @@ public:
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> FindMatch(const BSConnectPoint::ConnectPointName &arName) const;
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> FindMatch(const BSFixedString &arName, const char *apSuffix) const;
     static const BSFixedString &Tag() { return TagS; }
-    static BSConnectPoint::Parents *FindWritable(const NiAVObject *apObject);
-    static const BSConnectPoint::Parents *Find(const NiAVObject *apObject);
+    static BSConnectPoint::Parents *FindWritable(const NiAVObject *apObject) {
+        return apObject ? static_cast<Parents *>(apObject->GetExtraData(TagS)) : nullptr;
+    }
+    static const BSConnectPoint::Parents *Find(const NiAVObject *apObject) {
+        return apObject ? static_cast<const Parents *>(apObject->GetExtraData(TagS)) : nullptr;
+    }
     template <class Functor>
     void ForEach(const Functor &arFunctor) const {
         pParentA.ForEach(arFunctor);
@@ -156,10 +166,15 @@ public:
     unsigned char QIndex() const { return cIndex; }
     bool QKeptBones() const { return bKeptBones; }
     static const BSFixedString &Tag() { return TagS; }
-    static const BSConnectPoint::ChildOrigin *Find(const NiAVObject *apObject);
+    static const BSConnectPoint::ChildOrigin *Find(const NiAVObject *apObject) {
+        return apObject ? static_cast<const ChildOrigin *>(apObject->GetExtraData(TagS)) : nullptr;
+    }
     static void ClearAllOriginData(NiNode &arNode);
 protected:
-    void IncOrigin(NiNode *apOrigin, bool aWeak);
+    void IncOrigin(NiNode *apOrigin, bool aWeak) {
+        if (!aWeak && apOrigin)
+            apOrigin->IncRefCount();
+    }
     void DecOrigin(NiNode *apOrigin, bool aWeak);
 public:
     static const NiRTTI ms_RTTI;
