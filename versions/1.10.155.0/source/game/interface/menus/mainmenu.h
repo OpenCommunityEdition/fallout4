@@ -34,6 +34,8 @@ enum SWF_CODE_FUNCS {
 
 }  // namespace nsMainMenu
 
+extern char g_pMainMenuNameA[];
+
 class MainMenu : public StartMenuBase, private BSTEventSink<MenuOpenCloseEvent> {
 public:
     enum MAIN_MENU_EXIT_CONDITION {

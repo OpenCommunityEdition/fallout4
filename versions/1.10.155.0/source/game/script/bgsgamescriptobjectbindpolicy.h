@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -79,7 +80,12 @@ public:
     void InitScripts(unsigned __int64 auiCObjHandle);
     void InitInventoryItemScripts(unsigned __int64 auiInventoryObj, unsigned __int64 auiBaseObj);
     void ResolveScriptProperties();
-    bool ResolveHasBeenCalled() const;
+
+    bool ResolveHasBeenCalled() const {
+        BSAutoLock<BSSpinLock> kLock(kQueueLock);
+        return bResolveCalled;
+    }
+
     void StartSaveLoad();
     void EndSaveLoad();
     void ResetAllScripts();
@@ -134,7 +140,7 @@ private:
                                        const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
                                        const BSStorage &akStorage);
     static void ReadFragment(const BSStorage &akStorage, BSFixedString &arsObjName, BSFixedString &arsFuncName);
-    BSSpinLock kQueueLock;
+    mutable BSSpinLock kQueueLock;
     bool bResolveCalled;
     bool bIgnoringClear;
     bool bInitialLoadDone;

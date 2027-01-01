@@ -61,16 +61,16 @@ public:
     virtual BSGeometry *IsGeometry();
     BSSkin::Instance *QSkinInstance() const { return spSkinInstance; }
     void SetSkinInstance(BSSkin::Instance *apSkinInstance);
-    NiShadeProperty *QNiShadeProperty() const;
-    BSShaderProperty *QShaderProperty() const;
-    NiAlphaProperty *QAlphaProperty() const;
+    NiShadeProperty *QNiShadeProperty() const { return reinterpret_cast<NiShadeProperty *>(spProperties[1].getPtr()); }
+    BSShaderProperty *QShaderProperty() const { return reinterpret_cast<BSShaderProperty *>(spProperties[1].getPtr()); }
+    NiAlphaProperty *QAlphaProperty() const { return reinterpret_cast<NiAlphaProperty *>(spProperties[0].getPtr()); }
     NiProperty *QProperty(unsigned int auiIndex) const { return spProperties[auiIndex]; }
     virtual void AttachProperty(NiAlphaProperty *apProp);
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
     void AttachProperty(NiShadeProperty *apProp);
-    void SetProperty(NiShadeProperty *apProp);
+    void SetProperty(NiShadeProperty *apProp) { spProperties[1] = reinterpret_cast<NiProperty *>(apProp); }
     void *QRendererData() const { return pRendererData; }
     void SetRendererData(void *apRendererData);
     void SetVertexDesc(unsigned __int64 auiVertexDesc);

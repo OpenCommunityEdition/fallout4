@@ -5,6 +5,9 @@
 #include "shared/ai/packagelocation.h"
 #include "shared/ai/packagetarget.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class AITargetContext;
 class AIWorldLocationContext;
@@ -131,6 +134,9 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const;
+#endif
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const;
     virtual const BSFixedString & QType() const;
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const;

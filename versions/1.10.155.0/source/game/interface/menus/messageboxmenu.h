@@ -54,6 +54,8 @@ protected:
     bool DisabledWarningsA[34];
 };
 
+extern char g_pMessageBoxMenuNameA[];
+
 class MessageBoxMenu : public GameMenuBase, public BSTEventSink<MenuModeChangeEvent> {
 public:
     class FXMessageBoxMenu : public BSGFxShaderFXTarget {

@@ -12,6 +12,8 @@ class UIMessage;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace ScopeMenuUtil { class FadeCallback; }
 
+extern char g_pScopeMenuNameA[];
+
 class ScopeMenu : public GameMenuBase {
 public:
     enum ScopeReason {

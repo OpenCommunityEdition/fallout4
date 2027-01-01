@@ -74,7 +74,7 @@ public:
     CombatEquippedItem(CombatInventoryItem * apItem);
     CombatEquippedItem() { spItem = 0; }
     const NiPointer<CombatInventoryItem> & QItem() const { return spItem; }
-    float QEquipTime() const;
+    float QEquipTime() const { return fEquippedTimeStamp.ElapsedTime(); }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -108,16 +108,16 @@ public:
     void Clear();
     void Init();
     void Update();
-    void ForceUpdate();
+    void ForceUpdate() { UpdateTimer.ForceTrigger(); }
     CombatController * QCombatController() const { return pCombatController; }
     const CombatEquipment & QCurrentEquipment() const { return CurrentEquipment; }
     float QMaxRange() const { return fMaxRange; }
     float QRawMaxRange() const { return fMaxRange - fActorExtents; }
     float QOptimalMinRange() const { return fOptimalMinRange; }
     float QOptimalMaxRange() const { return fOptimalMaxRange; }
-    float QAdjustedMaxRange() const;
-    float QAdjustedOptimalMinRange() const;
-    float QAdjustedOptimalMaxRange() const;
+    float QAdjustedMaxRange() const { return BSMIN(fMaxRange, fDetectionRange); }
+    float QAdjustedOptimalMinRange() const { return BSMIN(fOptimalMinRange, fDetectionRange); }
+    float QAdjustedOptimalMaxRange() const { return BSMIN(fOptimalMaxRange, fDetectionRange); }
     float QDetectionRange() const { return fDetectionRange; }
     float QActorExtents() const { return fActorExtents; }
     float QActorCollisionExtents() const { return fActorCollisionExtents; }
@@ -146,7 +146,7 @@ public:
     bool HasItem(const BGSObjectInstance & arItem) const;
     bool CanEquip(unsigned int auiSlot, CombatInventoryItem * apItem);
     void Equip(unsigned int auiSlot, CombatInventoryItem * apItem);
-    void SetDirty(bool abValue);
+    void SetDirty(bool abValue) { SetFlag(DIRTY, abValue); }
     bool IsItemEquipped(const BGSObjectInstance & apItem) const;
     bool IsItemEquipped(CombatInventoryItem * apItem) const;
     bool IsItemValid(const CombatInventoryItem * apItem) const;
@@ -173,6 +173,15 @@ public:
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void DisplaySimpleDebugText(const CombatDebugText & arDebugText) const;
     void DisplayDebugText(CombatDebugText & arDebugText) const;
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachItem(const Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int i = 0; i < 7 && eresult == BSContainer::Continue; ++i)
+            eresult = InventoryArray[i].ForEach(arFunctor);
+        return eresult;
+    }
+
 protected:
     void UpdateInventory();
     void UpdateItemScores();

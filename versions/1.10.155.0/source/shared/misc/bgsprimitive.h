@@ -2,6 +2,10 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bslines.h"
+#endif
 
 class BGSPrimitive;
 class BGSPrimitiveBox;
@@ -29,6 +33,9 @@ public:
         PRIMITIVE_ELLIPSOID,
     };
     virtual ~BGSPrimitive();
+#ifdef BETAVERSION
+    virtual void Build() = 0;
+#endif
     virtual void SetColor(const NiColorA &) = 0;
     virtual void SetRadii(const NiPoint3 &) = 0;
     virtual bool IsInside(const NiPoint3 &) const = 0;
@@ -40,7 +47,9 @@ public:
     static BGSPrimitiveSphere * CreateSphere(float afRadius, const NiColorA & aColor);
     static BGSPrimitiveLine * CreateLine(float fLength, const NiColorA & aColor);
     static BGSPrimitiveEllipsoid * CreateEllipsoid(const NiPoint3 & aSize, const NiColorA & aColor);
+#ifndef BETAVERSION
     void Build();
+#endif
     void ClearGeometryData();
     bool Compare(BGSPrimitive * apCopy) const;
     BSFadeNode *GetNode() const { return spNode; }
@@ -50,9 +59,16 @@ public:
     NiColorA GetColor() const { return Color; }
 protected:
     BGSPrimitive();
+#ifndef BETAVERSION
     static NiColorA Color;
+#endif
     BGSPrimitive::PRIMITIVE_TYPE eType;  // 0x8
     NiPoint3 Radii;  // 0xc
+#ifdef BETAVERSION
+    NiColorA Color;  // 0x18
+    NiPointer<BSGeometry> spGeometry;  // 0x28
+    NiPointer<BSLines> spFrame;  // 0x30
+#endif
     NiPointer<BSFadeNode> spNode;  // 0x18
 };
 
@@ -61,6 +77,9 @@ public:
     virtual BSOcclusionPlane * MakeOcclusionPlane() const;
     virtual BSPortal * MakePortal() const;
     BGSPrimitivePlane();
+#ifdef BETAVERSION
+    virtual void Build();
+#endif
     virtual void SetColor(const NiColorA & aColor);
     virtual void SetRadii(const NiPoint3 & aRadii);
     virtual bool IsInside(const NiPoint3 & aPoint) const;
@@ -70,6 +89,9 @@ class BGSPrimitiveBox : public BGSPrimitive {
 public:
     virtual BSOcclusionBox * MakeOcclusionBox(const NiPoint3 & akAngle) const;
     BGSPrimitiveBox();
+#ifdef BETAVERSION
+    virtual void Build();
+#endif
     virtual void SetColor(const NiColorA & aColor);
     virtual void SetRadii(const NiPoint3 & aRadii);
     virtual bool IsInside(const NiPoint3 & aPoint) const;
@@ -85,6 +107,9 @@ public:
 class BGSPrimitiveSphere : public BGSPrimitive {
 public:
     BGSPrimitiveSphere();
+#ifdef BETAVERSION
+    virtual void Build();
+#endif
     virtual void SetColor(const NiColorA & aColor);
     virtual void SetRadii(const NiPoint3 &aRadii) { Radii.x = Radii.y = Radii.z = fabs(aRadii.x); }
     void SetRadius(float fRadius);
@@ -96,5 +121,8 @@ public:
 class BGSPrimitiveEllipsoid : public BGSPrimitiveSphere {
 public:
     BGSPrimitiveEllipsoid();
+#ifdef BETAVERSION
+    virtual void Build();
+#endif
     virtual void SetRadii(const NiPoint3 & aRadii);
 };

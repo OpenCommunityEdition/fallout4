@@ -49,3 +49,48 @@ inline void NiPathInterpolator::SetCVDataNeedsUpdate(bool bUpdate) {
 inline bool NiPathInterpolator::GetCVDataNeedsUpdate() const {
     return GetBit(CVDATA_NEEDS_UPDATE_MASK);
 }
+
+inline void NiPathInterpolator::SetPathData(NiPosData *pPathData) {
+    m_spPathData = pPathData;
+}
+
+inline void NiPathInterpolator::SetPctData(NiFloatData *pPctData) {
+    m_spPctData = pPctData;
+}
+
+inline NiPosKey *NiPathInterpolator::GetPathKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+    NiPosKey *pkKeys = 0;
+
+    if (m_spPathData) {
+        pkKeys = m_spPathData->GetAnim(uiNumKeys, eType, ucSize);
+    } else {
+        uiNumKeys = 0;
+        eType = NiAnimationKey::NOINTERP;
+        ucSize = 0;
+    }
+
+    return pkKeys;
+}
+
+inline NiFloatKey *NiPathInterpolator::GetPctKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+    NiFloatKey *pkKeys = 0;
+
+    if (m_spPctData) {
+        pkKeys = m_spPctData->GetAnim(uiNumKeys, eType, ucSize);
+    } else {
+        uiNumKeys = 0;
+        eType = NiAnimationKey::NOINTERP;
+        ucSize = 0;
+    }
+
+    return pkKeys;
+}
+
+inline void NiPathInterpolator::SetConstVelocity(bool bConstVelocity) {
+    SetBit(bConstVelocity, CONST_VELOCITY_MASK);
+
+    if (bConstVelocity && GetCVDataNeedsUpdate()) {
+        m_fTotalLength = GetTotalPathLength();
+        SetCVDataNeedsUpdate(false);
+    }
+}

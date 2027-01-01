@@ -11,6 +11,9 @@
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 #include "shared/animation/bgssynchronizedanimationmanager.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+#include <windows.h>
+#endif
 
 class Actor;
 class BGSSynchronizedAnimationInstance;
@@ -72,6 +75,9 @@ public:
     BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32> EventToSceneDataM;  // 0x0
     BSTHashMap<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData &, BSTDefaultScatterTable> EventToSceneDataLookup;  // 0x38
     unsigned int EventToSceneCRC;  // 0x68
+#ifdef BETAVERSION
+    _FILETIME ModifyTime;  // 0x74
+#endif
 };
 
 struct GatherGraphIdentifiersFunctor {

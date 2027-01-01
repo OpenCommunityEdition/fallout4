@@ -22,11 +22,15 @@ public:
     void SetAllowDefaultDialogue(bool);
     SEX GetSex();
     void SetSex(SEX aeSex);
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const;
+#endif
     static BGSVoiceType *QDefaultVoiceType(SEX aeSex);
     static const unsigned int uiTypeID = VTYP_ID;
 private:
     VOICE_TYPE_DATA Data;
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+#endif
 };

@@ -16,5 +16,9 @@ public:
     const BGSRegisteredStoryEvent *QEvent() const { return pEvent; }
     void SetEvent(const BGSRegisteredStoryEvent *apEvent) { pEvent = apEvent; }
 protected:
+#ifdef BETAVERSION
+    TESQuest * pDebugQuest;  // 0x68
+    unsigned int uiDebugCount;  // 0x70
+#endif
     const BGSRegisteredStoryEvent * pEvent;  // 0x60
 };

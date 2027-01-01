@@ -57,8 +57,10 @@ public:
         return 0;
     }
     static void ClearTypedKeywordArrays();
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
+#endif
 
     template <class Functor>
     static void ForEachKeywordOfType(KeywordType aeType, const Functor &arFunc) {
@@ -71,7 +73,9 @@ public:
 protected:
     static BSTArray<BGSKeyword *, BSTArrayHeapAllocator> pTypedKeywordsA[19];
 private:
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };
 
 template <int T>

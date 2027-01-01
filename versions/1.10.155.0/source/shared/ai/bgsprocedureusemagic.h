@@ -32,6 +32,9 @@ public:
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual void Process(BGSProcessContext & arContext) const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     static void InitSDM();
 protected:
     void ProcessHigh(BGSProcessContext & arContext) const;

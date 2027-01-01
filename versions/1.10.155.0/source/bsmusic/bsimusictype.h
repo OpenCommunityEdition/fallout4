@@ -15,6 +15,9 @@ protected:
     virtual void DoPrepare() {}
 public:
     virtual ~BSIMusicType() {}
+#ifdef BETAVERSION
+    virtual const char * GetDebugName() const;
+#endif
 protected:
     void SetTypeStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTypeStatus = aeNewStatus; }
     bool GetFlag(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }

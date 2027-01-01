@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/package.h"
@@ -27,15 +28,17 @@ public:
         THREAT_LEVEL_EXPLOSION,
         THREAT_LEVEL_INSANE,
     };
-    SpectatorThreatInfo();
+    SpectatorThreatInfo()
+        : eThreatLevel(static_cast<THREAT_LEVEL>(0)), iLastPerceivedTime(0), fRadius(1.0f), LastKnownPosSource(NiPoint3::ZERO), LastKnownPosTarget(NiPoint3::ZERO),
+          bHasSource(false), bHasTarget(false) {}
     ~SpectatorThreatInfo();
     void SetupThreatFromActorToCombatTarget(Actor & aSource);
     void Update();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTarget() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetSource() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTarget() const { return hTarget; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetSource() const { return hSource; }
     SpectatorThreatInfo::THREAT_LEVEL GetThreatLevel() const;
-    NiPoint3 GetLastKnownPosSource() const;
-    NiPoint3 GetLastKnownPosTarget() const;
+    NiPoint3 GetLastKnownPosSource() const { return LastKnownPosSource; }
+    NiPoint3 GetLastKnownPosTarget() const { return LastKnownPosTarget; }
     unsigned __int64 GetLastPerceivedTime() const { return iLastPerceivedTime; }
     void UpdateDebugGeometry();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

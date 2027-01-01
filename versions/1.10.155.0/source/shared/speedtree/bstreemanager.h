@@ -83,4 +83,10 @@ protected:
     float fWindStrength;  // 0x78
     float fLastUpdateTime;  // 0x7c
     float fLodDistSqr;  // 0x80
+#ifdef BETAVERSION
+    unsigned int uiRenderedTreeCount;  // 0x84
+    unsigned int uiRenderedLODTreeCount;  // 0x88
+    unsigned int uiRenderedShadowTreeCount;  // 0x8c
+    unsigned int uiRenderedShadowLODTreeCount;  // 0x90
+#endif
 };

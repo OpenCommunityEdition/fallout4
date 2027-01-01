@@ -30,6 +30,9 @@ template <class T> struct BSTScatterTableDefaultHashPolicy;
 class BSClothExtraData : public NiExtraData {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);

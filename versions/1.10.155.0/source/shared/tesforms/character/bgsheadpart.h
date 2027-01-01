@@ -78,6 +78,7 @@ public:
     void SetUseBodyTexture(bool);
     const TESCondition &QChargenConditions() const { return ChargenConditions; }
     bool IsHeadPartInList(BGSHeadPart *apPart) const;
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const {
         if (cFormEditorID.QString())
@@ -86,6 +87,7 @@ public:
     }
     virtual bool SetFormEditorID(const char *);
     const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
+#endif
 protected:
     void CopyExtraPartsTo(BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> &arExtraParts);
 public:
@@ -103,5 +105,7 @@ protected:
     BGSColorForm *pColorForm;
     BGSListForm *pValidRaces;
     TESCondition ChargenConditions;
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };

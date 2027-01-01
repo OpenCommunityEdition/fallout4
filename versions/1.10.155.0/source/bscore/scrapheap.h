@@ -33,6 +33,9 @@ public:
     void Deallocate(void * apMem);
     virtual void GetMemoryStats(MemoryStats *);
     virtual unsigned __int64 Size(const void * apMem) const;
+#ifdef BETAVERSION
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &areContext) const;
+#endif
     bool IsHeapOf(const void * apMem) const;
     void SetKeepPages();
     void ClearKeepPages();

@@ -67,4 +67,7 @@ private:
     BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> pInputEnableLayer;  // 0x20
     unsigned int iInputLayerID;  // 0x28
     BSNonReentrantSpinLock ObjectALock;  // 0x2c
+#ifdef BETAVERSION
+    unsigned int uiHighCount;  // 0x30
+#endif
 };

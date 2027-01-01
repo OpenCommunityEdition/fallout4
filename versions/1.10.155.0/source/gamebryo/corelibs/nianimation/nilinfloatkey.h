@@ -27,3 +27,5 @@ public:
     NiLinFloatKey(float, float);
     NiLinFloatKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nilinfloatkey.inl"

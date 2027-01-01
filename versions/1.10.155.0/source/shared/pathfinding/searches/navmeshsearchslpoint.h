@@ -24,6 +24,17 @@ public:
     }
     virtual bool IsGoalNode(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * apNode);
 private:
+#ifdef BETAVERSION
+public:
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> TestedStartLocations;  // 0x1b8
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> TestedEndLocations;  // 0x1d0
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> TriangleCenters;  // 0x1e8
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> UnSnappedGoalLocations;  // 0x200
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> FinalGoalLocations;  // 0x218
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> FailedStraightLinePaths;  // 0x230
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> TestedProjectedTriangle;  // 0x248
+private:
+#endif
     NiPoint3 GoalLocation;  // 0x1b8
     NiPoint3 RightUnitVector;  // 0x1c4
     NiPoint3 TestStartPoint;  // 0x1d0

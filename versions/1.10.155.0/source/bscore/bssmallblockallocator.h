@@ -1,10 +1,14 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bssmallblockallocator.local.h"
 #include "bscore/imemorystore.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSSmallBlockAllocator.h"
 
 class BSSmallBlockAllocator;
 class MemoryPoolStats;
@@ -60,8 +64,10 @@ public:
         BlockPage *pPage;
         if (arPool.TotalFreeBlocks) {
             pPage = arPool.pCurrAlloc;
-            if (!pPage || !pPage->FreeElem)
+            if (!pPage || !pPage->FreeElem) {
                 pPage = arPool.pPageList;
+                BSASSERT(141, pPage->FreeElem, "Head of list should have free blocks.");
+            }
         } else {
             char *pMem = static_cast<char *>(PageAllocator::Allocate(uiPageSizeC));
             pPage = reinterpret_cast<BlockPage *>(pMem + uiPageSizeC - sizeof(BlockPage));
@@ -244,6 +250,15 @@ public:
     virtual ~BSSmallBlockAllocator();
     virtual void GetMemoryStats(MemoryStats *apStats);
     virtual unsigned __int64 Size(const void *apBlock) const;
+#ifdef BETAVERSION
+    virtual void WalkBlocks(IMemoryStoreBase::IBlockWalker &arWalker);
+    virtual void SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &areContext) const;
+    virtual void SetBlockAllocCheckPoint(const void *apBlock, unsigned int auiCheckPoint);
+    virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
+    virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiStackTrace);
+    virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+#endif
     bool GetPoolStats(MemoryPoolStats *apStats, unsigned int auiPoolIndex) const;
     bool GetPoolContextInfo(unsigned int *apInfoDest, unsigned int auiPoolIndex) const;
     unsigned int QTotalPools() const;
@@ -275,6 +290,9 @@ private:
     char *pBlockPageCommit;
     BSSmallBlockAllocator::MegaBlockPage *pMegaBlockPageList;
     BSSmallBlockAllocator::MegaBlockPage *pMegaBlockCurrAlloc;
+#ifdef BETAVERSION
+    BSSmallBlockAllocatorUtil::UserPoolBase *pRegisteredUserPools;
+#endif
     unsigned int TotalFreeBlockPages;
     bool bAllowDecommits;
 };

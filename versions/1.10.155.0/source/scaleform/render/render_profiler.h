@@ -4,6 +4,12 @@
 #include "scaleform/render/render_states.h"
 
 namespace Scaleform { namespace Render { class Color; class ComplexMesh; class Cxform; class HAL; class Primitive; class ProfileModifier; }}
+#ifdef BETAVERSION
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/render_cxform.h"
+#include "scaleform/render/render_matrixpool.h"
+namespace Scaleform { namespace Render { class BlendPrimitive; class CacheablePrimitive; class FilterPrimitive; class MaskPrimitive; class PrimitiveBatch; class PrimitiveFill; struct BeginDisplayData; template <class T> class Rect; template <class T> class StrideArray; }}
+#endif
 
 namespace Scaleform {
 
@@ -60,6 +66,70 @@ protected:
     unsigned int FillFlags;  // 0x8
 };
 
+#ifdef BETAVERSION
+class ProfileModifierOverdraw : public Scaleform::Render::ProfileModifier {
+public:
+    ProfileModifierOverdraw();
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType, Scaleform::Render::BlendMode) const;
+    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType, Scaleform::Render::PrimitiveFillType) const;
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
+    virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
+    virtual bool ShouldDrawMaskVisible() const;
+    virtual bool ShouldDrawCachedPrimArea() const;
+private:
+    Scaleform::Render::Cxform DrawModeCx[4];  // 0x10
+};
+
+class ProfileModifierBatch : public Scaleform::Render::ProfileModifier {
+public:
+    virtual void SetHighlightedBatch(int);
+    ProfileModifierBatch();
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType, Scaleform::Render::PrimitiveFillType) const;
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
+    virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int);
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int);
+    virtual bool ShouldDrawMaskVisible() const;
+    virtual bool ShouldDrawCachedPrimArea() const;
+    virtual void BeginScene();
+protected:
+    void setBatchHelper(Scaleform::Render::DrawModeType, void *, unsigned int);
+    Scaleform::Render::Color NextBatchColor;  // 0x10
+    int SceneBatchCount;  // 0x14
+    bool MaskStencilRender;  // 0x18
+    int HighlightBatch;  // 0x1c
+};
+
+class ProfileModifierBlending : public Scaleform::Render::ProfileModifier {
+public:
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType, Scaleform::Render::BlendMode) const;
+    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType, Scaleform::Render::PrimitiveFillType) const;
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
+    virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
+    virtual bool ShouldDrawCachedPrimArea() const;
+};
+
+class ProfileModifierTDensity : public Scaleform::Render::ProfileModifier {
+public:
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType, Scaleform::Render::BlendMode) const;
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
+    virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int);
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int);
+    virtual bool ShouldDrawCachedPrimArea() const;
+protected:
+    void setUniforms(Scaleform::Render::HAL *, Scaleform::Render::PrimitiveFill *);
+};
+#endif
+
 class ProfileViews : public Scaleform::NewOverrideBase<65> {
 public:
     virtual ~ProfileViews() {}
@@ -92,6 +162,20 @@ public:
     void SetHighlightedBatch(unsigned int);
     void BeginScene(Scaleform::Render::HAL *);
 protected:
+#ifdef BETAVERSION
+    ProfilerModes ProfileMode;  // 0x8
+    ProfilerModes NextProfileMode;  // 0xc
+    unsigned int ProfileFlags;  // 0x10
+    unsigned int NextProfileFlags;  // 0x14
+    int HighlightBatch;  // 0x18
+    DrawModeType CurrentDrawMode;  // 0x1c
+    ProfileModifierOverdraw PMOverdraw;  // 0x20
+    ProfileModifierBatch PMBatch;  // 0xb0
+    ProfileModifierBlending PMBlending;  // 0xd0
+    ProfileModifierTDensity PMTDensity;  // 0xe0
+    unsigned int AvailableModes;  // 0xf0
+    unsigned int AvailableFlags;  // 0xf4
+#endif
     Scaleform::Render::ProfileModifier PMDefault;  // 0x8
 };
 
@@ -99,6 +183,24 @@ template <class T>
 class ProfilerHAL : public T {
     // TODO ProfilerHAL: DEPENDENT ProfilerHAL(Scaleform::Render::ThreadCommandQueue *)
     // TODO ~ProfilerHAL: DEPENDENT ~ProfilerHAL()
+#ifdef BETAVERSION
+public:
+    virtual bool BeginScene();
+    virtual void beginDisplay(BeginDisplayData *);
+    virtual void PushMask_BeginSubmit(MaskPrimitive *);
+    virtual void EndMaskSubmit();
+    virtual void DrawProcessedPrimitive(Primitive *, PrimitiveBatch *, PrimitiveBatch *);
+    virtual void DrawProcessedComplexMeshes(ComplexMesh *, const StrideArray<MatrixPoolImpl::HMatrix> &);
+    virtual void PushFilters(FilterPrimitive *);
+    virtual void PopFilters();
+    virtual void PushBlendMode(BlendPrimitive *);
+    virtual void PopBlendMode();
+    virtual void PrepareCacheable(CacheablePrimitive *, bool);
+    virtual void clearSolidRectangle(const Rect<int> &, Color, bool);
+protected:
+    virtual bool shouldRenderFilters(const FilterPrimitive *) const;
+    virtual bool shouldRenderTargetBlend(const BlendPrimitive *) const;
+#endif
 };
 
 }  // namespace Render

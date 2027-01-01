@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"

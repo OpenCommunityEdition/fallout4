@@ -1,5 +1,9 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+class BSTArrayHeapAllocator;
+#endif
 
 class BGSAIOperationsMeter;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
@@ -34,4 +38,8 @@ private:
     unsigned int uiWanderExpensiveRequestsMade;  // 0x38
     unsigned int uiWanderPointsTried;  // 0x3c
     unsigned int uiWanderWorstNumberOfPointsTried;  // 0x40
+#ifdef BETAVERSION
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ucFramesWithNPathRequestsAllowed;  // 0x48
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ucFramesWithNPathRequestsDenied;  // 0x60
+#endif
 };

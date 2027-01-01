@@ -96,7 +96,7 @@ public:
     bool HasNewPathMessage() const;
     bool ClearPendingMessagesOfType(unsigned int auiMessageType);
     MovementControllerNPC::MOVEMENT_TYPE QCurrentControllerState() const { return eMovementType; }
-    bool AnyMessages() const;
+    bool AnyMessages() const { return spMessagesA.QSize() || WarpToMessagesA.QSize(); }
     virtual void SetDirectControl();
     virtual void SetMovementDirection(const NiPoint3 & arDirectionEuler);
     virtual void SetMovementSpeed(float afSpeedMult);

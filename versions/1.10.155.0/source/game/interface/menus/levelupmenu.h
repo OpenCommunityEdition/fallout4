@@ -23,6 +23,8 @@ template <class T> class BSTEventSource;
 namespace PerkAdded { struct Event; }
 namespace Scaleform { namespace GFx { class Movie; class Value; }}
 
+extern char g_pLevelUpMenuNameA[];
+
 class LevelUpMenu : public GameMenuBase, public BSTEventSink<PerkAdded::Event> {
 public:
     LevelUpMenu(const UIMessage &);

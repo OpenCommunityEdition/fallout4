@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
@@ -137,3 +140,14 @@ private:
 };
 
 }
+
+#ifdef BETAVERSION
+struct FileLoadData {
+    FileLoadData(const BSFixedString &arName, const BSFixedString &arSourceName, unsigned __int64 auiOffset, unsigned int auiSize, unsigned int auiThreadID);
+    BSFixedString Name;
+    BSFixedString SourceName;
+    unsigned __int64 uiOffset;
+    unsigned int uiSize;
+    unsigned int uiThreadID;
+};
+#endif

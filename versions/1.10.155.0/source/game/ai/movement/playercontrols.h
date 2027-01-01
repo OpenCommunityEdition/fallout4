@@ -58,7 +58,10 @@ struct Event {
 }  // namespace SpellAttack
 
 struct PlayerControlsData {
-    PlayerControlsData();
+    PlayerControlsData()
+        : MoveInputVec(NiPoint2::ZERO), LookInputVec(NiPoint2::ZERO), LookInputVecNormalized(NiPoint2::ZERO), PrevMoveVec(NiPoint2::ZERO),
+          PrevLookVec(NiPoint2::ZERO), bAutoMove(false), bRunning(false), bTogglePOV(false), bVanityModeEnabled(false), bCheckHeldStates(false),
+          bSetupHeldStatesForRelease(false) {}
     NiPoint2 MoveInputVec;  // 0x0
     NiPoint2 LookInputVec;  // 0x8
     NiPoint2 LookInputVecNormalized;  // 0x10

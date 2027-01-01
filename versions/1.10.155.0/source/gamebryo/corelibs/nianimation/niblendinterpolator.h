@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include <float.h>
 
 class NiBlendInterpolator;
 class NiCloningProcess;

@@ -1,6 +1,9 @@
 #pragma once
 #include "bsaudio/bsisounddescriptor.h"
 #include "shared/formcomponents/tesformdef.h"
+#ifdef BETAVERSION
+namespace Json { class Value; }
+#endif
 
 class BGSSoundCategory;
 class TESFile;
@@ -10,6 +13,10 @@ class BGSSoundDescriptor : public BSISoundDescriptor {
 public:
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
+#ifdef BETAVERSION
+    virtual void SetFromJSON(const Json::Value &);
+    virtual void GetJSON(Json::Value &) const;
+#endif
 protected:
     virtual unsigned int DoGetType() const = 0;
     virtual float DoGetMaxAudibleDistance() const = 0;

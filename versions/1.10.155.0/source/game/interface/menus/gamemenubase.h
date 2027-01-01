@@ -50,4 +50,7 @@ private:
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedBackgroundFXInfosA;
     BSReadWriteLock CachedQuadsLock;
     BSTOptional<HUDModeType> MenuHUDMode;
+#ifdef BETAVERSION
+    bool bPreviousDebugDrawQuads;
+#endif
 };

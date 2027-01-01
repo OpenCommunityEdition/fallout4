@@ -60,6 +60,9 @@ public:
     virtual void SetWindPoint(const NiPoint3 &);
     virtual const NiPoint3 &GetWindPoint() const;
     virtual bool GetAllowNo3D() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 protected:
     virtual void SaveGame(BGSSaveGameBuffer *) const;
     virtual void LoadGame(BGSLoadGameBuffer *);
@@ -89,6 +92,9 @@ public:
     virtual TESObjectREFR *GetFacingTarget() const;
     virtual bool GetManagerHandlesSaveLoad() const;
     virtual NiAVObject *GetAttachRoot() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 protected:
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
@@ -114,6 +120,9 @@ public:
     virtual bool EffectAttachesToCamera() const;
     virtual bool EffectRotatesWithCamera() const;
     virtual bool GetClearWhenCellIsUnloaded() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 protected:
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
@@ -146,6 +155,9 @@ public:
     virtual void SetWindPoint(const NiPoint3 &aPoint);
     virtual const NiPoint3 &GetWindPoint() const;
     virtual bool GetAllowNo3D() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 protected:
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
@@ -173,6 +185,9 @@ public:
     virtual bool GetShaderUseParentCell() const;
     virtual bool GetAllowTargetRoot() const;
     virtual bool IsReadyForAttach() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 private:
     void SetAttachRoot();
     ActorMagicCaster *pCaster;
@@ -196,4 +211,7 @@ public:
     virtual bool EffectRotatesWithCamera() const;
     virtual void RemoveHitEffect(ReferenceEffect *apHitEffect);
     virtual NiAVObject *GetAttachRoot() const;
+#ifdef BETAVERSION
+    virtual void GetTypeName(BSFixedString &arOut);
+#endif
 };

@@ -49,11 +49,11 @@ public:
         : Args(arArgs), pHandleList(apHandleList), pOwner(apOwner), spParent(apParent), uiStackCount(0), uiIterator(0) {}
 
     void Push(NiAVObject *apObject) {
-        BSASSERT(111, uiStackCount < iStackSize, "uiStackCount < iStackSize");
+        BSASSERT(111, uiStackCount < iStackSize, "LoadData stack overflow.");
         spStackA[uiStackCount++] = apObject;
     }
     const NiPointer<NiAVObject> &operator[](unsigned int auiIndex) {
-        BSASSERT(119, auiIndex < uiStackCount, "auiIndex < uiStackCount");
+        BSASSERT(119, auiIndex < uiStackCount, "Index out of bounds.");
         return spStackA[auiIndex];
     }
 

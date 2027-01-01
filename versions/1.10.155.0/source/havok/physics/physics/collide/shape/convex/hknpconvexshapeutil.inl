@@ -149,7 +149,7 @@ inline void hknpConvexShapeUtil::getSupportingFace(const hkVector4f *__restrict 
 }
 
 // The distance is the limit as well. The normal points from the target to the query shape.
-inline bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex *queryVertices, int numQueryVertices, float queryRadius,
+__forceinline bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex *queryVertices, int numQueryVertices, float queryRadius,
                                                   const hkcdVertex *targetVertices, int numTargetVertices, float targetRadius,
                                                   const hkTransformf &queryToTarget, hkSimdFloat32 *distance,
                                                   hkVector4f *__restrict normal, hkVector4f *__restrict pointOnTarget) {
@@ -192,7 +192,7 @@ inline bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex *queryVertice
     return false;
 }
 
-inline bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex *queryShapeVertices, int numQueryShapeVertices,
+__forceinline bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex *queryShapeVertices, int numQueryShapeVertices,
                                                            const hknpQueryFilterData &queryShapeFilterData,
                                                            const hknpShapeQueryInfo &queryShapeInfo,
                                                            const hkcdVertex *targetShapeVertices, int numTargetShapeVertices,
@@ -202,10 +202,11 @@ inline bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex *que
     if (queryShapeInfo.m_shapeIsScaled) {
         hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numQueryShapeVertices);
         for (int i = 0; i < numQueryShapeVertices; i++) {
-            hkVector4f vertex;
-            vertex.setMul(queryShapeVertices[i], queryShapeInfo.m_shapeScale);
-            vertex.add(queryShapeInfo.m_shapeScaleOffset);
-            scaledVertices[i].setXYZ_W(vertex, queryShapeVertices[i]);
+            const hkcdVertex &vertex = queryShapeVertices[i];
+            hkVector4f scaled;
+            scaled.setMul(vertex, queryShapeInfo.m_shapeScale);
+            scaled.add(queryShapeInfo.m_shapeScaleOffset);
+            scaledVertices[i].setXYZ_W(scaled, vertex);
         }
         queryShapeVertices = scaledVertices;
     }
@@ -213,10 +214,11 @@ inline bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex *que
     if (targetShapeInfo.m_shapeIsScaled) {
         hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numTargetShapeVertices);
         for (int i = 0; i < numTargetShapeVertices; i++) {
-            hkVector4f vertex;
-            vertex.setMul(targetShapeVertices[i], targetShapeInfo.m_shapeScale);
-            vertex.add(targetShapeInfo.m_shapeScaleOffset);
-            scaledVertices[i].setXYZ_W(vertex, targetShapeVertices[i]);
+            const hkcdVertex &vertex = targetShapeVertices[i];
+            hkVector4f scaled;
+            scaled.setMul(vertex, targetShapeInfo.m_shapeScale);
+            scaled.add(targetShapeInfo.m_shapeScaleOffset);
+            scaledVertices[i].setXYZ_W(scaled, vertex);
         }
         targetShapeVertices = scaledVertices;
     }
@@ -263,7 +265,7 @@ inline bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex *que
 }
 
 // The radius of the shapes is not used. Always false.
-inline bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(const hkcdVertex &queryShapeVertex,
+__forceinline bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(const hkcdVertex &queryShapeVertex,
                                                                      const hknpQueryFilterData &queryShapeFilterData,
                                                                      const hknpShapeQueryInfo &queryShapeInfo,
                                                                      const hkcdVertex *targetShapeVertices,
@@ -281,10 +283,11 @@ inline bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(const hkcdV
     hkcdVertex scaledVertices[3];
     if (targetShapeInfo.m_shapeIsScaled) {
         for (int i = 0; i < 3; i++) {
+            const hkcdVertex &vertex = targetShapeVertices[i];
             hkVector4f scaled;
-            scaled.setMul(targetShapeVertices[i], targetShapeInfo.m_shapeScale);
+            scaled.setMul(vertex, targetShapeInfo.m_shapeScale);
             scaled.add(targetShapeInfo.m_shapeScaleOffset);
-            scaledVertices[i].setXYZ_W(scaled, targetShapeVertices[i]);
+            scaledVertices[i].setXYZ_W(scaled, vertex);
         }
         targetShapeVertices = scaledVertices;
     }

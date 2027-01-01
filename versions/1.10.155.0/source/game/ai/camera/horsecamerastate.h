@@ -13,7 +13,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 class HorseCameraState : public ThirdPersonState {
 public:
     HorseCameraState(TESCamera & arCamera, unsigned int auiID);
-    virtual ~HorseCameraState();
+    virtual ~HorseCameraState() {}
     virtual void Begin();
     virtual void End();
     virtual bool GetFreeRotationMode() const;

@@ -1,5 +1,8 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/nifloatdata.h"
+#include "gamebryo/corelibs/nianimation/niposdata.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"

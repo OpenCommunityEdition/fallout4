@@ -19,10 +19,16 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
+#ifdef BETAVERSION
+    virtual const char *GetDebugName() const;
+#else
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
+#endif
     static const unsigned int uiTypeID = MUSC_ID;
 private:
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };

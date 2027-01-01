@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include <string.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSBitField.h"
 
 // An array of bits. Up to 32 of them need no memory of their own.
 template <class Allocator>
@@ -104,6 +108,8 @@ void BSBitField<Allocator>::InitArray(unsigned int auiNumBits) {
 
 template <class Allocator>
 void BSBitField<Allocator>::DestroyArray() {
+    BSASSERT(159, (uiArraySize > 1) == (Allocator::QBuffer() != nullptr),
+             "Buffer should be allocated if and only if bit array won't fit within class");
     if (uiArraySize > 1) {
         Allocator::Deallocate();
         Data.pArray = nullptr;

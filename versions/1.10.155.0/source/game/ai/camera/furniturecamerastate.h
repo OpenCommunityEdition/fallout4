@@ -14,7 +14,9 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class FurnitureCameraState : public ThirdPersonState {
 public:
-    FurnitureCameraState(TESCamera & arCamera, unsigned int auiID);
+    FurnitureCameraState(TESCamera &arCamera, unsigned int auiID)
+        : ThirdPersonState(arCamera, auiID), fOrigSittingHeading(0.0f), FocusTranslate(NiPoint3::ZERO), fZoom(0.0f), fPitch(0.0f), fYaw(0.0f), bIgnoreFurnitureEnterStop(false),
+          bUseCurrentHeading(false), bPrevAllowAutoVanity(false) {}
     virtual ~FurnitureCameraState();
     virtual void Begin();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

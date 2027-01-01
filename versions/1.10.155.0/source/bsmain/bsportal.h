@@ -66,4 +66,7 @@ public:
 protected:
     BSMultiBoundRoom *pMultiBoundRoom[2];
     NiPointer<BSPortalSharedNode> spSharedGeometry;
+#ifdef BETAVERSION
+    unsigned __int64 uiUserData;
+#endif
 };

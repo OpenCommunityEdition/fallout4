@@ -24,7 +24,7 @@ public:
     void LowerBow();
     bool CheckRange() const;
     bool CheckAim() const;
-    BGSEquipIndex QEquipIndex() const;
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

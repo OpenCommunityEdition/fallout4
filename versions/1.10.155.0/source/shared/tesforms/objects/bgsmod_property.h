@@ -2,7 +2,7 @@
 #include "bscore/bsassert.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Property.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formcomponents\\../TESForms/Objects/BGSMod_Property.h"
 
 class BSFixedString;
 class TESForm;
@@ -33,6 +33,8 @@ enum TYPE {
     T_PAIR,
     T_COUNT,
 };
+
+extern const char *TypeNameA[];
 
 class InterpValue {
 public:
@@ -82,7 +84,7 @@ public:
     int StepValue(int afValue, int afBaseValue, unsigned char acRank) const;
     float StepValue(float afValue, float afBaseValue, unsigned char acRank) const;
     float GetFloat(unsigned char acRank) const {
-        BSASSERT(185, eType == T_FLOAT, "Property is not a float");
+        BSASSERT(185, QType() == T_FLOAT, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_FLOAT]);
         return Data.mm.Min.f + sStep * 0.01f * (acRank ? acRank - 1 : 0);
     }
     void Set(int);
@@ -91,16 +93,37 @@ public:
     void Set(const char *apValue, BGSMod::Property::OP aeOP);
     void Set(bool, bool, BGSMod::Property::OP);
     void Set(float, float, BGSMod::Property::OP);
-    bool GetBool(unsigned char) const { return Data.mm.Min.i != 0; }
-    TESForm *GetForm(unsigned char acRank) const { return Data.pform; }
-    int GetInt(unsigned char acRank) const;
-    int GetEnum() const { return Data.mm.Min.i; }
-    unsigned int GetPairFormID() const;
+    bool GetBool(unsigned char) const {
+        BSASSERT(211, QType() == T_BOOL, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_BOOL]);
+        return Data.mm.Min.i != 0;
+    }
+    TESForm *GetForm(unsigned char acRank) const {
+        BSASSERT(240, QType() == T_FORM, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_FORM]);
+        return Data.pform;
+    }
+    int GetInt(unsigned char acRank) const {
+        BSASSERT(267, QType() == T_INT, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_INT]);
+        return Data.mm.Min.i - static_cast<int>(sStep * -0.01f * (acRank ? acRank - 1 : 0));
+    }
+    int GetEnum() const {
+        BSASSERT(291, QType() == T_ENUM, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_ENUM]);
+        return Data.mm.Min.i;
+    }
+    unsigned int GetPairFormID() const {
+        BSASSERT(311, QType() == T_PAIR, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_PAIR]);
+        return Data.fv.iFormID;
+    }
     TESForm *GetPairForm() const;
-    float GetPairValue(unsigned char acRank) const { return Data.fv.fValue + sStep * 0.01f * (acRank ? acRank - 1 : 0); }
+    float GetPairValue(unsigned char acRank) const {
+        BSASSERT(322, QType() == T_PAIR, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_PAIR]);
+        return Data.fv.fValue + sStep * 0.01f * (acRank ? acRank - 1 : 0);
+    }
     void SetPair(TESForm *, float, BGSMod::Property::OP);
     void SetPair(unsigned int, float, BGSMod::Property::OP);
     bool Compare(const BGSMod::Property::Mod &arMod) const;
+#ifdef BETAVERSION
+    bool TestType(const char *apName) const;
+#endif
     int QMinI() const { return Data.mm.Min.i; }
     int QMaxI() const { return Data.mm.Max.i; }
     float QMinF() const { return Data.mm.Min.f; }
@@ -119,9 +142,12 @@ public:
     void SetInvalid();
     void ClearData();
 protected:
-    BSFixedString &QDataAsBSFixedString();
+    BSFixedString &QDataAsBSFixedString() { return reinterpret_cast<BSFixedString &>(Data); }
 public:
-    const BSFixedString &QDataAsBSFixedString() const;
+    const BSFixedString &QDataAsBSFixedString() const {
+        BSASSERT(380, QType() == T_STRING, "Type missmatch %s instead of %s", TypeNameA[QType()], TypeNameA[T_STRING]);
+        return reinterpret_cast<const BSFixedString &>(Data);
+    }
 
     template <class T>
     void Apply(T &arData, const T &arBaseData, unsigned char acRank) const {

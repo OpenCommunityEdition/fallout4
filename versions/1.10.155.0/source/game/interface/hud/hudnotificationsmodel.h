@@ -10,6 +10,9 @@
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/hud/hudnotificationevents.h"
+#ifdef BETAVERSION
+class HUDNotificationsOverlay;
+#endif
 
 class BSTArrayHeapAllocator;
 class CanDisplayNextHUDObjective;
@@ -31,7 +34,11 @@ template <class T> class BSTEventSource;
 namespace nsHUDTypes { class NotificationInfo; }
 
 class HUDNotificationsModel : public BSTEventSink<HUDExperienceUpdateEvent>, public BSTEventSink<HUDNotificationEvent>,
+#ifdef BETAVERSION
+        public BSTEventSink<HUDModeEvent>, public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDNotificationsOverlay> > {
+#else
         public BSTEventSink<HUDModeEvent>, public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     typedef BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32> XPChangeArena;
     HUDNotificationsModel();

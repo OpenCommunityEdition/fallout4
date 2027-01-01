@@ -72,6 +72,18 @@ public:
     virtual unsigned __int64 TotalSize(const void *apPointer) const;
     virtual void GetHeapStats(HeapStats *apStats, bool abFullBlockInfo);
     virtual bool ShouldTrySmallBlockPools(unsigned __int64, MEM_CONTEXT);
+#ifdef BETAVERSION
+    virtual void WalkBlocks(IMemoryStoreBase::IBlockWalker &arBlockWalker);
+    virtual int OutputBucketInfo(IMemoryManagerFile *apFile);
+    virtual int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk);
+    virtual void CheckHeapIntegrity();
+    virtual void SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &arContext) const;
+    virtual void SetBlockAllocCheckPoint(const void *apBlock, unsigned int auiCheckPoint);
+    virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
+    virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiCallStackRecord);
+    virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+#endif
 private:
     bool QPtrInSource(const void *apPtr) const;
     bool QPtrInRows(const void *apPtr) const;

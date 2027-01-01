@@ -18,6 +18,8 @@ class ShowingDialogueSpeechChallengeAnim;
 class UIMessage;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
+extern char g_pDialogueMenuNameA[];
+
 class DialogueMenu : public GameMenuBase {
 public:
     DialogueMenu(const UIMessage &);

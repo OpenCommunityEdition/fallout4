@@ -13,6 +13,9 @@
 #include "game/interface/pipboystatusdata.h"
 #include "game/interface/pipboythrottlemanager.h"
 #include "game/interface/pipboyworkshopdata.h"
+#ifdef BETAVERSION
+#include "bsmain/bslog.h"
+#endif
 
 class BSBinarySerializer;
 class BSFixedString;
@@ -103,4 +106,7 @@ private:
     PipboyStatusData StatusData;
     PipboyDataGroup *DataGroups[11];
     PipboyThrottleManager ThrottleManager;
+#ifdef BETAVERSION
+    BSLog Log;
+#endif
 };

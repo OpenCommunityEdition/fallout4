@@ -1,8 +1,10 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
+#include <string.h>
 
 class NiRTTI;
 class NiSequence;

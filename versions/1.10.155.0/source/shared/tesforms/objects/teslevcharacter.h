@@ -19,6 +19,9 @@ public:
     TESLevCharacter();
     virtual ~TESLevCharacter();
     virtual bool Load(TESFile *apFile);
+#ifdef BETAVERSION
+    virtual void ErrorCheckList(TESForm *apOwner) const;
+#endif
     virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &);
     virtual void UnClone3D(TESObjectREFR *);
     virtual int GetMaxLevelDifference();

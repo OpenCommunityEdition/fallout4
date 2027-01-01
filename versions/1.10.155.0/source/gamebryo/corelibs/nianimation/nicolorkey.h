@@ -31,14 +31,14 @@ public:
     static NiColorA GenInterp(float fTime, NiColorKey *pkKeys, NiAnimationKey::KeyType eType, unsigned int uiNumKeys, unsigned int &uiLastIdx, unsigned char ucSize);
     NiColorKey *GetKeyAt(unsigned int uiIndex, unsigned char ucSize);
     static unsigned char GetKeySize(NiAnimationKey::KeyType eType);
-    static void (*GetInterpFunction(NiAnimationKey::KeyType eType))(float, const NiAnimationKey *, const NiAnimationKey *, void *);
-    static NiAnimationKey *(*GetCreateFunction(NiAnimationKey::KeyType eType))(NiStream &, unsigned int);
-    static void (*GetSaveFunction(NiAnimationKey::KeyType eType))(NiStream &, NiAnimationKey *, unsigned int);
-    static bool (*GetEqualFunction(NiAnimationKey::KeyType eType))(const NiAnimationKey &, const NiAnimationKey &);
-    static void (*GetCopyFunction(NiAnimationKey::KeyType))(NiAnimationKey *, const NiAnimationKey *);
-    static NiAnimationKey *(*GetArrayFunction(NiAnimationKey::KeyType))(unsigned int);
-    static void (*GetDeleteFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *);
-    static bool (*GetInsertFunction(NiAnimationKey::KeyType))(float, NiAnimationKey *&, unsigned int &);
+    static NiAnimationKey::InterpFunction GetInterpFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CreateFunction GetCreateFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::SaveFunction GetSaveFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::EqualFunction GetEqualFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CopyFunction GetCopyFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::ArrayFunction GetArrayFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::DeleteFunction GetDeleteFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InsertFunction GetInsertFunction(NiAnimationKey::KeyType eType);
     static void SetDefault(const NiColorA &);
 protected:
     NiColorKey(float, const NiColorA &);

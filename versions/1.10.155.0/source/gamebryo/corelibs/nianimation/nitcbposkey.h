@@ -43,3 +43,5 @@ protected:
     NiPoint3 m_A;
     NiPoint3 m_B;
 };
+
+#include "gamebryo/corelibs/nianimation/nitcbposkey.inl"

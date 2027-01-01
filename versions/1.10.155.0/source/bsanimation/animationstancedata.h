@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+#include <windows.h>
+#endif
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"

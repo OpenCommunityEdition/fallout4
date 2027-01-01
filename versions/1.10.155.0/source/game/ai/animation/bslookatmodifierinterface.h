@@ -1,6 +1,10 @@
 #pragma once
 #include "bscore/bstsingleton.h"
 #include "havok/source/behavior/custom/modifier/bslookat/bsilookatmodifiersingleton.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#endif
 
 class BSLookAtModifierInterface;
 class hkBool;
@@ -17,4 +21,8 @@ public:
 private:
     virtual void GetTargetInfoImpl(const hkbContext & arContextC, hkBool & arHasTarget, hkVector4f & arTargetLocation);
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext & arContext, hkVector4f & arLocation);
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;
+    bool ShowDebugGeometry;
+#endif
 };

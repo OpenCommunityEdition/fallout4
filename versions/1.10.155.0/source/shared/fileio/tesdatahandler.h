@@ -348,6 +348,9 @@ protected:
     bool bDontRemoveIDs;
     unsigned char ucGameSettingsLoadState;
     TESRegionDataManager *pRegionDataManager;
+#ifdef BETAVERSION
+    char cDeferredHotLoadPluginName[260];
+#endif
 };
 
 struct TESDataHandlerPostBuildFileListEvent {

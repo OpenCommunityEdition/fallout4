@@ -7,6 +7,9 @@
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
 #include "game/interface/menus/multiactivatemenu.h"
+#ifdef BETAVERSION
+class HUDPickRefOverlay;
+#endif
 
 class BSFixedString;
 class ButtonEvent;
@@ -32,7 +35,11 @@ struct TESCommandModeEnterEvent;
 struct TESCommandModeExitEvent;
 template <class T> class BSTEventSource;
 
+#ifdef BETAVERSION
+class HUDRolloverModel : public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay> >, public BSTEventSink<TESCommandModeEnterEvent>,
+#else
 class HUDRolloverModel : public nsUIDebug::UIDebugLogger_NoOp, public BSTEventSink<TESCommandModeEnterEvent>,
+#endif
         public BSTEventSink<TESCommandModeExitEvent>, public BSInputEventUser {
 public:
     HUDRolloverModel();

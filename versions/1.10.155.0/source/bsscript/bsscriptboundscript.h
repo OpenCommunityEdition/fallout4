@@ -99,8 +99,17 @@ public:
     bool operator==(const BoundScript &arOther) const;
     bool operator!=(const BoundScript &) const;
     unsigned int QPropertyCount() const { return uiPropertyCount; }
-    PropertySetting &QProperty(unsigned int auiIndex) { return reinterpret_cast<PropertySetting *>(this + 1)[auiIndex]; }
-    const PropertySetting &QProperty(unsigned int auiIndex) const { return reinterpret_cast<const PropertySetting *>(this + 1)[auiIndex]; }
+
+    const PropertySetting &QProperty(unsigned int auiIndex) const {
+        BSASSERT(173, auiIndex < uiPropertyCount, "Property index out of range on BoundScript");
+        return reinterpret_cast<const PropertySetting *>(this + 1)[auiIndex];
+    }
+
+    PropertySetting &QProperty(unsigned int auiIndex) {
+        BSASSERT(182, auiIndex < uiPropertyCount, "Property index out of range on BoundScript");
+        return reinterpret_cast<PropertySetting *>(this + 1)[auiIndex];
+    }
+
     void RemoveProperty(unsigned int auiPropIndex);
     bool ReplaceProperty(unsigned int auiPropToReplaceIndex, const BSFixedString &asNewPropName, SimpleValue aNewPropValue);
     unsigned int GetPropertyIndex(const BSFixedString &arName) const;

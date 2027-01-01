@@ -32,3 +32,5 @@ public:
 protected:
     NiQuaternion m_IntQuat;
 };
+
+#include "gamebryo/corelibs/nianimation/nibezrotkey.inl"

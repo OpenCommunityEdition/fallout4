@@ -97,4 +97,8 @@ protected:
     bool bDead;  // 0x2db
     SEX eSex;  // 0x2dc
     BSFaceGenAnimationData::LIP_SYNC_STATE ucLipSynchState;  // 0x2e0
+#ifdef BETAVERSION
+    bool bFaceEmotionalStateEnabled;  // 0x2e4
+    bool bSpeechIsForced;  // 0x2e5
+#endif
 };

@@ -11,6 +11,8 @@ class TESObjectREFR;
 class UIMessage;
 template <int T, int U> class BSUntypedPointerHandle;
 
+extern char g_pSitWaitMenuNameA[];
+
 class SitWaitMenu : public GameMenuBase {
 public:
     SitWaitMenu(const UIMessage &);

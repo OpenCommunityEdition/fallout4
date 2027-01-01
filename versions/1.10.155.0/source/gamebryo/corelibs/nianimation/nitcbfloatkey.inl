@@ -1,0 +1,1 @@
+inline NiTCBFloatKey::NiTCBFloatKey() {}

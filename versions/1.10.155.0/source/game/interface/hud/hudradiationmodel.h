@@ -8,6 +8,9 @@
 #include "bsmenu/uidebug.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/countdowntimer.h"
+#ifdef BETAVERSION
+class HUDRadiationOverlay;
+#endif
 
 class ActiveEffect;
 struct CurrentRadiationSourceCount;
@@ -45,7 +48,11 @@ struct CurrentRadiationSourceCount : public BSTValueEvent<unsigned int> {
 };
 
 class HUDRadiationModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>,
+#ifdef BETAVERSION
+        public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay> > {
+#else
         public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     typedef BSStaticStringT<22> RadiationSoundString;
     typedef BSTSmallArray<PlayerRadiationDamageData, 16> PlayerRadiationDamageDataArray;

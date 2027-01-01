@@ -49,6 +49,14 @@ public:
         BSResource::ID ID;
         unsigned int uiIndex;
         unsigned int uiPriority;
+#ifdef BETAVERSION
+        unsigned int uiArrayWidth;
+        unsigned int uiArrayHeight;
+        unsigned int uiSourceWidth;
+        unsigned int uiSourceHeight;
+        bool bFormatMismatch;
+        bool bIncompatible;
+#endif
         bool bSuccess;
     };
     virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc *apToLoadA, unsigned int auiLoadCount);

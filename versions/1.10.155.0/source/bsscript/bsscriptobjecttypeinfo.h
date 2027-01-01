@@ -43,6 +43,7 @@ public:
     public:
         UserFlagInfo(const BSFixedString &arsName, bool abSetOnObject) {
             new (&uiData) BSFixedString(arsName);
+            BSASSERT(252, (uiData & uiSetOnObjectFlagC) == 0, "Need a free bit for the bool");
             uiData |= abSetOnObject;
         }
 
@@ -58,7 +59,7 @@ public:
 
         void QName(BSFixedString &) const;
 
-        bool QSetOnObject() const { return (uiData & uiSetOnObjectFlagC) != 0; }
+        bool QSetOnObject() const { return (uiData & uiSetOnObjectFlagC) ? true : false; }
 
     private:
         UserFlagInfo &operator=(const UserFlagInfo &);
@@ -213,7 +214,11 @@ public:
     BSContainer::ForEachResult ForEachPropertyGroup(T &arFunctor, ParentTraversalOrder aeTraverseParents) const;
 
 private:
-    ObjectTypeInfo(const BSFixedString &asName);
+    ObjectTypeInfo(const BSFixedString &asName)
+        : sName(asName), sDocString(BSFixedString::QEmptyString()), eLinkedValid(NOT_LINKED), bConst(false), uiUserFlagCount(0),
+          uiVariableCount(0), uiVariableUserFlagCount(0), uiInitialValueCount(0), uiPropertyCount(0), uiStaticFunctionCount(0),
+          uiEmptyStateMemberFunctionCount(0), uiNamedStateCount(0), uiInitialState(0), pData(0) {}
+
     ObjectTypeInfo(const ObjectTypeInfo &asName);
     ObjectTypeInfo &operator=(const ObjectTypeInfo &);
     void Clear(bool abForReload);
@@ -350,7 +355,7 @@ private:
 template <class T>
 const T *ObjectTypeInfo::BinarySearch(const T *apBase, unsigned int auiCount, const char *asName) const {
     const T *pResult = 0;
-    BSASSERT(426, eLinkedValid != NOT_LINKED, "Object must be linked or linking to use this function");
+    BSASSERT(426, eLinkedValid != NOT_LINKED, "Can't search an unlinked type");
     if (auiCount > 0) {
         unsigned int uiLow = 0;
         unsigned int uiHigh = auiCount;

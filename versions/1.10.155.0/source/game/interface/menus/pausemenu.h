@@ -21,6 +21,8 @@ enum SWF_CODE_FUNCS {
 
 }  // namespace nsPauseMenu
 
+extern char g_pPauseMenuNameA[];
+
 class PauseMenu : public StartMenuBase {
 public:
     PauseMenu(const UIMessage &);

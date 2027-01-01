@@ -7,6 +7,9 @@
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
+#ifdef BETAVERSION
+class HUDEnemyHealthOverlay;
+#endif
 
 class Actor;
 class HUDEnemyHealthDisplayEvent;
@@ -18,7 +21,11 @@ class VATSForcedEnemyHealthPercentEvent;
 template <class T> class NiPointer;
 template <int T, int U> class BSUntypedPointerHandle;
 
+#ifdef BETAVERSION
+class HUDTargetHealthModel : public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay> > {
+#else
 class HUDTargetHealthModel : public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     HUDTargetHealthModel() : eCurrentTargetType(EnemyHealthTargetType::NO_TARGET) {}
     void UpdateHUDModel();

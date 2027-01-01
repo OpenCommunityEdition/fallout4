@@ -8,6 +8,10 @@
 #include "game/ai/combat/combatpathbuilder.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+class CombatCoveredPathDebugData;
+class CombatDebugText;
+#endif
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -59,6 +63,9 @@ public:
     virtual bool GetPathDestination(BSPathingLocation & arDestination) const;
     virtual bool GetPathDistance(float & arfPathDistance) const;
     virtual bool CheckFinalPathSegment() const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     const NiPointer<CombatPath> & QCoveredPath() const { return spCoveredPath; }
     void ProcessEvent(CombatSuppressiveFireRequest & arRequest);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -95,7 +102,8 @@ protected:
 
 class CombatCoveredPathParameters {
 public:
-    CombatCoveredPathParameters(float afAdvanceDistance, float afStopDistance, float afActorHeading, unsigned int auiCoverKey);
+    CombatCoveredPathParameters(float afAdvanceDistance, float afStopDistance, float afActorHeading, unsigned int auiCoverKey)
+        : fAdvanceDistance(afAdvanceDistance), fStopDistance(afStopDistance), fActorHeading(afActorHeading), uiCoverKey(auiCoverKey) {}
     float QAdvanceDistance() const { return fAdvanceDistance; }
     float QStopDistance() const { return fStopDistance; }
     float QActorHeading() const { return fActorHeading; }
@@ -117,7 +125,11 @@ public:
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     static const char * GetRequestType();
-    static unsigned int GetClassType();
+
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CoveredPath");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatCoverSearch> spCoverSearch;  // 0x8
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x10
@@ -152,6 +164,9 @@ protected:
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x170
     CombatCoveredPathParameters Parameters;  // 0x178
     unsigned int uiPathNode;  // 0x188
+#ifdef BETAVERSION
+    NiPointer<CombatCoveredPathDebugData> spCoveredPathDebugData;  // 0x1a0
+#endif
 };
 
 class CombatPathBuilderCovered : public CombatPathBuilder {

@@ -14,6 +14,9 @@ public:
     virtual unsigned int AddGroup(unsigned int, unsigned short *, unsigned int, float) = 0;
     virtual void RemoveGroup(unsigned int) = 0;
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     BSInstanceTriShape() {}
     BSInstanceTriShape(void *apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount) :
         BSTriShape(apRendererData, auiVertexDesc, auiVertexCount, auiTriangleCount) {

@@ -26,6 +26,8 @@ struct Event {
 
 }  // namespace HoursPassed
 
+extern char g_pSleepWaitMenuNameA[];
+
 class SleepWaitMenu : public GameMenuBase, public BSTEventSink<BGSAppPausedEvent> {
 public:
     SleepWaitMenu(const UIMessage &);

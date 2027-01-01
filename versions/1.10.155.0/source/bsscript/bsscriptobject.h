@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptObject.h"
 
 class BSFixedString;
 class BSStorage;
@@ -97,8 +101,17 @@ private:
     void DumpVarsPointingAtObjToLog(const char *apLinePrefix, unsigned __int64 aObject, ErrorLogger &arLogger) const;
     const Variable *QVariables() const { return reinterpret_cast<const Variable *>(this + 1); }
     Variable *QVariables() { return reinterpret_cast<Variable *>(this + 1); }
-    const Variable &GetVariableViaIndex(unsigned int auiIndex) const { return QVariables()[auiIndex]; }
-    Variable &GetVariableViaIndex(unsigned int auiIndex) { return QVariables()[auiIndex]; }
+
+    Variable &GetVariableViaIndex(unsigned int auiIndex) {
+        BSASSERT(212, auiIndex < pType->GetVariableCount(), "Script member variable index out of range");
+        return QVariables()[auiIndex];
+    }
+
+    const Variable &GetVariableViaIndex(unsigned int auiIndex) const {
+        BSASSERT(221, auiIndex < pType->GetVariableCount(), "Script member variable index out of range");
+        return QVariables()[auiIndex];
+    }
+
     void SetHandle(unsigned __int64 ahNewHandle);
     static IObjectHandlePolicy *pHandlePolicy;
     static const unsigned int uiLockFlagC = 1;

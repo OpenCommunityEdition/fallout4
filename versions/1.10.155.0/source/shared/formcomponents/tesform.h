@@ -223,7 +223,9 @@ public:
     }
 #endif
     virtual const char *GetFormEditorID() const { return ""; }
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *apEditorID) { return true; }
+#endif
     virtual bool IsParentForm();
     virtual bool IsParentFormTree();
     virtual bool IsFormTypeChild(unsigned char) { return false; }

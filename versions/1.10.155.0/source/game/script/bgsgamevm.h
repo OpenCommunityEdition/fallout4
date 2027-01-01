@@ -5,6 +5,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
 #include "bsscript/bsscriptcompiledscriptloader.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
@@ -18,6 +19,9 @@
 #include "game/script/bgsgamescriptobjectbindpolicy.h"
 #include "game/script/bgsgamescriptprofiler.h"
 #include "game/script/bgsgamescriptsavepatcher.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Game/Script/BGSGameVM.h"
 
 class BSFixedString;
 class BSStorage;
@@ -92,11 +96,11 @@ public:
     void DispatchRenderSafeCalls(float afDispatchBudgetMS);
     void DispatchPostRenderCalls(float afDispatchBudgetMS);
     void ForceFullUpdate(float aTimeInMS);
-    void QVM(BSTSmartPointer<BSScript::IVirtualMachine> &arVM) const;
-    GameScript::FragmentSystem &QFragmentSystem();
-    GameScript::ObjectBindPolicy &QObjectBindPolicy();
-    GameScript::HandlePolicy &QHandlePolicy();
-    void LogMessage(const char *asMsg, BSScript::ErrorLogger::Severity aeSeverity);
+    void QVM(BSTSmartPointer<BSScript::IVirtualMachine> &arVM) const { arVM = pImpl; }
+    GameScript::FragmentSystem &QFragmentSystem() { return kFragmentSystem; }
+    GameScript::ObjectBindPolicy &QObjectBindPolicy() { return kObjectBindPolicy; }
+    GameScript::HandlePolicy &QHandlePolicy() { return kHandlePolicy; }
+    void LogMessage(const char *asMsg, BSScript::ErrorLogger::Severity aeSeverity) { kLogger.PostError(asMsg, aeSeverity); }
     bool OpenUserLog(const BSFixedString &asLogName);
     void CloseUserLog(const BSFixedString &asLogName);
     bool LogToUserLog(const BSFixedString &asLogName, const char *asMsg, BSScript::ErrorLogger::Severity aeSeverity);
@@ -117,8 +121,17 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BSScript::StatsEvent &, BSTEventSource<BSScript::StatsEvent> *);
     void ForceReleaseObject(unsigned __int64 aObject);
-    void RegisterForStatsEvent(BSTEventSink<GameScript::StatsEvent> *apSink);
-    void UnregisterForStatsEvent(BSTEventSink<GameScript::StatsEvent> *apSink);
+
+    void RegisterForStatsEvent(BSTEventSink<GameScript::StatsEvent> *apSink) {
+        AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 242);
+        BSTEventSource<GameScript::StatsEvent>::RegisterSink(apSink);
+    }
+
+    void UnregisterForStatsEvent(BSTEventSink<GameScript::StatsEvent> *apSink) {
+        AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 243);
+        BSTEventSource<GameScript::StatsEvent>::UnregisterSink(apSink);
+    }
+
     void StartSaveLoad();
     void EndSaveLoad();
     void SaveGame(BSStorage &arStorage);
@@ -236,3 +249,5 @@ private:
     unsigned int uiLastWarningTime;
     unsigned int uiOverflowFlags;
 };
+
+inline void QGlobalScriptVM(BSTSmartPointer<BSScript::IVirtualMachine> &arVM) { GameVM::QInstance().QVM(arVM); }

@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/nifloatcontroller.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 
 class NiCloningProcess;
 class NiFloatData;
@@ -33,3 +34,5 @@ protected:
 public:
     static const NiRTTI ms_RTTI;
 };
+
+#include "gamebryo/corelibs/nianimation/nirollcontroller.inl"

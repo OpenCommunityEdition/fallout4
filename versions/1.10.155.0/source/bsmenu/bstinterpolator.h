@@ -19,7 +19,7 @@ public:
 
     bool QFinished() const { return bFinished; }
     T QFinishValue() const { return Finish; }
-    bool GetInitialized() const { return fDuration != 0.0f; }
+    bool GetInitialized() const { return fStartTime != 0.0f; }
 
 protected:
     float GetInterpolationValue();
@@ -49,7 +49,7 @@ public:
     EaseOutInterpolator() {}
 
     float operator()(float afPercent) const {
-        float fPercent = BSCos((1.0f - afPercent) * 1.5707964f);
+        float fPercent = BSCos((3.1415927f - afPercent * 3.1415927f) * 0.5f);
         BSClamp(fPercent, 0.0f, 1.0f);
         return fPercent;
     }

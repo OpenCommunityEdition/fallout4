@@ -9,6 +9,7 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/gameenums.h"
 #include "shared/misc/bgsinventoryinterface.h"
@@ -34,7 +35,6 @@ class TESObjectREFR;
 struct InvInterfaceStateChangeEvent;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T, class U> struct BSTTuple;
-template <class T> class BSPointerHandleSmartPointer;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace InventoryUserUIUtils { class ItemSorter; struct ItemChangeComparator; struct TheBestFunctor; }
 namespace Scaleform { namespace GFx { class Value; }}

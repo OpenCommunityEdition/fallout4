@@ -9,6 +9,8 @@ class BGSSaveGameBuffer;
 class BSTArrayHeapAllocator;
 class UIMessage;
 
+extern char g_pTutorialMenuNameA[];
+
 class TutorialMenu : public GameMenuBase {
 public:
     TutorialMenu(const UIMessage &);

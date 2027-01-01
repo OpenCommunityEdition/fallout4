@@ -36,7 +36,7 @@ public:
     void Read(BSPathingStreamRead & arStream);
     void Write(BSPathingStreamWrite & arStream);
     void FixupNumericIDs(BSPathingNumericIDVisitor & arVisitor);
-    unsigned int GetNavMeshID() const;
+    unsigned int GetNavMeshID() const { return NavMeshID; }
     void SetNavMeshID(unsigned int);
     bool HasNavMesh() const;
     bool GetNavMesh(BSNavmesh *& aReturnNavMeshPtr) const;

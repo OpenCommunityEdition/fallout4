@@ -12,7 +12,9 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent {
 public:
     struct StateData {
-        StateData();
+        StateData()
+            : MovementDirectionEuler(NiPoint3::ZERO), fMovementSpeedMult(0.0f), MovementRotationSpeedMult(NiPoint3::ZERO), fMovementDirectionEulerTimeLeft(0.0f),
+              fMovementSpeedMultTimeLeft(0.0f), fMovementRotationSpeedMultTimeLeft(0.0f) {}
         NiPoint3 MovementDirectionEuler;  // 0x0
         float fMovementSpeedMult;  // 0xc
         NiPoint3 MovementRotationSpeedMult;  // 0x10

@@ -27,3 +27,5 @@ public:
     NiStepBoolKey(float, const bool);
     NiStepBoolKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nistepboolkey.inl"

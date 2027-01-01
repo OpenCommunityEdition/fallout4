@@ -24,6 +24,8 @@ class UIMessage;
 struct IdleInputEvent;
 template <class T> class BSTEventSource;
 
+extern char g_pPipboyMenuNameA[];
+
 class PipboyMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<IdleInputEvent> {
 public:
     PipboyMenu(const UIMessage &);

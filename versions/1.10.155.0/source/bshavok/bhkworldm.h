@@ -9,6 +9,9 @@ struct hknpWorldCinfo;
 class bhkWorldM : public bhkWorld {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     bhkWorldM(const hknpWorldCinfo &arInfo, const hkVector4f &arWorldSize, const hkVector4f &arBorderSize);
     virtual ~bhkWorldM();
     const hkVector4f &QWorldTotalSize() const;

@@ -173,7 +173,7 @@ enum class ArchetypePendingChangeType : unsigned char {
 };
 
 struct DetectionEvent {
-    DetectionEvent();
+    DetectionEvent() : iActionValue(0), Location(NiPoint3::ZERO), fTimeStamp(-FLT_MAX), hRef(BSUntypedPointerHandle<>::hNull) {}
     int iActionValue;  // 0x0
     NiPoint3 Location;  // 0x4
     AITimeStamp fTimeStamp;  // 0x10
@@ -958,7 +958,7 @@ public:
     void SetCurrentProcessIdle(TESIdleForm * apIdle);
     ArchetypePendingChangeType GetArchetypeChangeType() const;
     void SetArchetypeChangeType(const ArchetypePendingChangeType & aeAnimArchetypeChangeTypeC);
-    void ClearArchetypeChangeType();
+    void ClearArchetypeChangeType() { SetArchetypeChangeType(ArchetypePendingChangeType()); }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentProcessIdleTarget() const;
     void SetCurrentProcessIdleTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void ModTrackedDamage(Actor * apAggressor, float afAmount);

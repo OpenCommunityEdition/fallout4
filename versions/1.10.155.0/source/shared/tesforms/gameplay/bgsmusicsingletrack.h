@@ -3,6 +3,9 @@
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceid.h"
 #include "shared/tesforms/gameplay/bgsmusictrack.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 class BSTArrayHeapAllocator;
 class TESFile;
@@ -31,6 +34,10 @@ private:
     virtual void DoClearDucking();
     virtual float GetDurationImpl() const;
     bool ShouldPlayFinale() const { return CuePointsA.QSize() != 0 && FinaleID.QFile() != 0; }
+#ifdef BETAVERSION
+    BSFixedString Filename;
+    BSFixedString FinaleName;
+#endif
     BSResource::ID TrackID;
     BSResource::ID FinaleID;
     BSTArray<float, BSTArrayHeapAllocator> CuePointsA;

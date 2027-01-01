@@ -11,6 +11,9 @@ class BSSubIndexLandTriShape : public BSSubIndexTriShape {
 public:
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *);
+#endif
     void CopyMembers(BSSubIndexLandTriShape *, NiCloningProcess &);
     BSSubIndexLandTriShape();
     virtual ~BSSubIndexLandTriShape();

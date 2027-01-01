@@ -11,7 +11,7 @@ class TMenuFactory {
 public:
     TMenuFactory(void (*apfStaticUpdate)()) {
         UI::InitSDM();
-        UI::QInstance()->RegisterMenu(pMenuName, CreateMenu, apfStaticUpdate);
+        UI::QInstance().RegisterMenu(pMenuName, CreateMenu, apfStaticUpdate);
     }
 
     static IMenu *CreateMenu(const UIMessage &arMessage) {

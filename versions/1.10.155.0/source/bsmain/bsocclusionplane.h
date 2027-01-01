@@ -27,6 +27,11 @@ public:
     };
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(const NiPoint3 &akViewPoint, NiNode *apParentNode, const NiColorA &akBaseColor, bool abWithinFrustum);
+    virtual unsigned int GetDebugGeomLineSize();
+    virtual unsigned int GetDebugGeomShapeSize();
+#endif
     void CopyMembers(BSOcclusionPlane *pDest, NiCloningProcess &arProcess);
     BSOcclusionPlane(const NiPoint3 &arCenter, const NiPoint2 &arHalfExtents, const NiMatrix3 &arRotation);
     BSOcclusionPlane();

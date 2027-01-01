@@ -37,12 +37,18 @@ public:
 
 class CombatUnreachableTarget {
 public:
-    CombatUnreachableTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, const BGSWorldLocation & arTargetLocation, float afDistance);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
+    CombatUnreachableTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, const BGSWorldLocation &arTargetLocation, float afDistance)
+        : hTarget(ahTarget), TargetLocation(arTargetLocation), fDistance(afDistance), fTimeStamp(AITimer::QTimer()) {}
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const { return hTarget; }
     float QDistance() const { return fDistance; }
     const BGSWorldLocation & QTargetLocation() const { return TargetLocation; }
-    AITimeStamp QTimeStamp() const;
-    void SetLocation(const BGSWorldLocation & arTargetLocation, float afDistance);
+    AITimeStamp QTimeStamp() const { return fTimeStamp; }
+
+    void SetLocation(const BGSWorldLocation &arTargetLocation, float afDistance) {
+        TargetLocation = arTargetLocation;
+        fDistance = afDistance;
+    }
+
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -78,16 +84,16 @@ public:
     bool QTargetSuspected() const { return bTargetSuspected; }
     bool QTargetInvestigated() const { return bTargetInvestigated; }
     bool QTargetConfirmed() const { return bTargetConfirmed; }
-    bool QTargetUnknown() const;
+    bool QTargetUnknown() const { return bTargetLost && !bTargetSuspected; }
     bool QTargetLOS() const { return bTargetLOS; }
     bool QTarget360LOS() const { return bTarget360LOS; }
     bool QTargetObstructed() const { return bTargetObstructed; }
     ACTOR_LOS_LOCATION QTargetLOSLocation() const { return eTargetLOSLocation; }
     const NiPoint3 & QTargetLastSeenLocation() const { return TargetLastSeenLocation; }
     const NiPoint3 & QTargetLastVisibleLocation() const { return TargetLastVisibleLocation; }
-    AITimeStamp QTargetLastSeenTimeStamp() const;
+    AITimeStamp QTargetLastSeenTimeStamp() const { return fTargetLastSeenTimeStamp; }
     AITimeStamp QTargetLastDetectedTimeStamp() const;
-    AITimeStamp QTargetLastObstructedTimeStamp() const;
+    AITimeStamp QTargetLastObstructedTimeStamp() const { return fTargetLastObstructedTimeStamp; }
     bool GetTargetLastSeenLocation(NiPoint3 & arLastSeenLocation) const;
     bool GetTargetLastVisibleLocation(NiPoint3 & arLastVisibleLocation) const;
     bool GetTargetLastDetectedLocation(NiPoint3 & arLastDetectedLocation) const;
@@ -98,18 +104,18 @@ public:
     bool CheckTargetRecentlySeen() const;
     float QTargetVisibility() const { return fTargetVisibility; }
     bool GetInitializing() { return bInitializing; }
-    AITimeStamp GetLastAttackTimeStamp();
-    AITimeStamp GetLastAttackedTimeStamp();
-    AITimeStamp GetLastDamagedTimeStamp();
-    AITimeStamp GetLastIncapacitatedTimeStamp();
+    AITimeStamp GetLastAttackTimeStamp() { return fLastAttackTimeStamp; }
+    AITimeStamp GetLastAttackedTimeStamp() { return fLastAttackedTimeStamp; }
+    AITimeStamp GetLastDamagedTimeStamp() { return fLastDamagedTimeStamp; }
+    AITimeStamp GetLastIncapacitatedTimeStamp() { return fLastIncapacitatedTimeStamp; }
     float GetThreatScore() { return fThreatScore; }
     const BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> * QAnticipatedThreatArray() const { return &AnticipatedThreatArray; }
     float GetThreatRatio();
     CombatThreat * GetAnticipatedThreat(unsigned int auiThreatType) const;
     void UpdateAnticipatedThreats();
     void UpdateMissedThreats();
-    void SetPathStartedTimeStamp(float afTime);
-    AITimeStamp QPathStartedTimeStamp() const;
+    void SetPathStartedTimeStamp(float afTime) { fPathStartedTimeStamp = afTime; }
+    AITimeStamp QPathStartedTimeStamp() const { return fPathStartedTimeStamp; }
     bool CheckMovement(const BGSWorldLocation & arWorldLocation);
     void AddUnreachableLocation(const BGSWorldLocation & arWorldLocation);
     bool IsLocationUnreachable(const BGSWorldLocation & arWorldLocation, float afRadius);
@@ -130,17 +136,27 @@ public:
     bool IsHiding() const;
     bool CheckShouldHide() const;
     void UpdateDetection(Actor * apTarget, const DetectionState * apDetectionState);
-    bool IsTargetUnreachable(Actor * apTarget) const;
+    bool IsTargetUnreachable(Actor *apTarget) const { return GetUnreachableTargetDistance(apTarget) > 0.0f; }
     const CombatUnreachableTarget * GetUnreachableTarget(Actor * apTarget) const;
     float GetUnreachableTargetDistance(Actor * apTarget) const;
     const BGSWorldLocation & GetUnreachableTargetLocation(Actor * apTarget) const;
     float GetUnreachableTargetTime(Actor * apTarget) const;
-    unsigned int QUnreachableTargetCount() const;
-    const CombatUnreachableTarget & QUnreachableTarget(unsigned int auiIndex) const;
-    void RemoveUnreachableTarget(unsigned int auiIndex);
-    void AddUnreachableTarget(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance);
-    void AddUnreachableTarget(const BGSWorldLocation & arTargetWorldLoc, float afDistance);
-    void SetUnreachableTarget(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance);
+    unsigned int QUnreachableTargetCount() const { return UnreachableTargetArray.QSize(); }
+    const CombatUnreachableTarget &QUnreachableTarget(unsigned int auiIndex) const { return UnreachableTargetArray[auiIndex]; }
+    void RemoveUnreachableTarget(unsigned int auiIndex) { UnreachableTargetArray.Remove(auiIndex); }
+
+    void AddUnreachableTarget(Actor *apTarget, const BGSWorldLocation &arTargetWorldLoc, float afDistance) {
+        ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, true);
+    }
+
+    void AddUnreachableTarget(const BGSWorldLocation &arTargetWorldLoc, float afDistance) {
+        ModifyUnreachableTargetDistance(0, arTargetWorldLoc, afDistance, true);
+    }
+
+    void SetUnreachableTarget(Actor *apTarget, const BGSWorldLocation &arTargetWorldLoc, float afDistance) {
+        ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, false);
+    }
+
     void ModifyUnreachableTargetDistance(Actor * apTarget, const BGSWorldLocation & arTargetWorldLoc, float afDistance, bool abMax);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

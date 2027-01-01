@@ -1,13 +1,29 @@
 #pragma once
+#include "bscore/memorydefs.h"
 
 class IMemoryTracker;
 struct MemoryStats;
 
 class IMemoryStoreBase {
 public:
+    struct IBlockWalker;
+
     virtual ~IMemoryStoreBase();
     virtual unsigned __int64 Size(const void *) const = 0;
     virtual void GetMemoryStats(MemoryStats *) = 0;
+#ifdef BETAVERSION
+    // What each block is for, and where it came from.
+    virtual void WalkBlocks(IMemoryStoreBase::IBlockWalker &arWalker);
+    virtual void SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &areContext) const;
+    virtual void SetBlockFreeContext(void *apBlock, MEM_CONTEXT aeContext);
+    virtual void SetBlockAllocCheckPoint(const void *apBlock, unsigned int auiCheckPoint);
+    virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
+    virtual void SetBlockFreeCheckPoint(void *apBlock, unsigned int auiCheckPoint);
+    virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiStackTrace);
+    virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+    virtual void SetBlockFreeStackTrace(void *apBlock, unsigned int auiStackTrace);
+#endif
 private:
     virtual bool ContainsBlockImpl(const void *) const = 0;
 public:

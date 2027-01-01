@@ -195,7 +195,7 @@ public:
 class CombatDisableActionController : public CombatObject {
 public:
     CombatDisableActionController(Actor * apActor);
-    CombatDisableActionController();
+    CombatDisableActionController() {}
     virtual ~CombatDisableActionController();
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

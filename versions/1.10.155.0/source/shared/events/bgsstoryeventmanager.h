@@ -34,6 +34,19 @@ protected:
     bool bImmediate;  // 0x20
 };
 
+#ifdef BETAVERSION
+class BGSStoryEventDebugText {
+public:
+    BGSStoryEventDebugText(const BGSStoryEvent &arEvent, unsigned __int64 auiTimeStamp);
+    BGSStoryEventDebugText();
+    const BGSStoryEvent &QEvent() const;
+    unsigned __int64 QTimeStamp() const;
+protected:
+    BGSStoryEvent Event;
+    unsigned __int64 uiTimeStamp;
+};
+#endif
+
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> {
 public:
     BGSStoryEventManager();
@@ -65,4 +78,7 @@ protected:
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RegisteredEventIDMap;  // 0x18
     BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> EventArray;  // 0x48
     BSSpinLock EventArrayLock;  // 0x60
+#ifdef BETAVERSION
+    BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator> EventDebugTextArray;  // 0x70
+#endif
 };

@@ -4,8 +4,10 @@
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/gameenums.h"
+#include "game/misc/taskqueueinterface.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/enums.h"
 
@@ -59,8 +61,8 @@ public:
     void Update();
     void UpdateLow();
     void ChangeProcessLevel(PROCESS_TYPE aeOldLevel, PROCESS_TYPE aeNewLevel);
-    CombatHandlePtrProxy<Actor> GetAttacker() const;
-    CombatHandlePtrProxy<Actor> GetTarget() const;
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget); }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAttackerHandle() const { return hAttacker; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTargetHandle() const { return hTarget; }
     void TakeHit(Actor *, EffectItem *);
@@ -73,7 +75,7 @@ public:
     void DamagedByAttacker(Actor * apAttacker, float afDamage);
     void ActivatedReference(TESObjectREFR * apRef, TESBoundObject * apObject, int aiCount, bool abActivatedScriptOnly);
     void TargetChanged();
-    static bool ToggleCombatAI();
+    static bool ToggleCombatAI() { return bProcessCombat = !bProcessCombat; }
     static void DisplayCombatDebugText(CombatDebugText & arDebugText, Actor * apAttacker);
     void DisplayAttackerDebugText(const CombatDebugText & arDebugText) const;
     void DisplayDebugText(CombatDebugText & arDebugText);
@@ -94,7 +96,7 @@ public:
     CombatBehaviorController * QCombatBehaviorController() const { return pBehaviorController; }
     void SetCombatGroup(CombatGroup * apGroup) { pCombatGroup = apGroup; }
     void SetTarget(Actor * apTarget);
-    bool QTargetChanged() const;
+    bool QTargetChanged() const { return hTarget != hLastTarget; }
     bool CanChangeTarget() const;
     void UpdateTarget();
     void AddTargetSelector(CombatTargetSelector * apTargetSelector);
@@ -124,7 +126,7 @@ public:
     bool QInactive() const { return bInactive; }
     void SetInactive(bool abValue);
     bool QActive() const { return !bInactive && !bPaused; }
-    AITimeStamp QCombatStartTimeStamp() const;
+    AITimeStamp QCombatStartTimeStamp() const { return UpdateTimer.QStartTime(); }
     void AddAimController(CombatAimController * apAimController);
     void RemoveAimController(CombatAimController * apAimController);
     bool GetAimLocation(unsigned int auiOwnerID, NiPoint3 & arAimLocation) const;
@@ -149,6 +151,26 @@ public:
     void StopHoldPosition(TESPackage * apPackage);
     void AddDebugCombatArea(TESObjectREFR * apRef, const BGSWorldLocation & arWorldLocation, float afRadius);
     void RemoveDebugCombatArea();
+
+    template <class T>
+    void NotifyGroupMembers(const T &arEvent, Actor *apIgnoreMember) {
+        CombatAutoUnlockSpinlock unlock(QLock());
+        pCombatGroup->NotifyMembers(arEvent, apIgnoreMember);
+    }
+
+    // Tells the sinks now if nobody else holds the lock, or later from the task queue.
+    template <class T>
+    void QueueNotify(const T &arEvent) {
+        if (IsEventRegistered<T>()) {
+            if (QLock().TryLock()) {
+                Notify(arEvent);
+                QLock().Unlock();
+            } else {
+                TaskQueueInterface::GetInstance()->QueueCombatEvent(QAttackerHandle(), new CombatQueuedEventT<T>(arEvent));
+            }
+        }
+    }
+
     void AddCombatObject(CombatObject * apObject);
     void RemoveCombatObject(CombatObject * apObject);
     bool CheckMovement(const BSPathingSolution & arPath) const;

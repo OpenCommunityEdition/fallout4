@@ -146,6 +146,11 @@ private:
     bool bFirstStep;
     bool bFirstStepInSimulate;
     bool bSettleOnTransitionToSim;
+#ifdef BETAVERSION
+    hkArray<hkVector4f, hkContainerHeapAllocator> DebugPreStepParticleHistoryA[4];
+    hkArray<hkVector4f, hkContainerHeapAllocator> DebugPostStepParticleHistoryA[4];
+    unsigned int uiDebugParticleHistoryIndex;
+#endif
 };
 
 }  // namespace BSClothUtils

@@ -10,14 +10,18 @@ class TESGlobal : public TESForm {
 public:
     TESGlobal();
     virtual ~TESGlobal();
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const;
+#endif
     virtual bool Load(TESFile *apFile);
     void SetValue(float afValue) { fValue = afValue; }
     float GetValue() const { return fValue; }
     virtual const char *GetTextForParsedSubTag(const BSFixedString &aSubTag) const;
     static const unsigned int uiTypeID = GLOB_ID;
 private:
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+#endif
     float fValue;
 };

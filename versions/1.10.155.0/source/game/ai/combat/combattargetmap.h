@@ -1,4 +1,5 @@
 #pragma once
+#include <math.h>
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
@@ -38,14 +39,22 @@ template <int T, int U> class BSUntypedPointerHandle;
 class CombatTargetLocationAngle {
 public:
     CombatTargetLocationAngle(float afAngle, float afWidth);
-    CombatTargetLocationAngle();
+    CombatTargetLocationAngle() {}
     float QAngle() const { return fAngle; }
     float QWidth() const { return fWidth; }
     float QStart() const { return fStart; }
     float QEnd() const { return fEnd; }
-    bool CheckAngle(float afAngle, float afAngleMult) const;
-    bool CheckAngle(float arAngle) const;
-    bool CheckAngle(const CombatTargetLocationAngle & arAngle) const;
+
+    bool CheckAngle(float afAngle, float afAngleMult) const {
+        return fabsf(GetAngleDelta(fAngle, afAngle)) < fWidth * afAngleMult * 0.5f;
+    }
+
+    bool CheckAngle(float arAngle) const { return fabsf(GetAngleDelta(fAngle, arAngle)) < fWidth * 0.5f; }
+
+    bool CheckAngle(const CombatTargetLocationAngle &arAngle) const {
+        return fWidth - fabsf(GetAngleDelta(fAngle, arAngle.fAngle)) * 2.0f > arAngle.fWidth;
+    }
+
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -58,10 +67,10 @@ protected:
 class CombatTargetLocation : public CombatObject {
 public:
     CombatTargetLocation(unsigned int auiTargetID, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahOwner, const CombatTargetLocationAngle & arAngle, const NiPoint3 & arLocationOffset);
-    CombatTargetLocation();
+    CombatTargetLocation() {}
     virtual ~CombatTargetLocation();
     unsigned int QTargetID() const { return uiTargetID; }
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwner() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwner() const { return hOwner; }
     const NiPoint3 & QLocationOffset() const { return LocationOffset; }
     const CombatTargetLocationAngle & QAngle() const { return Angle; }
     bool CheckPoint(const NiPoint3 & arTargetLocation, const NiPoint3 & arPoint, float afAngleMult) const;
@@ -82,7 +91,7 @@ protected:
 
 struct CombatTargetLocationData {
     CombatTargetLocationData(unsigned int auiTriangleKey, float afAngle, float afWidth, const NiPoint3 & arLocation);
-    CombatTargetLocationData();
+    CombatTargetLocationData() {}
     unsigned int uiTriangleKey;  // 0x0
     CombatTargetLocationAngle Angle;  // 0x4
     NiPoint3 Location;  // 0x14
@@ -102,9 +111,9 @@ public:
     bool FindGoal(const BSFastNavmeshTriLocation & arTriangleLocation, const CombatNavmeshSearch * apSearch);
     bool CalculateGoalLocations(const CombatNavmeshSearch * apSearch);
     void GetGoalLocation(NiPoint3 & arLocation) const;
-    unsigned int QGoalLocationCount() const;
-    const NiPoint3 & QGoalLocation(unsigned int auiIndex) const;
-    const CombatTargetLocationAngle & QGoalAngle(unsigned int auiIndex) const;
+    unsigned int QGoalLocationCount() const { return GoalLocationArray.QSize(); }
+    const NiPoint3 &QGoalLocation(unsigned int auiIndex) const { return GoalLocationArray[auiIndex].Location; }
+    const CombatTargetLocationAngle &QGoalAngle(unsigned int auiIndex) const { return GoalLocationArray[auiIndex].Angle; }
     CombatTargetLocationSearch::STATE QState() const { return eState; }
     float QDistance() const { return fDistance; }
     const NiPoint3 & QCenter() const { return TargetLocation; }
@@ -141,10 +150,10 @@ protected:
 class CombatTargetLocationSearchResult : public CombatObject {
 public:
     CombatTargetLocationSearchResult(CombatTargetLocationSearch * apSearch);
-    CombatTargetLocationSearchResult();
+    CombatTargetLocationSearchResult() {}
     virtual ~CombatTargetLocationSearchResult();
     bool GetResult(NiPointer<CombatTargetLocation> & arspTargetLocation);
-    void SetResult(const NiPointer<CombatTargetLocation> & arspTargetLocation);
+    void SetResult(const NiPointer<CombatTargetLocation> &arspTargetLocation) { spTargetLocation = arspTargetLocation; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
@@ -161,7 +170,7 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
     CombatTargetArc(CombatTargetLocation * afAngle, const CombatTargetLocationAngle & afWidth);
     CombatTargetArc(float afAngle, float afWidth);
-    CombatTargetArc();
+    CombatTargetArc() {}
     CombatTargetLocation * QTargetLocation() const { return pTargetLocation; }
     bool QFree() const { return pTargetLocation == 0; }
 protected:
@@ -180,6 +189,7 @@ public:
     bool GetUnreservedAngle(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, float afAngle, CombatTargetLocationAngle & arAngle) const;
     CombatTargetLocation * GetReservedTargetLocation(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
     void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
+    template <class Functor> void ForEachArc(Functor &arFunctor) const { ArcArray.ForEach(arFunctor); }
 protected:
     void ReserveArc(CombatTargetLocation * apTargetLocation, unsigned int auiArc);
     void ClearReservation(BSScrapArray<CombatTargetArc> & arArray, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;

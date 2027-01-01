@@ -63,6 +63,9 @@ protected:
 class bhkCharacterRigidBody : public NiObject {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     bhkCharacterRigidBody(const bhkCharacterRigidBodyCinfo &);
     bhkCharacterRigidBody();
     virtual ~bhkCharacterRigidBody();

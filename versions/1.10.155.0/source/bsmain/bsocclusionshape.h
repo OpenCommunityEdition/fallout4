@@ -13,6 +13,11 @@ class NiRTTI;
 
 class BSOcclusionShape : public NiObject {
 public:
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(const NiPoint3 &, NiNode *, const NiColorA &, bool) = 0;
+    virtual unsigned int GetDebugGeomLineSize() = 0;
+    virtual unsigned int GetDebugGeomShapeSize() = 0;
+#endif
     virtual bool GetIsPlane() = 0;
     virtual bool GetIsBox() = 0;
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }

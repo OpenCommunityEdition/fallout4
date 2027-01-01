@@ -212,6 +212,11 @@ private:
     void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> > &arActorList, const NiPoint3 &arExplosionLocation, float afRadius,
                               bool abConvertToWorldUnits, bool abIgnoreLOS);
     void SetMagicCasterState(MagicCaster::State aeState) { eState = aeState; }
+#ifdef BETAVERSION
+protected:
+    MagicItem *pLastSpellCast;
+private:
+#endif
     BSTArray<BSSoundHandle> hSounds;
     BSPointerHandle<TESObjectREFR> hDesiredTarget;
     MagicItem *pCurrentSpell;

@@ -26,6 +26,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     static void *operator new(unsigned __int64, void *);
     static void *operator new(unsigned __int64 blocksize);
@@ -56,6 +59,11 @@ public:
     bool WithinPlanes(const DirectX::XMFLOAT4A *apPlanes) const;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes) const;
     virtual void GetNiBound(NiBound &aBound) const;
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(NiNode *apParentNode, const NiColorA &akBaseColor) const;
+    virtual int QDebugGeomLineSize() const;
+    virtual int QDebugGeomShapeSize() const;
+#endif
     virtual bool GetPointWithin(const NiPoint3 &kpoint) const;
     virtual bool MoveToWorld(const NiTransform &akWorld);
     virtual float QMultiBoundRadius() const;

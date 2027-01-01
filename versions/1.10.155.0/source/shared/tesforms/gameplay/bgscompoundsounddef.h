@@ -2,6 +2,9 @@
 #include "bsaudio/bsisounddescriptor.h"
 #include "bscore/bstset.h"
 #include "shared/tesforms/gameplay/bgssounddescriptor.h"
+#ifdef BETAVERSION
+namespace Json { class Value; }
+#endif
 
 class BGSSoundDescriptorForm;
 class TESFile;
@@ -15,6 +18,10 @@ public:
     virtual ~BGSCompoundSoundDef();
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
+#ifdef BETAVERSION
+    virtual void SetFromJSON(const Json::Value &);
+    virtual void GetJSON(Json::Value &) const;
+#endif
     static unsigned int GetTypeS();
 protected:
     virtual float DoGetMaxAudibleDistance() const;

@@ -51,4 +51,7 @@ private:
     bool bFlashElementsRegistered;
     bool bWidgetDisplayEnabled;
     bool DisplayWarningColor;
+#ifdef BETAVERSION
+    const char *pPerfStringLiteral;
+#endif
 };

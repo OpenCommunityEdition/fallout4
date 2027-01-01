@@ -13,9 +13,14 @@ class UIMessage;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Scaleform { namespace GFx { class Value; }}
 
+extern char g_pPowerArmorModMenuNameA[];
+
 class PowerArmorModMenu : public ExamineMenu {
 public:
-    PowerArmorModMenu(const UIMessage &);
+
+    PowerArmorModMenu(const UIMessage &)
+        : ExamineMenu(Highlight_World), RepairData(nullptr, static_cast<TESBoundObject *>(nullptr), 0), bQueuedPreviewedPieceAttach(false) {}
+
     virtual ~PowerArmorModMenu();
     virtual EQUIP_TYPE GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry &arEntry) const;
 protected:

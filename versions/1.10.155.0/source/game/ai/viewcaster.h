@@ -53,7 +53,8 @@ public:
 };
 
 struct GrabObjectData {
-    GrabObjectData();
+    GrabObjectData()
+        : PickContactPoint(NiPoint3::ZERO), hActivatePickRef(BSUntypedPointerHandle<>::hNull), pAVObject(0), pShapeCastAVObject(0) {}
     NiPoint3 PickContactPoint;  // 0x0
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivatePickRef;  // 0xc
     NiAVObject * pAVObject;  // 0x10

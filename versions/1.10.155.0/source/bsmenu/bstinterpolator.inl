@@ -7,9 +7,8 @@ void BSTInterpolator<T, InterpFunc, CurrFunc>::StartInterpolation(InterpFunc &aI
     GetCurr = aCurrFunc;
     Start = aStart;
     Finish = aFinish;
+    fStartTime = static_cast<float>(appTimer.QTimeMS()) - afMilliseconds * afStartPercent;
     fDuration = afMilliseconds;
-    float fStartMillis = static_cast<float>(appTimer.QTimeMS());
-    fStartTime = fStartMillis - afMilliseconds * afStartPercent;
     bFinished = false;
 }
 

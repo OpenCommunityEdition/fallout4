@@ -20,7 +20,11 @@ public:
     virtual bool CanSprint() const = 0;
     IMovementSetSprinting() {}
     virtual ~IMovementSetSprinting() {}
-    static const BSFixedString & QClassType();
+
+    static const BSFixedString &QClassType() {
+        static BSFixedString typeString("IMovementSetSprinting");
+        return typeString;
+    }
 };
 
 class MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, public IMovementSetSprinting {

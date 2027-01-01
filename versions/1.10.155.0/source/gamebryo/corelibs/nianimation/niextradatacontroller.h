@@ -1,6 +1,7 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiCloningProcess;
@@ -45,3 +46,5 @@ protected:
     BSFixedString m_kExtraDataName;
     NiPointer<NiExtraData> m_spExtraData;
 };
+
+#include "gamebryo/corelibs/nianimation/niextradatacontroller.inl"

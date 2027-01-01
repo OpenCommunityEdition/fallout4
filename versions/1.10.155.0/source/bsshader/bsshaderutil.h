@@ -1,4 +1,8 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 #include <directxmath.h>
 #include <xmmintrin.h>
 

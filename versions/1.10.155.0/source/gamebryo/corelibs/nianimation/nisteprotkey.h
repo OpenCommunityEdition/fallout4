@@ -30,3 +30,5 @@ public:
     NiStepRotKey(float, const NiQuaternion &);
     NiStepRotKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nisteprotkey.inl"

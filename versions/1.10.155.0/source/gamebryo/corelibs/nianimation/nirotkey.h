@@ -31,15 +31,15 @@ public:
     static NiQuaternion GenInterp(float fTime, NiRotKey *pkKeys, NiAnimationKey::KeyType eType, unsigned int uiNumKeys, unsigned int &uiLastIdx, unsigned char ucSize);
     NiRotKey *GetKeyAt(unsigned int uiIndex, unsigned char ucKeySize);
     static unsigned char GetKeySize(NiAnimationKey::KeyType eType);
-    static void (*GetInterpFunction(NiAnimationKey::KeyType eType))(float, const NiAnimationKey *, const NiAnimationKey *, void *);
-    static void (*GetFillDerivedFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *, unsigned int, unsigned char);
-    static NiAnimationKey *(*GetCreateFunction(NiAnimationKey::KeyType eType))(NiStream &, unsigned int);
-    static bool (*GetEqualFunction(NiAnimationKey::KeyType eType))(const NiAnimationKey &, const NiAnimationKey &);
-    static void (*GetCopyFunction(NiAnimationKey::KeyType))(NiAnimationKey *, const NiAnimationKey *);
-    static NiAnimationKey *(*GetArrayFunction(NiAnimationKey::KeyType))(unsigned int);
-    static void (*GetDeleteFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *);
-    static bool (*GetInsertFunction(NiAnimationKey::KeyType))(float, NiAnimationKey *&, unsigned int &);
-    static void (*GetSaveFunction(NiAnimationKey::KeyType eType))(NiStream &, NiAnimationKey *, unsigned int);
+    static NiAnimationKey::InterpFunction GetInterpFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::FillDerivedValsFunction GetFillDerivedFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CreateFunction GetCreateFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::EqualFunction GetEqualFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CopyFunction GetCopyFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::ArrayFunction GetArrayFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::DeleteFunction GetDeleteFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InsertFunction GetInsertFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::SaveFunction GetSaveFunction(NiAnimationKey::KeyType eType);
     static void SetDefault(const NiQuaternion &kDefault);
 protected:
     NiRotKey(float, float, const NiPoint3 &);
@@ -49,3 +49,5 @@ protected:
     static NiQuaternion ms_kDefault;
     NiQuaternion m_quat;
 };
+
+#include "gamebryo/corelibs/nianimation/nirotkey.inl"

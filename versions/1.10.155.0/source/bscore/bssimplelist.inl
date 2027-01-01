@@ -71,24 +71,35 @@ void BSSimpleList<T>::AddHead(const T &item, BSSimpleList<T> *(*apAllocateFn)(T,
 template <class T>
 void BSSimpleList<T>::Remove(const T &item, void (*apDeallocateFn)(BSSimpleList<T> *, void *), void *apArg) {
     if (item && !IsEmpty()) {
-        BSSimpleList<T> *pkPrevious = this;
-        BSSimpleList<T> *pkNode = this;
-        while (pkNode->m_item != item) {
-            pkPrevious = pkNode;
-            pkNode = pkNode->m_pkNext;
-            if (!pkNode)
-                return;
+        BSSimpleList<T> *pkFirst = this;
+        BSSimpleList<T> *pkSecond = this;
+        while (pkFirst && pkFirst->m_item != item) {
+            pkSecond = pkFirst;
+            pkFirst = pkFirst->m_pkNext;
         }
 
-        if (pkNode == this) {
-            RemoveHead(apDeallocateFn, apArg);
-        } else {
-            pkPrevious->m_pkNext = pkNode->m_pkNext;
-            pkNode->m_pkNext = nullptr;
-            if (apDeallocateFn)
-                apDeallocateFn(pkNode, apArg);
-            else
-                delete pkNode;
+        if (pkFirst) {
+            if (pkFirst == this) {
+                if (m_pkNext) {
+                    pkSecond = m_pkNext;
+                    m_pkNext = pkSecond->m_pkNext;
+                    m_item = pkSecond->m_item;
+                    pkSecond->m_pkNext = nullptr;
+                    if (apDeallocateFn)
+                        apDeallocateFn(pkSecond, apArg);
+                    else
+                        delete pkSecond;
+                } else {
+                    m_item = T();
+                }
+            } else {
+                pkSecond->m_pkNext = pkFirst->m_pkNext;
+                pkFirst->m_pkNext = nullptr;
+                if (apDeallocateFn)
+                    apDeallocateFn(pkFirst, apArg);
+                else
+                    delete pkFirst;
+            }
         }
     }
 }
@@ -127,10 +138,14 @@ void BSSimpleList<T>::AddTail(const T &item, BSSimpleList<T> *(*apAllocateFn)(T,
         BSSimpleList<T> *pkNode = this;
         while (pkNode->m_pkNext)
             pkNode = pkNode->m_pkNext;
-        if (pkNode->m_item)
-            pkNode->m_pkNext = apAllocateFn ? apAllocateFn(item, apArg) : new BSSimpleList<T>(item);
-        else
+        if (pkNode->m_item) {
+            if (apAllocateFn)
+                pkNode->m_pkNext = apAllocateFn(item, apArg);
+            else
+                pkNode->m_pkNext = new BSSimpleList<T>(item);
+        } else {
             pkNode->m_item = item;
+        }
     }
 }
 

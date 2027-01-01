@@ -57,3 +57,24 @@ inline void NiPathController::SetCVDataNeedsUpdate(bool bUpdate) {
 inline bool NiPathController::GetCVDataNeedsUpdate() const {
     return GetBit(CVDATA_NEEDS_UPDATE_MASK);
 }
+
+inline void NiPathController::SetPathData(NiPosData *pPathData) {
+    m_spPathData = pPathData;
+}
+
+inline void NiPathController::SetPctData(NiFloatData *pPctData) {
+    m_spPctData = pPctData;
+}
+
+inline void NiPathController::SetConstVelocity(bool bConstVelocity) {
+    SetBit(bConstVelocity, CONST_VELOCITY_MASK);
+
+    if (bConstVelocity && GetCVDataNeedsUpdate()) {
+        m_fTotalLength = GetTotalPathLength();
+        SetCVDataNeedsUpdate(false);
+    }
+}
+
+inline bool NiPathController::TargetIsRequiredType() const {
+    return NiIsKindOf(NiAVObject, m_pkTarget);
+}

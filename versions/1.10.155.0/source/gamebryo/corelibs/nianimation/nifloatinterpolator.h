@@ -64,3 +64,5 @@ protected:
     NiPointer<NiFloatData> m_spFloatData;
     unsigned int m_uiLastIdx;
 };
+
+#include "gamebryo/corelibs/nianimation/nifloatinterpolator.inl"

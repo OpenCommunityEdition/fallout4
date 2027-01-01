@@ -1,6 +1,7 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
 #include "game/ai/camera/thirdpersonstate.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -14,8 +15,9 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BleedoutCameraState : public ThirdPersonState {
 public:
-    BleedoutCameraState(TESCamera & arCamera, unsigned int auiID);
-    virtual ~BleedoutCameraState();
+    BleedoutCameraState(TESCamera &arCamera, unsigned int auiID)
+        : ThirdPersonState(arCamera, auiID), RotationMtx(NiMatrix3::IDENTITY), fZoom(200.0f), fPitch(0.52359879f), fYaw(0.0f), bUseCurrentHeading(false) {}
+    virtual ~BleedoutCameraState() {}
     virtual void Begin();
     virtual void End();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

@@ -54,9 +54,9 @@ namespace BSJobs { class JobList; }
 
 class MobIterOperator {
 public:
-    virtual ~MobIterOperator();
+    virtual ~MobIterOperator() {}
     virtual void Operate(Actor *) = 0;
-    MobIterOperator();
+    MobIterOperator() : eType(static_cast<PROCESS_TYPE>(0)) {}
     void SetProcessType(PROCESS_TYPE aeType) { eType = aeType; }
     PROCESS_TYPE QProcessType() { return eType; }
 protected:

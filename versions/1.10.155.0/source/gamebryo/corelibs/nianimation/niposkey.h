@@ -34,18 +34,18 @@ public:
     static float GetMaxCurvatureSampleDelta() { return ms_fSampleDelta; }
     NiPosKey *GetKeyAt(unsigned int uiIndex, unsigned char ucKeySize);
     static unsigned char GetKeySize(NiAnimationKey::KeyType eType);
-    static NiAnimationKey *(*GetCreateFunction(NiAnimationKey::KeyType eType))(NiStream &, unsigned int);
-    static float (*GetCurvatureFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *, unsigned int);
-    static void (*GetInterpFunction(NiAnimationKey::KeyType eType))(float, const NiAnimationKey *, const NiAnimationKey *, void *);
-    static void (*GetInterpD1Function(NiAnimationKey::KeyType eType))(float, const NiAnimationKey *, const NiAnimationKey *, void *);
-    static void (*GetInterpD2Function(NiAnimationKey::KeyType eType))(float, const NiAnimationKey *, const NiAnimationKey *, void *);
-    static bool (*GetEqualFunction(NiAnimationKey::KeyType eType))(const NiAnimationKey &, const NiAnimationKey &);
-    static void (*GetSaveFunction(NiAnimationKey::KeyType eType))(NiStream &, NiAnimationKey *, unsigned int);
-    static void (*GetCopyFunction(NiAnimationKey::KeyType))(NiAnimationKey *, const NiAnimationKey *);
-    static NiAnimationKey *(*GetArrayFunction(NiAnimationKey::KeyType))(unsigned int);
-    static void (*GetDeleteFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *);
-    static bool (*GetInsertFunction(NiAnimationKey::KeyType))(float, NiAnimationKey *&, unsigned int &);
-    static void (*GetFillDerivedFunction(NiAnimationKey::KeyType eType))(NiAnimationKey *, unsigned int, unsigned char);
+    static NiAnimationKey::CreateFunction GetCreateFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CurvatureFunction GetCurvatureFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InterpFunction GetInterpFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InterpFunction GetInterpD1Function(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InterpFunction GetInterpD2Function(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::EqualFunction GetEqualFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::SaveFunction GetSaveFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::CopyFunction GetCopyFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::ArrayFunction GetArrayFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::DeleteFunction GetDeleteFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::InsertFunction GetInsertFunction(NiAnimationKey::KeyType eType);
+    static NiAnimationKey::FillDerivedValsFunction GetFillDerivedFunction(NiAnimationKey::KeyType eType);
     static void SetDefault(const NiPoint3 &kDefault);
 protected:
     NiPosKey(float, const NiPoint3 &);

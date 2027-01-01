@@ -20,6 +20,9 @@ public:
     virtual void Abort(CombatBehaviorThread *apThread) const;
     virtual void SaveGame(CombatBehaviorThread *apThread, BGSSaveFormBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(CombatBehaviorThread *apThread, BGSLoadFormBuffer *apLoadGameBuffer) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const;
+#endif
     virtual bool Validate(const CombatBehaviorTreeNode *apNode) const;
     virtual const BSFixedString &GetType() const = 0;
 
@@ -57,6 +60,9 @@ public:
     virtual void Abort(CombatBehaviorThread *apThread) const;
     virtual void SaveGame(CombatBehaviorThread *apThread, BGSSaveFormBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(CombatBehaviorThread *apThread, BGSLoadFormBuffer *apLoadGameBuffer) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const;
+#endif
     virtual bool Validate(const CombatBehaviorTreeNode *apNode) const { return T::Validate(apNode); }
     virtual const BSFixedString &GetType() const { return GetClassType(); }
     static const BSFixedString &GetClassType() {
@@ -195,6 +201,9 @@ public:
     virtual void Abort(CombatBehaviorThread *apThread) const;
     virtual void SaveGame(CombatBehaviorThread *apThread, BGSSaveFormBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(CombatBehaviorThread *apThread, BGSLoadFormBuffer *apLoadGameBuffer) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const;
+#endif
     virtual bool Validate(const CombatBehaviorTreeNode *apNode) const;
 
 protected:

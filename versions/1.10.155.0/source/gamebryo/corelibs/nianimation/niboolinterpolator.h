@@ -64,3 +64,5 @@ protected:
     NiPointer<NiBoolData> m_spBoolData;
     unsigned int m_uiLastIdx;
 };
+
+#include "gamebryo/corelibs/nianimation/niboolinterpolator.inl"

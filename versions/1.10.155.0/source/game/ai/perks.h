@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -27,7 +28,12 @@ public:
     void RemoveTemporaryPerk(Actor & arOwner, BGSPerk * apPerk);
     void ForEachPerk(PerkRankVisitor & arVisitor);
     void ApplyPerksFromBase(Actor & arOwner);
-    bool QEmpty() const;
+
+    bool QEmpty() const {
+        return (!pPerkRankA || !pPerkRankA->QSize()) && (!pPermanentPerksA || !pPermanentPerksA->QSize()) &&
+               (!pTemporaryPerksA || !pTemporaryPerksA->QSize());
+    }
+
     void DoRemovePerk(Actor & arOwner, BGSPerk * apPerk, bool abTemporary);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

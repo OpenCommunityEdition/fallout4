@@ -20,6 +20,12 @@ public:
     virtual void GetHeapStats(HeapStats *, bool);
     virtual void GetMemoryStats(MemoryStats * apStats);
     virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);
+#ifdef BETAVERSION
+    virtual void CheckHeapIntegrity();
+    virtual int OutputBucketInfo(IMemoryManagerFile *apFile);
+    virtual int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &areContext) const;
+#endif
 protected:
     virtual void * AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
     virtual bool ContainsBlockImpl(const void * apPointer) const;

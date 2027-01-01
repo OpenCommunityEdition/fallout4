@@ -51,6 +51,12 @@ enum CategoryDuckingType {
     HIGHLIGHT_NEARBY,
 };
 
+// Each type makes the other sound categories quieter while it is active.
+void InitCategoryDucking();
+void UpdateCategoryDucking();
+void ActivateCategoryDucking(CategoryDuckingType);
+void DisableCategoryDucking(CategoryDuckingType);
+
 class ScriptedMusicState : public BSTSingletonSDM<TESAudio::ScriptedMusicState, BSTSingletonSDMOpStaticBuffer>,
         public BSTEventSink<TESLoadGameEvent> {
 public:

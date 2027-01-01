@@ -12,7 +12,7 @@ public:
     virtual DETECTION_PRIORITY DetectionUpdated(ActorKnowledge *) = 0;
     virtual void DetectionListenerAdded(ActorKnowledge *) {}
     virtual void DetectionListenerRemoved(ActorKnowledge *) {}
-    virtual ~DetectionListener();
+    virtual ~DetectionListener() {}
 };
 
 class DetectionCollector : public DetectionListener {
@@ -31,7 +31,13 @@ public:
     void Start();
     BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator> * QActorKnowledgeArray();
     bool QFlag(int auiFlag) const { return (uiFlags & auiFlag) != 0; }
-    void SetFlag(int auiFlag, bool abValue);
+
+    void SetFlag(int auiFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= auiFlag;
+        else
+            uiFlags &= ~auiFlag;
+    }
 protected:
     bool CheckFinished();
     void Finish();

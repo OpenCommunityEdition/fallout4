@@ -7,6 +7,9 @@
 #include "game/gameenums.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class ButtonEvent;
 class IUIMessageData;
@@ -30,6 +33,9 @@ public:
     virtual bool CanAdvanceMovie(bool abPauseMenuShowing) const;
     virtual bool CanHandleWhenDisabled(const ButtonEvent *);
     virtual bool OnButtonEventRelease(const BSFixedString &) { return false; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(IDebugText &);
+#endif
 private:
     virtual bool CacheShaderFXQuadsForRenderer_Impl() { return false; }
 public:

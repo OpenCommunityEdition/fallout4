@@ -3,6 +3,10 @@
 #include "bsmain/bspointerhandle.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/iaitarget.h"
+#ifdef BETAVERSION
+class Actor;
+class IDebugText;
+#endif
 
 class AITargetContext;
 class AIWorldLocationContext;
@@ -56,6 +60,9 @@ public:
     virtual void Copy(const IPackageData *) {}
     virtual bool Compare(const IPackageData *) const { return true; }
     virtual bool Validate(BGSPackageDataValidationContext &) const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const;
+#endif
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const {}
     virtual const BSFixedString & QType() const;
     ObjectListItem();

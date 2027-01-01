@@ -78,7 +78,7 @@ public:
     float CalcFlipVeryNearDynamicObjectChance();
     float CalcRelentChance(bool abCheckGoalTooCloseToTarget) const;
     bool CheckShouldFlipThrow(bool abVeryNear);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDynamicObjectThatTargetIsNear() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDynamicObjectThatTargetIsNear() const { return hDynamicObjectThatTargetIsNear; }
     bool CheckDisengage() const;
     float CalcInitialStompRoarChance() const;
     float CalcChargePastRoarChance() const;
@@ -86,14 +86,14 @@ public:
     float QTimeInCloseProximityToTarget() const { return fTimeInCloseProximityToTarget; }
     float QTimeNearTargetWithoutHitting() const { return fTimeNearTargetWithoutHitting; }
     void SetKeepTryingToFlipThrow(bool abVal) { bKeepTryingToFlipThrow = abVal; }
-    void SetTimeUntilFlipAllowed(float afTime);
-    void SetTimeUntilAOEAttackAllowed(float afTime);
-    void SetTimeUntilSideswipeAllowed(float afTime);
-    void SetTimeUntilChargeRoarAllowed(float afTime);
+    void SetTimeUntilFlipAllowed(float afTime) { AllowFlipDynamicObject.SetRemainingTime(afTime); }
+    void SetTimeUntilAOEAttackAllowed(float afTime) { AllowAOEAttack.SetRemainingTime(afTime); }
+    void SetTimeUntilSideswipeAllowed(float afTime) { AllowSideswipe.SetRemainingTime(afTime); }
+    void SetTimeUntilChargeRoarAllowed(float afTime) { AllowChargeRoar.SetRemainingTime(afTime); }
     void SetTimeUntilDisengageAllowed(float);
     bool QCanStartSideswipe() const;
     bool QCanSideswipe() const;
-    void ClearFlipThrowObject();
+    void ClearFlipThrowObject() { hDynamicObjectThatTargetIsNear = BSUntypedPointerHandle<>::hNull; }
     void ResetTooLongWithoutHittingTimer();
     void ResetDisengageTimer();
     void SetChargeTargetLocation(CombatTargetLocation * apChargeTargetLocation);

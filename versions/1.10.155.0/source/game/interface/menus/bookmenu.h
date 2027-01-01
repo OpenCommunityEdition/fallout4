@@ -28,6 +28,8 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
+extern char g_pBookMenuNameA[];
+
 class BookMenu : public GameMenuBase, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent> {
 public:
     BookMenu(const UIMessage &);

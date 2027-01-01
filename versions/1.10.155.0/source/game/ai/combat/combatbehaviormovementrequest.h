@@ -68,16 +68,19 @@ public:
     virtual void Start() {}
     virtual void Update() {}
     virtual void Clear() {}
-    CombatMovementRequest::PRIORITY QPriority() const;
-    void SetPriority(CombatMovementRequest::PRIORITY aValue);
-    CombatMovementRequest::STATE QState() const;
-    void SetState(CombatMovementRequest::STATE aValue);
-    CombatMovementRequest(CombatMovementRequest::PRIORITY aePriority);
-    bool QActive() const;
-    bool QFinished() const;
-    bool QCompleted() const;
-    bool QWaiting() const;
-    bool QFailed() const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &) const;
+#endif
+    CombatMovementRequest::PRIORITY QPriority() const { return static_cast<PRIORITY>(Flags.GetValue(27, 3)); }
+    void SetPriority(CombatMovementRequest::PRIORITY aValue) { Flags.SetValue(27, 3, aValue); }
+    CombatMovementRequest::STATE QState() const { return static_cast<STATE>(Flags.GetValue(29, 7)); }
+    void SetState(CombatMovementRequest::STATE aValue) { Flags.SetValue(29, 7, aValue); }
+    CombatMovementRequest(CombatMovementRequest::PRIORITY aePriority) : Flags(0) { SetPriority(aePriority); }
+    bool QActive() const { return QState() == ACTIVE; }
+    bool QFinished() const { return QState() == COMPLETED || QState() == FAILED; }
+    bool QCompleted() const { return QState() == COMPLETED; }
+    bool QWaiting() const { return QState() == WAITING; }
+    bool QFailed() const { return QState() == FAILED; }
     bool QShared() const { return m_uiRefCount >= 2; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
@@ -93,6 +96,9 @@ public:
     virtual void Start();
     virtual void Update();
     virtual void Clear();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;

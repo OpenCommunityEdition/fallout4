@@ -41,3 +41,5 @@ protected:
     float m_fDS;
     float m_fDD;
 };
+
+#include "gamebryo/corelibs/nianimation/nitcbfloatkey.inl"

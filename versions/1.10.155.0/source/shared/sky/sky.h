@@ -8,6 +8,7 @@
 #include "game/magic/referenceeffectcontrollers.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesweather.h"
 
@@ -22,7 +23,6 @@ class BSFogProperty;
 class BSMultiBoundNode;
 class BSTArrayHeapAllocator;
 class Clouds;
-class GameSettingCollection;
 class ImageSpaceModifierInstanceForm;
 class Moon;
 class NiFogProperty;

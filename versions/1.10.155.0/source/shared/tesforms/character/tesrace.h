@@ -473,6 +473,7 @@ public:
     bool GetIsVampire() const;
     const char *GetRaceMorphName() const;
     TESRace *QArmorParentRace() const { return pArmorParentRace; }
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const {
         if (cFormEditorID.QString())
@@ -480,6 +481,7 @@ public:
         return "";
     }
     virtual bool SetFormEditorID(const char *);
+#endif
     void GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arEquipmentArray, BSScrapArray<InteractionUtils::InteractionCombatData> &arAttackAnimationArray) const;
     float CalculateMeleeAttackTime(const TESObjectWEAP *apWeapon) const;
     static void ValidateRaceAnimationData();
@@ -557,7 +559,9 @@ protected:
     BGSSoundTagComponent SoundTagComponent;
     BGSAttachParentArray AttachParents;
 private:
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
     BGSMaterialType *pBloodImpactMaterial;
     BGSArtObject *pDismemberBlood;
     BGSTextureSet *pMeatCapTextureSet;

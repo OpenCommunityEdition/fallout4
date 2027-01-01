@@ -5,6 +5,10 @@
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#include "bssystem/bsfixedstring.h"
+#endif
 
 class BSAudioDataSrcBase;
 class BSFixedString;
@@ -62,6 +66,10 @@ public:
     virtual void Seek(unsigned int) = 0;
     virtual void WaitForSyncedSeek() = 0;
     virtual void SeekForClone(const BSGameSound &) = 0;
+#ifdef BETAVERSION
+    virtual unsigned int GetChannels() const;
+    virtual void GetOutputMatrix(BSScrapArray<float> &) const;
+#endif
 private:
     virtual void PlayImpl() = 0;
     virtual void PauseImpl() = 0;
@@ -360,4 +368,7 @@ protected:
     unsigned char ucPriority;  // 0xbe
     unsigned char ucMaxDistCoeff;  // 0xbf
     unsigned char ucReverbIndex;  // 0xc0
+#ifdef BETAVERSION
+    BSFixedString DebugIdentifier;  // 0xc8
+#endif
 };

@@ -32,7 +32,12 @@ public:
     VDescTable();
     ~VDescTable();
     unsigned int QParamCount() const { return usParamCount; }
-    unsigned int QLocalCount() const { return usTotalEntries - usParamCount; }
+
+    unsigned int QLocalCount() const {
+        BSASSERT(57, usTotalEntries >= usParamCount, "More parameters than total entries");
+        return usTotalEntries - usParamCount;
+    }
+
     unsigned int QEntryCount() const { return usTotalEntries; }
 
     BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) {

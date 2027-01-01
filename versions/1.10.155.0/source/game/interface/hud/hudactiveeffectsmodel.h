@@ -6,6 +6,9 @@
 #include "bsmenu/uidebug.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/pipboyinventorydata.h"
+#ifdef BETAVERSION
+class HUDActiveEffectsOverlay;
+#endif
 
 class ActiveEffect;
 struct ActiveEffectIcon;
@@ -70,7 +73,11 @@ struct PlayerActiveEffectIconsEvent : public BSTValueEvent<PlayerActiveEffectIco
 };
 
 class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>,
+#ifdef BETAVERSION
+        public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay> > {
+#else
         public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     typedef BSTSmallArray<PlayerActiveEffectData, 64> PlayerActiveEffects;
     HUDActiveEffectsModel();

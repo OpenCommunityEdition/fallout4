@@ -44,3 +44,5 @@ protected:
     NiQuaternion m_A;
     NiQuaternion m_B;
 };
+
+#include "gamebryo/corelibs/nianimation/nitcbrotkey.inl"

@@ -28,3 +28,5 @@ public:
     NiStepColorKey(float, const NiColorA &);
     NiStepColorKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nistepcolorkey.inl"

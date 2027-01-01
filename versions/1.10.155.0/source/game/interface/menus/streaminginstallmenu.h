@@ -21,6 +21,8 @@ enum SWF_CODE_FUNCS {
 
 }  // namespace nsStreamingInstallMenu
 
+extern char g_pStreamingInstallMenuNameA[];
+
 class StreamingInstallMenu : public GameMenuBase {
 public:
     StreamingInstallMenu(const UIMessage &);

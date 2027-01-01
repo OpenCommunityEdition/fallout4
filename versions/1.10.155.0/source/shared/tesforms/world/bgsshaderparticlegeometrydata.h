@@ -1,8 +1,13 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
+#include "bsmain/setting.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/testexture.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\world\\BGSShaderParticleGeometryData.h"
 
 class BSGeometry;
 class BSTArrayHeapAllocator;
@@ -11,7 +16,6 @@ class NiPoint2;
 class NiPoint3;
 class TESFile;
 template <class T> class NiPointer;
-union SETTING_VALUE;
 
 class BGSShaderParticleGeometryData : public TESForm {
 public:
@@ -36,10 +40,22 @@ public:
     };
     BGSShaderParticleGeometryData();
     virtual ~BGSShaderParticleGeometryData();
-    float QDataF(BGSShaderParticleGeometryData::DataID aeID) const;
-    unsigned int QDataU(BGSShaderParticleGeometryData::DataID aeID) const;
-    void SetData(BGSShaderParticleGeometryData::DataID aeID, unsigned int auiVal);
-    void SetData(BGSShaderParticleGeometryData::DataID aeID, float auiVal);
+    float QDataF(BGSShaderParticleGeometryData::DataID aeID) const {
+        BSASSERT(81, IsFloatData(aeID), "BGSShaderParticleGeometryData : Unexpected data type - float");
+        return Data[aeID].f;
+    }
+    unsigned int QDataU(BGSShaderParticleGeometryData::DataID aeID) const {
+        BSASSERT(82, IsUIntData(aeID), "BGSShaderParticleGeometryData : Unexpected data type - uint");
+        return Data[aeID].u;
+    }
+    void SetData(BGSShaderParticleGeometryData::DataID aeID, unsigned int auiVal) {
+        BSASSERT(85, IsUIntData(aeID), "BGSShaderParticleGeometryData : Unexpected data type - uint");
+        Data[aeID].u = auiVal;
+    }
+    void SetData(BGSShaderParticleGeometryData::DataID aeID, float auiVal) {
+        BSASSERT(84, IsFloatData(aeID), "BGSShaderParticleGeometryData : Unexpected data type - float");
+        Data[aeID].f = auiVal;
+    }
     void GetGravityVelocity(NiPoint3 &aVelocityVectorOut) const;
     void GetParticleSize(NiPoint2 &) const;
     bool QIsRain() const;
@@ -52,7 +68,18 @@ public:
     static bool IsFloatData(BGSShaderParticleGeometryData::DataID aeID) {
         return static_cast<unsigned int>(aeID) <= 6 || aeID == DATA_PARTICLE_DENSITY;
     }
-    static bool IsUIntData(BGSShaderParticleGeometryData::DataID aeID);
+    static bool IsUIntData(BGSShaderParticleGeometryData::DataID aeID) {
+        bool buint = false;
+        switch (aeID) {
+        case DATA_NUM_SUBTEXTURES_X:
+        case DATA_NUM_SUBTEXTURES_Y:
+        case DATA_PARTICLE_TYPE:
+        case DATA_BOX_SIZE:
+            buint = true;
+            break;
+        }
+        return buint;
+    }
     static unsigned int QDefaultBoxSize() { return 0x1000; }
     void CreateShaderGeometry(float afWindMagnitude, float afWindAngle, NiPointer<BSGeometry> &aspOutGeom) const;
     static void UpdateShaderGeometry(BSGeometry *apGeometry, NiCamera *apCamera, float afTime, float afCubeSize, float afDensity, float afWindMagnitude, float afWindAngle);

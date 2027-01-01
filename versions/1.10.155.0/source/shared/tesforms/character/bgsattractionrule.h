@@ -30,11 +30,15 @@ public:
     float QMaxDelay() const { return Data.fMaxDelay; }
     bool QRequiresLOS() const { return Data.bRequiresLOS; }
     bool QCombatTarget() const { return Data.bCombatTarget; }
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
+#endif
     static const unsigned int uiTypeID = AORU_ID;
 protected:
     BGSAttractionRule::ATTRACTION_RULE_DATA Data;
 private:
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };

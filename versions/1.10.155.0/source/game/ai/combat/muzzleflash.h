@@ -31,7 +31,7 @@ public:
     TESObjectWEAP * GetWeaponSource() const { return pWeaponSource; }
     const TESModel * GetMuzzleFlashModel() const;
     TESObjectLIGH * GetMuzzleFlashLight() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetParentRefHandle() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetParentRefHandle() const { return hParentReference; }
     void SetDurationTimer(float);
     float QEnableTimer() const { return fEnableTimer; }
     static void SpawnMuzzleFlash(TESObjectREFR * apParentRef, Projectile * apProjectile);

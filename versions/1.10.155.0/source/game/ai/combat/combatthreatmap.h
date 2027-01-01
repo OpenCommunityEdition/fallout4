@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
@@ -47,20 +48,29 @@ protected:
     virtual void CalculateLocationData(const TESObjectREFR * apThreat);
     virtual void CalculateCachedLinearVelocity(TESObjectREFR * apThreat) const;
 public:
-    CombatThreat();
+    CombatThreat() : Flags(0) {}
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     void SetInvalid() { iThreatID = 0; }
     bool IsValid() const { return iThreatID != 0; }
     bool Update();
-    bool CheckDangerous(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
+
+    bool CheckDangerous(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const {
+        return hOwner != ahActor && (!hTarget || hTarget == ahActor);
+    }
+
     bool CheckVelocityDirection(const NiPoint3 & arLocation) const;
     bool CheckCollision(Actor * apActor, const NiPoint3 & arLocation, float afStartTime, float afEndTime) const;
     bool CheckCollision(const CombatMathUtilities::Shape & arShape, float afStartTime, float afEndTime) const;
     const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     const NiPoint3 & QThreatLinearVelocity() const { return CachedLinearVelocity; }
-    float GetThreatSpeed() const;
+
+    float GetThreatSpeed() const {
+        float fspeedSquared = CachedLinearVelocity.SqrLength();
+        return fspeedSquared > 0.0001f ? sqrtf(fspeedSquared) : 0.0f;
+    }
+
     unsigned int QThreatID() const { return iThreatID; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QThreatRef() const { return hThreatRef; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const { return hOwner; }
@@ -71,7 +81,11 @@ public:
     float QGravity() const { return fGravity; }
     AITimeStamp QStartTime() const { return fStartTimeStamp; }
     AITimeStamp QEndTime() const;
-    bool CheckActive(float afStartTime, float afEndTime) const;
+
+    bool CheckActive(float afStartTime, float afEndTime) const {
+        return fStartTimeStamp.RemainingTime() <= afEndTime && fEndTimeStamp.RemainingTime() >= afStartTime;
+    }
+
     void GetThreatHeading(NiPoint3 & arThreatHeading) const;
     float GetThreatHeading() const;
     void CreateDebugGeometry(BSGeometryConstructor & arConstructor, bool abAnticipated) const;
@@ -103,7 +117,7 @@ class CombatThreatExplosion : public CombatThreat {
 public:
     virtual bool CheckExpired();
     virtual bool CheckDetection(const NiPoint3 & arActorLocation, float afActorHeading) const;
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatExplosion");
         return uiclassType;
@@ -114,7 +128,7 @@ class CombatThreatProjectile : public CombatThreat {
 public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual void CalculateCachedLinearVelocity(TESObjectREFR * apThreat) const;
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatProjectile");
         return uiclassType;
@@ -125,7 +139,7 @@ class CombatThreatLOF : public CombatThreat {
 public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual void CalculateLocationData(const TESObjectREFR * apThreat);
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatLOF");
         return uiclassType;
@@ -136,7 +150,7 @@ class CombatThreatMelee : public CombatThreat {
 public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual bool CheckValid(TESObjectREFR * apThreat) const;
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatMelee");
         return uiclassType;
@@ -159,7 +173,14 @@ public:
     void AddThreat(TESObjectREFR * apRef, BGSExplosion * apExplosion, float afTime);
     void AddThreat(Projectile * apProjectile);
     CombatThreat * GetThreat(unsigned int aiThreatID);
-    unsigned int QThreatCount() const;
+    unsigned int QThreatCount() const { return ThreatMap.QSize(); }
+
+    template <class Functor>
+    void ForEachThreat(const Functor &arFunctor) const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+        ThreatMap.ForEach(arFunctor);
+    }
+
     float FindAnticipatedThreats(Actor * apActor, float afStartTime, float afEndTime, BSScrapArray<NiPointer<CombatThreat> > & arThreatArray, const CombatThreat * apIgnoreThreat) const;
     float FindThreats(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const CombatMathUtilities::Shape & arShape, float afHealth, float afStartTime, float afEndTime, BSScrapArray<NiPointer<CombatThreat> > & arThreatArray, const CombatThreat * apIgnoreThreat) const;
     float FindThreats(Actor * apActor, const CombatMathUtilities::Shape & arLocation, float afStartTime, float afEndTime, BSScrapArray<NiPointer<CombatThreat> > & arThreatArray, const CombatThreat * apIgnoreThreat) const;
@@ -176,6 +197,6 @@ public:
 protected:
     float CalculateExplosionThreatRadius(BGSExplosion * apExplosion) const;
     BSTHashMap<unsigned int, NiPointer<CombatThreat>, BSTDefaultScatterTable> ThreatMap;  // 0x8
-    BSReadWriteLock Lock;  // 0x38
+    mutable BSReadWriteLock Lock;  // 0x38
     AITimeStamp fLastThreatAddedTimeStamp;  // 0x40
 };

@@ -1,6 +1,10 @@
 #pragma once
 #include "bsaudio/bsisoundoutputmodel.h"
+#include "bscore/bsassert.h"
 #include "shared/formcomponents/tesform.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\gameplay\\BGSSoundOutput.h"
 
 class BGSAudioEffectChain;
 class BGSSoundOutput;
@@ -23,9 +27,16 @@ public:
         bool operator==(const BGSSoundOutput::SpeakerArrays &) const;
         bool operator!=(const BGSSoundOutput::SpeakerArrays &) const;
         const BGSSoundOutput::SpeakerArrays::SOURCE QArrayIndexForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const {
-            return auiSrcChannels == 2 ? static_cast<SOURCE>(auiChannel + 1) : MONO;
+            BSASSERT(113, auiSrcChannels <= 2 && auiChannel < 2, "Attempting to get output index for invalid channel");
+            SOURCE eindex = MONO;
+            if (auiSrcChannels == 2)
+                eindex = static_cast<SOURCE>(auiChannel + 1);
+            return eindex;
         }
-        const unsigned char (&QArrayForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const)[8];
+        const unsigned char (&QArrayForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const)[8] {
+            BSASSERT(129, auiSrcChannels <= 2, "Requesting output array for source with too many channels");
+            return OutputsA[QArrayIndexForChannel(auiSrcChannels, auiChannel)];
+        }
         static const unsigned char defaultA[3][8];
     private:
         unsigned char OutputsA[3][8];

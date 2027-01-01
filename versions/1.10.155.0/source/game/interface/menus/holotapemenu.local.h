@@ -1,4 +1,5 @@
 #pragma once
+#include "game/audio/tesaudio.h"
 #include "game/interface/menus/holotapemenu.h"
 #include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -36,6 +37,8 @@ public:
 
 }  // namespace nsHolotapeMenu
 
+extern char g_pPipboyHolotapeMenuNameA[];
+
 class PipboyHolotapeMenu : public HolotapeMenu {
 public:
     PipboyHolotapeMenu(const UIMessage &arMessage);
@@ -45,9 +48,20 @@ private:
     bool bWasPipboyActive;
 };
 
+namespace InterfaceStrings { const BSFixedString &QTerminalMenu(); }
+namespace TerminalMenuUtils { void PlayHolotapeMovie(Scaleform::GFx::Movie &); }
+
+extern char g_pTerminalHolotapeMenuNameA[];
+
 class TerminalHolotapeMenu : public HolotapeMenu {
 public:
-    TerminalHolotapeMenu(const UIMessage &arMessage);
+
+    TerminalHolotapeMenu(const UIMessage &arMessage) : HolotapeMenu(arMessage) {
+        Set3DRendererName(InterfaceStrings::QTerminalMenu());
+        TESAudio::ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
+        TerminalMenuUtils::PlayHolotapeMovie(*pUIMovie);
+    }
+
     virtual ~TerminalHolotapeMenu();
     virtual void ProcessCancel();
     virtual void ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params &arParams) const;

@@ -250,7 +250,12 @@ public:
         bool bres = GetChunkDataArray(pkeysBuf, uicount);
         if (bres) {
             NextChunk();
+#ifdef BETAVERSION
+            BSASSERT(705, GetTESChunk() == aeValueChunkID, "Next chunk when reading map has incorrect ID.");
+            bres = GetChunkDataArray(pvaluesBuf, uicount);
+#else
             bres = GetTESChunk() == aeValueChunkID && GetChunkDataArray(pvaluesBuf, uicount);
+#endif
             if (bres) {
                 for (unsigned int i = 0; i < uicount; ++i)
                     arMap.SetAt(pkeysBuf[i], pvaluesBuf[i]);

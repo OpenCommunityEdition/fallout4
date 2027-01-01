@@ -19,6 +19,8 @@ template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
 namespace BGSTypedFormValuePair { union SharedVal; }
 
+extern char g_pExamineConfirmMenuNameA[];
+
 class ExamineConfirmMenu : public GameMenuBase {
 public:
     enum CONFIRM_TYPE {

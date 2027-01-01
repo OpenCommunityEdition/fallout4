@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
@@ -50,7 +51,12 @@ public:
     VATSCommand();
     ~VATSCommand();
     void Initialize();
-    void DecFireShot();
+
+    void DecFireShot() {
+        if (ucFireShots)
+            --ucFireShots;
+    }
+
     ActionPoints::Action eAction;  // 0x4
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x8
     BGSBodyPartDefs::LIMB_ENUM eLimb;  // 0xc
@@ -93,6 +99,13 @@ public:
     static float PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspCommand);
     static void AimActorAtObject(Actor & arActor, NiPointer<NiAVObject> & aspObject, bool abMelee);
     static bool IsValidForCritical(const VATSCommand & arCommand);
+
+    template <class T>
+    void ForEachCommand(const T &arFunc) const {
+        BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> lock(kSpinLock);
+        CommandsA.ForEach(arFunc);
+    }
+
     static bool IsValidGoalLocation(const TESObjectREFR * apTarget, float & arNavmeshZ);
     static void SetupSightedCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspSightCommand, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const NiPointer<NiAVObject> & aspAimObj);
     static void SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspReloadCommand, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const NiPointer<NiAVObject> & aspAimObj);
@@ -117,12 +130,12 @@ public:
     bool GetCurrentAction(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspCommand) const;
     bool GetConditionFunctionAction(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspCommand);
     void Update();
-    unsigned int QCount() const;
+    unsigned int QCount() const { return CommandsA.QSize(); }
     void GetTargetPos(NiPoint3 & arPos) const;
     void SetFirstProjectile(const NiPointer<Projectile> & aspProjectile);
-    Projectile * GetFirstProjectile() const;
+    Projectile * GetFirstProjectile() const { return spFirstProjectile; }
     void SetLastProjectile(const NiPointer<Projectile> & aspProjectile);
-    Projectile * GetLastProjectile() const;
+    Projectile * GetLastProjectile() const { return spLastProjectile; }
     void UpdateFollowCameraLocation(Projectile * apProjectile);
     void SetForceCameraPath(BGSCameraPath * apPath);
     void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
@@ -197,7 +210,7 @@ protected:
     bool bFirstAttackFired;  // 0xcb
     bool bReadyForShutdown;  // 0xcc
     bool bWantsStranger;  // 0xcd
-    BSSpinLock kSpinLock;  // 0xd0
+    mutable BSSpinLock kSpinLock;  // 0xd0
 };
 
 namespace VATSEvents {

@@ -15,6 +15,10 @@ public:
     virtual unsigned __int64 Size(const void * apPointer) const;
     virtual unsigned __int64 TotalSize(const void * apPointer) const;
     virtual void GetHeapStats(HeapStats * apStats, bool abFullBlockInfo);
+#ifdef BETAVERSION
+    virtual int OutputBucketInfo(IMemoryManagerFile *apFile);
+    virtual int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk);
+#endif
     int GetCalculatedMemoryUsed();
     int GetReportedMemoryUsed();
 protected:

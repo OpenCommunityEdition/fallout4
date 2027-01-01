@@ -13,6 +13,9 @@
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/inventoryuseruiinterface.h"
+#ifdef BETAVERSION
+class HUDQuickContainerOverlay;
+#endif
 
 class BSFixedString;
 class BSTArrayHeapAllocator;
@@ -91,7 +94,11 @@ public:
 
 class HUDQuickContainerDataModel : public BSInputEventUser, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<HUDModeEvent>,
         public BSTEventSink<OpenContainerMenuEventData>, public BSTEventSink<TESContainerChangedEvent>,
+#ifdef BETAVERSION
+        public BSTEventSink<ClearQuickContainerEvent>, public BSTEventSink<MenuModeChangeEvent>, public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay> > {
+#else
         public BSTEventSink<ClearQuickContainerEvent>, public BSTEventSink<MenuModeChangeEvent>, public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     HUDQuickContainerDataModel();
     virtual ~HUDQuickContainerDataModel();

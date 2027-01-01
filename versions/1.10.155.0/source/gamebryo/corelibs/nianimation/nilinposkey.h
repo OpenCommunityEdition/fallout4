@@ -28,3 +28,5 @@ public:
     NiLinPosKey(float, const NiPoint3 &);
     NiLinPosKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nilinposkey.inl"

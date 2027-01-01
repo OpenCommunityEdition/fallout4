@@ -8,6 +8,9 @@
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 #include "shared/misc/enums.h"
+#ifdef BETAVERSION
+class HUDAmmoCountOverlay;
+#endif
 
 class PlayerAmmoCountEvent;
 class PlayerCrosshairModeEvent;
@@ -17,7 +20,11 @@ struct HUDExplosiveAmmoCounterData;
 template <class T> class BSTEventSource;
 namespace Scaleform { namespace GFx { class Value; }}
 
+#ifdef BETAVERSION
+class HUDAmmoCounter : public HUDComponentBase, public nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay> > {
+#else
 class HUDAmmoCounter : public HUDComponentBase, public nsUIDebug::UIDebugLogger_NoOp {
+#endif
 public:
     HUDAmmoCounter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
 protected:

@@ -1,5 +1,9 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\world\\BGSWorldLocation.h"
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -12,7 +16,9 @@ class TESWorldSpace;
 class BGSWorldLocation {
 public:
     BGSWorldLocation(const BSPathingLocation &arPathingLocation);
-    BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace) : Point(arPoint), pSpace(apSpace) {}
+    BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace) : Point(arPoint), pSpace(apSpace) {
+        BSASSERT(36, CheckSpace(pSpace), "Space on BGSWorldLocation is invalid");
+    }
     BGSWorldLocation() : Point(NiPoint3::ZERO), pSpace(0) {}
     void Clear();
     void SetPoint(const NiPoint3 &arPoint) {
@@ -22,6 +28,7 @@ public:
     }
     void SetSpace(TESForm *);
     void SetLocation(const NiPoint3 &arPoint, TESForm *apSpace) {
+        BSASSERT(43, CheckSpace(apSpace), "Space on BGSWorldLocation is invalid");
         Point = arPoint;
         pSpace = apSpace;
     }

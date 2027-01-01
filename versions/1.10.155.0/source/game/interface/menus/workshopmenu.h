@@ -46,6 +46,8 @@ namespace Scaleform { namespace GFx { class Value; }}
 namespace Workshop { struct BuildableAreaEvent; struct PlacementStatusEvent; }
 namespace nsInventory3DManager { class NewInventoryMenuItemLoadTask; }
 
+extern char g_pWorkshopMenuNameA[];
+
 class WorkshopMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<Workshop::BuildableAreaEvent>,
         public BSTEventSink<PickRefUpdateEvent>, public BSTEventSink<Workshop::PlacementStatusEvent> {
 public:

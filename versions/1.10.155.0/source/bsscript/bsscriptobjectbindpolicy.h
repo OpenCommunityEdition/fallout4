@@ -75,7 +75,11 @@ protected:
                                    unsigned int &) const = 0;
 public:
     void GetBoundInfoDiff(unsigned __int64 auiCObjHandle, BSScrapArray<BSTSmartPointer<BoundScript> > &arBoundScripts) const;
-    void GetBoundInfo(unsigned __int64 auiCObjHandle, BSScrapArray<MergedBoundScript> &arBoundScripts) const;
+
+    void GetBoundInfo(unsigned __int64 auiCObjHandle, BSScrapArray<MergedBoundScript> &arBoundScripts) const {
+        GetBoundInfoImpl(auiCObjHandle, false, arBoundScripts);
+    }
+
     void GetBoundInfoWithDeleted(unsigned __int64, BSScrapArray<MergedBoundScript> &) const;
     MergedBoundScript GetSingleBoundInfo(unsigned __int64 auiCObjHandle, const BSFixedString &asObjName) const;
     void GetInitialPropertyValues(unsigned __int64 auiCObjHandle, const BSFixedString &asObjName,

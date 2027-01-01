@@ -307,6 +307,9 @@ private:
     bool bCameraFocusedOnPart;
     bool bMeleeAttacking;
     bool bPlayerCoverPeeking;
+#ifdef BETAVERSION
+    DebugInfo DebugData;
+#endif
 };
 
 }  // namespace VATSMenuPrivate

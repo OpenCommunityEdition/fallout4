@@ -13,12 +13,15 @@ class NiCloningProcess {
 public:
     template <class T, class U>
     struct TableType : public BSTScatterTable<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256> {
-        TableType(unsigned int);
-        TableType();
+        typedef BSTScatterTable<T, U, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 256>
+            BaseType;
+        TableType(unsigned int auiSize) : BaseType(auiSize) {}
+        TableType() {}
     };
     typedef BSTHashMap<NiObject *, NiObject *, TableType> CloneMapType;
     typedef BSTHashMap<NiObject *, bool, TableType> ProcessMapType;
-    NiCloningProcess(unsigned int uiHashSize);
+    NiCloningProcess(unsigned int uiHashSize = 256)
+        : m_eCopyType(NiObjectNET::GetDefaultCopyType()), m_cAppendChar(NiObjectNET::GetDefaultAppendCharacter()), Scale(NiPoint3::UNIT_ALL) {}
     ~NiCloningProcess() {}
     const NiPoint3 &QScale() const;
     float QScaleU() { return Scale.x; }

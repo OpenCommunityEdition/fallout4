@@ -28,3 +28,5 @@ public:
     NiStepPosKey(float, const NiPoint3 &);
     NiStepPosKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nistepposkey.inl"

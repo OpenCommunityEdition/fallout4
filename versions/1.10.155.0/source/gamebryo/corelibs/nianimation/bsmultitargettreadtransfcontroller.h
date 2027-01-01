@@ -17,7 +17,7 @@ class NiUpdateData;
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:
     struct LinkAVObj {
-        LinkAVObj();
+        LinkAVObj() : usBlendIdx(0), pTarget(0), pLink(0) {}
         unsigned short usBlendIdx;
         NiAVObject *pTarget;
         BSTreadTransfInterpolator::LinkInfo *pLink;

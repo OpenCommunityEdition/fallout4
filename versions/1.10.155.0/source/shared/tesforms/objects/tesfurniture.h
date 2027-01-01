@@ -81,6 +81,10 @@ public:
     const BSFurnitureMarker *GetMarker(unsigned int aiMarkerIndex);
     void VerifyMarkers(bool abOnModelChanged);
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
+#ifdef BETAVERSION
+    virtual bool GetAttachedMarkersVisible(NiAVObject *apObject) const;
+    virtual void SetAttachedMarkersVisible(NiAVObject *apObject, bool abVisible);
+#endif
     BGSKeyword *GetMarkerActorMustHaveKeyword(unsigned int auiMarkerIndex);
     void SetMarkerActorMustHaveKeyword(unsigned int auiMarkerIndex, BGSKeyword *apKeyword);
     unsigned int GetEntryPointFlags(unsigned int auiEntryPoint) const;
@@ -128,6 +132,10 @@ public:
 public:
     static const unsigned int uiTypeID = FURN_ID;
 protected:
+#ifdef BETAVERSION
+    BSTArray<unsigned int, BSTArrayHeapAllocator> uiMarkerPropertiesA;
+    TESModel MarkerModel;
+#endif
     BSTArray<TESFurniture::EntryPointData, BSTArrayHeapAllocator> EntryPointDataArray;
     BGSAttachParentArray AttachParents;
     WorkbenchData WBData;

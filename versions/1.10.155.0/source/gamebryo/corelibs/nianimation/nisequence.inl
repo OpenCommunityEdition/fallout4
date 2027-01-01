@@ -5,3 +5,25 @@ inline const char *NiSequence::GetName() const {
 inline NiTextKeyExtraData *NiSequence::GetTextKeys() const {
     return m_spTextKeys;
 }
+
+inline unsigned int NiSequence::GetCount() const {
+    return m_kObjectName.GetSize();
+}
+
+inline const char *NiSequence::GetObjectName(unsigned int uiIndex) {
+    return m_kObjectName.GetAt(uiIndex);
+}
+
+inline NiTransformController *NiSequence::GetController(unsigned int uiIndex) {
+    return m_kCtrl.GetAt(uiIndex);
+}
+
+inline void NiSequence::SetName(const char *apcName) {
+    NiFree(m_pcName);
+    m_pcName = 0;
+
+    if (apcName) {
+        m_pcName = NiAlloc(char, strlen(apcName) + 1);
+        strcpy_s(m_pcName, strlen(apcName) + 1, apcName);
+    }
+}

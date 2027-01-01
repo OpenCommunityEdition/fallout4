@@ -428,9 +428,11 @@ public:
     bool GetDerivedActorValue(const ActorValueOwner * apActor, float & afValue) const;
     const char * QAbbreviation() const;
     virtual bool Load(TESFile * apFile);
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
     virtual bool SetFormEditorID(const char *);
+#endif
     const char * GetDefaultPath() const;
     void SetModifiedCallback(std::function<void __cdecl(Actor *,ActorValueInfo const &,float,float,Actor *)> apFunction) {
         pModifiedCallback = apFunction;
@@ -442,7 +444,9 @@ public:
     static const unsigned int uiTypeID = AVIF_ID;
 private:
     std::function<void __cdecl(Actor *,ActorValueInfo const &,float,float,Actor *)> pModifiedCallback;  // 0x48
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;  // 0x68
+#endif
     const ActorValueInfo * pDependentActorValues[15];  // 0x78
     std::function<float __cdecl(ActorValueOwner const *,ActorValueInfo const &)> pDerivationFunction;  // 0xf0
     const char * sEnumNames[10];  // 0x110

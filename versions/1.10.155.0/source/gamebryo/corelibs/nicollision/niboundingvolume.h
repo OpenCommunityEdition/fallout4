@@ -5,6 +5,9 @@ class NiBoundingVolume;
 class NiPoint3;
 class NiStream;
 class NiTransform;
+#ifdef BETAVERSION
+template <class T> class NiTPrimitiveArray;
+#endif
 
 class NiBoundingVolume {
 public:

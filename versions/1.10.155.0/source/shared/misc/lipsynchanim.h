@@ -58,6 +58,12 @@ private:
     float ** ppModifiers;  // 0x18
     float * pPhonemes;  // 0x20
     bool bHasGestures;  // 0x28
+#ifdef BETAVERSION
+    int iCurrentFrame;  // 0x2c
+#endif
     unsigned int uiVersionNumber;  // 0x2c
     BSExternalAudioIO::ExternalLoad VoiceData;  // 0x30
+#ifdef BETAVERSION
+    bool bReportPCapScaleWarning;  // 0x50
+#endif
 };

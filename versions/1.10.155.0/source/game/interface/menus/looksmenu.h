@@ -73,6 +73,8 @@ public:
     void SendEvent(LooksMenuEvent::EventType aeType) { Notify(LooksMenuEvent(aeType)); }
 };
 
+extern char g_pLooksMenuNameA[];
+
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
     struct QueuedPresetIntensityChangeData {

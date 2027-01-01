@@ -29,6 +29,9 @@ public:
     };
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void CopyMembers(BSParticleSystemManager *pDest, NiCloningProcess &arCloneData);
     BSParticleSystemManager();
     virtual ~BSParticleSystemManager();

@@ -73,3 +73,5 @@ protected:
     NiPointer<NiPosData> m_spPoint3Data;
     unsigned int m_uiLastIdx;
 };
+
+#include "gamebryo/corelibs/nianimation/nipoint3interpolator.inl"

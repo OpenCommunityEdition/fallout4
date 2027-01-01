@@ -30,8 +30,8 @@ public:
     bool CheckRange() const;
     bool CheckAim() const;
     float CalcThrowChance() const;
-    AITimeStamp QLastThrowTimeStamp() const;
-    BGSEquipIndex QEquipIndex() const;
+    AITimeStamp QLastThrowTimeStamp() const { return fLastThrowTimeStamp; }
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     const NiPointer<CombatProjectileAimController> & QAimController() const { return spAimController; }
     float QExplosionRadius() const { return fExplosionRadius; }
     void ProcessEvent(CombatSuppressiveFireRequest & arRequest);

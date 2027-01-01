@@ -63,6 +63,9 @@ public:
     virtual bool GetAllowPreferredSpeed() const { return false; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DetectLeadingTarget(BGSProcessContext &) const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     void UpdateSpeed(BGSProcessContext & arContext, const Actor & arLeader, float afdistToIdealLocSqr, bool aActorWasVisible) const;
     static void InitSDM();
 };
@@ -158,6 +161,9 @@ public:
     }
     AITimeStamp fExpiration;  // 0x0
     int iGroup;  // 0x4
+#ifdef BETAVERSION
+    int iFollowerArrayIndex;  // 0x8
+#endif
     float fRelativeRowSpacing;  // 0x8
     float fAbsoluteRowSpacing;  // 0xc
     float fNormalizedSideOffset;  // 0x10

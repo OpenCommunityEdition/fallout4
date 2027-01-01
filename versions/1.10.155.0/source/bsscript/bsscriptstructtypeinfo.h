@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
@@ -6,6 +7,9 @@
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptStructTypeInfo.h"
 
 template <class T, class U> class BSTScrapHashMap;
 
@@ -66,12 +70,15 @@ public:
     void ConstructInstanceVars(Variable *apVars) const;
 
     unsigned int GetVariableIndex(const BSFixedString &asName) const {
-        unsigned int uiIndex;
-        return VarNameIndexMap.GetAt(asName, uiIndex) ? uiIndex : uiInvalidMemberVarIndexC;
+        unsigned int uiIndex = uiInvalidMemberVarIndexC;
+        VarNameIndexMap.GetAt(asName, uiIndex);
+        return uiIndex;
     }
 private:
     StructTypeInfo(const BSFixedString &asName, const BSTSmartPointer<ObjectTypeInfo> &apContainingObjType)
-        : sName(asName), pContainingObjTypeInfo(apContainingObjType), eLinkedValid(NOT_LINKED) {}
+        : sName(asName), pContainingObjTypeInfo(apContainingObjType), eLinkedValid(NOT_LINKED) {
+        BSASSERT(172, pContainingObjTypeInfo, "Papyrus structs cannot have null parent object types");
+    }
 
     StructTypeInfo(const StructTypeInfo &);
     StructTypeInfo &operator=(const StructTypeInfo &);

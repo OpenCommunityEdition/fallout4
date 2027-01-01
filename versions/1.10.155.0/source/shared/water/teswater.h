@@ -146,6 +146,11 @@ public:
     static BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ExplosionsList;
 private:
     static bool bCull3rdPerson;
+#ifdef BETAVERSION
+public:
+    bool bNothingToReflectError;  // 0x10
+private:
+#endif
     unsigned short usFlags;  // 0x10
     NiPlane ReflectWaterPlane;  // 0x14
     NiPointer<BSCubeMapCamera> spCubeMapCamera;  // 0x28

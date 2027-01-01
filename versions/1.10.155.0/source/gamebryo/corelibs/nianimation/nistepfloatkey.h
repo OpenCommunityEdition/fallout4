@@ -27,3 +27,5 @@ public:
     NiStepFloatKey(float, float);
     NiStepFloatKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nistepfloatkey.inl"

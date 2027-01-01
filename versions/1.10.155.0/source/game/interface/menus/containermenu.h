@@ -40,6 +40,8 @@ struct Event {
 
 }  // namespace ItemsPickpocketed
 
+extern char g_pContainerMenuNameA[];
+
 class ContainerMenu : public ContainerMenuBase {
 public:
     enum TRANSFER_RESULT {

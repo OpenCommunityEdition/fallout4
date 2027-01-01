@@ -35,5 +35,8 @@ public:
     virtual bool QAttached() const;
     virtual bool QLoaded() const;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & aspOtherCell) const;
+#ifdef BETAVERSION
+    virtual void PrintCellName(char * apRetBuffer, unsigned int aiMaxSize) const;
+#endif
     PathingCellInfo Info;  // 0x10
 };

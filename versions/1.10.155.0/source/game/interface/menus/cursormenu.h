@@ -7,6 +7,8 @@ class BSGFxShaderFXTarget;
 class IUIMessageData;
 class UIMessage;
 
+extern char g_pCursorMenuNameA[];
+
 class CursorMenu : public GameMenuBase {
 public:
     CursorMenu(const UIMessage &);

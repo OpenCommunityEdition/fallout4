@@ -28,10 +28,8 @@ protected:
 #ifdef BETAVERSION
 template <class To, class From>
 inline To *NiAssertCastHelper(From *pkObject) {
-    if (!pkObject)
-        return 0;
     To *pkCast = NiDynamicCast(To, pkObject);
-    BSASSERT(203, pkCast, "A dynamic cast failed; this would become a static cast and badness in release!");
+    BSASSERT(203, !pkObject || pkCast, "A dynamic cast failed; this would become a static cast and badness in release!");
     return pkCast;
 }
 #define NiAssertCast(classname, pkObject) NiAssertCastHelper<classname>(pkObject)

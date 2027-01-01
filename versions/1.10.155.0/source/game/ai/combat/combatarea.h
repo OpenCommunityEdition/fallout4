@@ -1,9 +1,13 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
+#ifdef BETAVERSION
+class CombatDebugText;
+#endif
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -44,11 +48,17 @@ public:
     virtual void Update();
     virtual void ClearCombatController() { pCombatController = 0; }
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
-    CombatArea(CombatController * apCombatController);
-    CombatArea();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &) const = 0;
+    virtual void CreateDebugGeometry(BSGeometryConstructor &) const = 0;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+#endif
+    CombatArea(CombatController *apCombatController)
+        : pCombatController(apCombatController), pOwner(0), ePriority(MEDIUM), bEnabled(true), bActive(true) {}
+    CombatArea() {}
     virtual ~CombatArea();
-    void ForceTriggerUpdate();
-    bool CheckShouldUpdate() const;
+    void ForceTriggerUpdate() { UpdateTimer.ForceTrigger(); }
+    bool CheckShouldUpdate() const { return UpdateTimer.Check() && bEnabled; }
     void SetPriority(CombatArea::PRIORITY aePriority) { ePriority = aePriority; }
     CombatArea::PRIORITY QPriority() const { return ePriority; }
     void SetEnabled(bool abValue) { bEnabled = abValue; }
@@ -72,7 +82,7 @@ protected:
 class CombatAreaShape : public CombatArea {
 public:
     CombatAreaShape(CombatController * apCombatController, TESForm * apSpace, const CombatMathUtilities::GenericShape & arShape);
-    CombatAreaShape();
+    CombatAreaShape() {}
     const CombatMathUtilities::GenericShape & QShape() const;
     TESForm * QSpace() const;
     virtual bool CheckLocation(const BSPathingLocation & arLocation, float afBufferRadius) const;
@@ -84,6 +94,11 @@ public:
     virtual float CalculateDistance(const NiPoint3 & arLocation) const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAreaShape");
@@ -99,10 +114,14 @@ protected:
 class CombatAreaReference : public CombatAreaShape {
 public:
     CombatAreaReference(CombatController * apCombatController, TESForm * apForm, const CombatMathUtilities::GenericShape & arShape);
-    CombatAreaReference();
+    CombatAreaReference() {}
     virtual void Update();
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAreaReference");
@@ -116,10 +135,13 @@ protected:
 class CombatAreaStandard : public CombatAreaShape {
 public:
     CombatAreaStandard(CombatController * apCombatController, const BGSWorldLocation & arWorldLoc);
-    CombatAreaStandard();
+    CombatAreaStandard() {}
     virtual void Update();
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAreaStandard");
@@ -152,6 +174,9 @@ public:
     virtual ~CombatAreaHoldPosition();
     virtual void Update();
     virtual void ClearCombatController();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     void ProcessEvent(const CombatGroupMergedEvent & arEvent);
     void ProcessEvent(const CombatActorKilledEvent & arEvent);
     void ProcessEvent(const CombatHoldPositionAreaInvalidatedEvent & arEvent);
@@ -165,8 +190,8 @@ public:
     }
 protected:
     bool QActiveAreaValid() const { return iActiveAreaIndex >= 0; }
-    CombatAreaHoldPosition::HOLD_AREA QActiveAreaType() const;
-    const CombatAreaHoldPosition::Area & QActiveArea() const;
+    CombatAreaHoldPosition::HOLD_AREA QActiveAreaType() const { return HoldAreaArray[iActiveAreaIndex].First; }
+    const CombatAreaHoldPosition::Area &QActiveArea() const { return HoldAreaArray[iActiveAreaIndex].Second; }
     bool CheckActiveAreaValid();
     void SetActiveArea(int aiAreaIndex);
     void InvalidateActiveArea();

@@ -2,6 +2,9 @@
 #include "bsaudio/bsisounddescriptor.h"
 #include "bscore/bstarray.h"
 #include "shared/tesforms/gameplay/bgssounddescriptor.h"
+#ifdef BETAVERSION
+namespace Json { class Value; }
+#endif
 
 class BGSSoundOutput;
 class BSTArrayHeapAllocator;
@@ -46,6 +49,10 @@ public:
     virtual ~BGSStandardSoundDef();
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
+#ifdef BETAVERSION
+    virtual void SetFromJSON(const Json::Value &arRoot);
+    virtual void GetJSON(Json::Value &arRoot) const;
+#endif
     static unsigned int GetTypeS();
     const BGSSoundOutput *QOutputModel() const { return pOutputModel; }
     void SetOutputModel(BGSSoundOutput *);

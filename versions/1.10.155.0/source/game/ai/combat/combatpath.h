@@ -23,6 +23,9 @@
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
+#ifdef BETAVERSION
+class CombatDebugText;
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\combatpath.h"
@@ -97,6 +100,9 @@ public:
     virtual bool GetPathDistance(float &arfPathDistance) const;
     virtual bool CheckFinalPathSegment() const;
     virtual bool CalculatePathLocation(float afDistance, NiPoint3 &arPathLocation) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     virtual void SetSpeed(CombatPath::SPEED aeSpeed);
     virtual void SetSpeed(float aeSpeed);
     virtual void SetAccelerationDecelerationMult(float afAccelerationMult, float afDecelerationMult);
@@ -117,6 +123,10 @@ protected:
     virtual bool BuildPath() = 0;
     virtual CombatPathingRequest *CreateRequest() = 0;
     virtual CombatPathingRequest *CloneRequest() = 0;
+#ifdef BETAVERSION
+    virtual void DisplayRequestDebugText(const CombatDebugText &) const = 0;
+    virtual void DisplayDestinationDebugText(const CombatDebugText &) const = 0;
+#endif
 public:
     CombatPath(Actor *apActor, CombatFlagsT<__int64> aParameters);
     CombatPath() : Flags(0) {}
@@ -258,6 +268,10 @@ protected:
     virtual CombatPathingRequest *CloneRequest() { return U::CloneRequest(); }
     virtual void *GetPathRequest(unsigned int auiType);
     virtual void *GetPathDestination(unsigned int auiType);
+#ifdef BETAVERSION
+    virtual void DisplayRequestDebugText(const CombatDebugText &arDebugText) const;
+    virtual void DisplayDestinationDebugText(const CombatDebugText &arDebugText) const;
+#endif
 };
 
 // Keeps the request of a path. T is the class of the request.
@@ -616,7 +630,10 @@ public:
     virtual void Finish(CombatPath *) {}
     virtual void Fail(CombatPath *) {}
     virtual void Shutdown(CombatPath *) {}
-    CombatPathController *QNextController() const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &) const;
+#endif
+    CombatPathController *QNextController() const { return spNextController; }
     void SetNextController(CombatPathController *apPathController);
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
@@ -682,6 +699,11 @@ protected:
     virtual CombatPathingRequest *CreateRequest() { return 0; }
     virtual CombatPathingRequest *CloneRequest() { return 0; }
     virtual void *GetPathRequest(unsigned int) { return 0; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &) const;
+    virtual void DisplayRequestDebugText(const CombatDebugText &) const;
+    virtual void DisplayDestinationDebugText(const CombatDebugText &) const;
+#endif
     NiPoint3 Destination;
 };
 

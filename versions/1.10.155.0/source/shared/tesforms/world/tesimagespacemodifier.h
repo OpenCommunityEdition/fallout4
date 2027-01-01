@@ -75,8 +75,10 @@ public:
     static void ClearCachedModifiers();
     TESImageSpaceModifier();
     virtual ~TESImageSpaceModifier();
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const;
+#endif
     bool GetAnimatable() const { return Data.bAnimatable; }
     float GetDuration() const;
     void SetAnimatable(bool);
@@ -130,6 +132,11 @@ protected:
     NiPointer<NiFloatInterpolator> DepthOfFieldVignetteRadiusInterpolator;
     NiPointer<NiFloatInterpolator> DepthOfFieldVignetteStrengthInterpolator;
     NiPointer<NiFloatInterpolator> MotionBlurStrengthInterpolator;
+#ifdef BETAVERSION
+    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+#endif
 private:
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+#endif
 };

@@ -1,14 +1,23 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/gameenums.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/character/bgsequipindex.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+class BSGeometryConstructor;
+class CombatDebugText;
+#endif
 
 class Actor;
 class ActorStance;
@@ -40,7 +49,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 class CombatAimControllerBase : public CombatObject {
 public:
     CombatAimControllerBase(const CombatAimControllerBase &);
-    CombatAimControllerBase();
+    CombatAimControllerBase() {}
     virtual ~CombatAimControllerBase();
 };
 
@@ -84,6 +93,11 @@ public:
     virtual const NiPoint3 & GetTargetLocation() const { return AimLocation; }
     virtual void Update();
     virtual void ClearCombatController() { pCombatController = 0; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+    virtual void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
+#endif
     virtual CombatAimController * Clone() const;
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
@@ -91,13 +105,13 @@ public:
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority, const NiPoint3 & arAimLocation);
     CombatAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority);
-    CombatAimController();
+    CombatAimController() : Flags(0) {}
     virtual ~CombatAimController();
     void SetAim(const NiPoint3 & arAimLocation);
     void ClearAim();
     const NiPoint3 & QAimLocation() const { return AimLocation; }
-    bool QActive() const;
-    void SetInactive(bool abInactive);
+    bool QActive() const { return QFlag(ACTIVE) && !QFlag(INACTIVE); }
+    void SetInactive(bool abInactive) { SetFlag(INACTIVE, abInactive); }
     void SetPriority(CombatAimController::PRIORITY aePriority) {
         ePriority = aePriority;
         eCurrentPriority = aePriority;
@@ -105,25 +119,58 @@ public:
     unsigned int GetCurrentPriority() const { return CalculatePriority(eCurrentPriority); }
     unsigned int GetPriority() const { return CalculatePriority(ePriority); }
     unsigned int CalculatePriority(CombatAimController::PRIORITY aePriority) const;
-    void Enable();
-    void Disable();
-    void SetEnabled(bool abValue);
-    bool QEnabled() const;
-    bool QAimEnabled() const;
-    void SetOwnerID(TESForm * apForm, unsigned int auiID);
+    void Enable() { SetFlag(DISABLED, false); }
+
+    void Disable() {
+        SetFlag(DISABLED, true);
+        ClearAim();
+    }
+
+    void SetEnabled(bool abValue) {
+        if (abValue)
+            Enable();
+        else
+            Disable();
+    }
+
+    bool QEnabled() const { return !QFlag(DISABLED); }
+    bool QAimEnabled() const { return QEnabled() && QActive() && !QFlag(DISABLE_AIM); }
+    void SetOwnerID(TESForm *apForm, unsigned int auiID) { uiOwnerID = CalculateOwnerID(apForm, auiID); }
     void SetOwnerID(unsigned int);
     unsigned int QOwnerID() const { return uiOwnerID; }
-    BGSEquipIndex QEquipIndex() const;
-    void Start();
-    bool CheckShouldUpdate() const;
+    BGSEquipIndex QEquipIndex() const { return uiOwnerID & 0xff; }
+
+    void Start() {
+        if (CheckShouldUpdate())
+            Update();
+    }
+
+    bool CheckShouldUpdate() const { return UpdateTimer.Check() && QEnabled(); }
     float QUpdateTime() const { return UpdateTimer.QStartTime(); }
-    void SetUpdateTime(float afTime);
-    void ForceUpdate();
-    CombatHandlePtrProxy<Actor> GetAttacker() const;
-    CombatTargetPtrProxy GetTarget() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTargetHandle() const;
-    bool IsCombatTarget() const;
-    void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
+    void SetUpdateTime(float afTime) { UpdateTimer.Reset(afTime); }
+
+    void ForceUpdate() {
+        if (UpdateTimer.QStartTime() < AITimer::QTimer())
+            Update();
+    }
+
+    CombatHandlePtrProxy<Actor> GetAttacker() const {
+        return pCombatController ? pCombatController->GetAttacker() : CombatHandlePtrProxy<Actor>(static_cast<Actor *>(0));
+    }
+
+    CombatTargetPtrProxy GetTarget() const {
+        return hTarget ? CombatTargetPtrProxy(hTarget)
+                       : pCombatController ? CombatTargetPtrProxy(pCombatController->GetTarget()) : CombatTargetPtrProxy();
+    }
+
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTargetHandle() const {
+        if (hTarget)
+            return hTarget;
+        return pCombatController ? pCombatController->QTargetHandle() : BSPointerHandle<Actor>(BSUntypedPointerHandle<>::hNull);
+    }
+
+    bool IsCombatTarget() const { return !hTarget || (pCombatController && pCombatController->QTargetHandle() == hTarget); }
+    void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) { hTarget = ahTarget; }
     bool HasTargetLOS(float afTime) const;
     bool HasTargetLOS() const;
     bool IsTargetKnown(float afTime) const;
@@ -149,7 +196,7 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAimController");
         return uiclassType;
     }
-    static unsigned int CalculateOwnerID(TESForm * apForm, unsigned int auiID);
+    static unsigned int CalculateOwnerID(TESForm *apForm, unsigned int auiID) { return (apForm ? apForm->GetFormID() << 8 : 0) | auiID; }
 protected:
     CombatController * pCombatController;  // 0x10
     NiPoint3 AimLocation;  // 0x18
@@ -164,11 +211,15 @@ protected:
 class CombatTrackTargetAimController : public CombatAimController {
 public:
     CombatTrackTargetAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority, float afMaxDistance, bool abTrackLastSeen);
-    CombatTrackTargetAimController();
+    CombatTrackTargetAimController() {}
     virtual void Update();
     virtual CombatTrackTargetAimController * Clone() const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTrackTargetAimController");
@@ -182,13 +233,16 @@ protected:
 class CombatMeleeAimController : public CombatTrackTargetAimController {
 public:
     CombatMeleeAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority, float afMinDistance, float afMaxDistance);
-    CombatMeleeAimController();
+    CombatMeleeAimController() {}
     virtual void Update();
     virtual bool CheckAim(const NiPoint3 & arLocation, const NiPoint3 & arTargetLocation);
     virtual bool CheckAim(const NiPoint3 & arLocation);
     virtual CombatMeleeAimController * Clone() const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeAimController");
@@ -201,7 +255,7 @@ protected:
 class CombatProjectileAimController : public CombatAimController {
 public:
     CombatProjectileAimController(CombatController * apCombatController, BGSProjectile * apProjectile, const BGSObjectInstance & arItem, NiAVObject * apFireNode, float afMaxRange, CombatAimController::PRIORITY aePriority);
-    CombatProjectileAimController();
+    CombatProjectileAimController() : Range(0.0f, 0.0f) {}
     virtual void Update();
     void SetAim(const NiPoint3 & arAimLocation);
     bool CheckRange();
@@ -216,6 +270,11 @@ public:
     virtual bool CheckExactAim(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arRotation, const NiPoint3 & arTargetAimLocation);
     bool CheckProjectileAim(Actor * apAttacker, TESObjectREFR * apTarget, const NiPoint3 & arFireLocation, const NiPoint3 & arAimLocation, const NiPoint3 & arTargetLocation) const;
     virtual const NiPoint3 & GetTargetLocation() const { return TargetLocation; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+    virtual void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
+#endif
     void SetFireTime(float afFireTime) { fFireTime = afFireTime; }
     float QFireTime() const { return fFireTime; }
     const NiPoint3 & QImpactLocation() const { return TargetLocation; }
@@ -223,13 +282,19 @@ public:
     void SetProjectileSpeed(float);
     void SetProjectileDelay(float afDelay) { fProjectileDelay = afDelay; }
     void SetAimVariance(float afValue) { fAimVariance = afValue; }
-    void SetMinRange(float afValue);
-    void SetMaxRange(float afValue);
+    void SetMinRange(float afValue) { Range.SetMinRange(afValue); }
+    void SetMaxRange(float afValue) { Range.SetMaxRange(afValue); }
     const CombatRange & QRange() const { return Range; }
     void StartFiring();
     void StopFiring();
-    void SetReady(bool abReady);
-    float QBlockedTime() const;
+
+    void SetReady(bool abReady) {
+        SetFlag(READY, abReady);
+        if (!abReady)
+            SetFlag(FIRING, false);
+    }
+
+    float QBlockedTime() const { return fBlockedTimeStamp.IsSet() ? fBlockedTimeStamp.ElapsedTime() : 0.0f; }
 protected:
     void CalculateFireLocation(Actor * apActor, const NiPoint3 & arActorLocation, const NiPoint3 & arActorRotation, const NiPoint2 & arAimAngles, NiPoint3 & arFireLocation) const;
 public:
@@ -278,9 +343,12 @@ public:
         DISABLE_ATTACKING = -2147483648,
     };
     CombatDisableAimController(CombatController * apCombatController, CombatAimController::PRIORITY aePriority, CombatFlagsT<int> aFlags);
-    CombatDisableAimController();
+    CombatDisableAimController() {}
     virtual ~CombatDisableAimController();
     virtual void Update();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     void SetAttackingDisabled(bool abValue);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
@@ -292,8 +360,11 @@ public:
 class CombatMatchTargetAimController : public CombatAimController {
 public:
     CombatMatchTargetAimController(CombatController * apCombatController, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, CombatAimController::PRIORITY aePriority);
-    CombatMatchTargetAimController();
+    CombatMatchTargetAimController() {}
     virtual void Update();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMatchTargetAimController");
@@ -322,11 +393,11 @@ public:
         AITimer UpdateTimer;  // 0x24
     };
     CombatProjectileDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahAttacker, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const NiPoint3 & arAnticipatedAttackerLocation, const NiPoint3 & arAnticipatedAttackerRotation, const NiPoint2 & arAnticipatedAimAngles, const NiPoint3 & arAnticipatedFireLocation, const NiPoint3 & arAnticipatedTargetLocation, const NiPoint3 & arAimLocation, const NiPoint3 & arImpactLocation, float afFireTime, float afImpactTime);
-    CombatProjectileDebugData();
-    virtual ~CombatProjectileDebugData();
+    CombatProjectileDebugData() {}
+    virtual ~CombatProjectileDebugData() { BSContainer::ClearArray(ProjectileArray); }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatProjectileDebugData");
         return uiclassType;

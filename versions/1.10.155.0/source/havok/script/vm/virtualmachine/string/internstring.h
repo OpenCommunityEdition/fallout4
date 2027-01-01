@@ -112,7 +112,7 @@ inline void lookup3Final(unsigned int & a, unsigned int & b, unsigned int & c) {
 }
 
 // Only the first 31 characters of a string count.
-inline unsigned int stringHash(const char * string, unsigned __int64 length) {
+__forceinline unsigned int stringHash(const char * string, unsigned __int64 length) {
     unsigned int a, b, c;
     a = b = c = 0x6b6f7265 + static_cast<unsigned int>(length);
     unsigned __int64 left = length < 31 ? length : 31;

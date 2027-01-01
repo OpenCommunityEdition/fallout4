@@ -61,4 +61,9 @@ struct CombatDelegateFactory1 {
     }
 };
 
+template <class T, class U, class V>
+CombatDelegateFactory1<T, U, V> GetDelegateFactory(U (T::*)(V)) {
+    return CombatDelegateFactory1<T, U, V>();
+}
+
 }  // namespace CombatDelegateUtilities

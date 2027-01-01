@@ -3,6 +3,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
@@ -60,7 +61,12 @@ public:
     HitData(const HitData & arThat);
     HitData();
     ~HitData();
-    HitData & operator=(const HitData & arThat);
+
+    HitData &operator=(const HitData &arThat) {
+        Copy(arThat);
+        return *this;
+    }
+
     void ClearData();
     void InitializeHitData(Actor * apAggressor, Actor * apTarget, float apProjectile);
     void InitializeHitData(Actor * apAggressor, Actor * apTarget, Projectile * apProjectile);
@@ -73,11 +79,18 @@ public:
     void SetAllDamageToZero();
     static float PredictVATSCommandHealthDamage(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspVATSCommand);
     static float PredictBaseDamage(Actor * apAggressor, Actor * apTarget, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, const TESAmmo * apAmmo);
-    static bool IsPredictingBaseDamage();
+    static bool IsPredictingBaseDamage() { return bPredictingBaseDamage; }
     STAGGER_MAGNITUDE CalculateStagger(Actor * apAggressor, Actor * apTarget);
     void ApplyTypedDamageToDestructibleRef(TESObjectREFR * apTarget, float afDamageMultiplier);
     bool IsFlagSet(HitData::Flag aeFlag) const { return (uiFlags & aeFlag) != 0; }
-    void SetFlag(HitData::Flag aeFlag, bool abValue);
+
+    void SetFlag(HitData::Flag aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
+
     BGSBodyPartDefs::LIMB_ENUM QDamageLimb() const { return eDamageLimb; }
     void SetDamageLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb) { eDamageLimb = aeLimb; }
     float QHealthDamage() const { return fHealthDamage; }
@@ -96,7 +109,7 @@ public:
     void SetStagger(STAGGER_MAGNITUDE aeValue) { eStagger = aeValue; }
     const BGSObjectInstanceT<TESObjectWEAP> & QWeapon() const { return Weapon; }
     void SetWeapon(const BGSObjectInstanceT<TESObjectWEAP> &);
-    const NiPoint3A & QHitLocation() const;
+    const NiPoint3A &QHitLocation() const { return ImpactData.kLocation; }
     void SetHitLocation(const NiPoint3 & arVal) {
         ImpactData.kLocation.x = arVal.x;
         ImpactData.kLocation.y = arVal.y;
@@ -123,9 +136,9 @@ public:
     const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & QVATSCommand() const { return spVATSCommand; }
     void ClearVATSCommand();
     unsigned int QMaterialType() const { return uiMaterial; }
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAggressor() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSourceRef() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAggressor() const { return hAggressor; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const { return hTarget; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSourceRef() const { return hSourceRef; }
     float QSneakAttackBonus() const { return fSneakAttackBonus; }
     const NiPointer<BGSAttackData> & QAttackData() const { return spAttackData; }
     void SetAttackData(const NiPointer<BGSAttackData> & arspAttackData);
@@ -134,11 +147,14 @@ public:
     float QReflectedDamage() const { return fReflectedDamage; }
     const TESAmmo * QAmmo() const { return pAmmo; }
     void SetAmmo(const TESAmmo * apAmmo) { pAmmo = apAmmo; }
-    BGSEquipIndex QEquipIndex() const;
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
+
+    template <class Functor> void ForEachDamageType(const Functor &arFunc) const { BGSTypedFormValuePair::ForEachPairFloat(arFunc, pDamageTypesA); }
+
 protected:
-    void SetAggressor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    void SetTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    void SetSourceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void SetAggressor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) { hAggressor = ahActor; }
+    void SetTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) { hTarget = ahActor; }
+    void SetSourceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hSourceRef = ahRef; }
     void SetVATSCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspVATSCommand);
 private:
     void Copy(const HitData & arSource);

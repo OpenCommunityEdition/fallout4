@@ -25,7 +25,8 @@ private:
 
 struct PickRefUpdateEvent {
     PickRefUpdateEvent(const PickRefUpdateEvent &);
-    PickRefUpdateEvent();
+    PickRefUpdateEvent()
+        : Handle(BSUntypedPointerHandle<>::hNull), HasChanged(false), ActivateDistChange(false), ConnectionTypeChange(false) {}
     PickRefUpdateEvent & operator=(const PickRefUpdateEvent &);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;  // 0x0
     bool HasChanged;  // 0x4

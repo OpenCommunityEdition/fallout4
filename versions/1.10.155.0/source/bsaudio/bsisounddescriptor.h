@@ -2,6 +2,9 @@
 #include "bsaudio/bsaudio.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 class BSISoundCategory;
 class BSISoundOutputModel;
@@ -27,6 +30,9 @@ public:
         BSISoundDescriptor::Resolution & operator=(const BSISoundDescriptor::Resolution &);
     public:
         BSResource::ID File;  // 0x0
+#ifdef BETAVERSION
+        BSFixedString DebugName;  // 0x10
+#endif
         unsigned int uiSourceID;  // 0xc
         unsigned int uiAlternateID;  // 0x10
         unsigned int uiFlags;  // 0x14

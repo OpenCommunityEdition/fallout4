@@ -49,6 +49,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     BSInvMarker();
     virtual ~BSInvMarker();

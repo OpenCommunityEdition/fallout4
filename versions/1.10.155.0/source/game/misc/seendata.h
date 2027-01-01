@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+class NiNode;
+#endif
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -8,6 +11,9 @@ class NiPoint3;
 class SeenData {
 public:
     virtual ~SeenData();
+#ifdef BETAVERSION
+    virtual void DrawSeenData(NiNode *, const NiPoint3 &, bool);
+#endif
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     SeenData();
@@ -31,6 +37,9 @@ class IntSeenData : public SeenData {
 public:
     IntSeenData(char acSectionX, char acSectionY);
     virtual ~IntSeenData();
+#ifdef BETAVERSION
+    virtual void DrawSeenData(NiNode *apDrawNode, const NiPoint3 &aSeenStart, bool abDrawSeen);
+#endif
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     char cSectionX;

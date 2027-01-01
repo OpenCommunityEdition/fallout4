@@ -367,9 +367,11 @@ public:
     virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor &aVisitor);
     void UpdateCurrentTargets(BSScrapArray<TESQuestTarget *> &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
     void UpdateCurrentTargets(QuestTargetArray &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const;
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
+#endif
     TESQuestStage *GetStage(unsigned short ausIndex) const;
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -609,7 +611,9 @@ private:
     unsigned int uiTotalRefsAliased;
     unsigned short usCurrentStage;
     bool bAlreadyRun;
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+#endif
     const BGSStoryEvent *pStartEventData;
     NiPointer<QueuedPromoteQuestTask> spPromoteTask;
     BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> PromotedRefsArray;

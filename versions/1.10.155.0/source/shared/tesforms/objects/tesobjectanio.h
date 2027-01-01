@@ -13,6 +13,7 @@ public:
     virtual void InitItemImpl();
     const BSFixedString &GetUnloadEventName() const { return UnloadEventName; }
     const char *GetUnloadEventNameString() const;
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const {
         if (cFormEditorID.QString())
@@ -20,7 +21,10 @@ public:
         return "";
     }
     virtual bool SetFormEditorID(const char *);
+#endif
 private:
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
     BSFixedString UnloadEventName;
 };

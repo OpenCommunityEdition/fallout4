@@ -19,8 +19,10 @@ public:
     static void KillSDM();
     TESForm *QForm() const { return pForm; }
     void SetForm(TESForm *apForm) { pForm = apForm; }
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
+#endif
 
     template <class Functor>
     static void ForEachDefaultObject(Functor &arFunc) {
@@ -34,5 +36,7 @@ private:
     static BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator> *pAllObjectsA;
     TESForm *pForm;
     unsigned char eType;
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };

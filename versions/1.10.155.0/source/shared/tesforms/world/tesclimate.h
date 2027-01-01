@@ -3,6 +3,9 @@
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/formcomponents/testexture.h"
 #include "shared/tesforms/world/tesweatherlist.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 
 class TESFile;
 class TESWeather;
@@ -65,4 +68,7 @@ protected:
     TESWeatherList weatherList;
     TESTexture txSkyObjects[2];
     unsigned char ucData[6];
+#ifdef BETAVERSION
+    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+#endif
 };

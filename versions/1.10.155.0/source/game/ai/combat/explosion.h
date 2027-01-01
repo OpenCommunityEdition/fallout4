@@ -1,5 +1,6 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
@@ -50,7 +51,8 @@ namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
 struct SpawnExplosionData {
-    SpawnExplosionData();
+    SpawnExplosionData()
+        : pExplosionBase(0), pCell(0), pOwnerRef(0), pExplodedRef(0), pSpawnRef(0), pSpell(0), pEffect(0), pCaster(0), fScale(1.0f) {}
     BGSExplosion * pExplosionBase;  // 0x0
     TESObjectCELL * pCell;  // 0x8
     TESObjectREFR * pOwnerRef;  // 0x10
@@ -68,7 +70,7 @@ class IExplosionFactory {
 public:
     virtual ~IExplosionFactory();
     virtual Explosion * Create(SpawnExplosionData &) = 0;
-    IExplosionFactory();
+    IExplosionFactory() {}
     static IExplosionFactory * GetFactory(unsigned char aucType);
     static void RegisterFactory(unsigned char aucType, IExplosionFactory * apFactory);
     static void UnregisterFactory(unsigned char aucType);
@@ -100,7 +102,8 @@ public:
         SOUND_TEST_DONE = 512,
     };
     struct ExplodedLimb {
-        ExplodedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, const ActorValueInfo * apLimbCondition, float afDistance);
+        ExplodedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, const ActorValueInfo * apLimbCondition, float afDistance)
+            : eLimb(aeLimb), pLimbCondition(apLimbCondition), fDistance(afDistance) {}
         BGSBodyPartDefs::LIMB_ENUM eLimb;  // 0x0
         const ActorValueInfo * pLimbCondition;  // 0x8
         float fDistance;  // 0x10
@@ -113,21 +116,46 @@ public:
             ET_PROCESSED = 4,
             ET_PROCESSED_LIMBS = 8,
         };
-        ExplosionTarget();
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const;
+        ExplosionTarget() : uiFlags(0), fHitFromExplosionSqrLen(FLT_MAX) {}
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const { return hRef; }
         bool QHitWeakPoint() const { return uiFlags & 1; }
         bool QMobile() const { return (uiFlags >> 1) & 1; }
         bool QProcessed() const { return (uiFlags >> 2) & 1; }
         bool QProcessedLimbs() const { return (uiFlags >> 3) & 1; }
         float QHitFromExplosionSqrLen() const { return fHitFromExplosionSqrLen; }
-        void SetHitWeakPoint(bool abTF);
-        void SetMobile(bool abTF);
-        void SetProcessed(bool abTF);
-        void SetProcessedLimbs(bool abTF);
+
+        void SetHitWeakPoint(bool abTF) {
+            if (abTF)
+                uiFlags |= 1;
+            else
+                uiFlags &= ~1;
+        }
+
+        void SetMobile(bool abTF) {
+            if (abTF)
+                uiFlags |= 2;
+            else
+                uiFlags &= ~2;
+        }
+
+        void SetProcessed(bool abTF) {
+            if (abTF)
+                uiFlags |= 4;
+            else
+                uiFlags &= ~4;
+        }
+
+        void SetProcessedLimbs(bool abTF) {
+            if (abTF)
+                uiFlags |= 8;
+            else
+                uiFlags &= ~8;
+        }
+
         void SetHitFromExplosionSqrLen(float afHitFromExplosionSqrLen) { fHitFromExplosionSqrLen = afHitFromExplosionSqrLen; }
     protected:
         BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> & QLimbArray() { return LimbArray; }
-        void SetReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+        void SetReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hRef = ahRef; }
     private:
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
         unsigned int uiFlags;  // 0x4
@@ -137,12 +165,13 @@ public:
     class Manager : public BSTSingletonSDM<Explosion::Manager, BSTSingletonSDMOpStaticBuffer> {
     public:
         struct TransientRefData {
-            TransientRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, float afDelay);
-            TransientRefData();
+            TransientRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, float afDelay)
+                : hRef(ahRef), fDelay(afDelay) {}
+            TransientRefData() : hRef(BSUntypedPointerHandle<>::hNull), fDelay(0.0f) {}
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
             float fDelay;  // 0x4
         };
-        Manager();
+        Manager() {}
         ~Manager();
         void Add(Explosion * apExplosion);
         void Remove(Explosion * apExplosion);
@@ -153,8 +182,20 @@ public:
         void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
         void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
         void Revert();
+
+        template <class T>
+        void ForEach(T &functor) {
+            BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> lock(ManagerLock);
+            listData.ForEach(functor);
+        }
+
     private:
-        void RemoveAt(unsigned int auiIndex);
+
+        void RemoveAt(unsigned int auiIndex) {
+            if (auiIndex < listData.QSize())
+                RemoveAtChecked(auiIndex);
+        }
+
         void RemoveAtChecked(unsigned int auiIndex);
     protected:
         BSSpinLock ManagerLock;  // 0x4
@@ -185,23 +226,23 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     float QAge() const { return fAge; }
-    float QLifetime() const;
+    float QLifetime() const { return BSMAX(f3dLifetime, fAudioLifetime); }
     float QInnerRadius() const { return fInnerRadius; }
     float QOuterRadius() const { return fOuterRadius; }
     float QImageSpaceRadius() const { return fImageSpaceRadius; }
     float GetDamage();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const { return hOwner; }
     Actor * GetOwnerActor() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QExplodedRef() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QCreatedRef() const;
-    BGSObjectInstanceT<TESObjectWEAP> QWeaponSource() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QExplodedRef() const { return hExplodedRef; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QCreatedRef() const { return hCreatedRef; }
+    BGSObjectInstanceT<TESObjectWEAP> QWeaponSource() const { return WeaponSource; }
     virtual ActorCause * GetActorCause() const;
     void SetAge(float);
     void SetImageSpaceRadius(float);
-    void SetOwner(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner);
-    void SetExplodedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahObject);
+    void SetOwner(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner) { hOwner = ahOwner; }
+    void SetExplodedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahObject) { hExplodedRef = ahObject; }
     void SetCreatedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
-    void SetWeaponSource(const BGSObjectInstanceT<TESObjectWEAP> & arSource);
+    void SetWeaponSource(const BGSObjectInstanceT<TESObjectWEAP> &arSource) { WeaponSource = arSource; }
     virtual void SetActorCause(ActorCause * apActorCause);
     Explosion::ExplosionTarget * AddTarget(TESObjectREFR * apTargetRef, bool abWeakPoint, bool abMobile, float afHitFromExplosionSqrLen);
     void ProcessTargets();
@@ -216,13 +257,20 @@ public:
     void AttachLight();
     void UpdateLight();
     void DetachLight();
-    void SetNormal(const NiPoint3A & aNorm);
+    void SetNormal(const NiPoint3A &aNorm) { ClosestPointNormal = aNorm; }
     const BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> * GetAffectedLimbArray(TESObjectREFR * apTarget);
     virtual MagicCaster * GetMagicCaster(MagicSystem::CastingSource);
     virtual void Release3DRelatedData();
     bool TestExplosionUnderWater();
     bool IsFlagSet(Explosion::Flags aeFlag) const { return (uiFlags & aeFlag) != 0; }
-    void SetFlag(Explosion::Flags aeFlag, bool abValue);
+
+    void SetFlag(Explosion::Flags aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
+
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL &) const;
 protected:
     bool GetExplosionArtReady();

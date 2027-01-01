@@ -4,7 +4,11 @@
 #include "bscore/bscoreutils.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTINTRUSIVERBTREE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTIntrusiveRBTree.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTIntrusiveRBTree.h"
+#endif
 
 // A red-black tree whose links are in the nodes themselves. Access knows where: it has the static functions QKey, QMaxKeyValue, QParent,
 // QLeftChild, QRightChild, QRootPtr, IsBlack, IsRed and those that set them. QKey of nullptr is the greatest key.

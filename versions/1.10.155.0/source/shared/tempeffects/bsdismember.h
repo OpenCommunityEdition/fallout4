@@ -243,6 +243,9 @@ public:
         GEOMETRY_TYPE_COUNT,
     };
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> * apStrings);
+#endif
     BSDismembermentLimbExtraData(const int aiValue, BSDismembermentLimbExtraData::GEOMETRY_TYPE aeGeometryType);
     virtual ~BSDismembermentLimbExtraData();
     static const BSFixedString &Tag() { return sTag; }
@@ -263,6 +266,9 @@ class BSDismembermentExtraData : public NiExtraData {
 public:
     typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> BodyPartSeveredLimbObjects;
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> * apStrings);
+#endif
     BSDismembermentExtraData();
     virtual ~BSDismembermentExtraData() {}
     static const BSFixedString &Tag() { return sTag; }

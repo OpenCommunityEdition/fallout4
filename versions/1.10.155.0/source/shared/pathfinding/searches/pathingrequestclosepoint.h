@@ -54,6 +54,9 @@ public:
     virtual void Read(BSPathingStreamRead & arStream);
 protected:
     const PathingRequestClosePoint & operator=(const PathingRequestClosePoint &);
+#ifdef BETAVERSION
+    unsigned int iPointsTried;  // 0x148
+#endif
     BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> spValidGoalFunc;  // 0x140
     BSPathingLocation MinDistLoc;  // 0x148
     float fMinDistance;  // 0x178

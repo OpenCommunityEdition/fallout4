@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
@@ -47,18 +48,18 @@ public:
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatSuppressiveFireBehavior(Actor * apSuppressor, Actor * apRequester, const NiPoint3 & arThreatLocation, CombatSuppressiveFireBehavior::TYPE aeType, CombatFlagsT<int> aFlags);
-    CombatSuppressiveFireBehavior();
+    CombatSuppressiveFireBehavior() : Flags(0) {}
     virtual ~CombatSuppressiveFireBehavior();
-    bool QValid() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSuppressor() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QRequester() const;
+    bool QValid() const { return hSuppressor && GetRefCount() >= (QSelfSuppression() ? 1u : 2u); }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSuppressor() const { return hSuppressor; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QRequester() const { return hRequester; }
     unsigned int QRequesterCount() const;
     const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     void ClearSuppressor();
     bool CheckReady() const;
     void StartedSuppression();
-    bool QUseDialogue() const;
-    bool QSelfSuppression() const;
+    bool QUseDialogue() const { return hSuppressor != hRequester; }
+    bool QSelfSuppression() const { return hSuppressor == hRequester; }
     CombatSuppressiveFireBehavior::TYPE QType() const { return eType; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
@@ -86,10 +87,15 @@ public:
     const NiPoint3 & QRequesterLocation() const { return ActorLocation; }
     const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     float CalculateSuppressorScore(Actor * apSuppressor, const NiPoint3 & arTargetLocation) const;
-    void AddSuppressor(float afScore, CombatController * apSuppressorCombatController);
+
+    void AddSuppressor(float afScore, CombatController *apSuppressorCombatController) {
+        if (afScore > 0.0f)
+            SuppressorArray.Add(afScore, apSuppressorCombatController);
+    }
+
     const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const { return spBehavior; }
     const NiPointer<CombatSuppressiveFireBehavior> & CreateSuppressiveFireBehavior(Actor * apSuppressor);
-    void SetSuppressiveFireBehavior(CombatSuppressiveFireBehavior * apBehavior);
+    void SetSuppressiveFireBehavior(CombatSuppressiveFireBehavior *apBehavior) { spBehavior = apBehavior; }
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }

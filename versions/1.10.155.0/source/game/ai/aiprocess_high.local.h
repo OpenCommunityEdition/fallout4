@@ -259,6 +259,11 @@ struct HighProcessData {
     NiPointer<StandardDetectionListener> spDetectionListener;  // 0x4c0
     AITimer UpdateDetectionTimer;  // 0x4c8
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x4d0
+#ifdef BETAVERSION
+    BSTEventSource<BSAnimationGraphEvent> AnimationGraphEventSource;  // 0x4e8
+    const BSFixedString * pDebugLastAnimEventPlayed;  // 0x540
+    const BSFixedString * pDebugLastAnimFilePlayed;  // 0x548
+#endif
     BSTSmallArray<DEFAULT_OBJECT, 2> QueuedActionA;  // 0x4d8
     BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> QueuedAdjustmentA;  // 0x4f0
     BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> LastQueuedAdjustmentA;  // 0x508

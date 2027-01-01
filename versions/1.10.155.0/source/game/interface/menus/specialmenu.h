@@ -18,6 +18,8 @@ struct NameChangedEvent {
 
 }  // namespace SPECIALMenuEvent
 
+extern char g_pSPECIALMenuNameA[];
+
 class SPECIALMenu : public GameMenuBase {
 public:
     SPECIALMenu(const UIMessage &);

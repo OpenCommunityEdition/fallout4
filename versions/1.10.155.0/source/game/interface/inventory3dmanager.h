@@ -55,6 +55,9 @@ struct BaseLoadedInventoryModel {
     ~BaseLoadedInventoryModel();
     void Update();
     void SetModelTranslate(NiPoint3 aLocation);
+#ifdef BETAVERSION
+    NiMatrix3 kOriginalRotation;
+#endif
     BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> spItemBase;
     TESBoundObject *pModelObj;
     NiPointer<NiAVObject> spModel;
@@ -160,7 +163,7 @@ protected:
     bool bCenterOnBoundCenter : 1;
     NiPoint3 ModelPosition;
     float ModelScale;
-    BSTArray<LoadedInventoryModel> LoadedModelsA;
+    __declspec(align(16)) BSTArray<LoadedInventoryModel> LoadedModelsA;  // 8 bytes further than its type needs: the reason is not known
     NiPoint3 InitialPosition;
     NiPoint3 StoredPostion;
     NiMatrix3 InitialRotation;

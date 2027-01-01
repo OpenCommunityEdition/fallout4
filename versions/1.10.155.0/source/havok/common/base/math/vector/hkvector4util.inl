@@ -172,93 +172,185 @@ __forceinline void hkVector4UtilImpl<double>::transpose(hkVector4d &v0, hkVector
     HK_TRANSPOSE3d(v0, v1, v2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot3_3vs3(const Vector &a0, const Vector &b0, const Vector &a1, const Vector &b1, const Vector &a2, const Vector &b2, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot3_3vs3(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, hkVector4f &dotsOut) {
+    hkVector4f c0;
     c0.setMul(a0, b0);
-    Vector c1;
+    hkVector4f c1;
     c1.setMul(a1, b1);
-    Vector c2;
+    hkVector4f c2;
     c2.setMul(a2, b2);
-    transpose(c0, c1, c2);
-    Vector dots;
+    HK_TRANSPOSE3f(c0, c1, c2);
+    hkVector4f dots;
     dots.setAdd(c0, c1);
     dotsOut.setAdd(dots, c2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot3_4vs4(const Vector &a0, const Vector &b0, const Vector &a1, const Vector &b1, const Vector &a2, const Vector &b2, const Vector &a3, const Vector &b3, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot3_3vs3(const hkVector4d &a0, const hkVector4d &b0, const hkVector4d &a1, const hkVector4d &b1, const hkVector4d &a2, const hkVector4d &b2, hkVector4d &dotsOut) {
+    hkVector4d c0;
     c0.setMul(a0, b0);
-    Vector c1;
+    hkVector4d c1;
     c1.setMul(a1, b1);
-    Vector c2;
+    hkVector4d c2;
     c2.setMul(a2, b2);
-    Vector c3;
-    c3.setMul(a3, b3);
-    transpose(c0, c1, c2, c3);
-    Vector dots;
+    HK_TRANSPOSE3d(c0, c1, c2);
+    hkVector4d dots;
     dots.setAdd(c0, c1);
     dotsOut.setAdd(dots, c2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot4_4vs4(const Vector &a0, const Vector &b0, const Vector &a1, const Vector &b1, const Vector &a2, const Vector &b2, const Vector &a3, const Vector &b3, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot3_4vs4(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, const hkVector4f &a3, const hkVector4f &b3, hkVector4f &dotsOut) {
+    hkVector4f c0;
     c0.setMul(a0, b0);
-    Vector c1;
+    hkVector4f c1;
     c1.setMul(a1, b1);
-    Vector c2;
+    hkVector4f c2;
     c2.setMul(a2, b2);
-    Vector c3;
+    hkVector4f c3;
     c3.setMul(a3, b3);
-    transpose(c0, c1, c2, c3);
+    HK_TRANSPOSE4f(c0, c1, c2, c3);
+    hkVector4f dots;
+    dots.setAdd(c0, c1);
+    dotsOut.setAdd(dots, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot3_4vs4(const hkVector4d &a0, const hkVector4d &b0, const hkVector4d &a1, const hkVector4d &b1, const hkVector4d &a2, const hkVector4d &b2, const hkVector4d &a3, const hkVector4d &b3, hkVector4d &dotsOut) {
+    hkVector4d c0;
+    c0.setMul(a0, b0);
+    hkVector4d c1;
+    c1.setMul(a1, b1);
+    hkVector4d c2;
+    c2.setMul(a2, b2);
+    hkVector4d c3;
+    c3.setMul(a3, b3);
+    HK_TRANSPOSE4d(c0, c1, c2, c3);
+    hkVector4d dots;
+    dots.setAdd(c0, c1);
+    dotsOut.setAdd(dots, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot4_4vs4(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, const hkVector4f &a3, const hkVector4f &b3, hkVector4f &dotsOut) {
+    hkVector4f c0;
+    c0.setMul(a0, b0);
+    hkVector4f c1;
+    c1.setMul(a1, b1);
+    hkVector4f c2;
+    c2.setMul(a2, b2);
+    hkVector4f c3;
+    c3.setMul(a3, b3);
+    HK_TRANSPOSE4f(c0, c1, c2, c3);
     c0.add(c1);
     c2.add(c3);
     dotsOut.setAdd(c0, c2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot3_1vs3(const Vector &vectorIn, const Vector &a0, const Vector &a1, const Vector &a2, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot4_4vs4(const hkVector4d &a0, const hkVector4d &b0, const hkVector4d &a1, const hkVector4d &b1, const hkVector4d &a2, const hkVector4d &b2, const hkVector4d &a3, const hkVector4d &b3, hkVector4d &dotsOut) {
+    hkVector4d c0;
+    c0.setMul(a0, b0);
+    hkVector4d c1;
+    c1.setMul(a1, b1);
+    hkVector4d c2;
+    c2.setMul(a2, b2);
+    hkVector4d c3;
+    c3.setMul(a3, b3);
+    HK_TRANSPOSE4d(c0, c1, c2, c3);
+    c0.add(c1);
+    c2.add(c3);
+    dotsOut.setAdd(c0, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot3_1vs3(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, hkVector4f &dotsOut) {
+    hkVector4f c0;
     c0.setMul(vectorIn, a0);
-    Vector c1;
+    hkVector4f c1;
     c1.setMul(vectorIn, a1);
-    Vector c2;
+    hkVector4f c2;
     c2.setMul(vectorIn, a2);
-    transpose(c0, c1, c2);
-    Vector dots;
+    HK_TRANSPOSE3f(c0, c1, c2);
+    hkVector4f dots;
     dots.setAdd(c0, c1);
     dotsOut.setAdd(dots, c2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot3_1vs4(const Vector &vectorIn, const Vector &a0, const Vector &a1, const Vector &a2, const Vector &a3, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot3_1vs3(const hkVector4d &vectorIn, const hkVector4d &a0, const hkVector4d &a1, const hkVector4d &a2, hkVector4d &dotsOut) {
+    hkVector4d c0;
     c0.setMul(vectorIn, a0);
-    Vector c1;
+    hkVector4d c1;
     c1.setMul(vectorIn, a1);
-    Vector c2;
+    hkVector4d c2;
     c2.setMul(vectorIn, a2);
-    Vector c3;
-    c3.setMul(vectorIn, a3);
-    transpose(c0, c1, c2, c3);
-    Vector dots;
+    HK_TRANSPOSE3d(c0, c1, c2);
+    hkVector4d dots;
     dots.setAdd(c0, c1);
     dotsOut.setAdd(dots, c2);
 }
 
-template <class T>
-__forceinline void hkVector4UtilImpl<T>::dot4_1vs4(const Vector &vectorIn, const Vector &a0, const Vector &a1, const Vector &a2, const Vector &a3, Vector &dotsOut) {
-    Vector c0;
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot3_1vs4(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, const hkVector4f &a3, hkVector4f &dotsOut) {
+    hkVector4f c0;
     c0.setMul(vectorIn, a0);
-    Vector c1;
+    hkVector4f c1;
     c1.setMul(vectorIn, a1);
-    Vector c2;
+    hkVector4f c2;
     c2.setMul(vectorIn, a2);
-    Vector c3;
+    hkVector4f c3;
     c3.setMul(vectorIn, a3);
-    transpose(c0, c1, c2, c3);
+    HK_TRANSPOSE4f(c0, c1, c2, c3);
+    hkVector4f dots;
+    dots.setAdd(c0, c1);
+    dotsOut.setAdd(dots, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot3_1vs4(const hkVector4d &vectorIn, const hkVector4d &a0, const hkVector4d &a1, const hkVector4d &a2, const hkVector4d &a3, hkVector4d &dotsOut) {
+    hkVector4d c0;
+    c0.setMul(vectorIn, a0);
+    hkVector4d c1;
+    c1.setMul(vectorIn, a1);
+    hkVector4d c2;
+    c2.setMul(vectorIn, a2);
+    hkVector4d c3;
+    c3.setMul(vectorIn, a3);
+    HK_TRANSPOSE4d(c0, c1, c2, c3);
+    hkVector4d dots;
+    dots.setAdd(c0, c1);
+    dotsOut.setAdd(dots, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<float>::dot4_1vs4(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, const hkVector4f &a3, hkVector4f &dotsOut) {
+    hkVector4f c0;
+    c0.setMul(vectorIn, a0);
+    hkVector4f c1;
+    c1.setMul(vectorIn, a1);
+    hkVector4f c2;
+    c2.setMul(vectorIn, a2);
+    hkVector4f c3;
+    c3.setMul(vectorIn, a3);
+    HK_TRANSPOSE4f(c0, c1, c2, c3);
+    c0.add(c1);
+    c2.add(c3);
+    dotsOut.setAdd(c0, c2);
+}
+
+template <>
+__forceinline void hkVector4UtilImpl<double>::dot4_1vs4(const hkVector4d &vectorIn, const hkVector4d &a0, const hkVector4d &a1, const hkVector4d &a2, const hkVector4d &a3, hkVector4d &dotsOut) {
+    hkVector4d c0;
+    c0.setMul(vectorIn, a0);
+    hkVector4d c1;
+    c1.setMul(vectorIn, a1);
+    hkVector4d c2;
+    c2.setMul(vectorIn, a2);
+    hkVector4d c3;
+    c3.setMul(vectorIn, a3);
+    HK_TRANSPOSE4d(c0, c1, c2, c3);
     c0.add(c1);
     c2.add(c3);
     dotsOut.setAdd(c0, c2);

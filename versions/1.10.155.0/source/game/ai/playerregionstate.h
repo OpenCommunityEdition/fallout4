@@ -21,7 +21,9 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 class PlayerRegionState : public BSTEventSink<BGSActorCellEvent>, public BSTEventSink<BGSHotloadCompletedEvent>, public BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct Data {
-        Data();
+        Data()
+            : pLastKnownWeatherRegion(0), pLastKnownRegionMusic(0), OcclusionAccuracy(0.0f), bPlayerCellFullyBorderContained(false),
+              bLastTestInBorderRegion(false) {}
         BSTArray<TESRegionSound *, BSTArrayHeapAllocator> RegionSoundsA;  // 0x0
         BSTArray<TESRegion *, BSTArrayHeapAllocator> BorderRegions;  // 0x18
         TESRegion * pLastKnownWeatherRegion;  // 0x30

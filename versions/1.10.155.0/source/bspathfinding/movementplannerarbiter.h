@@ -4,6 +4,9 @@
 #include "bspathfinding/imovementplannersetarbitration.h"
 #include "bspathfinding/movementarbiter.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 class BSFixedString;
 class BSPathingStreamRead;

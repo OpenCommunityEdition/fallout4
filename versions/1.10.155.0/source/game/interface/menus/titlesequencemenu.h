@@ -5,6 +5,8 @@
 class BSFixedString;
 class UIMessage;
 
+extern char g_pTitleSequenceMenuNameA[];
+
 class TitleSequenceMenu : public GameMenuBase {
 public:
     TitleSequenceMenu(const UIMessage &);

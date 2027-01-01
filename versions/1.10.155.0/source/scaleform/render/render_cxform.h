@@ -32,7 +32,7 @@ public:
     bool operator!=(const Scaleform::Render::Cxform &) const;
     bool RequiresBlend() const { return 1.0f > M[0][3]; }
     static Scaleform::Render::Cxform Identity;
-    float M[2][4];  // 0x0
+    __declspec(align(16)) float M[2][4];
 };
 
 }  // namespace Render

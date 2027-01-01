@@ -117,4 +117,6 @@ private:
     bool ImmediateTextureLoads;  // 0x3b1
 };
 
+extern State gState;
+
 }  // namespace BSGraphics

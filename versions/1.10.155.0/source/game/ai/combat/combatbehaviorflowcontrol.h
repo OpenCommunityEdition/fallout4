@@ -97,7 +97,7 @@ class ChildSelectorBase {
 public:
     void SaveGame(BGSSaveFormBuffer *) const {}
     void LoadGame(BGSLoadFormBuffer *) {}
-    static bool Validate(const CombatBehaviorTreeNode *);
+    static bool Validate(const CombatBehaviorTreeNode *) { return true; }
     static bool ValidateChildren(const CombatBehaviorTreeNode *apNode, const BSFixedString &arChildType);
 };
 
@@ -237,7 +237,7 @@ public:
     CombatBehaviorRepeat(FLAGS aeFlags) : Flags(aeFlags), fRepeatTime(0.001f) {}
     CombatBehaviorRepeat(float afRepeatTime) : Flags(SUCCESS | FAILURE), fRepeatTime(afRepeatTime) {}
     CombatBehaviorRepeat() : Flags(SUCCESS | FAILURE), fRepeatTime(0.001f) {}
-    void Enter();
+    void Enter() { Descend(0u); }
     void Update();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -309,7 +309,7 @@ protected:
     CombatBehaviorIdle(CombatBehaviorIdle &afTime);
 public:
     CombatBehaviorIdle(float afTime = 0.25f);
-    void Enter();
+    void Enter() {}
     void Update();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -325,18 +325,18 @@ public:
 
 class CombatBehaviorForceFail : public CombatBehaviorAction {
 public:
-    void Enter();
+    void Enter() { Finish(true); }
 };
 
 class CombatBehaviorForceSuccess : public CombatBehaviorAction {
 public:
-    void Enter();
+    void Enter() { Finish(false); }
 };
 
 class CombatBehaviorIgnoreFailure : public CombatBehaviorBranch {
 public:
-    void Enter();
-    void Update();
+    void Enter() { Descend(0u); }
+    void Update() { Finish(false); }
 };
 
 #include "game/ai/combat/combatbehaviorflowcontrol.inl"

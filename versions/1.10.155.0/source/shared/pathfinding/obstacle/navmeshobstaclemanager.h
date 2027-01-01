@@ -7,6 +7,10 @@
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bssystem/bstaskjobber.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#endif
 
 class BSNavmeshInfo;
 class BSNavmeshObstacleData;
@@ -131,6 +135,10 @@ private:
     NavMeshObstacleManager::OBSTACLE_MANAGER_BACKGROUND_STATE eState;  // 0x2a8
     bool bRequestedPathManagerPause;  // 0x2ac
     float fTimeToNextSwap;  // 0x2b0
+#ifdef BETAVERSION
+    bool bDrawObstacles;  // 0x2ec
+    NiPointer<NiNode> spObstacleRootNode;  // 0x2f0
+#endif
     BSPerformanceTimer MainThreadPerformaceTimer;  // 0x2b4
     BSPerformanceTimer TaskletsPerformaceTimer;  // 0x2b5
 };

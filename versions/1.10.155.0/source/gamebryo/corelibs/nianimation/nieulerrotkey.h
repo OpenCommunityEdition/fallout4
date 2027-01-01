@@ -1,8 +1,9 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/nifloatkey.h"
 #include "gamebryo/corelibs/nianimation/nirotkey.h"
+#include <string.h>
 
-class NiFloatKey;
 class NiStream;
 
 class NiEulerRotKey : public NiRotKey {

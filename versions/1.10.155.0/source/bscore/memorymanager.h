@@ -26,6 +26,48 @@ struct PMPEvent {
 
 }  // namespace MemoryManagement
 
+#ifdef BETAVERSION
+class MemoryUsageTracker;
+
+// What the threads allocate memory for, and the check points of each context.
+class MemoryContextTracker {
+public:
+    MemoryContextTracker();
+    unsigned int GetThreadIndexByThreadID(unsigned int auiThreadID);
+    unsigned int GetCurrentThreadIndex();
+    void SetMemContext(MEM_CONTEXT aeContext);
+    void SetMemContextByThreadIndex(unsigned int auiThreadIndex, MEM_CONTEXT aeContext);
+    MEM_CONTEXT GetMemContext();
+    MEM_CONTEXT GetMemContextByThreadIndex(unsigned int auiThreadIndex);
+    bool IsMemContextChangable();
+    bool IsMemContextChangableByThreadIndex(unsigned int auiThreadIndex);
+    void SetMemContextChangable(bool abChangable);
+    void SetMemContextChangableByThreadIndex(unsigned int auiThreadIndex, bool abChangable);
+    void SetCheckPoint(unsigned int auiCheckPoint, MEM_CONTEXT aeContext);
+    unsigned int GetCheckPoint();
+    unsigned int GetCheckPoint(MEM_CONTEXT aeContext) const;
+    void SetStackTraceEnabled(bool abEnabled, MEM_CONTEXT aeContext);
+    bool GetStackTraceEnabled();
+    bool GetStackTraceEnabled(MEM_CONTEXT aeContext) const;
+
+private:
+    void Initialize();
+
+public:
+    static const unsigned int uiMAX_THREADS;
+
+private:
+    MEM_CONTEXT iMemContextA[96];
+    bool bMemContextChangableA[96];
+    unsigned int uiCurrentCheckPointA[126];
+    bool bStackTraceEnabledA[126];
+};
+
+namespace MemoryManagement {
+struct TrackExternalStoreEntry;
+}
+#endif
+
 class MemoryManager {
 public:
     struct ThreadScrapHeap {
@@ -165,6 +207,10 @@ protected:
     static bool bHeapTracking;
     static bool bPoolTracking;
     bool bInitialized;
+#ifdef BETAVERSION
+    MemoryUsageTracker *pUsageTracker;
+    MemoryContextTracker kContextTracker;
+#endif
     unsigned short iNumHeaps;
     unsigned short iNumPhysicalHeaps;
     IMemoryHeap **ppHeaps;
@@ -177,6 +223,9 @@ protected:
     BSSmallBlockAllocator *pSmallBlockAllocator;
     CompactingStore::Store *pCompactingStore;
     IMemoryHeap *pExternalHavokAllocator;
+#ifdef BETAVERSION
+    MemoryManagement::TrackExternalStoreEntry *pTrackedExternalStores;
+#endif
     bool bSpecialHeaps;
     bool bAllowPoolUse;
     unsigned int iSysAllocBytes;

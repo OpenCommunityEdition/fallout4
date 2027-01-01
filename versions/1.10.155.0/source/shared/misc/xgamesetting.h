@@ -1,5 +1,8 @@
 #pragma once
 #include "bsmain/setting.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 
 class Setting;
 class TESFile;
@@ -16,6 +19,9 @@ public:
     virtual bool ReadSetting(TESFile * apFile, const char * apKey);
     GameSettingCollection();
     virtual bool Open(bool);
+#ifdef BETAVERSION
+    virtual unsigned int GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> & arStringA);
+#endif
     virtual bool WriteSetting(Setting & arSetting);
     virtual bool ReadSetting(Setting & arSetting);
     virtual bool Close();

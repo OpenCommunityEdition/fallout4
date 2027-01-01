@@ -1,5 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niblendtransforminterpolator.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 
 class BSFixedString;
 class NiAVObject;
@@ -76,3 +78,5 @@ protected:
         FORCE_SCALE_MASK = 0x40,
     };
 };
+
+#include "gamebryo/corelibs/nianimation/nimultitargettransformcontroller.inl"

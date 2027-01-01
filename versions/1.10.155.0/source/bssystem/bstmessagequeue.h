@@ -227,8 +227,8 @@ private:
 
 template <class T>
 BSTCommonLLMessageQueue<T>::~BSTCommonLLMessageQueue() {
-    T message;
-    while (this->Pop(message))
+    T dummyMessage;
+    while (this->TryPop(dummyMessage))
         ;
 }
 
@@ -250,8 +250,8 @@ bool BSTCommonLLMessageQueue<T>::DoTryPush(const T &aMessage) {
         if (!pHead)
             ppTail = &pHead;
         *ppTail = pElem;
-        pElem->pNext = nullptr;
         ppTail = &pElem->pNext;
+        *ppTail = nullptr;
     }
     return bPushed;
 }
@@ -312,8 +312,8 @@ private:
 
 template <class T>
 BSTCommonScrapHeapMessageQueue<T>::~BSTCommonScrapHeapMessageQueue() {
-    T message;
-    while (this->Pop(message))
+    T dummyMessage;
+    while (this->TryPop(dummyMessage))
         ;
 }
 
@@ -325,8 +325,8 @@ bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
     if (!pHead)
         ppTail = &pHead;
     *ppTail = pElem;
-    pElem->pNext = nullptr;
     ppTail = &pElem->pNext;
+    *ppTail = nullptr;
     return true;
 }
 

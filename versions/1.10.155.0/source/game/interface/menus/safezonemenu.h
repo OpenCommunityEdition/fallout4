@@ -3,6 +3,8 @@
 
 class UIMessage;
 
+extern char g_pSafeZoneMenuNameA[];
+
 class SafeZoneMenu : public GameMenuBase {
 public:
     SafeZoneMenu(const UIMessage &);

@@ -38,7 +38,7 @@ struct Tree : public STORAGE {
     private:
         SAHTask(const SAHTask &);
     public:
-        SAHTask(typename STORAGE::Index parent, int side) : m_parent(parent), m_side(side) {}
+        SAHTask(typename STORAGE::Index parent = 0, int side = -1) : m_parent(parent), m_side(side) {}
         void init(typename STORAGE::Index parent, int side) {
             m_parent = parent;
             m_side = side;

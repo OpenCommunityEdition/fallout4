@@ -63,8 +63,8 @@ public:
 private:
     virtual unsigned int GetBonesVertexConstant() const;
 public:
-    int GetShaderType() const;
-    int QShaderType() const;
+    int GetShaderType() const { return iShaderType; }
+    int QShaderType() const { return iShaderType; }
     const char * QFXPFilename() const;
 private:
     BSShader();

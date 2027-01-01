@@ -13,6 +13,9 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#ifdef BETAVERSION
+class CombatMeleeDebugData;
+#endif
 
 class Actor;
 class BGSAttackData;
@@ -40,11 +43,11 @@ public:
     const NiPoint3 & QAttackTranslation() const { return AttackTranslation; }
     float QAttackDistance() const { return fAttackDistance; }
     float QAttackTime() const { return fAttackTime; }
-    bool QMotionDriven() const;
+    bool QMotionDriven() const { return fAttackDistance < 0.0f; }
     bool IsDirectionalAttack() const;
     bool IsValid() const;
     void SetAnimationData(float afAttackTime, float afAttackDistance, const NiPoint3 & arAttackVector, const NiPoint3 & arAttackTranslation);
-    bool Check() const;
+    bool Check() const { return fAttackTime > 0.0f && RecoveryTimer.Check(); }
     void Executed();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -99,7 +102,7 @@ public:
     bool CanSpecialAttack() const { return eType == NORMAL_ATTACK; }
     CombatBehaviorContextMelee::ATTACK_TYPE QAttackType() const;
     const BGSObjectInstance & QEquippedItem() const { return Item; }
-    BGSEquipIndex QEquipIndex() const;
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     const CombatAttackData * GetAttackData(const BSFixedString & arEvent) const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -117,6 +120,9 @@ protected:
     BGSObjectInstance Item;  // 0x50
     BGSEquipIndex EquipIndex;  // 0x60
     NiPointer<CombatMeleeAimController> spAimController;  // 0x68
+#ifdef BETAVERSION
+    NiPointer<CombatMeleeDebugData> spDebugData;  // 0x70
+#endif
 };
 
 class CombatBehaviorAttack : public CombatBehaviorContextAction<CombatBehaviorContextMelee>, public CombatBehaviorEventSink<CombatBehaviorAttack, CombatMotionStateChangeEvent> {
@@ -149,7 +155,7 @@ class CombatMeleeDebugData : public CombatObject {
 public:
     struct AttackData {
         AttackData(const BSFixedString & arAttackName, const NiPoint3 & arLocation1, const NiPoint3 & arLocation2, const NiPoint3 & arRotation, float afDistance, MELEE_ATTACK_RESULT aeResult);
-        AttackData();
+        AttackData() {}
         BSFixedString AttackName;  // 0x0
         NiPoint3 LocationArray[2];  // 0x8
         NiPoint3 Rotation;  // 0x20
@@ -157,10 +163,10 @@ public:
         MELEE_ATTACK_RESULT eResult;  // 0x30
     };
     CombatMeleeDebugData(Actor * apAttacker, Actor * apTarget);
-    CombatMeleeDebugData();
+    CombatMeleeDebugData() {}
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    virtual unsigned int GetObjectType() const;
+    virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeDebugData");
         return uiclassType;

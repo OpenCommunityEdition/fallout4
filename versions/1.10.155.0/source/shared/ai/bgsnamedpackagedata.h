@@ -7,6 +7,10 @@
 #include "shared/ai/ipackagedata.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+class Actor;
+class IDebugText;
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSNamedPackageData.h"
@@ -99,6 +103,9 @@ public:
     virtual void Load(TESFile *apFile);
     virtual const BSFixedString &QType() const = 0;
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const = 0;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const;
+#endif
 protected:
     bool QUserFlag() const { return (NameAndFlags & uiUserFlagC) != 0; }
     void SetUserFlag(bool abSet);

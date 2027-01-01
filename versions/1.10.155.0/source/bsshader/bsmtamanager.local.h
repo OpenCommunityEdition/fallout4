@@ -2,6 +2,9 @@
 #include "bscore/bseventflags.h"
 #include "bscore/bstarray.h"
 #include "bsshader/bsbatchrenderer.h"
+#ifdef BETAVERSION
+#include "bsshader/bsshaderaccumulator.h"
+#endif
 
 class BSBatchRenderer;
 class BSGeometry;

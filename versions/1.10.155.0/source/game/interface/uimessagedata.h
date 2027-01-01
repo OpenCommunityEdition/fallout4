@@ -175,6 +175,7 @@ struct FaderData : public IUIMessageData {
     void Init() {
         spCallback = nullptr;
         DataFlags = 0;
+        fMinSeconds = 0.0f;
         fFadeDurationSecs = 1.0f;
         ucFaderDepth = UIDP_STANDARD;
         bFadeOut = true;
@@ -184,7 +185,7 @@ struct FaderData : public IUIMessageData {
         bBlockPlayerInput = true;
     }
 
-    bool CheckFlag(unsigned int aFlag) const { return (DataFlags &aFlag) != 0; }
+    bool CheckFlag(unsigned int aFlag) const { return (DataFlags & aFlag) != 0; }
 
     void SetFlag(unsigned int aFlag, bool aFlagOn) {
         if (aFlagOn)

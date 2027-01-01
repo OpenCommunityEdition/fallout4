@@ -83,6 +83,8 @@ private:
     IMultiActivateUser &operator=(const IMultiActivateUser &);
 };
 
+extern char g_pMultiActivateMenuNameA[];
+
 class MultiActivateMenu : public GameMenuBase {
 public:
     MultiActivateMenu(const UIMessage &);

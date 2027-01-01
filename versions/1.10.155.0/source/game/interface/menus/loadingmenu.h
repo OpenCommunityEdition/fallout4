@@ -27,6 +27,8 @@ template <class T> class NiPointer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
+extern char g_pLoadingMenuNameA[];
+
 class LoadingMenu : public GameMenuBase {
 public:
     LoadingMenu(const UIMessage &);

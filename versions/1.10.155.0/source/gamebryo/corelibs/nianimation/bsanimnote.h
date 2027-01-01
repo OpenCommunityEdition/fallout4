@@ -25,7 +25,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSAnimNote *pDest, NiCloningProcess &arCloneData);
 protected:
-    BSAnimNote(AnimNoteType aeType, float afTime);
+    BSAnimNote(AnimNoteType aeType, float afTime) : eType(aeType), fTime(afTime) {}
 public:
     BSAnimNote();
     virtual ~BSAnimNote() = 0;

@@ -28,6 +28,8 @@ struct Event {
 
 }  // namespace LocksPicked
 
+extern char g_pLockpickingMenuNameA[];
+
 class LockpickingMenu : public GameMenuBase {
 public:
     LockpickingMenu(const UIMessage &);

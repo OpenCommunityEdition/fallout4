@@ -10,9 +10,11 @@ class TESBoundObject;
 class UIMessage;
 namespace Scaleform { namespace GFx { class Value; }}
 
+extern char g_pCookingMenuNameA[];
+
 class CookingMenu : public ExamineMenu {
 public:
-    CookingMenu(const UIMessage &);
+    CookingMenu(const UIMessage &) : ExamineMenu(Highlight_All), bFilledModSlots(false), bSelectedValidRecipe(false) {}
     virtual ~CookingMenu();
 protected:
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);

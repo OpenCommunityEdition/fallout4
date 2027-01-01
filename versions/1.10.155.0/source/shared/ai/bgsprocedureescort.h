@@ -43,6 +43,11 @@ public:
     virtual void InitActorAnimPose(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
     virtual const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * GetEscortTargets(BGSProcessContext & arContext) const;
+#ifdef BETAVERSION
+protected:
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+public:
+#endif
     static void InitSDM();
 protected:
     void ProcessHigh(BGSProcessContext & arContext) const;

@@ -8,8 +8,20 @@ struct MX_UNROLL_NOT_IMPLEMENTED_FOR_THIS_VECTOR_LENGTH {
 
 }  // namespace hkCompileError
 
+// Does the operations OPERATION .. M - 1 of an action.
 template <int OPERATION, int M, int N>
 struct hkMxUnroller {
+    template <class ACTION>
+    static __forceinline void step(ACTION &action) {
+        action.template step<OPERATION>();
+        hkMxUnroller<OPERATION + 1, M, N>::step(action);
+    }
+};
+
+template <int M, int N>
+struct hkMxUnroller<M, M, N> {
+    template <class ACTION>
+    static __forceinline void step(ACTION &) {}
 };
 
 // The function NAME<N> does STATEMENT for i = 0 .. N - 1.

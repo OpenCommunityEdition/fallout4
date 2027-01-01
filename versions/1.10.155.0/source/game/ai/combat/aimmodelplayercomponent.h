@@ -2,6 +2,7 @@
 #include "bscore/bstsmallarray.h"
 #include "bshavok/bhkcollisionquery.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/combat/aimmodel.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -17,7 +18,8 @@ class AimModelPlayerComponent : public AimModel::Component {
 public:
     class ActorTarget {
     public:
-        ActorTarget(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > & aspActor, float afAimDeviation);
+        ActorTarget(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > &aspActor, float afAimDeviation)
+            : spActor(aspActor), fAimDeviation(afAimDeviation), bOcclusionChecked(false), bOccluded(true) {}
     private:
         AimModelPlayerComponent::ActorTarget & operator=(const AimModelPlayerComponent::ActorTarget &);
     public:

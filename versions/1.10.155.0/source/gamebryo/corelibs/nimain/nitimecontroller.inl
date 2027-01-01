@@ -53,3 +53,43 @@ inline void NiTimeController::SetComputeScaledTime(bool bComputeScaledTime) {
 inline bool NiTimeController::GetComputeScaledTime() const {
     return GetBit(COMPUTE_SCALED_TIME_MASK);
 }
+
+inline void NiTimeController::SetAnimType(AnimType eType) {
+    SetField((unsigned short)eType, ANIM_TYPE_MASK, ANIM_TYPE_POS);
+    SetActive(eType == APP_TIME);
+}
+
+inline void NiTimeController::SetNext(NiTimeController *pkNext) {
+    m_spNext = pkNext;
+}
+
+inline bool NiTimeController::DontDoUpdate(float fTime) {
+    if (!GetActive()) {
+        return true;
+    }
+
+    if (fTime == m_fLastTime && !GetForceUpdate()) {
+        return true;
+    }
+
+    if (GetComputeScaledTime()) {
+        float fScaledTime = ComputeScaledTime(fTime);
+
+        if (fScaledTime == m_fScaledTime && !GetForceUpdate()) {
+            return true;
+        }
+
+        m_fScaledTime = fScaledTime;
+    }
+
+    SetForceUpdate(false);
+    return false;
+}
+
+inline void NiTimeController::SetMandatoryUpdate(bool abUpdate) {
+    SetBit(abUpdate, MANDATORY_UPDATE_MASK);
+}
+
+inline void NiTimeController::SetForceUpdate(bool bForceUpdate) {
+    SetBit(bForceUpdate, FORCE_UPDATE_MASK);
+}

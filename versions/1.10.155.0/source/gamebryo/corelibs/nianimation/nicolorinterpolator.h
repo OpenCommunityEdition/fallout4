@@ -63,3 +63,5 @@ protected:
     NiPointer<NiColorData> m_spColorData;
     unsigned int m_uiLastIdx;
 };
+
+#include "gamebryo/corelibs/nianimation/nicolorinterpolator.inl"

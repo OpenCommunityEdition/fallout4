@@ -1,5 +1,6 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
@@ -204,7 +205,7 @@ namespace BobbleheadCollected {
 
 struct Event {
     Event(const BobbleheadCollected::Event &);
-    Event();
+    Event() {}
     BobbleheadCollected::Event & operator=(const BobbleheadCollected::Event &);
 };
 
@@ -214,7 +215,8 @@ namespace Bounty {
 
 struct Event {
     Event(const Bounty::Event &);
-    Event(const TESFaction * apInFaction, int aiCurrentBounty, int aiOldBounty);
+    Event(const TESFaction * apInFaction, int aiCurrentBounty, int aiOldBounty)
+        : pInFaction(apInFaction), iCurrentBounty(aiCurrentBounty), iOldBounty(aiOldBounty) {}
     Bounty::Event & operator=(const Bounty::Event &);
     const TESFaction * pInFaction;  // 0x0
     int iCurrentBounty;  // 0x8
@@ -227,7 +229,7 @@ namespace ChestLooted {
 
 struct Event {
     Event(const ChestLooted::Event & ahChest);
-    Event(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChest);
+    Event(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChest) : hChest(ahChest) {}
     ChestLooted::Event & operator=(const ChestLooted::Event &);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hChest;  // 0x0
 };
@@ -238,7 +240,7 @@ namespace CorpseEaten {
 
 struct Event {
     Event(const CorpseEaten::Event &);
-    Event();
+    Event() {}
     CorpseEaten::Event & operator=(const CorpseEaten::Event &);
 };
 
@@ -248,7 +250,7 @@ namespace CustomMarkerUpdate {
 
 struct Event {
     Event(const CustomMarkerUpdate::Event &);
-    Event();
+    Event() {}
     CustomMarkerUpdate::Event & operator=(const CustomMarkerUpdate::Event &);
 };
 
@@ -258,7 +260,7 @@ namespace DaysJailed {
 
 struct Event {
     Event(const DaysJailed::Event & aDays);
-    Event(int aDays);
+    Event(int aDays) : Days(aDays) {}
     DaysJailed::Event & operator=(const DaysJailed::Event &);
     int Days;  // 0x0
 };
@@ -269,7 +271,7 @@ namespace FatmanDeaths {
 
 struct Event {
     Event(const FatmanDeaths::Event & apVictim);
-    Event(Actor * apVictim);
+    Event(Actor * apVictim) : pVictim(apVictim) {}
     FatmanDeaths::Event & operator=(const FatmanDeaths::Event &);
     Actor * pVictim;  // 0x0
 };
@@ -280,7 +282,7 @@ namespace FinePaid {
 
 struct Event {
     Event(const FinePaid::Event & aFineAmount);
-    Event(unsigned int aFineAmount);
+    Event(unsigned int aFineAmount) : FineAmount(aFineAmount) {}
     FinePaid::Event & operator=(const FinePaid::Event &);
     unsigned int FineAmount;  // 0x0
 };
@@ -291,7 +293,7 @@ namespace FusionCoreConsumed {
 
 struct Event {
     Event(const FusionCoreConsumed::Event &);
-    Event();
+    Event() {}
     FusionCoreConsumed::Event & operator=(const FusionCoreConsumed::Event &);
 };
 
@@ -301,7 +303,7 @@ namespace FusionCoreEjected {
 
 struct Event {
     Event(const FusionCoreEjected::Event &);
-    Event();
+    Event() {}
     FusionCoreEjected::Event & operator=(const FusionCoreEjected::Event &);
 };
 
@@ -311,7 +313,7 @@ namespace HolotapeStateChanged {
 
 struct Event {
     Event(const HolotapeStateChanged::Event &);
-    Event();
+    Event() {}
     HolotapeStateChanged::Event & operator=(const HolotapeStateChanged::Event &);
 };
 
@@ -321,7 +323,7 @@ namespace InvestmentMade {
 
 struct Event {
     Event(const InvestmentMade::Event &);
-    Event();
+    Event() {}
     InvestmentMade::Event & operator=(const InvestmentMade::Event &);
 };
 
@@ -331,7 +333,7 @@ namespace ItemCrafted {
 
 struct Event {
     Event(const ItemCrafted::Event &);
-    Event(const TESFurniture * apWorkbench, const BGSConstructibleObject * apRecipe);
+    Event(const TESFurniture * apWorkbench, const BGSConstructibleObject * apRecipe) : pWorkbench(apWorkbench), pRecipe(apRecipe) {}
     ItemCrafted::Event & operator=(const ItemCrafted::Event &);
     const TESFurniture * pWorkbench;  // 0x0
     const BGSConstructibleObject * pRecipe;  // 0x8
@@ -343,7 +345,8 @@ namespace ItemPickpocketed {
 
 struct Event {
     Event(const ItemPickpocketed::Event &);
-    Event(const Actor * apPickpocket, const Actor * apVictim, bool abFirstItemTaken);
+    Event(const Actor * apPickpocket, const Actor * apVictim, bool abFirstItemTaken)
+        : pPickpocket(apPickpocket), pVictim(apVictim), bFirstItemTaken(abFirstItemTaken) {}
     ItemPickpocketed::Event & operator=(const ItemPickpocketed::Event &);
     const Actor * pPickpocket;  // 0x0
     const Actor * pVictim;  // 0x8
@@ -356,7 +359,7 @@ namespace ItemSteal {
 
 struct Event {
     Event(const ItemSteal::Event & auiNumStolen);
-    Event(unsigned int auiNumStolen);
+    Event(unsigned int auiNumStolen) : uiNumStolen(auiNumStolen) {}
     ItemSteal::Event & operator=(const ItemSteal::Event &);
     unsigned int uiNumStolen;  // 0x0
 };
@@ -367,7 +370,7 @@ namespace JailEscape {
 
 struct Event {
     Event(const JailEscape::Event &);
-    Event();
+    Event() {}
     JailEscape::Event & operator=(const JailEscape::Event &);
 };
 
@@ -377,7 +380,7 @@ namespace Jailing {
 
 struct Event {
     Event(const Jailing::Event &);
-    Event();
+    Event() {}
     Jailing::Event & operator=(const Jailing::Event &);
 };
 
@@ -387,7 +390,7 @@ namespace JunkItemFound {
 
 struct Event {
     Event(const JunkItemFound::Event & aAmount);
-    Event(unsigned int aAmount);
+    Event(unsigned int aAmount) : Amount(aAmount) {}
     JunkItemFound::Event & operator=(const JunkItemFound::Event &);
     unsigned int Amount;  // 0x0
 };
@@ -398,7 +401,7 @@ namespace LevelIncrease {
 
 struct Event {
     Event(const LevelIncrease::Event & auiNewLevel);
-    Event(unsigned int auiNewLevel);
+    Event(unsigned int auiNewLevel) : uiNewLevel(auiNewLevel) {}
     LevelIncrease::Event & operator=(const LevelIncrease::Event &);
     unsigned int uiNewLevel;  // 0x0
 };
@@ -409,7 +412,7 @@ namespace LocationMarkerArrayUpdate {
 
 struct Event {
     Event(const LocationMarkerArrayUpdate::Event & aShouldClearMapMarkers);
-    Event(bool aShouldClearMapMarkers);
+    Event(bool aShouldClearMapMarkers) : ShouldClearMapMarkers(aShouldClearMapMarkers) {}
     LocationMarkerArrayUpdate::Event & operator=(const LocationMarkerArrayUpdate::Event &);
     bool ShouldClearMapMarkers;  // 0x0
 };
@@ -420,7 +423,7 @@ namespace MineDisarmed {
 
 struct Event {
     Event(const MineDisarmed::Event &);
-    Event();
+    Event() {}
     MineDisarmed::Event & operator=(const MineDisarmed::Event &);
 };
 
@@ -430,7 +433,7 @@ namespace MysteriousStrangerVisits {
 
 struct Event {
     Event(const MysteriousStrangerVisits::Event &);
-    Event();
+    Event() {}
     MysteriousStrangerVisits::Event & operator=(const MysteriousStrangerVisits::Event &);
 };
 
@@ -440,7 +443,7 @@ namespace PlayerAddicted {
 
 struct Event {
     Event(const PlayerAddicted::Event & apChem);
-    Event(const AlchemyItem * apChem);
+    Event(const AlchemyItem * apChem) : pChem(apChem) {}
     PlayerAddicted::Event & operator=(const PlayerAddicted::Event &);
     const AlchemyItem * pChem;  // 0x0
 };
@@ -451,7 +454,7 @@ namespace PlayerDifficultySettingChanged {
 
 struct Event {
     Event(const PlayerDifficultySettingChanged::Event &);
-    Event(int aOldDifficulty, int aNewDifficulty);
+    Event(int aOldDifficulty, int aNewDifficulty) : OldDifficulty(aOldDifficulty), NewDifficulty(aNewDifficulty) {}
     PlayerDifficultySettingChanged::Event & operator=(const PlayerDifficultySettingChanged::Event &);
     int OldDifficulty;  // 0x0
     int NewDifficulty;  // 0x4
@@ -463,7 +466,7 @@ namespace PlayerInDialogueChanged {
 
 struct Event {
     Event(const PlayerInDialogueChanged::Event & abIsPlayerInDialogue);
-    Event(bool abIsPlayerInDialogue);
+    Event(bool abIsPlayerInDialogue) : bIsPlayerInDialogue(abIsPlayerInDialogue) {}
     PlayerInDialogueChanged::Event & operator=(const PlayerInDialogueChanged::Event &);
     bool bIsPlayerInDialogue;  // 0x0
 };
@@ -474,7 +477,7 @@ namespace PlayerLifeStateChanged {
 
 struct Event {
     Event(const PlayerLifeStateChanged::Event & aeLifeState);
-    Event(ACTOR_LIFE_STATE aeLifeState);
+    Event(ACTOR_LIFE_STATE aeLifeState) : eLifeState(aeLifeState) {}
     PlayerLifeStateChanged::Event & operator=(const PlayerLifeStateChanged::Event &);
     ACTOR_LIFE_STATE eLifeState;  // 0x0
 };
@@ -485,7 +488,7 @@ namespace PoisonedWeapon {
 
 struct Event {
     Event(const PoisonedWeapon::Event &);
-    Event();
+    Event() {}
     PoisonedWeapon::Event & operator=(const PoisonedWeapon::Event &);
 };
 
@@ -495,7 +498,7 @@ namespace RelationshipChange {
 
 struct Event {
     Event(const RelationshipChange::Event &);
-    Event(const TESNPC * apWithThisNPC, int aiPrevious, int aiNew);
+    Event(const TESNPC * apWithThisNPC, int aiPrevious, int aiNew) : pWithThisNPC(apWithThisNPC), iPrevious(aiPrevious), iNew(aiNew) {}
     RelationshipChange::Event & operator=(const RelationshipChange::Event &);
     const TESNPC * pWithThisNPC;  // 0x0
     int iPrevious;  // 0x8
@@ -508,7 +511,7 @@ namespace RicochetHit {
 
 struct Event {
     Event(const RicochetHit::Event &);
-    Event();
+    Event() {}
     RicochetHit::Event & operator=(const RicochetHit::Event &);
 };
 
@@ -518,7 +521,7 @@ namespace SandmanKill {
 
 struct Event {
     Event(const SandmanKill::Event &);
-    Event();
+    Event() {}
     SandmanKill::Event & operator=(const SandmanKill::Event &);
 };
 
@@ -528,7 +531,7 @@ namespace SpeechChallengeSucceeded {
 
 struct Event {
     Event(const SpeechChallengeSucceeded::Event &);
-    Event();
+    Event() {}
     SpeechChallengeSucceeded::Event & operator=(const SpeechChallengeSucceeded::Event &);
 };
 
@@ -538,7 +541,7 @@ namespace TerminalHacked {
 
 struct Event {
     Event(const TerminalHacked::Event & ahTerminal);
-    Event(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTerminal);
+    Event(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTerminal) : hTerminal(ahTerminal) {}
     TerminalHacked::Event & operator=(const TerminalHacked::Event &);
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTerminal;  // 0x0
 };
@@ -549,7 +552,7 @@ namespace WeaponAttack {
 
 struct Event {
     Event(const WeaponAttack::Event & apWeapon);
-    Event(const TESObjectWEAP * apWeapon);
+    Event(const TESObjectWEAP * apWeapon) : pWeapon(apWeapon) {}
     WeaponAttack::Event & operator=(const WeaponAttack::Event &);
     const TESObjectWEAP * pWeapon;  // 0x0
 };
@@ -560,7 +563,8 @@ namespace TravelMarkerStateChange {
 
 struct Event {
     Event(const TravelMarkerStateChange::Event &);
-    Event(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahMarkerRef, const MapMarkerData * apData, const unsigned int aSelectedMarkerIndex, const bool aDiscovered);
+    Event(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahMarkerRef, const MapMarkerData *apData, const unsigned int aSelectedMarkerIndex, const bool aDiscovered)
+        : hMarkerRef(ahMarkerRef), pData(apData), SelectedMarkerIndex(aSelectedMarkerIndex), Discovered(aDiscovered) {}
     TravelMarkerStateChange::Event & operator=(const TravelMarkerStateChange::Event &);
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hMarkerRef;  // 0x0
     const MapMarkerData * pData;  // 0x8
@@ -627,7 +631,7 @@ struct Event {
 namespace PlayerActiveEffectChanged {
 
 struct Event {
-    Event(ActiveEffect * apEffect, PlayerActiveEffectChanged::Status aeStatus);
+    Event(ActiveEffect *apEffect, PlayerActiveEffectChanged::Status aeStatus) : spEffect(apEffect), eStatus(aeStatus) {}
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;  // 0x0
     PlayerActiveEffectChanged::Status eStatus;  // 0x8
 };
@@ -641,8 +645,20 @@ struct PlayerCoverData {
         LEFT,
         RIGHT,
     };
-    PlayerCoverData();
-    void Clear();
+    PlayerCoverData()
+        : CoverLocation(NiPoint3::ZERO), PeekLocation(NiPoint3::ZERO), fPeekTimer(-FLT_MAX), fUpdateTimer(0.0f), fBlockedTimer(0.0f),
+          ePeekState(static_cast<PEEK_STATE>(0)), bGunBlocked(false) {}
+
+    void Clear() {
+        CoverLocation = NiPoint3::ZERO;
+        PeekLocation = NiPoint3::ZERO;
+        fPeekTimer = -FLT_MAX;
+        fUpdateTimer = 0.0f;
+        fBlockedTimer = 0.0f;
+        ePeekState = static_cast<PEEK_STATE>(0);
+        bGunBlocked = false;
+    }
+
     NiPoint3 CoverLocation;  // 0x0
     NiPoint3 PeekLocation;  // 0xc
     float fPeekTimer;  // 0x18
@@ -711,7 +727,7 @@ public:
         CGDF_SHOW_CONTROLS_DISABLED_MESSAGE = 4,
     };
     struct PlayerActionObject {
-        PlayerActionObject();
+        PlayerActionObject() : fTimer(-1.0f), hRefObj(BSUntypedPointerHandle<>::hNull), eNext(static_cast<PLAYER_ACTION>(16)) {}
         float fTimer;  // 0x0
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRefObj;  // 0x4
         PLAYER_ACTION eNext;  // 0x8
@@ -753,7 +769,7 @@ public:
     void InterruptSleep();
     void WakeUp();
     void PassTime(int aiHours, bool abAllowAutoSave);
-    int GetSleepingHours();
+    int GetSleepingHours() { return (uiSleepSeconds + 3599) / 3600; }
     void HideShield();
     void ShowShield();
     void SetReportCrime(bool abVal);
@@ -772,7 +788,7 @@ public:
     TESObjectCELL * GetWaterCell(float afCheckRadius);
     bool CenterOnCell(const char * apCellID, TESObjectCELL * apCellIn);
     bool HandlePositionPlayerRequest();
-    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon() const;
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon() const { return Actor::GetCurrentWeapon(BGSEquipIndex::DEFAULT); }
     AlchemyItem * GetCurrentWeaponPoison() const { return Actor::GetCurrentWeaponPoison(BGSEquipIndex::DEFAULT); }
     TESAmmo * GetCurrentAmmo() const { return Actor::GetCurrentAmmo(BGSEquipIndex::DEFAULT); }
     unsigned int GetCurrentAmmoCount() const { return Actor::GetCurrentAmmoCount(BGSEquipIndex::DEFAULT); }
@@ -882,7 +898,7 @@ public:
     bool TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeaker);
     void StopDialogueCamera(bool abConsiderResume, bool abSwitchingTo1stP);
     void StartDialogueCameraOrCenterOnTarget(TESObjectREFR * apRef);
-    void SetDialogueCameraConsiderResume(bool abConsiderResume);
+    void SetDialogueCameraConsiderResume(bool abConsiderResume) { bDialogueCameraConsiderResume = abConsiderResume; }
     bool QDialogueCameraConsiderResume() const { return bDialogueCameraConsiderResume; }
     bool QUpdatingDialogueRotation() const;
     void StopRotation();
@@ -896,6 +912,13 @@ public:
     void UpdatePlayerCombat(float afDelta);
     void StopPlayerCombat();
     void FindActorsToDisplayOnTheHUD();
+
+    template <class T>
+    void ForEachActorToDisplayOnTheHUD(T &arFunc) {
+        BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> spinLock(ActorToDisplayOnHUDLock);
+        ActorsToDisplayOnTheHUDArray.ForEach(arFunc);
+    }
+
     virtual bool CheckValidTarget(TESObjectREFR &) const;
     bool CanUseCover() const;
     bool IsPeekingFromCover() const { return CoverData.ePeekState != PlayerCoverData::NONE; }
@@ -926,6 +949,13 @@ public:
     void RemoveQuestObjectives(TESQuest * apQuest);
     void RefreshQuestTargets();
     void RemoveQuestTargets(TESQuest * apQuest);
+
+    template <class T>
+    void ForEachQuestTarget(T &arFunc) {
+        BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> spinLock(QuestTargetLock);
+        QuestTargets.ForEach(arFunc);
+    }
+
     float GetTotalDistanceToTarget(TESObjectREFR * apTargetRef);
     bool HasLOSToTarget(TESObjectREFR * apTargetRef, bool & arbPickPerformed);
     virtual void UpdateAnimation(float afDelta);
@@ -984,9 +1014,13 @@ public:
     void DoLoopingActivate();
     bool ActivateReference(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > & aspActivateRef);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetForceActivateRef() const { return hForceActivateRef; }
-    void SetForceActivateRef(TESObjectREFR * apRef);
+
+    void SetForceActivateRef(TESObjectREFR *apRef) {
+        hForceActivateRef = apRef ? apRef->GetHandle() : BSPointerHandle<TESObjectREFR>();
+    }
+
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLoopingActivateRef() const { return hLoopingActivateRef; }
-    void SetLoopingActivateRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void SetLoopingActivateRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hLoopingActivateRef = ahRef; }
     virtual unsigned int UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex, unsigned int auiShotCount);
     bool TryUnlockObject(TESObjectREFR * apLockedRef, bool abAutoAttempt);
     TESClass * CalculateClassCharGen();
@@ -1020,6 +1054,8 @@ public:
     bool CreateMouseSpring(TESObjectREFR * apObject, PlayerCharacter::GrabbingType aeGrabType, float afHoldDistance, NiAVObject * apFuzzyAVObject, const NiPoint3 & arPickContactPoint);
     void UpdateMouseSprings();
     void DestroyMouseSprings();
+    template <class T> void ForEachMouseSpring(T &arVisitor) const { GrabSpringA.ForEach(arVisitor); }
+    template <class T> void ForEachMouseSpring(const T &arVisitor) const { GrabSpringA.ForEach(arVisitor); }
     bool HasMouseSprings() const { return GrabSpringA.QSize() != 0; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetGrabObject() { return hGrabbedObject; }
     float QGrabObjectWeight() const { return fGrabObjectWeight; }
@@ -1030,10 +1066,29 @@ public:
     void ModGrabUserRotation(const unsigned char ucAxis, const float aAngle);
     void SetPlayerStartSpells();
     static void DeathMenu(char acButtonPressed);
-    void ResetLastPlayingTimeUpdate();
-    void UpdateTotalPlayingTime();
-    unsigned __int64 GetTotalPlayingTime();
-    void TogglePlayingTimeFreezing(bool freeze);
+
+    void ResetLastPlayingTimeUpdate() {
+        if (!bPlayingTimeFrozen)
+            iLastPlayingTimeUpdate = GetTickCount64();
+    }
+
+    void UpdateTotalPlayingTime() {
+        if (!bPlayingTimeFrozen)
+            iTotalPlayingTime += GetTickCount64() - iLastPlayingTimeUpdate;
+        ResetLastPlayingTimeUpdate();
+    }
+
+    unsigned __int64 GetTotalPlayingTime() {
+        UpdateTotalPlayingTime();
+        return iTotalPlayingTime;
+    }
+
+    void TogglePlayingTimeFreezing(bool freeze) {
+        UpdateTotalPlayingTime();
+        bPlayingTimeFrozen = freeze;
+        ResetLastPlayingTimeUpdate();
+    }
+
     bool IsPlayingTimeFrozen() const { return bPlayingTimeFrozen; }
     unsigned int GetCharacterSeed();
     void CheckBorderRegion();
@@ -1056,7 +1111,7 @@ public:
     void PlayMagicFailureSound(MagicSystem::SpellType aeSpellType);
     void PlayImpactBasedHitShader(TESObjectREFR * apRef);
     bool GetShowQuestItems();
-    void SetShowQuestItems(bool abflag);
+    void SetShowQuestItems(bool abflag) { bShowQuestItemsInInventory = abflag; }
     void HavokActivateDroppedReference();
     void ClearDroppedReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
     void Update1stPersonLights(NiPoint3 & arOffset);
@@ -1096,7 +1151,7 @@ public:
     Crime * QResistArrestCrime() const { return pResistArrestCrime; }
     void SetResistArrestCrime(Crime * apCrime) { pResistArrestCrime = apCrime; }
     bool QAttemptYield() const { return bAttemptedYieldInCurrentCombat; }
-    void SetAttemptYield(bool abFlag);
+    void SetAttemptYield(bool abFlag) { bAttemptedYieldInCurrentCombat = abFlag; }
     void YieldRequest(bool abYield);
     DialoguePackage * GetImportantConversationRunning() { return pAIConversationRunning; }
     bool IsImportantConversationRunning();
@@ -1136,7 +1191,7 @@ public:
     void UpdatePickRef();
     void UpdateActorDoingPlayerCommand(Actor &);
     bool IsSpeaking();
-    void SetSpeaking(bool abValue);
+    void SetSpeaking(bool abValue) { bSpeaking = abValue; }
     static void SpeakDoneCallback(void *, bool);
     void AddTeammate() { ++iTeammateCount; }
     void RemoveTeammate() { --iTeammateCount; }
@@ -1175,13 +1230,13 @@ public:
     bool Q3rdPersonVisible() const { return bIs3rdPersonModelShown; }
     virtual bool Is3rdPersonVisible() const { return bIs3rdPersonModelShown; }
     virtual NiPoint3 GetLookingAtLocation() const;
-    void SetHideFirstPersonGeometry(bool abState);
+    void SetHideFirstPersonGeometry(bool abState) { bHideFirstPersonGeometry = abState; }
     bool QHideFirstPersonGeometry() const { return bHideFirstPersonGeometry; }
     virtual void AttachArrow(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &, BGSEquipIndex);
     virtual void DetachArrow(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &, BGSEquipIndex);
     const Actor * GetActorDoingPlayerCommand() const;
     Actor * GetActorDoingPlayerCommand();
-    bool QPlayerHasActorDoingCommand() const;
+    bool QPlayerHasActorDoingCommand() const { return hActorDoingPlayerCommand != BSUntypedPointerHandle<>::hNull; }
     void SetActorDoingPlayerCommand(Actor * apActor);
     TESObjectREFR * GetCurrentCommandTarget() const { return pCommandTarget; }
     void SetCurrentCommandTarget(TESObjectREFR * apTarget);
@@ -1191,7 +1246,7 @@ public:
     void ClearCommandType();
     float QCommandTimer() const;
     void SetCommandTimer(float afTimer) { fCommandTimer = afTimer; }
-    void UpdateCommandTimer();
+    void UpdateCommandTimer() { fCommandTimer -= BSTimer::GetCurrentGlobalTimer().QDelta(); }
     void SayCommand();
     void EvaluateAndSetCommandTypeForTarget(TESObjectREFR * apTarget);
     COMMAND_TYPE EvaluateForCommandType(Actor * apActor, TESObjectREFR * apTarget) const;
@@ -1206,7 +1261,17 @@ public:
     void RefreshMapMarkerArray();
     void ClearMapMarkerArray();
     void GetMapMarkerArray(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & arMarkers) const;
-    virtual void SetLastRiddenMount(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahMount);
+    template <class T> void ForEachMapMarker(const T &arFunc) { CurrentMapMarkers.ForEach(arFunc); }
+
+    template <class T>
+    void ForEachRune(T &aFunctor) const {
+        for (unsigned int i = 0; i < RunesCast.QSize(); ++i) {
+            if (aFunctor(RunesCast[i], i) == BSContainer::Stop)
+                break;
+        }
+    }
+
+    virtual void SetLastRiddenMount(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahMount) { hLastRiddenMount = ahMount; }
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QLastRiddenMount() const { return hLastRiddenMount; }
     unsigned int QActiveCombatantCount() const { return uiActiveCombatantCount; }
     void TrackRune(GrenadeProjectile * apRune);
@@ -1265,10 +1330,10 @@ public:
     void UpdateHighSpeedLoadingFlag();
     bool QShouldUseHighSpeedLoading() const { return bUseHighSpeedLoading; }
     bool QSprinting() const { return bSprintToggled; }
-    void SetActiveSceneAction(bool abFlag);
+    void SetActiveSceneAction(bool abFlag) { bSceneActionActive = abFlag; }
     bool QActiveSceneAction() const { return bSceneActionActive; }
     bool QSayingHello() const { return bSayingHello; }
-    void SetSayingHello(bool abFlag);
+    void SetSayingHello(bool abFlag) { bSayingHello = abFlag; }
     void SetDisabledRadio(bool);
     bool UpdateDialogueMenuFOV(bool abClose);
     void TogglePipboyLight();
@@ -1293,16 +1358,16 @@ public:
     void StartCommandHealTarget(Actor & arActor);
     bool FinishCommandHealTarget();
     virtual bool IsReadyForAttach(const IO_TASK_PRIORITY & arePriority) const;
-    void SetUpdateAutoAimActor(bool abUpdate);
-    void SetAutoReload(bool abAutoReload);
+    void SetUpdateAutoAimActor(bool abUpdate) { bUpdateAutoAimActor = abUpdate; }
+    void SetAutoReload(bool abAutoReload) { bAutoReload = abAutoReload; }
     void SetVATSCriticalCharge(float afCharge);
     float QVATSCriticalCharge() const { return fVATSCriticalCharge; }
     void SetVATSCriticalCount(const unsigned int auiCriticalCount);
     unsigned int QVATSCriticalCount() const { return uiVATSCriticalCount; }
     unsigned int QMaxVATSCriticalCount() const { return uiMaxVATSCriticalCount; }
-    void SetUsingScopeWithOverlay(bool abValue);
+    void SetUsingScopeWithOverlay(bool abValue) { bUsingScopeWithOverlay = abValue; }
     bool QUsingScopeWithOverlay() const { return bUsingScopeWithOverlay; }
-    void SetSpeechChallengeReward(bool abValue);
+    void SetSpeechChallengeReward(bool abValue) { bSpeechChallengeReward = abValue; }
     bool QSpeechChallengeReward() const { return bSpeechChallengeReward; }
     void SetBlendingOutFirstPersonRotationOffset(bool abEnable);
     bool QBlendingOutFirstPersonRotationOffset() const { return bBlendOutFirstPersonOffset; }
@@ -1329,10 +1394,10 @@ public:
     void AddPlayerLight(const NiPointer<NiLight> & aspLight, bool abFirstPerson);
     void RemovePlayerLight(const NiPointer<NiLight> & aspLight, bool abFirstPerson);
     void RemovePlayerLights();
-    void SetSteadyingWeapon(bool abSteadying);
+    void SetSteadyingWeapon(bool abSteadying) { bSteadyingWeapon = abSteadying; }
     bool QSteadyingWeapon() const { return bSteadyingWeapon; }
     bool QIdleChatter() { return bIdleChatter; }
-    void SetIdleChatter(bool abChatter);
+    void SetIdleChatter(bool abChatter) { bIdleChatter = abChatter; }
     bool QSwichingPerspectives() { return bSwitchingPerspectives; }
     void UpdateLastKnownGoodNavmeshPosition();
     const NiPoint3A & QLastKnownGoodNavmeshPosition() const { return LastKnownGoodNavmeshPosition; }
@@ -1345,7 +1410,12 @@ protected:
     void DoShow1stPerson(bool abFirstPerson);
     virtual void CreateMovementController();
     virtual void UpdateMotionDrivenState();
-    void SetSleeping(int aiHours);
+
+    void SetSleeping(int aiHours) {
+        uiSleepSeconds = BSMAX(aiHours * 3600, 0);
+        bIsSleeping = uiSleepSeconds != 0;
+    }
+
     void SwitchBehaviorGraph();
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event & arEvtC, BSTEventSource<BGSInventoryListEvent::Event> * apSrc);
     virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent & arEvtC, BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> * apSrc);
@@ -1396,12 +1466,12 @@ protected:
     void UpdatePlayerActions();
     virtual bool SetInIronSightsImpl(bool abSighted);
     virtual void SetReloadingImpl(bool abReloading);
-    void SetSwitchingPerspectives(bool abSwitchingPerspectives);
+    void SetSwitchingPerspectives(bool abSwitchingPerspectives) { bSwitchingPerspectives = abSwitchingPerspectives; }
     void ShowHidePipboyFX(bool abShow);
 public:
-    void SetCommandActorShouldRespond(bool abTalk);
+    void SetCommandActorShouldRespond(bool abTalk) { bSayCommandResponse = abTalk; }
     bool QCommandActorShouldRespond() { return bSayCommandResponse; }
-    void SetInLooksMenu(bool abMenu);
+    void SetInLooksMenu(bool abMenu) { bInLooksMenu = abMenu; }
     bool QInLooksMenu() { return bInLooksMenu; }
 protected:
     virtual void FilterControllerOutput(const MovementData & arPreviousFrameData, MovementData & arInOutData, float afTimeDelta) const;
@@ -1417,16 +1487,16 @@ protected:
 public:
     void OnExperienceModified(float aOriginalValue, float aDelta);
     void OnInventoryItemRemoved(TESObjectREFR::RemoveItemData & arData);
-    void SetTransporting(bool abTransporting);
+    void SetTransporting(bool abTransporting) { bTransporting = abTransporting; }
     bool QTravelUseDoor() const { return bTravelUseDoor; }
     bool QTransporting() const { return bTransporting; }
     bool QOverAutoAimTarget() const;
     unsigned int QCharGenHUDMode() const { return CharGenHUDMode; }
     void SetCharGenHUDMode(unsigned int aValue) { CharGenHUDMode = aValue; }
     bool QInsideMemoryHUDMode() const { return bInsideMemoryHUDMode; }
-    void SetInsideMemoryHUDMode(bool aValue);
+    void SetInsideMemoryHUDMode(bool aValue) { bInsideMemoryHUDMode = aValue; }
     bool QEverModded() const { return bEverModded; }
-    void SetEverModded(bool abVal);
+    void SetEverModded(bool abVal) { bEverModded = abVal; }
     static const char * pProgressEventNames[3];
 protected:
     static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPrisonContainer;
@@ -1587,6 +1657,9 @@ protected:
     BSSoundHandle hPowerArmorInteriorSoundHandle;  // 0xda8
     BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float>, BSTArrayHeapAllocator> LockedTerminalsA;  // 0xdb0
     BSTArray<BSTTuple<int, int>, BSTArrayHeapAllocator> BoneMapping1stTo3rdA;  // 0xdc8
+#ifdef BETAVERSION
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> a1stPersonCulledNodes;  // 0xe10
+#endif
     BSTOptional<XPChangeData> SyncedXPChange;  // 0xde0
     DialogueQueuedControlsSwitch eQueuedSwitch;  // 0xdf4
     unsigned int CharGenHUDMode;  // 0xdf8

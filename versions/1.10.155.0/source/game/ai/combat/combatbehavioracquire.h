@@ -6,6 +6,7 @@
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
 #include "game/gameenums.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -13,6 +14,9 @@
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
+#ifdef BETAVERSION
+class CombatAcquireSearchDebugData;
+#endif
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -35,14 +39,14 @@ template <int T, int U> class BSUntypedPointerHandle;
 class CombatAcquireObject {
 public:
     CombatAcquireObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance & arObject, float afRadius, const NiPoint3 & arLocation, float afAngle);
-    CombatAcquireObject();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const;
+    CombatAcquireObject() : Object(0, 0), fRadius(-1.0f), Location(NiPoint3::ZERO), fAngle(-FLT_MAX) {}
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const { return hRef; }
     const BGSObjectInstance & QObject() const { return Object; }
     float QRadius() const { return fRadius; }
     const NiPoint3 & QLocation() const { return Location; }
     float QAngle() const { return fAngle; }
     void SetRadius(float afRadius) { fRadius = afRadius; }
-    bool IsSet() const;
+    bool IsSet() const { return fRadius >= 0.0f; }
     bool IsValid() const;
     void Clear();
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -63,15 +67,36 @@ public:
     void Exit();
     const CombatAcquireObject & QObject() const { return Object; }
     const CombatAcquireObject & QSecondaryObject() const { return SecondaryObject; }
-    ENUM_FORM_ID GetObjectType();
-    bool IsFurniture();
-    bool QHasSecondaryObject() const;
+
+    ENUM_FORM_ID GetObjectType() {
+        return static_cast<ENUM_FORM_ID>(Object.QObject().QObject() ? Object.QObject().QObject()->GetFormType() : 0);
+    }
+
+    bool IsFurniture() {
+        ENUM_FORM_ID eformType = GetObjectType();
+        return eformType == FURN_ID || eformType == IDLM_ID;
+    }
+
+    bool QHasSecondaryObject() const { return SecondaryObject.IsSet(); }
     void SetObject(const CombatAcquireObject & arObject);
     void SetSecondaryObject(const CombatAcquireObject & arObject);
-    void ClearObject(const CombatAcquireObject & arObject);
+
+    void ClearObject(const CombatAcquireObject &arObject) {
+        if (arObject.QObject() == Object.QObject())
+            Object.Clear();
+        else if (arObject.QObject() == SecondaryObject.QObject())
+            SecondaryObject.Clear();
+    }
+
     bool AcquireObject(const CombatAcquireObject & arObject);
-    void StorePath(const NiPointer<CombatPath> & arspPath);
-    NiPointer<CombatPath> RetrievePath();
+    void StorePath(const NiPointer<CombatPath> &arspPath) { spPath = arspPath; }
+
+    NiPointer<CombatPath> RetrievePath() {
+        NiPointer<CombatPath> spcurrentPath = spPath;
+        spPath = 0;
+        return spcurrentPath;
+    }
+
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -99,6 +124,9 @@ public:
         float fCurrentDefensiveScore;  // 0x4c
         CombatRange AcquireRange;  // 0x50
         bool bTargetUnreachable;  // 0x58
+#ifdef BETAVERSION
+        NiPointer<CombatAcquireSearchDebugData> spDebugData;  // 0x60
+#endif
     };
     class ObjectData {
     public:

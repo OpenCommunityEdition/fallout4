@@ -36,6 +36,8 @@ public:
     bool RemoveEntry(const BGSInventoryItem &arItem, unsigned int aStackID);
 };
 
+extern char g_pBarterMenuNameA[];
+
 class BarterMenu : public ContainerMenuBase {
 public:
     struct ItemBarterData {

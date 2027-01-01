@@ -30,3 +30,5 @@ public:
     NiLinRotKey(float, const NiQuaternion &);
     NiLinRotKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nilinrotkey.inl"

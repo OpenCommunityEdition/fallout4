@@ -13,6 +13,9 @@ class BSDamageStage : public BSRangeNode {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void CopyMembers(BSDamageStage *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);

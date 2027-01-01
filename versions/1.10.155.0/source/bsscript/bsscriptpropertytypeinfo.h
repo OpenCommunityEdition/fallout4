@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptPropertyTypeInfo.h"
 
 namespace BSScript {
 class ErrorLogger;
@@ -35,10 +39,14 @@ public:
         : sParentObjName(asParentObjName), sPropertyName(asPropertyName), kType(akType), ePermissions(aePermissions),
           uiAutoVarIndex(auiAutoVarIndex),
           uiUserFlags(auiUserFlags), sDocString(asDocString) {
-        if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
+        if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp()) {
+            BSASSERT(72, akGetFunc, "Empty get function for readable non-auto property");
             kGetFunction = akGetFunc;
-        if ((ePermissions == WRITE_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
+        }
+        if ((ePermissions == WRITE_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp()) {
+            BSASSERT(77, akSetFunc, "Empty set function for settable non-auto property");
             kSetFunction = akSetFunc;
+        }
     }
 
     PropertyTypeInfo(const PropertyTypeInfo &arOther)
@@ -68,7 +76,12 @@ public:
     void GetGetFunction(BSTSmartPointer<IFunction> &arkFunction) const;
     void GetSetFunction(BSTSmartPointer<IFunction> &arkFunction) const;
     bool QIsAutoProp() const { return uiAutoVarIndex != uiInvalidAutoVarC; }
-    unsigned int QAutoVarIndex() const { return uiAutoVarIndex; }
+
+    unsigned int QAutoVarIndex() const {
+        BSASSERT(119, QIsAutoProp(), "Getting the variable index of a property that's not an auto-prop");
+        return uiAutoVarIndex;
+    }
+
     unsigned int QUserFlags() const { return uiUserFlags; }
     const BSFixedString &QDocString() const { return sDocString; }
     static const unsigned int uiInvalidAutoVarC = 0xffffffff;

@@ -22,6 +22,9 @@ public:
     virtual void CreateObject(void *apObject) const = 0;
     virtual void DestroyObject(void *apObject) const = 0;
     virtual void MergeObjects(void *apObject1, const void *apObject2) const = 0;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &, void *) const = 0;
+#endif
     virtual void SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, void *apObject) const = 0;
     virtual void LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, void *apObject) const = 0;
 
@@ -43,6 +46,9 @@ public:
     virtual void CreateObject(void *apObject) const { new (apObject) U; }
     virtual void DestroyObject(void *apObject) const { static_cast<U *>(apObject)->~U(); }
     virtual void MergeObjects(void *apObject1, const void *apObject2) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &arDebugText, void *apObject) const;
+#endif
     virtual void SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, void *apObject) const;
     virtual void LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, void *apObject) const;
 };

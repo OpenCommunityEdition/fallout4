@@ -23,6 +23,8 @@ namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BuildABot { class ModTreeNode; }
 namespace Scaleform { namespace GFx { class Value; }}
 
+extern char g_pRobotModMenuNameA[];
+
 class RobotModMenu : public ExamineMenu, public BSTEventSink<ActorCPMEvent> {
 public:
     RobotModMenu(const UIMessage &arMessage);

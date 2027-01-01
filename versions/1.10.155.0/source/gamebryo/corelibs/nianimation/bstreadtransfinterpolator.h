@@ -51,7 +51,7 @@ public:
     virtual bool IsTransformValueSupported() const;
     float QDiffLerp() { return fDiffLerp; }
     unsigned int QNumLinks() const { return uiNumLinks; }
-    LinkInfo *QInfoAt(unsigned int auiIdx) const;
+    LinkInfo *QInfoAt(unsigned int auiIdx) const { return &Links[auiIdx]; }
     static const NiRTTI ms_RTTI;
 protected:
     LinkInfo *Links;

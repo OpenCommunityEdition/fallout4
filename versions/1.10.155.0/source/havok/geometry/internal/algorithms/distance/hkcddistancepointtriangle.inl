@@ -106,8 +106,8 @@ inline hkSimdFloat32 hkcdPointTriangleDistanceSquared(const hkVector4f &p, const
 }
 
 // The nearest point of the triangle. True when it is inside, not on an edge.
-inline unsigned int hkcdPointTriangleProject(const hkVector4f &p, const hkVector4f &vA, const hkVector4f &vB, const hkVector4f &vC,
-                                             hkVector4f *__restrict projectionOut, hkVector4f *__restrict normalOut = 0) {
+__forceinline unsigned int hkcdPointTriangleProject(const hkVector4f &p, const hkVector4f &vA, const hkVector4f &vB, const hkVector4f &vC,
+                                                    hkVector4f *__restrict projectionOut, hkVector4f *__restrict normalOut = 0) {
     // w has limits that are always kept.
     hkVector4f lower;
     lower.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0>(), hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());

@@ -4,7 +4,7 @@
 #include "shared/fileio/tesfile.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSFormStreamer.h"
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/TESForms/Objects/BGSFormStreamer.h"
 
 class TESForm;
 
@@ -30,7 +30,7 @@ public:
     void WriteForm(const T *apData) { WriteForm(static_cast<const TESForm *>(apData)); }
     template <class T>
     void ReadForm(T **appData) const {
-        BSASSERT(86, appData, "appData");
+        BSASSERT(86, appData, "Passed invalid param to BGSFormStreamer::ReadData");
         TESForm *pform = 0;
         ReadForm(pform);
         *appData = static_cast<T *>(pform);

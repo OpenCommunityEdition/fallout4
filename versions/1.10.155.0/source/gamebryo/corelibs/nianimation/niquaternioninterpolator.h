@@ -73,3 +73,5 @@ private:
     NiPointer<NiRotData> m_spQuaternionData;
     unsigned int m_uiLastIdx;
 };
+
+#include "gamebryo/corelibs/nianimation/niquaternioninterpolator.inl"

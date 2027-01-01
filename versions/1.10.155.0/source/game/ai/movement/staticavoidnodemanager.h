@@ -1,10 +1,14 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 class BSNavmeshInfo;
 class BSPathingLocation;
@@ -35,7 +39,25 @@ public:
     virtual void GetAvoidNodesForNavmesh(const BSNavmeshInfo & arNavmeshInfo, BSScrapArray<StaticAvoidNode> & arOutStaticNodes);
     bool IsLocationInAvoidNode(const NiPoint3 & arLocation);
     void Clear();
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAvoidNode(const Functor &arFunctor) {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        if (AvoidNodeMap.QSize()) {
+            BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> theLock(Lock);
+            AvoidNodeMap.ForEach([&](const BSNavmeshInfo *, StaticAvoidNodeArray *apArray) -> BSContainer::ForEachResult {
+                eresult = apArray->AvoidNodes.ForEach([&](StaticAvoidNode &arNode) -> BSContainer::ForEachResult { return arFunctor(arNode); });
+                return eresult;
+            });
+        }
+
+        return eresult;
+    }
+
 private:
     BSTHashMap<const BSNavmeshInfo *, StaticAvoidNodeArray *, BSTDefaultScatterTable> AvoidNodeMap;  // 0x18
     BSSpinLock Lock;  // 0x48
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;  // 0x58
+#endif
 };

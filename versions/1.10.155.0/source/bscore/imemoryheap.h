@@ -3,6 +3,7 @@
 #include "bscore/memorydefs.h"
 
 struct HeapStats;
+class IMemoryManagerFile;
 
 class IMemoryHeap : public IMemoryStore {
 public:
@@ -13,6 +14,11 @@ public:
     virtual unsigned __int64 TotalSize(const void *) const = 0;
     virtual void GetHeapStats(HeapStats *, bool) = 0;
     virtual bool ShouldTrySmallBlockPools(unsigned __int64, MEM_CONTEXT) = 0;
+#ifdef BETAVERSION
+    virtual void CheckHeapIntegrity() = 0;
+    virtual int OutputBucketInfo(IMemoryManagerFile *apFile) = 0;
+    virtual int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk) = 0;
+#endif
     virtual unsigned int GetPageSize() const = 0;
     virtual ~IMemoryHeap();
 private:

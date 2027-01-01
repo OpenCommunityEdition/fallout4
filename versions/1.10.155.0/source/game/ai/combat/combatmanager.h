@@ -2,6 +2,7 @@
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsingleton.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatdefs.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 
 class Actor;
@@ -38,6 +39,50 @@ public:
     bool AddMemberToGroup(Actor & arActor, CombatGroup * apGroup);
     unsigned int GetCombatantCount() const { return uiCombatantCount; }
     unsigned int CountCombatants(Actor * apTarget) const;
+
+    // The members of the groups for which the functor is true.
+    template <class Functor>
+    void ForEachCombatGroupMember(Functor &arFunctor) const {
+        for (unsigned int i = 0; i < CombatGroups.GetSize(); ++i) {
+            CombatGroup *pgroup = CombatGroups.GetAt(i);
+            if (pgroup && arFunctor(pgroup)) {
+                for (unsigned int j = 0; j < pgroup->GetMemberCount(); ++j) {
+                    CombatHandlePtr<Actor> spmember(pgroup->GetMember(j));
+                    if (spmember)
+                        arFunctor(spmember);
+                }
+            }
+        }
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachCombatant(const Functor &arFunctor) const {
+        for (unsigned int i = 0; i < CombatGroups.GetSize(); ++i) {
+            CombatGroup *pgroup = CombatGroups.GetAt(i);
+            if (pgroup) {
+                for (unsigned int j = 0; j < pgroup->GetMemberCount(); ++j) {
+                    CombatHandlePtr<Actor> spmember(pgroup->GetMember(j));
+                    if (spmember && arFunctor(spmember) == BSContainer::Stop)
+                        return BSContainer::Stop;
+                }
+            }
+        }
+
+        return BSContainer::Continue;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachCombatGroupTargetingActor(Functor &arFunctor, Actor *apTarget) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int i = 0; i < CombatGroups.GetSize() && eresult == BSContainer::Continue; ++i) {
+            CombatGroup *pgroup = CombatGroups.GetAt(i);
+            if (pgroup && pgroup->IsTarget(apTarget))
+                eresult = arFunctor(pgroup);
+        }
+
+        return eresult;
+    }
+
     float GetTargetLostPercentage(Actor * apTarget) const;
     float GetStealthPoints(Actor * apTarget) const;
     void AddSpectatorForCombatGroup(Actor * apSpectator, Actor * apCombatant);
@@ -55,7 +100,7 @@ public:
     void DisplaySpectatorDebugText(CombatDebugText & arDebugText) const;
     void UpdateCombatMusic();
     bool ShouldPlayCombatMusic() const;
-    bool QCombatMusicStarted() const;
+    bool QCombatMusicStarted() const { return fCombatMusicStartedTimeStamp != -FLT_MAX; }
     void AddLocalActor(Actor * apActor);
     void RemoveLocalActor(Actor * apActor);
     void TargetLocalActor(Actor * apActor, CombatGroup * apGroup);
@@ -67,7 +112,7 @@ public:
     void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void EndLoadGame();
     void Revert(BGSLoadGameBuffer *);
-    unsigned int GetCombatGroupCount();
+    unsigned int GetCombatGroupCount() { return CombatGroups.GetSize(); }
     CombatGroup * GetCombatGroupByIndex(unsigned int auiIndex) { return CombatGroups.QBase()[auiIndex]; }
     CombatGroup * GetCombatGroup(unsigned int auiGroupID);
     CombatGroup * CreateCombatGroup();

@@ -93,6 +93,9 @@ public:
     virtual bool GetMultCalc();
     virtual int GetMaxLevelDifference() { return 0; }
     virtual const char *GetOverrideName() { return 0; }
+#ifdef BETAVERSION
+    virtual void ErrorCheckList(TESForm *apOwner) const;
+#endif
     virtual bool GetCanContainFormsOfType(ENUM_FORM_ID) const = 0;
     TESLeveledList();
     virtual ~TESLeveledList();

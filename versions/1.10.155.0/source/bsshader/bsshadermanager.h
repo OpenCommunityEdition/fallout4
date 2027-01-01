@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 class BSFixedString;
 class BSFogProperty;
@@ -22,7 +23,6 @@ class NiAVObject;
 class NiCamera;
 class NiColor;
 class NiNode;
-class NiTexture;
 class ShadowSceneNode;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSTArray;
@@ -35,6 +35,7 @@ public:
 };
 
 #ifdef BETAVERSION
+class BSRenderPass;
 class DebugTextureViewer;
 #endif
 

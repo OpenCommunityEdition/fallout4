@@ -24,6 +24,9 @@ public:
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor) const;
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual void PrintActorName(char * apReturnBuffer, unsigned int aiMaxBufferSize) const;
+#endif
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x10
     ActorLockData LockData;  // 0x18

@@ -1,8 +1,10 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkcollisionfilter.h"
@@ -86,7 +88,8 @@ namespace CELLJobs { struct AnimatedRefJobData; }
 namespace InventoryKill {
 
 struct Event {
-    Event(const Actor * apTarget, const Actor * apPlacer, const Projectile * apProjectile);
+    Event(const Actor * apTarget, const Actor * apPlacer, const Projectile * apProjectile)
+        : pTarget(apTarget), pPlacer(apPlacer), pProjectile(apProjectile) {}
     const Actor * pTarget;  // 0x0
     const Actor * pPlacer;  // 0x8
     const Projectile * pProjectile;  // 0x10
@@ -97,7 +100,7 @@ struct Event {
 class ProjectileBeginUpdateEvent {
     ProjectileBeginUpdateEvent(ProjectileBeginUpdateEvent & arProjectile);
 public:
-    ProjectileBeginUpdateEvent(const Projectile & arProjectile);
+    ProjectileBeginUpdateEvent(const Projectile & arProjectile) : rProjectile(arProjectile) {}
     const Projectile & QProjectile() const { return rProjectile; }
 private:
     ProjectileBeginUpdateEvent & operator=(const ProjectileBeginUpdateEvent &);
@@ -145,7 +148,9 @@ class Projectile : public TESObjectREFR {
 public:
     struct ImpactCreation {
         ImpactCreation(TESObjectREFR * apCollidee, const hknpCollisionResult & arResult, bool abSpellCast);
-        ImpactCreation(TESObjectREFR * apCollidee, CFilter aCollisionFilter, hknpBodyId aBodyID, unsigned int aShapeKey, const NiPoint3A & arContactPoint, const NiPoint3A & arContactNormal);
+        ImpactCreation(TESObjectREFR *apCollidee, CFilter aCollisionFilter, hknpBodyId aBodyID, unsigned int aShapeKey, const NiPoint3A &arContactPoint, const NiPoint3A &arContactNormal)
+            : ContactPoint(arContactPoint), ContactNormal(arContactNormal), pCollidee(apCollidee), CollisionFilter(aCollisionFilter), CollisionBodyId(aBodyID), iCollisionShapeKey(aShapeKey), bSpellCast(false), bBackface(false),
+                  bTrigger(false) {}
         NiPoint3A ContactPoint;  // 0x0
         NiPoint3A ContactNormal;  // 0x10
         TESObjectREFR * pCollidee;  // 0x20
@@ -187,7 +192,7 @@ public:
     };
     class FindMatchingProjectileFunctor {
     public:
-        FindMatchingProjectileFunctor();
+        FindMatchingProjectileFunctor() {}
         bool operator()(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > & aspProjectile, const ProjectileLaunchData & arLaunchData) const;
     };
     class WobbleControl {
@@ -213,6 +218,40 @@ public:
         void RegisterForProjectileCreated(BSTEventSink<ProjectileBeginUpdateEvent> & arSink);
         void UnregisterForProjectileCreated(BSTEventSink<ProjectileBeginUpdateEvent> & arSink);
         void ForceCleanup();
+
+        // The first projectile for which the functor is true.
+        template <class T>
+        NiPointer<Projectile> Find(const ProjectileLaunchData &arData, const T &arFunctor) {
+            BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> autoLock(ProjectileLock);
+            NiPointer<Projectile> spProjectile;
+            unsigned int iindex = BSContainer::Find(UnlimitedA, arData, 0, arFunctor);
+            if (iindex < UnlimitedA.QSize()) {
+                spProjectile = UnlimitedA[iindex];
+            } else {
+                iindex = BSContainer::Find(LimitedA, arData, 0, arFunctor);
+                if (iindex < LimitedA.QSize())
+                    spProjectile = LimitedA[iindex];
+            }
+
+            return spProjectile;
+        }
+
+        // Only the projectiles in cells that are attached.
+        template <class T>
+        void ForEachProjectile(const T &arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending) {
+            typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjectilePtr;
+            BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> autoLock(ProjectileLock);
+            auto attachedProjectileFilter = [&](const ProjectilePtr &aspProjectile) -> BSContainer::ForEachResult {
+                return IsProjectileCellAttached(aspProjectile) ? arFunctor(aspProjectile) : BSContainer::Continue;
+            };
+            if (abIncludeUnlimited)
+                UnlimitedA.ForEach(attachedProjectileFilter);
+            if (abIncludeLimited)
+                LimitedA.ForEach(attachedProjectileFilter);
+            if (abIncludePending)
+                PendingA.ForEach(attachedProjectileFilter);
+        }
+
     private:
         void DeleteProjectile(Projectile & arProjectile);
         void Remove(Projectile *);
@@ -293,7 +332,7 @@ public:
     void UpdateInstant();
     void UpdateInInventory();
     void Reset();
-    bool IsRune() const;
+    bool IsRune() const { return IsMine() && pSpell; }
     virtual bool Load(TESFile * apFile);
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -305,20 +344,20 @@ public:
     float QPower() const { return fPower; }
     void SetRange(float afRange) { fRange = afRange; }
     float QRange() const { return fRange; }
-    void SetWeaponSource(const BGSObjectInstanceT<TESObjectWEAP> & arSource);
+    void SetWeaponSource(const BGSObjectInstanceT<TESObjectWEAP> &arSource) { WeaponSource = arSource; }
     const BGSObjectInstanceT<TESObjectWEAP> & QWeaponSource() const { return WeaponSource; }
     void SetAmmoSource(TESAmmo * apSource) { pAmmoSource = apSource; }
     TESAmmo * QAmmoSource() const { return pAmmoSource; }
-    void SetEquipIndex(BGSEquipIndex aEquipIndex);
-    BGSEquipIndex QEquipIndex() const;
+    void SetEquipIndex(BGSEquipIndex aEquipIndex) { EquipIndex = aEquipIndex; }
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     void SetDamage(float afDamage) { fDamage = afDamage; }
     float GetDistanceDamageMult(TESObjectREFR * apTarget) const;
     float GetBaseDamage() const { return fDamage; }
     float GetTotalDamage() const;
     void SetAge(float afAge) { fAge = afAge; }
     float QAge() const { return fAge; }
-    void SetDesiredTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetDesiredTarget() const;
+    void SetDesiredTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hDesiredTarget = ahRef; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetDesiredTarget() const { return hDesiredTarget; }
     void GetDesiredTargetWorldLoc(Actor * apCaster, NiPoint3 & arLocation);
     void SetExplosion(BGSExplosion * apExplosion) { pExplosion = apExplosion; }
     void SetExplosionTimer(float afExplosionTimer) { fExplosionTimer = afExplosionTimer; }
@@ -327,8 +366,8 @@ public:
     void SetDistanceMoved(float afDist) { fDistanceMoved = afDist; }
     float QDistanceMoved() const { return fDistanceMoved; }
     const NiPoint3 & GetMovementDirection() const { return MovementDirection; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetShooter() const;
-    void SetShooter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahShooter);
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetShooter() const { return hShooter; }
+    void SetShooter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahShooter) { hShooter = ahShooter; }
     bool GetIgnoresResist() const;
     void SetSpeedMult(float afSpeedMult) { fSpeedMult = afSpeedMult; }
     float GetSpeedMult() { return fSpeedMult; }
@@ -339,13 +378,20 @@ public:
     bhkNPCollisionObject * QCollisionController() const;
     virtual void SetActorCause(ActorCause * apActorCause);
     virtual ActorCause * GetActorCause() const;
-    const Projectile::ImpactData * GetImpactData() const;
+    const Projectile::ImpactData *GetImpactData() const { return ImpactsA.QSize() ? &ImpactsA[0] : 0; }
     Projectile::ImpactData * GetImpactData(TESObjectREFR * apRef);
     const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator> & GetImpacts() const { return ImpactsA; }
     bool IsFlagSet(unsigned __int64 aeFlag) const { return (uiFlags & aeFlag) != 0; }
-    void SetFlag(unsigned __int64 aeFlag, bool abValue);
-    bool GetImpactProcessed() const;
-    void SetImpactProcessed(bool abValue);
+
+    void SetFlag(unsigned __int64 aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
+
+    bool GetImpactProcessed() const { return (uiFlags & 0x400000) != 0; }
+    void SetImpactProcessed(bool abValue) { SetFlag(0x400000, abValue); }
     void AttachLight();
     void UpdateLight();
     void DetachLight();
@@ -371,7 +417,12 @@ public:
     float GetLooking() const { return data.Angle.x; }
     bool ApplyGravity(const NiPoint3 & arMovementVector, float afTimeDelta);
     void HandleNew3D(NiAVObject * ap3D);
-    void RemoveImpacts();
+
+    void RemoveImpacts() {
+        ImpactsA.Clear();
+        SetFlag(0x8000400000, false);
+    }
+
     bool ShouldBeRemoved() const;
     virtual void GetLinearVelocity(NiPoint3 & arVelocity) const;
     const NiPoint3 & QVelocity() const { return Velocity; }
@@ -380,7 +431,7 @@ public:
     bool GetFireNodePos(NiPoint3 & arPos) const;
     void ApplyDecals(const NiPoint3 & arContactPoint, const NiPoint3 & arContactNormal, unsigned int aeMaterial, bool abPermanent, BGSImpactData * apImpactData, BGSDecalGroup * apDecalGroup, bool abForceAdd, Projectile::ImpactData * apImpactInstance);
     BGSImpactDataSet * GetImpactDataSet();
-    NiNode * QMuzzleFlashArt() const;
+    NiNode * QMuzzleFlashArt() const { return spMuzzleFlashArt; }
     BGSMaterialType * GetMaterialAtImpact(TESObjectREFR * apTargetRef, const NiPoint3 & arHitLocation, CFilter aCollisionFilter, hknpBodyId aBodyId, unsigned int aShapeKey, NiNode * apClosestBone, BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb);
     BGSMaterialType * GetMaterialAtImpact(TESObjectREFR * apTargetRef, const NiPoint3 & arHitLocation, const hknpCollisionResult & arResult, NiNode * apClosestBone, BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb);
     static void PreCacheCollisionShapes();
@@ -531,7 +582,7 @@ private:
 
 class HealthDamageFunctor : public MagicItemTraversalFunctor {
 public:
-    HealthDamageFunctor(TESObjectREFR * apCaster, TESObjectREFR * apTarget);
+    HealthDamageFunctor(TESObjectREFR *apCaster, TESObjectREFR *apTarget) : pCaster(apCaster), pTarget(apTarget) {}
     virtual BSContainer::ForEachResult operator()(EffectItem * apItem);
     float QDamage() const;
 protected:

@@ -16,6 +16,9 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegenutils.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/character/bgscharactertintdef.h"
+#endif
 
 class BGSHeadPart;
 class BGSTextureSet;
@@ -174,6 +177,11 @@ private:
     static SettingT<INISettingCollection> bApplyWrinkles;
     static SettingT<INISettingCollection> uiNumActorsAllowedToMorph;
     static bool bForceCustomizationIsBlocking;
+#ifdef BETAVERSION
+public:
+    BSTHashMap<unsigned short, BGSCharacterTint::BlendOp, BSTDefaultScatterTable> BlendOpOverideMap;  // 0x8
+private:
+#endif
     bool bCustomFaceGenerationDisabled;  // 0x1
     unsigned int uiNumActorsToMorph;  // 0x4
     BSNonReentrantSpinLock PendingCustomizationOverflowLock;  // 0x8

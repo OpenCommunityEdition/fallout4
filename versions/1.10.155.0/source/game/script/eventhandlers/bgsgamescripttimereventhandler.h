@@ -2,6 +2,7 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bstpriorityqueue.h"
 #include "bscore/bstsingleton.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;
@@ -33,9 +34,11 @@ namespace GameScript {
 class TimerEventHandler : public BSTSingletonSDM<TimerEventHandler, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct WaitingTimer {
-        WaitingTimer(unsigned int auiTargetTime, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
-        WaitingTimer();
-        bool operator>(const WaitingTimer &aOther) const;
+        WaitingTimer(unsigned int auiTargetTime, unsigned int auiStackID, BSScript::IVirtualMachine *apVM)
+            : uiTargetTime(auiTargetTime), uiStackID(auiStackID), pVM(apVM) {}
+
+        WaitingTimer() : uiTargetTime(0), uiStackID(0) {}
+        bool operator>(const WaitingTimer &aOther) const { return uiTargetTime > aOther.uiTargetTime; }
         unsigned int uiTargetTime;
         unsigned int uiStackID;
         BSTSmartPointer<BSScript::IVirtualMachine> pVM;

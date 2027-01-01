@@ -15,7 +15,8 @@ struct BeamProjectileImpactEvent {
 private:
     BeamProjectileImpactEvent(const BeamProjectileImpactEvent &);
 public:
-    BeamProjectileImpactEvent(Projectile * apProjectile, const NiPoint3 & aContactPoint);
+    BeamProjectileImpactEvent(Projectile *apProjectile, const NiPoint3 &aContactPoint)
+        : pProjectile(apProjectile), ContactPoint(aContactPoint) {}
 private:
     BeamProjectileImpactEvent & operator=(const BeamProjectileImpactEvent &);
 public:

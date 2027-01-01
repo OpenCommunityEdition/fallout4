@@ -3,6 +3,10 @@
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceid.h"
 #include "shared/tesforms/gameplay/bgssounddescriptor.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+namespace Json { class Value; }
+#endif
 
 class BGSSoundDescriptorForm;
 class BSSoundHandle;
@@ -25,6 +29,9 @@ public:
         bool operator!=(const BGSAutoWeaponSoundDef::RateOfFireData &) const;
         unsigned int uiFireRate;
         BSResource::ID FileID;
+#ifdef BETAVERSION
+        BSFixedString Filename;
+#endif
     };
     BGSAutoWeaponSoundDef();
     virtual ~BGSAutoWeaponSoundDef();
@@ -32,6 +39,10 @@ public:
     static void GetAutoWeaponSoundHandle(BSSoundHandle &arhOutput, const BGSSoundDescriptorForm &arDescriptor, float afDist, unsigned int auiFlags, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon);
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
+#ifdef BETAVERSION
+    virtual void SetFromJSON(const Json::Value &);
+    virtual void GetJSON(Json::Value &) const;
+#endif
 protected:
     virtual unsigned int DoGetType() const;
     virtual float DoGetMaxAudibleDistance() const;

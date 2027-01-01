@@ -7,6 +7,8 @@
 class BSGFxShaderFXTarget;
 class UIMessage;
 
+extern char g_pCreditsMenuNameA[];
+
 class CreditsMenu : public GameMenuBase {
 public:
     CreditsMenu(const UIMessage &);

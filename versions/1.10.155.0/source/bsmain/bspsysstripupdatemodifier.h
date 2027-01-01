@@ -20,6 +20,9 @@ public:
     virtual bool RegisterStreamables(NiStream &kStream);
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static NiObject *CreateObject();
 protected:
     BSPSysStripUpdateModifier();

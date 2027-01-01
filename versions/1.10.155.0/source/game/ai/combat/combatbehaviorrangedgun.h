@@ -56,7 +56,7 @@ public:
     float CalcFireChargeTime() const;
     float CalcSuppressiveFireTime() const;
     const BGSObjectInstanceT<TESObjectWEAP> & QWeapon() const { return Weapon; }
-    BGSEquipIndex QEquipIndex() const;
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

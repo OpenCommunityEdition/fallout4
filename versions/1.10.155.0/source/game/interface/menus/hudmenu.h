@@ -60,6 +60,8 @@ struct RequestHUDModesEvent {
     PowerArmorHUDMenu *pMenu;
 };
 
+extern char g_pHUDMenuNameA[];
+
 class HUDMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<RequestHUDModesEvent> {
 public:
     enum ShowMenuState {
@@ -98,6 +100,8 @@ private:
     BSTArray<HUDModeType> HUDModesA;
     HUDMenu::ShowMenuState eHUDShowMenuState;
 };
+
+extern char g_pPowerArmorHUDMenuNameA[];
 
 class PowerArmorHUDMenu : public GameMenuBase, public BSTEventSink<HUDModeEvent> {
 public:

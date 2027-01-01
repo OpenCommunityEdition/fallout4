@@ -40,6 +40,8 @@ public:
     bool bUseHeldInput;
 };
 
+extern char g_pPromptMenuNameA[];
+
 class PromptMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
 public:
     PromptMenu(const UIMessage &);

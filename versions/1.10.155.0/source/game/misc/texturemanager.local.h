@@ -29,6 +29,9 @@ struct CellDetachWatcher : public BSTEventSink<CellAttachDetachEvent> {
 class TextureUpdateStage {
 public:
     virtual bool Update() = 0;
+#ifdef BETAVERSION
+    virtual void GetDescription(char *apBuffer, unsigned int auiBufferSize) const;
+#endif
     TextureUpdateStage(const char *apName);
     static void Update(float afTime);
     static unsigned int QFrameTotal();
@@ -79,6 +82,13 @@ protected:
     static TextureUpdateStage *StageA[0];
     static unsigned int uiFuncCountS;
     static SettingT<INISettingCollection> bUseTextureUpgrade;
+#ifdef BETAVERSION
+    unsigned int uiIterCount;
+    unsigned int uiIterTotal;
+    unsigned int uiProcessedCount;
+    unsigned int uiFrameCount;
+    const char *pStageName;
+#endif
 };
 
 class ProcessObjects : public TextureUpdateStage, public BSShaderProperty::ForEachVisitor {

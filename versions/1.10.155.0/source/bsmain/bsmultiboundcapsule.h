@@ -21,6 +21,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     BSMultiBoundCapsule(const NiPoint3 &, const NiPoint3 &, float);
     BSMultiBoundCapsule();
@@ -44,6 +47,11 @@ public:
     virtual bool WithinFrustum(const NiFrustumPlanes &) const;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &) const;
     virtual void GetNiBound(NiBound &) const;
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(NiNode *, const NiColorA &) const;
+    virtual int QDebugGeomLineSize() const;
+    virtual int QDebugGeomShapeSize() const;
+#endif
     virtual float QMultiBoundRadius() const { return Radius; }
     static const NiRTTI ms_RTTI;
 protected:

@@ -14,7 +14,7 @@ public:
 class BSAnimNoteListener {
 public:
     struct BSAnimReceiverType {
-        BSAnimReceiverType(BSAnimNote::AnimNoteType aeNoteType, IBSAnimNoteReceiver *apReceiver);
+        BSAnimReceiverType(BSAnimNote::AnimNoteType aeNoteType, IBSAnimNoteReceiver *apReceiver) : eNoteType(aeNoteType), pReceiver(apReceiver) {}
         BSAnimNote::AnimNoteType eNoteType;
         IBSAnimNoteReceiver *pReceiver;
     };

@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/testopicdef.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\character\\TESTopicInfo.h"
 
 class BGSLoadFormBuffer;
 class BGSLoadGameBuffer;
@@ -150,7 +154,10 @@ public:
     }
     float QTimeUntilReset() const;
     bool QHasTimeUntilReset() const { return m_Data.usTimeUntilReset != 0 || pResetGlobal; }
-    void SetTimeUntilReset(float afVal) { m_Data.usTimeUntilReset = static_cast<__int64>(afVal * 65535.0f); }
+    void SetTimeUntilReset(float afVal) {
+        BSASSERT(411, afVal >= 0.0f && afVal <= 1.0f, "Attempting to set dialog reset time outside of valid range.");
+        m_Data.usTimeUntilReset = static_cast<__int64>(afVal * 65535.0f);
+    }
     TESGlobal *QResetGlobal() const { return pResetGlobal; }
     void SetResetGlobal(TESGlobal *apGlobal) { pResetGlobal = apGlobal; }
     bool QStartSceneOnEnd() const { return m_Data.usFlags & 1; }

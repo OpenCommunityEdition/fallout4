@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
 class NiAVObject;

@@ -462,7 +462,7 @@ struct hknpClosestPointFuncs {
             instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex().value(), compound->getNumShapeKeyBits());
             instanceInfo.m_shapeToWorld = &instanceToWorld;
             instanceInfo.m_shapeConvexRadius = instanceShape->m_convexRadius;
-            const hkVector4f &scale = instance.getScale();
+            const hkVector4f scale = instance.getScale();
             if (!scale.allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
                 instanceInfo.m_shapeIsScaled = true;
                 instanceInfo.m_shapeScaleMode = instance.getScaleMode();
@@ -575,10 +575,11 @@ struct hknpCastShapeFuncs {
         if (queryShapeInfo.m_shapeIsScaled) {
             hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numQueryVertices);
             for (int i = 0; i < numQueryVertices; i++) {
-                hkVector4f vertex;
-                vertex.setMul(queryVertices[i], queryShapeInfo.m_shapeScale);
-                vertex.add(queryShapeInfo.m_shapeScaleOffset);
-                scaledVertices[i].setXYZ_W(vertex, queryVertices[i]);
+                const hkcdVertex &vertex = queryVertices[i];
+                hkVector4f scaled;
+                scaled.setMul(vertex, queryShapeInfo.m_shapeScale);
+                scaled.add(queryShapeInfo.m_shapeScaleOffset);
+                scaledVertices[i].setXYZ_W(scaled, vertex);
             }
             queryVertices = scaledVertices;
             queryRadius = queryShapeInfo.m_shapeConvexRadius;
@@ -587,10 +588,11 @@ struct hknpCastShapeFuncs {
         if (targetShapeInfo.m_shapeIsScaled) {
             hkcdVertex *scaledVertices = hkAllocateStack<hkcdVertex>(numTargetVertices);
             for (int i = 0; i < numTargetVertices; i++) {
-                hkVector4f vertex;
-                vertex.setMul(targetVertices[i], targetShapeInfo.m_shapeScale);
-                vertex.add(targetShapeInfo.m_shapeScaleOffset);
-                scaledVertices[i].setXYZ_W(vertex, targetVertices[i]);
+                const hkcdVertex &vertex = targetVertices[i];
+                hkVector4f scaled;
+                scaled.setMul(vertex, targetShapeInfo.m_shapeScale);
+                scaled.add(targetShapeInfo.m_shapeScaleOffset);
+                scaledVertices[i].setXYZ_W(scaled, vertex);
             }
             targetVertices = scaledVertices;
             targetRadius = targetShapeInfo.m_shapeConvexRadius;
@@ -630,7 +632,7 @@ struct hknpCastShapeFuncs {
             }
 
             const hkSimdFloat32 approach = query.m_ray.m_direction.dot<3>(normal);
-            if (approach >= hkSimdFloat32::getConstant<HK_QUADREAL_0>()) {
+            if (approach.isGreaterEqualZero()) {
                 break;
             }
 
@@ -674,8 +676,8 @@ struct hknpCastShapeFuncs {
     }
 };
 
-void _initializeUnwrapClosestPointsFunctions(unsigned int shapeMask,
-                                             hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &table) {
+__forceinline void _initializeUnwrapClosestPointsFunctions(unsigned int shapeMask,
+                                                           hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ClosestPointsFunc> &table) {
     typedef hknpCollisionQueryDispatcherBase Base;
     for (int i = 0; i < Base::NUM_BASE_TYPES; i++) {
         const Base::BaseType type = static_cast<Base::BaseType>(i);
@@ -692,8 +694,8 @@ void _initializeUnwrapClosestPointsFunctions(unsigned int shapeMask,
     table.setFunction(Base::SCALED_CONVEX, Base::SCALED_CONVEX, unwrapScaledConvexShapeClosestPointsFunc<UNWRAP_BOTH>, shapeMask);
 }
 
-void _initializeUnwrapShapeCastFunctions(unsigned int shapeMask,
-                                         hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ShapeCastFunc> &table) {
+__forceinline void _initializeUnwrapShapeCastFunctions(unsigned int shapeMask,
+                                                       hknpCollisionQueryDispatcherBase::DispatchTable<hknpCollisionQueryDispatcherBase::ShapeCastFunc> &table) {
     typedef hknpCollisionQueryDispatcherBase Base;
     for (int i = 0; i < Base::NUM_BASE_TYPES; i++) {
         const Base::BaseType type = static_cast<Base::BaseType>(i);

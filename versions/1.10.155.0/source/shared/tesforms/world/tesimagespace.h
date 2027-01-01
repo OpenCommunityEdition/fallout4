@@ -3,6 +3,9 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/testexture.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 
 class BSFixedString;
 class NiTexture;
@@ -20,6 +23,11 @@ public:
     void MakeDefaultExterior();
     BSFixedString GetImagespaceLUTTexture() const;
     ImageSpaceLUTData *GetImageSpaceLUTData(ImageSpaceLUTData *apData);
+#ifdef BETAVERSION
+protected:
+    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+public:
+#endif
     ImageSpaceBaseData Data;
     TESTexture LutTexture;
     NiPointer<NiTexture> spLutTexture;

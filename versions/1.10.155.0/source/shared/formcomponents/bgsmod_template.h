@@ -6,7 +6,7 @@
 #include "shared/formcomponents/tesfullname.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formcomponents\\BGSMod_Template.h"
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\../../FormComponents/BGSMod_Template.h"
 
 class BGSKeyword;
 class BSTArrayHeapAllocator;
@@ -95,7 +95,7 @@ public:
     template <class Functor>
     void ForNameKeyword(Functor aFunctor, bool abRecurse) const {
         if (cKeywords) {
-            BSASSERT(179, pNameKeywordA, "pNameKeywordA");
+            BSASSERT(179, pNameKeywordA, "Null keyword array pointer");
             for (unsigned int i = 0; i < cKeywords; ++i) {
                 if (aFunctor(pNameKeywordA[i]) == BSContainer::Stop)
                     return;

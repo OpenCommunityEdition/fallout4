@@ -33,6 +33,9 @@ protected:
     virtual hknpPhysicsSystem *CreateInstanceImpl(bhkWorld &arWorld, const hkTransformf &arInitialTransf);
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
@@ -76,6 +79,9 @@ protected:
 class bhkRagdollSystem : public bhkPhysicsSystem {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pStrings);
+#endif
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);

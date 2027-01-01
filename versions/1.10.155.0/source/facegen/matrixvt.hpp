@@ -4,6 +4,20 @@
 #include <string>
 #include <vector>
 #include "bscore/memorycontexttracker.h"
+#include "bscore/memorymanager.h"
+
+void fr2Assert(const char *fname, int line);
+
+#define FR2_ASSERT(x)                    \
+    {                                    \
+        if (!(x))                        \
+            fr2Assert(__FILE__, __LINE__);   \
+    }
+
+template <class T>
+inline T sqr(T v) {
+    return v * v;
+}
 
 template <class T>
 class FR2Vect2TC;
@@ -43,7 +57,7 @@ public:
         AutoMemContext memContext(MC_FG_SYSTEM, false, __FILE__, __LINE__);
         data.resize(nrows * ncols);
         if (data.size() && m.data.size())
-            memcpy(&data[0], &m.data[0], nrows * ncols * sizeof(T));
+            ourMemcpy(&data[0], &m.data[0], nrows * ncols * sizeof(T));
     }
     FR2MatrixVTC(int nr, int nc) : nrows(nr), ncols(nc) { data.resize(nrows * ncols); }
     ~FR2MatrixVTC() {}
@@ -65,7 +79,7 @@ public:
     void setIdentity();
 
     bool operator==(const FR2MatrixVTC<T> &m) const {
-        if (nrows != m.nrows || ncols != m.ncols)
+        if (m.nrows != nrows || m.ncols != ncols)
             return false;
         if (nrows == 0 || ncols == 0)
             return true;
@@ -79,12 +93,13 @@ public:
             nrows = m.nrows;
             ncols = m.ncols;
             data.resize(nrows * ncols);
-            memcpy(&data[0], &m.data[0], nrows * ncols * sizeof(T));
+            ourMemcpy(&data[0], &m.data[0], nrows * ncols * sizeof(T));
         }
         return *this;
     }
 
     FR2MatrixVTC<T> operator*(const FR2MatrixVTC<T> &m) const {
+        FR2_ASSERT(ncols == m.nrows);
         FR2MatrixVTC<T> newMat(nrows, m.ncols);
         newMat.setZero();
         for (size_t ii = 0; ii < nrows; ii++) {
@@ -105,9 +120,11 @@ public:
     }
 
     FR2MatrixVTC<T> operator+(const FR2MatrixVTC<T> &m) const {
+        FR2_ASSERT(nrows == m.nrows && ncols == m.ncols);
         FR2MatrixVTC<T> newMat(nrows, ncols);
-        typename std::vector<T>::const_iterator d1 = data.begin(), d2 = m.data.begin();
         typename std::vector<T>::iterator nd = newMat.data.begin();
+        typename std::vector<T>::const_iterator d1 = data.begin();
+        typename std::vector<T>::const_iterator d2 = m.data.begin();
         for (; d1 != data.end(); ++d1, ++d2, ++nd)
             *nd = *d1 + *d2;
         return newMat;
@@ -154,7 +171,7 @@ public:
         T tot = T(0);
         for (unsigned int i = 0; i < nrows; i++) {
             for (unsigned int j = 0; j < ncols; j++)
-                tot += (*this)[i][j] * (*this)[i][j];
+                tot += sqr((*this)[i][j]);
         }
         return tot;
     }
@@ -165,9 +182,12 @@ public:
     FR2MatrixVTC<T> colMean() const;
 
     FR2MatrixVTC<T> subMatrix(unsigned int firstRow, unsigned int firstCol, unsigned int numRowsSub, unsigned int numColsSub) const {
+        FR2_ASSERT(firstCol + numColsSub <= ncols && firstRow + numRowsSub <= nrows);
         FR2MatrixVTC<T> retval(numRowsSub, numColsSub);
-        for (unsigned int i = 0; i < numRowsSub; i++)
-            memcpy(&retval[i][0], &(*this)[firstRow + i][firstCol], numColsSub * sizeof(T));
+        if (numRowsSub != 0 && numColsSub != 0) {
+            for (unsigned int i = 0; i < retval.nrows; i++)
+                ourMemcpy(&retval[i][0], &(*this)[firstRow + i][firstCol], retval.ncols * sizeof(T));
+        }
         return retval;
     }
 
@@ -183,3 +203,21 @@ public:
     unsigned int nrows;
     unsigned int ncols;
 };
+
+// The rows of matL under those of matU. Either may be empty.
+template <class T>
+FR2MatrixVTC<T> concatCols(const FR2MatrixVTC<T> &matU, const FR2MatrixVTC<T> &matL) {
+    bool emptyU = matU.numRows() == 0 || matU.numCols() == 0;
+    bool emptyL = matL.numRows() == 0 || matL.numCols() == 0;
+    if (emptyU && emptyL)
+        return FR2MatrixVTC<T>(0, 0);
+    if (emptyU)
+        return matL;
+    if (emptyL)
+        return matU;
+    FR2_ASSERT(matU.numCols() == matL.numCols());
+    FR2MatrixVTC<T> retval(matU.numRows() + matL.numRows(), matU.numCols());
+    ourMemcpy(&retval[0][0], &matU[0][0], matU.numRows() * matU.numCols() * sizeof(T));
+    ourMemcpy(&retval[matU.numRows()][0], &matL[0][0], matL.numRows() * matL.numCols() * sizeof(T));
+    return retval;
+}

@@ -1,5 +1,9 @@
 #pragma once
 #include <directxmath.h>
+#include "bscore/bsassert.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSMain/BSUtilities.h"
 
 class BSFixedString;
 class BSFlattenedBoneTree;
@@ -17,6 +21,59 @@ class ScrapHeap;
 struct _D3DMATRIX;
 template <class T, class U> class BSTPoint2;
 template <class T> class BSTPointDefaultOps;
+
+// The whole part, toward zero.
+inline float FloatTrim(float afValue) { return static_cast<float>(static_cast<int>(afValue)); }
+
+// Whether the two are less than afEpsilon apart.
+inline bool FloatEQ(float afLhs, float afRhs, float afEpsilon) {
+    if (afEpsilon < 0.0f)
+        return false;
+    return afLhs > afRhs ? afLhs - afRhs < afEpsilon : afRhs - afLhs < afEpsilon;
+}
+
+inline float FloatFloor(float afValue) {
+    float ftrimmed = FloatTrim(afValue);
+    return afValue - ftrimmed < 0.0f ? ftrimmed - 1.0f : ftrimmed;
+}
+
+inline float FloatCeil(float afValue) {
+    float ftrimmed = FloatTrim(afValue);
+    if (ftrimmed - afValue < 0.0f)
+        ftrimmed += 1.0f;
+    return ftrimmed;
+}
+
+inline int FloatToIntFloor(float afValue) { return static_cast<int>(FloatFloor(afValue)); }
+inline int FloatToIntCeil(float afValue) { return static_cast<int>(FloatCeil(afValue)); }
+inline int FloatToIntTruncate(float afValue) { return static_cast<int>(afValue); }
+inline int FloatToInt(float afValue) { return static_cast<int>(afValue); }
+
+template <class T>
+inline bool BSIsBetween(T aValue, T aMin, T aMax) {
+    return aValue >= aMin && aValue <= aMax;
+}
+
+// From x1 to x2, as value goes from y1 to y2.
+inline float FLerp(float x1, float x2, float y1, float y2, float value) {
+    BSASSERT(223, y1 != y2, "FLerp: y1 must not equal y2");
+    return x1 + (x2 - x1) * ((value - y1) / (y2 - y1));
+}
+
+inline float FLerp(float x1, float x2, float value) { return x1 + (x2 - x1) * value; }
+
+// Where value is between y1 and y2, from 0 to 1.
+inline float FLerp01(float y1, float y2, float value) {
+    BSASSERT(244, y1 != y2, "FLerp: y1 must not equal y2");
+    float fresult = (value - y1) / (y2 - y1);
+    if (fresult > 0.0f) {
+        if (fresult >= 1.0f)
+            return 1.0f;
+    } else {
+        fresult = 0.0f;
+    }
+    return fresult;
+}
 
 class BSUtilities {
 public:

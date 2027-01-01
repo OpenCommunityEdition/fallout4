@@ -149,7 +149,7 @@ struct Trait<BSTHashMap<Key, Value, ScatterTable> > {
     static bool Write(BSPathingStreamWrite &arStream, const MapType &arVal) {
         unsigned int iSize = arVal.QSize();
         arStream.Write(iSize);
-        for (typename MapType::const_iterator it = arVal.begin(); it != arVal.end(); ++it) {
+        for (typename MapType::ConstIterator it = arVal.Begin(); it != arVal.End(); ++it) {
             Key key = Trait<Key>::GetDefault();
             Value val = Trait<Value>::GetDefault();
             arVal.GetAt(it, key, val);

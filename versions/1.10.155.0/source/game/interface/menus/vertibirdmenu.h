@@ -4,6 +4,8 @@
 
 class UIMessage;
 
+extern char g_pVertibirdMenuNameA[];
+
 class VertibirdMenu : public GameMenuBase {
 public:
     VertibirdMenu(const UIMessage &);

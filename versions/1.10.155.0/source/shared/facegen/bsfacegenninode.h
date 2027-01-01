@@ -41,6 +41,9 @@ public:
     };
     virtual void FixSkinInstances(NiNode * apRoot, bool abWarnOnFail);
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> * apStrings);
+#endif
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSFaceGenNiNode * apDest, NiCloningProcess & arCloneData);
     BSFaceGenNiNode();

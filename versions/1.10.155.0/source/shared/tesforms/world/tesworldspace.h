@@ -103,8 +103,10 @@ public:
     virtual ~TESWorldSpace();
     virtual void InitializeData();
     virtual void ClearData();
+#ifndef BETAVERSION
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
+#endif
     virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
     virtual bool Load(TESFile *apFile);
     virtual bool LoadPartial(TESFile *apFile);
@@ -377,7 +379,9 @@ protected:
     NiPoint2 MinimumCoords;
     NiPoint2 MaximumCoords;
     NiTMap<TESFile *, TESWorldSpace::OFFSET_DATA *> OffsetDataMap;
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;
+#endif
     float fDefaultLandHeight;
     float fDefaultWaterHeight;
     float fDistantLODMult;

@@ -1,7 +1,8 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bspathfinding/bsnavmeshinfo.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
-class BSNavmeshInfo;
 struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshEdgeLocation;
 struct BSFastNavmeshTriHandle;
@@ -135,3 +136,8 @@ struct BSNavmeshEdgeLocation : public BSNavmeshEdgeHandle {
 
     NiPoint3 Location;
 };
+
+template <>
+inline unsigned int BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>::Hash(const BSNavmeshEdgeHandle &aKey) const {
+    return aKey.pNavMeshInfo ? aKey.pNavMeshInfo->GetNavMeshID() : aKey.usTriangle * 4 + aKey.iEdgeIndex;
+}

@@ -144,3 +144,43 @@ public:
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/math/vector/hksimdfloat32.inl"
 #include "havok/common/base/math/vector/sse/hkssesimdreal.inl"
+
+namespace hkMath {
+
+__forceinline int isNegative(const hkSimdFloat32 &r) {
+    return r.getReal() < 0.0f;
+}
+
+}  // namespace hkMath
+
+__forceinline unsigned int operator<(const hkSimdFloat32 &a, float b) {
+    return a.getReal() < b;
+}
+
+__forceinline unsigned int operator<(float a, const hkSimdFloat32 &b) {
+    return a < b.getReal();
+}
+
+__forceinline bool operator<=(const hkSimdFloat32 &a, float b) {
+    return a.getReal() <= b;
+}
+
+__forceinline bool operator<=(float a, const hkSimdFloat32 &b) {
+    return a <= b.getReal();
+}
+
+__forceinline unsigned int operator>(const hkSimdFloat32 &a, float b) {
+    return a.getReal() > b;
+}
+
+__forceinline unsigned int operator>(float a, const hkSimdFloat32 &b) {
+    return a > b.getReal();
+}
+
+__forceinline bool operator>=(const hkSimdFloat32 &a, float b) {
+    return a.getReal() >= b;
+}
+
+__forceinline bool operator>=(float a, const hkSimdFloat32 &b) {
+    return a >= b.getReal();
+}

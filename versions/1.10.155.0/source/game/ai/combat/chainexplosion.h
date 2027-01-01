@@ -32,7 +32,7 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QCurrentTarget() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QCurrentTarget() const { return hCurrentTarget; }
     void SetEffectiveness(float afEffectiveness) { fEffectiveness = afEffectiveness; }
     float QEffectiveness() const { return fEffectiveness; }
     float QProjectilePower() const;

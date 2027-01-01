@@ -11,6 +11,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsthashmap.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -114,7 +115,20 @@ struct DepthStencilTarget {
 
 class Texture {
 public:
-    Texture();
+    Texture() :
+        pSRView(0),
+        pTexture2D(0),
+        pUAView(0),
+        pStreamData(0),
+        pRequestEventToWait(0),
+        PendingRequests(0),
+        uiRefCount(0),
+        uiCreationFrame(gState.uiFrameCount),
+        uiMinLOD(0),
+        uiDegradeLevel(0),
+        usDesiredDegradeLevel(0),
+        usFlags(0) {
+    }
     static const unsigned char usCanUpgradeC;
     static const unsigned char BusyUpgradingOrDegradingC;
     ID3D11ShaderResourceView * pSRView;  // 0x0
@@ -134,7 +148,24 @@ public:
 
 class Buffer {
 public:
-    Buffer();
+    Buffer() :
+        pBuffer(0),
+        pData(0),
+        pNext(0),
+        pShaderResource(0),
+        pUnorderedAccess(0),
+        pRequestEventToWait(0),
+        uiMaxDataSize(0xffffffff),
+        uiDataSize(0),
+        uiRefCount(0),
+        SRAcquire(0),
+        UAVAcquire(0),
+        PendingRequests(0),
+        DataOffset(0),
+        InvalidCpuData(false),
+        HeapAllocated(false),
+        PendingCopy(false) {
+    }
     ID3D11Buffer * pBuffer;  // 0x0
     void * pData;  // 0x8
     BSGraphics::Buffer * pNext;  // 0x10
@@ -163,21 +194,21 @@ struct DeferredTextureCopyInfo {
 
 class VertexBuffer : public BSGraphics::Buffer {
 public:
-    VertexBuffer();
+    VertexBuffer() {}
 };
 
 class IndexBuffer : public BSGraphics::Buffer {
 public:
-    IndexBuffer();
+    IndexBuffer() {}
 };
 
 class ByteBuffer : public BSGraphics::Buffer {
 public:
-    ByteBuffer();
+    ByteBuffer() {}
 };
 
 struct ImmutableConstantBuffer {
-    ImmutableConstantBuffer();
+    ImmutableConstantBuffer() : pBuffer(0), pSrcData(0), pRequestEventToWait(0), PendingRequests(0), RefCount(0) {}
     ID3D11Buffer * pBuffer;  // 0x0
     void * pSrcData;  // 0x8
     BSEventFlag * pRequestEventToWait;  // 0x10
@@ -255,14 +286,14 @@ public:
 
 class DynamicLineShape : public BSGraphics::LineShape {
 public:
-    DynamicLineShape() :
-        DynamicBufferIndex(0xFFFFFFFF) {
+    DynamicLineShape() {
         uiVertexDesc = 0;
         pVB = 0;
         pIB = 0;
         uiRefCount = 0;
         uiDynamicBufferOffset = 0;
         uiDynamicBufferSize = 0;
+        DynamicBufferIndex = 0xffffffff;
     }
     unsigned int uiDynamicBufferOffset;  // 0x20
     unsigned int uiDynamicBufferSize;  // 0x24
@@ -271,7 +302,17 @@ public:
 
 class StructuredBuffer {
 public:
-    StructuredBuffer();
+    StructuredBuffer() :
+        pBuffer(0),
+        pShaderResource(0),
+        pUnorderedAccess(0),
+        pReadBackBuffer(0),
+        pQuery(0),
+        pRequestEventToWait(0),
+        PendingRequests(0),
+        uiElements(0),
+        uiRefCount(0) {
+    }
     ID3D11Buffer * pBuffer;  // 0x0
     ID3D11ShaderResourceView * pShaderResource;  // 0x8
     ID3D11UnorderedAccessView * pUnorderedAccess;  // 0x10

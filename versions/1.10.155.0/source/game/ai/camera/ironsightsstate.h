@@ -10,7 +10,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class IronSightsState : public TESCameraState {
 public:
-    IronSightsState(TESCamera & arCamera, unsigned int auiID);
+    IronSightsState(TESCamera &arCamera, unsigned int auiID) : TESCameraState(arCamera, auiID), pCameraObject(0) {}
     virtual ~IronSightsState();
     virtual void Begin();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

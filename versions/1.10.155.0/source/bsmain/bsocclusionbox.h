@@ -20,6 +20,11 @@ public:
     BSOcclusionBox(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents, const NiMatrix3 &arRotation);
     BSOcclusionBox();
     virtual ~BSOcclusionBox();
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(const NiPoint3 &, NiNode *, const NiColorA &, bool);
+    virtual unsigned int GetDebugGeomLineSize();
+    virtual unsigned int GetDebugGeomShapeSize();
+#endif
     const NiPoint3 &QHalfExtents() const;
     void SetHalfExtents(const NiPoint3 &arHalfExtents);
     void UpdateVertices();

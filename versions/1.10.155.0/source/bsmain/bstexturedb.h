@@ -73,6 +73,9 @@ struct DBTraits {
         bool QIsSRGB() const { return bIsSRGB; }
         bool QAllowDegrade() const { return AllowDegrade; }
     private:
+#ifdef BETAVERSION
+        MEM_CONTEXT eContext;
+#endif
         unsigned int uiLoadLevel;
         bool bIsCubeMap;
         bool bReplicateCubeMap;

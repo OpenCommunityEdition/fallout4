@@ -92,6 +92,8 @@ enum SWF_EXAMINE_CODE_FUNCS {
 
 }  // namespace ExamineMenuSWFFuncs
 
+extern char g_pExamineMenuNameA[];
+
 class ExamineMenu : public WorkbenchMenuBase {
 public:
     enum INSPECT_MODE_STATE {

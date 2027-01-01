@@ -250,8 +250,8 @@ __forceinline T &hkArrayBase<T>::_expandOne(hkMemoryAllocator &alloc) {
 template <class T>
 __forceinline T *hkArrayBase<T>::expandByUnchecked(int n) {
     const int oldSize = m_size;
-    hkArrayUtil::construct(m_data + oldSize, n, typename hkTrait::IsPodType<T>::type());
     m_size = oldSize + n;
+    hkArrayUtil::construct(m_data + oldSize, m_size - oldSize, typename hkTrait::IsPodType<T>::type());
     return m_data + oldSize;
 }
 
@@ -407,7 +407,7 @@ __forceinline hkArray<T, Allocator> &hkArray<T, Allocator>::operator=(const hkAr
 }
 
 template <class T, class Allocator>
-inline void hkArray<T, Allocator>::swap(hkArray<T, Allocator> &a) {
+void hkArray<T, Allocator>::swap(hkArray<T, Allocator> &a) {
     T *data = this->m_data;
     this->m_data = a.m_data;
     a.m_data = data;

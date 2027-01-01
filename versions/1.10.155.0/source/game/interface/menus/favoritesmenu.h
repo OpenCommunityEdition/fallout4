@@ -107,6 +107,8 @@ private:
     bool AllowStimpakUse;
 };
 
+extern char g_pFavoritesMenuNameA[];
+
 class FavoritesMenu : public GameMenuBase {
 public:
     FavoritesMenu(const UIMessage &);

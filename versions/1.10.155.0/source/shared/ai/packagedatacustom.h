@@ -2,6 +2,9 @@
 #include "bssystem/bstsmartpointer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/packagedata.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -48,6 +51,9 @@ public:
     unsigned int QVersion() const { return iVersion; }
     virtual void SaveGame(BGSSaveFormBuffer *);
     virtual void LoadGame(BGSLoadFormBuffer *);
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(IDebugText * apDebugText, Actor * apActor, TESForm * arParentForm) const;
+#endif
     void BuildKeepAnEyeOnProcedureTree();
     void InitKeepAnEyeOnPackageData(Actor * apActorToPursue, const IPackageDataAIWorldLocationHandle * apWhileWithinLoc, const IPackageDataAIWorldLocationHandle * apUntilWithinLoc);
     void BuildWarnToLeaveProcedureTree();

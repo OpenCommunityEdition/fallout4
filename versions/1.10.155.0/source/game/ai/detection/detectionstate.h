@@ -13,9 +13,9 @@ class DetectionState : public NiRefObject {
 public:
     DetectionState();
     virtual ~DetectionState();
-    int QDetectionLevel() const;
-    int QVisualDetectionLevel() const;
-    int QSoundDetectionLevel() const;
+    int QDetectionLevel() const { return DetectionLevel.QDetectionLevel(); }
+    int QVisualDetectionLevel() const { return DetectionLevel.QVisualDetectionLevel(); }
+    int QSoundDetectionLevel() const { return DetectionLevel.QSoundDetectionLevel(); }
     DetectionLevels QDetectionLevels() const { return DetectionLevel; }
     DETECTION_TYPE QDetectionType() const { return static_cast<DETECTION_TYPE>(nDetectionType); }
     bool QLOS() const { return bLOS != 0; }
@@ -29,12 +29,17 @@ public:
     AITimeStamp QDetectionRunTimeStamp() const { return fDetectionRunTimeStamp; }
     NiPoint3 QDetectedEventLocation() const { return DetectedEventLocation; }
     void SetDetectionData(DetectionLevels aDetectionLevel, DETECTION_TYPE aeDetectionType, bool abLOS, bool ab360LOS, ACTOR_LOS_LOCATION aeLOSLocation, const NiPoint3 & arTargetLocation, const NiPoint3 & arDetectedLocation, const NiPoint3 & arVisibleLocation);
-    void SetDetectionTime(float afTime);
+    void SetDetectionTime(float afTime) { fDetectionRunTimeStamp = afTime; }
     void Clear();
     void Copy(const DetectionState * apState);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
+#ifdef BETAVERSION
+public:
+    DetectionFormulaData DetectionStats;  // 0x10
+protected:
+#endif
     NiPoint3 Last360LOSLocation;  // 0x10
     NiPoint3 LastVisibleLocation;  // 0x1c
     NiPoint3 LastDetectedLocation;  // 0x28

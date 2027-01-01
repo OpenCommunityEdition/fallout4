@@ -59,6 +59,7 @@ struct ObjectEquipParams {
         bLocked(abLocked),
         bExtraWasDeleted(false) {
     }
+    template <class T> const TBO_InstanceData *GetInstanceData(T aEquipItem) { return aEquipItem.QInstanceData(); }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void Revert(BGSLoadFormBuffer *);

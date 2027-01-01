@@ -143,8 +143,10 @@ public:
     bool CopyTo(BSTArray<T, ArrayAllocator> &arArray) const {
         if (arArray.QSize() >= Size) {
             unsigned int uiIndex = 0;
-            for (Iterator i = Begin(), iEnd = End(); i != iEnd; ++i)
-                arArray[uiIndex++] = *i;
+            for (Iterator i = Begin(), iEnd = End(); i != iEnd; ++i) {
+                const T &Item = *i;
+                arArray[uiIndex++] = Item;
+            }
             arArray.SetSize(Size);
         } else {
             if (arArray.QAllocSize() < Size && !arArray.SetAllocSize(Size))
@@ -152,11 +154,11 @@ public:
             unsigned int uiOldSize = arArray.QSize();
             unsigned int uiIndex = 0;
             for (Iterator i = Begin(), iEnd = End(); i != iEnd; ++i) {
+                const T &Item = *i;
                 if (uiIndex < uiOldSize)
-                    arArray[uiIndex] = *i;
+                    arArray[uiIndex++] = Item;
                 else
-                    arArray.Add(*i);
-                ++uiIndex;
+                    arArray.Add(Item);
             }
         }
         return true;

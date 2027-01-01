@@ -28,6 +28,9 @@ public:
     virtual float GetWaterHeight() const = 0;
     virtual void RefreshCameraInWater();
     virtual bool IsEnabled() const;
+#ifdef BETAVERSION
+    virtual const char * QName() const = 0;
+#endif
 protected:
     virtual void Update(float afDeltaTime);
     virtual void ResetAllWaterRefData() const;
@@ -66,6 +69,9 @@ public:
     virtual ~bhkPlaceableWater();
     virtual float GetWaterHeight() const;
     virtual void RefreshCameraInWater();
+#ifdef BETAVERSION
+    virtual const char * QName() const;
+#endif
 };
 
 class bhkWaterfall : public BGSWaterCollisionManager::BGSWaterUpdateI {
@@ -75,6 +81,9 @@ public:
     virtual ~bhkWaterfall();
     virtual float GetWaterHeight() const;
     virtual void Update(float afDeltaTime);
+#ifdef BETAVERSION
+    virtual const char * QName() const;
+#endif
 protected:
     virtual void ResetAllWaterRefData() const;
     virtual bool GetIsSwimmable() const;
@@ -91,6 +100,9 @@ public:
     virtual ~AutoWater();
     virtual float GetWaterHeight() const;
     virtual bool IsEnabled() const;
+#ifdef BETAVERSION
+    virtual const char * QName() const;
+#endif
     const hkAabb &QAabb() const { return Aabb; }
 private:
     hkAabb Aabb;  // 0x80

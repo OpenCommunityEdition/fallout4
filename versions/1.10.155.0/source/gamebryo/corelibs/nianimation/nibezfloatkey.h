@@ -34,3 +34,5 @@ protected:
     float m_fInTan;
     float m_fOutTan;
 };
+
+#include "gamebryo/corelibs/nianimation/nibezfloatkey.inl"

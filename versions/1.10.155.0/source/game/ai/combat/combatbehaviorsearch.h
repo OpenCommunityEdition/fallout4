@@ -25,15 +25,25 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class CombatBehaviorContextSearch : public CombatBehaviorContext<CombatBehaviorContextSearch> {
 public:
-    CombatBehaviorContextSearch();
+    CombatBehaviorContextSearch() : uiCurrentSearchPriority(0) {}
     void Enter();
     void Exit();
     bool FindSearchLocation(CombatSearchLocation & arSearchLocation);
-    bool CheckForNewSearchLocation();
+
+    bool CheckForNewSearchLocation() {
+        CombatSearchLocation searchLocation;
+        return FindSearchLocation(searchLocation);
+    }
+
     unsigned int QCurrentSearchPriority() const { return uiCurrentSearchPriority; }
-    void SetCurrentSearchPriority(unsigned int auiPriority);
+
+    void SetCurrentSearchPriority(unsigned int auiPriority) {
+        uiCurrentSearchPriority = auiPriority;
+        fCurrentSearchStartTimeStamp = AITimer::QTimer();
+    }
+
     void SetCoverLocation(CombatCoverLocation * apCoverLocation);
-    void SetInvestigateLocation(const BGSWorldLocation & arInvestigateLocation);
+    void SetInvestigateLocation(const BGSWorldLocation &arInvestigateLocation) { InvestigateLocation = arInvestigateLocation; }
     const BGSWorldLocation & QInvestigateLocation() const { return InvestigateLocation; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -48,9 +58,9 @@ protected:
 class CombatBehaviorSearchAction : public CombatBehaviorContextAction<CombatBehaviorContextSearch> {
 public:
     CombatBehaviorSearchAction(unsigned int auiPriority);
-    CombatBehaviorSearchAction();
-    unsigned int GetSearchPriority();
-    void SetSearchPriority(unsigned int auiPriority);
+    CombatBehaviorSearchAction() {}
+    unsigned int GetSearchPriority() { return GetContext()->QCurrentSearchPriority(); }
+    void SetSearchPriority(unsigned int auiPriority) { GetContext()->SetCurrentSearchPriority(auiPriority); }
 };
 
 class CombatBehaviorSearch : public CombatBehaviorSearchAction {

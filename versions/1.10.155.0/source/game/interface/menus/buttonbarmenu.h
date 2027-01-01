@@ -97,6 +97,8 @@ public:
     BSTArray<std::unique_ptr<ButtonHintDataWithClone> > LocalButtonA;
 };
 
+extern char g_pButtonBarMenuNameA[];
+
 class ButtonBarMenu : public GameMenuBase, public BSTEventSink<ButtonBarMenuUpdateEvent> {
 public:
     ButtonBarMenu(const UIMessage &);

@@ -54,7 +54,7 @@ public:
     static const unsigned __int64 DECOMMIT_MARKER;
     static const unsigned __int64 FREE_MARKER = 0x4000000000000000;
     static const unsigned __int64 FREE_HEAD_MARKER = 0x8000000000000000;
-    static const unsigned __int64 SIZE_MASK;
+    static const unsigned __int64 SIZE_MASK = 0x1FFFFFFFFFFFFFFF;
     static const unsigned __int64 MAX_SIZE;
     static const unsigned int CONTEXT_BITS;
     static const unsigned int STACK_TRACE_BITS;
@@ -89,10 +89,10 @@ public:
     void SetRed(bool abRed);
     HeapBlockFreeHead *QParent() const;
     void SetParent(HeapBlockFreeHead *apNewParent);
-    HeapBlockFreeHead *QLeftChild() const { return pLeftChild; }
-    void SetLeftChild(HeapBlockFreeHead *apNewLeftChild) { pLeftChild = apNewLeftChild; }
-    HeapBlockFreeHead *QRightChild() const { return pRightChild; }
-    void SetRightChild(HeapBlockFreeHead *apNewRightChild) { pRightChild = apNewRightChild; }
+    HeapBlockFreeHead *QLeftChild() const;
+    void SetLeftChild(HeapBlockFreeHead *apNewLeftChild);
+    HeapBlockFreeHead *QRightChild() const;
+    void SetRightChild(HeapBlockFreeHead *apNewRightChild);
     void SetRootPtr(HeapBlockFreeHead **appRootPtr) { ppRoot = appRootPtr; }
     HeapBlockFreeHead **QRootPtr() const;
     static void TreeInsert(HeapBlockFreeHead *&arpTreeRoot, HeapBlock *apInsertBlock);

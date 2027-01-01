@@ -202,6 +202,9 @@ public:
     virtual bool Update(unsigned int auiUpdateFlags);
     virtual void Init(const hknpWorldCinfo &arhknpWInfo);
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkWorld(const hknpWorldCinfo &arhknpWInfo);
     virtual ~bhkWorld();
@@ -370,6 +373,9 @@ protected:
     bool bGlobalWindActivated;
     bool bAdded;
     bool bEnabled;
+#ifdef BETAVERSION
+    bool bDebugDisplay;
+#endif
 };
 
 class bhkPickData {

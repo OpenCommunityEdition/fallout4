@@ -1,5 +1,6 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
@@ -29,7 +30,7 @@ protected:
     virtual void HandleLookInput(const NiPoint2 & arInput);
 public:
     ThirdPersonState(TESCamera & arCamera, unsigned int auiID);
-    virtual ~ThirdPersonState();
+    virtual ~ThirdPersonState() {}
     virtual void Begin();
     virtual void End();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

@@ -25,6 +25,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     BSMultiBoundOBB(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents, const NiMatrix3 &arAxis);
     BSMultiBoundOBB();
@@ -38,6 +41,9 @@ public:
     virtual bool WithinFrustum(const NiFrustumPlanes &aPlanes) const;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes) const;
     virtual bool IntersectPlane(const NiPlane &aPlane) const;
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(NiNode *apParentNode, const NiColorA &akBaseColor) const;
+#endif
     virtual bool GetPointWithin(const NiPoint3 &aPoint) const;
     virtual bool MoveToWorld(const NiTransform &akWorld);
     static const NiRTTI ms_RTTI;

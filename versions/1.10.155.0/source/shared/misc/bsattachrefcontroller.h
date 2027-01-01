@@ -13,6 +13,9 @@ class TESObjectREFR;
 class BSAttachRefController : public NiTimeController {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> * pkStrings);
+#endif
 protected:
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;

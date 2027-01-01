@@ -19,6 +19,8 @@ template <class T> class NiPointer;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Rumble { struct AutoRumblePause; }
 
+extern char g_pConsoleNameA[];
+
 class Console : public GameMenuBase {
 public:
     class VMBridge {

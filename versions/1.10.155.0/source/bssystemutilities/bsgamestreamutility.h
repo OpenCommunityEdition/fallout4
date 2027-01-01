@@ -23,4 +23,8 @@ protected:
     bool HighPriorityInstallation;  // 0xa
     unsigned int FirstChunkId;  // 0xc
     unsigned int LastChunkId;  // 0x10
+#ifdef BETAVERSION
+    bool FakeInstallEnabled;  // 0x14
+    unsigned int FakeInstallETA;  // 0x18
+#endif
 };

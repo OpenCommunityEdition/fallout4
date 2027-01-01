@@ -20,6 +20,8 @@ public:
     FaderMenuDisplayState(BSTValueEventFlag) {}
 };
 
+extern char g_pFaderMenuNameA[];
+
 class FaderMenu : public GameMenuBase {
 public:
     class FadeCallbackAccessor {

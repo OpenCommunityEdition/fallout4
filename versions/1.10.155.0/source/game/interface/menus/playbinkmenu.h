@@ -37,6 +37,8 @@ struct InitData {
 
 }  // namespace nsPlayBinkMenu
 
+extern char g_pPlayBinkMenuNameA[];
+
 class PlayBinkMenu : public GameMenuBase, public BSTEventSink<BinkMovieStoppedPlayingEvent> {
 public:
     PlayBinkMenu(const UIMessage &arMessage);

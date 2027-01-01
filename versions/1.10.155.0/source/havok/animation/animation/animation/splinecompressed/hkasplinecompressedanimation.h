@@ -101,8 +101,13 @@ private:
     static unsigned char read8(const unsigned char *&);
     static unsigned short read16(const unsigned char *&);
     static float readReal(const unsigned char *&);
+    template <int ALIGN> static void readAlign(const unsigned char *&);
     static void readAlignQuaternion(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, const unsigned char *&);
     static int bytesPerQuaternion(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization);
+    template <int QUANTIZATION> void readAlignQuaternion(const unsigned char *&) const;
+    template <int QUANTIZATION> int bytesPerQuaternion() const;
+    template <int QUANTIZATION> void unpackQuaternion(const unsigned char *, hkQuaternionf *) const;
+    template <int QUANTIZATION> int bytesPerComponent() const;
     void writeKnots(int, int, const hkArray<float, hkContainerHeapAllocator> &);
     void writeRotation(unsigned char, hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, const hkVector4f &, int, const hkArray<hkVector4f, hkContainerHeapAllocator> &);
     void writePoints(unsigned char, hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, const hkVector4f &, const hkVector4f &, const hkVector4f &, int, hkArray<hkVector4f, hkContainerHeapAllocator> &);
@@ -162,3 +167,5 @@ private:
     hkArray<unsigned char, hkContainerHeapAllocator> m_data;  // 0x98
     int m_endian;  // 0xa8
 };
+
+#include "havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.inl"

@@ -19,7 +19,9 @@ public:
     float GetMaxAudibleDistance() const;
     bool GetIsLoop() const;
     bool HasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const;
+#ifndef BETAVERSION
     virtual bool SetFormEditorID(const char *);
+#endif
 protected:
     virtual bool DoAudibilityTest(float afDistance) const;
     virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData *apData) const;

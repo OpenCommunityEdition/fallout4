@@ -13,7 +13,9 @@ public:
         LINEAR,
         SMOOTHSTEP,
     };
-    PlayerCameraTransitionState(TESCamera & arCamera, unsigned int auiID);
+    PlayerCameraTransitionState(TESCamera &arCamera, unsigned int auiID)
+        : TESCameraState(arCamera, auiID), uiStartTime(0), uiDuration(0), eInterpolation(LINEAR), bUpdateStartState(false),
+          bUpdateEndState(false) {}
     void SetTargets(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & arStartState, const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & arEndState, unsigned int auiDuration, PlayerCameraTransitionState::InterpolationType aeInterpType);
     void SetStateUpdate(bool abUpdateStart, bool abUpdateEnd) {
         bUpdateStartState = abUpdateStart;

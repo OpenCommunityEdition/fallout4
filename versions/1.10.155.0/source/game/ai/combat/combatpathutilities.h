@@ -156,6 +156,9 @@ public:
     }
     bool CalculateLocation(float afPosition, NiPoint3A &arLocation) const;
     NiPoint3 FindClosestPoint(const CombatPathingSolution::Segment &arSegment, const NiPoint3 &arLocation) const;
+    // The parts of the path between two nodes, from the current position on.
+    template <class Functor> BSContainer::ForEachResult ForEachPathSegment(const Functor &arFunctor) const;
+
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -175,6 +178,9 @@ public:
         : hTarget(ahTarget), fInnerRadius(afInnerRadius), fOuterRadius(afOuterRadius), fPathingDistance(FLT_MAX), eSpeed(aeSpeed),
           Flags(aFlags) {}
     virtual void Update(CombatPath *apPath);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
@@ -210,6 +216,9 @@ public:
     virtual void Start(CombatPath *apPath);
     virtual void Update(CombatPath *apPath);
     virtual void Shutdown(CombatPath *apPath);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;

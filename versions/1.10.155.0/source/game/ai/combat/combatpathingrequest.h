@@ -12,6 +12,9 @@
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+class CombatPathingDebugData;
+#endif
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -186,6 +189,9 @@ protected:
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
+#ifdef BETAVERSION
+    NiPointer<CombatPathingDebugData> spDebugData;
+#endif
 };
 
 class CombatPathingRequestStandard : public CombatPathingRequest {

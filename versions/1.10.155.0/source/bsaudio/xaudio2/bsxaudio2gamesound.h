@@ -40,6 +40,10 @@ public:
     unsigned int GetCurrentPlaybackSamples() const;
     virtual unsigned int GetCurrentPlaybackPosition() const;
     virtual BSEventNotifyControl ProcessEvent(const BSXAudio2StreamEvent &, BSTEventSource<BSXAudio2StreamEvent> *);
+#ifdef BETAVERSION
+    virtual void GetOutputMatrix(BSScrapArray<float> & arOutputMatrixA) const;
+    virtual unsigned int GetChannels() const;
+#endif
     static void SetAudioImplementation(BSXAudio2Audio * apAudioImplementation) { pAudioImplementation = apAudioImplementation; }
     static void SetXAudioListener(X3DAUDIO_LISTENER * apXAudioListener) { pXAudioListener = apXAudioListener; }
     static void SetupDefaultOutputMatrices();

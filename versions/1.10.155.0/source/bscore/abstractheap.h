@@ -31,6 +31,18 @@ public:
     virtual void GetHeapStats(HeapStats * apStats, bool abFullBlockInfo);
     virtual void GetMemoryStats(MemoryStats * apStats);
     virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);
+#ifdef BETAVERSION
+    virtual void CheckHeapIntegrity();
+    virtual int OutputBucketInfo(IMemoryManagerFile *apFile);
+    virtual int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk);
+    virtual void WalkBlocks(IMemoryStoreBase::IBlockWalker &arWalker);
+    virtual void SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &areContext) const;
+    virtual void SetBlockAllocCheckPoint(const void *apBlock, unsigned int auiCheckPoint);
+    virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
+    virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiStackTrace);
+    virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+#endif
     virtual unsigned __int64 TotalSize(const void *) const = 0;
     virtual unsigned int GetPageSize() const;
 protected:
@@ -72,6 +84,9 @@ protected:
     HeapBlock * pBlockHead;  // 0x90
     HeapBlock * pBlockTail;  // 0x98
     int iNumFreeBlocks;  // 0xa0
+#ifdef BETAVERSION
+    bool bEnablePool;
+#endif
     bool bAllowDecommits;  // 0xa4
     bool bSupportsSwapping;  // 0xa5
     HeapBlock * SmallFreeListsA[32];  // 0xa8

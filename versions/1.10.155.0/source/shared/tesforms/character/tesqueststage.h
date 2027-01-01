@@ -2,6 +2,9 @@
 #include "bscore/bstarray.h"
 #include "shared/ai/tescondition.h"
 #include "shared/misc/bgslocalizedstring.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 
 class BSTArrayHeapAllocator;
 class TESFile;
@@ -98,6 +101,9 @@ private:
     TESQuest *m_pNextQuest;
     BGSLocalizedStringDL LogEntry;
     unsigned char m_Data;
+#ifdef BETAVERSION
+    BSStringT<char, -1, DynamicMemoryManagementPol> cNotes;
+#endif
     unsigned char ucIndex;
     bool m_bHasLogEntry;
     TESQuest *m_pOwner;

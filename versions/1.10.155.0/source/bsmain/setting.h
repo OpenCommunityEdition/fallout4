@@ -4,6 +4,9 @@
 #include "bscore/bstbtree.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/memorycontexttracker.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 #include "bssystem/bsfixedstring.h"
 
 #undef BS_FILE
@@ -48,6 +51,9 @@ public:
 
     virtual ~Setting();
     virtual bool IsPrefSetting();
+#ifdef BETAVERSION
+    void GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arStringA);
+#endif
 
     Setting(const char *apID, SETTING_VALUE acValue) : uValue(acValue), pKey(apID) {}
     Setting(const char *apID, const char *acValue) : pKey(apID) { uValue.str = acValue; }
@@ -169,6 +175,9 @@ public:
 
     virtual void Add(SettingType *apSetting) = 0;
     virtual void Remove(SettingType *apSetting) = 0;
+#ifdef BETAVERSION
+    virtual unsigned int GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arStringA) = 0;
+#endif
     virtual bool WriteSetting(SettingType &arSetting) = 0;
     virtual bool ReadSetting(SettingType &arSetting) = 0;
 
@@ -310,6 +319,21 @@ public:
         if (apSetting && apSetting->Key())
             Settings.Remove(apSetting->Key());
     }
+#ifdef BETAVERSION
+
+    virtual unsigned int GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arStringA) {
+        AutoMemContext memContext(MC_GAME_SETTINGS, true, BS_FILE, 677);
+        unsigned int uiCount = 0;
+        Settings.ForEach([&](const BSFixedString &arKey, SettingType *apSetting) -> BSContainer::ForEachResult {
+            if (apSetting) {
+                apSetting->GetViewerStrings(arStringA);
+                ++uiCount;
+            }
+            return BSContainer::Continue;
+        });
+        return uiCount;
+    }
+#endif
 
 protected:
     virtual bool WriteSettings() {
@@ -388,6 +412,18 @@ public:
     }
 
     virtual void Remove(SettingType *apSetting) { SettingsA.Remove(apSetting, 0, 0); }
+#ifdef BETAVERSION
+
+    virtual unsigned int GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arStringA) {
+        AutoMemContext memContext(MC_GAME_SETTINGS, true, BS_FILE, 885);
+        unsigned int uiCount = 0;
+        for (BSSimpleList<SettingType *> *pList = Head(); pList; pList = Next(pList)) {
+            pList->GetItem()->GetViewerStrings(arStringA);
+            ++uiCount;
+        }
+        return uiCount;
+    }
+#endif
 
 protected:
     virtual bool WriteSettings() {

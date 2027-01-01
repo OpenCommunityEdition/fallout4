@@ -32,7 +32,9 @@ namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
 struct SpawnData {
-    SpawnData();
+    SpawnData()
+        : pHazard(0), pCell(0), ImpactNormal(NiPoint3::ZERO), ForwardVector(NiPoint3::ZERO), pActorCause(0), fDuration(0.0f), fRadius(0.0f),
+          fMagnitude(0.0f), bMustSpawn(false), bPersistent(false), bIgnoreRadiusCheck(false) {}
     void InheritAndScale(MagicItem * apSpell, EffectSetting * apEffect, bool abDualCast, float afScale);
     BGSHazard * pHazard;  // 0x0
     TESObjectCELL * pCell;  // 0x8
@@ -59,16 +61,22 @@ public:
     };
     class Manager : public BSTSingletonSDM<Hazard::Manager, BSTSingletonSDMOpStaticBuffer> {
     public:
-        Manager();
-        ~Manager();
+        Manager() {}
+        ~Manager() {}
         void Add(Hazard * apHazard);
         void Remove(Hazard * apHazard);
         void RemoveAll();
         void Update(float afSecondsElapsed);
         void Update();
         void CheckHazardLimit(const SpawnData & arSpawnData);
+        template <class T> void ForEach(T &functor) { listData.ForEach(functor); }
     private:
-        void RemoveAt(unsigned int aiIndex);
+
+        void RemoveAt(unsigned int aiIndex) {
+            if (aiIndex < listData.QSize())
+                RemoveAtChecked(aiIndex);
+        }
+
         void RemoveAtChecked(unsigned int auiIndex);
     protected:
         static Hazard::Manager * pInstance;

@@ -48,7 +48,10 @@ private:
 class PrintPapyrusObjectsOnAliasToConsole : public TESObjectREFRDef::IAliasFunctor {
     PrintPapyrusObjectsOnAliasToConsole(const PrintPapyrusObjectsOnAliasToConsole &);
 public:
-    PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, const char *);
+    PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &aspVM, const char *aPapyrusVarAndScriptName);
+    template <class T>
+    PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &aspVM, const char *aPapyrusVarAndScriptName,
+                                        T &aCallerHeader);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
     PrintPapyrusObjectsOnAliasToConsole &operator=(const PrintPapyrusObjectsOnAliasToConsole &);

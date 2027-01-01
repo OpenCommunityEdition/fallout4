@@ -164,6 +164,9 @@ public:
     virtual const BSFixedString &QType() const { return ProcedureTypeName; }
     static const BSFixedString &QTypeS() { return ProcedureTypeName; }
     virtual unsigned int GetNumParamsExpected() const = 0;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
 private:
     virtual const IPackageDataTypeCheck &QExpectedParamType(unsigned int iparamIndex) const;
     virtual const char *QExpectedParamName(unsigned int iparamIndex) const;

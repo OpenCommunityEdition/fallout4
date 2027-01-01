@@ -14,6 +14,9 @@ class BSSegmentDataStorage : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void CopyMembers(BSSegmentDataStorage *, NiCloningProcess &);
     BSSegmentDataStorage(BSGeometrySegmentData *apData);
     virtual ~BSSegmentDataStorage();

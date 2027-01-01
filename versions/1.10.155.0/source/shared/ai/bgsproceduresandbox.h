@@ -76,6 +76,10 @@ private:
     int iBaseScore;  // 0x8
     unsigned int iFurnitureIndex;  // 0xc
     mutable int iCachedScore;  // 0x10
+#ifdef BETAVERSION
+    unsigned int bReserved : 1;  // 0x14
+    unsigned int bPrevious : 1;  // 0x14
+#endif
 };
 
 class SandboxFurnitureInfo {
@@ -254,4 +258,7 @@ private:
     bool bReservationWasStolen;  // 0xe9
     bool bUseOwnedOnly;  // 0xea
     bool bSceneFiller;  // 0xeb
+#ifdef BETAVERSION
+    bool bSuspendWarningsForUnreachableTargets;  // 0xec
+#endif
 };

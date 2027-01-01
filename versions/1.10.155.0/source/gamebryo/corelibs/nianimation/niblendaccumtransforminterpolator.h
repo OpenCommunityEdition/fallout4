@@ -80,3 +80,5 @@ protected:
     AccumArrayItem *m_pkAccumArray;
     bool m_bReset;
 };
+
+#include "gamebryo/corelibs/nianimation/niblendaccumtransforminterpolator.inl"

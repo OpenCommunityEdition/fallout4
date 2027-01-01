@@ -73,6 +73,9 @@ protected:
 class bhkCharacterProxy : public NiObject {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     bhkCharacterProxy();
     virtual ~bhkCharacterProxy();
     hknpBSCharacterProxy *Gethk() const;

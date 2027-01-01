@@ -82,6 +82,8 @@ struct DetectionFormulaData {
     bool bFlying;  // 0x71
 };
 
+float GetDetectionPriorityThreshold(DETECTION_PRIORITY aePriority);
+
 struct DetectionData : public DetectionFormulaData {
     DetectionData();
     NiPoint3 DetectedLocation;  // 0x74

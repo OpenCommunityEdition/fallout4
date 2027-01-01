@@ -41,6 +41,11 @@ public:
     virtual bool WithinFrustum(const NiFrustumPlanes &) const = 0;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &) const = 0;
     virtual void GetNiBound(NiBound &) const = 0;
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(NiNode *, const NiColorA &) const = 0;
+    virtual int QDebugGeomLineSize() const = 0;
+    virtual int QDebugGeomShapeSize() const = 0;
+#endif
     virtual bool GetPointWithin(const NiPoint3 &) const;
     virtual void SetCenter(const NiPoint3 &);
     virtual bool MoveToWorld(const NiTransform &akWorld);
@@ -51,6 +56,9 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
     virtual NiObject *CreateClone(NiCloningProcess &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void CopyMembers(BSMultiBoundShape *pDest, NiCloningProcess &arCloneData);
     BSMultiBoundShape();
     BSMultiBoundShape::BSMBCullResult QCullResult() const { return kCullResult; }

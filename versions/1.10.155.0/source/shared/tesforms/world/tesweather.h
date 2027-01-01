@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -6,6 +7,13 @@
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/formcomponents/testexture1024.h"
 #include "shared/misc/bgsdirectionalambientlightingcolors.h"
+#include "shared/tesforms/world/tesimagespace.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\sky\\../TESForms/World/TESWeather.h"
 
 class BGSGodRays;
 class BGSLensFlare;
@@ -16,7 +24,6 @@ class BSTArrayHeapAllocator;
 class MagicItem;
 class NiPoint2;
 class TESFile;
-class TESImageSpace;
 class TESObjectSTAT;
 class TESTexture;
 struct ImageSpaceBaseData;
@@ -174,9 +181,15 @@ public:
     void ForEachSkyStatic(TESWeather::SkyStaticFunctor &arFunctor) const {
         SkyStaticsA.ForEach<struct TESWeather::SkyStaticFunctor>(arFunctor);
     }
-    TESImageSpace *GetImageSpace(unsigned int auiTime) const;
+    TESImageSpace *GetImageSpace(unsigned int auiTime) const {
+        BSASSERT(317, auiTime < 8, "Array out of bounds.");
+        return pImageSpace[auiTime] ? pImageSpace[auiTime] : dynamic_cast<TESImageSpace *>(TESForm::GetFormByNumericID(0x167));
+    }
     void SetImageSpace(unsigned int auiTime, TESImageSpace *apImageSpace) { pImageSpace[auiTime] = apImageSpace; }
-    BGSGodRays *GetGodRays(unsigned int auiTime) const { return auiTime < 8 ? pGodRaysA[auiTime] : 0; }
+    BGSGodRays *GetGodRays(unsigned int auiTime) const {
+        BSASSERT(329, auiTime < 8, "Array out of bounds.");
+        return auiTime < 8 ? pGodRaysA[auiTime] : 0;
+    }
     void SetGodRays(unsigned int, BGSGodRays *);
     float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const { return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin; }
     unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const { return ucWeatherData[aeType]; }
@@ -243,4 +256,7 @@ protected:
     float fVisibilityMult;
     BGSShaderParticleGeometryData *pPrecipitationData;
     BGSReferenceEffect *pReferenceEffect;
+#ifdef BETAVERSION
+    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+#endif
 };

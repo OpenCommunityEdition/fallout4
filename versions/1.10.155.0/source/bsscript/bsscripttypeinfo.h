@@ -96,9 +96,7 @@ public:
     static bool IsArrayType(RawType aeType) { return aeType > ARRAY_TYPE_START && aeType < ARRAY_TYPE_MAX; }
 
     static RawType GetArrayType(RawType aeElementType) {
-        if (!IsArrayType(aeElementType))
-            aeElementType = static_cast<RawType>(aeElementType + ARRAY_TYPE_START);
-        return aeElementType;
+        return IsArrayType(aeElementType) ? aeElementType : static_cast<RawType>(aeElementType + ARRAY_TYPE_START);
     }
 
     static RawType GetElementType(RawType aeArrayType) {
@@ -134,7 +132,7 @@ public:
 
 inline TypeInfo::RawType TypeInfo::GetRawType() const {
     if (QIsTypePtr())
-        return static_cast<RawType>(QComplexTypePtr()->GetRawType() + (QIsArrayType() ? ARRAY_TYPE_START : 0));
+        return static_cast<RawType>((QIsArrayType() ? ARRAY_TYPE_START : 0) + QComplexTypePtr()->GetRawType());
     return uData.eRawType;
 }
 

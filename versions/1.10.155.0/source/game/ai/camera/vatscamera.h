@@ -11,7 +11,7 @@ namespace VATSCamera { class BaseState; class CameraData; class IStateTransition
 namespace VATSCamera {
 
 struct StateOutput {
-    StateOutput();
+    StateOutput() : Rotation(NiMatrix3::IDENTITY), Translation(NiPoint3::ZERO), fFOV(0.0f) {}
     NiMatrix3 Rotation;  // 0x0
     NiPoint3 Translation;  // 0x30
     float fFOV;  // 0x3c
@@ -49,7 +49,19 @@ class Camera : public VATSCamera::BaseCamera {
 public:
     Camera();
     ~Camera();
+
+    template <class T, class U>
+    void ActivateState(const U &arData, float afTransitionSec) {
+        if (pCurrentState)
+            pCurrentState->Deactivate();
+        T *pactivatingState = GetState<T>();
+        pactivatingState->Activate(arData);
+        SetCurrentState(pactivatingState, afTransitionSec);
+    }
+
 protected:
+    template <class T> T *GetState();
+
     VATSCamera::CameraData * pData;  // 0xb0
 };
 

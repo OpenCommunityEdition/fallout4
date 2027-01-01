@@ -208,6 +208,9 @@ protected:
     static BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> InitDisableMap;
     static BSTHashMap<unsigned int, SpecialRefMetaData, BSTDefaultScatterTable> MetaDataMap;
     BGSLocation *pParentLoc;
+#ifdef BETAVERSION
+    unsigned int uiColor;
+#endif
     TESFaction *pUnreportedCrimeFaction;
     BGSMusicType *pMusicType;
     BGSEncounterZone *pZone;

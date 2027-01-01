@@ -9,6 +9,9 @@
 #include "bsdevices/bsinputevent.h"
 #include "bsmenu/uidefs.h"
 #include "bssystem/bsfixedstring.h"
+#ifdef BETAVERSION
+struct DebugOverlayUpdateEvent;
+#endif
 
 class BGSMessage;
 class BSFixedString;
@@ -82,6 +85,10 @@ protected:
     bool Incrementing;  // 0x8
 };
 
+#ifdef BETAVERSION
+struct DebugOverlayUpdateEvent {};
+#endif
+
 class UI : public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver, public BSTEventSource<MenuOpenCloseEvent>, public BSTEventSource<MenuModeChangeEvent>, public BSTEventSource<MenuModeCounterChangedEvent>, public BSTEventSource<TutorialEvent> {
 public:
     typedef BSTHashMap<BSFixedString, UIMenuEntry, BSTDefaultScatterTable> MapType;
@@ -153,6 +160,9 @@ private:
     BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> MenuStack;  // 0x190
     BSTHashMap<BSFixedString, UIMenuEntry, BSTDefaultScatterTable> MenuMap;  // 0x1a8
     BSSpinLock ProcessMessagesLock;  // 0x1d8
+#ifdef BETAVERSION
+    BSTEventSource<DebugOverlayUpdateEvent> OverlayUpdateSource;  // 0x1e8
+#endif
     unsigned int uiMenuMode;  // 0x1e0
     BSTAtomicValue<unsigned int> uiItemMenuMode;  // 0x1e4
     BSTAtomicValue<unsigned int> _PauseMenuDisableCt;  // 0x1e8

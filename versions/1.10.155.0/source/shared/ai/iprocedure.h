@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+class BGSProcedureTreeDebugInfoContext;
+#endif
 
 class Actor;
 class BGSListForm;
@@ -52,5 +55,8 @@ public:
     virtual void SetFlagOverrides(BGSPackageFlagOverrides *) = 0;
     virtual void SetParameterListToPointerMode(const BGSPackageDataList &, bool) = 0;
     virtual const BSFixedString & QType() const = 0;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext &) const = 0;
+#endif
     IProcedure() {}
 };

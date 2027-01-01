@@ -32,6 +32,9 @@ public:
     virtual bool RegisterStreamables(NiStream &);
     virtual void SaveBinary(NiStream &);
     virtual bool IsEqual(NiObject *pkObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pStrings);
+#endif
     static NiObject *CreateObject();
     BSMultiBoundRoom();
     virtual ~BSMultiBoundRoom();

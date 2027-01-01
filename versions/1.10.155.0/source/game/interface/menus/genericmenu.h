@@ -10,6 +10,8 @@ class TESQuest;
 class UIMessage;
 template <class T> class NiPointer;
 
+extern char g_pGenericMenuNameA[];
+
 class GenericMenu : public GameMenuBase {
 public:
     enum SWF_GENERIC_CODE_FUNCS {
@@ -49,6 +51,8 @@ protected:
     ScriptCompiler *pCompiler;
     bool bInitGeometry;
 };
+
+extern char g_pPipboyOpeningSequenceMenuNameA[];
 
 class PipboyOpeningSequenceMenu : public GenericMenu {
 public:

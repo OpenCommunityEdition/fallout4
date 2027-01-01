@@ -2,6 +2,7 @@
 #include "bscore/bsscraparray.h"
 #include "game/ai/tesactiondata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/animation/animationsystemutils.h"
 #include "shared/misc/bgsactiondata.h"
 
 class Actor;
@@ -86,7 +87,13 @@ public:
     float GetDistance();
     float GetDirection();
     const TESActionData & QActionData() const;
-    void SetEvent(const BSFixedString & arEvent);
+
+    void SetEvent(const BSFixedString &arEvent) {
+        ActionData.SetAnimEvent(arEvent);
+        ClipData.Clear();
+        eState = static_cast<STATE>(0);
+    }
+
     bool FindAnimation(float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold);
     bool FindAnimation();
     static float CalculateEventTime(const Actor & arActor, const BSFixedString & arEvent);

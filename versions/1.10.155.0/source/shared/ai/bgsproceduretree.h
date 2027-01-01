@@ -4,6 +4,9 @@
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/tescondition.h"
+#ifdef BETAVERSION
+class BGSProcedureTreeDebugInfoContext;
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSProcedureTree.h"
@@ -72,6 +75,9 @@ public:
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
     virtual bool GetSuccessCompletesPackage() const;
     virtual bool GetCombatProcedure() const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     void SetProcedure(IProcedure * apProcedure);
 private:
     IProcedure * pProcedure;  // 0x10
@@ -105,6 +111,9 @@ public:
     virtual bool Validate(BGSProcessContext &) const { return true; }
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
     virtual void ReceiveVisitor(IProcedureTreeVisitor & arVisitor) const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
 protected:
     BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator> ChildrenA;  // 0x10
     unsigned int uiFlags;  // 0x28
@@ -176,6 +185,9 @@ public:
     virtual void Load(TESFile * apFile);
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
     virtual bool GetCanSucceed() const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     void SetRequireAllChildrenToComplete(bool);
 protected:
     BGSPackageFlagOverrides * pFlagOverrides;  // 0x30

@@ -5,6 +5,7 @@
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "shared/tesforms/objects/bgsmod_property.h"
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Bridge.h"
@@ -59,11 +60,14 @@ public:
             return bres;
         }
         void operator()(T &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank) const {
-            bool bres = arMod.TestType(pName);
-            if (bres && pSetFunc)
+#ifdef BETAVERSION
+            if (!arMod.TestType(pName))
+                return;
+#endif
+            if (pSetFunc)
                 pSetFunc(arData, arMod, apObj, acRank);
         }
-        bool operator==(const char *apName) const { return pName && apName && _stricmp(pName, apName) == 0; }
+        bool operator==(const char *apName) const { return pName && apName ? _stricmp(pName, apName) == 0 : false; }
     private:
         void (*pSetFunc)(T &, const BGSMod::Property::Mod &, const TESBoundObject *, unsigned char);
         bool (*pGetFunc)(const T &, BGSMod::Filter::Value &);
@@ -75,8 +79,8 @@ public:
     virtual void ApplyMods(void *apData, const BGSMod::Property::Mod *aModA, const TESBoundObject *apObj, unsigned int auiCount) const {
         for (unsigned int i = 0; i < auiCount; ++i)
             DoApplyMod(apData, aModA[i], apObj, 1);
-        if (apObj)
-            apObj->ApplyMods(*static_cast<T *>(apData));
+        if (apData)
+            static_cast<T *>(apData)->PostApplyMods(apObj);
     }
     virtual void ApplyMods(void *apData, const BGSObjectInstanceExtra &arExtra, const TESBoundObject *apObj) const {
         arExtra.ForEachObjectModPropertyModAndRank(
@@ -87,8 +91,8 @@ public:
                 return BSContainer::Continue;
             },
             apObj, true);
-        if (apObj)
-            apObj->ApplyMods(*static_cast<T *>(apData));
+        if (apData)
+            static_cast<T *>(apData)->PostApplyMods(apObj);
     }
     virtual unsigned int GetPropertyCount() const { return uiProperties; }
     virtual unsigned int GetPropertyIndex(const char *apProperty) const {
@@ -99,24 +103,26 @@ public:
         return 0xFFFFFFFF;
     }
     virtual const char *GetPropertyName(unsigned int auiIndex) const {
-        BSASSERT(168, auiIndex < uiProperties, "Property index out of range");
+        BSASSERT(168, auiIndex < uiProperties, "Index out of range.");
         return PropertyA[auiIndex].QName();
     }
     virtual const char *GetPropertyDisplayName(unsigned int auiIndex) const {
-        BSASSERT(179, auiIndex < uiProperties, "Property index out of range");
+        BSASSERT(179, auiIndex < uiProperties, "Index out of range.");
         const char *pdisplayname = PropertyA[auiIndex].QDisplayName();
-        return pdisplayname && *pdisplayname ? pdisplayname : 0;
+        if (pdisplayname && !*pdisplayname)
+            pdisplayname = 0;
+        return pdisplayname;
     }
     virtual const SettingT<GameSettingCollection> *GetPropertyDisplayNameGS(unsigned int auiIndex) const {
-        BSASSERT(195, auiIndex < uiProperties, "Property index out of range");
+        BSASSERT(195, auiIndex < uiProperties, "Index out of range.");
         return PropertyA[auiIndex].QDisplayNameGS();
     }
     virtual float GetPropertyDisplayScale(unsigned int auiIndex) const {
-        BSASSERT(207, auiIndex < uiProperties, "Property index out of range");
+        BSASSERT(207, auiIndex < uiProperties, "Index out of range.");
         return PropertyA[auiIndex].QDisplayScale();
     }
     virtual bool GetPropertyHigherIsBad(unsigned int auiIndex) const {
-        BSASSERT(219, auiIndex < uiProperties, "Property index out of range");
+        BSASSERT(219, auiIndex < uiProperties, "Index out of range.");
         return PropertyA[auiIndex].QHigherIsBad();
     }
     // Without the letter that says what the property is.
@@ -128,6 +134,9 @@ public:
         case 'v':
             pname += 2;
             break;
+        default:
+            ++pname;
+            break;
         }
         return pname;
     }
@@ -137,9 +146,10 @@ public:
 private:
     static void DoApplyMod(void *apData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank) {
         unsigned int uitarget = arMod.QTarget();
-        BSASSERT(354, apData, "apData");
-        BSASSERT(355, uitarget < uiProperties, "uitarget < uiProperties");
-        PropertyA[uitarget](*static_cast<T *>(apData), arMod, apObj, acRank);
+        BSASSERT(354, apData, "Null apData");
+        BSASSERT(355, uitarget < uiProperties, "Property target index out of range.");
+        if (uitarget < uiProperties)
+            PropertyA[uitarget](*static_cast<T *>(apData), arMod, apObj, acRank);
     }
     static const typename BGSMod::Property::Bridge<T>::Entry PropertyA[];
     static const unsigned int uiProperties;

@@ -13,7 +13,7 @@ namespace GameScript {
 
 class Store : public BSScript::IStore {
 public:
-    Store();
+    Store() : ulCurPos(0), bOpen(false), bGood(true) {}
     virtual ~Store();
     virtual bool Open(const char *asName);
     virtual void Close();

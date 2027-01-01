@@ -23,6 +23,8 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace REFREventCallbacks { class IEventCallback; }
 namespace Scaleform { namespace GFx { class Movie; }}
 
+extern char g_pTerminalMenuNameA[];
+
 class TerminalMenu : public GameMenuBase {
 public:
     enum Mode {
@@ -109,6 +111,8 @@ private:
     bool CancelPressRegistered;
     bool AutoLoadHolotape;
 };
+
+extern char g_pTerminalMenuButtonsNameA[];
 
 class TerminalMenuButtons : public GameMenuBase {
 public:

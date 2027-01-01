@@ -1,10 +1,14 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstsmallarray.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptStack.h"
 
 class BSFixedString;
 class BSStorage;
@@ -190,7 +194,12 @@ public:
     Variable QReturnValue() const { return kReturnValue; }
     void SetReturnValue(const Variable &akReturn) { kReturnValue = akReturn; }
     unsigned int QStackID() const { return uiStackID; }
-    void SetStackID(unsigned int auiNewStackID) { uiStackID = auiNewStackID; }
+
+    void SetStackID(unsigned int auiNewStackID) {
+        BSASSERT(355, uiFrames == 0, "Cannot change the stack ID of a non-empty stack");
+        uiStackID = auiNewStackID;
+    }
+
     StackType QStackType() const { return eStackType; }
     Internal::CodeTasklet *QOwningTasklet() const { return pOwningTasklet.GetPtr(); }
     unsigned int GetPageForFrame(const StackFrame *apFrame) const;
@@ -200,7 +209,7 @@ public:
     void GetStackTraceFrame(unsigned int auiFrame, bool abWantFilename, BSFixedString &arsStackFrame) const;
     void GetNext(BSTSmartPointer<Stack> &arkNext) const { arkNext = kNextStack; }
     void SetNext(const BSTSmartPointer<Stack> &akNextStack) { kNextStack = akNextStack; }
-    void ClearNext() { kNextStack = 0; }
+    void ClearNext() { kNextStack = BSTSmartPointer<Stack>(); }
     void PreSave(IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM) const;
     bool SaveStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM,
                    const IStackCallbackSaveInterface &akStackCallbackSaveInterface) const;

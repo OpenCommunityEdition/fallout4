@@ -59,6 +59,9 @@ private:
     TESNPC * pNPC;  // 0x0
     const bool bForceNewTextures;  // 0x8
     const bool bUpdateTextureFilenamesOnly;  // 0x9
+#ifdef BETAVERSION
+    bool bAlreadyFound;  // 0xa
+#endif
 };
 
 class UpdateHairColorFunctor {

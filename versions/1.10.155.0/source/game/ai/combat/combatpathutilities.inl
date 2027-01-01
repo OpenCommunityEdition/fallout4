@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bsutilities.h"
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatsharedpath.h"
@@ -64,4 +65,20 @@ CombatPath *CombatPathUtilities::CreateCombatPath(Actor *apActor, const Request 
     }
     ppath->BuildRequest(aParameters);
     return ppath;
+}
+
+template <class Functor>
+BSContainer::ForEachResult CombatPathingSolution::ForEachPathSegment(const Functor &arFunctor) const {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    NiPoint3A currentPathLocation;
+    if (CalculateLocation(fPosition, currentPathLocation)) {
+        unsigned int uicurrentPathNode = FloatToIntFloor(fPosition);
+        for (unsigned int i = uicurrentPathNode; i < spPath->GetNodeCount() - 1 && eresult == BSContainer::Continue; ++i) {
+            eresult = arFunctor(Segment(i == uicurrentPathNode ? currentPathLocation : spPath->GetNode(i)->GetLocation().GetLocation(),
+                                        spPath->GetNode(i + 1)->GetLocation().GetLocation(), i,
+                                        i == uicurrentPathNode ? fPosition - static_cast<float>(uicurrentPathNode) : 0.0f));
+        }
+    }
+
+    return eresult;
 }

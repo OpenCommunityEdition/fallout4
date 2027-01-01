@@ -149,9 +149,11 @@ public:
     }
     static void SetShowConversationStats(bool abShow) { bShowConversationStats = abShow; }
     static bool GetShowConversationStats() { return bShowConversationStats; }
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
+#endif
     BGSDialogueBranch *QOwnerBranch() const { return pOwnerBranch; }
     void SetOwnerBranch(BGSDialogueBranch *apBranch);
     BGSKeyword *QSubtypeKeyword() const { return pSubtypeKeyword; }
@@ -204,5 +206,7 @@ private:
     unsigned int uiNumTopicInfos;
     unsigned int uiTopicInfoAllocSize;
     unsigned int uiFirstFileOffset;
+#ifndef BETAVERSION
     BSFixedString cFormEditorID;
+#endif
 };

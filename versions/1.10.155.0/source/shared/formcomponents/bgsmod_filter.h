@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsstring.h"
 #include "bscore/bststaticprimitivearray.h"
 #include "shared/formcomponents/baseformcomponent.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\../../FormComponents/BGSMod_Filter.h"
 
 class BSTArrayHeapAllocator;
 class TBO_InstanceData;
@@ -56,19 +60,43 @@ union TypeUnion {
 class Value {
 public:
     Value(unsigned int) : eOP(BGSMod::Filter::OP_NONE) { uValue.c = 0; }
-    void CheckType(BGSMod::Filter::OP aeType) const {}
+    void CheckType(BGSMod::Filter::OP aeType) const { BSASSERT(118, eOP == aeType, "Type error"); }
     void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *aiValue) {
         eOP = BGSMod::Filter::OP_PAIRS;
         uValue.ppairs = aiValue;
     }
-    void Set(const char *aiValue);
-    void Set(const int aiValue);
-    void Set(const float aiValue);
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
+    void Set(const char *aiValue) {
+        eOP = BGSMod::Filter::OP_STRING;
+        uValue.c = aiValue;
+    }
+    void Set(const int aiValue) {
+        eOP = BGSMod::Filter::OP_INT;
+        uValue.i = aiValue;
+    }
+    void Set(const float aiValue) {
+        eOP = BGSMod::Filter::OP_FLOAT;
+        uValue.f = aiValue;
+    }
+    operator float() const {
+        CheckType(BGSMod::Filter::OP_FLOAT);
+        return uValue.f;
+    }
+    operator int() const {
+        CheckType(BGSMod::Filter::OP_INT);
+        return uValue.i;
+    }
+    operator bool() const {
+        CheckType(BGSMod::Filter::OP_INT);
+        return uValue.i != 0;
+    }
+    operator const char *() const {
+        CheckType(BGSMod::Filter::OP_STRING);
+        return uValue.c;
+    }
+    operator BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *() const {
+        CheckType(BGSMod::Filter::OP_PAIRS);
+        return uValue.ppairs;
+    }
     BGSMod::Filter::OP eOP;
     BGSMod::Filter::TypeUnion uValue;
 };

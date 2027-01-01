@@ -101,9 +101,11 @@ public:
     void RemoveChild(TESIdleForm *apChild);
     bool ContainsChild(TESIdleForm *apChild);
     void DetachFromParent();
+#ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const;
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
+#endif
 protected:
     NiFormArray *GetIdleArray();
 public:
@@ -130,5 +132,7 @@ protected:
     BSFixedString BehaviorGraphName;
     BSFixedString AnimEventName;
     BSFixedString AnimFileName;
+#ifndef BETAVERSION
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+#endif
 };

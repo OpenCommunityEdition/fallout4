@@ -40,6 +40,12 @@ public:
     static const unsigned int MAX_MEMBER_SIZE;
 protected:
     static unsigned int uiNextID;
+#ifdef BETAVERSION
+public:
+    unsigned int uiLifeTime;  // 0x0
+    unsigned int uiFrames;  // 0x4
+protected:
+#endif
     unsigned int uiID;  // 0x0
     unsigned int uiIndex;  // 0x4
     unsigned __int64 MemberArray[6];  // 0x8

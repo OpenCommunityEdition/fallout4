@@ -1,0 +1,46 @@
+#pragma once
+#include "bscore/bsstring.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+
+class CombatDebugText;
+class IDebugText;
+
+class CombatDebugText {
+public:
+    enum LOCATION {
+        LEFT,
+        CENTER,
+        RIGHT,
+    };
+protected:
+    CombatDebugText(CombatDebugText &);
+public:
+    CombatDebugText(IDebugText *apDebugText, CombatDebugText::LOCATION aeLocation, CombatDebugText::LOCATION aeJustify);
+    void SetLocation(CombatDebugText::LOCATION aeLocation, CombatDebugText::LOCATION aeJustify);
+    void SetLocation(CombatDebugText::LOCATION aeLocation);
+    void SetColor(const NiColorA &arColor);
+    void ClearColor();
+    void Indent(int aiIndent) const;
+    void Print(const char *apText, ...) const;
+    void PrintLine(const NiColorA &arColor, const char *apText, ...) const;
+    void PrintLine(const char *apText, ...) const;
+    void Append(const char *apText, ...) const;
+    void AppendLine(const char *apText, ...) const;
+    void FlushLine() const;
+    void SkipLine() const;
+    void SkipLines(unsigned int auiCount) const;
+    unsigned int GetCurrentLine() const;
+    unsigned int GetMaxLines() const;
+protected:
+    void AddText(const char *apText, char *aArgs) const;
+    void SetupIndentation() const;
+public:
+    static const NiColorA DEFAULT_COLOR;
+protected:
+    IDebugText *pDebugText;
+    CombatDebugText::LOCATION eLocation;
+    CombatDebugText::LOCATION eJustify;
+    int iIndent;
+    NiColorA Color;
+    BSStringT<char, -1, DynamicMemoryManagementPol> CurrentLine;
+};

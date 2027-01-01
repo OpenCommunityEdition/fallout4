@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstmessagequeue.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
@@ -9,6 +10,9 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tempeffects/bstempeffect.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 class BGSDecalEmitter;
 class BGSDecalGroup;
@@ -158,6 +162,12 @@ public:
     unsigned int uiSkinnedDecalsThisFrame;  // 0x8
     unsigned int uiDecalCount;  // 0xc
     unsigned int uiSkinnedDecalCount;  // 0x10
+#ifdef BETAVERSION
+    int iDecalDebugFlags;  // 0x14
+private:
+    NiPointer<NiNode> spDebugDecalBox;  // 0x18
+public:
+#endif
 private:
     BSTCommonStaticMessageQueue<BGSDecalManager::PendingSkinnedDecal, 128> PendingSkinnedDecalAttachQueue;  // 0x80
     BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator> DecalEmitterA;  // 0x2180

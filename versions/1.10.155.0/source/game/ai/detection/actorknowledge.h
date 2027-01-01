@@ -1,14 +1,14 @@
 #pragma once
 #include <float.h>
-#include <float.h>
-#include <float.h>
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/detection/detectiondefs.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sharedenums.h"
 
 class Actor;
@@ -30,37 +30,57 @@ public:
     };
     ActorKnowledge(Actor * apOwner, Actor * apTarget);
     ActorKnowledge();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwner() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
-    FIGHT_REACTION GetFightReaction();
-    void ClearFightReaction();
-    AITimeStamp QShouldAttackTargetTimeStamp() const;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwner() const { return hOwner; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const { return hTarget; }
+
+    FIGHT_REACTION GetFightReaction() {
+        return eFactionFightReaction == FIGHT_REACTION_COUNT ? CalculateFightReaction() : eFactionFightReaction;
+    }
+
+    void ClearFightReaction() {
+        eFactionFightReaction = FIGHT_REACTION_COUNT;
+        fShouldAttackTargetTimeStamp = -FLT_MAX;
+    }
+
+    AITimeStamp QShouldAttackTargetTimeStamp() const { return fShouldAttackTargetTimeStamp; }
     bool QShouldAttackTarget() const { return (iFlags >> 2) & 1; }
-    void SetShouldAttackTarget(bool abValue);
-    float GetDamagePerSecond();
+
+    void SetShouldAttackTarget(bool abValue) {
+        fShouldAttackTargetTimeStamp = AITimer::QTimer();
+        SetFlag(SHOULD_ATTACK_TARGET, abValue);
+    }
+
+    float GetDamagePerSecond() { return fDamagePerSecond == -FLT_MAX ? CalculateDamagePerSecond() : fDamagePerSecond; }
     void ClearDamagePerSecond() { fDamagePerSecond = -FLT_MAX; }
     const NiPointer<DetectionState> & QDetectionState() const { return spDetectionState; }
     void AddDetectionListener(DetectionListener * apListener, DETECTION_PRIORITY aePriority);
     void RemoveDetectionListener(DetectionListener * apListener);
     DetectionState * RequestDetectionState(DETECTION_PRIORITY aePriority);
-    AITimeStamp QDetectionQueuedTimeStamp();
+    AITimeStamp QDetectionQueuedTimeStamp() { return fDetectionQueuedTimeStamp; }
     static void UpdateQueuedDetectionListeners();
     bool CheckUpdateDetectionState() const;
     void UpdateDetectionState(DetectionState * apState);
     void SetDetectionState(DetectionState * apState);
     void ClearDetectionState();
     bool QFlag(ActorKnowledge::FLAGS aeFlag) const { return (iFlags & aeFlag) != 0; }
-    void SetFlag(ActorKnowledge::FLAGS aeFlag, bool abValue);
+
+    void SetFlag(ActorKnowledge::FLAGS aeFlag, bool abValue) {
+        if (abValue)
+            iFlags |= aeFlag;
+        else
+            iFlags &= ~aeFlag;
+    }
+
     unsigned int QDetectionListenerCount();
-    bool IsQueued() const;
-    bool IsValid() const;
+    bool IsQueued() const { return fDetectionQueuedTimeStamp != -FLT_MAX; }
+    bool IsValid() const { return BSPointerHandleManagerInterface<Actor, HandleManager>::IsValid(hTarget); }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void InitLoadGame(BGSLoadFormBuffer *);
     void ForceAddDetectionListener(DetectionListener * apListener);
     void DisplayDebugText(IDebugText * apDebugText) const;
 protected:
-    void SetDetectionQueuedTimeStamp(float afTimeStamp);
+    void SetDetectionQueuedTimeStamp(float afTimeStamp) { fDetectionQueuedTimeStamp = afTimeStamp; }
     void UpdateDetectionListeners();
     void QueueDetectionRequest(AITimeStamp aePriority);
     void QueueDetectionRequest(DETECTION_PRIORITY aePriority);

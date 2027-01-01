@@ -1,6 +1,9 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
+#ifdef BETAVERSION
+class BGSProcedureTreeDebugInfoContext;
+#endif
 
 class BGSLoadFormBuffer;
 class BGSPackageDataList;
@@ -69,5 +72,8 @@ public:
     virtual void SetFlagOverrides(BGSPackageFlagOverrides *) = 0;
     virtual bool CanHaveFlagOverrides() const = 0;
     virtual bool ValidateExecState(const IProcedureTreeExecState &) const = 0;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext &) const = 0;
+#endif
     IProcedureTreeItem() {}
 };

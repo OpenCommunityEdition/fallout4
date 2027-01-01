@@ -5,6 +5,8 @@
 
 class UIMessage;
 
+extern char g_pVignetteMenuNameA[];
+
 class VignetteMenu : public GameMenuBase {
 public:
     VignetteMenu(const UIMessage &);

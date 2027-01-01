@@ -7,6 +7,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
+#include "bscore/bstset.h"
 #include "bshavok/hknpuniquebodyidhitcollector.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlesmartpointer.h"

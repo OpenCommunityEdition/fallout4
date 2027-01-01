@@ -78,7 +78,7 @@ public:
     float Get3rdPersonCameraEyeHeight();
     float QCameraHeading() const { return fHeading; }
     void UpdateCameraHeading();
-    void ReturnToLastTempState();
+    void ReturnToLastTempState() { SetState(PopState()); }
     bool QIsIn1stPerson() const { return QCameraEquals(0); }
     void Set1stPerson();
     void Force1stPerson();
@@ -87,7 +87,7 @@ public:
     float GetSittingRotation();
     void SetSittingRotation(float afNewRotation);
     void SetSittingRotationPitch(float afRotation, float afPitch);
-    bool GetIsIn3rdPerson() const;
+    bool GetIsIn3rdPerson() const { return spCurrentState && spCurrentState->QID() >= 8; }
     void StartTempForced3rdPerson();
     void StopTempForced3rdPerson();
     void Set3rdPerson();
@@ -125,7 +125,7 @@ public:
     void ToggleTrailerCameraMode();
     void UpdateTrailerCameraMode();
     bool QIsTransitioning() const { return QCameraEquals(5); }
-    bool QIsInIronSights() const;
+    bool QIsInIronSights() const { return QCameraEquals(CS_IRONSIGHTS); }
     void StartIronSightsMode();
     void StopIronSightsMode();
     bool IsInFurnitureMode() const;
@@ -157,7 +157,7 @@ public:
     bool ApplyCameraCaster(const NiPoint3 & arFrom, NiPoint3 & arCameraPos, Actor *& arCollidedActorP, NiPoint3 * apCameraThroughPoint);
     void CollideAndFadeOutActor(NiPoint3 & arCollisionPoint, Actor *& arCollidedActorP, bool abFadeOutCloseActors);
     unsigned int GetCameraCasterCollisionGroup() const;
-    hknpBodyId QCameraBodyId() const;
+    hknpBodyId QCameraBodyId() const { return CameraBodyId; }
     const hknpBody * GetBody() const;
     void MovePhysicsBodyToWorld(TESObjectCELL *, TESObjectCELL *);
     void UpdateCameraRigidBodyPos();
@@ -177,7 +177,11 @@ public:
     float QFOVAnimatorAjust() const;
     bool GetCameraTarget(NiPointer<Actor> & arTarget) const;
     void SetCameraTarget(Actor * apNewTarget);
-    bool IsCameraTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahQueryTarget) const;
+
+    bool IsCameraTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahQueryTarget) const {
+        return ahQueryTarget == hCameraTarget;
+    }
+
     bool CanActivateObjects() const;
     void UpdateTargetLooking();
     void ProcessWeaponDrawnChange(bool abDrawn);
@@ -190,7 +194,7 @@ public:
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     bool AllowCharacterRotation() const;
-    BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> GetCameraCurrentState() const;
+    BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> GetCameraCurrentState() const { return spCurrentState; }
     BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13> * GetCameraReturnArray();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QHiddenActor() const;
     float QCollisionDistancePercentage() const { return fCollisionDistPercent; }

@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsspinlock.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptStruct.h"
 
 class BSFixedString;
 class BSStorage;
@@ -44,8 +48,17 @@ public:
     bool GetInUse() const;
     void Lock() const { StructLock.Lock(); }
     void Unlock() const { StructLock.Unlock(); }
-    const Variable &GetVariableViaIndex(unsigned int auiIndex) const { return QVariables()[auiIndex]; }
-    Variable &GetVariableViaIndex(unsigned int auiIndex) { return QVariables()[auiIndex]; }
+
+    Variable &GetVariableViaIndex(unsigned int auiIndex) {
+        BSASSERT(85, auiIndex < pType->QVariableCount(), "Script member variable index out of range");
+        return QVariables()[auiIndex];
+    }
+
+    const Variable &GetVariableViaIndex(unsigned int auiIndex) const {
+        BSASSERT(94, auiIndex < pType->QVariableCount(), "Script member variable index out of range");
+        return QVariables()[auiIndex];
+    }
+
 private:
     Struct(const Struct &apType);
     Struct(const BSTSmartPointer<StructTypeInfo> &apType);

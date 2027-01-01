@@ -1,5 +1,6 @@
 #pragma once
 #ifdef BETAVERSION
+#include <windows.h>
 #include "bscore/bsstring.h"
 #endif
 #include "bsanimation/bsanimationenums.h"

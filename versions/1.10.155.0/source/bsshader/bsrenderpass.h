@@ -17,15 +17,15 @@ public:
     ~BSRenderPass();
     void Set(BSShader * apShader, BSShaderProperty * apShaderProperty, BSGeometry * apGeometry, unsigned int auiPassEnum, unsigned char ausNumLights, BSLight ** appSceneLights);
     void SetLights(unsigned char aucNumLights, BSLight ** appSceneLights);
-    BSShaderProperty * GetShaderProperty() const;
+    BSShaderProperty * GetShaderProperty() const { return pShaderProperty; }
     NiAlphaProperty * GetAlphaProperty() const;
-    BSRenderPass * GetNext() const;
+    BSRenderPass * GetNext() const { return pNext; }
     void SetNext(BSRenderPass * apPass);
-    BSRenderPass * GetPassGroupNext() const;
-    BSRenderPass ** GetPassGroupNextPtr();
-    void SetPassGroupNext(BSRenderPass * apNext);
-    BSLight ** QLights() const;
-    unsigned char QNumLights() const;
+    BSRenderPass * GetPassGroupNext() const { return pPassGroupNext; }
+    BSRenderPass ** GetPassGroupNextPtr() { return &pPassGroupNext; }
+    void SetPassGroupNext(BSRenderPass * apNext) { pPassGroupNext = apNext; }
+    BSLight ** QLights() const { return ppSceneLights; }
+    unsigned char QNumLights() const { return ucNumLights; }
     static void * operator new(unsigned __int64 size);
     static void operator delete(void *, unsigned __int64);
     static void InitSDM();

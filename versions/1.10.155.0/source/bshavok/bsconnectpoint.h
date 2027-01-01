@@ -39,6 +39,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     Children(unsigned int auiPoints, const BSFixedString *apArray);
     Children() : NiExtraData(TagS), bSkinned(false) {}
@@ -108,6 +111,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     Parents(unsigned int auiParents, const BSConnectPoint::Parent *apArray);
     Parents();
@@ -131,6 +137,9 @@ class ChildOrigin : public NiExtraData {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void CopyMembers(BSConnectPoint::ChildOrigin *, NiCloningProcess &);
     ChildOrigin() : NiExtraData(TagS), WeakOrigin(true), pOrigin(0), uiID(0), cIndex(0), bKeptBones(false) {}
     virtual ~ChildOrigin() {}

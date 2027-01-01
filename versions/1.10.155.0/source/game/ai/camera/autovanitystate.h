@@ -10,7 +10,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class AutoVanityState : public TESCameraState {
 public:
-    AutoVanityState(TESCamera & arCamera, unsigned int auiID);
+    AutoVanityState(TESCamera &arCamera, unsigned int auiID) : TESCameraState(arCamera, auiID), fAutoVanityRot(0.0f) {}
     virtual ~AutoVanityState();
     virtual void Begin();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);

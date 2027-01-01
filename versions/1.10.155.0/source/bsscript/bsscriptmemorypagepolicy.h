@@ -26,7 +26,9 @@ public:
         memset(QPageMemory(), 0, uiPageSize);
     }
 
-    ~MemoryPage() {  }
+    ~MemoryPage() {
+        BSASSERT(41, uiPageSize == 0, "Attempted to destroy a VM memory page without properly disposing of it first");
+    }
 
     static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiPageSizeInBytes) {
         return ourMalloc(auiObjectSize + auiPageSizeInBytes);

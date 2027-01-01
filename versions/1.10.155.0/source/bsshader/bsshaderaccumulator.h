@@ -1,5 +1,6 @@
 #pragma once
 #ifdef BETAVERSION
+#include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
 #endif
 #include "bsshader/bsbatchrenderer.h"

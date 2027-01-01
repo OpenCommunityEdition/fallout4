@@ -2,6 +2,10 @@
 #include "bssystem/bsfixedstring.h"
 #include "bsmain/bspointerhandle.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+class Actor;
+class IDebugText;
+#endif
 
 class BGSLoadFormBuffer;
 class BGSPackageDataValidationContext;
@@ -30,6 +34,9 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *) const {}
     virtual void LoadGame(BGSLoadFormBuffer *) {}
     virtual void InitLoadGame(BGSLoadFormBuffer *) {}
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(IDebugText *, Actor *, TESForm *, const char *) const = 0;
+#endif
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const = 0;
     virtual const BSFixedString & QType() const = 0;
     virtual bool QIsCurrLoc() const { return false; }

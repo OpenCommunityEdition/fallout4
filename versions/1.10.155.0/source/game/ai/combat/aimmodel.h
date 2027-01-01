@@ -17,7 +17,7 @@ public:
     private:
         Component(const AimModel::Component & arAimModel);
     protected:
-        Component(const AimModel & arAimModel);
+        Component(const AimModel &arAimModel) : rAimModel(arAimModel) {}
     private:
         AimModel::Component & operator=(const AimModel::Component &);
     protected:
@@ -37,7 +37,7 @@ public:
     void ApplyAimAdjust(NiPoint2 & arRecoilEulerRad);
     float QLastShotDeltaMs() const { return fLastShotDeltaMs; }
     unsigned int QContinuousShots() const;
-    const Actor & QActor() const;
+    const Actor & QActor() const { return rActor; }
 private:
     AimModel & operator=(const AimModel &);
 protected:

@@ -74,7 +74,8 @@ struct ObjectstoAcquire {
 };
 
 struct EvaluateForAcquire_Results {
-    EvaluateForAcquire_Results();
+    EvaluateForAcquire_Results()
+        : pActor(0), pProcess(0), eFormType(static_cast<PACKAGE_OBJECT_TYPE>(0)), pObjecttoAcquire(0), pFactionToAcquire(0) {}
     Actor * pActor;  // 0x0
     AIProcess * pProcess;  // 0x8
     PACKAGE_OBJECT_TYPE eFormType;  // 0x10

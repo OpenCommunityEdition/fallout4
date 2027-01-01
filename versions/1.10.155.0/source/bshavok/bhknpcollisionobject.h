@@ -163,6 +163,9 @@ public:
     bool GetAabb(hkAabb &arAabbOut) const;
     static void ResetSim(NiAVObject *, bool);
     virtual void UpdateWorldData(NiUpdateData &);
+#ifdef BETAVERSION
+    virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void ForceNewDynamicMotion(float afMass);
     bool RemoveProperty(unsigned short key) const;
     void ReleaseSystemInstance();
@@ -196,6 +199,9 @@ public:
     bhkNPCollisionProxyObject(bhkNPCollisionObject &arColObject, const NiTransform &arOffset);
     bhkNPCollisionProxyObject();
     virtual void UpdateWorldData(NiUpdateData &);
+#ifdef BETAVERSION
+    virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
 private:
     virtual void LockMotionImpl();
 public:

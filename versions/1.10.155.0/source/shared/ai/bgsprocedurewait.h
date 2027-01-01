@@ -19,6 +19,9 @@ public:
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
     virtual bool GetMentalOnly() const { return true; }
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     static void InitSDM();
 };
 

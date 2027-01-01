@@ -12,7 +12,7 @@ template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 
 struct BGSActorEvent {
-    BGSActorEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arActor);
+    BGSActorEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arActor) : hActor(arActor) {}
 private:
     const BGSActorEvent & operator=(const BGSActorEvent &);
 public:
@@ -20,7 +20,8 @@ public:
 };
 
 struct BGSActorDeathEvent : public BGSActorEvent {
-    BGSActorDeathEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arVictim, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arAttacker, const float afDamage);
+    BGSActorDeathEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arVictim, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arAttacker, const float afDamage)
+        : BGSActorEvent(arVictim), hAttacker(arAttacker), fDamage(afDamage) {}
 private:
     const BGSActorDeathEvent & operator=(const BGSActorDeathEvent &);
 public:
@@ -33,7 +34,8 @@ struct BGSActorCellEvent : public BGSActorEvent {
         ENTERING_CELL,
         EXITING_CELL,
     };
-    BGSActorCellEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arActor, unsigned int auiCellID, BGSActorCellEvent::CELL_EVENT_TYPE aeType);
+    BGSActorCellEvent(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arActor, unsigned int auiCellID, BGSActorCellEvent::CELL_EVENT_TYPE aeType)
+        : BGSActorEvent(arActor), uiCellID(auiCellID), eType(aeType) {}
 private:
     const BGSActorCellEvent & operator=(const BGSActorCellEvent &);
 public:
@@ -42,7 +44,8 @@ public:
 };
 
 struct BGSFootstepEvent : public BGSActorEvent {
-    BGSFootstepEvent(const BSFixedString & arTag, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & arActor);
+    BGSFootstepEvent(const BSFixedString &arTag, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arActor)
+        : BGSActorEvent(arActor), Tag(arTag) {}
     BSFixedString Tag;  // 0x8
 };
 

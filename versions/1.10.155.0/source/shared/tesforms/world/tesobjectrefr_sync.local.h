@@ -20,6 +20,9 @@ class REFRSyncController : public NiTimeController {
 public:
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     void CopyMembers(TESObjectREFRSync::REFRSyncController *pDest, NiCloningProcess &arCloneData);
 private:
     REFRSyncController();

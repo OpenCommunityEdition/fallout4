@@ -49,6 +49,9 @@ public:
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual bool GetContinueWhenDone() const;
     virtual void Process(BGSProcessContext & arContext) const;
+#ifdef BETAVERSION
+    virtual void RenderDebugInfo(BGSProcedureTreeDebugInfoContext & arDebugInfoContext) const;
+#endif
     static void InitSDM();
 };
 

@@ -105,6 +105,10 @@ private:
     BSReadWriteLock Lock;
     unsigned int uiTotalEntry;
     unsigned int uiUsedSlices;
+#ifdef BETAVERSION
+    unsigned int uiHits;
+    unsigned int uiMisses;
+#endif
     bool bMappingPending;
 };
 

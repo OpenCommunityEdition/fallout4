@@ -15,6 +15,10 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "sdk/directx/include/d3dx9tex.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+class BSTempNodeManager;
+struct FileLoadData;
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\fileio\\TES.h"
@@ -504,7 +508,7 @@ protected:
     BSContainer::ForEachResult ForEachCell(const Functor &arFunc, TESObjectCELL *apStartCell, TESWorldSpace *apStartWorld) {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
         if (!apStartWorld) {
-            BSASSERT(609, !apStartCell || apStartCell->GetInterior(), "!apStartCell || apStartCell->GetInterior()");
+            BSASSERT(609, !apStartCell || apStartCell->GetInterior(), "Passing exterior start cell without passing its world");
             eresult = ForEachInteriorCell(arFunc, apStartCell);
         }
         if (eresult == BSContainer::Continue) {
@@ -589,6 +593,9 @@ protected:
     NiNode *pObjRoot;
     NiNode *pLODLandRoot;
     NiNode *pObjLODWaterRoot;
+#ifdef BETAVERSION
+    BSTempNodeManager *pTempNodeManager;
+#endif
     NiDirectionalLight *pObjLight;
     NiFogProperty *pObjFog;
     int iCurrentGridX;
@@ -632,5 +639,8 @@ protected:
     TES::ParticleObjectCache *pParticleCacheHead;
     unsigned int iPlaceableWaterCount;
     NavMeshInfoMap *pNavMeshInfoMap;
+#ifdef BETAVERSION
+    BSTArray<FileLoadData, BSTArrayHeapAllocator> *pTrackFileLoadingArray;
+#endif
     NiPointer<LoadedAreaBound> spLoadedAreaBound;
 };

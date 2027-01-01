@@ -3,6 +3,9 @@
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
+#ifdef BETAVERSION
+class CombatDebugText;
+#endif
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -30,19 +33,23 @@ public:
     virtual void Update();
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget() = 0;
     virtual void ClearCombatController() { pCombatController = 0; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+#endif
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatTargetSelector(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority);
-    CombatTargetSelector();
+    CombatTargetSelector() : Flags(0) {}
     virtual ~CombatTargetSelector();
     void Start() { Update(); }
     unsigned int QPriority() const { return ePriority; }
     bool QActive() const { return (Flags.QFlags() & 1) != 0; }
-    void Enable();
-    void Disable();
-    bool QEnabled() const;
+    void Enable() { SetFlag(DISABLED, false); }
+    void Disable() { SetFlag(DISABLED, true); }
+    bool QEnabled() const { return !QFlag(DISABLED); }
     void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
     static bool IsValidTarget(Actor * apAttacker, Actor * apTarget);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -64,10 +71,13 @@ protected:
     virtual float CalculateTargetScore(Actor * apAttacker, const CombatTarget * apCombatTarget, const CombatTargetSelectorData & arData) const;
 public:
     CombatTargetSelectorStandard(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority);
-    CombatTargetSelectorStandard();
+    CombatTargetSelectorStandard() {}
     virtual ~CombatTargetSelectorStandard();
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
     virtual void ClearCombatController();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
@@ -86,7 +96,10 @@ protected:
 class CombatTargetSelectorPreferred : public CombatTargetSelectorStandard {
 public:
     CombatTargetSelectorPreferred(CombatController * apCombatController, Actor * apPreferredTarget, CombatTargetSelector::PRIORITY aePriority);
-    CombatTargetSelectorPreferred();
+    CombatTargetSelectorPreferred() {}
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
@@ -102,9 +115,12 @@ protected:
 class CombatTargetSelectorFixed : public CombatTargetSelector {
 public:
     CombatTargetSelectorFixed(CombatController * apCombatController, Actor * apTarget, CombatTargetSelector::PRIORITY aePriority);
-    CombatTargetSelectorFixed();
+    CombatTargetSelectorFixed() {}
     virtual void Update();
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorFixed");
@@ -115,10 +131,13 @@ public:
 class CombatTargetSelectorRandom : public CombatTargetSelector {
 public:
     CombatTargetSelectorRandom(CombatController * apCombatController, CombatTargetSelector::PRIORITY aePriority, float aChance, float aInterval);
-    CombatTargetSelectorRandom();
+    CombatTargetSelectorRandom() : Chance(0.1f), Interval(0.5f) {}
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorRandom");

@@ -28,3 +28,5 @@ public:
     NiLinColorKey(float, const NiColorA &);
     NiLinColorKey();
 };
+
+#include "gamebryo/corelibs/nianimation/nilincolorkey.inl"

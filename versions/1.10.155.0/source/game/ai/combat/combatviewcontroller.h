@@ -4,6 +4,10 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+class BSGeometryConstructor;
+class CombatDebugText;
+#endif
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -30,22 +34,27 @@ public:
     };
     virtual void Update();
     virtual void ClearCombatController() { pCombatController = 0; }
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
+    virtual void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
+#endif
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatViewController(CombatController * apCombatController, CombatViewController::PRIORITY aePriority);
-    CombatViewController();
+    CombatViewController() : Flags(0) {}
     virtual ~CombatViewController();
-    bool CheckShouldUpdate() const;
+    bool CheckShouldUpdate() const { return !QFlag(DISABLED); }
     void SetView(const NiPoint3 & arViewLocation);
     void ClearView();
     const NiPoint3 & QViewLocation() const { return ViewLocation; }
     CombatViewController::PRIORITY QPriority() const { return ePriority; }
     bool QActive() const { return (Flags.QFlags() & 1) != 0; }
-    void Enable();
-    void Disable();
-    bool QEnabled() const;
+    void Enable() { SetFlag(DISABLED, false); }
+    void Disable() { SetFlag(DISABLED, true); }
+    bool QEnabled() const { return !QFlag(DISABLED); }
     void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
@@ -64,8 +73,11 @@ protected:
 class CombatViewControllerStandard : public CombatViewController {
 public:
     CombatViewControllerStandard(CombatController * apCombatController, CombatViewController::PRIORITY aePriority);
-    CombatViewControllerStandard();
+    CombatViewControllerStandard() {}
     virtual void Update();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatViewControllerStandard");
@@ -77,8 +89,11 @@ class CombatViewControllerGlance : public CombatViewController {
 public:
     CombatViewControllerGlance(CombatController * apCombatController, CombatViewController::PRIORITY aePriority, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arLocation, float afStartTime, float afTime);
     CombatViewControllerGlance(CombatController * apCombatController, CombatViewController::PRIORITY aePriority, const NiPoint3 & arLocation, float afStartTime, float afTime);
-    CombatViewControllerGlance();
+    CombatViewControllerGlance() {}
     virtual void Update();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
@@ -95,10 +110,13 @@ protected:
 class CombatViewControllerPath : public CombatViewController {
 public:
     CombatViewControllerPath(CombatController * apCombatController, CombatViewController::PRIORITY aePriority);
-    CombatViewControllerPath();
+    CombatViewControllerPath() {}
     virtual ~CombatViewControllerPath();
     virtual void Update();
     virtual void ClearCombatController();
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+#endif
     void ProcessEvent(const CombatPathStateChangeEvent & arEvent);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

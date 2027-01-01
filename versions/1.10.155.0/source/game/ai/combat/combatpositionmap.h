@@ -51,7 +51,8 @@ public:
     };
     class Key : public BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, CombatPositionMap::POSITION> {
     public:
-        Key(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, unsigned int auiPosition);
+        Key(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, unsigned int auiPosition)
+            : BSTTuple<BSPointerHandle<Actor>, CombatPositionMap::POSITION>(ahActor, static_cast<CombatPositionMap::POSITION>(auiPosition)) {}
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const { return First; }
         CombatPositionMap::POSITION QPosition() const;
     };
@@ -85,7 +86,7 @@ protected:
 class CombatPositionTracker : public CombatObject {
 public:
     CombatPositionTracker(CombatController * apCombatController);
-    CombatPositionTracker();
+    CombatPositionTracker() {}
     virtual ~CombatPositionTracker();
     void ProcessEvent(const CombatMovementEvent & arEvent);
     void ProcessEvent(const CombatPathStateChangeEvent & arEvent);

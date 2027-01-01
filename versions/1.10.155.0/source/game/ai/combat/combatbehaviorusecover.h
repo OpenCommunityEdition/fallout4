@@ -60,8 +60,8 @@ public:
     bool StartSuppressiveFireBehavior(CombatSuppressiveFireRequest & arRequest);
     void StopSuppressiveFireBehavior();
     const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const;
-    float QDuration() const;
-    float GetTimeInCover() const;
+    float QDuration() const { return UpdateTimer.ElapsedTime(); }
+    float GetTimeInCover() const { return fEnteredCoverTimeStamp.ElapsedTime(); }
     void DisplayDebugText(const CombatDebugText & arDebugText) const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

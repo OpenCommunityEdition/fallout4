@@ -6,6 +6,9 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstlist.h"
+#ifdef BETAVERSION
+class BSAudioDebugData;
+#endif
 
 class BSAudio;
 class BSAudioManager;
@@ -242,4 +245,7 @@ protected:
     unsigned char ucAsyncPriorityThreshold;  // 0x214
     float fInvSpeedInUnitsPerMS;  // 0x218
     BSAudioCallbacks AudioCallbacks;  // 0x220
+#ifdef BETAVERSION
+    BSAudioDebugData * pDebugData;  // 0x270
+#endif
 };

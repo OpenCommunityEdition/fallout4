@@ -53,6 +53,9 @@ public:
     virtual void Queue();
     virtual bool GetPathDestination(BSPathingLocation &arDestination) const;
     virtual bool GetPathDistance(float &arfPathDistance) const;
+#ifdef BETAVERSION
+    virtual void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     static unsigned int GetClassType() {

@@ -4,6 +4,10 @@
 #include "game/ai/bgsprocedurecompanionutils.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgstypeditem.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#endif
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -91,6 +95,9 @@ protected:
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spTargetNotFollowingPathRequest;  // 0x38
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spTargetNotFollowingPathNextPath;  // 0x40
     CompanionWarpUtil WarpUtil;  // 0x48
+#ifdef BETAVERSION
+    NiPointer<NiNode> spTargetNotFollowingPathDebugGeometry;  // 0x58
+#endif
     float SpliceParameter;  // 0x54
     float fPursueTimer;  // 0x58
     float fFollowRadiusMin;  // 0x5c

@@ -22,6 +22,9 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     static NiObject *CreateObject();
     BSMultiBoundSphere(const NiPoint3 &arCenter, float afRadius);
     BSMultiBoundSphere();
@@ -35,6 +38,11 @@ public:
     virtual bool WithinFrustum(const NiFrustumPlanes &aPlanes) const;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes) const;
     virtual void GetNiBound(NiBound &aBound) const;
+#ifdef BETAVERSION
+    virtual void MakeDebugGeom(NiNode *, const NiColorA &) const;
+    virtual int QDebugGeomLineSize() const;
+    virtual int QDebugGeomShapeSize() const;
+#endif
     virtual float QMultiBoundRadius() const { return Radius; }
     virtual bool GetPointWithin(const NiPoint3 &aPoint) const;
     virtual bool MoveToWorld(const NiTransform &akWorld);

@@ -11,6 +11,8 @@ class ThumbstickEvent;
 class UIMessage;
 template <class T> class BSTEventSource;
 
+extern char g_pCreationClubMenuNameA[];
+
 class CreationClubMenu : public GameMenuBase, private BSTEventSink<MenuOpenCloseEvent> {
 public:
     CreationClubMenu(const UIMessage &);

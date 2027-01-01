@@ -1,4 +1,9 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#include "bscore/bstobjectarena.h"
+#include "bssystem/bsfixedstring.h"
+#endif
 
 namespace nsUIDebug {
 
@@ -7,5 +12,26 @@ public:
     void SendDebugLogEvent() {}
     void ClearLogStrings() {}
 };
+
+#ifdef BETAVERSION
+template <class T>
+struct OverlayEventT {
+    OverlayEventT(const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> &arMessages);
+    const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> *pMessages;
+};
+
+template <class T>
+class UIDebugLoggerT {
+public:
+    UIDebugLoggerT();
+    ~UIDebugLoggerT();
+    void SendDebugLogEvent();
+    void ClearLogStrings();
+protected:
+    void AddLine(const char *apLine);
+    void PrintStringArray(const char *asHeader, const char *asEmptyText, const char *asSeperator, const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arkStringArray);
+    BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> LogStringsArena;
+};
+#endif
 
 }  // namespace nsUIDebug

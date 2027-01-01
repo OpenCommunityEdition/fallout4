@@ -75,6 +75,8 @@ public:
 
 }  // namespace nsWS_Caravan
 
+extern char g_pWorkshop_CaravanMenuNameA[];
+
 class Workshop_CaravanMenu : public GameMenuBase {
 public:
     class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget {
