@@ -53,11 +53,15 @@ public:
         SCHEMA_TYPE_MAX,
     };
     typedef hkEnum<SchemaType, signed char> JointSchemaType;
-    static SchemaType getType(const hkpJacobianSchema *schema);
+    static SchemaType getType(const hkpJacobianSchema *schema) { return static_cast<SchemaType>(*reinterpret_cast<const unsigned char *>(schema)); }
     static int getSize(const hkpJacobianSchema *);
     static int getNumSolverElemTemps(const hkpJacobianSchema *);
-    static void setType(hkpJacobianSchema *schema, SchemaType type);
-    static void setTypeAccurate(hkpJacobianSchema *, SchemaType);
+    // The type is kept in the lowest byte of the first float.
+    static void setType(hkpJacobianSchema *schema, SchemaType type) {
+        *reinterpret_cast<float *>(schema) += 1.1920929e-07f;
+        *reinterpret_cast<unsigned char *>(schema) = static_cast<unsigned char>(type);
+    }
+    static void setTypeAccurate(hkpJacobianSchema *schema, SchemaType type) { *reinterpret_cast<unsigned char *>(schema) = static_cast<unsigned char>(type); }
     static void clearTypeFromReal(float *);
     static void verifySchemaInfoArrays();
     static unsigned char s_schemaSize[0];

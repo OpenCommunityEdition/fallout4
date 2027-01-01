@@ -137,6 +137,17 @@ public:
     static bool IsValidDecalImpact(TESObjectREFR * apCollidee);
     void Spray(int, NiPoint3 *, NiPoint3 *, float, float, float, float);
     BSDeferredDecal::BSDFDecal * GetDecal(BSTempEffect * apEffect) const;
+
+    template <class Functor>
+    void ForEachDecal(const Functor &arFunctor) const {
+        kDecalA.ForEach(arFunctor);
+    }
+
+    template <class Functor>
+    void ForEachPermanentDecal(const Functor &arFunctor) const {
+        kPermanentDecalA.ForEach(arFunctor);
+    }
+
 private:
     void DoRemoveDecal(unsigned int uiDecalID, bool abPermanent);
     void ClearDecalsThisFrame();

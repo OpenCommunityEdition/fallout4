@@ -1333,6 +1333,10 @@ inline StringManager &Object::GetStringManager() const { return GetVM().GetStrin
 
 inline StringManager &Traits::GetStringManager() const { return GetVM().GetStringManager(); }
 
+// A name that is the index of a vector
+CheckResult GetVectorInd(ASStringNode *node, unsigned long &ind);
+CheckResult GetVectorInd(const Multiname &name, unsigned long &ind);
+
 }  // namespace AS3
 
 }  // namespace GFx

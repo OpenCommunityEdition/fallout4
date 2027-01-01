@@ -10,3 +10,5 @@ public:
     float m_impulseApplied;
     float m_internalSolverData;
 };
+
+#include "havok/physics/constraintsolver/solve/hkpsolverresults.inl"

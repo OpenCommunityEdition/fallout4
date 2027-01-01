@@ -216,7 +216,7 @@ public:
     bool GetTiltFrontBack() const { return (Data.iFlags & 0x8) != 0; }
     bool GetTiltLeftRight() const { return (Data.iFlags & 0x10) != 0; }
     bool DoesSwim() const { return (Data.iFlags & 0x40) != 0; }
-    bool FightsInWater() const { return !DoesSwim() ? false : ((Data.iFlags & 0x800) ? false : true); }
+    bool FightsInWater() const { return !DoesSwim() ? false : ((Data.iFlags & 0x800) == 0); }
     bool GoesOverWater() const { return ((Data.iFlags & 0x80) ? true : false) || ((Data.uiFlags2 & 0x4) ? true : false); }
     bool DoesWalk() const { return (Data.iFlags & 0x100) != 0; }
     bool DoesFly() const { return (Data.iFlags & 0x80) != 0; }
@@ -414,7 +414,7 @@ public:
     const BSTArray<BSFixedString> &GetPhonemeNames() const { return pPhonemeTargetsA; }
     bool QNoKnockedDowns() const { return (Data.iFlags & 0x400000) != 0; }
     bool QCantOpenDoors() const { return (Data.iFlags & 0x100000) != 0; }
-    bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) ? true : false; }
+    bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) != 0; }
     bool QAllowPickPocket() const { return (Data.iFlags & 0x800000) != 0; }
     void SetXPValue(short);
     short QXPValue() const { return Data.sXPValue; }

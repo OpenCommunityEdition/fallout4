@@ -109,9 +109,9 @@ public:
     EventData CopyEventData(CopyEventDataAction eActionFlag) {
         BSAutoLock<BSSpinLock> lock(DataLock);
         EventData data(EventDataStruct);
-        if (eActionFlag & CopyEventDataAction::CLEAR_EVENT_RECEIVED_FLAG)
+        if (0 != (eActionFlag & CopyEventDataAction::CLEAR_EVENT_RECEIVED_FLAG))
             EventDataStruct.EventReceived = false;
-        if (eActionFlag & CopyEventDataAction::CLEAR_EVENT_VALUE)
+        if (0 != (eActionFlag & CopyEventDataAction::CLEAR_EVENT_VALUE))
             EventDataStruct.OptionalValue.ClearValue();
         return data;
     }

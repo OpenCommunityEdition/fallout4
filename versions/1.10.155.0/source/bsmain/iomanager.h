@@ -256,6 +256,9 @@ private:
 };
 
 class IOTask {
+    friend class IOManager;
+    friend struct IOManagerScheduleAccess;
+
 public:
     virtual ~IOTask();
     virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;

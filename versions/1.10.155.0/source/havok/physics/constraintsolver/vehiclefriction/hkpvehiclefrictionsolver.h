@@ -7,7 +7,20 @@ class hkpVelocityAccumulator;
 
 struct hkpVehicleFrictionSolverAxleParams {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpVehicleFrictionSolverAxleParams);
-    void initialize();
+    void initialize() {
+        m_contactPointWs.setZero();
+        m_constraintNormalWs.setZero();
+        m_forwardDirWs.setZero();
+        m_frictionCoefficient = 0.0f;
+        m_viscosityFrictionCoefficient = 0.0f;
+        m_maxFrictionCoefficient = 0.0f;
+        m_wheelDownForce = 0.0f;
+        m_forwardForce = 0.0f;
+        m_slipVelocityFactor = 0.0f;
+        m_wheelFixed = false;
+        m_groundObject = 0;
+        m_groundObjectAtLastIntegration = 0;
+    }
     hkVector4f m_contactPointWs;
     hkVector4f m_constraintNormalWs;
     hkVector4f m_forwardDirWs;

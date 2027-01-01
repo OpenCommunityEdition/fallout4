@@ -1,12 +1,10 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
-
-class hkMatrix3f;
-class hkQuaternionf;
-class hkRotationf;
 
 class hkpVelocityAccumulator {
 public:
@@ -23,9 +21,16 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpVelocityAccumulator);
     void setCenterOfMassInWorld(const hkVector4f &worldCenterOfMass) { m_scratch3 = worldCenterOfMass; }
     const hkVector4f &getCenterOfMassInWorld() const { return m_scratch3; }
-    void setCoreFromWorldMatrix(const hkMatrix3f &rot);
-    void setCoreFromWorldMatrixToIdentity();
-    const hkRotationf &getCoreFromWorldMatrix() const;
+    void setCoreFromWorldMatrix(const hkMatrix3f &rot) {
+        hkRotationf &coreFromWorld = reinterpret_cast<hkRotationf &>(m_scratch0);
+        static_cast<hkMatrix3f &>(coreFromWorld) = rot;
+    }
+    void setCoreFromWorldMatrixToIdentity() {
+        m_scratch0 = hkVector4f::getConstant<HK_QUADREAL_1000>();
+        m_scratch1 = hkVector4f::getConstant<HK_QUADREAL_0100>();
+        m_scratch2 = hkVector4f::getConstant<HK_QUADREAL_0010>();
+    }
+    const hkRotationf &getCoreFromWorldMatrix() const { return reinterpret_cast<const hkRotationf &>(m_scratch0); }
     const hkVector4f &getSumLinearVel() const { return m_scratch0; }
     hkVector4f &getSumLinearVel() { return m_scratch0; }
     const hkVector4f &getSumAngularVel() const { return m_scratch1; }
@@ -33,7 +38,16 @@ public:
     const hkQuaternionf &getCoreFromWorldQuaternion() const;
     hkQuaternionf &getCoreFromWorldQuaternion();
     void convertToSolverType();
-    void setFixed();
+    void setFixed() {
+        m_type = HK_KEYFRAMED_RIGID_BODY;
+        m_context = ACCUMULATOR_CONTEXT_BUILD_JACOBIANS;
+        m_gravityFactor = 0.0f;
+        m_invMasses.setZero();
+        m_linearVel.setZero();
+        m_angularVel.setZero();
+        m_scratch3.setZero();
+        setCoreFromWorldMatrixToIdentity();
+    }
     hkEnum<hkpAccumulatorType, unsigned char> m_type;
     hkEnum<hkpAccumulatorContext, unsigned char> m_context;
     unsigned int m_deactivationClass;

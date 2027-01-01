@@ -40,7 +40,11 @@ struct hknpCollisionFlags : public hkFlags<void, int> {
         MASK_ALL_FLAGS = -1,
     };
     char operator==(const hkTrait::TraitBool<1> &) const;
-    hknpCollisionFlags(const int &other);
-    hknpCollisionFlags();
-    operator int() const;
+    hknpCollisionFlags(const int &other) { setAll(other); }
+    hknpCollisionFlags() {}
+    hknpCollisionFlags &operator=(const int &other) {
+        setAll(other);
+        return *this;
+    }
+    operator int() const { return get(); }
 };

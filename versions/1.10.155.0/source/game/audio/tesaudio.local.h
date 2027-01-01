@@ -270,7 +270,7 @@ public:
 
     template <class FadeFunc>
     void Update(unsigned short aNewAtten, const FadeFunc &aFadeFunc) {
-        if (aNewAtten != CurrentAtten) {
+        if (CurrentAtten != aNewAtten) {
             aFadeFunc(aNewAtten, aNewAtten > CurrentAtten ? usDialogDuckingFadeDownMS : usDialogDuckingFadeUpMS);
             CurrentAtten = aNewAtten;
         }

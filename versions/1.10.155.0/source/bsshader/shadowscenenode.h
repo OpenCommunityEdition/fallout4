@@ -63,11 +63,11 @@ public:
     static void operator delete(void *, void *);
     static void operator delete(void * ptr);
     const BSMultiBound * QMultibound() const { return pMultibound; }
-    const NiPoint3A & QOrigin() const;
-    float QDecalWidth() const;
-    float QDecalHeight() const;
-    float QDecalDepth() const;
-    const NiMatrix3 & QProjection() const;
+    const NiPoint3A & QOrigin() const { return kOrigin; }
+    float QDecalWidth() const { return fDecalWidth; }
+    float QDecalHeight() const { return fDecalHeight; }
+    float QDecalDepth() const { return fDecalDepth; }
+    const NiMatrix3 & QProjection() const { return kProjection; }
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > hTextureHandles[10];  // 0x10
     NiPointer<NiAVObject> spDynamicObject;  // 0x60
 private:
@@ -206,6 +206,10 @@ public:
     static bool UpdateQueuedObjectLightingStart(NiAVObject * apObject, ShadowSceneNode * apSceneNode, bool abActiveLightsOnly, bool abSingleLightList);
     static bool UpdateQueuedObjectLighting(BSFadeNode *, const ShadowSceneNode *, bool, const BSMultiBoundRoom *, const BSPortalSharedNode *, bool);
     static bool UpdateQueuedObjectLightingList(BSFadeNode *, const ShadowSceneNode *, ShadowSceneNode::LightListEntry *, bool, bool);
+protected:
+    template <bool bLock> static bool UpdateQueuedObjectLightingT(BSFadeNode *, const ShadowSceneNode *, const BSMultiBoundRoom *, const BSPortalSharedNode *);
+    template <bool bLock> static bool UpdateQueuedObjectLightingListT(BSFadeNode *, ShadowSceneNode::LightListEntry *);
+public:
     void SetSunLight(NiDirectionalLight * apLight);
     void SetCloudSunLight(NiDirectionalLight * apLight);
     void SetLocalSunLight(NiDirectionalLight * apLight);

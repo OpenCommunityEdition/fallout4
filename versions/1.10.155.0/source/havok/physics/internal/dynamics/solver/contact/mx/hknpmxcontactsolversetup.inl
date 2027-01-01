@@ -13,3 +13,11 @@ struct AngFrictionTempStruct {
 };
 
 }  // namespace
+
+inline void hknpMxContactSolverSetup::BuildConfig::_resetAvgPoint() {
+    m_numPoints = 1;
+    m_previousImpulses = 0.0f;
+    m_contactAvgPosition.setZero();
+    m_M2.setZero();
+    m_contactAvgNormal.setZero();
+}

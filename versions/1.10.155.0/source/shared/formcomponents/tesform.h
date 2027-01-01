@@ -525,6 +525,7 @@ union SharedVal {
 unsigned int GetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs, const TESForm *apForm);
 void SetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal> > *&arpPairs, const TESForm *apForm, unsigned int auiValue);
 void Clear(BSTArray<BSTTuple<TESForm *, SharedVal> > *&arpPairs);
+void Load(BSTArray<BSTTuple<TESForm *, SharedVal> > *&arpPairs, TESFile *apFile);
 const BSTTuple<TESForm *, SharedVal> *GetPairAtIndex(BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs, unsigned int auiIndex);
 
 // Calls arFunc(form, value) for the pairs until it returns Stop.

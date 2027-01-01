@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/header/hkmathheadermxclasses.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -6,7 +7,6 @@
 #include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 
 struct hknpManifoldCollisionCache;
-template <int T> class hkMxVector;
 
 struct hknpContactJacobianTypes {
     struct HeaderData {
@@ -56,13 +56,13 @@ struct hknpMxContactJacobianBase {
     template <int N>
     void copyFrom(const hknpMxContactJacobianBase<1> &, int, int);
     template <int N, int M>
-    void packManifoldAngular(int, int, const hkMxVector<1> &, const hkMxVector<1> &);
+    void packManifoldAngular(int manifoldIndex, int pointIndex, const hkMxVector<1> &angular0, const hkMxVector<1> &angular1);
     void zeroManifold(int);
     void prefetch();
-    int getSizeInBytes() const;
-    void unpackManifoldAngular(int manifoldIndex, hkMxVector<4> *angular0, hkMxVector<4> *angular1) const;
+    int getSizeInBytes() const { return sizeof(*this); }
+    void unpackManifoldAngular(int manifoldIndex, hkMxVector<4> *__restrict angular0, hkMxVector<4> *__restrict angular1) const;
     void unpackContactPointAngular(int pointIndex, hkVector4f *angular0, hkVector4f *angular1) const;
-    void unpackContactPointAngular(int pointIndex, hkMxVector<SIZE> *angular0, hkMxVector<SIZE> *angular1) const;
+    void unpackContactPointAngular(int pointIndex, hkMxVector<SIZE> *__restrict angular0, hkMxVector<SIZE> *__restrict angular1) const;
     hknpContactJacobianTypes::HeaderData m_manifoldData[1];
     unsigned char m_disableNegImpulseClip;
     unsigned char m_useIncreasedIterations;
@@ -74,3 +74,5 @@ struct hknpMxContactJacobianBase {
     hknpContactJacobianTypes::ContactPointData<SIZE> m_contactPointData[4];
     hknpContactFrictionJacobian m_friction[1];
 };
+
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.inl"

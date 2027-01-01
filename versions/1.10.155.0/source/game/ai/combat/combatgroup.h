@@ -509,7 +509,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachCluster(const Functor &arFunctor) const {
         return ClusterArray.ForEach(
-            [&](const NiPointer<CombatCluster> &arspCluster) -> BSContainer::ForEachResult { return arFunctor(arspCluster); });
+            [&](const NiPointer<CombatCluster> &arspCluster) -> BSContainer::ForEachResult { return arFunctor(*arspCluster); });
     }
     template <class Functor>
     BSContainer::ForEachResult ForEachCombatMemberInCluster(const CombatCluster &arCluster, const Functor &arFunctor) {

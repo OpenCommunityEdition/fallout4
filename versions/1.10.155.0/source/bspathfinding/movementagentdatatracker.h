@@ -37,7 +37,7 @@ public:
 
 class IMovementControllerDataTracker {
 public:
-    virtual ~IMovementControllerDataTracker() {}
+    virtual ~IMovementControllerDataTracker();
     virtual void TrackData(const MovementUpdateDataSmallDelta &) = 0;
 private:
     IMovementControllerDataTracker(const IMovementControllerDataTracker &);
@@ -50,7 +50,7 @@ private:
 class MovementControllerNullDataTracker : public IMovementControllerDataTracker, public BSTSingletonImplicit<MovementControllerNullDataTracker> {
 public:
     MovementControllerNullDataTracker() {}
-    virtual ~MovementControllerNullDataTracker() {}
+    virtual ~MovementControllerNullDataTracker();
     virtual void TrackData(const MovementUpdateDataSmallDelta &) {}
 };
 
@@ -59,13 +59,13 @@ public:
     virtual void TrackPathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &) = 0;
     virtual void TrackPathingRequestResult(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &) = 0;
     IMovementPathManagerDataTracker() {}
-    virtual ~IMovementPathManagerDataTracker() {}
+    virtual ~IMovementPathManagerDataTracker();
 };
 
 class MovementPathManagerNullTracker : public IMovementPathManagerDataTracker, public BSTSingletonImplicit<MovementPathManagerNullTracker> {
 public:
     MovementPathManagerNullTracker() {}
-    virtual ~MovementPathManagerNullTracker() {}
+    virtual ~MovementPathManagerNullTracker();
     virtual void TrackAgentData(const IMovementPathManagerAgent &, const MovementPathManagerAgentReturnData::AGENT_RESULT &) {}
     virtual void TrackPathingRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &) {}
     virtual void TrackPathingRequestResult(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &) {}

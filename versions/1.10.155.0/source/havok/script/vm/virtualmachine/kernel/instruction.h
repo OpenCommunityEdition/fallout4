@@ -55,8 +55,8 @@ extern const hkbInternal::hks::HksOpcodeDesc s_opcodeDesc[];
 
 // An instruction is A in bits 0-7, C in 8-16, B in 17-25 and the opcode in 25-31. B and the opcode share a bit, so an opcode whose B can be
 // a constant is always even.
-static inline unsigned int GET_OPCODE(unsigned int insn) { return (insn >> 25) & 0x7f; }
-static inline unsigned int GET_OPERAND_A(unsigned int insn) { return insn & 0xff; }
+static inline unsigned char GET_OPCODE(unsigned int insn) { return static_cast<unsigned char>(insn >> 25) & 0x7f; }
+static inline unsigned int GET_OPERAND_A(unsigned int insn) { return static_cast<unsigned short>(insn) & 0xff; }
 static inline unsigned int GET_OPERAND_B(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 17) & 0xff); }
 static inline unsigned int GET_OPERAND_BK(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 17) & 0x1ff); }
 static inline unsigned int GET_OPERAND_C(unsigned int insn) { return static_cast<unsigned int>((static_cast<unsigned __int64>(insn) >> 8) & 0xff); }
@@ -78,7 +78,7 @@ inline unsigned int SET_INSN_ARGB(unsigned int insn, unsigned int b) {
 
 inline unsigned int SET_INSN_ARGC(unsigned int insn, unsigned int c) { return insertInstructionBits(insn, 0xffff00ff, c & 0xff, 8); }
 inline unsigned int SET_INSN_ARGBx(unsigned int insn, unsigned int bx) { return insertInstructionBits(insn, 0xfe0000ff, bx & 0x1ffff, 8); }
-inline unsigned int SET_INSN_ARGsBx(unsigned int insn, int sbx) { return insertInstructionBits(insn, 0xfe0000ff, (sbx + 0xffff) & 0x1ffff, 8); }
+inline unsigned int SET_INSN_ARGsBx(unsigned int insn, int sbx) { return insertInstructionBits(insn, 0xfe0000ff, static_cast<unsigned int>(sbx + 0xffff) & 0x1ffff, 8); }
 
 inline unsigned int SET_INSN_OPCODE(unsigned int insn, unsigned int opcode) {
     const hkbInternal::hks::HksOpcodeDesc desc = s_opcodeDesc[GET_OPCODE(insn)];
@@ -90,8 +90,8 @@ inline unsigned int SET_INSN_OPCODE(unsigned int insn, unsigned int opcode) {
 inline unsigned int SET_INSN_OPCODE_CHECKED(unsigned int insn, unsigned int opcode) { return SET_INSN_OPCODE(insn, opcode); }
 
 inline unsigned int BUILD_INSN_ABC(unsigned int opcode, unsigned int a, unsigned int b, unsigned int c) {
-    return static_cast<unsigned int>((static_cast<unsigned __int64>(opcode & 0x7f) << 25) | (static_cast<unsigned __int64>(b & 0x1ff) << 17) |
-                                     (static_cast<unsigned __int64>(c & 0x1ff) << 8) | (a & 0xff));
+    return static_cast<unsigned int>(((static_cast<unsigned __int64>(opcode) << 25) & 0xfe000000) | ((static_cast<unsigned __int64>(b) << 17) & 0x3fe0000) |
+                                     ((static_cast<unsigned __int64>(c) << 8) & 0x1ff00) | (a & 0xff));
 }
 
 inline unsigned int BUILD_INSN_ABX(unsigned int opcode, unsigned int a, unsigned int bx) {

@@ -349,7 +349,10 @@ public:
     CombatDebugTaskPath();
     virtual bool Update(TESObjectREFR &arRef);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatDebugTaskPath");
+        return uiclassType;
+    }
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:

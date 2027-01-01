@@ -2,11 +2,19 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
 
 class hkpJacobian1dBilateralSchema : public hkpJacobianSchemaInfo::Bilateral1D {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobian1dBilateralSchema);
-    void init1dBilateral(const hkp1Lin2AngJacobian *, float);
+    void init1dBilateral(const hkp1Lin2AngJacobian *__restrict jac, float maxImpulse) {
+        if (maxImpulse == 3.40282e+38f) {
+            hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_BILATERAL);
+        } else {
+            m_jac.setUserValue(maxImpulse);
+            hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_BILATERAL_WITH_IMPULSE_LIMIT);
+        }
+    }
     hkp1Lin2AngJacobian m_jac;
 };
 

@@ -52,7 +52,7 @@ public:
 
     template <class U>
     BSTSmartPointer(const BSTSmartPointer<U, RefManager> &apRhs) : pPtr(apRhs.pPtr) {
-        PolicyType::Acquire(apRhs.pPtr);
+        RefManager<U>::Acquire(apRhs.pPtr);
     }
 
     template <class U>
@@ -92,7 +92,7 @@ public:
     template <class U>
     const BSTSmartPointer<T, RefManager> &operator=(const BSTSmartPointer<U, RefManager> &aRhs) {
         T *pOld = pPtr;
-        pPtr = PolicyType::Acquire(aRhs.pPtr);
+        pPtr = RefManager<U>::Acquire(aRhs.pPtr);
         PolicyType::Release(pOld);
         return *this;
     }

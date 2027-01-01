@@ -29,7 +29,7 @@ inline bool Bool(float afChance) { return Float0To1() <= afChance; }
 inline unsigned int Random() { return BSRandom::UnsignedInt(0xFFFFFFFF); }
 inline unsigned int RandomUnsignedInt(unsigned int auiMin, unsigned int auiMax) { return BSRandom::UnsignedInt(auiMin, auiMax); }
 inline unsigned int RandomUnsignedInt(unsigned int auiMax) { return BSRandom::UnsignedInt(auiMax); }
-inline int RandomInt(int aiMin, int aiMax) { return BSRandom::Int(aiMin, aiMax); }
+inline int RandomInt(int aiMin, int aiMax) { return BSRandom::Int(aiMin, aiMax + 1); }
 inline float RandomFloat(float afMin, float afMax) { return BSRandom::Float(afMin, afMax); }
 inline float RandomFloat0To1() { return BSRandom::Float0To1(); }
 inline float RandomFloatNeg1To1() { return BSRandom::FloatNeg1To1(); }

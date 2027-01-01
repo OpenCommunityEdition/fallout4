@@ -58,7 +58,7 @@ public:
 
         void TrackAgentData(const T &arAgent, const U &arData) {
             BSAutoLock<BSSpinLock> autoLock(Lock);
-            Data.SetAt(&arAgent, arData);
+            Data.SetAt(&arAgent, V(arData));
         }
 
         bool GetTrackedData(const T &arAgent, V &arOutData) const {
@@ -105,6 +105,8 @@ public:
             data.eState = PathingRequestData::BUILDING;
             AddRequest(data);
             PathBuilderInfos.Clear();
+            if (aspRequest)
+                aspRequest->SetPathBuilderTracker(*this);
         }
 
         static bool FindRequestDataByRequest(const PathingRequestData &arRequestData, const BSTSmartPointer<BSPathingRequest> &aspRequest) {
@@ -118,6 +120,7 @@ public:
                 if (uirequestIndex != UINT_MAX) {
                     PathingRequestData &rrequest = RequestDataA[uirequestIndex];
                     rrequest.spRequest = aspMatchingRequest;
+                    rrequest.spSolution = aspSolution;
                     rrequest.eState = aspSolution ? PathingRequestData::SUCCESS : PathingRequestData::FAILED;
                 }
             }
@@ -139,14 +142,14 @@ public:
         void ClearData() {
             BSAutoLock<BSSpinLock> autoLock(Lock);
             MovementAgentDataTrackerBase<IMovementPathManagerAgent, MovementPathManagerAgentReturnData::AGENT_RESULT, MovementPathManagerAgentReturnData::AGENT_RESULT>::ClearData();
-            RequestDataA.Clear(true);
+            RequestDataA.Clear();
             PathBuilderInfos.Clear(true);
         }
 
         virtual void TrackMessage(unsigned int aiSeverity, const char *apFormatString, char *aArgs) {
             BSAutoLock<BSSpinLock> autoLock(Lock);
             char buffer[260];
-            BSvsprintf(buffer, sizeof(buffer), apFormatString, aArgs);
+            BSvsprintf(buffer, apFormatString, aArgs);
 
             BSTTuple<unsigned int, BSFixedString> message;
             message.First = aiSeverity;
@@ -157,7 +160,7 @@ public:
         virtual void TrackMessageWithPathingLocation(const BSPathingLocation &arLocation, unsigned int aiSeverity, const char *apFormatString, char *aArgs) {
             BSAutoLock<BSSpinLock> autoLock(Lock);
             char messageBuffer[260];
-            BSvsprintf(messageBuffer, sizeof(messageBuffer), apFormatString, aArgs);
+            BSvsprintf(messageBuffer, apFormatString, aArgs);
 
             char locationBuffer[260];
             arLocation.PrintDebugText(locationBuffer, sizeof(locationBuffer));

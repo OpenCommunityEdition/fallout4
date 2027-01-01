@@ -42,6 +42,12 @@ private:
     bool Result;
 };
 
+// The names of the namespaces of built-in members
+extern const char *const NS_AS3;
+extern const char *const NS_flash_proxy;
+extern const char *const NS_Vector;
+extern const char *const NS_XML;
+
 // The number of arguments of a method that takes any number of them
 #define SF_AS3_VARARGNUM 0xFFF
 
@@ -832,6 +838,9 @@ bool IsXMLObject(const Value &v);
 bool IsXMLObject(Object *obj);
 bool IsXMLListObject(const Value &v);
 bool IsXMLListObject(Object *obj);
+
+// Writes a number as ECMAScript does. Returns the length of the text.
+UPInt SF_ECMA_dtostr(char *buffer, int size, double value);
 
 CheckResult AbstractLessThan(Boolean3 &result, const Value &l, const Value &r);
 CheckResult AbstractEqual(bool &result, const Value &l, const Value &r);

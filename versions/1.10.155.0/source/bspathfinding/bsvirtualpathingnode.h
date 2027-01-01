@@ -32,14 +32,14 @@ public:
     BSVirtualPathingNode * Copy() const;
     void CreateDrawNode(NiPointer<NiNode> &);
     void SetLocation(BSPathingLocation & arLocation);
-    BSPathingLocation & GetLocation();
-    const BSPathingLocation & GetLocation() const;
+    BSPathingLocation & GetLocation() { return Location; }
+    const BSPathingLocation & GetLocation() const { return Location; }
     void UpdateNode();
     bool IsVirtualTeleportDoorNode() const;
-    bool HasActionAtNode() const;
-    bool HasNavMesh() const;
-    bool HasActualLocation() const;
-    const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & GetActionAtNode() const;
+    bool HasActionAtNode() const { return Location.QClientByteMasked(0x4) != 0; }
+    bool HasNavMesh() const { return Location.QClientByteMasked(0x1) != 0; }
+    bool HasActualLocation() const { return Location.QClientByteMasked(0x2) != 0; }
+    const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & GetActionAtNode() const { return spActionAtNode; }
     bool GetActionAtNode(BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspRetAction) const;
 private:
     BSPathingLocation Location;  // 0x0

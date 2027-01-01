@@ -307,7 +307,7 @@ public:
     void LastIndexOf(long &result, const T &v, long from) {
         if (from < 0)
             from += GetSize();
-        for (SPInt i = Alg::Min<SPInt>(SPInt(GetSize()) - 1, from); i >= 0; --i) {
+        for (SPInt i = Alg::Min<SPInt>(from, SPInt(GetSize()) - 1); i >= 0; --i) {
             if (ValueA[i] == v) {
                 result = static_cast<long>(i);
                 return;
@@ -593,7 +593,7 @@ inline void VectorBase<Value>::IndexOf(long &result, const Value &v, long from) 
 
 template <>
 inline void VectorBase<Value>::LastIndexOf(long &result, const Value &v, long from) {
-    for (SPInt i = Alg::Min<SPInt>(SPInt(GetSize()) - 1, from); i >= 0; --i) {
+    for (SPInt i = Alg::Min<SPInt>(from, SPInt(GetSize()) - 1); i >= 0; --i) {
         if (StrictEqual(ValueA[i], v)) {
             result = static_cast<long>(i);
             return;

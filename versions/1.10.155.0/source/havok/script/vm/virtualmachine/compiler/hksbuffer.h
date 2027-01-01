@@ -127,8 +127,8 @@ public:
                     m_iterPos = m_iterNode->m_buffer + (SIZE - 1);
                     --m_index;
                 } else {
-                    m_iterNode = 0;
                     m_iterPos = 0;
+                    m_iterNode = 0;
                 }
             } else {
                 --m_iterPos;
@@ -224,8 +224,8 @@ public:
     }
 
     void destructDecrement() {
-        m_bufferCurrentPlace->~T();
-        decrement();
+        T & top = pop();
+        top.~T();
     }
 
     void decrement() {

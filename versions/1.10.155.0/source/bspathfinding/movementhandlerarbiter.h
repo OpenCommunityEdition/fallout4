@@ -64,6 +64,14 @@ public:
     virtual bool AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> & aspAgent);
     virtual bool RemoveAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> & aspAgent);
     virtual void RemoveAllAgents();
+
+    template <class Functor>
+    void ForEachAgent(Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int i = 0; i < pAgentsA.QSize() && eresult == BSContainer::Continue; ++i)
+            eresult = arFunctor(*pAgentsA[i]);
+    }
+
     virtual void SaveGame(BSPathingStreamWrite &) const;
     virtual void LoadGame(BSPathingStreamRead &);
 #ifdef BETAVERSION

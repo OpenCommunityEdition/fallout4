@@ -8,10 +8,37 @@ namespace hkbInternal {
 
 namespace hks {
 
+// In the order of the priorities in the parser's table.
 class BinOperatorEnum {
+public:
+    enum {
+        OPR_ADD,
+        OPR_SUB,
+        OPR_MUL,
+        OPR_DIV,
+        OPR_MOD,
+        OPR_POW,
+        OPR_CONCAT,
+        OPR_NE,
+        OPR_EQ,
+        OPR_LT,
+        OPR_LE,
+        OPR_GT,
+        OPR_GE,
+        OPR_AND,
+        OPR_OR,
+        OPR_NOBINOPR,
+    };
 };
 
 class UnOperatorEnum {
+public:
+    enum {
+        OPR_MINUS,
+        OPR_NOT,
+        OPR_LEN,
+        OPR_NOUNOPR,
+    };
 };
 
 class Parser : public hkbInternal::hks::CompilerTokens, public hkbInternal::hks::BinOperatorEnum, public hkbInternal::hks::UnOperatorEnum {

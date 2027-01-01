@@ -34,8 +34,10 @@ public:
     typedef void (*FnBeginConstraints)(const hkpConstraintQueryIn &, hkpConstraintQueryOut &, hkpSolverResults *, int);
     void set(const hkpSolverInfo &, const hkStepInfo &, hkpViolatedConstraintArray *);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintQueryIn);
-    hkpConstraintQueryIn(void (*beginConstraintsFunc)(const hkpConstraintQueryIn &, hkpConstraintQueryOut &, hkpSolverResults *, int));
-    void beginConstraints(hkpConstraintQueryOut &, hkpSolverResults *, int) const;
+    hkpConstraintQueryIn(void (*beginConstraintsFunc)(const hkpConstraintQueryIn &, hkpConstraintQueryOut &, hkpSolverResults *, int)) : m_beginConstraints(beginConstraintsFunc) {}
+    void beginConstraints(hkpConstraintQueryOut &out, hkpSolverResults *resultsOut, int numSolverResults) const {
+        m_beginConstraints(*this, out, resultsOut, numSolverResults);
+    }
     hkPadSpu<const hkpVelocityAccumulator *> m_bodyA;
     hkPadSpu<const hkpVelocityAccumulator *> m_bodyB;
     hkPadSpu<const hkTransformf *> m_transformA;

@@ -137,3 +137,5 @@ struct hknpStreamContactJacobianUtil {
     static unsigned char getCellIndexB(const hknpWorld *world, const hknpStreamContactJacobian *jh);
     static int getTotalSize(const hknpStreamContactJacobian *jac);
 };
+
+#include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverbase.inl"

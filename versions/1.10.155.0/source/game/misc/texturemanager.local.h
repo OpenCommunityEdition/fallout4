@@ -63,7 +63,11 @@ protected:
     static void NextStage();
     static void StartOver();
     void ResetFrame();
+#ifdef BETAVERSION
     void FinishStage();
+#else
+    void FinishStage() {}
+#endif
     static void DetermineDegradeParameters();
     static BSTextureStreamer::TextureModifyBatch TextureBatch;
     static BSTextureStreamer::TextureModifyBatch *pTextureBatchForce;
@@ -125,9 +129,9 @@ protected:
     void ResetFrame();
     void FinishStage();
 public:
-    static const unsigned int NO_ADDITIONAL_DEGRADE;
+    static const unsigned int NO_ADDITIONAL_DEGRADE = 100;
 protected:
-    static const unsigned int TIMER_CHECK;
+    static const unsigned int TIMER_CHECK = 25;
     NiAVObject *pPlayer3d;
     NiAVObject *pPlayer3d1stPerson;
     unsigned int uiWantState;

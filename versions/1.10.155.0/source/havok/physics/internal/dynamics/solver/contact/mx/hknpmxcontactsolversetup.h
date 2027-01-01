@@ -24,7 +24,7 @@ public:
         REBUILD_LINEAR_ONLY_WITH_CACHE,
     };
     struct BuildContactInput {
-        BuildContactInput();
+        BuildContactInput() : m_friction(0.5f), m_maxImpulse(0.5f), m_fractionOfClippedImpulseToApply(1.0f) {}
         float m_friction;
         float m_maxImpulse;
         float m_fractionOfClippedImpulseToApply;
@@ -51,3 +51,5 @@ public:
     static void buildContactJacobian(const hknpSimulationThreadContext *tl, const hknpManifold &manifold, const hknpSolverInfo &solverInfo, const BuildContactInput &input, const hknpBody *bodyA, const hknpMotion *motionA, const hknpMaterial *childMaterialA, const hknpBody *bodyB, const hknpMotion *motionB, const hknpMaterial *childMaterialB, hknpMxContactJacobianBase<1> *mxJacobianOut, hknpMxContactJacobianBase<1> *mxJacobianOnPpuOut, int indexOfManifoldInJacobian);
     static void buildContactJacobianWithCache(const hknpSimulationThreadContext *tl, const hknpManifold &manifold, const hknpSolverInfo &solverInfo, BuildConfig *buildConfig, const hknpBody *bodyA, const hknpMotion *motionA, const hknpMaterial *childMaterialA, const hknpBody *bodyB, const hknpMotion *motionB, const hknpMaterial *childMaterialB, hknpMxContactJacobianBase<1> *mxJacobianOut, hknpMxContactJacobianBase<1> *mxJacobianOnPpuOut, int indexOfManifoldInJacobian);
 };
+
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolversetup.inl"

@@ -439,6 +439,10 @@ extern CalculateDistanceFunction **pCalculateDistanceFunctionArray;
 void Init();
 void Shutdown();
 unsigned int GetShapeType(unsigned int auiShapeTypeID);
+#ifdef BETAVERSION
+void CreateDebugGeometry(BSGeometryConstructor &arConstructor, const Shape &arShape, const NiColorA &arColor, bool abWireFrame);
+void CreateDebugGeometry(BSGeometryConstructor &arConstructor, const ShapeCollection &arShapeCollection, const NiColorA &arColor);
+#endif
 
 inline bool CheckIntersection(const Shape &arShape1, const Shape &arShape2) {
     return pCheckIntersectionFunctionArray[arShape1.QType()][arShape2.QType()](arShape1, arShape2);

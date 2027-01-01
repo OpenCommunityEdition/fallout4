@@ -4,6 +4,7 @@
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementtweenerdata.h"
 #include "bspathfinding/movementtypes.h"
+#include "bspathfinding/movementupdatedata.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -28,22 +29,79 @@ struct SmallDeltaPlannerOutputData;
 struct SmallDeltaTweenerAgentOutputData;
 
 struct SmallDeltaPlannerOutputData {
-    SmallDeltaPlannerOutputData(const MovementPlannerAgentReturnDataSmallDelta &arData);
-    SmallDeltaPlannerOutputData(const SmallDeltaPlannerOutputData &arData);
-    SmallDeltaPlannerOutputData();
-    SmallDeltaPlannerOutputData &operator=(const MovementPlannerAgentReturnDataSmallDelta &arData);
-    SmallDeltaPlannerOutputData &operator=(const SmallDeltaPlannerOutputData &arData);
+    SmallDeltaPlannerOutputData() {}
+    SmallDeltaPlannerOutputData(const SmallDeltaPlannerOutputData &arData)
+        : Translation(arData.Translation), Angle(arData.Angle), spParameters(arData.spParameters) {}
+    SmallDeltaPlannerOutputData &operator=(const SmallDeltaPlannerOutputData &arData) {
+        Translation = arData.Translation;
+        Angle = arData.Angle;
+        spParameters = arData.spParameters;
+        return *this;
+    }
+    SmallDeltaPlannerOutputData(const MovementPlannerAgentReturnDataSmallDelta &arGameData)
+        : Translation(arGameData.Translation), Angle(arGameData.Angle), spParameters(arGameData.spParameters) {}
+    SmallDeltaPlannerOutputData &operator=(const MovementPlannerAgentReturnDataSmallDelta &arGameData) {
+        Translation = arGameData.Translation;
+        Angle = arGameData.Angle;
+        spParameters = arGameData.spParameters;
+        return *this;
+    }
     WeightedModifier<MovementVector> Translation;
     WeightedModifier<NiPoint3> Angle;
     WeightedModifier<BSTSmartPointer<IMovementParameters> > spParameters;
 };
 
 struct SmallDeltaHandlerUpdateData {
-    SmallDeltaHandlerUpdateData(const MovementHandlerUpdateDataSmallDelta &arData);
-    SmallDeltaHandlerUpdateData(const SmallDeltaHandlerUpdateData &arData);
-    SmallDeltaHandlerUpdateData();
-    SmallDeltaHandlerUpdateData &operator=(const MovementHandlerUpdateDataSmallDelta &arData);
-    SmallDeltaHandlerUpdateData &operator=(const SmallDeltaHandlerUpdateData &arData);
+    SmallDeltaHandlerUpdateData()
+        : Angle(NiPoint3::ZERO), fTimeDelta(0.0f), fMaxAcceleration(0.0f), fMaxDeceleration(0.0f), fMaxRotationSpeed(0.0f),
+          fPredictedGoalPathingDistance(0.0f), fPredictedGoalSpeedAtGoal(0.0f), fDistanceUntilAction(0.0f),
+          fRequestedSpeedAtAction(0.0f), bValidGoalData(false), bPredictedGoalSoftGoalRadius(false), bValidActionData(false) {}
+    SmallDeltaHandlerUpdateData(const SmallDeltaHandlerUpdateData &arData)
+        : Translation(arData.Translation), Angle(arData.Angle), fTimeDelta(arData.fTimeDelta), fMaxAcceleration(arData.fMaxAcceleration),
+          fMaxDeceleration(arData.fMaxDeceleration), fMaxRotationSpeed(arData.fMaxRotationSpeed),
+          fPredictedGoalPathingDistance(arData.fPredictedGoalPathingDistance),
+          fPredictedGoalSpeedAtGoal(arData.fPredictedGoalSpeedAtGoal), fDistanceUntilAction(arData.fDistanceUntilAction),
+          fRequestedSpeedAtAction(arData.fRequestedSpeedAtAction), bValidGoalData(arData.bValidGoalData),
+          bPredictedGoalSoftGoalRadius(arData.bPredictedGoalSoftGoalRadius), bValidActionData(arData.bValidActionData) {}
+    SmallDeltaHandlerUpdateData &operator=(const SmallDeltaHandlerUpdateData &arData) {
+        Translation = arData.Translation;
+        Angle = arData.Angle;
+        fTimeDelta = arData.fTimeDelta;
+        fMaxAcceleration = arData.fMaxAcceleration;
+        fMaxDeceleration = arData.fMaxDeceleration;
+        fMaxRotationSpeed = arData.fMaxRotationSpeed;
+        fPredictedGoalPathingDistance = arData.fPredictedGoalPathingDistance;
+        fPredictedGoalSpeedAtGoal = arData.fPredictedGoalSpeedAtGoal;
+        fDistanceUntilAction = arData.fDistanceUntilAction;
+        fRequestedSpeedAtAction = arData.fRequestedSpeedAtAction;
+        bValidGoalData = arData.bValidGoalData;
+        bPredictedGoalSoftGoalRadius = arData.bPredictedGoalSoftGoalRadius;
+        bValidActionData = arData.bValidActionData;
+        return *this;
+    }
+    SmallDeltaHandlerUpdateData(const MovementHandlerUpdateDataSmallDelta &arGameData)
+        : Translation(arGameData.Translation), Angle(arGameData.Angle), fTimeDelta(arGameData.fTimeDelta),
+          fMaxAcceleration(arGameData.fMaxAcceleration), fMaxDeceleration(arGameData.fMaxDeceleration),
+          fMaxRotationSpeed(arGameData.MaxRotationSpeed.z), fPredictedGoalPathingDistance(arGameData.fPredictedGoalPathingDistance),
+          fPredictedGoalSpeedAtGoal(arGameData.fPredictedGoalSpeedAtGoal), fDistanceUntilAction(arGameData.fDistanceUntilAction),
+          fRequestedSpeedAtAction(arGameData.fRequestedSpeedAtAction), bValidGoalData(arGameData.bValidGoalData),
+          bPredictedGoalSoftGoalRadius(arGameData.bPredictedGoalSoftGoalRadius), bValidActionData(arGameData.bValidActionData) {}
+    SmallDeltaHandlerUpdateData &operator=(const MovementHandlerUpdateDataSmallDelta &arGameData) {
+        Translation = arGameData.Translation;
+        Angle = arGameData.Angle;
+        fTimeDelta = arGameData.fTimeDelta;
+        fMaxAcceleration = arGameData.fMaxAcceleration;
+        fMaxDeceleration = arGameData.fMaxDeceleration;
+        fMaxRotationSpeed = arGameData.MaxRotationSpeed.z;
+        fPredictedGoalPathingDistance = arGameData.fPredictedGoalPathingDistance;
+        fPredictedGoalSpeedAtGoal = arGameData.fPredictedGoalSpeedAtGoal;
+        fDistanceUntilAction = arGameData.fDistanceUntilAction;
+        fRequestedSpeedAtAction = arGameData.fRequestedSpeedAtAction;
+        bValidGoalData = arGameData.bValidGoalData;
+        bPredictedGoalSoftGoalRadius = arGameData.bPredictedGoalSoftGoalRadius;
+        bValidActionData = arGameData.bValidActionData;
+        return *this;
+    }
     MovementVector Translation;
     NiPoint3 Angle;
     float fTimeDelta;
@@ -60,11 +118,25 @@ struct SmallDeltaHandlerUpdateData {
 };
 
 struct SmallDeltaHandlerOutputData {
-    SmallDeltaHandlerOutputData(const MovementHandlerOutputDataSmallDelta &arData);
-    SmallDeltaHandlerOutputData(const SmallDeltaHandlerOutputData &arData);
-    SmallDeltaHandlerOutputData();
-    SmallDeltaHandlerOutputData &operator=(const MovementHandlerOutputDataSmallDelta &arData);
-    SmallDeltaHandlerOutputData &operator=(const SmallDeltaHandlerOutputData &arData);
+    SmallDeltaHandlerOutputData()
+        : MovementRotation(NiPoint3::ZERO), fMovementSpeed(0.0f), RotationSpeed(NiPoint3::ZERO) {}
+    SmallDeltaHandlerOutputData(const SmallDeltaHandlerOutputData &arData)
+        : MovementRotation(arData.MovementRotation), fMovementSpeed(arData.fMovementSpeed), RotationSpeed(arData.RotationSpeed) {}
+    SmallDeltaHandlerOutputData &operator=(const SmallDeltaHandlerOutputData &arData) {
+        MovementRotation = arData.MovementRotation;
+        fMovementSpeed = arData.fMovementSpeed;
+        RotationSpeed = arData.RotationSpeed;
+        return *this;
+    }
+    SmallDeltaHandlerOutputData(const MovementHandlerOutputDataSmallDelta &arGameData)
+        : MovementRotation(arGameData.MovementRotation), fMovementSpeed(arGameData.fMovementSpeed),
+          RotationSpeed(arGameData.RotationSpeed) {}
+    SmallDeltaHandlerOutputData &operator=(const MovementHandlerOutputDataSmallDelta &arGameData) {
+        MovementRotation = arGameData.MovementRotation;
+        fMovementSpeed = arGameData.fMovementSpeed;
+        RotationSpeed = arGameData.RotationSpeed;
+        return *this;
+    }
     NiPoint3 MovementRotation;
     float fMovementSpeed;
     NiPoint3 RotationSpeed;
@@ -82,8 +154,13 @@ struct MovementPlannerPredictedNodes {
 struct MovementUpdateStoredData {
     MovementUpdateStoredData(const MovementUpdateDataSmallDelta &);
     MovementUpdateStoredData(const MovementUpdateStoredData &);
-    MovementUpdateStoredData();
-    const MovementUpdateStoredData &operator=(const MovementUpdateDataSmallDelta &arUpdateData);
+    MovementUpdateStoredData() {}
+    const MovementUpdateStoredData &operator=(const MovementUpdateDataSmallDelta &arUpdateData) {
+        HandlerUpdateData = arUpdateData.QHandlerUpdateData();
+        HandlerOutputData = arUpdateData.QHandlerOutputData();
+        TweenerOutputData = arUpdateData.QTweenerOutputData();
+        return *this;
+    }
     const MovementUpdateStoredData &operator=(const MovementUpdateStoredData &arUpdateData);
     SmallDeltaHandlerUpdateData HandlerUpdateData;
     SmallDeltaHandlerOutputData HandlerOutputData;
@@ -97,7 +174,7 @@ struct PathingRequestData {
         SUCCESS,
         FAILED,
     };
-    PathingRequestData();
+    PathingRequestData() : eState(INVALID) {}
     void Clear();
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spSolution;
@@ -105,11 +182,17 @@ struct PathingRequestData {
 };
 
 struct SmallDeltaTweenerAgentOutputData {
+    SmallDeltaTweenerAgentOutputData()
+        : Velocity(NiPoint3::ZERO), RotationSpeed(NiPoint3::ZERO) {}
+    SmallDeltaTweenerAgentOutputData(const SmallDeltaTweenerAgentOutputData &arData)
+        : Velocity(arData.Velocity), RotationSpeed(arData.RotationSpeed) {}
+    SmallDeltaTweenerAgentOutputData &operator=(const SmallDeltaTweenerAgentOutputData &arData) {
+        Velocity = arData.Velocity;
+        RotationSpeed = arData.RotationSpeed;
+        return *this;
+    }
     SmallDeltaTweenerAgentOutputData(const MovementTweenerAgentOutputData &arGameData);
-    SmallDeltaTweenerAgentOutputData(const SmallDeltaTweenerAgentOutputData &arGameData);
-    SmallDeltaTweenerAgentOutputData();
     SmallDeltaTweenerAgentOutputData &operator=(const MovementTweenerAgentOutputData &arGameData);
-    SmallDeltaTweenerAgentOutputData &operator=(const SmallDeltaTweenerAgentOutputData &arGameData);
     NiPoint3 Velocity;
     NiPoint3 RotationSpeed;
 };

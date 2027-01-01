@@ -132,32 +132,8 @@ struct Trait<BSTArray<T, Allocator> > {
 // An array that may be missing: then an empty one is written. One with an unknown mesh is not read.
 template <>
 struct Trait<BSTArray<const BSNavmeshInfo *> *> {
-    static bool Write(BSPathingStreamWrite &arStream, const BSTArray<const BSNavmeshInfo *> *const &arpVal) {
-        bool bWritten = arpVal != nullptr;
-        if (bWritten)
-            arStream.Write(*arpVal);
-        else
-            arStream.Write(BSTArray<const BSNavmeshInfo *>());
-        return bWritten;
-    }
-
-    static bool Read(BSPathingStreamRead &arStream, BSTArray<const BSNavmeshInfo *> *&arpVal) {
-        arpVal = new BSTArray<const BSNavmeshInfo *>();
-        Trait<BSTArray<const BSNavmeshInfo *> >::Read(arStream, *arpVal);
-        if (arpVal->QEmpty()) {
-            delete arpVal;
-            arpVal = nullptr;
-        } else {
-            bool bValid = true;
-            for (unsigned int i = 0; bValid && i < arpVal->QSize(); ++i)
-                bValid = (*arpVal)[i] != nullptr;
-            if (!bValid) {
-                delete arpVal;
-                arpVal = nullptr;
-            }
-        }
-        return true;
-    }
+    static bool Write(BSPathingStreamWrite &arStream, BSTArray<const BSNavmeshInfo *> *const &arpVal);
+    static bool Read(BSPathingStreamRead &arStream, BSTArray<const BSNavmeshInfo *> *&arVal);
 };
 
 template <class T, int uiSize>

@@ -14,15 +14,15 @@ private:
 public:
     MovementUpdateDataSmallDelta(float afTimeDelta);
     MovementUpdateDataSmallDelta();
-    const MovementPathManagerUpdateData & QPathManagerUpdateData() const;
+    const MovementPathManagerUpdateData & QPathManagerUpdateData() const { return PathManagerUpdateData; }
     MovementPathManagerUpdateData & QPathManagerUpdateData() { return PathManagerUpdateData; }
-    const MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() const;
+    const MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() const { return PlannerUpdateData; }
     MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() { return PlannerUpdateData; }
-    const MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() const;
+    const MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() const { return HandlerUpdateData; }
     MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() { return HandlerUpdateData; }
     const MovementHandlerOutputDataSmallDelta & QHandlerOutputData() const { return HandlerOutputData; }
-    MovementHandlerOutputDataSmallDelta & QHandlerOutputData();
-    const MovementTweenerOutputData & QTweenerOutputData() const;
+    MovementHandlerOutputDataSmallDelta & QHandlerOutputData() { return HandlerOutputData; }
+    const MovementTweenerOutputData & QTweenerOutputData() const { return TweenerOutputData; }
     MovementTweenerOutputData & QTweenerOutputData() { return TweenerOutputData; }
 private:
     const MovementUpdateDataSmallDelta & operator=(const MovementUpdateDataSmallDelta &);

@@ -80,23 +80,78 @@ public:
     };
     class ExpDescription {
     public:
-        ExpDescription(float);
-        ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind, int, hkbInternal::HksObjectType, const hkbInternal::hks::StructProto *);
-        ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind, unsigned int, unsigned int, unsigned int);
-        ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind, int);
-        ExpDescription(hkbInternal::hks::CodeGenerator::ExpressionKind);
         ExpDescription() {}
-        int getInfo() const;
+
+        ExpDescription(ExpressionKind kind) : m_kind(kind), m_trueExitsJumpList(-1), m_falseExitsJumpList(-1), m_inferredType(hkbInternal::TNONE), m_inferredProto(0) {
+            switch (kind) {
+            case VTRUE:
+            case VFALSE:
+                m_inferredType = hkbInternal::TBOOLEAN;
+                break;
+            case VNIL:
+                m_inferredType = hkbInternal::TNIL;
+                break;
+            default:
+                break;
+            }
+            setInfo(0);
+        }
+
+        ExpDescription(ExpressionKind kind, int info)
+            : m_kind(kind), m_trueExitsJumpList(-1), m_falseExitsJumpList(-1), m_inferredType(hkbInternal::TNONE), m_inferredProto(0) {
+            switch (kind) {
+            case VVOID:
+            case VGLOBAL:
+            case VNONRELOC:
+            case VCALL:
+            case VVARARG:
+            case VINTRINSIC:
+                m_inferredType = hkbInternal::TNONE;
+                break;
+            default:
+                break;
+            }
+            setInfo(info);
+        }
+
+        ExpDescription(ExpressionKind, unsigned int, unsigned int, unsigned int);
+
+        ExpDescription(ExpressionKind kind, int info, hkbInternal::HksObjectType type, const hkbInternal::hks::StructProto * proto)
+            : m_kind(kind), m_trueExitsJumpList(-1), m_falseExitsJumpList(-1), m_inferredType(hkbInternal::TNONE), m_inferredProto(0) {
+            switch (kind) {
+            case VK:
+                m_inferredType = type;
+                break;
+            case VLOCAL:
+            case VGLOBAL:
+                m_inferredType = type;
+                m_inferredProto = proto;
+                break;
+            case VRELOCABLE:
+                m_inferredType = type;
+                m_inferredProto = proto;
+                break;
+            default:
+                break;
+            }
+            setInfo(info);
+        }
+
+        ExpDescription(float value) : m_kind(VKNUM), m_trueExitsJumpList(-1), m_falseExitsJumpList(-1), m_inferredType(hkbInternal::TNUMBER), m_inferredProto(0) {
+            setNumericValue(value);
+        }
+
+        int getInfo() const { return m_data.d.m_info; }
         int getAux() const { return m_data.d.m_aux; }
         float getNumericValue() const { return m_data.m_numericValue; }
-        void setInfo(int);
+        void setInfo(int info) { m_data.d.m_info = info; }
         void setInfoABC(unsigned int, unsigned int, unsigned int);
         void setAux(int aiValue) { m_data.d.m_aux = aiValue; }
         void setNumericValue(float afValue) { m_data.m_numericValue = afValue; }
         void setProto(const hkbInternal::hks::StructProto *apStructProto) { m_data.d.m_proto = apStructProto; }
         const hkbInternal::hks::StructProto * getProto() const { return m_data.d.m_proto; }
         void setStructIndex(hkbInternal::HksObject &arHksObject) { m_data.d.m_structIndex = arHksObject; }
-        hkbInternal::HksObject getStructIndex() const;
+        hkbInternal::HksObject getStructIndex() const { return m_data.d.m_structIndex; }
         hkbInternal::hks::CodeGenerator::ExpressionKind m_kind;  // 0x0
         union {
             struct {
@@ -121,7 +176,7 @@ public:
     public:
 
         ConstructorState(hkbInternal::hks::CodeGenerator::ExpDescription *tableExp, unsigned int newtableInstruction)
-            : m_tableExp(tableExp), m_recordSize(0), m_arraySize(0), m_pendingArrayStores(0), m_newtableInstruction(newtableInstruction),
+            : m_lastListItem(VVOID, 0), m_tableExp(tableExp), m_recordSize(0), m_arraySize(0), m_pendingArrayStores(0), m_newtableInstruction(newtableInstruction),
               m_structProto(0) {}
 
         hkbInternal::hks::CodeGenerator::ExpDescription m_lastListItem;  // 0x0
@@ -218,7 +273,7 @@ public:
         class ExpListEntry {
         public:
             typedef hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2> TypeMap;
-            ExpListEntry(hkbInternal::lua_State *);
+            ExpListEntry(hkbInternal::lua_State * state) : m_listTyping(state), m_hasTypeConstraints(0), m_typeConstraints(state) {}
             void reset();
             hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2> m_listTyping;  // 0x0
             int m_hasTypeConstraints;  // 0xa8

@@ -49,3 +49,5 @@ public:
     virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *jacRange, hknpCsUint8Writer **writers);
     virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const hknpCsJacRange *, hknpSolverVelocity *, hknpSolverVelocity *, const hknpIdxRange &, const hknpIdxRange &);
 };
+
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolver.inl"

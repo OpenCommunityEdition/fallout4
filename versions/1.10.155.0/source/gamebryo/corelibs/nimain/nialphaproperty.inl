@@ -38,12 +38,24 @@ inline bool NiAlphaProperty::GetNoSorter() const {
     return GetBit(NO_SORTER_MASK);
 }
 
-inline NiAlphaProperty::NiAlphaProperty() :
-    m_uFlags((ALPHA_SRCALPHA << SRC_BLEND_MODE_POS) | (ALPHA_INVSRCALPHA << DEST_BLEND_MODE_POS)), m_ucAlphaTestRef(0) {}
-
 inline void NiAlphaProperty::SetAlphaTesting(bool bAlpha) {
     SetBit(bAlpha, ALPHA_TESTING_MASK);
 }
+
+#ifdef BETAVERSION
+inline NiAlphaProperty::NiAlphaProperty() {
+    m_uFlags = 0;
+    SetAlphaBlending(false);
+    SetSrcBlendMode(ALPHA_SRCALPHA);
+    SetDestBlendMode(ALPHA_INVSRCALPHA);
+    SetAlphaTesting(false);
+    SetTestMode(TEST_ALWAYS);
+    SetTestRef(0);
+}
+#else
+inline NiAlphaProperty::NiAlphaProperty() :
+    m_uFlags((ALPHA_SRCALPHA << SRC_BLEND_MODE_POS) | (ALPHA_INVSRCALPHA << DEST_BLEND_MODE_POS)), m_ucAlphaTestRef(0) {}
+#endif
 
 inline void NiAlphaProperty::SetNoSorter(bool bNoSort) {
     SetBit(bNoSort, NO_SORTER_MASK);

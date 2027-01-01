@@ -112,6 +112,15 @@ public:
     void ForEachAgent(const Functor &arFunctor) const {
         spAgentsA.ForEach(arFunctor);
     }
+
+    // Only the agents that are active now.
+    template <class Functor>
+    void ForEachAttachedAgent(Functor &arFunctor) {
+        for (unsigned int ui = 0; ui < spAgentsA.QSize(); ++ui) {
+            if (spAgentsA[ui].QActive())
+                arFunctor(spAgentsA[ui]);
+        }
+    }
 protected:
     unsigned int QID() const { return MyID; }
 private:

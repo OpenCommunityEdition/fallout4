@@ -8,6 +8,11 @@ namespace hkbInternal {
 
 namespace hks {
 
+// Method::m_flags
+#define VARARG_HASARG 1
+#define VARARG_ISVARARG 2
+#define VARARG_NEEDSARG 4
+
 struct Method : public hkbInternal::hks::ChunkHeader {
     template <class T>
     struct Array {

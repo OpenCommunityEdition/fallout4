@@ -31,6 +31,6 @@ struct IOManagerScheduleAccess {
     static void SetRootPtr(IOTask *apTask, IOTask **appRoot);
     static unsigned __int64 QMaxKeyValue();
     static unsigned __int64 QKey(const IOTask *apTask);
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
+    static const unsigned __int64 uiBlackBitMaskC = 1;
+    static const unsigned __int64 uiMaxKeyValueC = 0x07FFFFFFFFFFFFFF;
 };

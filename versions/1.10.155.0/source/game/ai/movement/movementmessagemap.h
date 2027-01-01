@@ -4,6 +4,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstfreelist.h"
 #include "bscore/bststatichashmap.h"
+#include "bspathfinding/movementmessage.h"
 
 class Actor;
 class MovementMessage;

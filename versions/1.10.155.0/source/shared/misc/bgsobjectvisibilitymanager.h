@@ -32,6 +32,12 @@ public:
     virtual void ClearData();
     void AddReference(TESObjectREFR & arRef);
     void RemoveReference(TESObjectREFR & arRef);
+#ifdef BETAVERSION
+    template <class Functor>
+    void ForEachReference(const Functor &arFunctor) const {
+        ReferenceVisibilityMap.ForEach(arFunctor);
+    }
+#endif
     unsigned int CalculateVisibilityCount(const NiPoint3 & arStart, const NiPoint3 & arEnd, unsigned int auiMaxCount);
 protected:
     BSTHashMap<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, BSTDefaultScatterTable> ObjectVisibilityMap;  // 0x20

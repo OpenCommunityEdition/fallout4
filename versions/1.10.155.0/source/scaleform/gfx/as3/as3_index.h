@@ -12,7 +12,7 @@ namespace AS3 {
 class AbsoluteIndex {
 public:
     typedef Scaleform::GFx::AS3::AbsoluteIndex SelfType;
-    AbsoluteIndex(Scaleform::GFx::AS3::GlobalSlotIndex);
+    AbsoluteIndex(Scaleform::GFx::AS3::GlobalSlotIndex index);
     AbsoluteIndex(Scaleform::GFx::AS3::SlotIndex, const Scaleform::GFx::AS3::Traits &);
     AbsoluteIndex(Scaleform::GFx::AS3::RelativeIndex, const Scaleform::GFx::AS3::Traits &);
     AbsoluteIndex(__int64 index) : Index(index) { }
@@ -21,7 +21,7 @@ public:
         return *this;
     }
 
-    bool operator<(unsigned __int64 value) { return Index < 0 || UPInt(Index) < value; }
+    bool operator<(unsigned __int64 value) { return Index < 0 ? true : UPInt(Index) < value; }
     bool operator<(const Scaleform::GFx::AS3::AbsoluteIndex & other) { return Index < other.Index; }
     bool operator>(unsigned __int64 value) { return Index >= 0 && UPInt(Index) > value; }
     bool operator>(const Scaleform::GFx::AS3::AbsoluteIndex & other) { return Index > other.Index; }
@@ -142,6 +142,8 @@ public:
 protected:
     unsigned long Index;  // 0x0
 };
+
+inline AbsoluteIndex::AbsoluteIndex(Scaleform::GFx::AS3::GlobalSlotIndex index) : Index(__int64(index.Get()) - 1) { }
 
 inline RelativeIndex::RelativeIndex(SlotIndex index) : Index(index.Get() - 1) { }
 

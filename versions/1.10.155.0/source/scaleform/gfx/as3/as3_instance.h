@@ -110,6 +110,7 @@ public:
 }  // namespace InstanceTraits
 
 class Instance : public Scaleform::GFx::AS3::Object {
+    friend class Scaleform::GFx::AS3::Instances::fl::Object;
     Instance(Scaleform::GFx::AS3::VM & vm) : Object(vm) { }
 public:
     Instance(Scaleform::GFx::AS3::InstanceTraits::Traits &);

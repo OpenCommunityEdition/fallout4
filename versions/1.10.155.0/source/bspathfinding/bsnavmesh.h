@@ -220,6 +220,9 @@ public:
     bool IsTriangleOverlapped(const unsigned short ausTriangleIndex, const NiPointer<BSNavmeshObstacleData> & arpObstacle, const NiPoint3 & afFudge);
     void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData> & apObstacle, const NiPoint3 & afFudge, BSTArray<unsigned short, BSTArrayHeapAllocator> & arRetTriangles);
     void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData> & apObstacle, const NiPoint3 & afFudge, BSScrapArray<unsigned short> & arRetTriangles);
+protected:
+    template <class Allocator> void GetOverlappedTriangleList_Priv(const NiPointer<BSNavmeshObstacleData> & apObstacle, const NiPoint3 & afFudge, BSTArray<unsigned short, Allocator> & arRetTriangles);
+public:
     unsigned int AddObstacleUndoData(BSNavmeshObstacleUndoData * apUndoData);
     void RemoveObstacleUndoData(unsigned int aiUndoDataIndex);
     unsigned int GetUndoDataCount() const { return Obstacles.QSize(); }

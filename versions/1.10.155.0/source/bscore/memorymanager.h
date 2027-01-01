@@ -24,6 +24,8 @@ struct PMPEvent {
     MemoryManagement::PMPEvent::Stage eStage;
 };
 
+void RegisterSink(BSTEventSink<PMPEvent> *apSink);
+
 }  // namespace MemoryManagement
 
 #ifdef BETAVERSION
@@ -113,7 +115,7 @@ public:
         bool bPrev;
     };
     ~MemoryManager();
-    void RegisterSink(BSTEventSink<MemoryManagement::PMPEvent> *apSink);
+    void RegisterSink(BSTEventSink<MemoryManagement::PMPEvent> *apSink) { MemoryManagement::RegisterSink(apSink); }
     void UnregisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
     static MemoryManager &Instance();
 #ifdef BETAVERSION
