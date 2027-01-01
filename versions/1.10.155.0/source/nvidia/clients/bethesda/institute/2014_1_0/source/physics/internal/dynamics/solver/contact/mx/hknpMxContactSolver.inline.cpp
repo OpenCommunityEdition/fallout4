@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/string/hkstring.h"
+#include "havok/common/base/math/header/hkmathheadermxclasses.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -18,6 +19,7 @@
 #include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -44,6 +46,7 @@ template void hkMxVectorf_Implementation::addMulMX_SS<3>(hkVector4f *, hkVector4
 template void hkMxVectorf_Implementation::addMulMX_SS<4>(hkVector4f *, hkVector4f const &, hkVector4f const &);
 template hknpMxContactJacobianBase<1> const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpMxContactJacobianBase<1>>(int);
 template void hkMxVectorf<1>::dot<3>(hkMxVectorf<1> const &, hkMxRealf<1> &) const;
+template void hknpSolverVelocity::getAll<hkMxVector<1>>(hknpSolverVelocity const **const, hkMxVector<1> &, hkMxVector<1> &, hkMxVector<1> &);
 template hkVector4f const & hkMatrix4f::getColumn<3>() const;
 template hkVector4f const & hkVector4f::getConstant<4>();
 template hkVector4f const & hkVector4f::getConstant<47>();

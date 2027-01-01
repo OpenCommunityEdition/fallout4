@@ -1,16 +1,75 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bscoretypes.h"
+#include "bscore/bsstring.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "shared/facegen/bsfacegenmorphdata.h"
+#include "shared/facegen/bsfacegenninode.h"
 #include "shared/facegen/bsfacegenutils.h"
 #include "shared/facegen/bsfacegenutils.local.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/tesnpc.h"
 
+namespace BSFaceGenUtils { void PrepareHeadGeometry(const TESNPC *apNPC, NiAVObject *apHeadGeometry, const BGSHeadPart *apHeadPart); }
+namespace BSFaceGenUtils { void AddHeadPartOnActor(Actor *apActor, BGSHeadPart *apHeadPartToAdd); }
+
 namespace BSFaceGenUtils {
+
+unsigned int GetFaceGenMorphFromText(const char *apText) {
+    unsigned int uiresult = 0xFFFFFFFF;
+    if (apText) {
+        BSFixedString compare(apText);
+        for (unsigned int i = 0; i < 54; ++i) {
+            if (uiresult != 0xFFFFFFFF)
+                break;
+            if (operator==(BSFaceGenMorphData::Morphs[i].pName, compare))
+                uiresult = i;
+        }
+    }
+    return uiresult;
+}
+
+void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimensions, unsigned int auiMipmapLevels) {
+    unsigned char *pucNextMipMapBuffer = &apucPixelBuffer[4 * auiDimensions * auiDimensions];
+    unsigned char *pucCurrentMipMapBuffer = apucPixelBuffer;
+    for (unsigned int uiCurrentMipMapLevelDimensions = 0; uiCurrentMipMapLevelDimensions < auiMipmapLevels; ++uiCurrentMipMapLevelDimensions) {
+        unsigned char *levelSource = pucCurrentMipMapBuffer;
+        unsigned char *levelDestination = pucNextMipMapBuffer;
+        unsigned int uiNextMipMapLevelDimensions = auiDimensions;
+        auiDimensions >>= 1;
+        unsigned int uiFineRowStride = uiNextMipMapLevelDimensions * 4;
+        if (uiNextMipMapLevelDimensions == 1) {
+            unsigned char *pair = levelSource;
+            *levelDestination++ = static_cast<unsigned int>(*levelSource + pair[4]) / 2;
+            *levelDestination++ = static_cast<unsigned int>(levelSource[1] + pair[5]) / 2;
+            *levelDestination++ = static_cast<unsigned int>(levelSource[2] + pair[6]) / 2;
+            *levelDestination++ = static_cast<unsigned int>(levelSource[3] + pair[7]) / 2;
+            levelSource += 8;
+        } else {
+            for (unsigned int y = 0; y < auiDimensions; ++y) {
+                for (unsigned int uiValue = 0; uiValue < auiDimensions; ++uiValue) {
+                    *levelDestination++ = static_cast<unsigned int>(*levelSource + levelSource[4] + levelSource[uiFineRowStride] + levelSource[uiFineRowStride + 4]) / 4;
+                    *levelDestination++ = static_cast<unsigned int>(levelSource[1] + levelSource[5] + levelSource[uiFineRowStride + 1] + levelSource[uiFineRowStride + 5]) / 4;
+                    *levelDestination++ = static_cast<unsigned int>(levelSource[2] + levelSource[6] + levelSource[uiFineRowStride + 2] + levelSource[uiFineRowStride + 6]) / 4;
+                    *levelDestination++ = static_cast<unsigned int>(levelSource[3] + levelSource[7] + levelSource[uiFineRowStride + 3] + levelSource[uiFineRowStride + 7]) / 4;
+                    levelSource += 8;
+                }
+                levelSource += uiFineRowStride;
+            }
+        }
+        pucCurrentMipMapBuffer = levelSource;
+        pucNextMipMapBuffer = levelDestination;
+    }
+}
 
 CopyToBackBufferFunctor::CopyToBackBufferFunctor(bool abCopyBaseVerts) : bCopyBaseVerts(abCopyBaseVerts) {}
 
@@ -28,7 +87,34 @@ RemoveHeadPartFromNodeFunctor::RemoveHeadPartFromNodeFunctor(TESNPC *apNPC, NiNo
 
 AddHeadPartOnActorFunctor::AddHeadPartOnActorFunctor(Actor *apActor) : pActor(apActor) {}
 
+}  // namespace BSFaceGenUtils
+
+BSContainer::ForEachResult BSFaceGenUtils::AddHeadPartOnActorFunctor::operator()(BGSHeadPart *apPart) const {
+    BSFaceGenUtils::AddHeadPartOnActor(pActor, apPart);
+    return BSContainer::Continue;
+}
+
+namespace BSFaceGenUtils {
+
 RemoveHeadPartOnActorFunctor::RemoveHeadPartOnActorFunctor(Actor *apActor) : pActor(apActor) {}
+
+bool PreparePreprocessedHeadPart(const TESNPC *apNPC, BSFaceGenNiNode *apFaceNode, const BGSHeadPart *apHeadPart) {
+    bool bprepared = false;
+    if (apHeadPart) {
+        if (apHeadPart->GetModelLength()) {
+            BSFixedString cname(const_cast<BGSHeadPart *>(apHeadPart)->GetFormEditorID());
+            if (apFaceNode) {
+                NiAVObject *pobj = apFaceNode->GetObjectByName(cname);
+                if (pobj) {
+                    PrepareHeadGeometry(apNPC, pobj, apHeadPart);
+                    bprepared = true;
+                }
+            }
+            return bprepared;
+        }
+    }
+    return true;
+}
 
 unsigned int QCustomizationBufferSize() {
     return 0x1400;
@@ -46,6 +132,17 @@ unsigned int QBlendOpShaderFlag(unsigned int auiBlendOp) {
         return 256;
     }
     return 128;
+}
+
+bool DoBoneNamesMatch(const BSFixedString &arName1, const BSFixedString &arName2) {
+    bool bresult = operator==(arName1, arName2);
+    if (!bresult) {
+        const char *name = arName2.QString();
+        char pfixedname[256];
+        BSsprintf(&pfixedname[0], 256, "skin_%s", name);
+        bresult = !BSstricmp(arName1.QString(), pfixedname);
+    }
+    return bresult;
 }
 
 SettingT<INISettingCollection> fGeneticBlendFactorSkinTone("fGeneticBlendFactorSkinTone:Facegen", 0.5f);

@@ -838,32 +838,6 @@ extern "C" void SceneActionResultsCallBack_op_call(Cls_14059e070* self)
 }
 }   // namespace f4m_14059e070
 
-// @f4 0x14059e120
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::`scalar deleting destructor'
-namespace f4m_14059e130 {
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const DAT_142cb7c48[];
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ConcreteEventCallbackFactoryOfSceneActionResultsCallBack; REASONED destroys the object and conditionally releases its storage.
-void* DeleteConcreteEventCallbackFactoryOfSceneActionResultsCallBack(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142cb7c48;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
-    REFREventCallbacks_IEventCallbackFactory_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14059e130
-
 // @f4 0x14059e190
 // BGSSceneActionTimer::`scalar deleting destructor'
 namespace f4m_14059e1a0 {
@@ -897,31 +871,6 @@ void* BGSSceneActionTimer_scalar_deleting_destructor(PolymorphicObject* object, 
     return object;
 }
 }   // namespace f4m_14059e1a0
-
-// @f4 0x14059e1e0
-// `anonymous namespace'::SceneActionResultsCallBack::`scalar deleting destructor'
-namespace f4m_14059e1f0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* SceneActionResultsCallBack_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    REFREventCallbacks_IEventCallback_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14059e1f0
 
 // @f4 0x14059e2c0
 // REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::Create   tesobjectrefr_events.h:100
@@ -1028,18 +977,6 @@ public:
 // src: PC_PDB_2019 0x14059e2d0
 template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneActionResultsCallBack>;
 }   // namespace f4m_14059e2d0
-
-// @f4 0x14059e540
-// `anonymous namespace'::SceneActionResultsCallBack::GetType   bgssceneactiontimer.cpp:61
-namespace f4m_14059e550 {
-extern void* DAT_1459daa30;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459daa30.
-void* SceneActionResultsCallBack_GetType()
-{
-    return &DAT_1459daa30;
-}
-}   // namespace f4m_14059e550
 
 // @f4 0x14059e5e0
 // `anonymous namespace'::SceneActionResultsCallBack::Load   bgssceneactiontimer.cpp:64

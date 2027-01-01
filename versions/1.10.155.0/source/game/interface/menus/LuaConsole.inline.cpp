@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for LuaConsole.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) Console;
+#endif
+
+#ifdef BETAVERSION
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -19,6 +23,7 @@
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemdir.h"
+#include "game/interface/menus/console.h"
 #include "game/interface/menus/consolelog.h"
 #include "shared/formcomponents/tesform.h"
 #endif

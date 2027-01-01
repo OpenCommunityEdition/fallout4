@@ -248,6 +248,9 @@ template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugD
 template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorRetargetAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::DisplayDebugText(CombatDebugText const &, void *) const;
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

@@ -46,6 +46,10 @@ BSContainer::ForEachResult RemoveTemporaryPerkVisitor::operator()(ReferenceCount
     return BSContainer::Continue;
 }
 
+bool FindReferenceCountedPerk(const ReferenceCountedPerk &arItem, BGSPerk *apPerk) {
+    return arItem.pPerk == apPerk;
+}
+
 }  // namespace
 
 void Perks::RemovePerk(Actor &arOwner, BGSPerk *apPerk) {

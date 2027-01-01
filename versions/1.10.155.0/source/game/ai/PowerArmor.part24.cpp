@@ -16,18 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1409cb2a0
-// PowerArmor::ReferenceHasBattery   powerarmor.cpp:1145
-namespace f4m_1409cb2b0 {
-void* PowerArmor_GetBatteryKeyword(void*);
-uint32_t TESObjectREFR_GetKeywordItemCount(void*, void*, int, int, int64_t);
-
-bool PowerArmor_ReferenceHasBattery(void* object)
-{
-    return TESObjectREFR_GetKeywordItemCount(object, PowerArmor_GetBatteryKeyword(object), 0, 0, 0) != 0;
-}
-}   // namespace f4m_1409cb2b0
-
 // @f4 0x1409cb2e0
 // PowerArmor::IsPowerArmorBattery   powerarmor.cpp:1314
 namespace f4m_1409cb2f0 {
@@ -69,35 +57,6 @@ bool PowerArmor_IsPowerArmorBattery(Form1409cb2f0* form)
     return false;
 }
 }   // namespace f4m_1409cb2f0
-
-// @f4 0x1409cb3a0
-// PowerArmor::GetArmorFurnitureHandle   powerarmor.cpp:1154
-namespace f4m_1409cb3b0 {
-// src: modding community (ObjectRefHandle: a 32-bit handle to a reference).
-struct RefHandleValue {
-    uint32_t value;  // 00
-};
-
-extern uint32_t BSUntypedPointerHandle_hNull;  // the null reference handle
-
-class HandleSource;
-
-// src: reasoned name. An object whose handle source is at +0x100.
-struct HandleSourceOwner {
-    char unk000[0x100];
-    HandleSource* source;  // 100
-};
-
-void ExtraDataList_GetPowerArmorHandle(HandleSource* source, RefHandleValue* handle);  // fills the handle
-
-// src: reasoned name (a getter returning a handle). Starts from the null handle and lets the source fill it.
-RefHandleValue* PowerArmor_GetArmorFurnitureHandle(RefHandleValue* handle, HandleSourceOwner* owner)
-{
-    handle->value = BSUntypedPointerHandle_hNull;
-    ExtraDataList_GetPowerArmorHandle(owner->source, handle);
-    return handle;
-}
-}   // namespace f4m_1409cb3b0
 
 // @f4 0x1409cb700
 // PowerArmor::GetInternalBodyPartForDamage   powerarmor.cpp:1110
@@ -161,98 +120,6 @@ BodyPart_1409cb710* PowerArmor_GetInternalBodyPartForDamage(Actor_1409cb710* apA
     return pParts->BGSBodyPartData_GetBodyPart((LIMB_1409cb710)apBodyPart->ucLimb);
 }
 }   // namespace f4m_1409cb710
-
-// @f4 0x1409cb790
-// PowerArmor::GetInternalHeadCondition   powerarmor.cpp:493
-namespace f4m_1409cb7a0 {
-extern "C" void* TESRace_GetBodyPartData(void* self);
-extern "C" void* BGSBodyPartData_GetBodyPart(void* self, int flag);
-
-struct Cls_1409cb7a0 {
-    uint8_t unk00[0x418];
-    void* ptr418;
-};
-
-extern "C" void* PowerArmor_GetInternalHeadCondition(Cls_1409cb7a0* self)
-{
-    void* a = TESRace_GetBodyPartData(self->ptr418);
-    if (a != nullptr) {
-        void* b = TESRace_GetBodyPartData(self->ptr418);
-        void* c = BGSBodyPartData_GetBodyPart(b, 1);
-        if (c != nullptr) {
-            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x100);
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_1409cb7a0
-
-// @f4 0x1409cb7f0
-// PowerArmor::DrainPlayerBattery   powerarmor.cpp:1452
-namespace f4m_1409cb800 {
-struct ActorValueInfo;
-
-// src: PDB 1.10.155
-enum ACTOR_VALUE_MODIFIER
-{
-    AVM_PERMANENT = 0,
-    AVM_TEMPORARY = 1,
-    AVM_DAMAGE = 2,
-};
-
-// src: PDB 1.10.155 (vtable order)
-struct ActorValueOwner
-{
-    virtual ~ActorValueOwner();                                                   // 00
-    virtual float GetActorValue(const ActorValueInfo* apInfo) const;              // 08
-    virtual float GetPermanentActorValue(const ActorValueInfo* apInfo) const;     // 10
-    virtual float GetBaseActorValue(const ActorValueInfo* apInfo) const;          // 18
-    virtual void SetBaseActorValue(const ActorValueInfo* apInfo, float afValue);  // 20
-    virtual void ModBaseActorValue(const ActorValueInfo* apInfo, float afDelta);  // 28
-    virtual void ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo* apInfo, float afDelta); // 30
-};
-
-// src: PDB 1.10.155
-struct PlayerCharacter;
-
-// src: PDB 1.10.155
-struct ActorValue;
-
-struct PowerArmor
-{
-    static void DrainPlayerBattery(float afAmountToDrain);
-};
-
-extern PlayerCharacter* pPlayer_f;  // pPlayer.m_pObject
-
-// src: PDB 1.10.155, BSTSingletonImplicit<ActorValue>::QInstance
-ActorValue* BSTSingletonImplicit_QInstance();
-// src: PDB 1.10.155, PowerArmor::GetBatteryDamageRateValue
-ActorValueInfo* PowerArmor_GetBatteryDamageRateValue();
-
-// Spends part of the fusion core charge keeping the power armor running:
-// the requested amount is scaled by the battery's damage rate, and only a
-// suit with charge left is drained.
-// src: PC_PDB_2019 0x1409cb800
-void PowerArmor::DrainPlayerBattery(float afAmountToDrain)
-{
-    PlayerCharacter* player = pPlayer_f;
-    ActorValueInfo* battery = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_QInstance()) + 0x190));
-    if ((*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(player) + 0x58)).GetActorValue(battery) > 0.0f)
-    {
-        const ActorValueInfo* batteryDamageRate = PowerArmor_GetBatteryDamageRateValue();
-        if (batteryDamageRate)
-            afAmountToDrain = afAmountToDrain * (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_f) + 0x58)).GetActorValue(batteryDamageRate);
-
-        if (afAmountToDrain > 0.0f)
-        {
-            PlayerCharacter* drained = pPlayer_f;
-            ActorValueInfo* batteryToDrain = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_QInstance()) + 0x190));
-            (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(drained) + 0x58)).ModActorValue(AVM_DAMAGE, batteryToDrain, -afAmountToDrain);
-        }
-    }
-}
-}   // namespace f4m_1409cb800
 
 // @f4 0x1409cbe80
 // PowerArmor::HandleAddWornItem   powerarmor.cpp:1596
@@ -415,64 +282,6 @@ extern "C" void PowerArmor_HandleAddWornItem(Arg0_1409cbe90* arg0, Arg1_1409cbe9
     }
 }
 }   // namespace f4m_1409cbe90
-
-// @f4 0x1409cc600
-// PowerArmor::HandleUnequipArmor   powerarmor.cpp:1614
-namespace f4m_1409cc610 {
-class ActorValueInfo;  // src: RTTI
-
-class ActorValueOwner  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void SetBaseActorValue(const ActorValueInfo* a_info, float a_value);  // 48
-};
-
-class IKeywordCheck
-{
-public:
-	virtual void Unk00();
-	virtual bool HasKeyword(void* a_keyword, void* a_data);  // 08
-};
-
-struct EffectSource
-{
-	uint8_t       unk000[0x210];
-	IKeywordCheck keywords;  // 210
-};
-
-void* PowerArmor_GetArmorKeyword();
-
-class Actor  // src: RTTI
-{
-public:
-	void DeleteModifiers(const ActorValueInfo& a_info);
-	const ActorValueInfo* GetPowerArmorConditionProtectedByArmor_f(EffectSource* a_source);
-	void PowerArmor_HandleUnequipArmor(EffectSource* a_source);
-
-	uint8_t         unk00[0x58];
-	ActorValueOwner valueOwner;  // 58
-};
-
-void Actor::PowerArmor_HandleUnequipArmor(EffectSource* a_source)
-{
-	if (a_source->keywords.HasKeyword(PowerArmor_GetArmorKeyword(), 0)) {
-		const ActorValueInfo* info = GetPowerArmorConditionProtectedByArmor_f(a_source);
-		if (info) {
-			DeleteModifiers(*info);
-			valueOwner.SetBaseActorValue(info, 0.0f);
-		}
-	}
-}
-}   // namespace f4m_1409cc610
 
 // @f4 0x1409cc7c0
 // PowerArmor::HandleLeaveHigh   powerarmor.cpp:1663
@@ -1681,17 +1490,6 @@ void ResetActorInPowerArmor(Actor &arWearer, bool abRemoveItems) {
 } // namespace PowerArmor
 }   // namespace f4m_1409ce320
 
-// @f4 0x1409cf540
-// PowerArmor::HandleFurniture3DLoad   powerarmor.cpp:2909
-namespace f4m_1409cf550 {
-void PowerArmor_SyncFurnitureVisualsToInventory(void*, int, int, int);
-
-void PowerArmor_HandleFurniture3DLoad(void* apArg1)
-{
-    PowerArmor_SyncFurnitureVisualsToInventory(apArg1, 0, 0, 0);
-}
-}   // namespace f4m_1409cf550
-
 // @f4 0x1409cf9f0
 // PowerArmor::GetMobilityCrippled   powerarmor.cpp:610
 namespace f4m_1409cfa00 {
@@ -2095,29 +1893,6 @@ int lambda_24d552ec_op_call(__int64 obj, __int64 obj2)
     return 1;
 }
 }   // namespace f4m_1409d1130
-
-// @f4 0x1409d13c0
-// PowerArmor::InitializePowerArmorRaceExtra   powerarmor.cpp:438
-namespace f4m_1409d13d0 {
-class LinkedObject;
-class ComputedValue;
-
-ComputedValue* PowerArmor_GetPowerArmorRace(void* object);                       // computes a value for the object
-void* ExtraDataList_SetPowerArmorRace(LinkedObject* linked, ComputedValue* value);  // applies it to the linked object
-
-// src: reasoned name. An object with a linked object at +0x100.
-struct LinkOwner {
-    char unk000[0x100];
-    LinkedObject* linked;  // 100
-};
-
-// src: reasoned name. Computes the owner's value and applies it to its linked object.
-void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
-{
-    ComputedValue* value = PowerArmor_GetPowerArmorRace(owner);
-    return ExtraDataList_SetPowerArmorRace(owner->linked, value);
-}
-}   // namespace f4m_1409d13d0
 
 // @f4 0x1409d13f0
 // PowerArmor::GetFirstRequiredItem   powerarmor.cpp:448
@@ -3117,55 +2892,6 @@ namespace PowerArmor {
 }
 }   // namespace f4m_1409d20a0
 
-// @f4 0x1409d2870
-// PowerArmor::EventHandler::ProcessEvent   powerarmor.cpp:1025
-namespace f4m_1409d2880 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-    uint8_t unk1b[0xe5];
-    void* extraList;
-};
-
-struct Actor : TESForm {
-};
-
-inline Actor* AsActor(TESForm* form) { return form->formType == 0x41 ? static_cast<Actor*>(form) : 0; }
-
-class ConditionCheck {
-public:
-    virtual void Unk00();
-    virtual bool Evaluate(void* context, void* unused);
-};
-
-struct ConditionOwner {
-    uint8_t unk00[0x50];
-    ConditionCheck check;
-};
-
-struct ConditionPair {
-    ConditionOwner* owner;
-    TESForm* target;
-};
-
-void* PowerArmor_GetPreventExitTriggerKeyword();
-bool PowerArmor_QActorInPowerArmor(Actor* actor);
-void ExtraDataList_SetCanExitPowerArmor(void* extraList, void* unused);
-
-// Visitor: refreshes the target actor when the owner's condition passes; always continues.
-uint32_t PowerArmor_EventHandler_ProcessEvent(void* unused, ConditionPair* pair) {
-    ConditionOwner* owner = pair->owner;
-    if (owner && pair->target) {
-        if (owner->check.Evaluate(PowerArmor_GetPreventExitTriggerKeyword(), 0)) {
-            if (AsActor(pair->target) && PowerArmor_QActorInPowerArmor(AsActor(pair->target))) {
-                ExtraDataList_SetCanExitPowerArmor(pair->target->extraList, 0);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1409d2880
-
 // @f4 0x1409d2900
 // PowerArmor::EventHandler::ProcessEvent   powerarmor.cpp:1038
 namespace f4m_1409d2910 {
@@ -3295,46 +3021,6 @@ BSEventNotifyControl EventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEv
 
 }
 }   // namespace f4m_1409d2910
-
-// @f4 0x1409d2990
-// PowerArmor::EventHandler::AddListener   powerarmor.cpp:862
-namespace f4m_1409d29a0 {
-struct LockGuard {
-    explicit LockGuard(BSSpinLock* l) : target(l) {
-        target->Lock();
-    }
-    ~LockGuard() {
-        if (target) {
-            target->Unlock();
-        }
-    }
-    BSSpinLock* target;
-};
-
-struct Obj_1409d29a0 {
-    uint8_t sub00[8];
-    uint8_t sub08[8];
-    uint8_t sub10[8];
-    BSSpinLock lock;
-    int32_t count;
-};
-
-extern "C" {
-void TESObjectREFR_Events_RegisterForHit(void* p);
-void TESObjectREFR_Events_RegisterForTriggerEnter(void* p);
-void TESObjectREFR_Events_RegisterForTriggerLeave(void* p);
-}
-
-void PowerArmor_EventHandler_AddListener(Obj_1409d29a0* self) {
-    LockGuard guard(&self->lock);
-    if (self->count == 0) {
-        TESObjectREFR_Events_RegisterForHit(self->sub00);
-        TESObjectREFR_Events_RegisterForTriggerEnter(self->sub08);
-        TESObjectREFR_Events_RegisterForTriggerLeave(self->sub10);
-    }
-    ++self->count;
-}
-}   // namespace f4m_1409d29a0
 
 // @f4 0x1409d2a10
 // PowerArmor::EventHandler::RemoveListener   powerarmor.cpp:878
@@ -5636,47 +5322,6 @@ unsigned int lambda_ce0f86c7_op_call(Object* apThis, unsigned __int64 auiArg1)
 	return 1;
 }
 }   // namespace f4m_1409d51c0
-
-// @f4 0x1409d5210
-// `anonymous namespace'::RemoveArmorFromBiped   powerarmor.cpp:3109
-namespace f4m_1409d5220 {
-class DispatchInterface1409d5220_2a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-uint64_t BipedAnim_RemovePart(uint64_t, uint32_t, uint8_t);
-
-void RemoveArmorFromBiped_f(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value61 == 0) {
-        return;
-    } else {
-        uint32_t loopValue1 = 0;
-        for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1e0);
-            const uint64_t callResult421 = reinterpret_cast<DispatchInterface1409d5220_2a*>(arg1 + 0x1e0)->Invoke(loopValue1);
-            if (!(static_cast<uint8_t>(callResult421) == 0)) {
-                const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg2);
-                BipedAnim_RemovePart(value491, loopValue1, 1);
-            }
-            loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < 0x2c) {
-                continue;
-            } else {
-                return;
-            }
-        }
-    }
-}
-}   // namespace f4m_1409d5220
 
 // @f4 0x1409d54d0
 // <lambda_9b45627d313426539d5fe5fa7caef8fd>::operator()   powerarmor.cpp:3309
@@ -12163,24 +11808,6 @@ unsigned int LoadedReferenceMap::GetCount()
 }
 }   // namespace f4m_1409dcc40
 
-// @f4 0x1409dce30
-// ActorValue::QPOWER_ARMOR_BATTERY   actorvalue.h:241
-namespace f4m_1409dce40 {
-// src: reasoned name. The object whose pointer at +0x190 is returned.
-struct ProvidedState {
-    char unk000[0x190];
-    void* value;  // 190
-};
-
-ProvidedState* BSTSingletonImplicit_QInstance();  // the state object
-
-// src: reasoned name. Returns the state's value at +0x190.
-void* ActorValue_QPOWER_ARMOR_BATTERY()
-{
-    return BSTSingletonImplicit_QInstance()->value;
-}
-}   // namespace f4m_1409dce40
-
 // @f4 0x1409dce50
 // ActorValue::QPOWER_ARMOR_HEAD_CONDITION   actorvalue.h:242
 namespace f4m_1409dce60 {
@@ -12330,29 +11957,6 @@ void* FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
 }
 }   // namespace f4m_1409dd040
 
-// @f4 0x1409dd050
-// `anonymous namespace'::RemoveLeveledExtraFunctor::WriteDataImpl   powerarmor.cpp:2498
-namespace f4m_1409dd060 {
-// RemoveLeveledExtraFunctor_WriteDataImpl: 9 bytes, `anonymous namespace'::RemoveLeveledExtraFunctor, virtual function slot 0.
-// Tails the extra-data removal over the ExtraDataList held at offset 0x18 of the third argument.
-class ExtraDataList;
-
-// The argument block that carries an ExtraDataList pointer at offset 0x18.
-struct Unk18 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    ExtraDataList* unk18;
-};
-
-// The extra-data removal this functor tails into.
-bool ExtraDataList_RemoveLevelItemExtra(ExtraDataList*);
-
-bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Unk18* c) {
-    return ExtraDataList_RemoveLevelItemExtra(c->unk18);
-}
-}   // namespace f4m_1409dd060
-
 // @f4 0x142a74270
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a74280 {
@@ -12453,19 +12057,6 @@ void init_LoadWatcher()
 }
 }   // namespace f4m_142a743b0
 
-// @f4 0x142a74480
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a74490 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a74490
-
 // @f4 0x142a744c0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a744d0 {
@@ -12477,38 +12068,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a744d0
-
-// @f4 0x142a74830
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a74840 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a5f644;
-extern float DAT_145a5f648;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a5f644 = fBS2HkScaleSC_f;
-	DAT_145a5f648 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a74840
-
-// @f4 0x142a74860
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a74870 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a5f634;
-extern float DAT_145a5f638;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a5f634 = fHk2BSScaleSC;
-	DAT_145a5f638 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a74870
 
 // @f4 0x142bc6430
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

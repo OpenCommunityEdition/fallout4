@@ -21,6 +21,13 @@ bool CombatBehaviorEquipContext::EquipItem() {
     return true;
 }
 
+void CombatBehaviorEquipContext::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatBehaviorContext<CombatBehaviorEquipContext>::SaveGame(apSaveGameBuffer);
+    CombatFormObject::Save(apSaveGameBuffer, spItem);
+    apSaveGameBuffer->SaveData(&uiSlot, sizeof(uiSlot), 0);
+    apSaveGameBuffer->SaveData(&bEquipped, sizeof(bEquipped), 0);
+}
+
 void CombatBehaviorEquipContext::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,
         CombatBehaviorContextBase> >::LoadGame(apLoadGameBuffer);

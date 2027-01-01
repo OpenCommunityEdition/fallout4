@@ -79,8 +79,6 @@
 "?Render_DICommandQueue_dtor@f4m_1423f4b70@@YAXPEAX@Z": "??1DICommandQueue@Render@Scaleform@@UEAA@XZ",
 "?Render_DICommandQueue_scalar_deleting_destructor@f4m_1423f4b70@@YAPEAXPEAXI@Z": "??_EDICommandQueue@Render@Scaleform@@UEAAPEAXI@Z",
 "?Render_DICommand_executeHWHelper@f4m_1423f6080@@YAE_K00@Z": "?executeHWHelper@DICommand@Render@Scaleform@@IEBA_NAEAUDICommandContext@23@PEAVDrawableImage@23@@Z",
-"?Render_DIQueuePage_destroyAndGetNext@f4m_1423f6020@@YAPEAUSource_1423f6020@1@PEAUOwner_1423f6020@1@PEAU21@@Z": "?destroyAndGetNext@DIQueuePage@Render@Scaleform@@QEAAPEAUDICommand@23@PEAU423@@Z",
-"?Render_DIQueuePage_getNext@RecordBuffer@f4m_1423f6310@@QEBAPEAVBufferRecord@2@PEAV32@@Z": "?getNext@DIQueuePage@Render@Scaleform@@QEAAPEAUDICommand@23@PEAU423@@Z",
 "?Render_DrawableImage_addToGPUModifiedListRT@f4m_1423f6080@@YA_K_K@Z": "?addToGPUModifiedListRT@DrawableImage@Render@Scaleform@@IEAAXXZ",
 "?Render_DrawableImage_unmapTextureRT@f4m_1423f6080@@YA_K_K@Z": "?unmapTextureRT@DrawableImage@Render@Scaleform@@IEAAXXZ",
 "?Render_Matrix3x4_Identity@f4m_142b36530@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",

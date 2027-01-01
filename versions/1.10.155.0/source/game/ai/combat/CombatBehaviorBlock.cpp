@@ -1,3 +1,4 @@
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combataiformulas.h"
 #include "game/ai/combat/combatbehaviorblock.h"
 #include "game/ai/combat/combatbehaviorblock.local.h"

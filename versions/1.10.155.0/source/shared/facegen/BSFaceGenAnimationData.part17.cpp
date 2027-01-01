@@ -781,40 +781,6 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
 }
 }   // namespace f4m_140669050
 
-// @f4 0x140669690
-// `anonymous namespace'::BlendInLipFile   bsfacegenanimationdata.cpp:412
-namespace f4m_1406696a0 {
-// BlendInLipFile_f: 287 bytes.
-// Real name (PC_PDB_2019): `anonymous namespace'::BlendInLipFile
-// Declaration: void `anonymous namespace'::BlendInLipFile(float afWeight, float afWeightLips, float* apModify, unsigned int auiNumValues, bool abGenerated)
-// Original source file: Shared/FaceGen/BSFaceGenAnimationData.cpp
-// Tag it: // src: PC_PDB_2019 0x1406696a0
-// Read it with `python3 f4check.py --disasm 0x1406696a0` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
-
-// src: PC_PDB_2019 0x1406696a0
-
-namespace {
-typedef struct {
-    unsigned char generated;
-    unsigned char pad[15];
-} LipEntry;
-}
-
-extern "C" const LipEntry DAT_145a00f08[];
-
-namespace {
-void BlendInLipFile(float afWeight, float afWeightLips, float* apModify,
-                    unsigned int auiNumValues, bool abGenerated)
-{
-    unsigned int i = 0;
-    for (; i < auiNumValues; ++i) {
-        apModify[i] *= (abGenerated && !DAT_145a00f08[i].generated) ? afWeightLips : afWeight;
-    }
-}
-}
-}   // namespace f4m_1406696a0
-
 // @f4 0x140669c80
 // BSFaceGenAnimationData::`scalar deleting destructor'
 namespace f4m_140669c90 {

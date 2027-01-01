@@ -1,8 +1,10 @@
 #include "bssystem/bsbtar.h"
 #include "bssystem/bsfixedstring.h"
 
-BTar::SourceFile::SourceFile(const BSFixedString &aFileOnDisk) : FileOnDisk(aFileOnDisk), TarName(aFileOnDisk) {
-}
+namespace BTar {
 
-BTar::SourceFile::SourceFile(const BSFixedString &aFileOnDisk, const BSFixedString &aTarName) : FileOnDisk(aFileOnDisk), TarName(aTarName) {
-}
+SourceFile::SourceFile(const BSFixedString &aFileOnDisk) : FileOnDisk(aFileOnDisk), TarName(aFileOnDisk) {}
+
+SourceFile::SourceFile(const BSFixedString &aFileOnDisk, const BSFixedString &aTarName) : FileOnDisk(aFileOnDisk), TarName(aTarName) {}
+
+}  // namespace BTar

@@ -576,20 +576,6 @@ const char* BSstristr(const char* apString1, const char* apString2)
 }
 }   // namespace f4m_140053f30
 
-// @f4 0x140054080
-// BSShaderProperty::GetFlag   bsshaderproperty.h:660
-namespace f4m_140054080 {
-struct RuntimeBitMaskOwner;
-
-// src: reasoned name; tests the selected bit of the runtime mask.
-bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index)
-{
-    const uint64_t* mask = reinterpret_cast<const uint64_t*>(
-        reinterpret_cast<const uint8_t*>(object) + 0x30);
-    return (*mask & (uint64_t(1) << index)) > 0;
-}
-}   // namespace f4m_140054080
-
 // @f4 0x140054170
 // BSShaderProperty::MakeUnique   bsshaderproperty.h:479
 namespace f4m_140054170 {

@@ -5437,13 +5437,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_2(BSQueuedResourceC
 }
 }   // namespace f4m_141295090
 
-// @f4 0x141295840
-// nsInventory3DManager::NewInventoryMenuItemLoadTask::QModelHandles   inventory3dmanager.h:268
-namespace f4m_141295850 {
-struct Obj { char m_pad[1]; };
-Obj* nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles(Obj* self) { return (Obj*)((char*)self + 0x88); }
-}   // namespace f4m_141295850
-
 // @f4 0x141295b20
 // BSTArray<LoadedInventoryModel,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
 namespace f4m_141295b30 {

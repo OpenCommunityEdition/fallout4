@@ -105,34 +105,6 @@ void NiObjectNET::PostLinkObject(NiStream &kStream) {
     NiObject::PostLinkObject(kStream);
 }
 
-bool NiObjectNET::IsEqual(NiObject *pkObject) {
-    if (!NiObject::IsEqual(pkObject))
-        return false;
-    if (operator!=(m_kName, static_cast<NiObjectNET *>(pkObject)->m_kName))
-        return false;
-    NiTimeController *pkControl0 = m_spControllers;
-    NiTimeController *pkControl1 = static_cast<NiObjectNET *>(pkObject)->m_spControllers;
-    unsigned int uiControlCount1;
-    if (pkControl0)
-        uiControlCount1 = pkControl0->ItemsInList();
-    else
-        uiControlCount1 = 0;
-    unsigned int uiControlCount0;
-    if (pkControl1)
-        uiControlCount0 = pkControl1->ItemsInList();
-    else
-        uiControlCount0 = 0;
-    if (uiControlCount1 != uiControlCount0)
-        return false;
-    while (pkControl0 && pkControl1) {
-        if (!pkControl0->IsEqual(pkControl1))
-            return false;
-        pkControl0 = pkControl0->GetNext();
-        pkControl1 = pkControl1->GetNext();
-    }
-    return true;
-}
-
 void NiObjectNET::MoveExtraDataFrom(NiObjectNET &arFrom) {
     NiExtraDataContainer *pExtra2 = arFrom.pExtra;
     if (pExtra2) {

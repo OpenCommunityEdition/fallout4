@@ -4,40 +4,6 @@
 #include <stdarg.h>
 #include <string.h>
 
-// @f4 0x14226afb0
-// Scaleform::GFx::FontHandle::FontHandle   gfx_fontmanager.h:59
-namespace f4m_14226afc0 {
-extern uint8_t DAT_142edf9d0;
-
-void Text_FontHandle_ctor(void* self, void* a2, void* a3, void* a4, uint32_t a5);
-void GFx_Resource_AddRef(void* object);
-
-struct Constructed_14226afc0
-{
-    void* vtable;        
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;         
-};
-
-Constructed_14226afc0* GFx_FontHandle_ctor(Constructed_14226afc0* self, void* a2, void* a3, void* a4, uint32_t a5, void* a6)
-{
-    Text_FontHandle_ctor(self, a2, a3, a4, a5);
-
-    self->vtable = &DAT_142edf9d0;
-
-    if (a6 != 0)
-        GFx_Resource_AddRef(a6);
-
-    self->unk38 = a6;
-    return self;
-}
-}   // namespace f4m_14226afc0
-
 // @f4 0x14226b000
 // Scaleform::Render::Text::FontHandle::FontHandle   text_fontmanager.h:73
 namespace f4m_14226b010 {

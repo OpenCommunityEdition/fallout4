@@ -12,6 +12,7 @@ namespace bnet { namespace CustomData { class __declspec(dllexport) ObjectValue;
 #include <xmemory0>
 #include <xtr1common>
 #include "bscore/bscoremath.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bscoreservicesmanager.h"
 #include "bsplatform/bsplatformdefs.h"
@@ -169,6 +170,8 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>> bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>::MakePtr();
+template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>> && bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::Status::ExtServerStatusResult> && bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>::MoveData();
 template bnet::CMS::Message * bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>::StaticBuffer(unsigned __int64);
 template bool std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
@@ -422,6 +425,7 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::CustomData::Value>
 template bnet::UniquePtr<bnet::CustomData::Value> bnet::CustomData::ElementalValue<3>::MakePtr();
 template bnet::UniquePtr<bnet::CustomData::Value> bnet::CustomData::FixedStringValue<128>::MakePtr();
 template bnet::UniquePtr<bnet::CustomData::Value> bnet::CustomData::NumericValue<3>::MakePtr();
+template bnet::UniquePtr<bnet::CustomData::Value> && bnet::Callback<bnet::UniquePtr<bnet::CustomData::Value>, bnet::HttpResponseInfo>::MoveData();
 template void bnet::_impl::FixedWString<48, 1, 1, bnet::_impl::StdAllocator<wchar_t>>::Set(char const *);
 template void bnet::_impl::FixedWString<4048, 1, 1, bnet::_impl::StdAllocator<wchar_t>>::Set(char const *);
 template bnet::HttpHeader<bnet::NetString<48, 1, 1>, bnet::NetString<4048, 1, 1>> * bnet::_impl::FixedVector<bnet::HttpHeader<bnet::NetString<48, 1, 1>, bnet::NetString<4048, 1, 1>>, 16, 1, bnet::_impl::StdAllocator<bnet::HttpHeader<bnet::NetString<48, 1, 1>, bnet::NetString<4048, 1, 1>>>>::StaticBuffer(unsigned __int64);

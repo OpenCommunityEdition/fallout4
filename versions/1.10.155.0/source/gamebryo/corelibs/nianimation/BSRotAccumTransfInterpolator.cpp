@@ -10,8 +10,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator() : NiTransformInterpolator(0), PrevKeyRot(NiQuaternion::IDENTITY) {
-}
+BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator() : NiTransformInterpolator(0), PrevKeyRot(NiQuaternion::IDENTITY) {}
 
 BSRotAccumTransfInterpolator::~BSRotAccumTransfInterpolator() {
 }
@@ -42,8 +41,5 @@ bool BSRotAccumTransfInterpolator::IsEqual(NiObject *apObject) {
 
 void BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator *pkDest, NiCloningProcess &kCloning) {
     NiTransformInterpolator::CopyMembers(pkDest, kCloning);
-    pkDest->PrevKeyRot.m_fW = PrevKeyRot.m_fW;
-    pkDest->PrevKeyRot.m_fX = PrevKeyRot.m_fX;
-    pkDest->PrevKeyRot.m_fY = PrevKeyRot.m_fY;
-    pkDest->PrevKeyRot.m_fZ = PrevKeyRot.m_fZ;
+    pkDest->PrevKeyRot = PrevKeyRot;
 }

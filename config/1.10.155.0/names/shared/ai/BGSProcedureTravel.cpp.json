@@ -136,7 +136,6 @@
 "?Actor_CanUseMount@f4m_140702470@@YA_NPEAUTarget_140702470@1@@Z": "?CanUseMount@Actor@@QEBA_NXZ",
 "?Actor_FindHorsetoRideOnLoad@f4m_140702470@@YAXPEAUTarget_140702470@1@@Z": "?FindHorsetoRideOnLoad@Actor@@QEAAXXZ",
 "?Actor_GetProcessLevel@f4m_140702790@@YAIPEAUType2_0@1@@Z": "?GetProcessLevel@Actor@@QEBA?AW4PROCESS_TYPE@@XZ",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_140704f40@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_6de19dfe36d615ea96ce9e7b43abd9c7>@@V<lambda_650ba21a67142562768d497462101141>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_6de19dfe36d615ea96ce9e7b43abd9c7>@@AEBV<lambda_650ba21a67142562768d497462101141>@@@Z",
 "?BGSLoadGameBuffer_LoadStringA@BGSLoadGameBuffer@f4m_140702a00@@QEAAXAEAVBSFixedString@2@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
 "?BGSProcedureTravelExecState_Process@f4m_140702790@@YA_K_KPEAUArg1@1@E@Z": "?Process@BGSProcedureTravelExecState@@QEAAXAEAVBGSProcessContext@@_N@Z",
 "?BGSProcedureTravelExecState_ProcessHigh@f4m_140702790@@YA_K_KPEAUArg1@1@I@Z": "?ProcessHigh@BGSProcedureTravelExecState@@IEAAXAEAVBGSProcessContext@@_N@Z",

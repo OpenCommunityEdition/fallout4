@@ -20,8 +20,8 @@ void NiTextKeyExtraData::LinkObject(NiStream &stream) {
 bool NiTextKeyExtraData::RegisterStreamables(NiStream &stream) {
     if (!NiExtraData::RegisterStreamables(stream))
         return false;
-    for (unsigned int uiI = 0; uiI < m_uiNumKeys; ++uiI)
-        m_pKeys[uiI].RegisterStreamables(stream);
+    for (unsigned int j = 0; j < m_uiNumKeys; ++j)
+        m_pKeys[j].RegisterStreamables(stream);
     return true;
 }
 

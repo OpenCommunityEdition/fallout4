@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSaveLoadInitialData;
 class __declspec(dllexport) BGSLoadFormData;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSChangeFlags;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -20,6 +23,9 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "game/savegame/bgssaveloadinitialdata.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#ifdef BETAVERSION
+#include "game/savegame/bgschangeflags.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

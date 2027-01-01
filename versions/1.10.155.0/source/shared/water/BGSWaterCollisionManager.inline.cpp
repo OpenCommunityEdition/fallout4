@@ -5,6 +5,7 @@ class __declspec(dllexport) PlayerCamera;
 namespace BGSWaterCollisionManager { class __declspec(dllexport) BGSWaterUpdateI; }
 namespace BSCurrent { class __declspec(dllexport) Point; }
 class __declspec(dllexport) TESWaterForm;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkVector4f;
 
@@ -16,6 +17,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
@@ -102,6 +104,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId
 template bool BSTSetBase<BSTSetTraits<hknpBodyId, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::RemoveElement(hknpBodyId const &);
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::RemoveImpl(hknpBodyId const &);
+template struct Emit<void (TESObjectREFR::*)(), &TESObjectREFR::ResetRelevantWaterData>;
 template struct Emit<void (TESObjectREFR::*)(float, bool), &TESObjectREFR::SetRelevantWaterHeight>;
 template struct Emit<void (TESObjectREFR::*)(TESWaterForm *), &TESObjectREFR::SetRelevantWaterType>;
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::begin();

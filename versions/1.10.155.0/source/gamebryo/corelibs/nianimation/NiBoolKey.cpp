@@ -2,7 +2,6 @@
 #include "gamebryo/corelibs/nianimation/niboolkey.h"
 #include "gamebryo/corelibs/nianimation/niboolkey.local.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern int NiBoolKeyautoloaderresult;
 extern bool bRegistered;
@@ -50,13 +49,4 @@ NiAnimationKey *NiBoolKey::CreateFromStream(NiStream &, unsigned int) {
 }
 
 void NiBoolKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
-}
-
-void NiBoolKey::LoadBinary(NiStream &stream) {
-    unsigned char bBool;
-    NiBinaryStream *pBinaryStream = &stream.Istr();
-    pBinaryStream->Read(this, 4);
-    NiBinaryStream *pBinaryStream2 = &stream.Istr();
-    pBinaryStream2->Read(&bBool, 1);
-    m_bBool = bBool != 0;
 }

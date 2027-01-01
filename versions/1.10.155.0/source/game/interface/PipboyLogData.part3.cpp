@@ -240,35 +240,6 @@ void PipboyLogData::PipboyLogData_DoClearData() {
 }
 }   // namespace f4m_140c1dd90
 
-// @f4 0x140c1de20
-// PipboyLogData::DoClearSink   pipboylogdata.cpp:115
-namespace f4m_140c1de30 {
-uint32_t TESObjectREFR_Events_UnregisterForTrackedStatsEvent(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyLogData_DoClearSink(char* arg0)
-{
-    if (arg0 != 0) {
-        return TESObjectREFR_Events_UnregisterForTrackedStatsEvent((arg0 + 0x98));
-    }
-    return TESObjectREFR_Events_UnregisterForTrackedStatsEvent(arg0);
-}
-}   // namespace f4m_140c1de30
-
-// @f4 0x140c1de40
-// PipboyLogData::ProcessEvent   pipboylogdata.cpp:163
-namespace f4m_140c1de50 {
-void PipboyLogData_UpdateStat(char*, char*, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyLogData_ProcessEvent(char* arg0, char* arg1)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    PipboyLogData_UpdateStat((arg0 - 0x98), arg1, value1);
-    return 0;
-}
-}   // namespace f4m_140c1de50
-
 // @f4 0x140c1ded0
 // PipboyLogData::UpdateStat   pipboylogdata.cpp:144
 namespace f4m_140c1dee0 {

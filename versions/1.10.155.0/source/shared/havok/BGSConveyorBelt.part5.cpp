@@ -12,18 +12,6 @@
 #include "BSFixedString.h"
 #include "BSExtraData.h"
 
-// @f4 0x140056dc0
-// BGSConveyorBelt::ContainsConveyorBelt   bgsconveyorbelt.cpp:427
-namespace f4m_140056dc0 {
-extern "C" void* BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d);
-extern "C" char ConveyorBeltsNodeNameSC_f;
-bool BGSConveyorBelt_ContainsConveyorBelt(void* a)
-{
-    void* r = BSUtilities_GetObjectByName(a, &ConveyorBeltsNodeNameSC_f, true, true);
-    return r != nullptr;
-}
-}   // namespace f4m_140056dc0
-
 // @f4 0x140056df0
 // BGSConveyorBelt::Add   bgsconveyorbelt.cpp:449
 namespace f4m_140056df0 {
@@ -1071,27 +1059,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_destructor(void* apArg1, int 
 }
 }   // namespace f4m_140058a30
 
-// @f4 0x140058c10
-// TESObjectREFR::GetLoadedDataFlag   tesobjectrefr.h:1526
-namespace f4m_140058c10 {
-struct Sub58c10 {
-    char pad[0x20];
-    uint16_t flags;
-};
-struct T58c10 {
-    char pad[0xf0];
-    Sub58c10* sub;
-};
-
-bool TESObjectREFR_GetLoadedDataFlag(T58c10* self, uint32_t mask) {
-    Sub58c10* s = self->sub;
-    bool result = false;
-    if (s)
-        result = (mask & s->flags) != 0;
-    return result;
-}
-}   // namespace f4m_140058c10
-
 // @f4 0x140058cb0
 // BGSConveyorBelt::ConveyorBelt::GetType   bgsconveyorbelt.cpp:403
 namespace f4m_140058cb0 {
@@ -2034,17 +2001,6 @@ void BSFixedString_dtor(void *object);
 
 void BGSConveyorBelt_destroy_ConveyorBeltVelocityNodeNameSC() { BSFixedString_dtor(&ConveyorBeltVelocityNodeNameSC_f); }
 }   // namespace f4m_142b529b0
-
-// @f4 0x142b529b0
-// BGSConveyorBelt::`dynamic atexit destructor for 'ConveyorBeltsNodeNameSC''
-namespace f4m_142b529c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ConveyorBeltsNodeNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void BGSConveyorBelt_destroy_ConveyorBeltsNodeNameSC() { BSFixedString_dtor(&ConveyorBeltsNodeNameSC_f); }
-}   // namespace f4m_142b529c0
 
 // @f4 0x142b529c0
 // BGSConveyorBelt::`dynamic atexit destructor for 'registerConveyorBelt''

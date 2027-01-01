@@ -25,6 +25,7 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/types/hkbasedefs.h"
 #endif
 
 #ifdef BETAVERSION
@@ -48,6 +49,7 @@ template void hkVector4f::setHorizontalMax<3>(hkVector4f const &);
 template hkArray<int, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkArray<int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::hkArrayBase();
+template hkDebugOnlyMember<hkGeometry>::hkDebugOnlyMember();
 template hkGeometryProcessing::HashTable<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>::~HashTable();
 template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Triangle, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Triangle, 32, hkContainerHeapAllocator>>::~List();
 template hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::~List();

@@ -25,6 +25,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #include "bscore/bscoreutils.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -35,6 +36,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #include "bsresource/bsresourcestreamer.h"
 #include "bsresource/bsresourceutil.h"
 #include "game/ai/aiprocess.h"
+#include "game/interface/menus/console.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/heapmh/heapmh_sysallocmalloc.h"
 #include "scaleform/kernel/sf_sysalloc.h"
@@ -46,6 +48,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/misc/lipsynchanim.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -102,6 +105,7 @@ template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::E
 template bool BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator!() const;
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator->() const;
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::Acquire(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *const &);
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (*)(), &Console::GetTargetREFR>;
 template Scaleform::SysAlloc * Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::InitSystemSingleton();
 template void BSResource::EntryBucketQueue<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, 2>::Push(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, unsigned int);
 template LipSynchAnim *const & BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>::QData() const;

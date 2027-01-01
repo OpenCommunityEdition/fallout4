@@ -1,3 +1,4 @@
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesraceform.h"
 #include "shared/tesforms/character/tesrace.h"
 
@@ -8,6 +9,12 @@ void TESRaceForm::InitializeDataComponent() {
 }
 
 void TESRaceForm::ClearDataComponent() {}
+
+void TESRaceForm::CopyComponent(BaseFormComponent *apCopyFC) {
+    TESRaceForm *pcopy = dynamic_cast<TESRaceForm *>(apCopyFC);
+    if (pcopy)
+        SetFormRace(pcopy->pFormRace);
+}
 
 bool TESRaceForm::SwitchRace(TESRace *apRace) {
     pFormRace = apRace;

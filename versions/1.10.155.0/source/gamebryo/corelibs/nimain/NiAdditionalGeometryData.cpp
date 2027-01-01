@@ -3,7 +3,6 @@
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void *_NiMalloc(unsigned __int64);
@@ -171,23 +170,4 @@ void NiAdditionalGeometryData::LinkObject(NiStream &kStream) {
 
 bool NiAdditionalGeometryData::RegisterStreamables(NiStream &kStream) {
     return NiObject::RegisterStreamables(kStream);
-}
-
-void NiAdditionalGeometryData::SaveBinary(NiStream &kStream) {
-    NiObject::SaveBinary(kStream);
-    NiBinaryStream *writer = &kStream.Ostr();
-    writer->Write(&m_usVertexCount, 2);
-    unsigned int uivalue = m_uiDataStreamCount;
-    NiBinaryStream *writer2 = &kStream.Ostr();
-    writer2->Write(&uivalue, 4);
-    for (unsigned int ui = 0; ui < m_uiDataStreamCount; ++ui)
-        m_pkDataStreamEntries[ui].SaveBinary(kStream);
-    uivalue = 1;
-    NiBinaryStream *writer3 = &kStream.Ostr();
-    writer3->Write(&uivalue, 4);
-    bool present = DataBlock.m_pucDataBlock != 0;
-    NiBinaryStream *writer4 = &kStream.Ostr();
-    writer4->Write(&present, 1);
-    if (present)
-        DataBlock.SaveBinary(kStream, m_pkDataStreamEntries, m_uiDataStreamCount, m_usVertexCount);
 }

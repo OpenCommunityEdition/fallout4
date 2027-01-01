@@ -2992,46 +2992,6 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_destructor(void* apA
 }
 }   // namespace f4m_1412e74e0
 
-// @f4 0x1412e7530
-// BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1412e7540 {
-// An object with an intrusive reference count at +4.
-struct CountedObject_1412e7540 {
-    uint32_t m_unk00;
-    volatile long m_refCount;
-};
-
-// A smart pointer to such an object: copying it takes a reference.
-struct CountedPointer_1412e7540 {
-    CountedObject_1412e7540* m_object;
-
-    CountedPointer_1412e7540(const CountedPointer_1412e7540& a_rhs) :
-        m_object(a_rhs.m_object)
-    {
-        if (a_rhs.m_object)
-            _InterlockedIncrement(&a_rhs.m_object->m_refCount);
-    }
-};
-
-// A BSTArray of such smart pointers on the heap allocator.
-struct CountedPointerArray_1412e7540 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    uint32_t BSTArray_Add(const CountedPointer_1412e7540& a_item);
-};
-
-// Appends a copy of a_item (taking a reference); returns its index, or -1 when the array could not grow.
-uint32_t CountedPointerArray_1412e7540::BSTArray_Add(const CountedPointer_1412e7540& a_item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer_1412e7540));
-    if (index != 0xFFFFFFFF)
-        new (static_cast<CountedPointer_1412e7540*>(allocator.data) + index) CountedPointer_1412e7540(a_item);
-    return index;
-}
-}   // namespace f4m_1412e7540
-
 // @f4 0x1412e7d30
 // GameScript::`anonymous namespace'::FindActiveEffectFunctor::QEffect   bgsgamescripthandlepolicy.cpp:635
 namespace f4m_1412e7d40 {

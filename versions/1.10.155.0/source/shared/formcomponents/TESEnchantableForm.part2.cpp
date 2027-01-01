@@ -5,29 +5,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140150410
-// TESEnchantableForm::TESEnchantableForm   tesenchantableform.cpp:28
-namespace f4m_140150420 {
-extern void* DAT_142c59048[]; // ??_7TESEnchantableForm@@6B@
-
-class TESEnchantableForm {
-public:
-    TESEnchantableForm* TESEnchantableForm_ctor();
-
-    void**   vtable;      // 0x00
-    void*    enchantment; // 0x08
-    uint32_t castingType; // 0x10
-};
-
-TESEnchantableForm* TESEnchantableForm::TESEnchantableForm_ctor()
-{
-    castingType = 3;
-    vtable = DAT_142c59048;
-    memset(&enchantment, 0, 8);
-    return this;
-}
-}   // namespace f4m_140150420
-
 // @f4 0x140150470
 // TESEnchantableForm::InitComponent   tesenchantableform.cpp:126
 namespace f4m_140150480 {
@@ -76,58 +53,6 @@ void TESEnchantableForm_InitComponent(EnchantmentSlot* slot, TESForm* form)
     }
 }
 }   // namespace f4m_140150480
-
-// @f4 0x140150530
-// TESEnchantableForm::CopyComponent   tesenchantableform.cpp:70
-namespace f4m_140150540 {
-// Copies the enchantment, its amount and the casting type of another enchantable-form component, when the other
-// component is one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class TESForm;
-
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
-
-class EnchantmentItem;
-
-// src: RTTI (TESEnchantableForm); its slot and fields after CommonLibF4 FormComponents.h.
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    virtual int GetCastingType() const;   // slot 07
-
-    void TESEnchantableForm_CopyComponent(BaseFormComponent* copy);
-
-    EnchantmentItem* formEnchanting;
-    uint16_t castingType;
-    uint16_t amountOfEnchantment;
-};
-
-void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* copy)
-{
-    TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(copy);
-    if (form)
-    {
-        formEnchanting = form->formEnchanting;
-        amountOfEnchantment = form->amountOfEnchantment;
-        castingType = static_cast<uint16_t>(form->GetCastingType());
-    }
-}
-}   // namespace f4m_140150540
 
 // @f4 0x140150590
 // TESEnchantableForm::GetFormEnchanting   tesenchantableform.cpp:173

@@ -8,44 +8,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x1407ecf00
-// BGSRegisteredStoryEvent::BGSRegisteredStoryEvent   bgsstoryeventmanager.cpp:34
-namespace f4m_1407ecf10 {
-// Initialises the sub-record.  src: reasoned name
-extern "C" void BSStringT_Set(void* aSub, void* a2, void* a3);
-
-// The sub-record.  src: reasoned name
-struct Sub
-{
-    void* m_p0;           // 0x00
-    unsigned int m_u8;    // 0x08
-};
-
-// The object being constructed.  src: reasoned name
-struct Self
-{
-    unsigned int m_u0;    // 0x00
-    char pad004[0x04];
-    void* m_p8;           // 0x08
-    Sub m_sub;            // 0x10
-    unsigned char m_b20;  // 0x20
-};
-
-// Initialises the object and its sub-record.
-// src: reasoned name
-Self* BGSRegisteredStoryEvent_ctor(Self* self, void* a2, unsigned int a3, void* a4, unsigned char a5)
-{
-    self->m_u0 = a3;
-    self->m_p8 = a4;
-    Sub* sub = &self->m_sub;
-    sub->m_p0 = NULL;
-    sub->m_u8 = 0;
-    self->m_b20 = a5;
-    BSStringT_Set(sub, a2, 0);
-    return self;
-}
-}   // namespace f4m_1407ecf10
-
 // @f4 0x1407ecf60
 // BGSRegisteredStoryEvent::GetMemberByID   bgsstoryeventmanager.cpp:55
 namespace f4m_1407ecf70 {

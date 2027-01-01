@@ -6,60 +6,6 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 
-// @f4 0x1411e3c10
-// CombatPathBuilder::FindCloseLocation   combatpathbuilder.cpp:601
-namespace f4m_1411e3c20 {
-// src: reasoned name unknown; kept as the placeholder.
-// Collects candidates into a scrap array (CombatPathBuilder_FindCloseEdges) and, when there are any, lets CombatPathBuilder_FindCloseLocation pick from them.
-
-void BSTArrayBase_ctor(BSTArrayBase* base);   // BSTArrayBase's constructor
-void BSTArrayBase_dtor(BSTArrayBase* base);   // BSTArrayBase's destructor
-
-class ScrapHeap;
-
-// The block of a BSScrapArray: the scrap heap it came from, the data and its capacity.
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-struct ScrapArray1411e3c20
-{
-    ScrapArray1411e3c20() { BSTArrayBase_ctor(&base); }
-    ~ScrapArray1411e3c20()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool CombatPathBuilder_FindCloseEdges(void* owner, void* source, float radius, ScrapArray1411e3c20* candidates);
-bool CombatPathBuilder_FindCloseLocation(void* owner, void* source, float radius, void* filter, ScrapArray1411e3c20* candidates,
-                   void* result);
-
-bool CombatPathBuilder_FindCloseLocation_2(void* owner, void* source, float radius, void* filter, void* result)
-{
-    bool found = false;
-    ScrapArray1411e3c20 candidates;
-    if (CombatPathBuilder_FindCloseEdges(owner, source, radius, &candidates))
-        found = CombatPathBuilder_FindCloseLocation(owner, source, radius, filter, &candidates, result);
-    return found;
-}
-}   // namespace f4m_1411e3c20
-
 // @f4 0x1411e5550
 // CombatPathBuilderStandard::BuildHighLevelPath   combatpathbuilder.cpp:1026
 namespace f4m_1411e5560 {

@@ -1,6 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLOSGenGridConstructor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSLOSQuadExterior;
+class __declspec(dllexport) BGSLOSQuadInterior;
+class __declspec(dllexport) BGSLOSQuadGrid;
+class __declspec(dllexport) BGSLOSGenerator;
+class __declspec(dllexport) BGSLOSData;
+class __declspec(dllexport) BGSLOSGridData;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpoint3.h"
@@ -12,10 +21,13 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/los/bgslosdata.h"
+#include "shared/los/bgslosgenerator.h"
 #include "shared/los/bgslosgengridconstructor.h"
 #include "shared/los/bgslosgenparalleltaskmanager.h"
 #include "shared/los/bgslosgenquad.h"
 #include "shared/los/bgslosgenquadgrid.h"
+#include "shared/los/bgslosgriddata.h"
+#include "shared/los/bgslosquad.h"
 #include "shared/los/bgslosquadgrid.h"
 #include "shared/los/bgslosquadgridsparse.h"
 #include "shared/tesforms/world/tesobjectcell.h"

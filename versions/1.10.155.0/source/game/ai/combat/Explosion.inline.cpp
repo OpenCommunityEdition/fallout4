@@ -128,6 +128,7 @@ template void BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::Clear(bo
 template void BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
 template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template Explosion * ConcreteExplosionFactory<Explosion, 0>::Create(SpawnExplosionData &);
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<Explosion, HandleManager>::CreateHandle(Explosion *);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
 template void BSPointerHandleManagerInterface<Explosion, HandleManager>::Destroy(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> &);

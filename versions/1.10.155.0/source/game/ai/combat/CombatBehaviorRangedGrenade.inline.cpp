@@ -383,6 +383,9 @@ template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorSt
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeFlushTarget>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrow>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrowAtGroup>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimeStamp>::DisplayDebugText(CombatDebugText const &, void *) const;
 template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>::GetMemberSize();
 template unsigned int CombatBehaviorContext<CombatBehaviorEquipContext>::GetObjectExtraSize();

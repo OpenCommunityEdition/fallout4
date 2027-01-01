@@ -4,9 +4,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-NiAccumulator::NiAccumulator() {
-    m_pkCamera = 0;
-}
+NiAccumulator::NiAccumulator() : m_pkCamera(0) {}
 
 void NiAccumulator::StartAccumulating(const NiCamera *pkCamera) {
     m_pkCamera = pkCamera;

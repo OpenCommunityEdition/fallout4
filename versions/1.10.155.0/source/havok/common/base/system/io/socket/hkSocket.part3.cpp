@@ -94,21 +94,3 @@ void hkSocketCreate_f(void)
   return;
 }
 }   // namespace f4m_1419978e0
-
-// @f4 0x141997be0
-// hkSocket::asyncSelect   hksocket.h:56
-namespace f4m_141997bf0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkSocket_asyncSelect(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 1;
-    return apArg2;
-}
-}   // namespace f4m_141997bf0

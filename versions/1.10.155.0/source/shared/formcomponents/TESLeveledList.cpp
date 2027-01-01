@@ -1,11 +1,15 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsmain/xinisetting.h"
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
 extern MEM_CONTEXT etMemContextS;
@@ -27,6 +31,13 @@ namespace {
 SettingT<INISettingCollection> bShowLLRandomRolls("bShowLLRandomRolls:Debug", false);
 
 }  // namespace
+
+TESLeveledList::TESLeveledList() : pLeveledListA(0), ucScriptListCount(0), ucBaseListCount(0), cChanceNone(0), cLLFlags(0),
+    cMaxUseAllCount(0) {
+    pScriptAddedListA = 0;
+    pChanceGlobal = 0;
+    pKeywordChanceA = 0;
+}
 
 TESLeveledList::~TESLeveledList() {
     TESLeveledList::ClearDataComponent();
@@ -52,6 +63,12 @@ unsigned char TESLeveledList::GetChanceNone() {
 
 void TESLeveledList::SetChanceNone(unsigned char acChance) {
     cChanceNone = acChance;
+}
+
+bool TESLeveledList::GetCalcAllBelow() {
+    if (cLLFlags & 1)
+        return true;
+    return false;
 }
 
 void TESLeveledList::SetCalcAllBelow(bool abAllBelow) {
@@ -97,10 +114,24 @@ void TESLeveledList::MultiplyCounts(BSScrapArray<CALCED_OBJECT> &arCont, int aiC
         arCont[i].iCount *= aiCount;
 }
 
+void TESLeveledList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (apLoadGameBuffer->GetOldChangeFlags().CheckFlags(0x80000000))
+        RemoveAllScriptAddedLeveledObjects();
+}
+
 void LEVELED_OBJECT::CopyFrom(const LEVELED_OBJECT &arObj) {
     pForm = arObj.pForm;
     sCount = arObj.sCount;
     sLevel = arObj.sLevel;
     cChanceNone = arObj.cChanceNone;
     pItemExtra = arObj.pItemExtra;
+}
+
+const INSTANCE_FILTER &INSTANCE_FILTER::operator=(const INSTANCE_FILTER &arSource) {
+    uiLevelOverride = arSource.uiLevelOverride;
+    cTierStartLevel = arSource.cTierStartLevel;
+    cAltLevelsPerTier = arSource.cAltLevelsPerTier;
+    arSource.KeywordChanceA.CopyTo<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>(KeywordChanceA);
+    bEpic = arSource.bEpic;
+    return *this;
 }

@@ -2,13 +2,19 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSSysMonFrameCaptured;
 class __declspec(dllexport) BSSystemMonitorMessage;
+class __declspec(dllexport) BSSystemMonitorMessageMemOps;
+class __declspec(dllexport) BSSystemMonitorMessageMemoryCaptureEnd;
+class __declspec(dllexport) BSSystemMonitorMessageModelInfoSendBegin;
+class __declspec(dllexport) BSSystemMonitorMessageModelInfoSendEnd;
+class __declspec(dllexport) BSSystemMonitorMessageScreenshotSize;
+class __declspec(dllexport) BSSystemMonitorMessageTextureInfoSendBegin;
+class __declspec(dllexport) BSSystemMonitorMessageTextureInfoSendEnd;
 namespace BSCoreUtils { struct __declspec(dllexport) StackTrace; }
 class __declspec(dllexport) BSSystemMonitorMessageModelInfoSendPacket;
 class __declspec(dllexport) BSSystemMonitorMessageTextureInfoSendPacket;
 class __declspec(dllexport) NiTexture;
 class __declspec(dllexport) BSSystemMonitorMessageToggleCellInfo;
 class __declspec(dllexport) BSSystemMonitorMessageToggleMemOps;
-class __declspec(dllexport) BSSystemMonitorMessageMemOps;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"

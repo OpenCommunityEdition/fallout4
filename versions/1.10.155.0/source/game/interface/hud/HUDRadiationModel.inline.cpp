@@ -4,6 +4,9 @@ struct __declspec(dllexport) CurrentRadiationSourceCount;
 struct __declspec(dllexport) CurrentRadsDisplayMagnitude;
 struct __declspec(dllexport) CurrentRadsPercentOfLethal;
 class __declspec(dllexport) ActiveEffect;
+#ifdef BETAVERSION
+class __declspec(dllexport) CountdownTimer;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -37,6 +40,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "bscore/bscoremessage.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmenu/uidebug.h"
+#include "game/interface/countdowntimer.h"
 #include "shared/magic/effectsetting.h"
 #endif
 

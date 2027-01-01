@@ -900,30 +900,3 @@ void* D3D1x_RenderSync_SetFence(Object* apArg1)
     return apArg1->ma8;
 }
 }   // namespace f4m_1421506b0
-
-// @f4 0x1421506d0
-// Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:794
-namespace f4m_1421506e0 {
-extern uint64_t Render_StaticShaderManager_StaticShaderForFill(void);
-extern void D3D1x_ShaderInterface_SetStaticShader(uint64_t, uint64_t, uint64_t);
-
-int64_t Render_StaticShaderManager_SetFill(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,uint64_t argument5,int64_t argument6)
-{
-  uint32_t value1;
-
-  value1 = (uint32_t)Render_StaticShaderManager_StaticShaderForFill();
-  D3D1x_ShaderInterface_SetStaticShader((uint64_t)(argument6), (uint64_t)(value1), (uint64_t)(argument5));
-  if (*(char *)(argument6 + 0x1140) == '\0') {
-    *(uint8_t *)(argument6 + 0x1140) = 1;
-    *(uint64_t *)(argument6 + 0x1100) = 0;
-    *(uint64_t *)(argument6 + 0x1108) = 0;
-    *(uint64_t *)(argument6 + 0x1110) = 0;
-    *(uint8_t *)(argument6 + 0x1118) = 0;
-    *(uint64_t *)(argument6 + 0x1120) = 0;
-    *(uint64_t *)(argument6 + 0x1128) = 0;
-    *(uint64_t *)(argument6 + 0x1130) = 0;
-    *(uint64_t *)(argument6 + 0x1138) = 0;
-  }
-  return argument6 + 0x1150;
-}
-}   // namespace f4m_1421506e0

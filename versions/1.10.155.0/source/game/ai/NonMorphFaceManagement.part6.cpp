@@ -24,18 +24,6 @@ void NonMorphFaceManagement_InstanceData_dtor(void* const* holder)
 }
 }   // namespace f4m_1409c4330
 
-// @f4 0x1409c4340
-// NonMorphFaceManagement::InstanceData::InstanceData   nonmorphfacemanagement.cpp:193
-namespace f4m_1409c4350 {
-void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
-{
-    void* temp = *static_cast<void**>(rdx);
-    *static_cast<void**>(rcx) = temp;
-    *static_cast<void**>(rdx) = nullptr;
-    return rcx;
-}
-}   // namespace f4m_1409c4350
-
 // @f4 0x1409c4360
 // NonMorphFaceManagement::InstanceData::operator=   nonmorphfacemanagement.cpp:199
 namespace f4m_1409c4370 {

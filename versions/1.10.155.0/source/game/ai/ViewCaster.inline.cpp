@@ -6,6 +6,7 @@ class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) PlayerCamera;
 struct __declspec(dllexport) ViewCasterUpdateData;
 class __declspec(dllexport) TESFurniture;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) ThirdPersonState;
 struct __declspec(dllexport) hknpRayCastQueryResult;
@@ -23,6 +24,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"

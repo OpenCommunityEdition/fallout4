@@ -1,11 +1,8 @@
 {
 "2": {
 "??_7BaseFormComponent@f4m_140147160@@6B@": "??_7BaseFormComponent@@6B@",
-"??_R0?AVBGSPickupPutdownSounds@f4m_140146e60@@@8": "??_R0?AVBGSPickupPutdownSounds@@@8",
-"??_R0?AVBaseFormComponent@f4m_140146e60@@@8": "??_R0?AVBaseFormComponent@@@8",
 "?AddCompileIndex@TESForm@f4m_140146eb0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?BGSAudio_GetSoundDescriptor@f4m_140146eb0@@YAPEAVTESForm@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
-"?BGSPickupPutdownSounds_CopyComponent@f4m_140146e60@@YAXPEAUSoundFields@1@PEAVBaseFormComponent@1@@Z": "?CopyComponent@BGSPickupPutdownSounds@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSPickupPutdownSounds_GetPutdownSound@f4m_140147050@@YAPEAXPEAUObject_140147050@1@E@Z": "?GetPutdownSound@BGSPickupPutdownSounds@@SAPEAVBGSSoundDescriptorForm@@PEAVTESForm@@_N@Z",
 "?BGSPickupPutdownSounds_InitComponent@FormPairComponent@f4m_140146eb0@@QEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSPickupPutdownSounds@@UEAAXPEAVTESForm@@@Z",
 "?BGSPickupPutdownSounds_scalar_deleting_destructor@f4m_140147160@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSPickupPutdownSounds@@UEAAPEAXI@Z",

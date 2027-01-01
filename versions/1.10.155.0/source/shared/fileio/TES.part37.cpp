@@ -146,55 +146,6 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell(TESObjectCELL& arCell)
 }
 }   // namespace f4m_1400f4420
 
-// @f4 0x1400f4670
-// LoadingStatusChanged::RegisterForEvent   tes.cpp:487
-namespace f4m_1400f4670 {
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink;
-
-// Sends events of one type to its sinks.  src: RTTI
-template <class Event>
-class BSTEventSource;
-
-// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Sets the thread's memory context for its lifetime.  src: reasoned
-struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-namespace LoadingStatusChanged {
-// class key unknown (no RTTI)
-class Event;
-}
-
-// src: RTTI
-template <>
-class BSTEventSource<LoadingStatusChanged::Event> {
-public:
-    // BSTEventSource<LoadingStatusChanged::Event>::RegisterSink  // src: modding community (Buffout 4 PDB)
-    void BSTEventSource_RegisterSink(BSTEventSink<LoadingStatusChanged::Event>* sink);
-};
-
-// LoadingStatusChanged::QEventSource: the event source.  src: modding community (Buffout 4 PDB)
-BSTEventSource<LoadingStatusChanged::Event>* LoadingStatusChanged_QEventSource();
-
-namespace LoadingStatusChanged {
-
-// Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
-void RegisterForEvent(BSTEventSink<LoadingStatusChanged::Event>* sink)
-{
-    MemoryContextScope context(7);
-    LoadingStatusChanged_QEventSource()->BSTEventSource_RegisterSink(sink);
-}
-
-}
-}   // namespace f4m_1400f4670
-
 // @f4 0x1400f4700
 // TES::TES   tes.cpp:622
 namespace f4m_1400f4700 {
@@ -978,55 +929,6 @@ void TES::InitializeWater()
 }
 }   // namespace f4m_1400f5370
 
-// @f4 0x1400f6590
-// TES::UpdateLoadedAreaBound   tes.cpp:2877
-namespace f4m_1400f6590 {
-struct TES;
-
-struct TES
-{
-    void UpdateLoadedAreaBound(bool);
-
-    uint8_t unknown000[0x18];
-    void* unknown018;
-    uint8_t unknown020[0x28];
-    int iCurrentGridX;
-    int iCurrentGridY;
-    uint8_t unknown050[0x8];
-    void* unknown058;
-    uint8_t unknown060[0xd0];
-    void* unknown130;
-};
-
-void* TES_GetGridCellCell(TES*, int, int);  // TES::GetGridCellCell (src: PDB 1.10.155)
-void LoadedAreaBound_Update(void*, void*, void*);  // LoadedAreaBound::Update (src: PDB 1.10.155)
-void LoadedAreaBound_Clear(void*);  // LoadedAreaBound::Clear (src: PDB 1.10.155)
-
-// src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void TES::UpdateLoadedAreaBound(bool clearFirst)
-{
-    void* object;
-
-    if (clearFirst)
-    {
-        LoadedAreaBound_Clear(this->unknown130);
-    }
-    object = this->unknown058;
-    if (object == NULL)
-    {
-        if (this->iCurrentGridX == 0x7fffffff || this->iCurrentGridY == 0x7fffffff)
-        {
-            object = NULL;
-        }
-        else
-        {
-            object = TES_GetGridCellCell(this, this->iCurrentGridX, this->iCurrentGridY);
-        }
-    }
-    LoadedAreaBound_Update(this->unknown130, object, this->unknown018);
-}
-}   // namespace f4m_1400f6590
-
 // @f4 0x1400f6600
 // TES::ResizeGrid   tes.cpp:2900
 namespace f4m_1400f6600 {
@@ -1131,27 +1033,6 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
     }
 }
 }   // namespace f4m_1400f6600
-
-// @f4 0x1400f67a0
-// TES::CleanUpUnusedTextures   tes.cpp:2399
-namespace f4m_1400f67a0 {
-void BSTextureDB_PurgeUnusedTextures(void* object);
-
-// Reasoned: runs BSTextureDB_PurgeUnusedTextures (with no object) when either flag is set.
-struct FUN_1400f67a0_Object
-{
-    void TES_CleanUpUnusedTextures(bool force);
-
-    uint8_t unk00[0xca];
-    bool    pending; // 0xca
-};
-
-void FUN_1400f67a0_Object::TES_CleanUpUnusedTextures(bool force)
-{
-    if (pending || force)
-        BSTextureDB_PurgeUnusedTextures(NULL);
-}
-}   // namespace f4m_1400f67a0
 
 // @f4 0x1400f67c0
 // TES::UpdateCellAnimations   tes.cpp:3138
@@ -1632,50 +1513,6 @@ char TES::HasCellToFree()
 	return 0;
 }
 }   // namespace f4m_1400f6e80
-
-// @f4 0x1400f6f50
-// TES::DetachAllCells   tes.cpp:3582
-namespace f4m_1400f6f50 {
-// A reference-counted object with a vtable.  src: reasoned name
-struct RefObject {
-    virtual void Slot0();
-    virtual void Slot1();
-    uint8_t pad008[0x18];
-    uint32_t count;   // +0x20
-};
-
-// The object torn down here.  src: reasoned name
-struct Object {
-    uint8_t    pad000[0x18];
-    RefObject* field18;   // +0x18
-    uint8_t    pad020[0x38];
-    void*      field58;   // +0x58
-};
-
-// The engine shutdown gate.  src: reasoned name
-extern "C" void* DAT_1458cf080;
-
-extern "C" void GridCellArray_EnableQueuedCellAttachDetach(RefObject* object, bool release);
-extern "C" void TESObjectLAND_ClearLandShaderBuffers();
-extern "C" void TESObjectCELL_Detach(void* object, bool release, uint32_t flags);
-
-// Releases the referenced object and the owned pointer, then shuts down.
-// src: reasoned name
-void TES_DetachAllCells(Object* self)
-{
-    if (DAT_1458cf080 != NULL)
-    {
-        RefObject* object = self->field18;
-        GridCellArray_EnableQueuedCellAttachDetach(object, false);
-        self->field18->Slot1();
-        TESObjectLAND_ClearLandShaderBuffers();
-        GridCellArray_EnableQueuedCellAttachDetach(object, true);
-    }
-
-    if (self->field58 != NULL)
-        TESObjectCELL_Detach(self->field58, true, 0);
-}
-}   // namespace f4m_1400f6f50
 
 // @f4 0x1400f6fc0
 // TES::ClearTransitionCells   tes.cpp:3355
@@ -4134,16 +3971,6 @@ bool TES_FindClosestReferenceWithKeywordsWithinRadius(const void* self, const vo
 }
 }   // namespace f4m_1400ff360
 
-// @f4 0x1400ff3f0
-// TES::ProcessEvent   tes.cpp:4825
-namespace f4m_1400ff400 {
-// Returns zero.
-int TES_ProcessEvent()
-{
-    return 0;
-}
-}   // namespace f4m_1400ff400
-
 // @f4 0x1400ff400
 // TES::AllCellsInGridLoaded   tes.cpp:2958
 namespace f4m_1400ff410 {
@@ -4227,35 +4054,6 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* apWorldSpace, int aiGridX, int aiG
     return true;
 }
 }   // namespace f4m_1400ff410
-
-// @f4 0x1400ff550
-// TES::SetMenuLoadThreadPrefs   tes.cpp:10918
-namespace f4m_1400ff560 {
-extern "C" {
-extern uint8_t DAT_1436d4db0;
-extern void* pIOManager;
-extern void* DAT_1458cee90;
-
-void BSSystemFileStreamer_SetThreadAffinityEnabled(bool enabled);
-void BSTextureStreamer_SetThreadAffinityEnabled(bool enabled);
-void BGSCombinedCellGeometryDB_SetThreadAffinityEnabled(bool enabled);
-void IOManager_SetThreadAffinityEnabled(void* subsystem, bool enabled);
-void ModelLoader_SetThreadAffinityEnabled(void* subsystem, bool enabled);
-}
-
-// src: reasoned name from the inverted disable flag passed to five subsystem routines.
-void SetSubsystemsDisabled(void*, bool disabled)
-{
-    if (DAT_1436d4db0) {
-        const bool enabled = !disabled;
-        BSSystemFileStreamer_SetThreadAffinityEnabled(enabled);
-        BSTextureStreamer_SetThreadAffinityEnabled(enabled);
-        BGSCombinedCellGeometryDB_SetThreadAffinityEnabled(enabled);
-        IOManager_SetThreadAffinityEnabled(pIOManager, enabled);
-        ModelLoader_SetThreadAffinityEnabled(DAT_1458cee90, enabled);
-    }
-}
-}   // namespace f4m_1400ff560
 
 // @f4 0x1400ff5c0
 // TES::CullGridCells   tes.cpp:957

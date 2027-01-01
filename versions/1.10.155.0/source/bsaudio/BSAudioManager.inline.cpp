@@ -1,13 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSAudioManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSoundInfo;
+class __declspec(dllexport) BSSoundMessage;
 namespace BSAudioUtil { struct __declspec(dllexport) MasterVolumeChangedEvent; }
 class __declspec(dllexport) SoundMessageList;
 class __declspec(dllexport) SoundMessageStack;
 class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) BSAudio;
 class __declspec(dllexport) BSGameSound;
-class __declspec(dllexport) BSSoundMessage;
 class __declspec(dllexport) BSAudioListener;
 class __declspec(dllexport) BSISoundOutputModel;
 class __declspec(dllexport) BSAudioDataSrcBase;
@@ -225,6 +225,7 @@ template unsigned int BSTArray<BSGameSound *, BSScrapArrayAllocator>::Add(BSGame
 template unsigned int BSTArray<PendingAudioIO, BSTArrayHeapAllocator>::Add(PendingAudioIO &&);
 template unsigned int BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::Add(BSGameSound *const &);
 template bool BSTScrapSet<BSGameSound *>::AddElement(BSGameSound *const &);
+template void BSTList<BSGameSound *, ::BSTListHeapAllocator>::AddFront(BSTListNode<BSGameSound *> *);
 template unsigned int BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTSmallArray<unsigned int, 2> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSGameSound *, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();

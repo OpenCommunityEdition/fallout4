@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Text_StyleSheet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) Style; } } }
+
 #include "scaleform/gfx/text/text_stylesheet.h"
 #include "scaleform/gfx/text/text_stylesheet.local.h"
 #include "scaleform/kernel/sf_allocator.h"
@@ -22,6 +24,7 @@ template Scaleform::ArrayDataBase<Scaleform::Render::Text::Style *, Scaleform::A
 template Scaleform::ArrayDataBase<Scaleform::GFx::Text::CSSToken<wchar_t>, Scaleform::AllocatorGH<Scaleform::GFx::Text::CSSToken<wchar_t>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template Scaleform::Render::Text::Style *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::Style *, Scaleform::AllocatorGH<Scaleform::Render::Text::Style *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::GFx::Text::CSSToken<wchar_t> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::Text::CSSToken<wchar_t>, Scaleform::AllocatorGH<Scaleform::GFx::Text::CSSToken<wchar_t>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template unsigned __int64 Scaleform::GFx::Text::StyleHashFunc<Scaleform::GFx::Text::StyleKey>::operator()(Scaleform::GFx::Text::StyleKey const &) const;
 template void * Scaleform::AllocatorBaseLH<325>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::Style *, Scaleform::AllocatorGH<Scaleform::Render::Text::Style *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::Text::CSSToken<wchar_t>, Scaleform::AllocatorGH<Scaleform::GFx::Text::CSSToken<wchar_t>, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();

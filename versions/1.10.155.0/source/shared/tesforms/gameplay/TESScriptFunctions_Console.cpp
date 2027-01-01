@@ -1,36 +1,54 @@
+#include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapfunction.h"
+#include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsmain/bsgeometryconstructor.h"
 #include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsportalgraph.h"
+#include "bsmain/iomanager.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscripttypetraits.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshaderutil.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
+#include "bsshader/shadowscenenode.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/wildcard.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorequipmanager.h"
+#include "game/ai/animation/animationstreamsaveloadgame.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/menus/console.h"
 #include "game/interface/menus/consolelog.h"
 #include "game/interface/pipboymanager.h"
 #include "game/magic/activeeffect.h"
 #include "game/savegame/bgssaveloadmanager.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamesubbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/bgsgamevm.h"
 #include "game/script/eventhandlers/bgsgamescripttimereventhandler.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/extradata/extradatacell.h"
 #include "shared/extradata/extradatalist.h"
@@ -78,6 +96,23 @@ unsigned int EnumerateRenderers(std::function<void __cdecl(Renderer *)> aFunctor
 extern BGSSaveLoadManager *pSaveLoadManager;
 namespace ScriptUtil {
 BSPointerHandle<TESObjectREFR> PlaceAtMeFunctionBase(TESObjectREFR *apTarget, TESObject *apObject, unsigned int auiCount, const NiPoint3 &arLocation, const NiPoint3 &arAngle, float afScale, bool abForcePersist, bool abInitiallyDisabled);
+}
+extern IOManager *pIOManager;
+extern TES *tes;
+namespace BSSystemFileStreamer {
+void UncacheAll(bool abBlock);
+}
+namespace BSResource {
+class Location;
+}
+namespace BSResource {
+void RegisterPrefix(const char *apPrefix, const char *apPath, Location *apLocation);
+}
+namespace BGSAnimationSystemUtils {
+bool InitializeActorInstant(Actor &arActor, bool abForce);
+}
+namespace  {
+unsigned int uiMaxExpectedLoadedActorSC = 64;
 }
 
 namespace {
@@ -583,10 +618,9 @@ bool PapyrusObjectStringToVar(const BSFixedString &aString, const Script *const 
                               BSScript::Variable &arVar, const T &aErrorFunctor) {
     static const BSFixedString sNoneValueC("none");
 
-    bool success = false;
+    bool success = true;
     if (aString.QEmpty() || aString == sNoneValueC) {
         arVar = BSScript::Variable(BSScript::TypeInfo(aspTargetType, false));
-        success = true;
     } else {
         enum BaseType {
             Unknown,
@@ -625,6 +659,7 @@ bool PapyrusObjectStringToVar(const BSFixedString &aString, const Script *const 
             break;
         default:
             aErrorFunctor("unsupported object type");
+            success = false;
             break;
         }
     }
@@ -639,7 +674,8 @@ bool PapyrusStringToVar(const BSFixedString &aString, const Script *const apScri
     switch (aTargetType.GetRawType()) {
     case BSScript::TypeInfo::OBJECT: {
         BSTSmartPointer<BSScript::ObjectTypeInfo> spobjType(aTargetType.GetObjectTypeInfo());
-        return PapyrusObjectStringToVar(aString, apScript, apScriptLocals, spobjType, arVM, arVar, aErrorFunctor);
+        success = PapyrusObjectStringToVar(aString, apScript, apScriptLocals, spobjType, arVM, arVar, aErrorFunctor);
+        break;
     }
     case BSScript::TypeInfo::STRING:
         arVar = BSScript::TypeTraits<const BSFixedString &>::CreateVarFromValue(aString, arVM);
@@ -1101,6 +1137,68 @@ bool Script::ShowQuestVarsFunction(const SCRIPT_PARAMETER *apParameters, const c
     return true;
 }
 
+bool Script::ShowLightBounds(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    char input[512];
+    char param0[512];
+    char param1[512];
+    char param2[512];
+    input[0] = param0[0] = param1[0] = param2[0] = 0;
+
+    if (apParameters && !ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                                         input, param0, param1, param2))
+        return false;
+
+    static BSFixedString objname("Debug Light Radius Geometry");
+
+    BSScrapArray<NiAVObject *> old;
+    BSVisit::TraverseScenegraphAVObjects(BSShaderManager::GetShadowSceneNode(0), [&old](NiAVObject *apObj) -> BSVisit::BSVisitControl {
+        if (apObj->GetName() == objname)
+            old.Add(apObj);
+        return BSVisit::Continue;
+    });
+
+    for (NiAVObject *pobj : old) {
+        NiNode *pparent = pobj->GetParent();
+        if (pparent) {
+            pparent->DetachChild(pobj);
+            BSFadeNode *pfn = BSFadeNode::FindParentFadeNode(pparent);
+            if (pfn)
+                pfn->UpdateGeomArray(0xFFFFFFFF);
+        }
+    }
+
+    if (strcmp(input, "clear") != 0) {
+        BSVisit::TraverseScenegraphAVObjects(BSShaderManager::GetShadowSceneNode(0), [](NiAVObject *apObj) -> BSVisit::BSVisitControl {
+            if (apObj->IsLight()) {
+                NiPointLight *pl = dynamic_cast<NiPointLight *>(apObj);
+                if (pl) {
+                    NiColorA c(pl->GetDiffuseColor().r, pl->GetDiffuseColor().g, pl->GetDiffuseColor().b, 1.0f);
+                    float frad = pl->GetSpecularColor().r * pl->GetWorldScale();
+                    NiNode *pdl = new NiNode(0);
+                    pdl->SetName(objname);
+                    pdl->SetTranslate(pl->GetTranslate());
+                    pl->GetParent()->AttachChild(pdl, true);
+                    BSGeometryConstructor bsg(pdl);
+                    bsg.AddWireSphere(frad, NiPoint3::ZERO, c, NiMatrix3::IDENTITY, 0);
+                    bsg.Flush();
+                    NiUpdateData upd;
+                    pdl->Update(upd);
+                }
+            }
+            NiNode *pparent = apObj->GetParent();
+            while (pparent) {
+                BSFadeNode *pfn = BSFadeNode::FindParentFadeNode(pparent);
+                if (pfn)
+                    pfn->UpdateGeomArray(0xFFFFFFFF);
+            }
+            return BSVisit::Continue;
+        });
+    }
+    return true;
+}
+
 bool Script::TriggerPipboyEffect(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                  unsigned int &auiOffset) {
@@ -1411,6 +1509,36 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER *apParameters, const cha
     return true;
 }
 
+bool Script::PickClosestActorFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    BSScrapArray<BSTTuple<float, BSPointerHandle<TESObjectREFR> > > sortedActorArray(ProcessLists::QInstance().GetNumberOfActorsInHigh());
+    ProcessLists::QInstance().QHighProcessArray()->ForEach([&sortedActorArray](BSPointerHandle<Actor> ahActor) -> BSContainer::ForEachResult {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(ahActor);
+        if (spactor)
+            sortedActorArray.Add(spactor->GetDistanceSqFromReference(pPlayer, false, false, true), ahActor);
+        return BSContainer::Continue;
+    });
+
+    if (!sortedActorArray.QEmpty()) {
+        QuickSort(sortedActorArray, TupleUtils::FirstObjectSortingFunctor<float, BSPointerHandle<TESObjectREFR> >());
+
+        unsigned int uiindex = Find(sortedActorArray, Console::GetTargetREFR(), 0,
+                                    TupleUtils::SecondObjectComparisonFunctor<float, BSPointerHandle<TESObjectREFR> >());
+        BSPointerHandle<TESObjectREFR> href = sortedActorArray[uiindex >= sortedActorArray.QSize() - 1 ? 0 : uiindex + 1].Second;
+        Console::SetTargetREFR(href);
+
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(href);
+        ConsoleLog::QInstance().PrintLine("Selected Ref: %s (%08X)", spref ? spref->GetFormEditorID() : "None",
+                                          spref ? spref->GetFormID() : 0);
+        SetScopeRef(spref);
+
+        unsigned int irefID = spref ? spref->GetFormID() : 0;
+        PutNumericIDInFloat(irefID, afReturnValue);
+    }
+    return true;
+}
+
 bool Script::ToggleCellNode(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                             unsigned int &auiOffset) {
@@ -1476,6 +1604,117 @@ unsigned int GetMemorySizeOfTexture(NiTexture *apTex) {
     return 0;
 }
 
+bool Script::HideNonOccluders(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    int icull = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &icull))
+        return false;
+
+    NiColorA partialtint(1.0f, 1.0f, 1.0f, 0.5f);
+    NiColorA fulltint(1.0f, 1.0f, 1.0f, 1.0f);
+    BSFixedString UndoTintExtraTag("UTNT");
+
+    auto tintgeomfunc = [&](BSGeometry *apGeom) {
+        const char *pname = apGeom->GetName();
+        if (pname && BSstristr(pname, "EditorMarker"))
+            return;
+        apGeom->SetAppCulled(false);
+        switch (icull) {
+        case 0:
+            BSShaderUtil::UndoTintGeometry(apGeom);
+            break;
+        case 1:
+            BSShaderUtil::TintGeometry(apGeom, fulltint, false);
+            apGeom->SetAppCulled(true);
+            break;
+        case 2:
+            BSShaderUtil::TintGeometry(apGeom, partialtint, true);
+            break;
+        }
+    };
+
+    auto cullnonoccludersfunc = [&](NiAVObject *ap3D) -> BSVisit::BSVisitControl {
+        BSVisit::BSVisitControl eret = BSVisit::Continue;
+        if (ap3D) {
+            if (ap3D->IsGeometry()) {
+                BSGeometry *pgeom = static_cast<BSGeometry *>(ap3D);
+                bool boccludes = false;
+                if (!pgeom->GetExtraData(UndoTintExtraTag)) {
+                    boccludes = !pgeom->QNoOcclusion();
+                    if (boccludes) {
+                        BSEffectShaderProperty *peprop = NiIsExactKindOf(BSEffectShaderProperty, pgeom->QShaderProperty())
+                                                             ? static_cast<BSEffectShaderProperty *>(pgeom->QShaderProperty())
+                                                             : nullptr;
+                        if (peprop && !peprop->GetFlag(BSShaderProperty::BSSP_FLAG_ZBUFFER_WRITE))
+                            boccludes = false;
+                    }
+                }
+                if (!boccludes)
+                    tintgeomfunc(pgeom);
+            } else {
+                BSFadeNode *pfade = ap3D->IsFadeNode();
+                if (pfade) {
+                    bool boccludes = true;
+                    TESObjectREFR *pref = TESObjectREFR::FindReferenceFor3D(pfade);
+                    if (pref) {
+                        if (!pref->IsMarker()) {
+                            if (pref->UsesStaticVisibility(nullptr) && !pref->GetLoadedDataFlag(0x20)) {
+                                switch (pref->GetObjectReference()->GetFormType()) {
+                                case ACTI_ID:
+                                case STAT_ID:
+                                case SCOL_ID:
+                                    boccludes = !pref->GetObjectReference()->GetNonOccluder();
+                                    break;
+                                default:
+                                    boccludes = false;
+                                    break;
+                                }
+                            } else {
+                                boccludes = false;
+                            }
+                        } else {
+                            eret = BSVisit::SkipChildren;
+                        }
+                    } else {
+                        const char *pname = pfade->GetName();
+                        if (BSstristr(pname, "_OC_")) {
+                            char ptemp[260];
+                            BSstrcpy(ptemp, sizeof(ptemp), pname);
+                            char *pstr = BSstristr(ptemp, "_OC_");
+                            *pstr = 0;
+                            pstr = BSstristr(ptemp, "_");
+                            if (pstr) {
+                                ++pstr;
+                                unsigned int key = BSstrtoul(pstr, nullptr, 16);
+                                boccludes = !(key & TESObjectCELL::QNonOccluderCombinedObjectBit());
+                            }
+                        }
+                    }
+
+                    if (!boccludes) {
+                        BSVisit::TraverseScenegraphGeometries(pfade, [&](BSGeometry *apGeom) -> BSVisit::BSVisitControl {
+                            tintgeomfunc(apGeom);
+                            return BSVisit::Continue;
+                        });
+                        eret = BSVisit::SkipChildren;
+                    }
+                }
+            }
+        }
+        return eret;
+    };
+
+    BSVisit::TraverseScenegraphAVObjects(tes->GetRoot(), cullnonoccludersfunc);
+
+    BSPortalGraph *pgraph = pPlayer->GetParentCell()->GetPortalGraph();
+    pgraph->ForEachAlwaysRenderChild([&](NiAVObject *ap3D) -> BSContainer::ForEachResult {
+        BSVisit::TraverseScenegraphAVObjects(ap3D, cullnonoccludersfunc);
+        return BSContainer::Continue;
+    });
+    return true;
+}
+
 namespace {
 
 BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest *const &arQuest, QuestTargetArray *arpTargetList) {
@@ -1536,7 +1775,98 @@ BSContainer::ForEachResult CompleteAllQuestStagesFunctor(TESForm *apForm) {
     return BSContainer::Continue;
 }
 
+ForceReloadLoadingTask::ForceReloadLoadingTask(const BSScrapArray<BSStaticStringT<260> > &arProjectFilenameA, Actor &arActor)
+    : IAnimationGraphManagerLoadingTask(arProjectFilenameA, IO_TASK_PRIORITY_MID), rActor(arActor) {
+    ClearCurrentManager(arActor);
+}
+
+Actor &ForceReloadLoadingTask::QHeldActor() const {
+    return rActor;
+}
+
+IAnimationGraphManagerHolder &ForceReloadLoadingTask::GetGraphManagerToLoad() {
+    return rActor;
+}
+
+void ForceReloadLoadingTask::ReportTaskFinished() {
+    SetDefaultTargets();
+}
+
 }  // namespace
+
+bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *,
+                                   float &, unsigned int &) {
+    BSScrapArray<BSPointerHandle<Actor> > loadedActorA(uiMaxExpectedLoadedActorSC);
+    loadedActorA.Add(pPlayer->GetActorHandle());
+
+    ProcessLists::QInstance().ForAllActorsInProcessLevel(
+        [&loadedActorA](BSPointerHandle<Actor> &arhHandle) -> BSContainer::ForEachResult {
+            AddUnique(loadedActorA, arhHandle);
+            return BSContainer::Continue;
+        },
+        PROCESS_TYPE_HIGH);
+    ProcessLists::QInstance().ForAllActorsInProcessLevel(
+        [&loadedActorA](BSPointerHandle<Actor> &arhHandle) -> BSContainer::ForEachResult {
+            AddUnique(loadedActorA, arhHandle);
+            return BSContainer::Continue;
+        },
+        PROCESS_TYPE_MIDDLE_HIGH);
+
+    BGSSaveFormBuffer saveFormBuffer;
+    BSScrapArray<ForceReloadLoadingTask *> loadingTaskA(loadedActorA.QSize());
+    BSScrapArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > > actorsToEnsureStayA(loadedActorA.QSize());
+    loadedActorA.ForEach([&](BSPointerHandle<Actor> &arhActorHandle) -> BSContainer::ForEachResult {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(arhActorHandle);
+        if (spactor != nullptr) {
+            PROCESS_TYPE etype = spactor->GetProcessLevel();
+            if ((etype == PROCESS_TYPE_HIGH || etype == PROCESS_TYPE_MIDDLE_HIGH) && spactor->HasAnimationGraphManager()) {
+                saveFormBuffer.ClearPosition();
+                saveFormBuffer.SetHeader(spactor->GetFormID(), 0, spactor->GetFormType(), pSaveLoadManager->GetMinorVersion());
+                saveFormBuffer.SetForm(spactor);
+                AnimationStreamSaveGame saveStream(saveFormBuffer);
+                spactor->SaveAnimationGraphManager(saveStream, true);
+                BSScrapArray<BSStaticStringT<260> > projectsToLoad(2);
+                if (spactor->PopulateGraphProjectsToLoad(nullptr, projectsToLoad)) {
+                    BGSLoadGameSubBuffer subBuffer(saveFormBuffer);
+                    spactor->QExtra().SetSavedAnimation(subBuffer);
+                    ForceReloadLoadingTask *ploadTask = new ForceReloadLoadingTask(projectsToLoad, *spactor);
+                    ploadTask->IncRefCount();
+                    loadingTaskA.Add(ploadTask);
+                    actorsToEnsureStayA.Add(spactor);
+                }
+            }
+        }
+        return BSContainer::Continue;
+    });
+
+    BSResource::EntryDB<BShkbHkxDB::DBTraits>::QInstance().FlushReleases(true);
+    BSSystemFileStreamer::UncacheAll(true);
+    BSResource::RegisterPrefix("data\\", "data\\", nullptr);
+
+    for (unsigned int ui = 0; ui < loadingTaskA.QSize(); ++ui) {
+        if (loadingTaskA[ui])
+            loadingTaskA[ui]->QueueMe();
+    }
+    pIOManager->LoadAllQueuedPriorities();
+
+    for (unsigned int ui = 0; ui < loadingTaskA.QSize(); ++ui) {
+        if (loadingTaskA[ui]) {
+            ExtraDataList &rlist = loadingTaskA[ui]->QHeldActor().QExtra();
+            BGSLoadGameSubBuffer *ploadBuffer = rlist.GetSavedAnimation();
+            if (ploadBuffer) {
+                BGSLoadFormBuffer loadFormBuffer;
+                ploadBuffer->CreateLoadFormData(loadFormBuffer, &loadingTaskA[ui]->QHeldActor());
+                AnimationStreamLoadGame loadStream(loadFormBuffer);
+                loadingTaskA[ui]->QHeldActor().LoadAnimationGraphManager(loadStream);
+                rlist.RemoveSavedAnimation();
+            } else {
+                BGSAnimationSystemUtils::InitializeActorInstant(loadingTaskA[ui]->QHeldActor(), true);
+            }
+            loadingTaskA[ui]->DecRefCount();
+        }
+    }
+    return true;
+}
 
 bool Script::DumpFormListFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                   TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,

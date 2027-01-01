@@ -9,6 +9,7 @@
 #include <xtr1common>
 #include <xutility>
 #include "bscore/bstarray.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbnetaccountmanager.h"
 #include "bsplatform/bsentitlement.h"
@@ -634,6 +635,11 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::_impl::Vector<bnet
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::AccountLinkingResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::AccountLinkingResult>, bnet::HttpResponseInfo>, BSPlatform::BSBNetAccountManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::AccountResult>, bnet::AccountAuthenticationStatus>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::AccountResult>, bnet::AccountAuthenticationStatus>, BSPlatform::BSBNetAccountManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bool, bnet::HttpResponseInfo>, BSPlatform::BSBNetAccountManager>::MakePtr();
+template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument>>> && bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument>>>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item>> && bnet::Callback<bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item>>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::AccountLinkingResult> && bnet::Callback<bnet::UniquePtr<bnet::AccountLinkingResult>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::AccountResult> && bnet::Callback<bnet::UniquePtr<bnet::AccountResult>, bnet::AccountAuthenticationStatus>::MoveData();
+template bool bnet::Callback<bool, bnet::HttpResponseInfo>::MoveData();
 template struct Emit<bnet::UniquePtr<bnet::User> && (bnet::AccountResult::*)(), &bnet::AccountResult::MoveUser>;
 template unsigned int BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::QAllocSize() const;
 template void bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char>>::Reset();

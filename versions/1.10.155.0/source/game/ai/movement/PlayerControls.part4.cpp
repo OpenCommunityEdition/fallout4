@@ -485,41 +485,6 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
 }
 }   // namespace f4m_140f458c0
 
-// @f4 0x140f45dd0
-// PlayerControlsUtils::RemoveDeadzone   playercontrols.cpp:466
-namespace f4m_140f45de0 {
-// A 2D float vector used by the renderer and the input system. // src: PDB 1.10.155
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
-namespace PlayerControlsUtils // src: PDB 1.10.155
-{
-
-// Squashes a look or move input vector into the deadzone-free range: axis values inside the deadzone snap to
-// zero and the rest are rescaled so the full stick range maps to 0..1 per axis.
-void RemoveDeadzone(NiPoint2* arInput, float afDeadzone) // src: PDB 1.10.155
-{
-    float absX = fabsf(arInput->x);
-    float signX = arInput->x < 0.0f ? -1.0f : 1.0f;
-    if (absX < afDeadzone)
-        arInput->x = 0.0f;
-    else
-        arInput->x = (absX - afDeadzone) * signX / (1.0f - afDeadzone);
-
-    float absY = fabsf(arInput->y);
-    float signY = arInput->y < 0.0f ? -1.0f : 1.0f;
-    if (absY < afDeadzone)
-        arInput->y = 0.0f;
-    else
-        arInput->y = (absY - afDeadzone) * signY / (1.0f - afDeadzone);
-}
-
-} // namespace PlayerControlsUtils
-}   // namespace f4m_140f45de0
-
 // @f4 0x140f45e80
 // PlayerControlsUtils::SnapToAxis   playercontrols.cpp:484
 namespace f4m_140f45e90 {

@@ -80,7 +80,9 @@ template BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, ::BSTSmart
 template BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPrecomputedVisibility::TomeCollection *);
 template BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiAVObject *, NiAVObject *, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Page::Page(BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Page **&);
 template BSTArray<Umbra::Tome const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSPrecomputedVisibility::MultiCellVisibilityData::PendingDynamicObjectUpdate, BSTArrayHeapAllocator>::~BSTArray();

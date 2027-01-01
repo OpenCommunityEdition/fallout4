@@ -12,59 +12,6 @@
 #include <cmath>
 #include "Setting.h"
 
-// @f4 0x141092180
-// CombatTargetLocation::CheckPoint   combattargetmap.cpp:94
-namespace f4m_141092190 {
-// addr: 0x141092190
-// src: public symbol PC_PDB_2019 0x141092190
-// CombatTargetLocation::CheckPoint(arTargetLocation, arPoint, afAngleMult)
-
-class NiPoint3_141092190
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3_141092190() {}
-    NiPoint3_141092190(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3_141092190(const NiPoint3_141092190& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    NiPoint3_141092190& operator=(const NiPoint3_141092190& rhs) { x = rhs.x; y = rhs.y; z = rhs.z; return *this; }
-
-    NiPoint3_141092190 operator-(const NiPoint3_141092190& rhs) const { return NiPoint3_141092190(x - rhs.x, y - rhs.y, z - rhs.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
-
-struct CombatTargetLocationAngle_141092190
-{
-    float unk00[4];
-};
-
-class CombatTargetLocation_141092190
-{
-public:
-    // CombatTargetLocation::CheckPoint
-    bool CombatTargetLocation_CheckPoint(const NiPoint3_141092190& arTargetLocation, const NiPoint3_141092190& arPoint, float afAngleMult) const;
-    // CombatTargetLocation::CheckAngle
-    bool CombatTargetLocation_CheckAngle(const NiPoint3_141092190& arTargetLocation, const NiPoint3_141092190& arPoint, float afAngleMult) const;
-
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned int hTarget;
-    unsigned int uiTargetID;
-    CombatTargetLocationAngle_141092190 Angle;
-    NiPoint3_141092190 LocationOffset;
-    unsigned int unk34;
-};
-
-bool CombatTargetLocation_141092190::CombatTargetLocation_CheckPoint(const NiPoint3_141092190& arTargetLocation, const NiPoint3_141092190& arPoint, float afAngleMult) const
-{
-    if ((arPoint - arTargetLocation).SqrLength() <= LocationOffset.SqrLength())
-        return CombatTargetLocation_CheckAngle(arTargetLocation, arPoint, afAngleMult);
-    return false;
-}
-}   // namespace f4m_141092190
-
 // @f4 0x141092210
 // CombatTargetLocation::CheckAngle   combattargetmap.cpp:110
 namespace f4m_141092220 {
@@ -117,31 +64,6 @@ bool CombatTargetLocation::CheckAngle(const NiPoint3& arTargetLocation, const Ni
     return bResult;
 }
 }   // namespace f4m_141092220
-
-// @f4 0x141093530
-// CombatTargetLocationSearch::CalculateActorWidth   combattargetmap.cpp:402
-namespace f4m_141093540 {
-extern const float DAT_1437200a8; // upper factor
-extern const float DAT_143720090; // lower factor
-extern float       DEG_1_f; // scale
-
-// The ratio a / b clamped to [lower * scale, upper * scale].
-float CombatTargetLocationSearch_CalculateActorWidth(float a, float b)
-{
-    float ratio = a / b;
-    float upper = DEG_1_f * DAT_1437200a8;
-    float lower = DEG_1_f * DAT_143720090;
-    if (ratio > upper)
-    {
-        return upper;
-    }
-    if (ratio < lower)
-    {
-        return lower;
-    }
-    return ratio;
-}
-}   // namespace f4m_141093540
 
 // @f4 0x141093f30
 // CombatTargetReservation::FindTargetReservations   combattargetmap.cpp:564

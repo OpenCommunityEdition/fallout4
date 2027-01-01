@@ -9,6 +9,13 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
@@ -16,4 +23,5 @@ template hk1AxisSweep::AabbInt * hkAllocateStack<hk1AxisSweep::AabbInt>(int, cha
 template void hkDeallocateStack<hk1AxisSweep::AabbInt>(hk1AxisSweep::AabbInt *, int);
 template void hkAlgorithm::quickSort<hk1AxisSweep::AabbInt>(hk1AxisSweep::AabbInt *, int);
 template void hkAlgorithm::quickSort<hk1AxisSweep::AabbInt, hkAlgorithm::less<hk1AxisSweep::AabbInt>>(hk1AxisSweep::AabbInt *, int, hkAlgorithm::less<hk1AxisSweep::AabbInt>);
+template struct Emit<unsigned int & (hk1AxisSweep::AabbInt::*)(), &hk1AxisSweep::AabbInt::getKey>;
 #endif

@@ -434,37 +434,6 @@ int SetCullMarkersMultiBoundFunctor_op_call(Functor_140108730* self, RefHolder_1
 }
 }   // namespace f4m_140108730
 
-// @f4 0x140108bd0
-// AddCellGrassTask::`scalar deleting destructor'
-namespace f4m_140108be0 {
-struct AddCellGrassTask;
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void QueuedFile_dtor(AddCellGrassTask* task);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline void FreeTaskMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-AddCellGrassTask* AddCellGrassTask_scalar_deleting_destructor(AddCellGrassTask* task, uint32_t deleteFlags)
-{
-    QueuedFile_dtor(task);
-    if (deleteFlags & 1)
-        FreeTaskMemory(task);
-
-    return task;
-}
-}   // namespace f4m_140108be0
-
 // @f4 0x140108db0
 // TES::ParticleObjectCache::`scalar deleting destructor'
 namespace f4m_140108dc0 {

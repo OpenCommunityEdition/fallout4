@@ -1,3 +1,5 @@
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavioravoidthreat.h"
 #include "game/ai/combat/combatbehavioravoidthreat.local.h"
@@ -8,16 +10,19 @@
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern BSFixedString CombatMovementResource;
-
-CombatBehaviorTreeAvoidThreat::CombatBehaviorTreeAvoidThreat() : CombatBehaviorTree("AvoidThreat") {}
 
 void CombatBehaviorTreeAvoidThreat::Initialize() {
     CreateTree(
@@ -68,9 +73,28 @@ void CombatBehaviorEvadeThreat::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatBehaviorAvoidThreatBase::LoadGame(apLoadGameBuffer);
 }
 
+CombatPathingGoalPolicyAvoidThreat::CombatPathingGoalPolicyAvoidThreat(Actor *apActor,
+    float afCurrentThreatScore) : fCurrentThreatScore(afCurrentThreatScore), fActorHealth(apActor->GetHealth()) {
+}
+
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingGoalPolicyAvoidThreat;
+
+void CombatPathingGoalPolicyAvoidThreat::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&fCurrentThreatScore, sizeof(fCurrentThreatScore), 0);
+    apSaveGameBuffer->SaveData(&fActorHealth, sizeof(fActorHealth), 0);
+}
+
+void CombatPathingGoalPolicyAvoidThreat::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadData(&fCurrentThreatScore, 4);
+    apLoadGameBuffer->LoadData(&fActorHealth, 4);
+}
 
 void CombatBehaviorAvoidThreatCover::Update() {
     if (AITimer::QTimer() - WaitTimer.QStartTime() >= WaitTimer.QTargetTime())
         CombatBehaviorController::QCurrentThread()->Ascend();
+}
+
+void CombatBehaviorAvoidThreatCover::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatBehaviorAvoidThreatBase::LoadGame(apLoadGameBuffer);
+    WaitTimer.LoadGame(apLoadGameBuffer);
 }

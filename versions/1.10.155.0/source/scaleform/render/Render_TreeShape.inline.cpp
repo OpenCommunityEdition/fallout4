@@ -14,6 +14,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheRo
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheMeshBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
 
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -29,6 +30,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; }
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_treecachenode.h"
 #include "scaleform/render/render_treenode.h"
+#include "scaleform/render/render_treeshape.h"
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/render/renderer2dimpl.h"
 
@@ -40,12 +42,17 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr(Scaleform::Ptr<Scaleform::Render::Bundle> &);
+template Scaleform::Render::TreeShape::NodeData * Scaleform::ConstructAlt<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>>(void *, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData> const &);
 template Scaleform::Render::OrigScale9ParentState const * Scaleform::Render::TreeNode::NodeData::GetState<Scaleform::Render::OrigScale9ParentState>() const;
 template Scaleform::Render::OrigScale9ParentState const * Scaleform::Render::StateBag::GetState<Scaleform::Render::OrigScale9ParentState>() const;
 template Scaleform::Render::Scale9State const * Scaleform::Render::TreeNode::NodeData::GetState<Scaleform::Render::Scale9State>() const;
 template Scaleform::Render::Scale9State const * Scaleform::Render::StateBag::GetState<Scaleform::Render::Scale9State>() const;
+template Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::TreeNode::NodeData>::ContextData_ImplMixin(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::TreeNode::NodeData>>);
 template Scaleform::Render::Matrix3x4<float>::Matrix3x4(Scaleform::Render::Matrix3x4<float>::NoInitType);
 template Scaleform::Render::Matrix4x4<float>::Matrix4x4(Scaleform::Render::Matrix4x4<float>::NoInitType);
+template Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::TreeNode::NodeData>>::NonlocalCloneArg(Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::TreeNode::NodeData> const &);
+template Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>::NonlocalCloneArg(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData> const &);
+template Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>::NonlocalCloneArg(Scaleform::Render::TreeShape::NodeData const &);
 template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::Ptr(Scaleform::Render::Scale9GridData &);
 template Scaleform::Ptr<Scaleform::Render::MeshBase>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::MeshKey>::Ptr();
@@ -66,6 +73,7 @@ template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scale
 template Scaleform::Ptr<Scaleform::Render::Bundle>::operator Scaleform::Render::Bundle *() const;
 template Scaleform::Ptr<Scaleform::Render::MeshBase>::operator Scaleform::Render::MeshBase *() const;
 template Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator Scaleform::Render::MeshKeyManager *() const;
+template Scaleform::Render::TreeShape::NodeData const * Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData>::operator->() const;
 template Scaleform::Render::Bundle * Scaleform::Ptr<Scaleform::Render::Bundle>::operator->() const;
 template Scaleform::Render::MeshBase * Scaleform::Ptr<Scaleform::Render::MeshBase>::operator->() const;
 template Scaleform::Render::MeshKey * Scaleform::Ptr<Scaleform::Render::MeshKey>::operator->() const;

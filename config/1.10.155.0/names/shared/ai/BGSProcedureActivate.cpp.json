@@ -428,12 +428,6 @@
 },
 "6": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTEventSink_scalar_deleting_destructor_2@f4m_1406c7bc0@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_E?$BSTEventSink@UTESFurnitureEvent@@@@UEAAPEAXI@Z",
-"?DAT_142cf2490@f4m_1406c7bc0@@3DA": "??_7?$BSTEventSink@UTESFurnitureEvent@@@@6B@",
-"?DAT_1438cc980@f4m_1406c7bc0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1406c7bc0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_1406c7bc0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1406c7bc0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "ActorState_IsInFlyMoveState": "?IsInFlyMoveState@ActorState@@QEBA_NXZ",
 "BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "BGSLoadGameBuffer_LoadFormID": "??$LoadFormID@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@BGSLoadGameBuffer@@QEAA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",

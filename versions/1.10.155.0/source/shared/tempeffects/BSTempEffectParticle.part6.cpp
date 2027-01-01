@@ -1505,41 +1505,6 @@ void* BSTempEffectParticle_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140736ac0
 
-// @f4 0x140736cb0
-// NiParticleSystem::GetModifierAt   niparticlesystem.inl:59
-namespace f4m_140736cc0 {
-struct Node_140736cc0 {
-    Node_140736cc0* next;
-    void* prev;
-    void* item;
-};
-
-struct Owner_140736cc0 {
-    char unk000[0x170];
-    Node_140736cc0* head;
-    Node_140736cc0* tail;
-    uint32_t count;
-};
-
-// Returns the item at the given position in the owner's list, or null.
-void* NiParticleSystem_GetModifierAt(Owner_140736cc0* owner, uint32_t index)
-{
-    if (index >= owner->count) {
-        return 0;
-    }
-    uint32_t i = 0;
-    for (Node_140736cc0* node = owner->head; node;) {
-        void* const& item = (&node->item)[0];
-        node = node->next;
-        void* value = item;
-        if (i++ == index) {
-            return value;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140736cc0
-
 // @f4 0x140736f10
 // BSTBTreePolicy<NiAVObject *,NiAVObject *,BSTScrapSet<NiAVObject *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259
 namespace f4m_140736f20 {

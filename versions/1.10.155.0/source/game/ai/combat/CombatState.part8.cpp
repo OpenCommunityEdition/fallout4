@@ -8,32 +8,6 @@
 #include <new>
 #include "BSScrapArray.h"
 
-// @f4 0x14108c4d0
-// UnreachableLocation::SaveGame   combatstate.cpp:1007
-namespace f4m_14108c4e0 {
-void BGSWorldLocation_SaveGame(void*, void*);
-void AITimeStamp_SaveGame(void*, void*);
-
-void UnreachableLocation_SaveGame(void* apArg1, void* apArg2)
-{
-    BGSWorldLocation_SaveGame(apArg1, apArg2);
-    AITimeStamp_SaveGame((uint8_t*)apArg1 + 0x18, apArg2);
-}
-}   // namespace f4m_14108c4e0
-
-// @f4 0x14108c510
-// UnreachableLocation::LoadGame   combatstate.cpp:1015
-namespace f4m_14108c520 {
-void BGSWorldLocation_LoadGame(void*, void*);
-void AITimeStamp_LoadGame(void*, void*);
-
-void UnreachableLocation_LoadGame(void* apArg1, void* apArg2)
-{
-    BGSWorldLocation_LoadGame(apArg1, apArg2);
-    AITimeStamp_LoadGame((uint8_t*)apArg1 + 0x18, apArg2);
-}
-}   // namespace f4m_14108c520
-
 // @f4 0x14108c620
 // CombatUnreachableTarget::LoadGame   combatstate.cpp:985
 namespace f4m_14108c630 {
@@ -258,35 +232,6 @@ void CombatState_ChangeProcessLevel(FUN_14108c8f0_Array* array, int unused, int 
 }
 }   // namespace f4m_14108c8f0
 
-// @f4 0x14108ccc0
-// CombatState::UpdateLow   combatstate.cpp:145
-namespace f4m_14108ccd0 {
-extern float AITimer_fTimer;
-extern float DAT_143726648;
-
-struct Timer_14108ccd0
-{
-    void CombatState_UpdateLow();
-    void CombatState_UpdateThreatRatio();
-
-    char pad00[0xb0];
-    float time;         // 0xb0
-    float interval;     // 0xb4
-};
-
-void Timer_14108ccd0::CombatState_UpdateLow()
-{
-    if (AITimer_fTimer - time >= interval)
-    {
-        CombatState_UpdateThreatRatio();
-        float nextInterval = DAT_143726648;
-        float now = AITimer_fTimer;
-        time = now;
-        interval = nextInterval;
-    }
-}
-}   // namespace f4m_14108ccd0
-
 // @f4 0x14108cd20
 // CombatState::StartedRangedAttack   combatstate.cpp:155
 namespace f4m_14108cd30 {
@@ -346,15 +291,6 @@ void CombatState_FiredProjectile(FloatHolder_14108cda0* holder)
 }
 }   // namespace f4m_14108cda0
 
-// @f4 0x14108cdb0
-// CombatState::ReloadingWeapon   combatstate.cpp:174
-namespace f4m_14108cdc0 {
-// Does nothing (an empty override or callback).
-void CombatState_ReloadingWeapon()
-{
-}
-}   // namespace f4m_14108cdc0
-
 // @f4 0x14108cdc0
 // CombatState::PerformedMeleeAttack   combatstate.cpp:181
 namespace f4m_14108cdd0 {
@@ -408,15 +344,6 @@ void Obj_14108cdf0::CombatState_DamagedByAttacker(float unused, float delta) {
     *(uint32_t*)&other = b.u;
 }
 }   // namespace f4m_14108cdf0
-
-// @f4 0x14108ce50
-// CombatState::PreActivateReference   combatstate.cpp:218
-namespace f4m_14108ce60 {
-// Does nothing (an empty override or callback).
-void CombatState_PreActivateReference()
-{
-}
-}   // namespace f4m_14108ce60
 
 // @f4 0x14108ce60
 // CombatState::ActivatedReference   combatstate.cpp:228
@@ -1273,17 +1200,6 @@ bool FUN_14108d9f0_Owner::CombatState_CheckTargetRecentlySeen() const
 }
 }   // namespace f4m_14108d9f0
 
-// @f4 0x14108e040
-// CombatState::CheckMovement   combatstate.cpp:359
-namespace f4m_14108e050 {
-bool CombatState_IsLocationUnreachable(void* a, void* b, float value);
-
-bool CombatState_CheckMovement(void* a, void* b)
-{
-    return !CombatState_IsLocationUnreachable(a, b, -1.0f);
-}
-}   // namespace f4m_14108e050
-
 // @f4 0x14108e070
 // CombatState::AddUnreachableLocation   combatstate.cpp:367
 namespace f4m_14108e080 {
@@ -1323,57 +1239,6 @@ void CombatState_AddUnreachableLocation(Owner* self, const InputBlock* input) {
     BSTArray_Add(&self->subObject, &block, AITimer_fTimer);
 }
 }   // namespace f4m_14108e080
-
-// @f4 0x14108e1e0
-// CombatState::BoostConfidence   combatstate.cpp:434
-namespace f4m_14108e1f0 {
-float TESAIForm_GetConfidenceLevel(uint8_t);
-
-extern float DAT_142c4b7a8;
-
-uint8_t CombatState_BoostConfidence(uint64_t arg1)
-{
-    const uint8_t value91 = *reinterpret_cast<const uint8_t*>(arg1 + 0x6f);
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
-        const float callResult181 = TESAIForm_GetConfidenceLevel(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
-        const float value231 = DAT_142c4b7a8;
-        if (!(callResult181 >= value231)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x6f) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x6f) + 1);
-            return 1;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_14108e1f0
-
-// @f4 0x14108e360
-// CombatState::GetContinuousDamageTaken   combatstate.cpp:199
-namespace f4m_14108e370 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x5c];
-	float f5c;
-	char pad60[0x18];
-	float f78;
-};
-
-extern float AITimer_fTimer;
-
-float CombatState_GetContinuousDamageTaken(Object* apThis)
-{
-	float v0 = AITimer_fTimer - apThis->f5c;
-	if ((v0) >= 1.0f)
-	{
-	return 0.0f;
-	}
-	return apThis->f78;
-}
-}   // namespace f4m_14108e370
 
 // @f4 0x14108e390
 // CombatState::CheckShouldFlee   combatstate.cpp:451
@@ -1649,21 +1514,6 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
 }
 }   // namespace f4m_14108e3a0
 
-// @f4 0x14108e4a0
-// CombatState::IsHiding   combatstate.cpp:476
-namespace f4m_14108e4b0 {
-extern uint32_t DAT_145ad94f8;
-
-bool CombatState_IsHiding(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x48);
-    const uint32_t value4 = DAT_145ad94f8;
-    return (value4 & value3) > 0;
-}
-}   // namespace f4m_14108e4b0
-
 // @f4 0x14108e720
 // CombatState::UpdateDetection   combatstate.cpp:670
 namespace f4m_14108e730 {
@@ -1879,75 +1729,6 @@ const CombatUnreachableTarget* CombatState::GetUnreachableTarget(Actor* apTarget
     return uiIndex < (unsigned int)-1 ? &UnreachableTargetArray[uiIndex] : 0;
 }
 }   // namespace f4m_14108e890
-
-// @f4 0x14108e910
-// CombatState::GetUnreachableTargetDistance   combatstate.cpp:723
-namespace f4m_14108e920 {
-// src: reasoned layout from this function: the found object (a float at +0x20)
-struct FoundFloatObject {
-    uint8_t unk00[0x20];
-    float value;   // 20
-};
-
-class FoundFloatKey;
-FoundFloatObject* CombatState_GetUnreachableTarget(FoundFloatKey* key);   // finds the object
-
-// src: the function's name is not known. Returns the found object's +0x20 float, or 0 when there is none.
-float CombatState_GetUnreachableTargetDistance(FoundFloatKey* key)
-{
-    FoundFloatObject* object = CombatState_GetUnreachableTarget(key);
-    return object ? object->value : 0.0f;
-}
-}   // namespace f4m_14108e920
-
-// @f4 0x14108e940
-// CombatState::GetUnreachableTargetLocation   combatstate.cpp:732
-namespace f4m_14108e950 {
-uint64_t CombatState_GetUnreachableTarget();
-
-extern unsigned char BGSWorldLocation_INVALID[];
-
-uint64_t CombatState_GetUnreachableTargetLocation()
-{
-    const uint64_t callResult1 = CombatState_GetUnreachableTarget();
-    if (!(callResult1 == 0)) {
-        return (callResult1 + 8);
-    }
-    return reinterpret_cast<uintptr_t>(BGSWorldLocation_INVALID);
-}
-}   // namespace f4m_14108e950
-
-// @f4 0x14108e970
-// CombatState::GetUnreachableTargetTime   combatstate.cpp:741
-namespace f4m_14108e980 {
-// The result holding the value at +0x24.  src: reasoned name
-struct Result
-{
-    uint8_t  pad000[0x24];
-    uint32_t field24;   // +0x24
-};
-
-// Looks the value up.  src: reasoned name
-extern "C" Result* CombatState_GetUnreachableTarget();
-
-// The base value.  src: reasoned name
-extern "C" float AITimer_fTimer;
-// The value used when the lookup fails.  src: reasoned name
-extern "C" float DAT_142c4b1f4;
-
-// Subtracts the looked-up value from the base.  src: reasoned name
-float CombatState_GetUnreachableTargetTime(void* unused1, void* unused2)
-{
-    Result* r = CombatState_GetUnreachableTarget();
-    if (r != NULL)
-    {
-        union { uint32_t u; float f; } v;
-        v.u = r->field24;
-        return AITimer_fTimer - v.f;
-    }
-    return DAT_142c4b1f4;
-}
-}   // namespace f4m_14108e980
 
 // @f4 0x14108ec50
 // CombatState::SaveGame   combatstate.cpp:861

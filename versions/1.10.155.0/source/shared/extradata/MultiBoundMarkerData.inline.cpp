@@ -24,6 +24,7 @@ class __declspec(dllexport) MultiBoundMarkerData;
 #include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
@@ -31,8 +32,16 @@ class __declspec(dllexport) MultiBoundMarkerData;
 #include "shared/extradata/multiboundmarkerdata.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template NiPointer<BSMultiBoundShape> & NiPointer<BSMultiBoundShape>::operator=(BSMultiBoundShape *);
 template BSMultiBoundShape * NiPointer<BSMultiBoundShape>::Acquire(BSMultiBoundShape *);
+template struct Emit<bool (TESObjectREFR::*)(), &TESObjectREFR::IsMultiBoundRef>;
 template void NiPointer<BSMultiBoundShape>::Release(BSMultiBoundShape *);
 
 #ifdef BETAVERSION

@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142dd1b18@f4m_1419c8170@@3EA": "??_7hknpCharacterProxyCinfo@@6B@",
 "?DAT_142dd1b18@f4m_1419c81a0@@3PAEA": "??_7hknpCharacterProxyCinfo@@6B@",
-"?DAT_142dd1b18@f4m_1419c81d0@@3PAEA": "??_7hknpCharacterProxyCinfo@@6B@",
 "?DAT_145b09a98@f4m_142ae5e10@@3PEBDEB": "?hknpCharacterProxyCinfoTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_145b09aa0@f4m_142ae5e10@@3PEAXEA": "?hknpCharacterProxyCinfoTypeInfo@@3VhkTypeInfo@@B+0x10",
 "?DAT_145b09aa8@f4m_142ae5e10@@3PEAXEA": "?hknpCharacterProxyCinfoTypeInfo@@3VhkTypeInfo@@B+0x18",
@@ -20,7 +19,6 @@
 "?hknpCharacterProxyCinfoClass_f@f4m_142ae5da0@@3PAEA": "?hknpCharacterProxyCinfoClass@@3VhkClass@@B",
 "?hknpCharacterProxyCinfoTypeInfo_f@f4m_142ae5e10@@3PEBDEB": "?hknpCharacterProxyCinfoTypeInfo@@3VhkTypeInfo@@B",
 "?hknpCharacterProxyCinfo_Default@f4m_142ae5da0@@3PAEA": "hknpCharacterProxyCinfo_Default",
-"?hknpCharacterProxyCinfo_ctor@f4m_1419c81d0@@YAPEAUObject@1@PEAU21@@Z": "??0hknpCharacterProxyCinfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hknpCharacterProxyCinfoClass@f4m_142ae5da0@@YAXXZ": "`dynamic initializer for 'hknpCharacterProxyCinfoClass''",
 "?init_hknpCharacterProxyCinfoTypeInfo@f4m_142ae5e10@@YAXXZ": "`dynamic initializer for 'hknpCharacterProxyCinfoTypeInfo''"
 }

@@ -1278,20 +1278,3 @@ int hkbInternal_hks_toIntIndex(const Value_141a36d30* v)
     return -1;
 }
 }   // namespace f4m_141a36d30
-
-// @f4 0x141a3c840
-// hkbInternal::hks::math_abs   lib-math.cpp:43
-namespace f4m_141a3c850 {
-// src: PC_PDB_2019 0x141a3c850
-struct TValue { int type; int pad; float n; int pad2; };
-struct lua_State { char pad[0x48]; TValue* top; };
-float hkbInternal_luaL_checknumber(lua_State* L, int idx);
-int hkbInternal_hks_math_abs(lua_State* L) {
-    float x = hkbInternal_luaL_checknumber(L, 1);
-    TValue* t = L->top;
-    t->type = 3;
-    t->n = fabsf(x);
-    L->top = t + 1;
-    return 1;
-}
-}   // namespace f4m_141a3c850

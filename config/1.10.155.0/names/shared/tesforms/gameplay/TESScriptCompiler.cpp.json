@@ -76,7 +76,6 @@
 "??_R0?AVTESQuest@f4m_1404ed510@@@8": "??_R0?AVTESQuest@@@8",
 "?Allocate@MemoryManager@f4m_1404e72f0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?AreParenthesesBalanced@f4m_1404eda30@@YA_NPEBDH@Z": "?CheckParentheses@ScriptCompiler@@KA_NPEBDI@Z",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_1404ee0b0@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_88fa2f7939106e614935fddf7e4241d7>@@V<lambda_0eb64fdea6691145488996761a98b8f6>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_88fa2f7939106e614935fddf7e4241d7>@@AEBV<lambda_0eb64fdea6691145488996761a98b8f6>@@@Z",
 "?BGSRelationship_pRelationshipText@f4m_1404e7e00@@3PAPEBDA": "?pRelationshipText@BGSRelationship@@2PAPEBDA",
 "?BSCRC32_GenerateCRC@f4m_1404e7e00@@YAHPEAIPEBDHI@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSFixedString_QString@f4m_1404e7e00@@YAPEBDPEBVBSFixedString@@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",

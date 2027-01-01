@@ -54,6 +54,7 @@ class __declspec(dllexport) BSAutoReadAndWriteLock;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "bscore/bstarrayalg.h"
+#include "bspathfinding/bspathinglosmap.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -181,7 +182,9 @@ template NiPointer<CombatCluster>::NiPointer();
 template NiPointer<CombatGroupDetectionListener>::NiPointer();
 template TupleUtils::SecondObjectSortingFunctor<Actor *, float>::SecondObjectSortingFunctor();
 template BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>::SetForEachConstShimFunctor(BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator::Iterator(BSTTuple3<unsigned int, unsigned int, float> *, BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Page *);
 template BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator::Iterator(BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator const &);
 template BSTObjectArena<BSTTuple<Actor *, CombatMember *>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<Actor *, CombatMember *> *, BSTObjectArena<BSTTuple<Actor *, CombatMember *>, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -453,6 +456,7 @@ template void CombatBlackboardUtilities::DisplayDebugText<BSPointerHandle<Actor,
 template void CombatBlackboardUtilities::DisplayDebugText<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(CombatDebugText const &, BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> const &);
 template unsigned int Find<NiPointer<CombatCluster>, ArrayEqualFunctor<NiPointer<CombatCluster>, CombatCluster const *>, BSTArrayHeapAllocator, CombatCluster const *>(BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator> const &, CombatCluster const *const &, unsigned int, ArrayEqualFunctor<NiPointer<CombatCluster>, CombatCluster const *> const &);
 template unsigned int Find<NiPointer<CombatCluster>, BSTArrayHeapAllocator, CombatCluster const *>(BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator> const &, CombatCluster const *const &);
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingLOSMap *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template bool ArrayEqualFunctor<NiPointer<CombatCluster>, CombatCluster const *>::operator()(NiPointer<CombatCluster> const &, CombatCluster const *const &) const;
 template void BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);

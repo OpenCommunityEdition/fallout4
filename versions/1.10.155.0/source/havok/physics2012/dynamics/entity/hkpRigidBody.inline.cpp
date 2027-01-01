@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hkReferencedObject;
+class __declspec(dllexport) hkMotionState;
 #endif
 
 #ifdef BETAVERSION
@@ -24,6 +25,7 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/base/types/physics/motionstate/hkmotionstate.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #endif
 

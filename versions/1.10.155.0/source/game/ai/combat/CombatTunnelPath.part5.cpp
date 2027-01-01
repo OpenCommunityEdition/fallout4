@@ -12,34 +12,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x1409b9710
-// CombatTunnelPathController::CombatTunnelPathController   combattunnelpath.cpp:61
-namespace f4m_1409b9720 {
-extern uint8_t DAT_142c4cc38[];
-extern uint8_t DAT_142d10128[];
-extern uint32_t NiRefObject_ms_uiObjects;
-void Actor_GetActorHandle(uint64_t, uint64_t);
-
-uint64_t * CombatTunnelPathController_ctor(uint64_t *argument1,uint64_t argument2)
-
-{
-  *argument1 = (uint64_t)DAT_142c4cc38;
-  *(uint32_t *)(argument1 + 1) = 0;
-  _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  argument1[2] = 0;
-  *argument1 = (uint64_t)DAT_142d10128;
-  Actor_GetActorHandle((uint64_t)(argument2),(uint64_t)(argument1 + 3));
-  *(uint32_t *)(argument1 + 6) = 0xff7fffff;
-  *(uint32_t *)((int64_t)argument1 + 0x34) = 0xff7fffff;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 7) = 0xff7fffff;
-  *(uint32_t *)((int64_t)argument1 + 0x3c) = 0xff7fffff;
-  argument1[5] = 0;
-  *(uint32_t *)(argument1 + 8) = 0;
-  return argument1;
-}
-}   // namespace f4m_1409b9720
-
 // @f4 0x1409b9d40
 // CombatTunnelPathController::ProcessEvent   combattunnelpath.cpp:168
 namespace f4m_1409b9d50 {
@@ -1087,30 +1059,6 @@ void CombatBlackboard::Set<AITimer>(const CombatBlackboardKey<AITimer>& arKey, c
 }
 }   // namespace f4m_1409bb070
 
-// @f4 0x1409bb890
-// CombatTunnelPathController::`scalar deleting destructor'
-namespace f4m_1409bb8a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatTunnelPathController_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatTunnelPathController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatTunnelPathController_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409bb8a0
-
 // @f4 0x1409bb8f0
 // BSTDerivedCreator<CombatTunnelPathController,CombatObjectBase>::Create   bstcreatefactory.h:110
 namespace f4m_1409bb900 {
@@ -1263,75 +1211,3 @@ uint32_t Object_1409bbbb0::BSPathingNode_IsWaypointNode() const
     return flag;
 }
 }   // namespace f4m_1409bbbb0
-
-// @f4 0x142a735d0
-// `dynamic initializer for 'CombatTunnelPathRestrictTimerKey''   combattunnelpath.cpp:45
-namespace f4m_142a735e0 {
-extern char DAT_142d10258;
-
-struct KeyObject {
-    void* vtable;
-};
-
-extern KeyObject CombatTunnelPathRestrictTimerKey_f;
-extern char DAT_142d10218;
-extern __declspec(thread) int etMemContextS;
-
-void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
-void* BSTSingletonImplicit_QInstance_2();
-void CombatBlackboardManager_AddMember(void* manager, KeyObject* key);
-void destroy_CombatTunnelPathRestrictTimerKey();
-int atexit_f(void (*callback)());
-
-// Registers one static key object and returns the registrar's result.
-int init_CombatTunnelPathRestrictTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatTunnelPathRestrictTimerKey_f, &DAT_142d10258);
-    CombatTunnelPathRestrictTimerKey_f.vtable = &DAT_142d10218;
-    int saved = etMemContextS;
-    etMemContextS = 0x71;
-    void* manager = BSTSingletonImplicit_QInstance_2();
-    CombatBlackboardManager_AddMember(manager, &CombatTunnelPathRestrictTimerKey_f);
-    etMemContextS = saved;
-    return atexit_f(destroy_CombatTunnelPathRestrictTimerKey);
-}
-}   // namespace f4m_142a735e0
-
-// @f4 0x142a73720
-// `anonymous namespace'::`dynamic initializer for 'registerCombatTunnelPathController''   combattunnelpath.cpp:50
-namespace f4m_142a73730 {
-extern unsigned char DAT_145a5d140[];
-void AutoRegisterCombatObject_ctor(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatTunnelPathController();
-
-void init_registerCombatTunnelPathController()
-{
-    AutoRegisterCombatObject_ctor(DAT_145a5d140);
-    atexit_f(destroy_registerCombatTunnelPathController);
-}
-}   // namespace f4m_142a73730
-
-// @f4 0x142bc5ef0
-// `dynamic atexit destructor for 'CombatTunnelPathRestrictTimerKey''
-namespace f4m_142bc5f00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CombatTunnelPathRestrictTimerKey_f;
-void CombatBlackboardMemberBase_dtor(void *object);
-
-void destroy_CombatTunnelPathRestrictTimerKey() { CombatBlackboardMemberBase_dtor(&CombatTunnelPathRestrictTimerKey_f); }
-}   // namespace f4m_142bc5f00
-
-// @f4 0x142bc5f00
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatTunnelPathController''
-namespace f4m_142bc5f10 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5d140;
-
-void destroy_registerCombatTunnelPathController()
-{
-    DAT_145a5d140 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5f10

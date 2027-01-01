@@ -1,12 +1,4 @@
 {
-"2": {
-"??0DetectionCollector@f4m_140f5f660@@QEAA@I@Z": "??0DetectionCollector@@QEAA@I@Z",
-"??_7DetectionCollector@f4m_140f5f660@@6B@": "??_7DetectionCollector@@6B@",
-"??_7NiRefObject@f4m_140f5f660@@6B@": "??_7NiRefObject@@6B@",
-"?BSTArrayBase_ctor@f4m_140f5f660@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_140f5f660@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?NiRefObject_ms_uiObjects@f4m_140f5f660@@3IA": "?ms_uiObjects@NiRefObject@@0IA"
-},
 "3": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?DetectionCollector_Start@Object_140f5f710@f4m_140f5f710@@QEAAXXZ": "?Start@DetectionCollector@@QEAAXXZ",

@@ -9,7 +9,9 @@ class __declspec(dllexport) hkDisplayPlane;
 class __declspec(dllexport) hkDisplaySemiCircle;
 class __declspec(dllexport) hkDisplayTaperedCapsule;
 class __declspec(dllexport) hkDisplaySerializeIStream;
+class __declspec(dllexport) hkIArchive;
 
+#include "havok/common/base/system/io/iarchive/hkiarchive.h"
 #include "havok/common/geometryutilities/mesh/hkmeshbody.h"
 #include "havok/common/serialize/resource/hkresource.h"
 #include "havok/common/visualize/serialize/hkdisplayserializeistream.h"

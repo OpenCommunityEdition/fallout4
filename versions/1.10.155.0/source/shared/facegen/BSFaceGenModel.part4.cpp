@@ -23,26 +23,6 @@ uint8_t* InitializeFields0And8And10And18And20_14067e890(uint8_t* fields) {
 }
 }   // namespace f4m_14067e890
 
-// @f4 0x14067e960
-// BSFaceGenModel::BSFaceGenModel   bsfacegenmodel.cpp:81
-namespace f4m_14067e970 {
-extern uint8_t DAT_142c4cc38[];
-extern uint8_t DAT_142ceacf0[];
-extern uint32_t NiRefObject_ms_uiObjects;
-
-uint64_t * BSFaceGenModel_ctor(uint64_t *argument1)
-
-{
-  *argument1 = (uint64_t)DAT_142c4cc38;
-  *(uint32_t *)(argument1 + 1) = 0;
-  _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  *argument1 = (uint64_t)DAT_142ceacf0;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  return argument1;
-}
-}   // namespace f4m_14067e970
-
 // @f4 0x14067ea80
 // BSFaceGenModel::BSFaceGenModel   bsfacegenmodel.cpp:87
 namespace f4m_14067ea90 {
@@ -523,30 +503,6 @@ void BSFaceGenModel::UnloadMeshData() {
 }
 }   // namespace f4m_14067f080
 
-// @f4 0x14067f4d0
-// BSFaceGenModelExtraData::SetBoneName   bsfacegenmodel.cpp:295
-namespace f4m_14067f4e0 {
-// One 8-byte smart-pointer slot.
-struct RefSlot {
-    void* ptr;
-};
-
-// An array object whose element storage begins at offset 0x20.
-struct RefSlotArray {
-    char header[0x20];
-    RefSlot slots[1];
-};
-
-// Assigns the smart pointer in the source slot into the destination slot.
-void BSFixedString_op_assign(void* destination, void* source);
-
-// Assign element `index` of the array from the given smart-pointer slot.
-void BSFaceGenModelExtraData_SetBoneName(RefSlotArray* self, uint32_t index, void* value)
-{
-    BSFixedString_op_assign(&self->slots[index], value);
-}
-}   // namespace f4m_14067f4e0
-
 // @f4 0x14067f4f0
 // BSFaceGenModelExtraData::InitSDM   bsfacegenmodel.cpp:308
 namespace f4m_14067f500 {
@@ -604,34 +560,6 @@ Object_14067f750::Object_14067f750(unsigned char arg2, unsigned int arg3,
     field0E = arg5;
 }
 }   // namespace f4m_14067f750
-
-// @f4 0x14067fb70
-// BSFaceGenModel::`scalar deleting destructor'
-namespace f4m_14067fb80 {
-// Forward declarations from DECLS.txt
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-// Callees
-void __fastcall BSFaceGenModel_dtor(void *thisPtr);
-void __fastcall MemoryManager_UpdateInitState(unsigned char *cbuffer, unsigned *uiinitFence);
-void __fastcall MemoryManager_Deallocate(unsigned char *cbuffer, void *ptr, int bSub);
-
-// BSFaceGenModel scalar deleting destructor // src: PDB 1.10.155
-void *__fastcall BSFaceGenModel_scalar_deleting_destructor(void *thisPtr, int flags)
-{
-    BSFaceGenModel_dtor(thisPtr);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, thisPtr, 0);
-    }
-    return thisPtr;
-}
-}   // namespace f4m_14067fb80
 
 // @f4 0x14067fbd0
 // BSFaceGenModelExtraData::`scalar deleting destructor'

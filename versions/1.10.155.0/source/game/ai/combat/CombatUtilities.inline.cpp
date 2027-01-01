@@ -8,6 +8,7 @@ class __declspec(dllexport) TESShout;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) BGSAttackData;
 class __declspec(dllexport) bhkPickData;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BGSEncounterZone;
 struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) CombatInventory;
@@ -25,6 +26,7 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bsmodeldb.h"

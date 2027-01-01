@@ -1,6 +1,4 @@
-#include "bsmain/bspointerhandle.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
-#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/bgsprocedureactivate.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/iaitarget.h"
@@ -46,12 +44,6 @@ void BGSProcedureActivateExecState::Init(BGSProcessContext &arContext, IAITarget
     bActivateAnim = false;
     pActivateObject = apAcquireObject;
     SetLocationFromTarget(arContext);
-}
-
-void BGSProcedureActivateExecState::ActivationCompletionInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hActor);
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hTarget);
-    apLoadGameBuffer->LoadDataEndian(&eType, 4, 4);
 }
 
 void BGSProcedureActivateExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

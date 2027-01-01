@@ -752,28 +752,6 @@ void Crime::ClearActorKnowList() {
 }
 }   // namespace f4m_140f505c0
 
-// @f4 0x140f50a40
-// Crime::IsCrimeViolent   alarmpackage.cpp:207
-namespace f4m_140f50a50 {
-// Reasoned: 1 when the state at 0x04 is 3 or 4, else 0.
-struct FUN_140f50a50_Object
-{
-    uint32_t Crime_IsCrimeViolent() const;
-
-    uint32_t unk00;
-    int32_t  state; // 0x04
-};
-
-uint32_t FUN_140f50a50_Object::Crime_IsCrimeViolent() const
-{
-    bool result = false;
-    int32_t s = state;
-    if (s >= 3 && s <= 4)
-        result = true;
-    return result;
-}
-}   // namespace f4m_140f50a50
-
 // @f4 0x140f50dc0
 // Crime::LoadGame   alarmpackage.cpp:380
 namespace f4m_140f50dd0 {
@@ -1131,33 +1109,6 @@ void ProcessPendingPairAndClearReceiver(void* owner, void* value, void* receiver
         Actor_EndInterruptPackage(receiver, 0);
 }
 }   // namespace f4m_140f513d0
-
-// @f4 0x140f51420
-// AlarmPackage::IsCrimeInList   alarmpackage.cpp:455
-namespace f4m_140f51430 {
-struct FUN_140f51430_Node
-{
-    void*               item; // 0x00
-    FUN_140f51430_Node* next; // 0x08
-};
-
-// Reasoned: whether the list at 0xc8 contains the item.
-struct FUN_140f51430_Object
-{
-    bool AlarmPackage_IsCrimeInList(void* item) const;
-
-    uint8_t            unk00[0xc8];
-    FUN_140f51430_Node list; // 0xc8
-};
-
-bool FUN_140f51430_Object::AlarmPackage_IsCrimeInList(void* item) const
-{
-    const FUN_140f51430_Node* node = &list;
-    while (node && node->item != item)
-        node = node->next;
-    return node != NULL;
-}
-}   // namespace f4m_140f51430
 
 // @f4 0x140f51450
 // AlarmPackage::SaveGame   alarmpackage.cpp:476

@@ -48,22 +48,6 @@ bool NiFogProperty::RegisterStreamables(NiStream &kStream) {
     return NiProperty::RegisterStreamables(kStream);
 }
 
-void NiFogProperty::SaveBinary(NiStream &kStream) {
-    NiProperty::SaveBinary(kStream);
-    NiBinaryStream *pBinaryStream = &kStream.Ostr();
-    pBinaryStream->Write(&m_uFlags, 2);
-    NiBinaryStream *pBinaryStream2 = &kStream.Ostr();
-    pBinaryStream2->Write(&m_fDepth, 4);
-    m_kNearColor.SaveBinary(kStream);
-}
-
-bool NiFogProperty::IsEqual(NiObject *pkObject) {
-    if (NiProperty::IsEqual(pkObject)
-        && (static_cast<unsigned char>(static_cast<NiFogProperty *>(pkObject)->m_uFlags.QFlags()) & 1) != 0 == ((static_cast<unsigned char>(m_uFlags.QFlags()) & 1) != 0) && m_fDepth == static_cast<NiFogProperty *>(pkObject)->m_fDepth && (static_cast<NiFogProperty *>(pkObject)->m_uFlags.QFlags() & 6) == (m_uFlags.QFlags() & 6) && m_kNearColor == static_cast<NiFogProperty *>(pkObject)->m_kNearColor && m_kFarColor == static_cast<NiFogProperty *>(pkObject)->m_kFarColor)
-        return true;
-    return false;
-}
-
 void NiFogProperty::_SDMInit() {
     ms_spDefault = new NiFogProperty;
 }

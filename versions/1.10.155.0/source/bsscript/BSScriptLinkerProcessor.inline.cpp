@@ -132,9 +132,15 @@ template BSTScrapHashMap<BSFixedString, BSScript::PropertyTypeInfo>::BSTScrapHas
 template BSTScrapHashMap<BSFixedString, BSScript::TypeInfo>::BSTScrapHashMap();
 template BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSScript::PropertyGroupInfo *);
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned char, BSTDefaultScrapScatterTable<BSFixedString, unsigned char>>>::CopyKV<BSTHashMapTraits<BSFixedString, unsigned char, BSTDefaultScrapScatterTable<BSFixedString, unsigned char>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned char, BSTDefaultScrapScatterTable<BSFixedString, unsigned char>>> *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::Property *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::UnlinkedTypes::ObjVariable, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSScrapArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>>::~BSScrapArray();
 template BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::~BSTArray();
 template BSTDefaultScrapScatterTable<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>> *>::~BSTDefaultScrapScatterTable();

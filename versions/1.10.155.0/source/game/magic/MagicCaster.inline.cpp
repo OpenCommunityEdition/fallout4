@@ -3,7 +3,10 @@
 class __declspec(dllexport) CastPermanentMagicFunctor;
 class __declspec(dllexport) EffectItem;
 class __declspec(dllexport) EffectSetting;
+class __declspec(dllexport) VATSCommand;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) MagicItem;
@@ -24,6 +27,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
@@ -38,6 +42,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/projectile.h"
+#include "game/ai/combat/vats.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magiccaster.h"
 #include "game/magic/magictarget.h"
@@ -76,5 +81,6 @@ template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,
 template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>> const & BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> &, NiPointer<Projectile> &);
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (Explosion::*)() const, &Explosion::QCreatedRef>;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (MagicCaster::*)(), &MagicCaster::QDesiredTarget>;
 template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template Projectile * NiPointer<Projectile>::getPtr() const;

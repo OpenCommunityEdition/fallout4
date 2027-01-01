@@ -119,41 +119,6 @@ void CombatBehaviorTreeNode::AddChildren(const BSTArray<CombatBehaviorTreeNode*,
 }
 }   // namespace f4m_1410cba70
 
-// @f4 0x1410cbb30
-// CombatBehaviorTreeNode::FindChild   combatbehaviortreenode.cpp:86
-namespace f4m_1410cbb40 {
-struct FUN_1410cbb40_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t* unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-};
-
-extern "C" void* CombatBehaviorTreeNode_FindChild(FUN_1410cbb40_Struct* self, uint64_t* keyPtr)
-{
-    uint32_t count = self->unk20;
-    uint32_t index = 0;
-    if (count != 0) {
-        uint64_t* items = self->unk18;
-        uint64_t key = *keyPtr;
-        uint64_t* item = items;
-        do {
-            if (*(uint64_t*)(*(uint64_t*)item + 8) == key) {
-                if (index != 0xFFFFFFFF) {
-                    return (void*)items[index];
-                }
-                return nullptr;
-            }
-            ++index;
-            ++item;
-        } while (index < count);
-    }
-    return nullptr;
-}
-}   // namespace f4m_1410cbb40
-
 // @f4 0x1410cbd30
 // CombatBehaviorTreeRootNode::Enter   combatbehaviortreenode.cpp:126
 namespace f4m_1410cbd40 {
@@ -231,52 +196,6 @@ extern "C" void CombatBehaviorTreeRootNode_LoadGame(FUN_1410cbe10_Struct* self, 
     *slot = value;
 }
 }   // namespace f4m_1410cbe10
-
-// @f4 0x1410cbf10
-// CombatBehaviorTreeLinkNode::Validate   combatbehaviortreenode.cpp:199
-namespace f4m_1410cbf20 {
-// src: RTTI (CombatBehaviorTreeLinkNode). Virtual slot 8: valid when the argument has no pending entries (+0x20)
-// and the linked tree named at +0x28 exists in the tree registry (BSTSingletonImplicit_QInstance, looked up by CombatBehaviorTreeManager_FindTree).
-// Real names unknown.
-
-struct TreeRegistry1410cbf20;
-TreeRegistry1410cbf20* BSTSingletonImplicit_QInstance();
-void* CombatBehaviorTreeManager_FindTree(TreeRegistry1410cbf20* registry, const void* name);
-
-struct Argument1410cbf20
-{
-    char unk00[0x20];
-    uint32_t pendingCount;   // 20
-};
-
-// src: RTTI (CombatBehaviorTreeLinkNode)
-class CombatBehaviorTreeLinkNode
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual bool Validate(Argument1410cbf20* argument);   // slot 8
-
-    char unk08[0x28 - 0x08];
-    char treeName[8];   // 28
-};
-
-bool CombatBehaviorTreeLinkNode::Validate(Argument1410cbf20* argument)
-{
-    bool valid = true;
-    if (argument->pendingCount != 0)
-        valid = false;
-    if (!CombatBehaviorTreeManager_FindTree(BSTSingletonImplicit_QInstance(), treeName))
-        valid = false;
-    return valid;
-}
-}   // namespace f4m_1410cbf20
 
 // @f4 0x142abc3a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

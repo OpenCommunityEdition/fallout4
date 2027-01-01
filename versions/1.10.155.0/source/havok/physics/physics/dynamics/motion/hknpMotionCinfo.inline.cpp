@@ -5,6 +5,7 @@ class __declspec(dllexport) hkSimdFloat32;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
@@ -23,4 +24,6 @@ template void hkMatrix3f::setElement<3, 3>(hkSimdFloat32 const &);
 template void hkTransformf::setElement<3, 3>(hkSimdFloat32 const &);
 template hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::hkHandle(int);
 template hkResult hkArrayBase<hkMassElement>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkMassElement>::_setSize(hkMemoryAllocator &, int);
 template hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant> hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::invalid();
+template void hkArray<hkMassElement, hkContainerHeapAllocator>::setSize(int);

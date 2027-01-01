@@ -218,51 +218,6 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
 }
 }   // namespace f4m_140072420
 
-// @f4 0x140072710
-// EffectSettingCollection::GetEffectSetting   effectsettingcollection.cpp:94
-namespace f4m_140072710 {
-struct EffectSetting_140072710 {
-    virtual ~EffectSetting_140072710() {}
-    // vtable +0x1d0 = slot 58 (0x1d0 / 8 = 58)
-    virtual const char* v01(); virtual const char* v02(); virtual const char* v03(); virtual const char* v04();
-    virtual const char* v05(); virtual const char* v06(); virtual const char* v07(); virtual const char* v08();
-    virtual const char* v09(); virtual const char* v10(); virtual const char* v11(); virtual const char* v12();
-    virtual const char* v13(); virtual const char* v14(); virtual const char* v15(); virtual const char* v16();
-    virtual const char* v17(); virtual const char* v18(); virtual const char* v19(); virtual const char* v20();
-    virtual const char* v21(); virtual const char* v22(); virtual const char* v23(); virtual const char* v24();
-    virtual const char* v25(); virtual const char* v26(); virtual const char* v27(); virtual const char* v28();
-    virtual const char* v29(); virtual const char* v30(); virtual const char* v31(); virtual const char* v32();
-    virtual const char* v33(); virtual const char* v34(); virtual const char* v35(); virtual const char* v36();
-    virtual const char* v37(); virtual const char* v38(); virtual const char* v39(); virtual const char* v40();
-    virtual const char* v41(); virtual const char* v42(); virtual const char* v43(); virtual const char* v44();
-    virtual const char* v45(); virtual const char* v46(); virtual const char* v47(); virtual const char* v48();
-    virtual const char* v49(); virtual const char* v50(); virtual const char* v51(); virtual const char* v52();
-    virtual const char* v53(); virtual const char* v54(); virtual const char* v55(); virtual const char* v56();
-    virtual const char* v57();
-    virtual const char* GetFormEditorID();
-};
-
-extern "C" {
-extern BSSimpleList<EffectSetting_140072710*> EffectSettingCollection_Instance;
-}
-
-// src: PC_PDB_2019 0x140072710
-EffectSetting_140072710* fn_140072710(const char* name) {
-    BSSimpleList<EffectSetting_140072710*>* node = &EffectSettingCollection_Instance;
-    do {
-        EffectSetting_140072710* item = node->m_item;
-        if (!item) {
-            break;
-        }
-        if (strcmp(item->GetFormEditorID(), name) == 0) {
-            return item;
-        }
-        node = node->m_pkNext;
-    } while (node);
-    return 0;
-}
-}   // namespace f4m_140072710
-
 // @f4 0x1400727a0
 // EffectSettingCollection::IsEffectDisabled   effectsettingcollection.cpp:106
 namespace f4m_1400727a0 {
@@ -286,52 +241,6 @@ bool EffectSettingCollection_IsEffectDisabled(const char* name)
     return false;
 }
 }   // namespace f4m_1400727a0
-
-// @f4 0x1400727d0
-// EffectSettingCollection::DisableEffect   effectsettingcollection.cpp:115
-namespace f4m_1400727d0 {
-class EffectSetting;
-extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
-
-void EffectSettingCollection_DisableEffect(const char* name)
-{
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
-    if (setting)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) |= 0x1000000;
-}
-}   // namespace f4m_1400727d0
-
-// @f4 0x1400727f0
-// EffectSettingCollection::EnableEffect   effectsettingcollection.cpp:125
-namespace f4m_1400727f0 {
-class EffectSetting;
-extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
-
-void EffectSettingCollection_EnableEffect(const char* name)
-{
-    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
-    if (setting)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) &= ~0x1000000u;
-}
-}   // namespace f4m_1400727f0
-
-// @f4 0x140072810
-// EffectSettingCollection::SortByName   effectsettingcollection.cpp:198
-namespace f4m_140072810 {
-inline const char *QueryComparableText(const void *owner) {
-  const void *component = static_cast<const uint8_t *>(owner) + 0x20;
-  typedef const char *(*Query)(const void *);
-  return reinterpret_cast<Query>(
-      (*static_cast<void *const *const *>(component))[8])(component);
-}
-
-// src: reasoned comparison of the text supplied by two embedded interfaces.
-int CompareEmbeddedInterfaceText(const void *first, const void *second) {
-  const char *right = QueryComparableText(second);
-  const char *left = QueryComparableText(first);
-  return strcmp(left, right);
-}
-}   // namespace f4m_140072810
 
 // @f4 0x140072880
 // EffectSettingCollection::ClearData   effectsettingcollection.cpp:70
@@ -439,91 +348,6 @@ void EffectSettingCollection::RemoveEffect(EffectSetting*apSetting){if(apSetting
 }}
 }   // namespace f4m_1400729f0
 
-// @f4 0x140072b20
-// EffectSettingCollection::ClearKnownEffects   effectsettingcollection.cpp:81
-namespace f4m_140072b20 {
-// A node of a global singly linked list: the element pointer, then the next node.
-struct ListNode {
-    void* item;
-    ListNode* next;
-};
-
-extern ListNode EffectSettingCollection_Instance;
-
-void TESForm_SetKnownFlag(void* item, int32_t mode);
-
-void EffectSettingCollection_ClearKnownEffects(void)
-{
-    ListNode* node = &EffectSettingCollection_Instance;
-    do {
-        if (node->item == 0) {
-            break;
-        }
-        TESForm_SetKnownFlag(node->item, 0);
-        node = node->next;
-    } while (node != 0);
-}
-}   // namespace f4m_140072b20
-
-// @f4 0x140072b60
-// EffectSettingCollection::Reset   effectsettingcollection.cpp:207
-namespace f4m_140072b60 {
-extern uint8_t EffectSettingCollection_Instance;
-void* EffectSettingCollection_ClearData(void*);
-
-void* EffectSettingCollection_Reset(void) {
-    return EffectSettingCollection_ClearData(&EffectSettingCollection_Instance);
-}
-}   // namespace f4m_140072b60
-
-// @f4 0x140072b80
-// EffectSettingCollection::InitItems   effectsettingcollection.cpp:214
-namespace f4m_140072b80 {
-class RegisteredObject {
-public:
-    virtual ~RegisteredObject();
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void Process() = 0;
-};
-struct RegisteredObjectNode {
-    RegisteredObject* object;
-    RegisteredObjectNode* next;
-};
-extern RegisteredObjectNode EffectSettingCollection_Instance;
-
-// src: reasoned name; visits the registered objects until the end of the list or an empty entry.
-void ProcessRegisteredObjects()
-{
-    RegisteredObjectNode* node = &EffectSettingCollection_Instance;
-    do {
-        if (!node->object)
-            break;
-        node->object->Process();
-        node = node->next;
-    } while (node);
-}
-}   // namespace f4m_140072b80
-
 // @f4 0x140072bc0
 // EffectSettingCollection::CreateDefaultEffects   effectsettingcollection.cpp:287
 namespace f4m_140072bc0 {
@@ -601,21 +425,6 @@ void EffectSettingCollection_CreateDefaultEffects(void)
     pUsageMonitorEffectSetting = effect;
 }
 }   // namespace f4m_140072bc0
-
-// @f4 0x140072d10
-// EffectSettingCollection::~EffectSettingCollection   effectsettingcollection.cpp:64
-namespace f4m_140072d10 {
-struct EffectCollection;
-extern void EffectSettingCollection_ClearData(EffectCollection* collection);
-extern void BSSimpleList_dtor(EffectCollection* collection);
-
-// src: reasoned name; performs both stages of collection cleanup.
-void CleanupEffectCollection(EffectCollection* collection)
-{
-    EffectSettingCollection_ClearData(collection);
-    BSSimpleList_dtor(collection);
-}
-}   // namespace f4m_140072d10
 
 // @f4 0x1400732f0
 // BSSimpleList<EffectSetting *>::Remove   bssimplelist.inl:125

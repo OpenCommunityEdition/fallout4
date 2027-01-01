@@ -10,6 +10,7 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/geometry/internal/types/hkcdmanifold4.h"
+#include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactjacobianutil.h"
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolver.h"
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolver.local.h"
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h"

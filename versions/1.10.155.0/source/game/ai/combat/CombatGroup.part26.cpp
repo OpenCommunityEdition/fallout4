@@ -53,65 +53,6 @@ extern "C" Cls_141023f80* CombatActor_ctor(Cls_141023f80* self, void* arg)
 }
 }   // namespace f4m_141023f80
 
-// @f4 0x1410240f0
-// CombatActor::LoadGame   combatgroup.cpp:241
-namespace f4m_141024100 {
-class Actor;
-class CombatGroup;
-
-template <unsigned int Size, unsigned int Bits>
-struct BSUntypedPointerHandle
-{
-};
-
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    unsigned int uiHandle;   // index into the pointer handle table
-};
-
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-};
-
-template <class T>
-class CombatFlagsT
-{
-public:
-    T iFlags;
-};
-
-void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer * apBuffer, void * apHandle);
-void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer * apBuffer, void * apData, unsigned int uiSize, unsigned int uiAlignment);
-void CombatFlagsT_LoadGame(void * apFlags, BGSLoadGameBuffer * apBuffer);
-
-// src: PDB 1.10.155
-class CombatActor
-{
-public:
-    void CombatActor_LoadGame(BGSLoadGameBuffer * apLoadGameBuffer, CombatGroup * apGroup);
-
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    float fWeightedDPS;
-    float fCombatStrength;
-    CombatFlagsT<int> Flags;
-};
-
-// src: PDB 1.10.155 - CombatActor::LoadGame
-void CombatActor::CombatActor_LoadGame(BGSLoadGameBuffer * apLoadGameBuffer, CombatGroup * apGroup)
-{
-    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &hActor);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fWeightedDPS, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fCombatStrength, 4, 4);
-    if (apLoadGameBuffer->GetVersion() >= 0x12u)
-        CombatFlagsT_LoadGame(&Flags, apLoadGameBuffer);
-}
-}   // namespace f4m_141024100
-
 // @f4 0x141024160
 // CombatTarget::CombatTarget   combatgroup.cpp:252
 namespace f4m_141024170 {
@@ -392,93 +333,6 @@ void CombatTarget::SetSuspected(bool abValue)
     }
 }
 }   // namespace f4m_141024560
-
-// @f4 0x1410245b0
-// CombatTarget::SetLost   combatgroup.cpp:321
-namespace f4m_1410245c0 {
-class Actor;
-class TESForm;
-
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-    Handle handle;
-};
-
-template <class T> class CombatFlagsT {
-public:
-    bool IsSet(T flag) const { return (bits & flag) != 0; }
-    void Set(T flag, bool enabled) {
-        if (enabled)
-            bits |= flag;
-        else
-            bits &= ~flag;
-    }
-private:
-    T bits;
-};
-
-class CombatActor {
-protected:
-    BSPointerHandle<Actor> actorHandle;
-    float damagePerSecond;
-    float combatStrength;
-    CombatFlagsT<int> flags;
-};
-
-class DetectionLevels {
-    int16_t levels[2];
-};
-
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* space;
-};
-
-extern "C" float AITimer_fTimer; // Current AI time, also used by GetTargetLastDetectedEventLocation.
-class AITimeStamp {
-public:
-    explicit AITimeStamp(float value) : time(value) {}
-private:
-    float time;
-};
-
-class CombatTarget : public CombatActor {
-public:
-    void SetLost(bool lost);
-private:
-    enum { kKnown = 1 << 16, kLost = 1 << 17 };
-    DetectionLevels detectionLevels;
-    float stealthPoints;
-    BGSWorldLocation lastKnownLocation;
-    BGSWorldLocation lastDetectedLocation;
-    BGSWorldLocation lastSeenLocation;
-    BGSWorldLocation lastVisibleLocation;
-    BGSWorldLocation lastAttackLocation;
-    BGSWorldLocation lastDetectedEventLocation;
-    AITimeStamp lastVisibleTime;
-    AITimeStamp lastDetectedTime;
-    AITimeStamp lastKnownTime;
-    AITimeStamp lastAttackTime;
-    AITimeStamp lastDetectedEventTime;
-    AITimeStamp lastSuspectedTime;
-    AITimeStamp lastLostTime;
-    BSPointerHandle<Actor> detectingActor;
-    uint16_t attackerCount;
-};
-
-// src: PC_PDB_2019 0x1410245c0
-void CombatTarget::SetLost(bool lost)
-{
-    if (flags.IsSet(kLost) != lost) {
-        flags.Set(kLost, lost);
-        lastLostTime = AITimeStamp(lost ? AITimer_fTimer : -FLT_MAX);
-        flags.Set(kKnown, lost ? false : flags.IsSet(kKnown));
-    }
-}
-}   // namespace f4m_1410245c0
 
 // @f4 0x141024630
 // CombatTarget::SaveGame   combatgroup.cpp:334
@@ -825,21 +679,6 @@ void CombatMember_MergeData(CombatMember_141024980* self, CombatMember_141024980
 }
 }   // namespace f4m_141024980
 
-// @f4 0x141024a10
-// CombatMember::SaveGame   combatgroup.cpp:407
-namespace f4m_141024a20 {
-extern "C" {
-    void CombatActor_SaveGame(void* param);
-    void CombatObjectT_Save(void* param1, void* param2);
-}
-
-void CombatMember_SaveGame(void* param_rcx, void* param_rdx) {
-    CombatActor_SaveGame(param_rcx);
-    void* arg_rdx = *(void**)((uint8_t*)param_rcx + 0x10);
-    CombatObjectT_Save(param_rdx, arg_rdx);
-}
-}   // namespace f4m_141024a20
-
 // @f4 0x141024a50
 // CombatMember::LoadGame   combatgroup.cpp:417
 namespace f4m_141024a60 {
@@ -944,117 +783,6 @@ void CombatRecord::CombatMember_LoadGame(LoadBuffer* buffer)
 }
 }   // namespace f4m_141024a60
 
-// @f4 0x141024b20
-// CombatSearchLocation::GetBaseScore   combatgroup.cpp:432
-namespace f4m_141024b30 {
-extern "C" {
-    extern void* DAT_1437b83e8[];
-}
-
-float CombatSearchLocation_GetBaseScore(void* obj) {
-    struct Source {
-        uint8_t unk00[0x1c];
-        int32_t index;
-    };
-    Source* src = (Source*)obj;
-    int32_t idx = src->index;
-    void* ptr = DAT_1437b83e8[idx];
-    struct Target {
-        uint64_t unk00;
-        float val;
-    };
-    Target* target = (Target*)ptr;
-    return target->val;
-}
-}   // namespace f4m_141024b30
-
-// @f4 0x141024b40
-// CombatSearchLocation::GetScore   combatgroup.cpp:439
-namespace f4m_141024b50 {
-extern float DAT_142c4b1f4;
-extern float DAT_142c4b1f0;
-extern float DAT_142c48d68;
-extern float AITimer_fTimer;
-extern unsigned char DAT_1437b83e8[];
-
-float CombatSearchLocation_GetScore(uint64_t arg1)
-{
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x20);
-    const float value2 = DAT_142c4b1f4;
-    if (!(!(value1 > value2))) {
-        const float value3 = DAT_142c48d68;
-        if (!(value1 >= value3)) {
-            const int32_t value4 = *reinterpret_cast<const int32_t*>(arg1 + 0x1c);
-            const float value5 = AITimer_fTimer;
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_1437b83e8) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8));
-            const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);
-            return (value7 - (value5 - value1));
-        }
-        const float value4 = DAT_142c4b1f0;
-        return value4;
-    }
-    const float value3 = DAT_142c4b1f0;
-    return value3;
-}
-}   // namespace f4m_141024b50
-
-// @f4 0x141024d20
-// CombatSearchLocation::LoadGame   combatgroup.cpp:504
-namespace f4m_141024d30 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x4];
-};
-
-struct Member1c_Object
-{
-	char data[0x4];
-};
-
-struct Member20_Object
-{
-	char data[0x4];
-};
-
-struct Member24_Object
-{
-	char data[0x4];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-	Member1c_Object k1c;
-	Member20_Object k20;
-	Member24_Object k24;
-	Member28_Object k28;
-};
-
-void BGSLoadGameBuffer_LoadFormID(unsigned __int64, void*);
-void BGSWorldLocation_LoadGame(Object*, unsigned __int64);
-void AITimeStamp_LoadGame(void*, unsigned __int64);
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void CombatFlagsT_LoadGame(void*, unsigned __int64);
-
-void CombatSearchLocation_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSLoadGameBuffer_LoadFormID(auiArg1, &apThis->k18);
-	BGSWorldLocation_LoadGame(apThis, auiArg1);
-	AITimeStamp_LoadGame(&apThis->k20, auiArg1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k24, 4, 4);
-	CombatFlagsT_LoadGame(&apThis->k28, auiArg1);
-}
-}   // namespace f4m_141024d30
-
 // @f4 0x141024da0
 // CombatSearchLocation::CalculatePriority   combatgroup.cpp:460
 namespace f4m_141024db0 {
@@ -1077,18 +805,6 @@ int CombatSearchLocation_CalculatePriority(void *, float value) {
   return result;
 }
 }   // namespace f4m_141024db0
-
-// @f4 0x141024de0
-// CombatSearchDoor::CombatSearchDoor   combatgroup.cpp:515
-namespace f4m_141024df0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8AndA(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 8) = 0;
-    fields[10] = 0;
-    return fields;
-}
-}   // namespace f4m_141024df0
 
 // @f4 0x141024e00
 // CombatSearchDoor::CombatSearchDoor   combatgroup.cpp:519
@@ -1218,21 +934,6 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
     return value;
 }
 }   // namespace f4m_141024ea0
-
-// @f4 0x141024fa0
-// CombatGroupDetectionListener::ClearCombatGroup   combatgroup.cpp:207
-namespace f4m_141024fb0 {
-struct Self141024fb0 {
-    void* f000; void* f008;
-    void* value;
-};
-
-// src: reasoned - field accessor at offset 0x10
-void CombatGroupDetectionListener_ClearCombatGroup(Self141024fb0* self)
-{
-    self->value = nullptr;
-}
-}   // namespace f4m_141024fb0
 
 // @f4 0x141025270
 // CombatCluster::CheckStraightLine   combatgroup.cpp:588
@@ -1781,16 +1482,6 @@ bool CombatGroup::IsTarget(ActorHandle actor) const
 }
 }   // namespace f4m_141026010
 
-// @f4 0x1410264c0
-// CombatGroup::CopyTargets   combatgroup.cpp:983
-namespace f4m_1410264d0 {
-extern "C" void BSTArray_CopyTo(void* rcx, void* rdx);
-
-void CombatGroup_CopyTargets(void* rcx, void* rdx) {
-    BSTArray_CopyTo((uint8_t*)rdx + 8, (uint8_t*)rcx + 8);
-}
-}   // namespace f4m_1410264d0
-
 // @f4 0x1410264e0
 // CombatGroup::FillTargetArray   combatgroup.cpp:990
 namespace f4m_1410264f0 {
@@ -2232,22 +1923,6 @@ void CombatGroup_RemoveAllMembers(Object* apArg1)
     }
 }
 }   // namespace f4m_141026bf0
-
-// @f4 0x141026cd0
-// CombatGroup::IsEmpty   combatgroup.cpp:1187
-namespace f4m_141026ce0 {
-struct Self141026ce0 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28;
-    unsigned int value;
-};
-
-// src: reasoned — true when the dword field at 0x30 is zero
-bool CombatGroup_IsEmpty(Self141026ce0* self)
-{
-    return !self->value;
-}
-}   // namespace f4m_141026ce0
 
 // @f4 0x141026ce0
 // CombatGroup::IsLoaded   combatgroup.cpp:1194
@@ -3649,27 +3324,6 @@ bool FUN_141029ec0_Index::CombatGroup_FindMembersNearLocation(void* key, float r
 }
 }   // namespace f4m_141029ec0
 
-// @f4 0x141029f10
-// CombatGroup::FindMemberNearActor   combatgroup.cpp:2548
-namespace f4m_141029f20 {
-struct Localm38;
-
-struct Localm38
-{
-	char pad00[0x20];
-};
-
-unsigned __int64 TESObjectREFR_GetWorldLocation(unsigned __int64, void*);
-void CombatGroup_FindMemberNearLocation(unsigned __int64, unsigned __int64, float, unsigned __int64);
-
-void CombatGroup_FindMemberNearActor(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afArg2)
-{
-	Localm38 kLocalm38;
-	unsigned __int64 r0 = TESObjectREFR_GetWorldLocation(auiArg1, &kLocalm38);
-	CombatGroup_FindMemberNearLocation(auiArg0, r0, afArg2, auiArg1);
-}
-}   // namespace f4m_141029f20
-
 // @f4 0x141029f60
 // CombatGroup::FindClosestTargetToLocation   combatgroup.cpp:2558
 namespace f4m_141029f70 {
@@ -3983,30 +3637,6 @@ bool CombatGroup_IsPointInMemberHeadingCone(void* object, void* handle, float va
     return CombatGroup_ForEachActiveMemberT_6(object, &args, 0) == 0;
 }
 }   // namespace f4m_14102b2c0
-
-// @f4 0x14102b2f0
-// CombatGroup::GetMemberCluster   combatgroup.cpp:3004
-namespace f4m_14102b300 {
-struct UnkStruct_141030520 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" UnkStruct_141030520* CombatGroup_GetCombatMemberForActor_2();
-
-extern "C" uint64_t CombatGroup_GetMemberCluster()
-{
-    UnkStruct_141030520* ptr = CombatGroup_GetCombatMemberForActor_2();
-
-    if (ptr != nullptr)
-    {
-        return ptr->unk10;
-    }
-
-    return 0;
-}
-}   // namespace f4m_14102b300
 
 // @f4 0x14102b320
 // CombatGroup::CheckTargetValid   combatgroup.cpp:1261
@@ -4475,50 +4105,6 @@ void CombatGroup_ChangeGuardCombatToAlarm(CombatGroup_14102b4d0* group) // src: 
 }
 }   // namespace f4m_14102b4d0
 
-// @f4 0x14102b660
-// CombatGroup::IsFleeing   combatgroup.cpp:2941
-namespace f4m_14102b670 {
-struct TargetStruct
-{
-    uint8_t unk00[0x114];
-    uint32_t unk114;
-    uint32_t unk118;
-};
-
-extern "C" bool CombatGroup_IsFleeing(TargetStruct* self)
-{
-    if (self->unk118 == 0)
-    {
-        if (self->unk114 != 0)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_14102b670
-
-// @f4 0x14102b680
-// CombatGroup::GetCombatTargetForActor   combatgroup.cpp:849
-namespace f4m_14102b690 {
-class ResolvedKey;
-class ResolvedValue;
-ResolvedValue* Actor_GetActorHandle(ResolvedKey* key, void** extra);       // resolves the key
-void* CombatGroup_GetCombatTargetForActor(void* owner, ResolvedValue* value);              // the work on the value
-
-// src: the function's name is not known. Returns CombatGroup_GetCombatTargetForActor(owner, the value Actor_GetActorHandle resolves for the key), or null for
-// no key.
-void* CombatGroup_GetCombatTargetForActor_3(void* owner, ResolvedKey* key)
-{
-    if (key) {
-        void* extra;
-        return CombatGroup_GetCombatTargetForActor(owner, Actor_GetActorHandle(key, &extra));
-    }
-    return 0;
-}
-}   // namespace f4m_14102b690
-
 // @f4 0x14102b730
 // CombatGroup::GetCombatTargetForActor   combatgroup.cpp:857
 namespace f4m_14102b740 {
@@ -4669,45 +4255,6 @@ void CombatGroup_ClearSearch(UnkProcedureState* state)
     }
 }
 }   // namespace f4m_14102d180
-
-// @f4 0x14102d280
-// CombatGroup::SetSearchingMember   combatgroup.cpp:3388
-namespace f4m_14102d290 {
-// A 32-bit object handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-// An object with flag bits at +0x28.  src: reasoned name
-struct Target {
-    char unknown000[0x28];
-    uint32_t flags;
-};
-
-extern Handle BSUntypedPointerHandle_hNull;
-void BSPointerHandleManagerInterface_CreateHandle(Handle* handle, Target* target);
-
-// An object holding a handle at +0xbc.  src: reasoned name
-struct HandleHolder {
-    char unknown000[0xbc];
-    Handle handle;
-
-    void CombatGroup_SetSearchingMember(Target* target);
-};
-
-// Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::CombatGroup_SetSearchingMember(Target* target)
-{
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_hNull;
-    } else {
-        Handle made;
-        BSPointerHandleManagerInterface_CreateHandle(&made, target);
-        self->handle = made;
-    }
-}
-}   // namespace f4m_14102d290
 
 // @f4 0x14102dd60
 // CombatGroup::GetCombatSearchDoor   combatgroup.cpp:3602
@@ -4881,97 +4428,6 @@ void CombatGroup_AddSearchDoor(Object3* apArg1, void* apArg2)
 }
 }   // namespace f4m_14102deb0
 
-// @f4 0x14102df50
-// CombatGroup::InvestigatedSearchDoor   combatgroup.cpp:3630
-namespace f4m_14102df60 {
-struct FlagHolder
-{
-    char unk00;
-    char unk01;
-    char unk02;
-    char unk03;
-    char unk04;
-    char unk05;
-    char unk06;
-    char unk07;
-    char unk08;
-    char flag;
-};
-
-FlagHolder* CombatGroup_GetCombatSearchDoor();
-
-void CombatGroup_InvestigatedSearchDoor()
-{
-    FlagHolder* holder = CombatGroup_GetCombatSearchDoor();
-    if (holder)
-        holder->flag = 1;
-}
-}   // namespace f4m_14102df60
-
-// @f4 0x14102df70
-// CombatGroup::FailedToInvestigateSearchDoor   combatgroup.cpp:3639
-namespace f4m_14102df80 {
-struct UnkStruct_14102dd70 {
-    uint8_t unk00[0x08];
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
-};
-
-extern "C" UnkStruct_14102dd70* CombatGroup_GetCombatSearchDoor();
-
-void CombatGroup_FailedToInvestigateSearchDoor()
-{
-    UnkStruct_14102dd70* ptr = CombatGroup_GetCombatSearchDoor();
-
-    if (ptr != nullptr)
-    {
-        ptr->unk08++;
-        ptr->unk0a = 0;
-    }
-}
-}   // namespace f4m_14102df80
-
-// @f4 0x14102df90
-// CombatGroup::ReserveSearchDoor   combatgroup.cpp:3651
-namespace f4m_14102dfa0 {
-// The object returned by the lookup.  src: reasoned name
-struct LookupResult {
-    char pad00[0x0a];
-    uint8_t flag;   // +0x0a
-};
-
-LookupResult* CombatGroup_GetCombatSearchDoor(void* self, void* arg);
-
-// Marks the looked-up object.  src: reasoned name
-void CombatGroup_ReserveSearchDoor(void* self, void* arg)
-{
-    LookupResult* result = CombatGroup_GetCombatSearchDoor(self, arg);
-    if (result != NULL)
-        result->flag = 1;
-}
-}   // namespace f4m_14102dfa0
-
-// @f4 0x14102dfb0
-// CombatGroup::UnreserveSearchDoor   combatgroup.cpp:3660
-namespace f4m_14102dfc0 {
-struct FUN_14102dfc0_Entry
-{
-    uint8_t unk00[0xa];
-    bool    active; // 0x0a
-};
-
-FUN_14102dfc0_Entry* CombatGroup_GetCombatSearchDoor(void* key);
-
-// Reasoned: clears the active flag of the entry for the key, if there is one.
-void CombatGroup_UnreserveSearchDoor(void* key)
-{
-    FUN_14102dfc0_Entry* entry = CombatGroup_GetCombatSearchDoor(key);
-    if (entry)
-        entry->active = false;
-}
-}   // namespace f4m_14102dfc0
-
 // @f4 0x14102e550
 // CombatGroup::GetCombatGroupIsAggressor   combatgroup.cpp:4190
 namespace f4m_14102e560 {
@@ -5009,19 +4465,6 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t a1)
   return u4;
 }
 }   // namespace f4m_14102e560
-
-// @f4 0x14102eef0
-// CombatGroup::ChangeMemberProcessLevel   combatgroup.cpp:4003
-namespace f4m_14102ef00 {
-void CombatGroup_AddDetectionListenerForMember(void* a_object, void* a_target);
-
-// A callback of four arguments: runs CombatGroup_AddDetectionListenerForMember on the first two only when the fourth is zero.
-void CombatGroup_ChangeMemberProcessLevel(void* a_object, void* a_target, void* a_extra, int a_code)
-{
-	if (a_code == 0)
-		CombatGroup_AddDetectionListenerForMember(a_object, a_target);
-}
-}   // namespace f4m_14102ef00
 
 // @f4 0x14102ef10
 // CombatGroup::SaveGame   combatgroup.cpp:4015

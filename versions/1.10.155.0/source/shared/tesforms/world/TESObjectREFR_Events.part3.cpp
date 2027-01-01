@@ -12374,58 +12374,6 @@ EventSourceState* QSource_30()
 }   // namespace f4m_140444670
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140448940
-// TESHitEvent::TESHitEvent   tesobjectrefr_events.h:592
-namespace f4m_140448950 {
-// addr: 0x140448950
-// src: public symbol (TESHitEvent::TESHitEvent)
-
-extern "C" void* HitData_ctor_2(void* self, const void* other);
-extern "C" void* BSFixedString_ctor_3(void* self);
-
-struct HitData_140448950
-{
-    HitData_140448950(const HitData_140448950& other) { HitData_ctor_2(this, &other); }
-    uint8_t pad[0xe0];
-};
-
-template <class T>
-struct NiPointer_140448950
-{
-    NiPointer_140448950(T* p = 0) : m_pObject(p) {}
-    T* m_pObject;
-};
-
-struct BSFixedString_140448950
-{
-    BSFixedString_140448950() { BSFixedString_ctor_3(this); }
-    const char* data;
-};
-
-struct TESHitEvent_140448950 : HitData_140448950
-{
-    NiPointer_140448950<void> target;
-    NiPointer_140448950<void> cause;
-    BSFixedString_140448950 material;
-    uint32_t sourceFormID;
-    uint32_t projectileFormID;
-    bool usesHitData;
-
-    TESHitEvent_140448950(const HitData_140448950& hitData);
-};
-
-TESHitEvent_140448950::TESHitEvent_140448950(const HitData_140448950& hitData)
-    : HitData_140448950(hitData)
-    , target(0)
-    , cause(0)
-    , material()
-    , sourceFormID(0)
-    , projectileFormID(0)
-    , usesHitData(true)
-{
-}
-}   // namespace f4m_140448950
-
 // @f4 0x14044afd0
 // BSTEventSource<BGSEventProcessedEvent>::~BSTEventSource<BGSEventProcessedEvent>
 namespace f4m_14044afe0 {

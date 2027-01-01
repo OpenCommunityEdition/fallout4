@@ -55,14 +55,6 @@ ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, Acto
         sEnumNames[i] = 0;
 }
 
-void ActorValueInfo::AddEnumeration(const char *acName) {
-    unsigned int uiValue = uiEnumCount;
-    if (static_cast<unsigned int>(static_cast<unsigned __int64>(uiValue) + 1) < 10) {
-        sEnumNames[uiValue] = acName;
-        uiEnumCount += 1;
-    }
-}
-
 const char *ActorValueInfo::GetDefaultPath() const {
     return "Textures\\";
 }

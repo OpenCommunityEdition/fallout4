@@ -177,62 +177,6 @@ bool lambda_a16b2b78_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14007bff0
 
-// @f4 0x14007c2b0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_15c2dda6139ee87d6761ea95acd555e3>,<lambda_37dac662bb45a72ba2489df78107c162> >   bgsequipslot.h:126
-namespace f4m_14007c2b0 {
-// Visits a tree of nodes: a leaf answers whether its value differs from the one wanted; an inner node that is
-// switched off answers 1 at once, otherwise its children are visited in order until one answers other than 1.
-
-
-class Visitor;
-class Value;
-
-class Node
-{
-public:
-    // The children, a BSTArray of node pointers.
-    class ChildArray
-    {
-    public:
-        bool empty() const { return items.size == 0; }
-        Node** begin() const { return empty() ? 0 : reinterpret_cast<Node**>(allocator.data); }
-        Node** end() const { return empty() ? 0 : reinterpret_cast<Node**>(allocator.data) + items.size; }
-
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase items;
-    };
-
-    bool IsEnabled() const { return (flags & 2) == 0; }
-
-    uint32_t BGSEquipSlot_ForEachBaseSlot(Visitor* visitor, Value** const& wanted);
-
-    unsigned char unknown000[0x20];
-    ChildArray children;
-    uint32_t flags;
-    Value* value;
-};
-
-uint32_t Node::BGSEquipSlot_ForEachBaseSlot(Visitor* visitor, Value** const& wanted)
-{
-    if (!children.empty())
-    {
-        if (IsEnabled())
-        {
-            uint32_t result = 1;
-            for (Node* child : children)
-            {
-                result = child->BGSEquipSlot_ForEachBaseSlot(visitor, wanted);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return value != *wanted;
-}
-}   // namespace f4m_14007c2b0
-
 // @f4 0x14007c480
 // GetMagicItemDescriptionFunctor::operator()   magicsystem.cpp:467
 namespace f4m_14007c480 {

@@ -1802,35 +1802,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_4(CombatNavmeshSearchReturnToCombatA
 }
 }   // namespace f4m_14117b750
 
-// @f4 0x14117c1c0
-// CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget,CombatAreaChangedEvent const >::EvalBehaviorFunction   combatbehaviorflowcontrol.inl:329
-namespace f4m_14117c1d0 {
-extern "C" void AutoSetCurrentCombatBehaviorThread_ctor(void* out, void* arg);
-extern "C" void* CombatPtr_GetObjectA(void* self);
-extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
-extern "C" float DAT_142c4b1f4;
-
-struct Cls_14117c1d0 {
-    void* unk00;
-};
-
-struct Cls_14117c1d0_b {
-    uint8_t unk00[0x44];
-    float unk44;
-};
-
-extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction(Cls_14117c1d0* self)
-{
-    uint8_t local[8];
-    AutoSetCurrentCombatBehaviorThread_ctor(local, self->unk00);
-    Cls_14117c1d0_b* obj = static_cast<Cls_14117c1d0_b*>(CombatPtr_GetObjectA(self));
-    if (DAT_142c4b1f4 < obj->unk44) {
-        obj->unk44 = -1.0f;
-    }
-    AutoSetCurrentCombatBehaviorThread_dtor(local);
-}
-}   // namespace f4m_14117c1d0
-
 // @f4 0x14117d5a0
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindValidLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::GetNodeConnections   combatpathbuilder.inl:394
 namespace f4m_14117d5b0 {

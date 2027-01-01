@@ -25,6 +25,9 @@ class __declspec(dllexport) BGSQuestObjective;
 class __declspec(dllexport) BGSStoryTeller;
 class __declspec(dllexport) BGSScene;
 struct __declspec(dllexport) QUEST_STAGE_DATA;
+#ifdef BETAVERSION
+class __declspec(dllexport) TESConditionItem;
+#endif
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -104,6 +107,7 @@ struct __declspec(dllexport) QUEST_STAGE_DATA;
 #include "shared/tesforms/world/tesworldspace.h"
 #ifdef BETAVERSION
 #include "bscore/bstset.h"
+#include "shared/ai/tesconditionitem.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -344,8 +348,12 @@ template NiPointer<QueuedPromoteQuestTask>::NiPointer();
 template BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BGSLocation **);
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSTArray<TESTopic *, BSTArrayHeapAllocator> **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScrapSet<TESQuest const *>::Entry::Entry(BSTScrapSet<TESQuest const *>::Entry const &);
 template BSTScrapSet<TESQuest const *>::Entry::Entry();
 template BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
@@ -712,6 +720,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESQuest const *, TESFile *, BSTDe
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESQuest const *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest const *, TESFile *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(TESQuest const *const &) const;
 template bool BSTObjectArena<BGSRefAlias *, BSTObjectArenaScrapAlloc, 128>::QEmpty() const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (BGSRefAlias::*)() const, &BGSRefAlias::QForcedRef>;
 template BGSDialogueBranch *const & BSTScatterTableDefaultKVStorage<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *>::QKey() const;
 template TESQuest const *const & BSTScatterTableDefaultKVStorage<TESQuest const *, TESFile *>::QKey() const;
 template BGSDialogueBranch *const & BSTScatterTableEntry<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -784,6 +793,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<TESQuest const *, TESFil
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template struct Emit<void (TESObjectREFR::*)(const NiPoint3 &), &TESObjectREFR::SetLocationOnReferenceSimple>;
+template struct Emit<void (TESObjectREFR::*)(const NiPoint3A &), &TESObjectREFR::SetLocationOnReferenceSimple>;
 template void BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<TESQuest const *, TESQuest const *, BSTScrapSet<TESQuest const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template bool BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::SetSize(unsigned int);

@@ -1,9 +1,6 @@
 {
 "2": {
 "??_7BaseFormComponent@f4m_1401424f0@@6B@": "??_7BaseFormComponent@@6B@",
-"??_R0?AVBGSMenuDisplayObject@f4m_140142150@@@8": "??_R0?AVBGSMenuDisplayObject@@@8",
-"??_R0?AVBaseFormComponent@f4m_140142150@@@8": "??_R0?AVBaseFormComponent@@@8",
-"?BGSMenuDisplayObject_CopyComponent@BGSMenuDisplayObject@f4m_140142150@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@BGSMenuDisplayObject@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSMenuDisplayObject_GetFormAsMenuDisplayObject@f4m_140142280@@YAPEAXPEAUFormObject@1@@Z": "?GetFormAsMenuDisplayObject@BGSMenuDisplayObject@@SAPEAV1@PEAVTESForm@@@Z",
 "?BGSMenuDisplayObject_GetMenuDisplayObjectForForm@f4m_140142220@@YAIPEAUTESForm@1@@Z": "?GetMenuDisplayObjectForForm@BGSMenuDisplayObject@@SAPEAVTESBoundObject@@PEAVTESForm@@@Z",
 "?BGSMenuDisplayObject_scalar_deleting_destructor@f4m_1401424f0@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSMenuDisplayObject@@UEAAPEAXI@Z",

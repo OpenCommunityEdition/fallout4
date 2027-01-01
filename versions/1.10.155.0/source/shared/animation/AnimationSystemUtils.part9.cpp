@@ -12,70 +12,6 @@
 #include "MemoryManager.h"
 #include <emmintrin.h>
 
-// @f4 0x1407ff7d0
-// AnimationSystemUtils::UtilsClipData::UtilsClipData   animationsystemutils.cpp:129
-namespace f4m_1407ff7e0 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18_1407ff7e0(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
-    return fields;
-}
-}   // namespace f4m_1407ff7e0
-
-// @f4 0x1407ff7f0
-// AnimationSystemUtils::UtilsClipData::UtilsClipData   animationsystemutils.cpp:141
-namespace f4m_1407ff800 {
-struct Object;
-
-#pragma pack(push, 1)
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned __int64 u14;
-};
-#pragma pack(pop)
-
-
-
-Object* AnimationSystemUtils_UtilsClipData_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u10 = 0x3f800000;
-	apThis->u14 = 0x3f800000;
-	return apThis;
-}
-}   // namespace f4m_1407ff800
-
-// @f4 0x1407ff810
-// AnimationSystemUtils::UtilsClipData::UtilsClipData   animationsystemutils.cpp:157
-namespace f4m_1407ff820 {
-// Two pointers followed by three floats.
-struct Record {
-    void* first;
-    void* second;
-    float x;
-    float y;
-    float z;
-};
-
-// AnimationSystemUtils_UtilsClipData_ctor_2: fills a record and returns it.  src: reasoned name (placeholder kept)
-Record* AnimationSystemUtils_UtilsClipData_ctor_2(Record* self, void* first, void* second, float x, float y, float z)
-{
-    self->first = first;
-    self->second = second;
-    self->x = x;
-    self->y = y;
-    self->z = z;
-    return self;
-}
-}   // namespace f4m_1407ff820
-
 // @f4 0x1407ff840
 // AnimationSystemUtils::UtilsClipData::UtilsClipData   animationsystemutils.cpp:177
 namespace f4m_1407ff850 {
@@ -123,28 +59,6 @@ extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_op_assign(DataBlock* de
     return dest;
 }
 }   // namespace f4m_1407ff880
-
-// @f4 0x1407ff8a0
-// AnimationSystemUtils::UtilsClipData::~UtilsClipData   animationsystemutils.cpp:162
-namespace f4m_1407ff8b0 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-
-void AnimationSystemUtils_UtilsClipData_dtor(Object* apThis)
-{
-	unsigned int v0 = etMemContextS;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	etMemContextS = v0;
-}
-}   // namespace f4m_1407ff8b0
 
 // @f4 0x1407ffd10
 // AnimationSystemUtils::GetStoredClipInfoFromEvent   animationsystemutils.cpp:320
@@ -265,23 +179,6 @@ bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float tim
     return false;
 }
 }   // namespace f4m_1407ffe10
-
-// @f4 0x140800110
-// AnimationSystemUtils::GetEventTimeFromClipData   animationsystemutils.cpp:412
-namespace f4m_140800120 {
-class MeasureSource;
-class MeasureTarget;
-
-// src: reasoned name. Measures between two objects, writing two float results; returns whether it succeeded.
-bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, MeasureTarget* target, float* primary, float* secondary, bool flag);
-
-// The same measurement when only the first result is wanted.
-bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* source, MeasureTarget* target, float* primary, bool flag)
-{
-    float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(source, target, primary, &unused, flag);
-}
-}   // namespace f4m_140800120
 
 // @f4 0x140800510
 // AnimationSystemUtils::GetAnimationTranslation   animationsystemutils.cpp:503
@@ -721,42 +618,6 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arg1
 }
 }   // namespace f4m_140801950
 
-// @f4 0x1408019a0
-// AnimationSystemUtils::GetAnimationEndpoint   animationsystemutils.cpp:1593
-namespace f4m_1408019b0 {
-// A three component vector scaled in place.  src: reasoned name
-struct Vec3 {
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
-
-// The object the measurement is taken from.  src: reasoned name
-struct MeasuredObject {
-    unsigned char unknown00[0x18];
-};
-
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(MeasuredObject* obj);
-extern "C" bool AnimationSystemUtils_SumAnimationDataToTime(MeasuredObject* obj, float measured, Vec3* vector,
-                              void* context);
-
-// Measures the object, stores the result and scales the vector when the measurement
-// succeeds.  src: reasoned name
-bool ScaleByMeasurement(float scale, MeasuredObject* obj, Vec3* vector, void* context,
-                        float* result)
-{
-    float measured = AnimationSystemUtils_GetAnimationEndTime(obj);
-    *result = measured;
-    if (AnimationSystemUtils_SumAnimationDataToTime(obj, measured, vector, context)) {
-        vector->x *= scale;
-        vector->y *= scale;
-        vector->z *= scale;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1408019b0
-
 // @f4 0x140801a30
 // AnimationSystemUtils::GetAnimationEndpoint   animationsystemutils.cpp:1618
 namespace f4m_140801a40 {
@@ -966,28 +827,6 @@ bool AnimationSystemUtils_GetProjectFromModel(void* path, void* name)
 }
 }   // namespace f4m_140802260
 
-// @f4 0x1408025d0
-// AnimationSystemUtils::ActivateGamebryoSequence   animationsystemutils.cpp:991
-namespace f4m_1408025e0 {
-void* NiControllerManager_GetSequenceByName(void*, void*);
-void* NiControllerManager_GetNiControllerManager();
-uint8_t NiControllerSequence_Activate(void*, int, bool, float, float, int64_t, uint8_t);
-
-bool AnimationSystemUtils_ActivateGamebryoSequence(void*, void* object)
-{
-    void* result = NiControllerManager_GetNiControllerManager();
-    if (result != 0) {
-        void* result2 = NiControllerManager_GetSequenceByName(result, object);
-        if (result2 != 0) {
-            if (NiControllerSequence_Activate(result2, 0, true, 1.0f, 0.0f, 0, 0) != 0) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1408025e0
-
 // @f4 0x140802640
 // AnimationSystemUtils::DoesControllerManagerHaveActiveSequences   animationsystemutils.cpp:1000
 namespace f4m_140802650 {
@@ -1023,48 +862,6 @@ bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* arg)
 }
 }   // namespace f4m_140802650
 
-// @f4 0x1408026a0
-// AnimationSystemUtils::SyncFromTargetFunctor::operator()   animationsystemutils.cpp:1553
-namespace f4m_1408026b0 {
-class VisitedItem6B0;
-void BShkbAnimationGraph_SyncFromTargetImpl(VisitedItem6B0* item);  // visits the item
-
-// src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitedAny6B0 {
-    bool visited;  // 00
-};
-
-// src: reasoned name (one instance of a functor template). Visits the item when there is one and notes it;
-// asks to continue.
-uint32_t AnimationSystemUtils_SyncFromTargetFunctor_op_call(VisitedAny6B0* functor, VisitedItem6B0* const* item)
-{
-    if (*item) {
-        BShkbAnimationGraph_SyncFromTargetImpl(*item);
-        functor->visited = true;
-    }
-    return 1;
-}
-}   // namespace f4m_1408026b0
-
-// @f4 0x1408026d0
-// AnimationSystemUtils::GetAnimCharacterFunctor::operator()   animationsystemutils.cpp:1566
-namespace f4m_1408026e0 {
-// src: reasoned name. An owner with a member at +0x1c8 that callers take the address of.
-struct MemberOwner1C8 {
-    char unk000[0x1c8];
-    char member[8];  // 1C8
-};
-
-// src: reasoned name (one instance of a getter template). Hands out the address of the member at +0x1c8; returns
-// whether that address is null.
-uint32_t AnimationSystemUtils_GetAnimCharacterFunctor_op_call(char** result, MemberOwner1C8* owner)
-{
-    char* member = owner->member;
-    *result = member;
-    return member == 0;
-}
-}   // namespace f4m_1408026e0
-
 // @f4 0x1408026f0
 // AnimationSystemUtils::GetMotionStateFunctor::operator()   animationsystemutils.cpp:1573
 namespace f4m_140802700 {
@@ -1086,28 +883,6 @@ void AnimationSystemUtils_GetMotionStateFunctor_op_call(TestFunctor700* functor,
     }
 }
 }   // namespace f4m_140802700
-
-// @f4 0x140802720
-// AnimationSystemUtils::GetNameFunctor::operator()   animationsystemutils.cpp:1580
-namespace f4m_140802730 {
-class NamedObject;
-
-// src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
-};
-
-const PooledStringHandle* BShkbAnimationGraph_GetProjectNameImpl(NamedObject* object);  // the object's name
-void BSFixedString_op_assign(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's assignment
-
-// src: reasoned name (one instance of a functor template). Copies the held object's name into the target string.
-void AnimationSystemUtils_GetNameFunctor_op_call(PooledStringHandle** target, NamedObject** object)
-{
-    if (*object) {
-        BSFixedString_op_assign(*target, BShkbAnimationGraph_GetProjectNameImpl(*object));
-    }
-}
-}   // namespace f4m_140802730
 
 // @f4 0x1408029e0
 // AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D   animationsystemutils.cpp:1207

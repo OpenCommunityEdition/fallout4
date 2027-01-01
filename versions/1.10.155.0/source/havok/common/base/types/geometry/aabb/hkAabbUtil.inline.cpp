@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkAabbUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkSweptTransformf;
+class __declspec(dllexport) hkMotionState;
 
 #include <xmmintrin.h>
 #include "havok/common/base/math/swepttransform/hkswepttransformf.h"

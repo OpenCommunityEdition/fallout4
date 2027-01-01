@@ -4,37 +4,42 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
 
-PackageTarget::PackageTarget() {
-    eTargType = 2;
-    iRefHandle = 0;
-    iValue = 0;
-}
+PackageTarget::PackageTarget() : eTargType(2), iRefHandle(0), iValue(0) {}
 
-PackageTarget::~PackageTarget() {
-}
+PackageTarget::~PackageTarget() {}
 
 PACK_TARG_TYPE PackageTarget::GetTargType() const {
     return static_cast<PACK_TARG_TYPE>(eTargType);
 }
 
 TESForm *PackageTarget::GetTargObject() const {
-    return eTargType == 1 ? pObject : 0;
+    if (eTargType == 1)
+        return pObject;
+    return 0;
 }
 
 PACKAGE_OBJECT_TYPE PackageTarget::GetTargObjectType() const {
-    return static_cast<PACKAGE_OBJECT_TYPE>(eTargType == 2 ? iRefHandle : 0);
+    if (eTargType == 2)
+        return static_cast<PACKAGE_OBJECT_TYPE>(iRefHandle);
+    return POTYPE_NONE;
 }
 
 unsigned int PackageTarget::GetTargRefAlias() const {
-    return eTargType == 4 ? iRefHandle : -1;
+    if (eTargType == 4)
+        return iRefHandle;
+    return 0xFFFFFFFF;
 }
 
 unsigned int PackageTarget::GetTargRefCollectionAlias() const {
-    return eTargType == 8 ? iRefHandle : -1;
+    if (eTargType == 8)
+        return iRefHandle;
+    return 0xFFFFFFFF;
 }
 
 PACK_INTERRUPT_TARGET PackageTarget::GetTargInterruptData() const {
-    return static_cast<PACK_INTERRUPT_TARGET>(eTargType == 5 ? iRefHandle : -1);
+    if (eTargType == 5)
+        return static_cast<PACK_INTERRUPT_TARGET>(iRefHandle);
+    return PIT_NONE;
 }
 
 int PackageTarget::GetTargValue() const {
@@ -42,11 +47,15 @@ int PackageTarget::GetTargValue() const {
 }
 
 BGSKeyword *PackageTarget::GetTargLinkedRefKeyword() const {
-    return static_cast<BGSKeyword *>(eTargType == 3 ? pObject : 0);
+    if (eTargType == 3)
+        return static_cast<BGSKeyword *>(pObject);
+    return 0;
 }
 
 BGSKeyword *PackageTarget::GetTargKeyword() const {
-    return static_cast<BGSKeyword *>(eTargType == 7 ? pObject : 0);
+    if (eTargType == 7)
+        return static_cast<BGSKeyword *>(pObject);
+    return 0;
 }
 
 void PackageTarget::SetTargObject(TESForm *apObj) {

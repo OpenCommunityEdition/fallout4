@@ -72,14 +72,6 @@ void ObjectEquipParams_SaveGame(Object_140e1ba50* location, Writer_140e1ba50* wr
 }
 }   // namespace f4m_140e1ba50
 
-// @f4 0x140e1bb70
-// ObjectEquipParams::LoadGame   actorequipmanager.cpp:77
-namespace f4m_140e1bb80 {
-class BGSEquipSlot:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct Object{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(Buffer*);};
-BGSEquipSlot* ReadSlot(Buffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
-void Object::ObjectEquipParams_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(b);p10=ReadSlot(b);b->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
-}   // namespace f4m_140e1bb80
-
 // @f4 0x140e1bf70
 // ActorEquipManager::EquipSpell   actorequipmanager.cpp:264
 namespace f4m_140e1bf80 {
@@ -2422,50 +2414,6 @@ void Owner_140e1f890::BGSInventoryList_ForEach_2(void* arg)
     inner.BSTArray_ForEach_12(arg);
 }
 }   // namespace f4m_140e1f890
-
-// @f4 0x140e1f8d0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_2bab6d5deb328458e09b6603725f58b4>,<lambda_e19f0b350a6983bb76d89e880dbe37c3> >   bgsequipslot.h:126
-namespace f4m_140e1f8e0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140e1f8e0
 
 // @f4 0x140e1f9a0
 // BGSEquipSlot::ForEachBaseSlot<<lambda_4e09f749bb4e7a80f1a36b76a146ef9a>,<lambda_0dd7b51047f1f81285978c35c1eaf128> >   bgsequipslot.h:126

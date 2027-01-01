@@ -68,28 +68,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath(void* self, PathTargetRef_1407a590
 }
 }   // namespace f4m_1407a5900
 
-// @f4 0x1407a5a60
-// BSPathingSolution::GetVirtualNode   bspathingsolution.h:511
-namespace f4m_1407a5a70 {
-struct Cls_1407a5a70 {
-    uint8_t unk00[8];
-    uint32_t flags;
-    uint32_t unk0c;
-    void* data;
-};
-
-extern "C" void* BSPathingSolution_GetVirtualNode(Cls_1407a5a70* self, uint32_t index)
-{
-    void* base;
-    if (self->flags & 0x80000000U) {
-        base = &self->data;
-    } else {
-        base = self->data;
-    }
-    return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x38;
-}
-}   // namespace f4m_1407a5a70
-
 // @f4 0x142a66e50
 // PathBuilderLOS::`dynamic initializer for 'autoRegisterPathBuilderLOSPath''   pathbuilderlos.cpp:34
 namespace f4m_142a66e60 {

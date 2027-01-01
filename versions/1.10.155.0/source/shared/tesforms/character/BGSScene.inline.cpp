@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BGSNumericIDIndex;
 struct __declspec(dllexport) FOVDATA;
+namespace REFREventCallbacks { class __declspec(dllexport) IEventCallbackFactory; }
 class __declspec(dllexport) BGSSceneActionDialogue;
 class __declspec(dllexport) BGSScenePhase;
 class __declspec(dllexport) Actor;
@@ -35,6 +36,7 @@ class __declspec(dllexport) BGSSceneActionRadio;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
@@ -50,6 +52,7 @@ class __declspec(dllexport) BGSSceneActionRadio;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/bgsscene.local.h"
 #include "shared/tesforms/character/bgssceneaction.h"
 #include "shared/tesforms/character/bgssceneactionconversationbase.h"
 #include "shared/tesforms/character/bgssceneactiondialogue.h"
@@ -57,6 +60,7 @@ class __declspec(dllexport) BGSSceneActionRadio;
 #include "shared/tesforms/character/bgssceneactionstartscene.h"
 #include "shared/tesforms/character/bgsscenephase.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -65,6 +69,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(SceneResultsCallBack *);
 template unsigned int BSTArray<unsigned int, BSTArrayHeapAllocator>::Add<int>(int);
 template unsigned int BSCRC32::CRC<BGSSceneActionDialogue *>(BGSSceneActionDialogue *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSSceneActionDialogue *>(BGSSceneActionDialogue *const &, unsigned int, BSIntToType<8>);
@@ -83,7 +88,9 @@ template unsigned int Find<BGSScenePhase *, ArrayEqualFunctor<BGSScenePhase *, B
 template unsigned int Find<BGSScenePhase *, BSTArrayHeapAllocator, BGSScenePhase *>(BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> const &, BGSScenePhase *const &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::AddorRemoveSceneOnActorsFunctor>(BGSScene::AddorRemoveSceneOnActorsFunctor &) const;
 template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<BGSScene::AllowFaceTargetFunctor>(BGSScene::AllowFaceTargetFunctor &);
+template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<CalculateDialogueActionPlayerFOVFunctor>(CalculateDialogueActionPlayerFOVFunctor &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::CanActorsRunSceneFunctor>(BGSScene::CanActorsRunSceneFunctor &) const;
+template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<CompleteReferenceCurrentActionFunctor>(CompleteReferenceCurrentActionFunctor &);
 template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<BGSScene::DisplaySpeechChallengeFunctor>(BGSScene::DisplaySpeechChallengeFunctor &);
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::FindCenterPointFunctor>(BGSScene::FindCenterPointFunctor &) const;
 template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::IsDialogueWaitFunctor>(BGSScene::IsDialogueWaitFunctor &) const;
@@ -143,6 +150,7 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCE
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::ConcreteEventCallbackFactory(char const *);
 template ConcreteFormFactory<BGSScene, 126>::ConcreteFormFactory(char const *);
 template NiTFlags<unsigned int, BGSScene>::NiTFlags();
 template BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::~BSTArray();
@@ -177,7 +185,9 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCE
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+template REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::~ConcreteEventCallbackFactory();
 template ConcreteFormFactory<BGSScene, 126>::~ConcreteFormFactory();
+template BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount> &&);
 template NiTFlags<unsigned int, BGSScene> & NiTFlags<unsigned int, BGSScene>::operator=(unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(float const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BGSKeywordForm *const &);
@@ -234,11 +244,13 @@ template BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatt
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSSceneActionDialogue *const &, FOVDATA &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSScene const *const &, BGSKeywordForm *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSScene const *const &, SCENE_QUESTSTAGEDATA &) const;
+template char const * REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::GetCallbackType() const;
 template ENUM_FORM_ID ConcreteFormFactory<BGSScene, 126>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSScene, 126>::GetFormName() const;
 template BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage> *);
+template REFREventCallbacks::IEventCallbackFactory * REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::GetNext() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>::Hash(BGSSceneActionDialogue *const &) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<BGSScene const *>::Hash(BGSScene const *const &) const;
 template BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -301,6 +313,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCEN
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSScene *const &, float const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSScene const *const &, BGSKeywordForm *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSScene const *const &, SCENE_QUESTSTAGEDATA const &);
+template void REFREventCallbacks::ConcreteEventCallbackFactory<SceneResultsCallBack>::SetNext(REFREventCallbacks::IEventCallbackFactory *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);

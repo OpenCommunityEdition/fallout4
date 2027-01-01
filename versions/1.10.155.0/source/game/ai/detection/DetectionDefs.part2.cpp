@@ -35,42 +35,6 @@ bool DetectionLevels::Merge(DetectionLevels aDetectionLevel) {
 }
 }   // namespace f4m_140f5f440
 
-// @f4 0x140f5f490
-// DetectionLevels::SaveGame   detectiondefs.cpp:41
-namespace f4m_140f5f4a0 {
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-
-struct Cls_140f5f4a0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-extern "C" void DetectionLevels_SaveGame(uint16_t* src, Cls_140f5f4a0* dst)
-{
-    uint32_t edi = dst->unk14 + 2;
-    uint16_t bp = src[0];
-    if (edi > dst->unk10) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, edi);
-    }
-    uint32_t ecx = dst->unk14;
-    uint8_t* rax = dst->data;
-    *reinterpret_cast<uint16_t*>(rax + ecx) = bp;
-    dst->unk14 = edi;
-    uint16_t si = src[1];
-    edi += 2;
-    if (edi > dst->unk10) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, edi);
-    }
-    uint32_t ecx2 = dst->unk14;
-    uint8_t* rax2 = dst->data;
-    *reinterpret_cast<uint16_t*>(rax2 + ecx2) = si;
-    dst->unk14 = edi;
-}
-}   // namespace f4m_140f5f4a0
-
 // @f4 0x140f5f5c0
 // DetectionData::DetectionData   detectiondefs.cpp:64
 namespace f4m_140f5f5d0 {

@@ -30,12 +30,10 @@ class __declspec(dllexport) HUDComponentBase;
 #include "game/interface/hud/hudcomponentbase.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_string.h"
-#ifdef BETAVERSION
-#include "scaleform/kernel/sf_array.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -92,6 +90,7 @@ template std::default_delete<BSGFxShaderFXTarget>::default_delete();
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::unique_ptr(BSGFxShaderFXTarget *);
 template BSTValueEventSink<PlayerActiveEffectIconsEvent>::BSTEventValueData::BSTEventValueData(BSTValueEventSink<PlayerActiveEffectIconsEvent>::BSTEventValueData const &);
 template BSTValueEventSink<PlayerActiveEffectIconsEvent>::BSTEventValueData::BSTEventValueData();
+template Scaleform::ArrayDataBase<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<ActiveEffectIcon, BSScrapArrayAllocator>::~BSTArray();
@@ -135,6 +134,7 @@ template void BSTOptional<PlayerActiveEffectIcons>::ClearValue();
 template void BSTOptional<PlayerActiveEffectIcons>::Create(PlayerActiveEffectIcons const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>>::Destroy(BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *);
+template void Scaleform::ConstructorCPP<Scaleform::GFx::MemberValue>::DestructArray(Scaleform::GFx::MemberValue *, unsigned __int64);
 template void BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<ActiveEffectIcon, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
@@ -190,6 +190,5 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIc
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
-template Scaleform::ArrayDataBase<Scaleform::GFx::MemberValue, Scaleform::AllocatorGH_CPP<Scaleform::GFx::MemberValue, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template BSGFxShaderFXTarget & std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::operator*() const;
 #endif

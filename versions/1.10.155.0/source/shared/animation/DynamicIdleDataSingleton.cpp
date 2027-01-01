@@ -1,3 +1,4 @@
+#include <string.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstobjectarena.h"
@@ -6,6 +7,9 @@
 #include "shared/animation/dynamicidledatasingleton.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+static BSFixedString DefaultArchetypePathDefaultSC;
+static BSFixedString DefaultFlavorArchetypeNameSC;
+static BSFixedString FlavorArchetypeSymbolSC;
 extern const char ClipGeneratorDataRelativePathSC[37];
 extern BSFixedString VersionStringSC;
 extern BSFixedString ArchetypeSymbolSC;
@@ -78,6 +82,15 @@ const BSFixedString &QFlavorPrefix() {
 
 const BSFixedString &QDefaultFlavorArchetypeName() {
     return DefaultFlavorArchetypeNameSC;
+}
+
+const BSFixedString &GetDefaultFlavor(const char *apSymbolReplace) {
+    if (FlavorArchetypeSymbolSC.QLength() < BSstrlen(apSymbolReplace)) {
+        if (apSymbolReplace[FlavorArchetypeSymbolSC.QLength()] == '\\')
+            return DefaultArchetypePathDefaultSC;
+        return DefaultFlavorArchetypeNameSC;
+    }
+    return DefaultArchetypePathDefaultSC;
 }
 
 bool GetFilePath(const char *apDirectory, TESObjectREFR &arActor, BSStaticStringT<260> &arOutPath) {

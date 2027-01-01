@@ -13,6 +13,7 @@ class __declspec(dllexport) BGSSaveLoadFile;
 class __declspec(dllexport) BSSaveDataSystemUtility;
 class __declspec(dllexport) BGSSaveLoadManager;
 class __declspec(dllexport) BSSaveDataSystemUtilityFile;
+class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) LoadingMenu;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -55,6 +56,7 @@ class __declspec(dllexport) LoadingMenu;
 #include "bssystemutilities/bssavedatasystemutility.h"
 #include "bssystemutilities/bssavedatasystemutilityfile.h"
 #include "bssystemutilities/bssavedatasystemutilityimage.h"
+#include "bssystemutilities/bssystemutility.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/playercharacter.h"
 #include "game/gameenums.h"
@@ -186,7 +188,9 @@ template BSTLocklessQueue::ObjMultiProdCons<BGSSaveLoadThread::AsyncRequest, 8, 
 template BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest, 16, 0>::PtrMultiProdCons();
 template hkEnum<hkCommand::PrimaryType, unsigned char>::hkEnum();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSFixedString *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>::~BSTArray();
@@ -318,6 +322,7 @@ template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefa
 template BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> *);
 template BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::GetOccupied(BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> const *);
+template struct Emit<BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> & (BGSSaveLoadManager::*)(), &BGSSaveLoadManager::GetSaveGameList>;
 template unsigned int BSTScatterTableDefaultHashPolicy<BGSLocation *>::Hash(BGSLocation *const &) const;
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -364,6 +369,7 @@ template BGSLocation *const & BSTScatterTableEntry<BGSLocation *, BGSLocation *,
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned __int64 const & BSTScatterTableEntry<unsigned __int64, NiPointer<CombatObjectBase>, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BGSLocation *const & BSTSetKeyValuePolicy<BGSLocation *, BGSLocation *>::QKey() const;
+template struct Emit<const char * (BSSaveDataSystemUtility::SaveDataEntry::*)(), &BSSaveDataSystemUtility::SaveDataEntry::QName>;
 template struct Emit<const BSTArray<TESQuest *, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QRunningQuests>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;

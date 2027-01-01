@@ -743,35 +743,6 @@ void init_StabilityRightC()
 }
 }   // namespace f4m_142b14a70
 
-// @f4 0x142b14af0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142b14b00 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142b14b00
-
-// @f4 0x142b14b10
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142b14b20 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1465772e4;
-extern float DAT_1465772e8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1465772e4 = fBS2HkScaleSC_f;
-	DAT_1465772e8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142b14b20
-
 // @f4 0x142c00a10
 // `anonymous namespace'::`dynamic atexit destructor for 'StabilityBackC''
 namespace f4m_142c00a20 {

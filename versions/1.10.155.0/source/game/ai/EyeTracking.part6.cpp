@@ -108,26 +108,6 @@ void GetEyeWorldSpaceTransforms(const NiPointer<BSGeometry>* apNodes, const NiPo
 }
 }   // namespace f4m_1409be340
 
-// @f4 0x1409beea0
-// `anonymous namespace'::PickRandomFromArray   eyetracking.cpp:293
-namespace f4m_1409beeb0 {
-// PickRandomFromArray_f: 38 bytes.
-// src: disasm analysis - array lookup with bitmask
-extern "C" uint32_t BSRandom_UnsignedInt(void*);
-
-struct SomeClass {
-    float array[16];  // at offset 0
-};
-
-float PickRandomFromArray_f(SomeClass* this_, uint32_t mask)
-{
-    uint32_t ebx = mask;
-    uint32_t eax = BSRandom_UnsignedInt(this_);
-    eax &= ebx;
-    return this_->array[eax];
-}
-}   // namespace f4m_1409beeb0
-
 // @f4 0x1409bf5e0
 // `anonymous namespace'::SwapEyeTrackingEntry   eyetracking.cpp:512
 namespace f4m_1409bf5f0 {
@@ -903,45 +883,6 @@ void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
     DAT_145a5d568.Unlock();
 }
 }   // namespace f4m_1409c0360
-
-// @f4 0x1409c0ae0
-// EyeTrackingService::ReleaseAtExtents   eyetracking.cpp:863
-namespace f4m_1409c0af0 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// Locks a spin lock for the scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-extern BSSpinLock DAT_145a5d568;
-extern uint32_t DAT_145a5d3a0;
-extern uint32_t DAT_145a5d3b0[];
-extern uint16_t DAT_145a5d4a8[];
-
-// Marks the registered entry for id with flag 0x100.
-void EyeTrackingService_ReleaseAtExtents(uint32_t id) {
-    BSAutoLock guard(&DAT_145a5d568);
-    uint32_t count = DAT_145a5d3a0;
-    for (uint32_t i = 0; i < count; ++i) {
-        if (DAT_145a5d3b0[i] == id) {
-            DAT_145a5d4a8[i] |= 0x100;
-            i = count;
-        }
-    }
-}
-}   // namespace f4m_1409c0af0
 
 // @f4 0x1409c0b70
 // EyeTrackingService::MaintainAtExtents   eyetracking.cpp:874

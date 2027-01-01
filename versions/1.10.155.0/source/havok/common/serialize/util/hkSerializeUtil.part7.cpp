@@ -905,34 +905,6 @@ Obj_141503170* hkSerializeDeprecated_XmlPackfileHeader_ctor(Obj_141503170* self)
 }
 }   // namespace f4m_141503170
 
-// @f4 0x141503210
-// hkPackfileHeader::hkPackfileHeader   hkpackfileheader.h:28
-namespace f4m_141503220 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-	char pad08[0x20];
-	unsigned char u28;
-	char pad29[0xf];
-	unsigned int u38;
-};
-
-void hkString_memSet(Object*, unsigned int, unsigned int);
-
-Object* hkPackfileHeader_ctor(Object* apThis, unsigned int auiArg1)
-{
-	hkString_memSet(apThis, (unsigned int)auiArg1 | 0xffffffff, 0x40);
-	apThis->u0 = 0x57e0e057;
-	apThis->u4 = 0x10c0c010;
-	apThis->u28 = 0;
-	apThis->u38 = 0;
-	return apThis;
-}
-}   // namespace f4m_141503220
-
 // @f4 0x141503290
 // hkTypeInfoRegistry::hkTypeInfoRegistry   hktypeinforegistry.h:23
 namespace f4m_1415032a0 {

@@ -5,6 +5,7 @@ class __declspec(dllexport) Setting;
 class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) NiPSysCylinderEmitter;
 class __declspec(dllexport) Projectile;
+class __declspec(dllexport) VATS;
 class __declspec(dllexport) bhkCollisionQueryRequest;
 class __declspec(dllexport) NiAVObject;
 
@@ -34,6 +35,7 @@ class __declspec(dllexport) NiAVObject;
 #include "game/ai/combat/beamprojectile.h"
 #include "game/ai/combat/beamprojectile.local.h"
 #include "game/ai/combat/projectile.h"
+#include "game/ai/combat/vats.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/niparticle/nipsyscylinderemitter.h"
 #include "havok/source/common/base/types/hkrefptr.h"

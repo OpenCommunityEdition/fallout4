@@ -1,11 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavmeshDebugManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) PathingSpace;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstobjectarena.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bspathfinding/bspathingspace.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/pathing/pathingspace.h"
 #endif
 
 #ifdef BETAVERSION

@@ -85,8 +85,12 @@ template BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>
 template Scaleform::Ptr<IMenu>::Ptr(Scaleform::Ptr<IMenu> const &);
 template Scaleform::Ptr<IMenu>::Ptr(IMenu *);
 template Scaleform::Ptr<IMenu>::Ptr();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, UIMenuEntry, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<MenuModeCounterChangedEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<MenuOpenCloseEvent> *, BSTArrayHeapAllocator>::~BSTArray();

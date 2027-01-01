@@ -1,25 +1,12 @@
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
-#include "bsmain/setting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
 #include "shared/ai/iaitarget.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-
-extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
-
-ObjectListItem::~ObjectListItem() {
-    hRef = BSUntypedPointerHandle<21, 5>::hNull;
-    pObject = 0;
-    iAmount = 0;
-    uiAcquireType = 0xFFFFFFFF;
-    fSortDist = 0.0f;
-    fRadius = fAIDistanceRadiusMinLocation.uValue.f;
-}
 
 bool ObjectListItem::operator>(const ObjectListItem &arThat) const {
     if (uiAcquireType == arThat.uiAcquireType)

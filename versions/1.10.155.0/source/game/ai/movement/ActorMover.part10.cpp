@@ -11,18 +11,6 @@
 #include <atomic>
 #include <windows.h>
 
-// @f4 0x140f1ed20
-// ActorMover::ActorMover   actormover.cpp:80
-namespace f4m_140f1ed30 {
-struct Obj {
-    void* m_vt;
-    void* m_arg;
-};
-
-extern "C" char DAT_142d46fc0;
-Obj* ActorMover_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &DAT_142d46fc0; return self; }
-}   // namespace f4m_140f1ed30
-
 // @f4 0x140f1ed60
 // ActorMover::SetGoal   actormover.cpp:100
 namespace f4m_140f1ed70 {
@@ -87,66 +75,6 @@ uint8_t Object::ActorMover_SetGoal(void* apArg2)
     return value8;
 }
 }   // namespace f4m_140f1ed70
-
-// @f4 0x140f1f040
-// ActorMover::SetGoal   actormover.cpp:161
-namespace f4m_140f1f050 {
-struct Object;
-
-struct Object
-{
-    uint8_t unknown000[0xb8];
-    void* unknown0b8;
-    uint8_t unknown0c0[0x10];
-    uint8_t unknown0d0[0x8];
-};
-
-void* TESObjectREFR_GetWorldSpace(Object*);  // TESObjectREFR::GetWorldspace (src: f4decomp symbol map)
-bool ActorMover_SetGoal_2(void*, uint8_t*, void*, void*, float, void*);  // ActorMover::SetGoal (src: PDB 1.10.155)
-
-bool ActorMover_SetGoal_3(void* object, Object* object2, float amount, void* entry)
-{
-    void* node;
-    bool flag;
-    void* item;
-
-    node = object2->unknown0b8;
-    item = TESObjectREFR_GetWorldSpace(object2);
-    flag = ActorMover_SetGoal_2(object, object2->unknown0d0, node, item, amount, entry);
-    return flag;
-}
-}   // namespace f4m_140f1f050
-
-// @f4 0x140f1f260
-// ActorMover::SetGoalAndAngle   actormover.cpp:240
-namespace f4m_140f1f270 {
-class TESObjectCELL;
-class TESWorldSpace;
-
-class TESObjectREFR
-{
-public:
-    TESWorldSpace* GetWorldspace();
-
-    char pad00[0xb8];
-    TESObjectCELL* parentCell;      // 0xb8
-    char padc0[8];
-    float rotZ;                     // 0xc8
-    char padcc[4];
-    float pos[3];                   // 0xd0
-};
-
-struct Owner_140f1f270;
-
-void ActorMover_SetGoalAndAngle(Owner_140f1f270* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
-                   float rot, float a, float b, void* extra);
-
-void ActorMover_SetGoalAndAngle_2(Owner_140f1f270* self, TESObjectREFR* refr, float a, float b, void* extra)
-{
-    TESObjectCELL* cell = refr->parentCell;
-    ActorMover_SetGoalAndAngle(self, refr->pos, cell, refr->GetWorldspace(), refr->rotZ, a, b, extra);
-}
-}   // namespace f4m_140f1f270
 
 // @f4 0x140f1f3b0
 // ActorMover::SetRequestAndPath   actormover.cpp:217
@@ -1538,27 +1466,6 @@ void init_autoRegisterMovementParameters()
 }
 }   // namespace f4m_142aae0c0
 
-// @f4 0x142aae100
-// `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementParametersFixed''   actormover.cpp:73
-namespace f4m_142aae110 {
-extern int DAT_145a5e400;
-extern unsigned char DAT_145ad28c0[];
-void AutoRegisterSmartPtrDerivedPathingType_ctor_2(void*, int);
-void BSCRC32_GenerateCRC_2(void*, const char*, int, int);
-void atexit_f(void (*)());
-void destroy_autoRegisterMovementParametersFixed();
-
-void init_autoRegisterMovementParametersFixed()
-{
-    if (DAT_145a5e400 == 0)
-    {
-        BSCRC32_GenerateCRC_2(&DAT_145a5e400, "MovementParametersFixed", 0, 0);
-    }
-    AutoRegisterSmartPtrDerivedPathingType_ctor_2(DAT_145ad28c0, DAT_145a5e400);
-    atexit_f(destroy_autoRegisterMovementParametersFixed);
-}
-}   // namespace f4m_142aae110
-
 // @f4 0x142be4df0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementParameters''
 namespace f4m_142be4e00 {
@@ -1572,17 +1479,3 @@ void destroy_autoRegisterMovementParameters()
     DAT_145ad28b8 = &DAT_142d47050;
 }
 }   // namespace f4m_142be4e00
-
-// @f4 0x142be4e00
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementParametersFixed''
-namespace f4m_142be4e10 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d47050;
-extern void* DAT_145ad28c0;
-
-void destroy_autoRegisterMovementParametersFixed()
-{
-    DAT_145ad28c0 = &DAT_142d47050;
-}
-}   // namespace f4m_142be4e10

@@ -1647,38 +1647,6 @@ done:
 }
 }   // namespace f4m_14103ee80
 
-// @f4 0x14103f180
-// CombatInventory::CalculateCurrentMaximumRanges   combatinventory.cpp:1545
-namespace f4m_14103f190 {
-struct TimingSource
-{
-    typedef float (*ReadTime)(TimingSource*);
-    static const size_t CurrentTimeSlot = 0x30 / sizeof(ReadTime);
-    const ReadTime* vtable;
-
-    float GetCurrentTime()
-    {
-        return vtable[CurrentTimeSlot](this);
-    }
-};
-
-struct TimingManager
-{
-    void CombatInventory_CalculateCurrentMaximumRanges(int32_t trackIndex, float* currentTime, float* limit);
-};
-
-TimingSource* CombatInventory_FindCurrentMaximumRangeItem(TimingManager* manager, int32_t trackIndex);
-float CombatInventory_CalculateModifiedOptimalRange(TimingManager* manager, TimingSource* source);
-
-void TimingManager::CombatInventory_CalculateCurrentMaximumRanges(int32_t trackIndex, float* currentTime, float* limit)
-{
-    TimingSource* source = CombatInventory_FindCurrentMaximumRangeItem(this, trackIndex);
-    const float fallbackTime = 0.0f;
-    *currentTime = source ? source->GetCurrentTime() : fallbackTime;
-    *limit = source ? CombatInventory_CalculateModifiedOptimalRange(this, source) : fallbackTime;
-}
-}   // namespace f4m_14103f190
-
 // @f4 0x14103f8c0
 // CombatInventory::ForceEquipmentUpdate   combatinventory.cpp:1657
 namespace f4m_14103f8d0 {
@@ -2445,83 +2413,6 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
   return added;
 }
 }   // namespace f4m_141041760
-
-// @f4 0x141041920
-// CombatInventory::AddInventoryItem   combatinventory.cpp:702
-namespace f4m_141041930 {
-struct TESForm
-{
-    const void* const* vtable;  // 00
-    void* sourceFiles;  // 08
-    uint32_t formFlags;  // 10
-    uint32_t formID;  // 14
-    uint16_t inGameFormFlags;  // 18
-    uint8_t formType;  // 1A
-};
-
-struct ObjectInstance
-{
-    TESForm* object;  // 00
-    void* instanceData;  // 08
-
-    bool BGSInventoryItem_IsQuestObject(int depth);
-};
-
-struct ItemTarget;
-
-struct ItemHandler
-{
-    bool CombatInventory_AddItem(ItemTarget* target);
-    void CombatInventory_StoreItemData(ItemTarget* target, ObjectInstance* item);
-    bool CombatInventory_AddInventoryItem(ItemTarget* target, ObjectInstance* item);
-};
-
-// Rejects potions that fail the instance test, then hands the item on when the target accepts it.
-bool ItemHandler::CombatInventory_AddInventoryItem(ItemTarget* target, ObjectInstance* item)
-{
-    bool result = false;
-    if (item->object->formType != 0x30 || !item->BGSInventoryItem_IsQuestObject(0))
-    {
-        if (CombatInventory_AddItem(target))
-        {
-            CombatInventory_StoreItemData(target, item);
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141041930
-
-// @f4 0x1410419a0
-// CombatInventory::CanUseInventoryItem   combatinventory.cpp:718
-namespace f4m_1410419b0 {
-struct Form_1410419b0
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
-
-bool BGSInventoryItem_IsQuestObject(Form_1410419b0** form, int flags);
-
-struct Object_1410419b0
-{
-    bool CombatInventory_CanUseInventoryItem(Form_1410419b0** form);
-};
-
-// False only for type-0x30 forms that BGSInventoryItem_IsQuestObject accepts.
-bool Object_1410419b0::CombatInventory_CanUseInventoryItem(Form_1410419b0** form)
-{
-    bool result = true;
-    if ((*form)->formType == 0x30)
-    {
-        if (BGSInventoryItem_IsQuestObject(form, 0))
-        {
-            result = false;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1410419b0
 
 // @f4 0x1410419e0
 // CombatInventory::StoreItemData   combatinventory.cpp:732
@@ -3361,60 +3252,6 @@ float CombatInventory_CalculateMaximumOptimalRange(Manager* self, int index)
 }
 }   // namespace f4m_1410446b0
 
-// @f4 0x141044760
-// CombatInventory::CalculateModifiedOptimalRange   combatinventory.cpp:1509
-namespace f4m_141044770 {
-// src: PC_PDB_2019 0x141044770
-
-extern float DAT_143722b08;  // range cap before the optimal-range multiplier
-extern float DAT_143722b20;  // extra clearance added to the actor extents
-
-class CombatInventoryItem
-{
-public:
-    virtual ~CombatInventoryItem();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual float GetMinRange() const;      // +0x30
-    virtual float GetOptimalRange() const;  // +0x38
-};
-
-class CombatInventory
-{
-public:
-    float CalculateModifiedOptimalRange(const CombatInventoryItem* apItem) const;
-
-    char Padding[0x1bc];
-    float fActorExtents;           // 0x1bc
-    float fActorCollisionExtents;  // 0x1c0
-    float fEffectiveDistanceMin;   // 0x1c4
-    float fEffectiveDistanceMax;   // 0x1c8
-    float fMaximumOffensiveRange;  // 0x1cc
-    float fMaximumOptimalOffensiveRange;  // 0x1d0
-    float fMinimumRange;           // 0x1d4
-    float fOptimalRangeMult;       // 0x1d8
-};
-
-float CombatInventory::CalculateModifiedOptimalRange(const CombatInventoryItem* apItem) const
-{
-    float fOptimalRange = apItem->GetOptimalRange();
-    float fCappedRange = fOptimalRange >= DAT_143722b08 ? DAT_143722b08 : fOptimalRange;
-    float fModifiedRange = fOptimalRange * fOptimalRangeMult;
-    if (!(fModifiedRange > fCappedRange))
-        fModifiedRange = fCappedRange;
-    float fClearance = (fActorCollisionExtents - fActorExtents) + DAT_143722b20;
-    if (fModifiedRange > 0.0f && !(fModifiedRange >= fClearance))
-    {
-        float fMinRange = apItem->GetMinRange();
-        return fClearance >= fMinRange ? fMinRange : fClearance;
-    }
-    return fModifiedRange;
-}
-}   // namespace f4m_141044770
-
 // @f4 0x141044ad0
 // CombatInventory::SetupItemRestrictions   combatinventory.cpp:1775
 namespace f4m_141044ae0 {
@@ -3637,25 +3474,6 @@ bool Object_141044fe0::CombatInventory_CheckCanEquip(Item_141044fe0* item)
     return !((blocked & (1 << ((item->flags >> 4) & 0xf))) > 0) && CombatInventory_CheckMinimumRange(this, item);
 }
 }   // namespace f4m_141044fe0
-
-// @f4 0x1410450b0
-// CombatInventoryResourceManager::CombatInventoryResourceManager   combatinventory.cpp:2025
-namespace f4m_1410450c0 {
-uint64_t BSTArrayBase_ctor(uint64_t);
-
-uint64_t CombatInventoryResourceManager_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, float arg5)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x8) = 0;
-    BSTArrayBase_ctor((arg1 + 0x18));
-    *reinterpret_cast<float*>(arg1 + 0x30) = arg4;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = arg3;
-    *reinterpret_cast<float*>(arg1 + 0x34) = arg5;
-    return arg1;
-}
-}   // namespace f4m_1410450c0
 
 // @f4 0x141045540
 // <lambda_dc6a94af6f2860e7758c7b90fdcd03b0>::operator()   aiprocess.h:1380
@@ -4987,50 +4805,6 @@ int BSTArray_ForEach_5(PointerList* list, MatchContext* context) {
 }
 }   // namespace f4m_141047db0
 
-// @f4 0x141047e30
-// BGSEquipSlot::ForEachBaseSlot<<lambda_2a4da8b53edb3ddaf4194eb0f9a9def2>,<lambda_6415bff63f4afe5e37e0092bf8db5f90> >   bgsequipslot.h:126
-namespace f4m_141047e40 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_141047e40
-
 // @f4 0x141047f00
 // TESContainer::ForEachContainerObject<<lambda_53770f84212a96bb2a60ddac45f25052> >   tescontainer.h:183
 namespace f4m_141047f10 {
@@ -5973,38 +5747,6 @@ void AllocatorArray::BSScrapArray_dtor_2()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_14104a060
-
-// @f4 0x14104a080
-// BSScrapArray<CombatInventoryResourceManager::ActorValueEntry>::~BSScrapArray<CombatInventoryResourceManager::ActorValueEntry>
-namespace f4m_14104a090 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor_3();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor_3()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_14104a090
 
 // @f4 0x14104a5b0
 // BSTSmallArray<BSTTuple<float,CombatInventoryItem *>,128>::~BSTSmallArray<BSTTuple<float,CombatInventoryItem *>,128>

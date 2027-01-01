@@ -11,36 +11,16 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1406c7bb0
-// BSTEventSink<TESFurnitureEvent>::`scalar deleting destructor'
-namespace f4m_1406c7bc0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cf2490;
+// @f4 0x1406c6dd0
+// BGSProcedureActivateExecState::ActivationCompletionInfo::LoadGame   bgsprocedureactivate.cpp:1565
+namespace f4m_1406c6de0 {
+extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, void* src);
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t count);
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTEventSink_scalar_deleting_destructor_2(PolymorphicObject* object, uint32_t flags)
+extern "C" void BGSProcedureActivateExecState_ActivationCompletionInfo_LoadGame(void* self, void* writer)
 {
-    object->vtable = &DAT_142cf2490;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
+    BGSLoadGameBuffer_LoadFormID(writer, self);
+    BGSLoadGameBuffer_LoadFormID(writer, reinterpret_cast<uint8_t*>(self) + 4);
+    BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 8, 4, 4);
 }
-}   // namespace f4m_1406c7bc0
+}   // namespace f4m_1406c6de0

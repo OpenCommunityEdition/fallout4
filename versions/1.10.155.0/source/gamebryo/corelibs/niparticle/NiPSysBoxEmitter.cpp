@@ -3,7 +3,6 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysboxemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysBoxEmitter::NiPSysBoxEmitter() {
     m_fEmitterWidth = 0.0f;
@@ -30,16 +29,6 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysBoxEmitter
-
-void NiPSysBoxEmitter::LoadBinary(NiStream &kStream) {
-    NiPSysVolumeEmitter::LoadBinary(kStream);
-    NiBinaryStream *s = &kStream.Istr();
-    s->Read(&m_fEmitterWidth, 4);
-    NiBinaryStream *s2 = &kStream.Istr();
-    s2->Read(&m_fEmitterHeight, 4);
-    NiBinaryStream *s3 = &kStream.Istr();
-    s3->Read(&m_fEmitterDepth, 4);
-}
 
 void NiPSysBoxEmitter::LinkObject(NiStream &kStream) {
     NiPSysVolumeEmitter::LinkObject(kStream);

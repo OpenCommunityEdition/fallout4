@@ -54,45 +54,6 @@ bool AnimationStreamLoadGame_ReadImpl_8(Loader* self, BSResource::ID* out) {
 }
 }   // namespace f4m_140f8faf0
 
-// @f4 0x140f8fc40
-// AnimationStreamLoadGame::ReadImpl   animationstreamsaveloadgame.cpp:148
-namespace f4m_140f8fc50 {
-struct AnimationHandle {
-    void* value;
-};
-
-class AnimationLoadStream {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void ReadHandle(void** value);
-};
-
-extern AnimationHandle* SubgraphIdentifier_ctor(AnimationHandle* handle, void* value);
-
-bool AnimationStreamLoadGame_ReadImpl_11(AnimationLoadStream* stream, AnimationHandle* result)
-{
-    void* value;
-    stream->ReadHandle(&value);
-
-    AnimationHandle handle;
-    *result = *SubgraphIdentifier_ctor(&handle, value);
-    return true;
-}
-}   // namespace f4m_140f8fc50
-
 // @f4 0x140f8fca0
 // AnimationStreamSaveGame::WriteImpl   animationstreamsaveloadgame.cpp:164
 namespace f4m_140f8fcb0 {

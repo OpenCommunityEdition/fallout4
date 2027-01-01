@@ -62,8 +62,12 @@ template BSTSetKeyValuePolicy<BGSKeyword *, BGSKeyword *>::BSTSetKeyValuePolicy(
 template BSTTuple<unsigned int, BGSKeyword const *>::BSTTuple(unsigned int const &, BGSKeyword const *const &);
 template ConcreteFormFactory<BGSSoundKeywordMapping, 148>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSSoundKeywordMapping, 148, 115, 8>::ConcreteObjectFormFactory(char const *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTArray<BSTTuple<unsigned int, BGSKeyword const *>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTTuple<unsigned int, BGSKeyword const *>>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTTuple<unsigned int, BGSKeyword const *>>::~BSTArrayIterator();

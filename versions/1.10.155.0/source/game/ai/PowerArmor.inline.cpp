@@ -6,6 +6,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
@@ -13,6 +14,7 @@
 #include "bsmain/queuedfiles.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/explosion.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/powerarmor.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -25,6 +27,7 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -71,6 +74,9 @@ template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArr
 template BSTArrayConstIterator<Explosion::ExplodedLimb>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator();
+template BSTEventSink<TESTriggerEnterEvent>::~BSTEventSink();
+template BSTEventSink<TESTriggerLeaveEvent>::~BSTEventSink();
+template BSTEventSink<TESHitEvent>::~BSTEventSink();
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::operator==(ExtraDataList const *) const;
 template bool BSTArrayConstIterator<TESObjectARMO *>::operator!=(BSTArrayConstIterator<TESObjectARMO *> const &) const;
@@ -101,9 +107,12 @@ template bool BSTArray<TESForm *, BSScrapArrayAllocator>::InitialReserve(unsigne
 template bool BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template struct Emit<float (HitData::*)() const, &HitData::QHealthDamage>;
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (PlayerCharacter::*)(), &PlayerCharacter::QLastUsedPowerArmor>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (HitData::*)() const, &HitData::QSourceRef>;
+template struct Emit<float (HitData::*)() const, &HitData::QTargetedLimbDamage>;
 template void BSTArray<float, BSScrapArrayAllocator>::SetAt(unsigned int, float const &);
 template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::begin();

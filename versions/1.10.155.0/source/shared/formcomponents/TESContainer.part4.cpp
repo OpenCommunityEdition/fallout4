@@ -422,88 +422,6 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
 }
 }   // namespace f4m_14014ee70
 
-// @f4 0x14014efe0
-// TESContainer::HasObject   tescontainer.cpp:1128
-namespace f4m_14014eff0 {
-struct Entry
-{
-    uint8_t unknown000[0x14];
-    uint32_t unknown014;
-};
-
-struct Wrapper
-{
-    uint8_t unknown000[0x8];
-    Entry* entry;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    Wrapper** wrappers;
-    uint32_t count;
-};
-
-bool TESContainer_HasObject(Object* object, Entry* target)
-{
-    if (target != 0)
-    {
-        uint32_t count = object->count;
-        uint32_t wanted = target->unknown014;
-        bool found = false;
-        for (uint32_t index = 0; index < count; ++index)
-        {
-            Wrapper* wrapper = object->wrappers[index];
-            if (wrapper->entry->unknown014 == wanted)
-            {
-                found = true;
-                index = count;
-            }
-        }
-        return found;
-    }
-    return false;
-}
-}   // namespace f4m_14014eff0
-
-// @f4 0x14014f030
-// TESContainer::HasObject   tescontainer.cpp:1135
-namespace f4m_14014f040 {
-struct KeyedEntry_14014f040 {
-    uint8_t unk00[0x08];
-    void* data;
-};
-
-struct KeyedList_14014f040 {
-    uint8_t unk00[0x08];
-    void** items;
-    uint32_t count;
-};
-
-struct DataWithKey_14014f040 {
-    uint8_t unk00[0x14];
-    uint32_t key;
-};
-
-bool TESContainer_HasObject_2(KeyedList_14014f040* list, uint32_t key)
-{
-    bool found = false;
-    uint32_t i = 0;
-    if (list->count != 0) {
-        do {
-            KeyedEntry_14014f040* entry = (KeyedEntry_14014f040*)list->items[i];
-            DataWithKey_14014f040* data = (DataWithKey_14014f040*)entry->data;
-            if (data->key == key) {
-                found = true;
-                i = list->count;
-            }
-            ++i;
-        } while (i < list->count);
-    }
-    return found;
-}
-}   // namespace f4m_14014f040
-
 // @f4 0x14014f080
 // TESContainer::GetContainerWeight   tescontainer.cpp:1113
 namespace f4m_14014f090 {
@@ -647,35 +565,6 @@ int8_t InventorySorter::TESContainer_Compare(const InventoryEntry* a, const Inve
     return result;
 }
 }   // namespace f4m_14014f150
-
-// @f4 0x14014f1e0
-// TESContainer::ContainerCanHoldType   tescontainer.cpp:1237
-namespace f4m_14014f1f0 {
-// True for the value kinds 26, 29, 30, 33, 34, 35, 43, 44, 47, 48, 50, 54, 56 and 143. Real name and enum unknown.
-
-bool TESContainer_ContainerCanHoldType(int32_t kind)
-{
-    switch (kind) {
-    case 26:
-    case 29:
-    case 30:
-    case 33:
-    case 34:
-    case 35:
-    case 43:
-    case 44:
-    case 47:
-    case 48:
-    case 50:
-    case 54:
-    case 56:
-    case 143:
-        return true;
-    default:
-        return false;
-    }
-}
-}   // namespace f4m_14014f1f0
 
 // @f4 0x14014f290
 // TESContainer::ContainerCanHoldForm   tescontainer.cpp:1266

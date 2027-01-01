@@ -35,7 +35,6 @@
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1407ed790@@YAXPEAXPEBDII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BGSLoadGameBuffer_LoadVariableSizedValue@f4m_1407ed790@@YAIPEAX@Z": "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
 "?BGSRegisteredStoryEvent_GetMemberByID@f4m_1407ecf70@@YAPEAUEntry@1@PEAUObject@1@I@Z": "?GetMemberByID@BGSRegisteredStoryEvent@@QEBAPEBVBGSStoryEventMember@@I@Z",
-"?BGSRegisteredStoryEvent_ctor@f4m_1407ecf10@@YAPEAUSelf@1@PEAU21@PEAXI1E@Z": "??0BGSRegisteredStoryEvent@@QEAA@PEBDIPEAV?$BSTArray@VBGSStoryEventMember@@VBSTArrayHeapAllocator@@@@_N@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@Stream_1407ed6e0@f4m_1407ed6e0@@QEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSSaveGameBuffer_SaveVariableSizedValue@f4m_1407ed6e0@@YAXPEAUStream_1407ed6e0@1@I@Z": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXI@Z",
 "?BGSStoryEventManager_AddEvent@RecordTable@f4m_1407ed840@@QEAAIIPEAX@Z": "?AddEvent@BGSStoryEventManager@@IEAAIIPEBX@Z",

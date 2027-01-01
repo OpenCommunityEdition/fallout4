@@ -49,8 +49,12 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<NiA
 template BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTTuple<void (*)(void *, bool), void *>::BSTTuple(BSTTuple<void (*)(void *, bool), void *> const &);
 template BSTTuple<void (*)(void *, bool), void *>::BSTTuple();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiAVObject *, BSTTuple<void (*)(void *, bool), void *>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Iterator::Iterator(BSPreCulledObjects::ObjectRecord *, BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Page *);
 template BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Iterator::Iterator(BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512>::Iterator const &);
 template BSTDefaultScatterTable<unsigned int, BSTTuple<void (*)(void *, bool), void *>>::~BSTDefaultScatterTable();

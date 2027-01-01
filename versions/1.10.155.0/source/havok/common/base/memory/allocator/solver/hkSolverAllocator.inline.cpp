@@ -9,6 +9,13 @@ class __declspec(dllexport) hkSolverAllocator;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/memory/allocator/solver/hksolverallocator.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkArrayUtil::construct<hkSolverAllocator::Element>(hkSolverAllocator::Element *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkSolverAllocator::Element>(hkSolverAllocator::Element *, int, hkTrait::TraitBool<1>);
 template hkArrayBase<hkSolverAllocator::Element>::hkArrayBase(hkSolverAllocator::Element *, int, int);
@@ -19,6 +26,7 @@ template void hkArrayBase<hkSolverAllocator::Element>::_setDataUnchecked(hkSolve
 template hkSolverAllocator::Element & hkArrayBase<hkSolverAllocator::Element>::back();
 template hkSolverAllocator::Element * hkArrayBase<hkSolverAllocator::Element>::expandByUnchecked(int);
 template int hkArrayBase<hkSolverAllocator::Element>::getCapacity() const;
+template struct Emit<char * (hkSolverAllocator::Element::*)(), &hkSolverAllocator::Element::getEnd>;
 template int hkArrayBase<hkSolverAllocator::Element>::getSize() const;
 template void hkArrayBase<hkSolverAllocator::Element>::popBack(int);
 template void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int);

@@ -1,7 +1,7 @@
 #include "shared/ai/packageschedule.h"
 
-extern const char *MonthNames[17];
 extern const char *DayOfWeekNames[11];
+extern const char *MonthNames[17];
 
 PackageSchedule::PackageSchedule() {
     PSData.eMonth = '\0';
@@ -21,8 +21,7 @@ PackageSchedule::PackageSchedule(PACK_SCHED_DATA *apPSData) {
     PSData.iDuration = apPSData->iDuration;
 }
 
-PackageSchedule::~PackageSchedule() {
-}
+PackageSchedule::~PackageSchedule() {}
 
 void PackageSchedule::Copy(PackageSchedule *apCopy) {
     if (apCopy) {
@@ -36,19 +35,17 @@ void PackageSchedule::Copy(PackageSchedule *apCopy) {
 }
 
 const char *PackageSchedule::GetDayOfWeekName() {
-    char iValue = PSData.eDayOfWeek;
-    if (static_cast<unsigned char>(iValue) <= 10)
-        return DayOfWeekNames[static_cast<signed char>(static_cast<unsigned char>(iValue))];
+    if (static_cast<unsigned char>(PSData.eDayOfWeek) <= 10)
+        return DayOfWeekNames[PSData.eDayOfWeek];
     return "Any";
 }
 
 const char *PackageSchedule::GetMonthName() {
-    char iValue = PSData.eMonth;
-    if (static_cast<unsigned char>(static_cast<unsigned int>(static_cast<unsigned __int64>(static_cast<unsigned int>(iValue)) - 1)) <= 15)
-        return MonthNames[iValue];
+    if (static_cast<unsigned char>(PSData.eMonth - 1) <= 15)
+        return MonthNames[PSData.eMonth];
     return "Any";
 }
 
 float PackageSchedule::GetPackageStartTime() {
-    return PSData.cMin * 0.016666668f + PSData.cHour;
+    return static_cast<float>(PSData.cMin) * 0.016666668f + static_cast<float>(PSData.cHour);
 }

@@ -79,7 +79,9 @@ template hkRefPtr<hclClothData>::hkRefPtr();
 template hkRefPtr<hclClothInstance>::hkRefPtr(hclClothInstance *);
 template hkRefPtr<hkaSkeleton>::hkRefPtr(hkRefPtr<hkaSkeleton> const &);
 template hkRefPtr<hkaSkeleton>::hkRefPtr(hkaSkeleton *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(hkRefPtr<hclClothData> *, BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSScrapArray<BSDynamicTriShape *>::~BSScrapArray();

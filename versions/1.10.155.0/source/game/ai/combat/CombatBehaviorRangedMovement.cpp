@@ -1,8 +1,10 @@
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataiformulas.h"
 #include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviormisc.h"
@@ -13,6 +15,7 @@
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -77,8 +80,22 @@ void CombatBehaviorContextRangedMovement::Exit() {
     CombatBehaviorController::QCurrentThread()->QController()->QCombatController()->ClearStance();
 }
 
+void CombatBehaviorContextRangedMovement::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatBehaviorContext<CombatBehaviorContextRangedMovement>::SaveGame(apSaveGameBuffer);
+    CombatObject::Save(apSaveGameBuffer, spAimController);
+}
+
+void CombatBehaviorContextRangedMovement::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatBehaviorContext<CombatBehaviorContextRangedMovement>::LoadGame(apLoadGameBuffer);
+    CombatObject::Load(apLoadGameBuffer, spAimController);
+}
+
 void CombatBehaviorStrafe::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+}
+
+void CombatBehaviorStrafe::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
 }
 
 void CombatBehaviorCrouch::Update() {
@@ -102,6 +119,20 @@ void CombatBehaviorCheckRangedTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuff
     UpdateTimer.LoadGame(apLoadGameBuffer);
 }
 
+void CombatBehaviorAcquireOptimalRange::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObject::Save(apSaveGameBuffer, spPath);
+    CheckPathTimer.SaveGame(apSaveGameBuffer);
+}
+
+void CombatBehaviorAcquireOptimalRange::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
+    CheckPathTimer.LoadGame(apLoadGameBuffer);
+}
+
 void CombatBehaviorAdjustRange::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+}
+
+void CombatBehaviorAdjustRange::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
 }

@@ -6,10 +6,9 @@
 
 void NiFloatData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
-        NiFloatKey *slot = m_pkKeys;
-        NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, m_eType, *reinterpret_cast<NiAnimationKey **>(&slot),
-            m_uiNumKeys, fStartTime, fEndTime);
-        m_pkKeys = slot;
+        NiAnimationKey *pPkKeys = m_pkKeys;
+        NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, m_eType, pPkKeys, m_uiNumKeys, fStartTime, fEndTime);
+        m_pkKeys = static_cast<NiFloatKey *>(pPkKeys);
     }
 }
 

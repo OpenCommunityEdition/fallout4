@@ -1,10 +1,10 @@
-#include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsarchive.h"
+
+int BSsprintf(char *, unsigned __int64, const char *, ...);
 
 void BSHash::MakeHashString(char *apString) {
     if (apString)
-        BSsprintf(apString, 32, "%c%02X%c%c%08X", static_cast<unsigned int>(cFirst), static_cast<unsigned int>(cLength),
-            static_cast<unsigned int>(cLast2), static_cast<unsigned int>(cLast), iCRC);
+        BSsprintf(apString, 32, "%c%02X%c%c%08X", cFirst, cLength, cLast2, cLast, iCRC);
 }
 
 BSArchiveHeader::BSArchiveHeader() {

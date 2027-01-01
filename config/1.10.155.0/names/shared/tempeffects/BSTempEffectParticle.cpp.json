@@ -107,7 +107,6 @@
 "?MemoryManager_UpdateInitState@f4m_140736ac0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiObject_Clone@f4m_140735650@@YAPEAUSharedObject_140735650@1@PEAU21@PEAUCloningProcess_140735650@1@@Z": "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysGravityModifier_ms_RTTI@f4m_1407357e0@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysGravityModifier@@2VNiRTTI@@B",
-"?NiParticleSystem_GetModifierAt@f4m_140736cc0@@YAPEAXPEAUOwner_140736cc0@1@I@Z": "?GetModifierAt@NiParticleSystem@@QEAAPEAVNiPSysModifier@@I@Z",
 "?NiParticleSystem_ms_RTTI@f4m_1407357e0@@3UNiRTTI@1@B": "?ms_RTTI@NiParticleSystem@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142a64070@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiTransform_MakeIdentity@f4m_140735160@@YAPEAXPEAX@Z": "?MakeIdentity@NiTransform@@QEAAXXZ",

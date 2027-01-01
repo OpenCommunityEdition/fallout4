@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLightingTemplate.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) INTERIOR_DATA;
 class __declspec(dllexport) BGSDirectionalAmbientLightingColors;
 
 #include "bsresource/bsresourceentrydb.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) BGSDirectionalAmbientLightingColors;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsgodrays.h"
 #include "shared/tesforms/world/bgslightingtemplate.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 template bool TESForm::InitItemT<BGSGodRays>(BGSGodRays *&, unsigned int &);
 template ConcreteFormFactory<BGSLightingTemplate, 112>::ConcreteFormFactory(char const *);

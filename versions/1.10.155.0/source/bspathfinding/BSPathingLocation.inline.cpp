@@ -3,6 +3,7 @@
 struct __declspec(dllexport) FindTriangleForLocationFilterCheckDeltaZ;
 class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) BSPathingLocation;
+class __declspec(dllexport) BSNavmeshInfo;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"

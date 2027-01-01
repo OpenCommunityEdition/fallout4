@@ -1,8 +1,4 @@
 {
-"2": {
-"?CalcWortcraftMagnitude@MagicFormulas@f4m_140665f20@@SAHMH@Z": "?CalcWortcraftMagnitude@MagicFormulas@@SAHMH@Z",
-"?fWortcraftStrCostDenom@f4m_140665f20@@3V?$SettingT@VGameSettingCollection@@@@A": "?fWortcraftStrCostDenom@@3V?$SettingT@VGameSettingCollection@@@@A"
-},
 "3": {
 "?BGSDefaultObject_ctor@f4m_142a37cf0@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
 "?BGSDefaultObject_dtor@f4m_142ba6790@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
@@ -11,16 +7,10 @@
 "?BSReadWriteLock_ctor@f4m_142a37c50@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSTSingletonImplicit_QInstance@f4m_140665ff0@@YA_KXZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
 "?DAT_142c48d60@f4m_140665d50@@3MA": "__real@3f800000",
-"?DAT_142c48d60@f4m_140665e10@@3MA": "__real@3f800000",
-"?DAT_142c48d68@f4m_140666060@@3MA": "__real@7f7fffff",
-"?DAT_142c4b1f4@f4m_140666060@@3MA": "__real@ff7fffff",
 "?DAT_14372d388@f4m_140665d50@@3MA": "?fMagicCasterSkillCostBase@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372d3a0@f4m_140665d50@@3MA": "?fMagicCasterSkillCostMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372d3b8@f4m_140665d50@@3MA": "?fMagicCasterPCSkillCostBase@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372d3d0@f4m_140665d50@@3MA": "?fMagicCasterPCSkillCostMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_14372d550@f4m_140665e10@@3MA": "?fMagicExplosionPowerBase@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_14372d568@f4m_140665e10@@3MA": "?fMagicExplosionPowerMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_14372d580@f4m_140665e10@@3MA": "?fMagicExplosionAgilityMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372de50@f4m_140665d50@@3MA": "?fMagicSkillCostScale@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372de68@f4m_140665d50@@3MA": "?fMagicPCSkillCostScale@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372e1b0@f4m_140665ff0@@3MA": "?fMagicDefaultAccumulatingModifierEffectRate@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
@@ -31,9 +21,7 @@
 "?DestroyNiPtrArray_142ba66f0@f4m_142ba66f0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?MagicFormulas_AdjustMagicSpellCost@f4m_140665d50@@YAMPEAUNode_140665d50@1@MH@Z": "?AdjustMagicSpellCost@MagicFormulas@@SAMPEAVActorValueOwner@@MH@Z",
 "?MagicFormulas_CalcAccumulatingModifierEffectRate@f4m_140665ff0@@YAM_KMM@Z": "?CalcAccumulatingModifierEffectRate@MagicFormulas@@SAMAEBVActorValueInfo@@MM@Z",
-"?MagicFormulas_CalcActiveEffectMagnitude@f4m_140666060@@YAMMMMMM@Z": "?CalcActiveEffectMagnitude@MagicFormulas@@SAMMMMMM@Z",
 "?MagicFormulas_CalcMaxPlayerRunes@f4m_1406661a0@@YAIXZ": "?CalcMaxPlayerRunes@MagicFormulas@@SAIXZ",
-"?MagicFormulas_CheckExplosionStrength@f4m_140665e10@@YAMHHMH@Z": "?CheckExplosionStrength@MagicFormulas@@SAMHHMHH@Z",
 "?VANSpellObject_f@f4m_142a37cf0@@3PAEA": "?VANSpellObject@@3VBGSDefaultObject@@A",
 "?VANSpellObject_f@f4m_142ba6790@@3DA": "?VANSpellObject@@3VBGSDefaultObject@@A",
 "?atexit_f@f4m_142a37c20@@YAHP6AXXZ@Z": "atexit",

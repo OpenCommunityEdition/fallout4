@@ -20,7 +20,6 @@ class __declspec(dllexport) BSPathingActorAttributes;
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
-#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"

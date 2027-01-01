@@ -4,57 +4,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14123f560
-// CombatAIFormulas::CalcRangedModifiedOffensiveMult   combataiformulas_ranged.cpp:132
-namespace f4m_14123f570 {
-// Tuning constants and bounds used by the ranged offensive multiplier.
-extern const float DAT_142c48d60;
-extern const float DAT_142c48d68;
-extern float DAT_14371d8a0;
-extern float DAT_14371d8b8;
-extern float DAT_14371d8d0;
-
-extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(void* actor);
-extern "C" float CombatAIFormulas_Interpolate(float value, float min, float max, float weight, float base);
-extern "C" float CombatAIFormulas_Approach(float from, float to, float t);
-
-struct CombatInventory
-{
-    char pad0[0x1c4];
-    float fEffectiveDistanceMin;
-};
-
-struct CombatController
-{
-    char pad0[0x50];
-    CombatInventory* pCombatInventory;
-};
-
-struct Actor
-{
-    char pad0[0x328];
-    CombatController* pCombatController;
-};
-
-// CombatAIFormulas::CalcRangedModifiedOffensiveMult  // src: PDB 1.10.155
-float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
-{
-    float result = CombatAIFormulas_CalcModifiedOffensiveMult(arActor);
-    if (result < DAT_14371d8a0)
-    {
-        float effectiveMin;
-        if (arActor->pCombatController != nullptr)
-            effectiveMin = arActor->pCombatController->pCombatInventory->fEffectiveDistanceMin;
-        else
-            effectiveMin = DAT_142c48d68;
-
-        float closeFactor = CombatAIFormulas_Interpolate(effectiveMin, DAT_14371d8b8, DAT_14371d8d0, DAT_142c48d60, 0.0f);
-        return CombatAIFormulas_Approach(result, DAT_14371d8a0, closeFactor);
-    }
-    return result;
-}
-}   // namespace f4m_14123f570
-
 // @f4 0x14123f6a0
 // CombatAIFormulas::CalcRangedBowAttackHoldTime   combataiformulas_ranged.cpp:171
 namespace f4m_14123f6b0 {

@@ -1,30 +1,35 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_DrawableImage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextCaptureNotify; } } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) Interfaces; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_CopyPixels; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_ApplyFilter; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Clear; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_ColorTransform; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Compare; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_CopyChannel; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_CopyPixels; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_CreateTexture; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Draw; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_FillRect; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_FloodFill; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_GetColorBoundsRect; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_GetPixel32; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_GetPixels; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Histogram; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_HitTest; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Merge; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Noise; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_PaletteMap; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_PerlinNoise; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_PixelDissolve; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Scroll; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_SetPixel32; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_SetPixels; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_SourceRect; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Threshold; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Compare; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Scroll; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_PixelDissolve; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_ColorTransform; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_CreateTexture; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_Draw; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_FloodFill; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommand_GetColorBoundsRect; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) Interfaces; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImage; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImageContext; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
@@ -39,6 +44,7 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_drawableimage_queue.h"
 #include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_image.h"
+#include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_shapedatafloatmp.h"
 #include "scaleform/render/render_sync.h"
 #include "scaleform/render/render_threadcommandqueue.h"
@@ -48,6 +54,8 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Ptr<Scaleform::Render::ImageBase> &);
 template Scaleform::Render::Rect<long>::operator Scaleform::Render::Rect<int>() const;
 template Scaleform::Render::Size<unsigned long>::operator Scaleform::Render::Size<long>() const;
+template bool Scaleform::Render::DICommandQueue::AddCommand<Scaleform::Render::DICommand_ColorTransform>(Scaleform::Render::DICommand_ColorTransform const &);
+template bool Scaleform::Render::DICommandQueue::AddCommand<Scaleform::Render::DICommand_Threshold>(Scaleform::Render::DICommand_Threshold const &);
 template Scaleform::Render::DICommand_ApplyFilter * Scaleform::Construct<Scaleform::Render::DICommand_ApplyFilter>(void *, Scaleform::Render::DICommand_ApplyFilter const &);
 template Scaleform::Render::DICommand_Clear * Scaleform::Construct<Scaleform::Render::DICommand_Clear>(void *, Scaleform::Render::DICommand_Clear const &);
 template Scaleform::Render::DICommand_ColorTransform * Scaleform::Construct<Scaleform::Render::DICommand_ColorTransform>(void *, Scaleform::Render::DICommand_ColorTransform const &);
@@ -78,29 +86,53 @@ template Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::Allocato
 template Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FillRect, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FillRect, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FillRect, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FloodFill, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FloodFill, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FloodFill, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetColorBoundsRect, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetColorBoundsRect, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetColorBoundsRect, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixel32, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixel32, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixel32, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixels, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixels, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixels, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Histogram, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Histogram, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Histogram, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_HitTest, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_HitTest, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_HitTest, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PerlinNoise, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PerlinNoise, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PerlinNoise, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PixelDissolve, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PixelDissolve, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PixelDissolve, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixels, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixels, Scaleform::Render::DICommand> const &);
+template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixels, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DrawableImage *);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold> const &);
+template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::DICommand_SourceRectImpl(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long> const &, Scaleform::Render::Point<long> const &);
 template Scaleform::Render::Point<long>::Point(Scaleform::Render::Point<long> const &);
 template Scaleform::Render::Point<long>::Point(long);
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Ptr(Scaleform::Render::DICommandQueue *);
@@ -183,8 +215,59 @@ template bool Scaleform::Render::Rect<long>::Contains(Scaleform::Render::Rect<lo
 template bool Scaleform::Render::Rect<long>::Contains(long, long) const;
 template void Scaleform::ConstructorMov<Scaleform::Render::TreeRoot *>::Destruct(Scaleform::Render::TreeRoot **);
 template void Scaleform::ConstructorMov<Scaleform::Render::TreeRoot *>::DestructArray(Scaleform::Render::TreeRoot **, unsigned __int64);
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
+template void Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::GetRequireSourceRead() const;
+template bool Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::GetRequireSourceRead() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FillRect, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FloodFill, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetColorBoundsRect, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixel32, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixels, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Histogram, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_HitTest, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PerlinNoise, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PixelDissolve, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixels, Scaleform::Render::DICommand>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ApplyFilter>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Scroll>::GetSize() const;
+template unsigned int Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::GetSize() const;
 template bool Scaleform::Render::Rect<long>::IntersectRect(Scaleform::Render::Rect<long> *, Scaleform::Render::Rect<long> const &) const;
 template bool Scaleform::Render::Rect<long>::Intersects(Scaleform::Render::Rect<long> const &) const;
 template bool Scaleform::ConstructorMov<Scaleform::Render::TreeRoot *>::IsMovable();

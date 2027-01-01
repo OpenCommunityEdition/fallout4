@@ -6,47 +6,6 @@
 #include <float.h>
 #include "NiPoint3.h"
 
-// @f4 0x1410a2a70
-// CombatTargetSelector::CombatTargetSelector   combattargetselector.cpp:117
-namespace f4m_1410a2a80 {
-// CombatTargetSelector constructor: an NiRefObject base construction followed by the derived setup.
-// src: RTTI (vtable symbols ??_7NiRefObject@@6B@ and ??_7CombatTargetSelector@@6B@)
-
-extern "C" void CombatController_AddTargetSelector(void* owner, void* value);
-extern "C" long NiRefObject_ms_uiObjects;
-extern "C" char DAT_142c4cc38;
-extern "C" char DAT_142d64f18;
-
-// Install a vtable pointer for an object and keep its address for the registration that follows.
-inline void SetVTable(void* volatile* slot, void* vt, void* self) {
-    *slot = vt;
-    (void)self;
-}
-
-struct CombatTargetSelector {
-    void* volatile vtable;
-    long refCount;
-    void* volatile field10;
-    volatile int field18;
-    volatile int field1C;
-    volatile int field20;
-
-    CombatTargetSelector(void* arg, int value);
-};
-
-CombatTargetSelector::CombatTargetSelector(void* arg, int value) {
-    vtable = (void*)&DAT_142c4cc38;
-    refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    field10 = arg;
-    SetVTable(&vtable, (void*)&DAT_142d64f18, this);
-    field18 = 0;
-    field1C = value;
-    field20 = 1;
-    CombatController_AddTargetSelector(field10, this);
-}
-}   // namespace f4m_1410a2a80
-
 // @f4 0x1410a2ad0
 // CombatTargetSelector::~CombatTargetSelector   combattargetselector.cpp:124
 namespace f4m_1410a2ae0 {
@@ -71,15 +30,6 @@ void CombatTargetSelector_dtor(SelectorData* object)
     CombatObjectBase_dtor(object);
 }
 }   // namespace f4m_1410a2ae0
-
-// @f4 0x1410a2b10
-// CombatTargetSelector::Update   combattargetselector.cpp:105
-namespace f4m_1410a2b20 {
-// Does nothing (an empty override or callback).
-void CombatTargetSelector_Update()
-{
-}
-}   // namespace f4m_1410a2b20
 
 // @f4 0x1410a2b20
 // CombatTargetSelector::IsValidTarget   combattargetselector.cpp:133
@@ -285,15 +235,6 @@ void CombatTargetSelector_LoadGame(SavedTargetData* data, BGSLoadFormBuffer* buf
 }
 }   // namespace f4m_1410a2c90
 
-// @f4 0x1410a2ce0
-// CombatTargetSelector::FinishLoadGame   combattargetselector.cpp:172
-namespace f4m_1410a2cf0 {
-// Does nothing (an empty override or callback).
-void CombatTargetSelector_FinishLoadGame()
-{
-}
-}   // namespace f4m_1410a2cf0
-
 // @f4 0x1410a2cf0
 // CombatTargetSelector::GetObjectType   combattargetselector.cpp:106
 namespace f4m_1410a2d00 {
@@ -439,35 +380,6 @@ void CombatTargetSelectorStandard_ClearCombatController(Object* apThis)
 }
 }   // namespace f4m_1410a2fc0
 
-// @f4 0x1410a3010
-// CombatTargetSelectorStandard::SaveGame   combattargetselector.cpp:501
-namespace f4m_1410a3020 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x28.  src: reasoned name
-struct Owner {
-    char unknown000[0x28];
-    Member member;
-
-    void CombatTargetSelectorStandard_SaveGame(Arg* arg);
-};
-
-void CombatTargetSelector_SaveGame(Owner* owner, Arg* arg);
-void AITimer_SaveGame(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::CombatTargetSelectorStandard_SaveGame(Arg* arg)
-{
-    CombatTargetSelector_SaveGame(this, arg);
-    AITimer_SaveGame(&member, arg);
-}
-}   // namespace f4m_1410a3020
-
 // @f4 0x1410a3050
 // CombatTargetSelectorStandard::LoadGame   combattargetselector.cpp:510
 namespace f4m_1410a3060 {
@@ -574,52 +486,6 @@ uint32_t CombatTargetSelectorStandard_GetObjectType() {
     return DAT_145ad8718;
 }
 }   // namespace f4m_1410a3120
-
-// @f4 0x1410a3d60
-// CombatTargetSelectorStandard::ProcessEvent   combattargetselector.cpp:492
-namespace f4m_1410a3d70 {
-struct Local8;
-struct Arg1;
-struct Object;
-struct Result0;
-
-struct Local8
-{
-	char pad00[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-};
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned int u18;
-	char pad1c[0x10];
-	unsigned int u2c;
-};
-
-struct Result0
-{
-	unsigned int u0;
-};
-
-Result0* Actor_GetActorHandle(unsigned __int64, void*);
-
-Result0* CombatTargetSelectorStandard_ProcessEvent(Object* apThis, Arg1* apArg1)
-{
-	Local8 kLocal8;
-	Result0* r0 = Actor_GetActorHandle(apArg1->u8, &kLocal8);
-	if (r0->u0 == apThis->u18)
-	{
-	apThis->u2c = 0xbf800000;
-	}
-	return r0;
-}
-}   // namespace f4m_1410a3d70
 
 // @f4 0x1410a3da0
 // CombatTargetSelectorPreferred::CombatTargetSelectorPreferred   combattargetselector.cpp:572
@@ -783,35 +649,6 @@ uint32_t CombatTargetSelectorPreferred_GetObjectType() {
 }
 }   // namespace f4m_1410a3f10
 
-// @f4 0x1410a3f40
-// CombatTargetSelectorPreferred::CalculateTargetScore   combattargetselector.cpp:581
-namespace f4m_1410a3f50 {
-extern const float DAT_142c4b1f4;
-extern const float DAT_143725430;
-
-struct Object_1410a3f50;
-float CombatTargetSelectorStandard_CalculateTargetScore(Object_1410a3f50* object, void* a, const uint32_t* id);
-
-struct Object_1410a3f50
-{
-    float CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* id);
-
-    uint8_t  unk00[0x30];
-    uint32_t id; // 0x30
-};
-
-// The base value, with a bonus when it is positive enough and the id is this object's.
-float Object_1410a3f50::CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* other)
-{
-    float value = CombatTargetSelectorStandard_CalculateTargetScore(this, a, other);
-    if (value > DAT_142c4b1f4 && *other == id)
-    {
-        value += DAT_143725430;
-    }
-    return value;
-}
-}   // namespace f4m_1410a3f50
-
 // @f4 0x1410a3f80
 // CombatTargetSelectorFixed::CombatTargetSelectorFixed   combattargetselector.cpp:626
 namespace f4m_1410a3f90 {
@@ -907,18 +744,6 @@ void CombatTargetSelectorFixed::Update()
     return;
 }
 }   // namespace f4m_1410a4010
-
-// @f4 0x1410a4080
-// CombatTargetSelectorFixed::SelectTarget   combattargetselector.cpp:109
-namespace f4m_1410a4090 {
-struct Out1410a4090 { int value; };
-
-Out1410a4090* CombatTargetSelectorFixed_SelectTarget(void* self, Out1410a4090* out)
-{
-    out->value = *(int*)((char*)self + 0x18);
-    return out;
-}
-}   // namespace f4m_1410a4090
 
 // @f4 0x1410a4090
 // CombatTargetSelectorFixed::GetObjectType   combattargetselector.cpp:110

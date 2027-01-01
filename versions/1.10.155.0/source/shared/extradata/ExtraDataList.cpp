@@ -5,6 +5,7 @@
 #include "shared/extradata/extradatalist.local.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/teshealthform.h"
+#include "shared/misc/bgsprimitive.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsvoicetype.h"
@@ -52,6 +53,17 @@ void BaseExtraList::RemoveExtra(BSExtraData *apExtra, bool abDelete) {
         delete pfound;
 }
 
+namespace ComparisonQualifiers {
+
+bool ContainerQualifier(const BSExtraData *apExtraData) {
+    bool counts = true;
+    if (apExtraData->GetExtraType() == 36 || apExtraData->GetExtraType() == 73 || apExtraData->GetExtraType() == 112)
+        counts = false;
+    return counts;
+}
+
+}  // namespace ComparisonQualifiers
+
 bool ExtraDataList::CompareListForContainer(const ExtraDataList &arCompare) const {
     return const_cast<ExtraDataList *>(this)->CompareList(arCompare, ComparisonQualifiers::ContainerQualifier);
 }
@@ -64,6 +76,11 @@ bool BSExtraData::CompareForUI(const BSExtraData *apCompare) const {
     if (apCompare && cEtype == apCompare->cEtype)
         return const_cast<BSExtraData *>(this)->CompareImpl(*apCompare);
     return true;
+}
+
+bool ExtraDataList::HasLeveledItem() const {
+    unsigned char levelItemType = 46;
+    return const_cast<ExtraDataList *>(this)->HasExtra(levelItemType);
 }
 
 void ExtraDataList::SetHealth(const TESBoundObject *apObj, float afHealth) {
@@ -92,9 +109,36 @@ TESObjectREFR *LinkedRefFinder::QRef() const {
 SearchLinkedRefChildrenFunctor::SearchLinkedRefChildrenFunctor(BGSKeyword *apKeyword, TESObjectREFR *apFindAfter) : pKeyword(apKeyword),
                                                                pFindAfter(apFindAfter), pChild(0) {}
 
+}  // namespace
+
+ExtraPrimitive::~ExtraPrimitive() {
+    delete pPrimitive;
+}
+
+namespace {
+
 bool IsRoomMaster(const ExtraRoomRefData *apExtra) {
     return !apExtra || apExtra->pData->cMaster != 0 || (!apExtra->pData->RoomList.GetNext() && apExtra->pData->RoomList.GetItem() == 0);
 }
+
+}  // namespace
+
+bool ExtraDataList::HasLevCreaCalced() const {
+    unsigned char leveledCreatureType = 45;
+    return const_cast<ExtraDataList *>(this)->HasExtra(leveledCreatureType);
+}
+
+bool ExtraDataList::GetFromAlias() const {
+    unsigned char fromAliasType = 149;
+    return const_cast<ExtraDataList *>(this)->HasExtra(fromAliasType);
+}
+
+bool ExtraDataList::GetIgnoredBySandbox() const {
+    unsigned char ignoredBySandboxType = 124;
+    return const_cast<ExtraDataList *>(this)->HasExtra(ignoredBySandboxType);
+}
+
+namespace {
 
 VoiceTypeFinder::VoiceTypeFinder() : pForced(0) {}
 
@@ -103,5 +147,10 @@ BGSVoiceType *VoiceTypeFinder::QForcedVoice() const {
 }
 
 }  // namespace
+
+bool ExtraDataList::HasBadPosition() {
+    unsigned char badPositionType = 147;
+    return HasExtra(badPositionType);
+}
 
 SettingT<GameSettingCollection> iMaxAttachedArrows("iMaxAttachedArrows", 3);

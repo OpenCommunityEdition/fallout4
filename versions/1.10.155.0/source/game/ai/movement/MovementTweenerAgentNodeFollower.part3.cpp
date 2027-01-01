@@ -287,24 +287,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aafe20
 
-// @f4 0x142aafe50
-// `dynamic initializer for 'ITweenerNodeFollowerSetup::TypeString''   movementtweeneragentnodefollower.cpp:28
-namespace f4m_142aafe60 {
-class BSFixedString;
-
-extern BSFixedString ITweenerNodeFollowerSetup_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeITweenerNodeFollowerSetupFixedString()
-{
-    BSFixedString_ctor(&ITweenerNodeFollowerSetup_TypeString, "ITweenerNodeFollowerSetup");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142aafe60
-
 // @f4 0x142be5710
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142be5720 {
@@ -336,28 +318,3 @@ void destroy_HandleEntries(void)
 	while (i >= 0);
 }
 }   // namespace f4m_142be5720
-
-// @f4 0x142be57a0
-// `dynamic atexit destructor for 'ITweenerNodeFollowerSetup::TypeString''
-namespace f4m_142be57b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ITweenerNodeFollowerSetup_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&ITweenerNodeFollowerSetup_TypeString); }
-}   // namespace f4m_142be57b0
-
-// @f4 0x142be57b0
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementTweenerAgentNodeFollower''
-namespace f4m_142be57c0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c69048;
-extern void* DAT_145ad3bc8;
-
-void destroy_autoRegisterMovementTweenerAgentNodeFollower()
-{
-    DAT_145ad3bc8 = &DAT_142c69048;
-}
-}   // namespace f4m_142be57c0

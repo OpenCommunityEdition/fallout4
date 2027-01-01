@@ -6,5 +6,9 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141b3f2f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_141b3f2f0@@YAPEAXPEAVNiBinaryStream@1@I@Z": "??_ENiBinaryStream@@UEAAPEAXI@Z"
+},
+"3": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?NiBinaryStream_PutS@f4m_141b3f290@@YA_JPEA_JPEAD@Z": "?PutS@NiBinaryStream@@QEAA_KPEBD@Z"
 }
 }

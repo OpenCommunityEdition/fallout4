@@ -304,26 +304,6 @@ bool CombatController::CheckShouldUpdate() {
 }
 }   // namespace f4m_14089d230
 
-// @f4 0x14089db10
-// CombatController::Disarmed   combatcontroller.cpp:410
-namespace f4m_14089db20 {
-class ForwardTarget;
-
-void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x48.
-struct ForwardOwner48 {
-    char unk00[0x48];
-    ForwardTarget* target;  // 48
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController_Disarmed(ForwardOwner48* owner)
-{
-    return CombatState_Disarmed(owner->target);
-}
-}   // namespace f4m_14089db20
-
 // @f4 0x14089db20
 // CombatController::FiredProjectile   combatcontroller.cpp:420
 namespace f4m_14089db30 {
@@ -687,46 +667,6 @@ void CombatController::PerformedMeleeAttack(Actor* apTarget)
 }
 }   // namespace f4m_14089dcd0
 
-// @f4 0x14089dd80
-// CombatController::DamagedByAttacker   combatcontroller.cpp:456
-namespace f4m_14089dd90 {
-class ForwardTarget;
-
-void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x48.
-struct ForwardOwner48 {
-    char unk00[0x48];
-    ForwardTarget* target;  // 48
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController_DamagedByAttacker(ForwardOwner48* owner)
-{
-    return CombatState_DamagedByAttacker(owner->target);
-}
-}   // namespace f4m_14089dd90
-
-// @f4 0x14089dd90
-// CombatController::ActivatedReference   combatcontroller.cpp:466
-namespace f4m_14089dda0 {
-class ForwardedTarget;
-
-// src: reasoned name. An object forwarding to the target it holds at +0x48.
-struct ForwardingOwner48 {
-    char unk00[0x48];
-    ForwardedTarget* target;  // 48
-};
-
-void CombatState_ActivatedReference(ForwardedTarget* target, void* a, void* b, void* c, bool flag);  // the target's handler
-
-// src: reasoned name (a forwarder). Hands all arguments to the held target's handler.
-void CombatController_ActivatedReference(ForwardingOwner48* owner, void* a, void* b, void* c, bool flag)
-{
-    CombatState_ActivatedReference(owner->target, a, b, c, flag);
-}
-}   // namespace f4m_14089dda0
-
 // @f4 0x14089ddb0
 // CombatController::TargetChanged   combatcontroller.cpp:472
 namespace f4m_14089ddc0 {
@@ -959,79 +899,6 @@ void CombatController::AddTarget(Actor* apTarget) {
 }
 }   // namespace f4m_14089de40
 
-// @f4 0x14089df20
-// CombatController::RemoveTarget   combatcontroller.cpp:510
-namespace f4m_14089df30 {
-struct Part;
-void CombatGroup_RemoveTarget(Part* part);
-
-// An object with an optional part at +0x40.  src: reasoned name
-struct Owner {
-    char unknown000[0x40];
-    Part* part;
-
-    void CombatController_RemoveTarget();
-};
-
-// Hands the part on when there is one.
-void Owner::CombatController_RemoveTarget()
-{
-    if (part)
-        CombatGroup_RemoveTarget(part);
-}
-}   // namespace f4m_14089df30
-
-// @f4 0x14089df40
-// CombatController::IsActoraCombatTarget   combatcontroller.cpp:520
-namespace f4m_14089df50 {
-struct Part;
-bool CombatGroup_IsTarget(Part* part);
-
-// An object with an optional part at +0x40.  src: reasoned name
-struct Owner {
-    char unknown000[0x40];
-    Part* part;
-
-    bool CombatController_IsActoraCombatTarget();
-};
-
-// Hands the part on when there is one.
-bool Owner::CombatController_IsActoraCombatTarget()
-{
-    if (part)
-        return CombatGroup_IsTarget(part);
-    return false;
-}
-}   // namespace f4m_14089df50
-
-// @f4 0x14089e260
-// CombatController::IsSearching   combatcontroller.cpp:1015
-namespace f4m_14089e270 {
-struct Counter {
-    uint64_t unk00;
-};
-
-struct CounterOwner;
-
-inline Counter* GetCounter(CounterOwner* owner) {
-    return *reinterpret_cast<Counter**>(reinterpret_cast<char*>(owner) + 0x40);
-}
-
-inline uint32_t GetCount(Counter* counter) {
-    return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(counter) + 0x98);
-}
-
-// True when the owner has a counter that is above zero.
-bool CombatController_IsSearching(CounterOwner* owner) {
-    Counter* counter = GetCounter(owner);
-    bool result = false;
-    if (counter) {
-        result = GetCount(counter) > 0;
-    }
-    return result;
-}
-}   // namespace f4m_14089e270
-
 // @f4 0x14089e7c0
 // CombatController::UpdateTarget   combatcontroller.cpp:851
 namespace f4m_14089e7d0 {
@@ -1239,28 +1106,6 @@ void CombatController_RemoveTargetSelector(Object* object, void* element)
         object->unknown120 = 0;
 }
 }   // namespace f4m_14089e9d0
-
-// @f4 0x14089ef20
-// CombatController::ProcessEvent   combatcontroller.cpp:996
-namespace f4m_14089ef30 {
-extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
-extern "C" void CombatController_UpdateStance(void* self);
-
-struct Param_14089ef30 {
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-extern "C" void CombatController_ProcessEvent(void* self, Param_14089ef30* param)
-{
-    if (param->unk14 == 2 && param->unk10 != 4) {
-        CombatPathUtilities_StartFollowingPath(param->unk00, param->unk08);
-        CombatController_UpdateStance(self);
-    }
-}
-}   // namespace f4m_14089ef30
 
 // @f4 0x14089ef80
 // CombatController::SetInventoryDirty   combatcontroller.cpp:1854
@@ -3192,22 +3037,6 @@ bool DirectionQuery::PreferSecondDirection(const NiPoint3& firstDirection,
 }
 }   // namespace f4m_1408a2120
 
-// @f4 0x1408a22d0
-// CombatController::CacheActorHandles   combatcontroller.cpp:2081
-namespace f4m_1408a22e0 {
-uint64_t BSPointerHandleManagerInterface_GetSmartPointer_2(uint64_t, uint64_t);
-
-void CombatController_CacheActorHandles(uint64_t arg1)
-{
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x170);
-    if (!(value61 != 0)) {
-        BSPointerHandleManagerInterface_GetSmartPointer_2((arg1 + 0x68), arg1 + 0x178);
-        BSPointerHandleManagerInterface_GetSmartPointer_2(arg1 + 0x6c, arg1 + 0x180);
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x170) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x170) + 1);
-}
-}   // namespace f4m_1408a22e0
-
 // @f4 0x1408a2320
 // CombatController::UnCacheActorHandles   combatcontroller.cpp:2094
 namespace f4m_1408a2330 {
@@ -4383,29 +4212,6 @@ void EntryListOwner::CombatController_RemoveCombatArea_2(uint32_t index)
 }
 }   // namespace f4m_1408a2f50
 
-// @f4 0x1408a3260
-// SortTargetSelectors   combatcontroller.cpp:838
-namespace f4m_1408a3270 {
-class CombatTargetSelector
-{
-public:
-    virtual ~CombatTargetSelector();
-
-    uint64_t unk08, unk10;
-    uint32_t unk18;
-    unsigned int priority;   // 0x1c
-};
-
-// src: reasoned name (sorts the array of CombatTargetSelector pointers in CombatController::UpdateTarget)
-// Puts the selector with the highest priority first.
-int CompareTargetSelectors(const CombatTargetSelector* left, const CombatTargetSelector* right)
-{
-    if (left->priority < right->priority)
-        return 1;
-    return left->priority > right->priority ? -1 : 0;
-}
-}   // namespace f4m_1408a3270
-
 // @f4 0x1408a33a0
 // <lambda_4d0f87c48034bc7474b9da0f5aae43f0>::operator()   combatcontroller.cpp:1298
 namespace f4m_1408a33b0 {
@@ -5331,50 +5137,6 @@ int BSTArray_ForEach_3(PathingNodeArray* aArray, const PathingNodeFunctor* aFunc
 }
 }   // namespace f4m_1408a4b20
 
-// @f4 0x1408a4d00
-// BGSEquipSlot::ForEachBaseSlot<<lambda_eef5db3b1f8372e9236c964380ab064e>,<lambda_64be11b901d3a8a9d4260fa95bee9254> >   bgsequipslot.h:126
-namespace f4m_1408a4d10 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_1408a4d10
-
 // @f4 0x1408a4f40
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,CombatBehaviorTree const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatt   bstscattertable.h:1505
 namespace f4m_1408a4f50 {
@@ -5765,21 +5527,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a71ce0
 
-// @f4 0x142a71da0
-// `dynamic initializer for 'CombatCanTunnelBlackboardFlag''   combatcontroller.cpp:92
-namespace f4m_142a71db0 {
-extern unsigned char CombatCanTunnelBlackboardFlag_f[];
-void CombatBlackboardFlag_ctor(void*, const char*, int);
-void atexit_f(void (*)());
-void destroy_CombatCanTunnelBlackboardFlag();
-
-void init_CombatCanTunnelBlackboardFlag()
-{
-    CombatBlackboardFlag_ctor(CombatCanTunnelBlackboardFlag_f, "Can Tunnel", 0);
-    atexit_f(destroy_CombatCanTunnelBlackboardFlag);
-}
-}   // namespace f4m_142a71db0
-
 // @f4 0x142bc5740
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bc5750 {
@@ -5799,17 +5546,6 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142bc5760
-
-// @f4 0x142bc5760
-// `dynamic atexit destructor for 'CombatCanTunnelBlackboardFlag''
-namespace f4m_142bc5770 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CombatCanTunnelBlackboardFlag_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_CombatCanTunnelBlackboardFlag() { BSFixedString_dtor(&CombatCanTunnelBlackboardFlag_f); }
-}   // namespace f4m_142bc5770
 
 // @f4 0x142bc58f0
 // `CombatController::UpdateCurrentCombatStyle'::`5'::`dynamic atexit destructor for 'chargingMovement''

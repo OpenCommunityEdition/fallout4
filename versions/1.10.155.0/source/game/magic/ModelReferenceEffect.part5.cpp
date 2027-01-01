@@ -2123,36 +2123,6 @@ const void* BGSProcedureRangeExecState::FixedStrings_QStopEffect() const
 }
 }   // namespace f4m_140c76d30
 
-// @f4 0x140c76d30
-// ReferenceEffect::QTarget   referenceeffect.h:116
-namespace f4m_140c76d40 {
-// ReferenceEffect_QTarget: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c76d40 {
-    Handle_140c76d40(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_140c76d40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
-
-    Handle_140c76d40 ReferenceEffect_QTarget();
-};
-
-Handle_140c76d40 Object_140c76d40::ReferenceEffect_QTarget()
-{
-    return Handle_140c76d40(handle);
-}
-}   // namespace f4m_140c76d40
-
 // @f4 0x142a97170
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a97180 {

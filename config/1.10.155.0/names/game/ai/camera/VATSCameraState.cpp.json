@@ -46,26 +46,10 @@
 "?NiPoint3_UNIT_Z@f4m_141256e10@@3VNiPoint3@@B": "?UNIT_Z@NiPoint3@@2V1@B"
 },
 "6": {
-"?CameraCollisionRig_Destroy@f4m_1412565b0@@YAXPEAX@Z": "?Destroy@CameraCollisionRig@@QEAAXXZ",
 "?CameraCollisionRig_Init@f4m_141256570@@YAXPEAUCameraTransition@1@@Z": "?Init@CameraCollisionRig@@QEAAXXZ",
-"?CameraCollisionRig_dtor@f4m_141256530@@YAXPEAX@Z": "??1CameraCollisionRig@@QEAA@XZ",
-"?CameraCollisionRig_dtor@f4m_1412575a0@@YAXPEAX@Z": "??1CameraCollisionRig@@QEAA@XZ",
-"?CopyDword0To3CAnd4To40And8To44@f4m_1412571f0@@YAXPEAIPEBI@Z": "?SetCameraTranslation@VATSCameraState@@QEAAXAEBVNiPoint3@@@Z",
-"?CopyDword3CTo0And40To4And44To8@f4m_1412571b0@@YAXPEBIPEAI@Z": "?GetTranslation@VATSCameraState@@UEBAXAEAVNiPoint3@@@Z",
-"?DAT_142c5fba8@f4m_141256530@@3PADA": "??_7BSInputEventUser@@6B@",
-"?DAT_142c5fba8@f4m_1412575a0@@3PAPEAXA": "??_7BSInputEventUser@@6B@",
-"?DAT_142d85088@f4m_141256530@@3PADA": "??_7VATSCameraState@@6B@",
-"?DAT_142d85088@f4m_1412575a0@@3PAPEAXA": "??_7VATSCameraState@@6B@",
-"?DAT_1438cc980@f4m_1412575a0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1412575a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1412575a0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?PlayerCharacter_Show1stPerson@f4m_141256570@@YAXPEAUCameraContext@1@_N@Z": "?Show1stPerson@PlayerCharacter@@QEAAX_N@Z",
 "?VATSCameraState_Begin@f4m_141256570@@YAXPEAUVatsCameraState@1@@Z": "?Begin@VATSCameraState@@UEAAXXZ",
-"?VATSCameraState_End@f4m_1412565b0@@YAXPEAUObject@1@@Z": "?End@VATSCameraState@@UEAAXXZ",
-"?VATSCameraState_SetCameraRotation@f4m_1412571d0@@YAXPEAUFUN_1412571d0_Param@1@MMM@Z": "?SetCameraRotation@VATSCameraState@@QEAAXMMM@Z",
-"?VATSCameraState_dtor@f4m_141256530@@YAXPEAPEAX@Z": "??1VATSCameraState@@UEAA@XZ",
-"?VATSCameraState_scalar_deleting_destructor@f4m_1412575a0@@YAPEAUObject@1@PEAU21@I@Z": "??_EVATSCameraState@@UEAAPEAXI@Z",
 "?pPlayer@f4m_141256570@@3PEAUCameraContext@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 }
 }

@@ -12,13 +12,33 @@ ExtraRegionList::ExtraRegionList(TESRegionList *apList) : BSExtraData(4), pList(
 
 ExtraCellMusicType::ExtraCellMusicType(BGSMusicType *apType) : BSExtraData(7), pType(apType) {}
 
+bool ExtraCellMusicType::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellMusicType &>(arCompare).pType != pType;
+}
+
 ExtraCellAcousticSpace::ExtraCellAcousticSpace(BGSAcousticSpace *apSpace) : BSExtraData(125), pSpace(apSpace) {}
+
+bool ExtraCellAcousticSpace::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellAcousticSpace &>(arCompare).pSpace != pSpace;
+}
 
 ExtraCellSkyRegion::ExtraCellSkyRegion(TESRegion *apRegion) : BSExtraData(8), pSkyRegion(apRegion) {}
 
+bool ExtraCellSkyRegion::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellSkyRegion &>(arCompare).pSkyRegion != pSkyRegion;
+}
+
 ExtraCellImageSpace::ExtraCellImageSpace(TESImageSpace *apImageSpace) : BSExtraData(86), pImageSpace(apImageSpace) {}
 
+bool ExtraCellImageSpace::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellImageSpace &>(arCompare).pImageSpace != pImageSpace;
+}
+
 ExtraCellWaterType::ExtraCellWaterType() : BSExtraData(3), pWater(0) {}
+
+bool ExtraCellWaterType::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellWaterType &>(arCompare).pWater != pWater;
+}
 
 ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BSExtraData(9), iRefCount(0) {}
 
@@ -33,3 +53,7 @@ ExtraNorthRotation::ExtraNorthRotation() : BSExtraData(66), fNorthRot(0.0f) {}
 ExtraDetachTime::ExtraDetachTime() : BSExtraData(10), iTime(0) {}
 
 ExtraCellGodRays::ExtraCellGodRays(BGSGodRays *apGodRays) : BSExtraData(118), pGodRays(apGodRays) {}
+
+bool ExtraCellGodRays::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCellGodRays &>(arCompare).pGodRays != pGodRays;
+}

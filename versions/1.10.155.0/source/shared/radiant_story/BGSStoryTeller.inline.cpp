@@ -12,6 +12,7 @@ class __declspec(dllexport) TESQuest;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -32,6 +33,7 @@ class __declspec(dllexport) TESQuest;
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/character/testopicinfo.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 #ifdef BETAVERSION
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -57,6 +59,7 @@ template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::BSTSi
 template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::BSTSingletonSDMOpStaticBuffer();
 template BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTEventSink<TESQuestStageItemDoneEvent>::~BSTEventSink();
 template BSTSingletonSDM<BGSStoryTeller, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::~BSTSingletonSDMOpStaticBuffer();

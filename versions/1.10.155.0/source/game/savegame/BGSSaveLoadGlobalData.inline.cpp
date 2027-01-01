@@ -65,8 +65,12 @@ template BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStora
 template BSTScatterTableKernel<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<TESGlobal *, bool>::BSTScrapHashMap();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScrapScatterTable<TESGlobal *, bool>::~BSTDefaultScrapScatterTable();
 template BSTHashMapBase<BSTHashMapTraits<TESGlobal *, bool, BSTDefaultScrapScatterTable<TESGlobal *, bool>>>::~BSTHashMapBase();
 template BSTScatterTableBase<BSTScatterTableTraits<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESGlobal *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal *, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();

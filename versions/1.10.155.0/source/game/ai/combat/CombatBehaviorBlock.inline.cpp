@@ -196,4 +196,9 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>::Validate(Co
 #ifdef BETAVERSION
 template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorContextMelee>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorContextMelee>();
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 #endif

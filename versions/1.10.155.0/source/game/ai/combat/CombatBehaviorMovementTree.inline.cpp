@@ -160,3 +160,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBeh
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::Update(CombatBehaviorThread *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

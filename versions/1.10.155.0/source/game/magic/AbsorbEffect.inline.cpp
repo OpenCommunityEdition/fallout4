@@ -7,6 +7,7 @@ class __declspec(dllexport) ActiveEffect;
 #include "bscore/bscoremath.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -14,6 +15,15 @@ class __declspec(dllexport) ActiveEffect;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActiveEffect::*)() const, &ActiveEffect::QCaster>;

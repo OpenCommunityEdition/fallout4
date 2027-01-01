@@ -84,7 +84,6 @@
 "?ReleaseRagdoll@BSRagdollContactListenerModifierInterface@f4m_140f9bdc0@@SA_NPEAVNiAVObject@2@@Z": "?ReleaseRagdoll@BSRagdollContactListenerModifierInterface@@SA_NPEAVNiAVObject@@@Z",
 "?RevertRagdollState@f4m_140f9c940@@YAXAEAUContactListenerData@?A0x@1@PEAVNiAVObject@1@@Z": "?RevertRagdollState@?A0x2e0db649@@YAXAEAUContactListenerData@1@PEAVNiAVObject@@@Z",
 "?RevertRagdollState_f@f4m_140f9ceb0@@YAXPEAUOwner_140f9ceb0@1@PEAX@Z": "?RevertRagdollState@?A0x2e0db649@@YAXAEAUContactListenerData@1@PEAVNiAVObject@@@Z",
-"?ShouldBodiesCollide@f4m_140f9c390@@YA_NAEBUhknpBody@1@0@Z": "?ShouldBodiesCollide@?A0x2e0db649@@YA_NAEBVhknpBody@@0@Z",
 "?SubscribeToBodyContact@?A0x@f4m_140f9c720@@YA_NUhknpBodyId@2@PEAVhknpBSWorld@2@@Z": "?SubscribeToBodyContact@?A0x2e0db649@@YA_NUhknpBodyId@@PEAVhknpBSWorld@@@Z",
 "?SubscribeToBodyContact_f@f4m_140f9cbd0@@YAPEAXHPEAX@Z": "?SubscribeToBodyContact@?A0x2e0db649@@YA_NUhknpBodyId@@PEAVhknpBSWorld@@@Z",
 "?Traverse_140f9e390@f4m_140f9e390@@YAIPEAUNiAVObject_140f9e390@1@AEAUFunctor_140f9e390@1@@Z": "??$TraverseScenegraphNPCollision@V<lambda_b2dc713561d865e89a14c4ff71b6ec8a>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_b2dc713561d865e89a14c4ff71b6ec8a>@@@Z",

@@ -23,6 +23,19 @@ BGSIdleCollection::PICK_TYPE BGSIdleCollection::GetPickType() {
     return static_cast<BGSIdleCollection::PICK_TYPE>(cIdleFlags & 1);
 }
 
+void BGSIdleCollection::SetPickType(BGSIdleCollection::PICK_TYPE aeType) {
+    cIdleFlags &= ~0x3;
+    unsigned char flags = cIdleFlags;
+    switch (aeType) {
+    case SEQUENCE:
+        flags |= 1;
+        cIdleFlags = flags;
+        break;
+    default:
+        break;
+    }
+}
+
 void BGSIdleCollection::SwapIdles(unsigned int aiIndex1, unsigned int aiIndex2) {
     if (aiIndex1 < cIdleCount) {
         if (aiIndex2 < cIdleCount) {

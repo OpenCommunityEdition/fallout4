@@ -48,5 +48,14 @@
 "DAT_142e289a8": "??_7NiPSysBombModifier@@6B@",
 "NiPSysModifier_ctor_2": "??0NiPSysModifier@@IEAA@XZ",
 "NiPoint3_UNIT_X": "?UNIT_X@NiPoint3@@2V1@B"
+},
+"2": {
+"?NiPSysBombModifier_LoadBinary@f4m_141c6a7e0@@YAXPEAUNiPSysBombModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysBombModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysModifier_LoadBinary@f4m_141c6a7e0@@YAXPEAUNiPSysBombModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPoint3_LoadBinary@f4m_141c6a7e0@@YAXPEAVNiPoint3@@PEAUNiStream@1@@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"?NiStream_ReadLinkID@f4m_141c6a7e0@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
+"DAT_142e289a8": "??_7NiPSysBombModifier@@6B@",
+"NiPSysModifier_ctor_2": "??0NiPSysModifier@@IEAA@XZ",
+"NiPoint3_UNIT_X": "?UNIT_X@NiPoint3@@2V1@B"
 }
 }

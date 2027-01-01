@@ -39,7 +39,6 @@
 "?hkSkinnedMeshShape_Part_less@f4m_141f59850@@YA_NPEAUObject2@1@PEAUObject@1@@Z": "?less@Part@hkSkinnedMeshShape@@SA_NAEBU12@0@Z",
 "?hkSkinnedMeshShape_addBoneSection@f4m_141f59400@@YAXXZ": "?addBoneSection@hkSkinnedMeshShape@@UEAAXPEAVhkMeshShape@@U?$hkHandle@G$0PPPP@UBoneSetIdDiscriminant@hkSkinnedMeshShape@@@@F@Z",
 "?hkSkinnedMeshShape_addBoneSet@f4m_141f59410@@YAAEAGPEAXAEAG@Z": "?addBoneSet@hkSkinnedMeshShape@@UEAA?AU?$hkHandle@G$0PPPP@UBoneSetIdDiscriminant@hkSkinnedMeshShape@@@@PEIBFH@Z",
-"?hkSkinnedMeshShape_addPart@f4m_141f59420@@YAXXZ": "?addPart@hkSkinnedMeshShape@@UEAAXAEBUPart@1@@Z",
 "?hkSkinnedMeshShape_ctor@f4m_141f56e10@@YAPEAUObject@1@PEAU21@@Z": "??0hkSkinnedMeshShape@@QEAA@XZ",
 "?hkSkinnedMeshShape_ctor_2@f4m_141f56e30@@YAPEAUObject@1@PEAU21@@Z": "??0hkSkinnedMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkSkinnedMeshShape_ctor_2@f4m_141f57e40@@YAXPEAXH@Z": "??0hkSkinnedMeshShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

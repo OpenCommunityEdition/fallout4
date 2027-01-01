@@ -107,5 +107,13 @@
 "NiPathController_GetTotalPathLength": "?GetTotalPathLength@NiPathController@@QEBAMXZ",
 "NiStream_ReadLinkID": "?ReadLinkID@NiStream@@QEAAXXZ",
 "NiTimeController_LoadBinary": "?LoadBinary@NiTimeController@@UEAAXAEAVNiStream@@@Z"
+},
+"7": {
+"?NiPathController_LoadBinary@f4m_141c405a0@@YAXPEAUChunk@1@PEAUChunkRecord@1@@Z": "?LoadBinary@NiPathController@@UEAAXAEAVNiStream@@@Z",
+"DAT_145c0acd0": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0x30",
+"NiPathController_CopyMembers": "?CopyMembers@NiPathController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"NiPathController_GetTotalPathLength": "?GetTotalPathLength@NiPathController@@QEBAMXZ",
+"NiStream_ReadLinkID": "?ReadLinkID@NiStream@@QEAAXXZ",
+"NiTimeController_LoadBinary": "?LoadBinary@NiTimeController@@UEAAXAEAVNiStream@@@Z"
 }
 }

@@ -155,77 +155,6 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
 }
 }   // namespace f4m_140150de0
 
-// @f4 0x140150eb0
-// TESFileArray::AddNew   tesfilecontainer.cpp:83
-namespace f4m_140150ec0 {
-void TESFileArray_GetOrCreate(void* const* item, uint32_t count);
-
-void TESFileArray_AddNew(void* item)
-{
-    TESFileArray_GetOrCreate(&item, 1);
-}
-}   // namespace f4m_140150ec0
-
-// @f4 0x140150ee0
-// TESFileArray::IndexInArray   tesfilecontainer.cpp:252
-namespace f4m_140150ef0 {
-// Reasoned: BSTArray-style find: the index of the pointer, or the count when absent.
-struct FUN_140150ef0_Array
-{
-    uint32_t TESFileArray_IndexInArray(void* value) const;
-
-    void**   data;  // 0x00
-    uint32_t count; // 0x08
-};
-
-uint32_t FUN_140150ef0_Array::TESFileArray_IndexInArray(void* value) const
-{
-    uint32_t i = 0;
-    for (; i < count; ++i)
-    {
-        if (data[i] == value)
-            break;
-    }
-    return i;
-}
-}   // namespace f4m_140150ef0
-
-// @f4 0x140150f10
-// TESFileArray::TESFileArray   tesfilecontainer.cpp:187
-namespace f4m_140150f20 {
-// TESFileArray constructor: copy a file array and optionally append one file.
-
-class TESFile;
-
-template <class T>
-class BSStaticArray {
-public:
-    void SetSize(uint32_t newSize);
-    T* data;
-    uint32_t size;
-};
-
-class TESFileArray : public BSStaticArray<TESFile*> {
-};
-
-TESFileArray* TESFileArray_ctor(TESFileArray* self, BSStaticArray<TESFile*>* source, TESFile* extra)
-{
-    self->data = 0;
-    self->size = 0;
-    uint32_t newSize = source->size + (extra ? 1 : -1);
-    self->SetSize(newSize);
-    uint32_t i = 0;
-    for (; i < source->size; ++i) {
-        if (i >= newSize)
-            break;
-        self->data[i] = source->data[i];
-    }
-    if (extra)
-        self->data[i] = extra;
-    return self;
-}
-}   // namespace f4m_140150f20
-
 // @f4 0x140150fb0
 // TESFileArray::TESFileArray   tesfilecontainer.cpp:172
 namespace f4m_140150fc0 {
@@ -252,37 +181,6 @@ extern "C" Cls_140150fc0* TESFileArray_ctor_2(Cls_140150fc0* self, uint64_t* src
     return self;
 }
 }   // namespace f4m_140150fc0
-
-// @f4 0x1401510b0
-// TESFileArray::WouldEqual   tesfilecontainer.cpp:297
-namespace f4m_1401510c0 {
-struct TESFile;
-
-struct TESFileArray {
-    TESFile** data;
-    uint32_t size;
-
-    bool WouldEqual(const TESFileArray& arArray, TESFile* apLast) const;
-};
-
-// src: PC_PDB_2019 0x1401510c0
-bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) const
-{
-    uint32_t otherSize = arArray.size;
-    bool equal = (size - 1 == otherSize);
-    uint32_t index = 0;
-    if (equal) {
-        while (equal && index < otherSize) {
-            equal = (data[index] == arArray.data[index]);
-            ++index;
-        }
-        if (equal) {
-            equal = (data[index] == apLast);
-        }
-    }
-    return equal;
-}
-}   // namespace f4m_1401510c0
 
 // @f4 0x140151320
 // TESFileContainer::KillAll   tesfilecontainer.cpp:369
@@ -328,41 +226,6 @@ void TESFileContainer_KillAll() {
     }
 }
 }   // namespace f4m_140151330
-
-// @f4 0x140151410
-// TESFileContainer::GetMaster   tesfilecontainer.cpp:384
-namespace f4m_140151420 {
-struct ArrayOwner;
-
-struct ItemArray_140151420 {
-    void** data;      
-    uint32_t unk08;   
-};
-
-struct ItemList_140151420 {
-    ItemArray_140151420* items; 
-};
-
-bool TESFile_GetMaster(void* item);
-
-void* TESFileContainer_GetMaster(ItemList_140151420* list, bool requireMatch)
-{
-    void* found = 0;
-    if (list->items != 0) {
-        uint32_t index = 0;
-        while (index < list->items->unk08) {
-            void* item = list->items->data[index];
-            if (item != 0 && TESFile_GetMaster(item)) {
-                found = item;
-                if (requireMatch)
-                    break;
-            }
-            ++index;
-        }
-    }
-    return found;
-}
-}   // namespace f4m_140151420
 
 // @f4 0x1401515e0
 // `anonymous namespace'::TESFileTempArray::TESFileTempArray   tesfilecontainer.cpp:35

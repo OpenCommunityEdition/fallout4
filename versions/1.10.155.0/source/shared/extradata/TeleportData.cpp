@@ -1,6 +1,5 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
-#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
@@ -47,9 +46,12 @@ void DoorTeleportData::SetTeleportRotation(const NiPoint3 &aTeleportRot) {
     rotation = aTeleportRot;
 }
 
-void DoorTeleportData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&position), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&rotation), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<bool *>(&cFlags), 1);
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hLinkedDoor);
+bool DoorTeleportData::Compare(DoorTeleportData *apCompare) {
+    if (hLinkedDoor != apCompare->hLinkedDoor || pTransitionCell != apCompare->pTransitionCell || position.x != apCompare->position.x
+        || position.y != apCompare->position.y || position.z != apCompare->position.z || rotation.x != apCompare->rotation.x
+        || rotation.y != apCompare->rotation.y || rotation.z != apCompare->rotation.z)
+        return true;
+    if (cFlags != apCompare->cFlags)
+        return true;
+    return false;
 }

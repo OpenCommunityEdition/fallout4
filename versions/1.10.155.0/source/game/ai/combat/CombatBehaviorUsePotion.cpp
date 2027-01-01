@@ -1,8 +1,12 @@
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
+#include "game/ai/combat/combatbehaviormagic.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviorusepotion.h"
 #include "game/ai/combat/combatbehaviorusepotion.local.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/magic/alchemyitem.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fCombatMagicUsePotionWaitTime;
@@ -26,3 +30,8 @@ void CombatBehaviorTreeUsePotion::Initialize() {
 }
 
 CombatBehaviorTreeUsePotion UsePotionTree;
+
+void CombatBehaviorContextUsePotion::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatBehaviorContextMagic::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(pPotion, 0);
+}

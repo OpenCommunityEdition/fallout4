@@ -1,8 +1,18 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bspathfinding/imovementquerystate.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementplannerupdatedata.h"
+#include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementplanneragentdirectcontrol.h"
+
+namespace {
+
+AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl> autoRegisterMovementPlannerAgentDirectControl(MovementPlannerAgentDirectControl::QClassAgentType(), MovementPlannerAgentDirectControl::QClassAgentSaveType());
+
+}  // namespace
 
 MovementPlannerAgentDirectControl::~MovementPlannerAgentDirectControl() {
     if (pRegisterInterface) {
@@ -42,3 +52,8 @@ unsigned char MovementPlannerAgentDirectControl::QClassAgentSaveType() {
 }
 
 void MovementPlannerAgentDirectControl::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
+
+void MovementPlannerAgentDirectControl::SetTargetSpeed(float afTargetSpeedMult) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    TargetVector.SetSpeed(afTargetSpeedMult);
+}

@@ -54,7 +54,6 @@
 },
 "3": {
 "?FindClosestFreeSegment@CombatCoverReservation@f4m_141004ca0@@IEBA_NAEBVCombatCoverSegment@2@MMAEAV32@@Z": "?FindClosestFreeSegment@CombatCoverReservation@@IEBA_NAEBVCombatCoverSegment@@MMAEAV2@@Z",
-"?FindSegmentIntersection@CombatCoverReservation@f4m_141004de0@@QEBA_NAEBUCombatCoverSegment@2@0MAEAU32@@Z": "?FindSegmentIntersection@CombatCoverReservation@@IEBA_NAEBVCombatCoverSegment@@0MAEAV2@@Z",
 "CombatCoverSegment_CheckOffset": "?CheckOffset@CombatCoverSegment@@QEBA_NM@Z",
 "DAT_142c4b1a0": "__real@3f000000"
 },

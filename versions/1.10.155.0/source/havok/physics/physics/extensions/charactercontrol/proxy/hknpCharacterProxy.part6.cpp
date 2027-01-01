@@ -1457,30 +1457,6 @@ hkObj* target_141a70280(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141a70280
 
-// @f4 0x141a70550
-// hkArrayBase<hknpCharacterProxyInternals::TriggerHit>::_expandOne   hkarray.inl:361
-namespace f4m_141a70560 {
-struct Element { void* object; void* context; };
-struct Allocator;
-struct Array;
-void hkArrayUtil_reserveMore(Allocator& allocator, Array* array, int elementSize);
-struct Array
-{
-    Element* data;
-    int count;
-    int capacity;
-    Element& hkArrayBase_expandOne(Allocator& allocator);
-};
-
-// src: New Vegas Havok array expansion reference.
-Element& Array::hkArrayBase_expandOne(Allocator& allocator)
-{
-    if (count == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, sizeof(Element));
-    return data[count++];
-}
-}   // namespace f4m_141a70560
-
 // @f4 0x141a70850
 // hkSignal1<hknpWorld *>::MemberSlot<hknpCharacterProxy,void (__cdecl hknpCharacterProxy::*)(hknpWorld *)>::call   hksignalslots.hxx:58
 namespace f4m_141a70860 {
@@ -1499,21 +1475,6 @@ void Object_141a70860::hkSignal1_MemberSlot_call()
     callback(context);
 }
 }   // namespace f4m_141a70860
-
-// @f4 0x141a70b50
-// hkArray<hknpCharacterProxyInternals::TriggerHit,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_141a70b60 {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserveMore(const void** alloc, void* arr, int elemSize);
-struct Elem16 { uint64_t a, b; };
-struct hkArray16 { Elem16* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-Elem16* hkArray_expandOne_2(hkArray16* self) {
-    if (self->m_size == (self->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, (int)sizeof(Elem16));
-    }
-    return &self->m_data[self->m_size++];
-}
-}   // namespace f4m_141a70b60
 
 // @f4 0x141a70ce0
 // hkSignal1<hknpWorld *>::MemberSlot<hknpCharacterProxy,void (__cdecl hknpCharacterProxy::*)(hknpWorld *)>::matchMethod   hksignalslots.hxx:61

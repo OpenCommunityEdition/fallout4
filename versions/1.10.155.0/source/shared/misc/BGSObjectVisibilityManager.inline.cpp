@@ -57,8 +57,12 @@ template BSTTuple<CombatMathUtilities::Box, float>::BSTTuple(CombatMathUtilities
 template CombatFlagsT<char>::CombatFlagsT(char);
 template CombatMathUtilities::ShapeT<CombatMathUtilities::Box>::ShapeT();
 template CombatMathUtilities::ShapeT<CombatMathUtilities::Sphere>::ShapeT();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>>::~AsKeyStorage();
 template BSTDefaultScatterTable<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>>::~BSTDefaultScatterTable();

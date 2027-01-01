@@ -86,59 +86,6 @@ CombatBehaviorController::CombatBehaviorController(CombatController* apCombatCon
 }
 }   // namespace f4m_1410bf5b0
 
-// @f4 0x1410bf680
-// CombatBehaviorController::~CombatBehaviorController   combatbehaviorcontroller.cpp:31
-namespace f4m_1410bf690 {
-// Destructor of a combat-area record (class name unknown): clears it (CombatBehaviorController_Abort), then destroys its two
-// BSTArrays and the member at +8.
-
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();                 // ~BSTArrayBase
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();   // ~BSTArrayHeapAllocator
-
-// A BSTArray<T, BSTArrayHeapAllocator> as its destructor sees it.  src: reasoned name (layout from BSTArray.h)
-struct HeapArray1410bf690
-{
-    ~HeapArray1410bf690() throw()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;   // 00
-    BSTArrayBase base;                 // 10
-};
-
-struct Member1410bf690;
-void BSTScatterTableBase_dtor(Member1410bf690* member) throw();
-
-struct Member1410bf690
-{
-    ~Member1410bf690() { BSTScatterTableBase_dtor(this); }
-
-    char unk00[0x28];
-};
-
-struct Record1410bf690
-{
-    ~Record1410bf690();
-    void CombatBehaviorController_Abort() throw();   // clear
-
-    void* unk00;                 // 00
-    Member1410bf690 member;      // 08
-    HeapArray1410bf690 first;    // 30
-    HeapArray1410bf690 second;   // 48
-};
-
-Record1410bf690::~Record1410bf690()
-{
-    CombatBehaviorController_Abort();
-}
-}   // namespace f4m_1410bf690
-
 // @f4 0x1410bf700
 // CombatBehaviorController::Start   combatbehaviorcontroller.cpp:38
 namespace f4m_1410bf710 {

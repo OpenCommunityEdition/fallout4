@@ -14,7 +14,6 @@ class __declspec(dllexport) BGSPrimitive;
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bspointerhandle.h"
-#include "bsshader/bsfadenode.h"
 #include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -121,9 +120,15 @@ template ConcreteFormFactory<TESWorldSpace, 74>::ConcreteFormFactory(char const 
 template ForEachReferenceFunc<LargeRefDataUpdateFunc>::ForEachReferenceFunc(LargeRefDataUpdateFunc const &);
 template NiTMap<TESFile *, TESWorldSpace::OFFSET_DATA *>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<TESFile *, TESWorldSpace::OFFSET_DATA *>>, TESFile *, TESWorldSpace::OFFSET_DATA *>::NiTMapBase(unsigned int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<WorldSkyCellSaveData, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<NiPoint3, BSScrapArrayAllocator>::~BSTArray();
 template BSTDefaultScatterTable<int, TESObjectCELL *>::~BSTDefaultScatterTable();

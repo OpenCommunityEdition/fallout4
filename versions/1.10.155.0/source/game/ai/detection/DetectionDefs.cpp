@@ -2,6 +2,12 @@
 #include "game/ai/detection/detectiondefs.h"
 #include "game/gameenums.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+
+void DetectionLevels::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&sVisualLevel, sizeof(sVisualLevel), 0);
+    apSaveGameBuffer->SaveData(&sSoundLevel, sizeof(sSoundLevel), 0);
+}
 
 void DetectionLevels::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(this, 2, 2);

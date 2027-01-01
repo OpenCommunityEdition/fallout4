@@ -11,7 +11,6 @@
 "??0NiTimeController@f4m_140e91340@@QEAA@XZ": "??0NiTimeController@@QEAA@XZ",
 "??_7BSPlayerDistanceCheckController@f4m_140e91340@@6B@": "??_7BSPlayerDistanceCheckController@@6B@",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSPlayerDistanceCheckController_GetCallback@f4m_140e914f0@@YAPEAXPEAUUnkObject@1@@Z": "?GetCallback@BSPlayerDistanceCheckController@@QEAAP6AXPEAVNiAVObject@@I_N@ZXZ",
 "?BSPlayerDistanceCheckController_ctor@f4m_140e91440@@YAPEA_KPEA_K@Z": "??0BSPlayerDistanceCheckController@@QEAA@XZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142aa94c0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142aa94c0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",

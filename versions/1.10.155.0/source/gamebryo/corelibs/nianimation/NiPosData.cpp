@@ -8,13 +8,11 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiPosData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
-    if (m_uiNumKeys <= 0)
-        return;
-    NiPosKey *pPosKey = m_pkKeys;
-    NiAnimationKey::KeyType eValue = m_eType;
-    NiAnimationKey *pkKeys = pPosKey;
-    NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, eValue, pkKeys, m_uiNumKeys, fStartTime, fEndTime);
-    m_pkKeys = static_cast<NiPosKey *>(pkKeys);
+    if (m_uiNumKeys > 0) {
+        NiAnimationKey *pPkKeys = m_pkKeys;
+        NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, m_eType, pPkKeys, m_uiNumKeys, fStartTime, fEndTime);
+        m_pkKeys = static_cast<NiPosKey *>(pPkKeys);
+    }
 }
 
 namespace CreateNS_NiPosData {

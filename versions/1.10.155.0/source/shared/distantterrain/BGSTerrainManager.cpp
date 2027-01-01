@@ -1,11 +1,8 @@
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bsdevices/xprefsettings.h"
-#include "bsmain/bscullingprocess.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentrydb.h"
-#include "gamebryo/corelibs/nimain/nicamera.h"
-#include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -19,8 +16,6 @@
 #include "shared/fileio/tes.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-
-namespace BSPreCulledObjects { bool QEnabled(); }
 
 SettingT<INISettingCollection> bUseNewTerrainSystem("bUseNewTerrainSystem:TerrainManager", true);
 SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainManager", false);
@@ -91,19 +86,6 @@ BGSTerrainNode *BGSTerrainManager::GetNodeForPoint(const NiPoint3 &aPoint, const
     return 0;
 }
 
-void BGSTerrainManager::UpdateMultiBoundVisibility(const NiCamera *apCamera) {
-    bool r0 = BSPreCulledObjects::QEnabled();
-    if (!r0) {
-        if (pRootNode) {
-            BSCullingProcess kcullproc(0);
-            kcullproc.SetCamera(apCamera);
-            kcullproc.SetFrustum(apCamera->GetViewFrustum());
-            BGSTerrainChunk::UpdateMultiBoundVisibility(apCamera, kcullproc);
-            BGSDistantObjectBlock::UpdateMultiBoundVisibility(apCamera, kcullproc);
-        }
-    }
-}
-
 BGSDistantTreeBlock *BGSTerrainManager::GetTreeBlockForPoint(const NiPoint3 &aPoint) {
     BGSTerrainNode *pTerrainNode = pRootNode;
     if (pTerrainNode)
@@ -142,13 +124,6 @@ unsigned char *BGSTerrainManager::AllotChildNodes() {
         pChildNodeBufferCurr = &pChildNodeBufferCurr[320];
     }
     return pcurr;
-}
-
-bool BGSTerrainManager::QNodeIsFromBuffer(const BGSTerrainNode *apNode) {
-    if (apNode >= reinterpret_cast<const BGSTerrainNode *>(pChildNodeBufferStart)
-        && apNode < reinterpret_cast<const BGSTerrainNode *>(pChildNodeBufferEnd))
-        return true;
-    return false;
 }
 
 unsigned char *BGSTerrainManager::InitChildNodeBuffer() {

@@ -209,7 +209,9 @@ template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, 
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>>::CopyKV<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>> *);
 template NiPointer<CombatAimController>::NiPointer(CombatAimController *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
@@ -498,4 +500,9 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>:
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 #endif

@@ -15,24 +15,18 @@ NiColorExtraData::NiColorExtraData(NiColorA kColorA) {
 }
 
 void NiColorExtraData::SetValue(NiColorA kColorA) {
+    m_kColorA = kColorA;
+}
+
+void NiColorExtraData::SetValue(NiColor kColorA) {
     m_kColorA.r = kColorA.r;
     m_kColorA.g = kColorA.g;
     m_kColorA.b = kColorA.b;
-    m_kColorA.a = kColorA.a;
-}
-
-void NiColorExtraData::SetValue(NiColor kColor) {
-    m_kColorA.r = kColor.r;
-    m_kColorA.g = kColor.g;
-    m_kColorA.b = kColor.b;
 }
 
 void NiColorExtraData::CopyMembers(NiColorExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
-    pDest->m_kColorA.r = m_kColorA.r;
-    pDest->m_kColorA.g = m_kColorA.g;
-    pDest->m_kColorA.b = m_kColorA.b;
-    pDest->m_kColorA.a = m_kColorA.a;
+    pDest->m_kColorA = m_kColorA;
 }
 
 namespace CreateNS_NiColorExtraData {

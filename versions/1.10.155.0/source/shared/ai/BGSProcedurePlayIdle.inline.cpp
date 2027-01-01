@@ -18,6 +18,7 @@ class __declspec(dllexport) BSTArrayBase;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -52,6 +53,7 @@ class __declspec(dllexport) BSTArrayBase;
 #include "shared/tesforms/character/bgsaction.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template BGSPackageDataTargetSelector * BSBetaDyncast<BGSPackageDataTargetSelector *, IPackageData *>(IPackageData *);
 template BGSAction * GetFormAsTypeChecked<BGSAction>(TESForm *);
@@ -75,6 +77,7 @@ template BSTArray<unsigned int, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<unsigned int>::~BSTArrayConstIterator();
 template BSTArrayIterator<unsigned int>::~BSTArrayIterator();
 template BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::~BSTDerivedCreator();
+template BSTEventSink<TESPickNewIdleEvent>::~BSTEventSink();
 template bool NiPointer<TESObjectREFR>::operator==(NiPointer<TESObjectREFR> const &) const;
 template bool BSTArrayConstIterator<unsigned int>::operator!=(BSTArrayConstIterator<unsigned int> const &) const;
 template unsigned int & BSTArray<unsigned int, BSScrapArrayAllocator>::operator[](unsigned int);

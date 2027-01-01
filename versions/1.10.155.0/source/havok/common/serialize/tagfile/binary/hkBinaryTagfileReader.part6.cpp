@@ -589,63 +589,6 @@ void Reader_ForwardReferences_assign(Container_1417e5560* container, void** arg)
 }
 }   // namespace f4m_1417e5560
 
-// @f4 0x1417e5bf0
-// hkIArchive::read16u   hkiarchive.inl:27
-namespace f4m_1417e5c00 {
-// Havok archive types. The shared headers do not declare them.
-// src: PC_PDB_2019 0x1417e5c00
-
-class hkIArchive
-{
-public:
-    unsigned short read16u();
-    void readArrayGeneric(void* array, int elemSize, int arraySize);
-};
-
-unsigned short hkIArchive::read16u()
-{
-    unsigned short value;
-    readArrayGeneric(&value, 2, 1);
-    return value;
-}
-}   // namespace f4m_1417e5c00
-
-// @f4 0x1417e5c20
-// hkIArchive::read32   hkiarchive.inl:32
-namespace f4m_1417e5c30 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkIArchive
-{
-public:
-    uint8_t unknown000[0x18];
-    uint8_t m_byteSwap;
-
-    void readArrayGeneric(void* data, int count, int elementSize);
-};
-
-int hkIArchive_read32(hkIArchive* archive)
-{
-    int t;
-    archive->readArrayGeneric(&t, 4, 1);
-    return t;
-}
-}   // namespace f4m_1417e5c30
-
-// @f4 0x1417e5c50
-// hkIArchive::read8u   hkiarchive.inl:17
-namespace f4m_1417e5c60 {
-void hkIArchive_readArrayGeneric(void*, void*, int, int);
-
-int hkIArchive_read8u(void* apArg1)
-{
-    unsigned char tmp;
-    hkIArchive_readArrayGeneric(apArg1, &tmp, 1, 1);
-    return tmp;
-}
-}   // namespace f4m_1417e5c60
-
 // @f4 0x1417e63a0
 // `anonymous namespace'::Reader::readBitfield   hkbinarytagfilereader.cpp:290
 namespace f4m_1417e63b0 {
@@ -712,19 +655,6 @@ void ReadBits17E63B0(BitStream_17E63B0* bs, int32_t numBits, HkArrU8* out) {
     out->size = numBits;
 }
 }   // namespace f4m_1417e63b0
-
-// @f4 0x1417e6920
-// hkIArchive::readFloat32   hkiarchive.inl:52
-namespace f4m_1417e6930 {
-void hkIArchive_readArrayGeneric(void* owner, float* out, int count, int flags);
-
-float hkIArchive_readFloat32(void* owner)
-{
-    float value;
-    hkIArchive_readArrayGeneric(owner, &value, 4, 1);
-    return value;
-}
-}   // namespace f4m_1417e6930
 
 // @f4 0x1417e6950
 // `anonymous namespace'::Reader::readFloat   hkbinarytagfilereader.cpp:285

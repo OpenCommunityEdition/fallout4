@@ -359,7 +359,6 @@
 "?BGSDefaultObject_dtor@f4m_142b6f540@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
 "?BGSDefaultObject_dtor@f4m_142b6f550@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
 "?BGSDefaultObject_dtor@f4m_142b6f560@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_14060a400@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_51077e0a8d7ac1c901e4304088cea0e4>@@V<lambda_c06472bfda283ef14ae5e743a25c0dc8>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_51077e0a8d7ac1c901e4304088cea0e4>@@AEBV<lambda_c06472bfda283ef14ae5e743a25c0dc8>@@@Z",
 "?BGSHeadPart_GetMustHeadPartBeUnique@f4m_140607920@@YA_NH@Z": "?GetMustHeadPartBeUnique@BGSHeadPart@@SA_NW4HeadPartType@1@@Z",
 "?BGSKeywordForm_ctor@f4m_1405fde60@@YAXPEAVBaseFormComponent@1@@Z": "??0BGSKeywordForm@@QEAA@XZ",
 "?BGSLocalizedString_ctor@f4m_1405fde60@@YAXPEAVBSFixedString@1@@Z": "??0BGSLocalizedString@@QEAA@XZ",

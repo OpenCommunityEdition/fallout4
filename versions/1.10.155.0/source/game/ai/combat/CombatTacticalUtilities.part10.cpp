@@ -126,21 +126,6 @@ CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior(Actor* apSuppressor
 }
 }   // namespace f4m_1409b4e20
 
-// @f4 0x1409b4ee0
-// CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior   combattacticalutilities.cpp:90
-namespace f4m_1409b4ef0 {
-extern void* DAT_142d0fde0[];
-void CombatSuppressiveFireBehavior_ClearSuppressor(void* apThis);
-void CombatObjectBase_dtor(void* apThis);
-
-void CombatSuppressiveFireBehavior_dtor(void** apThis)
-{
-	*apThis = DAT_142d0fde0;
-	CombatSuppressiveFireBehavior_ClearSuppressor(apThis);
-	CombatObjectBase_dtor(apThis);
-}
-}   // namespace f4m_1409b4ef0
-
 // @f4 0x1409b4f10
 // CombatSuppressiveFireBehavior::ClearSuppressor   combattacticalutilities.cpp:96
 namespace f4m_1409b4f20 {
@@ -487,37 +472,6 @@ NiPointer<CombatSuppressiveFireBehavior> const& CombatSuppressiveFireRequest::Cr
 }
 }   // namespace f4m_1409b5a70
 
-// @f4 0x1409b5b10
-// CombatTacticalUtilities::IsSuppressing   combattacticalutilities.cpp:283
-namespace f4m_1409b5b20 {
-// src: PC_PDB_2019 0x1409b5b20
-class CombatSuppressiveFireBehavior {
-public:
-    char state[8];
-    unsigned participants;
-    char targets[16];
-    unsigned first, second;
-};
-template<class T> class CombatBlackboardKey {};
-class CombatBlackboard {
-public:
-    template<class T> bool Get(const CombatBlackboardKey<T>& key, T& value) const;
-};
-extern CombatBlackboardKey<CombatSuppressiveFireBehavior*> CombatSuppressiveFireBehaviorKey_f;
-struct CombatController { char state[0x58]; CombatBlackboard* blackboard; };
-class Actor { public: char state[0x328]; CombatController* combatController; };
-class CombatTacticalUtilities {
-public:
-    static bool IsSuppressing(Actor*);
-};
-bool CombatTacticalUtilities::IsSuppressing(Actor* actor) {
-    CombatSuppressiveFireBehavior* behavior = 0;
-    return actor->combatController &&
-        actor->combatController->blackboard->Get(CombatSuppressiveFireBehaviorKey_f, behavior) &&
-        behavior && behavior->first && behavior->participants >= (behavior->first == behavior->second ? 1u : 2u);
-}
-}   // namespace f4m_1409b5b20
-
 // @f4 0x1409b5b80
 // CombatTacticalUtilities::CanRequestSuppressiveFire   combattacticalutilities.cpp:292
 namespace f4m_1409b5b90 {
@@ -792,18 +746,6 @@ void* CombatTacticalUtilities_FindAlternateTarget(void* arg1, void* arg2, void* 
     return result;
 }
 }   // namespace f4m_1409b5d90
-
-// @f4 0x1409b5e10
-// CombatTacticalUtilities::CheckAlternateTarget   combattacticalutilities.cpp:399
-namespace f4m_1409b5e20 {
-extern "C" float CombatTacticalUtilities_CalculateAlternateTargetDPS();
-
-extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
-{
-    float val = CombatTacticalUtilities_CalculateAlternateTargetDPS();
-    return (val > 0.0f);
-}
-}   // namespace f4m_1409b5e20
 
 // @f4 0x1409b6450
 // CombatTacticalUtilities::CheckPartner   combattacticalutilities.cpp:517
@@ -2385,113 +2327,3 @@ void BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap::BSScr
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1409b89f0
-
-// @f4 0x1409b8e50
-// CombatSuppressiveFireBehavior::`scalar deleting destructor'
-namespace f4m_1409b8e60 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
-class CombatSuppressiveFireBehavior
-{
-public:
-    virtual ~CombatSuppressiveFireBehavior();
-    CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior_scalar_deleting_destructor(uint32_t deletionFlags);
-};
-
-void CombatSuppressiveFireBehavior_ClearSuppressor(CombatSuppressiveFireBehavior* behavior);
-void CombatObjectBase_dtor(CombatSuppressiveFireBehavior* behavior);
-
-inline CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior()
-{
-    CombatSuppressiveFireBehavior_ClearSuppressor(this);
-    CombatObjectBase_dtor(this);
-}
-
-CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior_scalar_deleting_destructor(
-    uint32_t deletionFlags)
-{
-    this->CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior();
-    if (deletionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1409b8e60
-
-// @f4 0x142a732f0
-// `dynamic initializer for 'CombatSuppressiveFireBehaviorKey''   combattacticalutilities.cpp:60
-namespace f4m_142a73300 {
-struct KeyObject {
-    void* vtable;
-};
-
-extern KeyObject CombatSuppressiveFireBehaviorKey_f;
-extern char DAT_142d0fe88;
-extern char DAT_142d0fec8;
-extern __declspec(thread) int etMemContextS;
-
-void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
-void* BSTSingletonImplicit_QInstance_2();
-void CombatBlackboardManager_AddMember(void* manager, KeyObject* key);
-void destroy_CombatSuppressiveFireBehaviorKey();
-int atexit_f(void (*callback)());
-
-// Registers one static key object and returns the registrar's result.
-int init_CombatSuppressiveFireBehaviorKey() {
-    CombatBlackboardMemberBase_ctor(&CombatSuppressiveFireBehaviorKey_f, &DAT_142d0fec8);
-    CombatSuppressiveFireBehaviorKey_f.vtable = &DAT_142d0fe88;
-    int saved = etMemContextS;
-    etMemContextS = 0x71;
-    void* manager = BSTSingletonImplicit_QInstance_2();
-    CombatBlackboardManager_AddMember(manager, &CombatSuppressiveFireBehaviorKey_f);
-    etMemContextS = saved;
-    return atexit_f(destroy_CombatSuppressiveFireBehaviorKey);
-}
-}   // namespace f4m_142a73300
-
-// @f4 0x142a734a0
-// `anonymous namespace'::`dynamic initializer for 'registerCombatSuppressiveFireBehavior''   combattacticalutilities.cpp:65
-namespace f4m_142a734b0 {
-extern unsigned char DAT_145a5d0c0[];
-void AutoRegisterCombatObject_ctor(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatSuppressiveFireBehavior();
-
-void init_registerCombatSuppressiveFireBehavior()
-{
-    AutoRegisterCombatObject_ctor(DAT_145a5d0c0);
-    atexit_f(destroy_registerCombatSuppressiveFireBehavior);
-}
-}   // namespace f4m_142a734b0
-
-// @f4 0x142bc5e40
-// `dynamic atexit destructor for 'CombatSuppressiveFireBehaviorKey''
-namespace f4m_142bc5e50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CombatSuppressiveFireBehaviorKey_f;
-void CombatBlackboardMemberBase_dtor(void *object);
-
-void destroy_CombatSuppressiveFireBehaviorKey() { CombatBlackboardMemberBase_dtor(&CombatSuppressiveFireBehaviorKey_f); }
-}   // namespace f4m_142bc5e50
-
-// @f4 0x142bc5e50
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatSuppressiveFireBehavior''
-namespace f4m_142bc5e60 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5d0c0;
-
-void destroy_registerCombatSuppressiveFireBehavior()
-{
-    DAT_145a5d0c0 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5e60

@@ -49,6 +49,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
@@ -59,6 +60,7 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>
 template BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::~BGSProcedureTyped();
 template BSTDerivedCreator<BGSProcedureActivate, IProcedure>::~BSTDerivedCreator();
 template BSTEventSink<AttachReference::Event>::~BSTEventSink();
+template BSTEventSink<TESFurnitureEvent>::~BSTEventSink();
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template IProcedure * BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureActivate, IProcedure>::Destroy(IProcedure const *) const;

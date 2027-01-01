@@ -7,33 +7,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x140100130
-// TES::DetachGridCells   tes.cpp:3230
-namespace f4m_140100140 {
-extern "C" void* DAT_1458cf080;
-extern "C" void GridCellArray_EnableQueuedCellAttachDetach(void* self, uint8_t flag);
-extern "C" void TESObjectLAND_ClearLandShaderBuffers();
-
-struct Cls_140100140 {
-    uint8_t unk00[0x18];
-    void* ptr18;
-};
-
-extern "C" void TES_DetachGridCells(Cls_140100140* self)
-{
-    if (DAT_1458cf080 == nullptr) {
-        return;
-    }
-    void* p = self->ptr18;
-    GridCellArray_EnableQueuedCellAttachDetach(p, 0);
-    void* obj = self->ptr18;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
-    TESObjectLAND_ClearLandShaderBuffers();
-    GridCellArray_EnableQueuedCellAttachDetach(p, 1);
-}
-}   // namespace f4m_140100140
-
 // @f4 0x1401001d0
 // TES::AddToTransitionCellBuffer   tes.cpp:4163
 namespace f4m_1401001e0 {
@@ -156,39 +129,6 @@ void TES_AddToPreloadedExtCellBuffer(void*, Item* item)
 }
 }   // namespace f4m_140100330
 
-// @f4 0x140100420
-// TES::IsBuffered   tes.cpp:4103
-namespace f4m_140100430 {
-// src: reasoned name
-struct FlaggedEntry {
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint8_t flags;
-};
-
-bool TES_IsInteriorBuffered(void* context, const FlaggedEntry* entry);
-bool TES_IsExteriorBuffered(void* context, const FlaggedEntry* entry);
-
-// src: reasoned name
-bool DispatchFlaggedEntry(void* context, const FlaggedEntry* entry)
-{
-    if (entry) {
-        if (entry->flags & 1)
-            return TES_IsInteriorBuffered(context, entry);
-
-        return TES_IsExteriorBuffered(context, entry);
-    }
-
-    return false;
-}
-}   // namespace f4m_140100430
-
 // @f4 0x140100440
 // TES::IsInteriorBuffered   tes.cpp:4110
 namespace f4m_140100450 {
@@ -239,31 +179,6 @@ bool TES::IsInteriorBuffered(TESObjectCELL* apCell)
     return bFound;
 }
 }   // namespace f4m_140100450
-
-// @f4 0x1401004f0
-// TES::AddToBuffer   tes.cpp:4085
-namespace f4m_140100500 {
-// A game object whose flags decide which dispatcher runs.  src: reasoned name
-struct DispatchNode {
-    uint8_t pad000[0x40];
-    uint8_t m_bFlags;           // 0x40
-};
-
-extern "C" void TES_AddToInteriorBuffer(void* self, DispatchNode* node);
-extern "C" void TES_AddToExteriorBuffer(void* self, DispatchNode* node);
-
-// Dispatches the node to the flagged or the plain handler.  src: reasoned name
-void TES_AddToBuffer(void* self, DispatchNode* node)
-{
-    if (!node)
-        return;
-
-    if (node->m_bFlags & 1)
-        TES_AddToInteriorBuffer(self, node);
-    else
-        TES_AddToExteriorBuffer(self, node);
-}
-}   // namespace f4m_140100500
 
 // @f4 0x140100510
 // TES::AddToInteriorBuffer   tes.cpp:4221
@@ -889,51 +804,6 @@ void UpdateFlagAcrossFourEntries(unsigned char* self, void* context, void* argum
     }
 }
 }   // namespace f4m_140100cc0
-
-// @f4 0x140100d90
-// CellAttachDetachEventSource::RegisterSink   tes.cpp:398
-namespace f4m_140100da0 {
-struct Object;
-struct Owner;
-Owner* BSTSingletonImplicit_QInstance(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void CellAttachDetachEventSource_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(BSTSingletonImplicit_QInstance(object), object);
-}
-}   // namespace f4m_140100da0
-
-// @f4 0x140100dc0
-// CellAttachDetachEventSource::UnregisterSink   tes.cpp:403
-namespace f4m_140100dd0 {
-struct Object;
-struct Owner;
-Owner* BSTSingletonImplicit_QInstance(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void CellAttachDetachEventSource_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(BSTSingletonImplicit_QInstance(object), object);
-}
-}   // namespace f4m_140100dd0
-
-// @f4 0x140100df0
-// CellAttachDetachEventSource::NotifyCellAttachDetach   tes.cpp:408
-namespace f4m_140100e00 {
-struct Object;
-struct Owner;
-Owner* BSTSingletonImplicit_QInstance(Object* object);
-void BSTEventSource_Notify(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void CellAttachDetachEventSource_NotifyCellAttachDetach(Object* object)
-{
-    BSTEventSource_Notify(BSTSingletonImplicit_QInstance(object), object);
-}
-}   // namespace f4m_140100e00
 
 // @f4 0x140100e80
 // LoadingStatusChanged::QEventSource   tes.cpp:481

@@ -60,6 +60,7 @@ template BSTEventSink<BeamProjectileImpactEvent> *const & BSTArray<BSTEventSink<
 template bool ArrayEqualFunctor<BSTEventSink<BeamProjectileImpactEvent> *, BSTEventSink<BeamProjectileImpactEvent> *>::operator()(BSTEventSink<BeamProjectileImpactEvent> *const &, BSTEventSink<BeamProjectileImpactEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BeamProjectileImpactEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template Explosion * ConcreteExplosionFactory<ChainExplosion, 1>::Create(SpawnExplosionData &);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<Projectile, HandleManager>::CreateHandle(Projectile *);
 template void BSTArray<BSTEventSink<BeamProjectileImpactEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<Projectile, HandleManager>::GetCurrentHandle(Projectile const *);

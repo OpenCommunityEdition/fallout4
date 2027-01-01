@@ -6726,30 +6726,6 @@ void CreationClub_EmergencyCloseCreationClub()
 }
 }   // namespace f4m_140b56ec0
 
-// @f4 0x140b57d10
-// ClearArray<CreationClub::DownloadCreationData,BSTArrayHeapAllocator>   bstarrayalg.h:137
-namespace f4m_140b57d20 {
-struct FUN_140b57d20_Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArray_ForEach(FUN_140b57d20_Array* array, void* scratch);
-
-// Destroys the elements, then clears the array, freeing its storage when requested.
-void ClearArray_2(FUN_140b57d20_Array* array, bool release)
-{
-    void* scratch;
-    BSTArray_ForEach(array, &scratch);
-    if (array->allocator.data) {
-        if (release) {
-            array->allocator.Deallocate();
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace f4m_140b57d20
-
 // @f4 0x140b58320
 // BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator>::CopyTo<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_140b58330 {
@@ -6931,134 +6907,6 @@ int Find_3(const SearchArray* array, const SearchKey* key, uint32_t startIndex) 
     return found;
 }
 }   // namespace f4m_140b584f0
-
-// @f4 0x140b58630
-// BSTArray<CreationClub::DownloadCreationData *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<CreationClub::DownloadCreationData> >   bstarray.h:676
-namespace f4m_140b58640 {
-extern char DAT_1438cc980[];          // MemoryManager cbuffer
-extern unsigned int DAT_1438cce00;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-
-    void Deallocate(void* apMemory, bool abAlignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-namespace Scaleform {
-    namespace GFx {
-        // src: PC_PDB_2019 (class and member names)
-        class Value {
-        public:
-            class ObjectInterface {
-            public:
-                void ObjectRelease(Value* val, void* pobj);
-            };
-
-            ~Value()
-            {
-                if (IsManagedValue()) {
-                    ReleaseManagedValue();
-                }
-                Type = 0;
-            }
-            bool IsManagedValue() const { return (Type >> 6) & 1; }
-            void ReleaseManagedValue()
-            {
-                pObjectInterface->ObjectRelease(this, mValue);
-                pObjectInterface = nullptr;
-            }
-
-            ObjectInterface* pObjectInterface;
-            unsigned int Type;
-            void* mValue;
-        };
-    }
-}
-
-namespace CreationClub {
-    // src: PC_PDB_2019 (struct name).  Reasoned: the leading Scaleform value is the only member with a destructor.
-    struct DownloadCreationData {
-        static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
-
-        Scaleform::GFx::Value kValue;
-    };
-}
-
-namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
-
-    // src: PC_PDB_2019 (struct name)
-    template <class T>
-    struct ArrayElementDeleter {
-        ForEachResult operator()(T*& apElement) const
-        {
-            delete apElement;
-            return Continue;
-        }
-    };
-}
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-    T& operator*() const { return *pCurrent; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? nullptr : static_cast<T*>(this->data)); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? nullptr : static_cast<T*>(this->data) + size); }
-
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// src: PC_PDB_2019 0x140b58640
-template <class T, class Allocator>
-template <class F>
-BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
-{
-    const auto first = begin();
-    const auto last = end();
-    for (auto item = first; item != last; ++item) {
-        if (functor(*item) == BSContainer::Stop) {
-            return BSContainer::Stop;
-        }
-    }
-    return BSContainer::Continue;
-}
-
-template BSContainer::ForEachResult
-BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::ForEach(
-    BSContainer::ArrayElementDeleter<CreationClub::DownloadCreationData>& functor);
-}   // namespace f4m_140b58640
 
 // @f4 0x140b588a0
 // BSSystemDir::ForEachFile<<lambda_102b55c0a0da10d6b9ca421581aed207> >   bssystemdir.h:94
@@ -7492,34 +7340,6 @@ void CreationClub_CreationListRequest_dtor(void** object)
 }
 }   // namespace f4m_140b5b670
 
-// @f4 0x140b5b690
-// CreationClub::DownloadCreationData::~DownloadCreationData
-namespace f4m_140b5b6a0 {
-extern "C" void Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
-
-struct FUN_140b09010_Struct {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    void* unk10;
-};
-
-extern "C" void CreationClub_DownloadCreationData_dtor(FUN_140b09010_Struct* self)
-{
-    uint32_t bits = self->unk08;
-    uint8_t shifted = static_cast<uint8_t>(bits >> 6);
-    if ((shifted & 1) != 0) {
-        void* ptr = self->unk00;
-        void* arg = self->unk10;
-        Value_ObjectInterface_ObjectRelease(ptr, self, arg);
-        self->unk00 = nullptr;
-        self->unk08 = 0;
-    } else {
-        self->unk08 = 0;
-    }
-}
-}   // namespace f4m_140b5b6a0
-
 // @f4 0x140b5b6d0
 // CreationClub::DownloadCreationRequest::~DownloadCreationRequest   creationclubmenu.cpp:698
 namespace f4m_140b5b6e0 {
@@ -7669,44 +7489,6 @@ void CreationClub_StringStringRequest_dtor(uint64_t *argument1)
   return;
 }
 }   // namespace f4m_140b5b8e0
-
-// @f4 0x140b5bbf0
-// BSContainer::ArrayElementDeleter<CreationClub::DownloadCreationData>::operator()   bstarrayalg.h:114
-namespace f4m_140b5bc00 {
-struct Arg1;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void Value_ObjectInterface_ObjectRelease(unsigned __int64, Arg1*, unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
-
-unsigned int BSContainer_ArrayElementDeleter_op_call_2(void*, Arg1* apArg1)
-{
-	if (apArg1)
-	{
-	if (((unsigned char)(apArg1->u8 >> 6) & 1))
-	{
-	Value_ObjectInterface_ObjectRelease(apArg1->u0, apArg1, apArg1->u10);
-	apArg1->u0 = 0;
-	}
-	apArg1->u8 = 0;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate(apArg1, false);
-	}
-	return 1;
-}
-}   // namespace f4m_140b5bc00
 
 // @f4 0x140b5bcb0
 // CreationClub::CreationChanged_ConfirmResetCallback::operator()   creationclubmenu.cpp:710
@@ -8056,91 +7838,6 @@ Object* CreationClub_CreationListRequest_scalar_deleting_destructor(Object* apTh
 	return apThis;
 }
 }   // namespace f4m_140b5c5d0
-
-// @f4 0x140b5c630
-// CreationClub::DownloadCreationData::`scalar deleting destructor'
-namespace f4m_140b5c640 {
-// src: PC_PDB_2019 0x140b5c640
-// Game/Interface/Menus/CreationClubMenu.cpp: CreationClub::DownloadCreationData::`scalar deleting destructor'
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-namespace Scaleform
-{
-namespace GFx
-{
-class Value
-{
-public:
-    enum ValueTypeControl
-    {
-        VTC_ManagedBit = 0x40
-    };
-
-    class ObjectInterface
-    {
-    public:
-        void ObjectRelease(Value* val, void* pobj);
-    };
-
-    ~Value()
-    {
-        if (IsManagedValue())
-            ReleaseManagedValue();
-        Type = 0;
-    }
-
-    bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    unsigned int Type;
-    void* mValue;
-    void* DataAux;
-};
-}
-}
-
-namespace CreationClub
-{
-struct DownloadCreationData
-{
-    Scaleform::GFx::Value Creation;
-};
-}
-
-void* CreationClub_DownloadCreationData_scalar_deleting_destructor(CreationClub::DownloadCreationData* pData, unsigned int uiFlags)
-{
-    pData->~DownloadCreationData();
-    if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pData, false);
-    return pData;
-}
-}   // namespace f4m_140b5c640
 
 // @f4 0x140b5c6b0
 // CreationClub::DownloadCreationRequest::`scalar deleting destructor'

@@ -17,6 +17,7 @@ class __declspec(dllexport) hkMemoryMeshShape;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template void hkArrayUtil::construct<hkMemoryMeshShape::Section>(hkMemoryMeshShape::Section *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkMemoryMeshShape::Section>(hkMemoryMeshShape::Section *, int, hkTrait::TraitBool<0>);
 template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray();
@@ -33,9 +34,11 @@ template hkBool hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::oper
 template hkMemoryMeshShape::Section & hkArrayBase<hkMemoryMeshShape::Section>::operator[](int);
 template void hkArrayBase<hkMemoryMeshShape::Section>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkMemoryMeshShape::Section>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkMemoryMeshShape::Section>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMemoryMeshShape::Section>::clear();
 template void hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkMemoryMeshShape::Section>::getCapacity() const;
 template int hkArrayBase<hkMemoryMeshShape::Section>::getSize() const;
+template void hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::setSize(int);
 template hkMeshMaterial * hkRefPtr<hkMeshMaterial>::val() const;
 template hkMeshVertexBuffer * hkRefPtr<hkMeshVertexBuffer>::val() const;

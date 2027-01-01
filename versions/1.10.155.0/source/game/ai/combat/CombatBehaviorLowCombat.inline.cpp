@@ -135,3 +135,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::SaveGam
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::Update(CombatBehaviorThread *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

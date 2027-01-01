@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) AddRagdollToWorldFunctor; }
 namespace RagdollSystemUtils { struct __declspec(dllexport) SetPhysicsWorldFunctor; }
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BSPackedTaskQueue;
 class __declspec(dllexport) TaskQueueInterface;
 class __declspec(dllexport) ShaderReferenceEffect;
@@ -15,6 +16,7 @@ class __declspec(dllexport) NiSwitchNode;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
@@ -64,7 +66,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiNode>, NiPointe
 template BSTSet<NiPointer<NiNode>, NiNodeSetHashPolicy>::BSTSet(unsigned int);
 template BSTSetBase<BSTSetTraits<NiPointer<NiNode>, NiNodeSetHashPolicy, ::BSTScatterTableHeapAllocator>>::BSTSetBase(unsigned int);
 template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::BSTSetKeyValuePolicy(NiPointer<NiNode> const &, NiPointer<NiNode> const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy, NiNodeSetHashPolicy<NiPointer<NiNode>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTScatterTable<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy, NiNodeSetHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy, NiNodeSetHashPolicy<NiPointer<NiNode>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, ::BSTSetKeyValuePolicy>::~BSTScatterTableEntry();

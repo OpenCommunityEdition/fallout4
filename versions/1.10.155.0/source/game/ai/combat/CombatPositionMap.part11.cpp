@@ -675,19 +675,6 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1408c1790
 
-// @f4 0x1408c1c70
-// CombatPositionMap::CalculatePositionRadius   combatpositionmap.cpp:517
-namespace f4m_1408c1c80 {
-extern float DAT_143720168;
-extern "C" float Actor_GetRadius(void* target);
-
-float CombatPositionMap_CalculatePositionRadius(void*, void* target)
-{
-    float value = Actor_GetRadius(target);
-    return DAT_143720168 + value;
-}
-}   // namespace f4m_1408c1c80
-
 // @f4 0x1408c2080
 // CombatPositionTracker::SaveGame   combatpositionmap.cpp:689
 namespace f4m_1408c2090 {
@@ -1208,32 +1195,3 @@ void init_uiEventID_2()
     DAT_145a594e0 = value + 1;
 }
 }   // namespace f4m_142a72880
-
-// @f4 0x142a72a20
-// `anonymous namespace'::`dynamic initializer for 'registerCombatPositionTracker''   combatpositionmap.cpp:39
-namespace f4m_142a72a30 {
-extern unsigned char DAT_145a5cef0[];
-void AutoRegisterCombatObject_ctor(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatPositionTracker();
-
-void init_registerCombatPositionTracker()
-{
-    AutoRegisterCombatObject_ctor(DAT_145a5cef0);
-    atexit_f(destroy_registerCombatPositionTracker);
-}
-}   // namespace f4m_142a72a30
-
-// @f4 0x142bc5bf0
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatPositionTracker''
-namespace f4m_142bc5c00 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5cef0;
-
-void destroy_registerCombatPositionTracker()
-{
-    DAT_145a5cef0 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5c00

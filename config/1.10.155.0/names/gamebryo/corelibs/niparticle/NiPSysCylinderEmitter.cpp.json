@@ -45,5 +45,11 @@
 "?init_ms_RTTI@f4m_142af2720@@YAXXZ": "`dynamic initializer for 'NiPSysCylinderEmitter::ms_RTTI''",
 "DAT_142e26f38": "??_7NiPSysCylinderEmitter@@6B@",
 "NiPSysVolumeEmitter_ctor_2": "??0NiPSysVolumeEmitter@@IEAA@XZ"
+},
+"6": {
+"?NiPSysCylinderEmitter_LoadBinary@f4m_141c622b0@@YAXPEAUNiPSysCylinderEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysCylinderEmitter@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysVolumeEmitter_LoadBinary@f4m_141c622b0@@YAXPEAUNiPSysCylinderEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z",
+"DAT_142e26f38": "??_7NiPSysCylinderEmitter@@6B@",
+"NiPSysVolumeEmitter_ctor_2": "??0NiPSysVolumeEmitter@@IEAA@XZ"
 }
 }

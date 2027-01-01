@@ -14,9 +14,7 @@ NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator(NiBSplineData *pkData, 
 }
 
 NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator(const NiPoint3 &kPoseValue) : NiBSplineInterpolator(0, 0),
-    m_kPoint3Value(kPoseValue) {
-    m_kPoint3CPHandle = 65535;
-}
+                                                         m_kPoint3Value(kPoseValue), m_kPoint3CPHandle(0xFFFF) {}
 
 bool NiBSplinePoint3Interpolator::IsPoint3ValueSupported() const {
     return true;
@@ -33,7 +31,7 @@ unsigned int NiBSplinePoint3Interpolator::GetControlHandle(unsigned short usChan
 }
 
 void NiBSplinePoint3Interpolator::SetControlHandle(unsigned int kControlHandle, unsigned short usChannel) {
-    if (!usChannel)
+    if (usChannel == 0)
         m_kPoint3CPHandle = kControlHandle;
 }
 

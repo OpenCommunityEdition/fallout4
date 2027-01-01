@@ -41,35 +41,6 @@ void ContextImpl_Context_CreateEntry(Holder_1421dfbd0* holder, void** source)
 }
 }   // namespace f4m_1421dfbd0
 
-// @f4 0x1421dfc60
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData,Scaleform::Render::TreeNode::NodeData>::ContextData_ImplMixin<Scaleform::Render::TreeShape::NodeData,Scalef   render_context.h:962
-namespace f4m_1421dfc70 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eafed0[];
-void TreeNode_NodeData_ctor(void*, void*);
-
-void* ContextImpl_ContextData_ImplMixin_ctor(Object2* apArg1, Object* apArg2)
-{
-    void* tmp;
-    tmp = apArg2->m0;
-    TreeNode_NodeData_ctor(apArg1, &tmp);
-    apArg1->m0 = DAT_142eafed0;
-    return apArg1;
-}
-}   // namespace f4m_1421dfc70
-
 // @f4 0x1421dfd60
 // Scaleform::Render::TreeShape::NodeData::NodeData   render_treeshape.h:50
 namespace f4m_1421dfd70 {

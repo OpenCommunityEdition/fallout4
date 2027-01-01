@@ -77,5 +77,25 @@
 "NiObject_IsEqual": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA",
 "NiTimeController_ItemsInList": "?ItemsInList@NiTimeController@@QEBAIXZ"
+},
+"4": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"BSReadWriteLock_LockForWrite": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+"BSStringT_Set": "?Set@?$BSStringT@D$0BAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"BSTArray_dtor": "??1?$BSTArray@V?$NiPointer@VNiExtraData@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+"DAT_142c4cc38": "??_7NiRefObject@@6B@",
+"DAT_142e14668": "??_7NiObjectNET@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiExtraDataContainer_MoveExtras": "?MoveExtras@NiExtraDataContainer@@IEAAXAEAV1@@Z",
+"NiObjectNET_IsEqual": "?IsEqual@NiObjectNET@@UEAA_NPEAVNiObject@@@Z",
+"NiObjectNET_MoveExtraDataFrom": "?MoveExtraDataFrom@NiObjectNET@@QEAAXAEAV1@@Z",
+"NiObjectNET_RemoveAllExtraData": "?RemoveAllExtraData@NiObjectNET@@QEAAXXZ",
+"NiObject_IsEqual": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
+"NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA",
+"NiTimeController_ItemsInList": "?ItemsInList@NiTimeController@@QEBAIXZ"
 }
 }

@@ -81,5 +81,23 @@
 "NiTCBRotKey_Insert_2": "?Insert@NiTCBRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
 "NiTCBRotKey_Interpolate_2": "?Interpolate@NiTCBRotKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
 "__ImageBase": "_sub_140000000"
+},
+"5": {
+"?NiRotKey_SaveBinary@f4m_141c542f0@@YAXPEAULoader_141c542f0@1@PEAURecord_141c542f0@1@@Z": "?SaveBinary@NiRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
+"?NiTCBRotKey_SaveToStream_2@f4m_141c542f0@@YAXPEAULoader_141c542f0@1@PEAURecord_141c542f0@1@I@Z": "?SaveToStream@NiTCBRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
+"NiAnimationKey_ms_curves": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA",
+"NiAnimationKey_ms_equals": "?ms_equals@NiAnimationKey@@1PAP6A_NAEBV1@0@ZA",
+"NiAnimationKey_ms_fillderived": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA",
+"NiAnimationKey_ms_inserts": "?ms_inserts@NiAnimationKey@@1PAP6A_NMAEAPEAV1@AEAI@ZA",
+"NiAnimationKey_ms_interpd1s": "?ms_interpd1s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
+"NiAnimationKey_ms_interpd2s": "?ms_interpd2s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
+"NiAnimationKey_ms_interps": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
+"NiRotKey_FillDerivedVals": "?FillDerivedVals@NiRotKey@@KAXPEAVNiAnimationKey@@IE@Z",
+"NiTCBRotKey_CalculateDVals": "?CalculateDVals@NiTCBRotKey@@IEAAXPEBV1@0@Z",
+"NiTCBRotKey_Equal_2": "?Equal@NiTCBRotKey@@KA_NAEBVNiAnimationKey@@0@Z",
+"NiTCBRotKey_FillDerivedVals_2": "?FillDerivedVals@NiTCBRotKey@@KAXPEAVNiAnimationKey@@IE@Z",
+"NiTCBRotKey_Insert_2": "?Insert@NiTCBRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+"NiTCBRotKey_Interpolate_2": "?Interpolate@NiTCBRotKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

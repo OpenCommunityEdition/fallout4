@@ -20,20 +20,6 @@ bool MapMarkerData::Load(TESFile *apFile) {
     return true;
 }
 
-bool MapMarkerData::Compare(MapMarkerData *apCompare) {
-    if (LocationName.CompareComponent(&apCompare->LocationName))
-        return true;
-    unsigned char flag1 = cFlags;
-    unsigned char flag2 = apCompare->cFlags;
-    if (flag1 != flag2)
-        return true;
-    unsigned short type1 = sType;
-    unsigned short type2 = apCompare->sType;
-    if (type1 != type2)
-        return true;
-    return false;
-}
-
 bool MapMarkerData::GetVisible() const {
     if (cFlags & 1)
         return true;

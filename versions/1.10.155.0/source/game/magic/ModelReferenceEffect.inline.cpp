@@ -11,6 +11,7 @@ class __declspec(dllexport) BGSArtObjectCloneTask;
 #include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -25,15 +26,24 @@ class __declspec(dllexport) BGSArtObjectCloneTask;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/objects/bgsartobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/gamebryoenums.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template ConcreteTempEffectFactory<ModelReferenceEffect, 9>::ConcreteTempEffectFactory();
 template ConcreteTempEffectFactory<ModelReferenceEffect, 9>::~ConcreteTempEffectFactory();
 template bool NiPointer<BGSArtObjectCloneTask>::operator==(BGSArtObjectCloneTask *) const;
 template BSTempEffect * ConcreteTempEffectFactory<ModelReferenceEffect, 9>::Create();
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (ReferenceEffect::*)() const, &ReferenceEffect::QTarget>;
 
 #ifdef BETAVERSION
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<SetAlwaysDrawFunctor>(NiAVObject *, SetAlwaysDrawFunctor &);

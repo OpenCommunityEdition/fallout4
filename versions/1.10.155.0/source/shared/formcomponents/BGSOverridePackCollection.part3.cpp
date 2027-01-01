@@ -7,62 +7,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140145aa0
-// BGSOverridePackCollection::CopyComponent   bgsoverridepackcollection.cpp:51
-namespace f4m_140145ab0 {
-// Copies the six override package lists of another override package collection.
-// Written from the game's code with CommonLibF4's names.
-
-
-// Private stand-ins until include/ has the types.
-
-class TESForm;
-class BGSListForm;
-
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
-
-// src: RTTI (BGSOverridePackCollection), members after CommonLibF4 FormComponents.h
-class BGSOverridePackCollection : public BaseFormComponent
-{
-public:
-    void InitializeDataComponent();
-    void ClearDataComponent();
-    void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
-
-    BGSListForm* spectatorOverRidePackList;       // 08
-    BGSListForm* observeCorpseOverRidePackList;   // 10
-    BGSListForm* guardWarnOverRidePackList;       // 18
-    BGSListForm* enterCombatOverRidePackList;     // 20
-    BGSListForm* followerCommandPackList;         // 28
-    BGSListForm* elevatorOverRidePackList;        // 30
-};
-
-void BGSOverridePackCollection::CopyComponent(BaseFormComponent* copy)
-{
-    BGSOverridePackCollection* other = dynamic_cast<BGSOverridePackCollection*>(copy);
-    if (other)
-    {
-        spectatorOverRidePackList = other->spectatorOverRidePackList;
-        observeCorpseOverRidePackList = other->observeCorpseOverRidePackList;
-        guardWarnOverRidePackList = other->guardWarnOverRidePackList;
-        enterCombatOverRidePackList = other->enterCombatOverRidePackList;
-        followerCommandPackList = other->followerCommandPackList;
-        elevatorOverRidePackList = other->elevatorOverRidePackList;
-    }
-}
-}   // namespace f4m_140145ab0
-
 // @f4 0x140145ca0
 // BGSOverridePackCollection::InitComponent   bgsoverridepackcollection.cpp:133
 namespace f4m_140145cb0 {

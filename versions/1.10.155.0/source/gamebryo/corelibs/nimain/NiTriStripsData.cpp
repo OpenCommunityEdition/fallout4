@@ -10,24 +10,6 @@ NiTriStripsData::NiTriStripsData() {
     m_pusStripLists = 0;
 }
 
-void NiTriStripsData::GetTriangleIndices(unsigned short i, unsigned short &i0, unsigned short &i1, unsigned short &i2) const {
-    unsigned short *pusStripLists = m_pusStripLists;
-    unsigned short usStrip;
-    unsigned short j = 0;
-    while (i >= (usStrip = m_pusStripLengths[j] - 2)) {
-        i -= usStrip;
-        pusStripLists += m_pusStripLengths[j++];
-    }
-    if (i & 1) {
-        i0 = pusStripLists[i + 1];
-        i1 = pusStripLists[i];
-    } else {
-        i0 = pusStripLists[i];
-        i1 = pusStripLists[i + 1];
-    }
-    i2 = pusStripLists[i + 2];
-}
-
 void NiTriStripsData::GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList,
     unsigned int &uiStripLengthSum) const {
     usStrips = m_usStrips;

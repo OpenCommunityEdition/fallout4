@@ -9,6 +9,9 @@ class __declspec(dllexport) PatrolRefData;
 class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) BSPathingLocation;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
+#endif
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"

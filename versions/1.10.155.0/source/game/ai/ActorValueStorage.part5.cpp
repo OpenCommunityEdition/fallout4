@@ -9,48 +9,6 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x140e257d0
-// Modifiers::Modifiers   actorvaluestorage.cpp:31
-namespace f4m_140e257e0 {
-void** Modifiers_ctor(void** apThis)
-{
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
-}
-}   // namespace f4m_140e257e0
-
-// @f4 0x140e257f0
-// Modifiers::Modifiers   actorvaluestorage.cpp:38
-namespace f4m_140e25800 {
-uint32_t *Modifiers_ctor_2(uint32_t *destination, const uint32_t *source) {
-  destination[0] = source[0];
-  destination[1] = source[1];
-  destination[2] = source[2];
-  return destination;
-}
-}   // namespace f4m_140e25800
-
-// @f4 0x140e25810
-// Modifiers::operator=   actorvaluestorage.cpp:47
-namespace f4m_140e25820 {
-struct TargetStruct
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
-extern "C" TargetStruct* Modifiers_op_assign(TargetStruct* dest, TargetStruct* src)
-{
-    dest->unk00 = src->unk00;
-    dest->unk04 = src->unk04;
-    dest->unk08 = src->unk08;
-
-    return dest;
-}
-}   // namespace f4m_140e25820
-
 // @f4 0x140e25870
 // Modifiers::GetSum   actorvaluestorage.cpp:67
 namespace f4m_140e25880 {
@@ -140,58 +98,6 @@ void Modifiers_140e258d0::Modifiers_SaveGame(BGSSaveGameBuffer_140e258d0* apSave
 }
 }   // namespace f4m_140e258d0
 
-// @f4 0x140e25970
-// Modifiers::LoadGame   actorvaluestorage.cpp:101
-namespace f4m_140e25980 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
-
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
-
-// The three actor value modifiers.  src: PC_PDB_2019 Modifiers
-class Modifiers {
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    float fModifiers[3];
-};
-
-// Reads the saved modifiers; any the save does not hold are cleared.  src: PC_PDB_2019 0x140e25980
-void Modifiers::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
-{
-    uint32_t icount = 0;
-    apLoadGameBuffer->LoadDataEndian(&icount, sizeof(icount), sizeof(icount));
-    for (uint32_t i = 0; i < 3; ++i) {
-        if (i < icount) {
-            apLoadGameBuffer->LoadDataEndian(&fModifiers[i], sizeof(fModifiers[i]), sizeof(fModifiers[i]));
-        } else {
-            fModifiers[i] = 0.0f;
-        }
-    }
-}
-}   // namespace f4m_140e25980
-
-// @f4 0x140e25a00
-// Modifiers::Revert   actorvaluestorage.cpp:116
-namespace f4m_140e25a10 {
-struct Self140e25a10 {
-    void* f00;
-    int f08;
-};
-
-// src: reasoned — clears a pointer and an int field
-void Modifiers_Revert(Self140e25a10* self)
-{
-    self->f00 = 0;
-    self->f08 = 0;
-}
-}   // namespace f4m_140e25a10
-
 // @f4 0x140e25a10
 // ActorValueStorage::ActorValueStorage   actorvaluestorage.cpp:149
 namespace f4m_140e25a20 {
@@ -273,30 +179,6 @@ void ActorValueStorage_dtor(int64_t *argument1)
   return;
 }
 }   // namespace f4m_140e25a70
-
-// @f4 0x140e25ae0
-// ActorValueStorage::IsEmpty   actorvaluestorage.cpp:143
-namespace f4m_140e25af0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x10];
-    uint32_t unk10;
-    uint8_t unk14[0x14];
-    uint32_t unk28;
-};
-
-extern "C" bool ActorValueStorage_IsEmpty(TargetStruct* self)
-{
-    if (self->unk10 == 0)
-    {
-        if (self->unk28 == 0)
-        {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140e25af0
 
 // @f4 0x140e25b00
 // ActorValueStorage::GetBaseActorValue   actorvaluestorage.cpp:161
@@ -735,18 +617,6 @@ void ActorValueStorage_LoadGame(CacheObject* self, void* context)
     LoadActorValueData_2(context, &self->m_uField18);
 }
 }   // namespace f4m_140e263a0
-
-// @f4 0x140e26430
-// ActorValueStorage::Revert   actorvaluestorage.cpp:321
-namespace f4m_140e26440 {
-void ActorValueStorage_ClearData();
-
-void ActorValueStorage_Revert(void)
-{
-    ActorValueStorage_ClearData();
-    return;
-}
-}   // namespace f4m_140e26440
 
 // @f4 0x140e26440
 // ActorValueStorage::CopyFrom   actorvaluestorage.cpp:387

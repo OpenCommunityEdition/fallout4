@@ -36,7 +36,9 @@ template BSTScatterTableDefaultKVStorage<unsigned int, BSScript::ErrorLogger::Pe
 template BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, BSScript::ErrorLogger::PerThreadErrorCounts const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSScript::LogEvent> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<BSScript::LogEvent> *>::~BSTArrayIterator();

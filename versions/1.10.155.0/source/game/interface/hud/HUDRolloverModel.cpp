@@ -152,7 +152,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     UI_DEBUG_CALCULATION(hasBuildABotPickRef, [&]() { return spbuildABotPickRef() != nullptr; });
 
     auto getNextPickRef = [&]() -> BSPointerHandle<TESObjectREFR> {
-        BSPointerHandle<TESObjectREFR> hnextPickRef;
+        BSPointerHandle<TESObjectREFR> hnextPickRef(BSUntypedPointerHandle<>::hNull);
         if (hasPlayerActivatePickRef())
             hnextPickRef = hplayerActivatePickRef();
         else if (hasTelekinesisPickRef())

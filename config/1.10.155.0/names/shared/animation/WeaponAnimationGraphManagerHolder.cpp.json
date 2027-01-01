@@ -63,5 +63,21 @@
 "WeaponAnimationGraphManagerHolder_CreateWeaponManager": "?CreateWeaponManager@WeaponAnimationGraphManagerHolder@@QEAA_NPEBDAEAVIAnimationGraphManagerHolder@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl": "?DetachWeaponManagerImpl@WeaponAnimationGraphManagerHolder@@EEAAXAEAVIAnimationGraphManagerHolder@@@Z",
 "WeaponAnimationGraphManagerHolder_dtor": "??1WeaponAnimationGraphManagerHolder@@UEAA@XZ"
+},
+"4": {
+"?IAnimationGraphManagerHolder_SetAnimationGraphTargets@f4m_1408224f0@@YAXPEAX0E@Z": "?SetAnimationGraphTargets@IAnimationGraphManagerHolder@@IEAA_NAEAVNiAVObject@@_N@Z",
+"?IAnimationGraphManagerHolder_UpdateAnimationGraphManager@f4m_140822500@@YAXXZ": "?UpdateAnimationGraphManager@IAnimationGraphManagerHolder@@QEAA_NAEBUBSAnimationUpdateData@@@Z",
+"?WeaponAnimationGraphManagerHolder_TargetWeaponManager@f4m_1408224f0@@YAXPEAX0@Z": "?TargetWeaponManager@WeaponAnimationGraphManagerHolder@@QEAA_NAEAVNiAVObject@@@Z",
+"?WeaponAnimationGraphManagerHolder_UpdateWeaponManager@f4m_140822500@@YAXXZ": "?UpdateWeaponManager@WeaponAnimationGraphManagerHolder@@QEAAXAEBUBSAnimationUpdateData@@@Z",
+"BSAnimationGraphManager_RemoveDependentManager": "?RemoveDependentManager@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"DAT_142c879f0": "??_7?$BSTEventSink@UBSAnimationGraphEvent@@@@6B@",
+"DAT_142d06108": "??_7WeaponAnimationGraphManagerHolder@@6BIAnimationGraphManagerHolder@@@",
+"DAT_142d061f0": "??_7WeaponAnimationGraphManagerHolder@@6B?$BSTEventSink@UBSAnimationGraphEvent@@@@@",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"IAnimationGraphManagerHolder_CreateAnimationGraphManager": "?CreateAnimationGraphManager@IAnimationGraphManagerHolder@@IEAA_NPEBD@Z",
+"IAnimationGraphManagerHolder_dtor": "??1IAnimationGraphManagerHolder@@MEAA@XZ",
+"WeaponAnimationGraphManagerHolder_CreateWeaponManager": "?CreateWeaponManager@WeaponAnimationGraphManagerHolder@@QEAA_NPEBDAEAVIAnimationGraphManagerHolder@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
+"WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl": "?DetachWeaponManagerImpl@WeaponAnimationGraphManagerHolder@@EEAAXAEAVIAnimationGraphManagerHolder@@@Z",
+"WeaponAnimationGraphManagerHolder_dtor": "??1WeaponAnimationGraphManagerHolder@@UEAA@XZ"
 }
 }

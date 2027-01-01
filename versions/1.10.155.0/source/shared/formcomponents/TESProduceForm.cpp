@@ -30,6 +30,15 @@ void UnregisterSink(BSTEventSink<ItemHarvested> *apSink) {
 
 }  // namespace TESHarvestEvent
 
+TESProduceForm::TESProduceForm() {
+    pProduceItem = 0;
+    pHarvestSound = 0;
+    iProduceChance[0] = 0;
+    iProduceChance[1] = 0;
+    iProduceChance[2] = 0;
+    iProduceChance[3] = 0;
+}
+
 void TESProduceForm::InitializeDataComponent() {
     pProduceItem = 0;
     pHarvestSound = 0;

@@ -67,68 +67,6 @@ template<> unsigned ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::GetU
 } }
 }   // namespace f4m_14214d420
 
-// @f4 0x14214d4a0
-// Scaleform::Render::MatrixPoolImpl::HMatrix::GetUserData   render_matrixpool.h:376
-namespace f4m_14214d4b0 {
-// addr: 0x14214d4b0
-// src: reasoned
-
-struct DataA_14214d4b0
-{
-    uint8_t pad[0xf];
-    uint8_t flags;
-};
-
-struct DataB_14214d4b0
-{
-    uint8_t pad[0xf];
-    volatile uint8_t flags;
-};
-
-struct Holder_14214d4b0
-{
-    DataA_14214d4b0* data;
-};
-
-extern uint8_t DAT_143872fd3[];
-
-void* MatrixPoolImpl_HMatrix_GetUserData(Holder_14214d4b0** holder)
-{
-    DataA_14214d4b0* data = (*holder)->data;
-    if ((data->flags & 8) == 0)
-        return nullptr;
-    DataB_14214d4b0* other = (DataB_14214d4b0*)data;
-    uint32_t entry = DAT_143872fd3[(other->flags & 0xf) * 5];
-    return (uint8_t*)data + ((int64_t)(int32_t)(entry << 4) + 0x10);
-}
-}   // namespace f4m_14214d4b0
-
-// @f4 0x14214d4e0
-// Scaleform::Render::MatrixPoolImpl::DataHeader::GetUserDataPtr   render_matrixpool.h:239
-namespace f4m_14214d4f0 {
-extern uint8_t DAT_143872fd3[];
-
-int64_t MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t argument1)
-{
-  return (int64_t)
-         (int)((uint32_t)(uint8_t)(DAT_143872fd3)[(uint64_t)(*(uint8_t *)(argument1 + 0xf) & 0xf) * 5] << 4) +
-         0x10 + argument1;
-}
-}   // namespace f4m_14214d4f0
-
-// @f4 0x14214d510
-// Scaleform::Render::MatrixPoolImpl::EntryHandle::GetUserDataPtr   render_matrixpool.h:268
-namespace f4m_14214d520 {
-extern uint8_t DAT_143872fd3[];
-
-int64_t MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *argument1)
-{
-  return (int64_t)
-         (int)((uint32_t)(uint8_t)(DAT_143872fd3)[(uint64_t)(*(uint8_t *)(*argument1 + 0xf) & 0xf) * 5] << 4)
-         + 0x10 + *argument1;
-}
-}   // namespace f4m_14214d520
-
 // @f4 0x14214d550
 // Scaleform::Render::HAL::GetViewportScaling   render_hal.h:690
 namespace f4m_14214d560 {

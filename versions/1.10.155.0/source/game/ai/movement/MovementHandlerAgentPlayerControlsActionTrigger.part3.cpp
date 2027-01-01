@@ -54,66 +54,6 @@ void MovementHandlerAgentPlayerControlsActionTrigger_Activate(HandleWatcher* wat
 }
 }   // namespace f4m_140f38e40
 
-// @f4 0x140f39450
-// BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::Create   bstcreatefactory.h:110
-namespace f4m_140f39460 {
-// BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger, MovementAgent>::Create: allocates the
-// 0x28-byte agent from the engine heap, runs the MovementHandlerAgent base constructor, installs the derived
-// primary and secondary vtables, then zeroes the agent's own trailing field.
-// src: reasoned name unknown; kept as the placeholder.
-
-extern uint8_t DAT_1438cc980[];   // the engine heap
-extern int32_t DAT_1438cce00;     // its initialisation state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-void MovementHandlerAgent_ctor(void* agent) throw();   // MovementHandlerAgent base constructor
-
-extern const uint8_t DAT_142d47d68[];   // MovementHandlerAgentPlayerControlsActionTrigger primary vtable
-extern const uint8_t DAT_142d47de0[];   // its secondary vtable
-
-// The MovementHandlerAgent part with the derived vtables installed.
-struct AgentBase140f39460 {
-    AgentBase140f39460()
-    {
-        MovementHandlerAgent_ctor(this);
-        vtable = DAT_142d47d68;
-        vtable18 = DAT_142d47de0;
-    }
-
-    const void* vtable;     // 00
-    uint8_t unk08[0x10];    // 08
-    const void* vtable18;   // 18
-};
-
-// Zero-initialised 32-bit field owned by the derived agent.
-struct Field140f39460 {
-    Field140f39460() : value(0) {}
-
-    uint32_t value;
-};
-
-struct Agent140f39460 : public AgentBase140f39460 {
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(DAT_1438cc980, size, 0, false);
-    }
-
-    Field140f39460 unk20;   // 20
-};
-
-struct Creator140f39460 {
-    Agent140f39460* BSTDerivedCreator_Create();
-};
-
-Agent140f39460* Creator140f39460::BSTDerivedCreator_Create()
-{
-    return new Agent140f39460;
-}
-}   // namespace f4m_140f39460
-
 // @f4 0x142aaec50
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aaec60 {
@@ -176,17 +116,3 @@ void DestroyNiPtrArray_142be51a0() {
     }
 }
 }   // namespace f4m_142be51a0
-
-// @f4 0x142be5220
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentPlayerControlsActionTrigger''
-namespace f4m_142be5230 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c69048;
-extern void* DAT_145ad3a00;
-
-void destroy_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger()
-{
-    DAT_145ad3a00 = &DAT_142c69048;
-}
-}   // namespace f4m_142be5230

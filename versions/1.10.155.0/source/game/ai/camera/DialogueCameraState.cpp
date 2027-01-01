@@ -1,19 +1,26 @@
+#include <intrin.h>
 #include "bscore/bssimplelist.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/ai/camera/dialoguecamerastate.h"
 #include "game/ai/camera/thirdpersonstate.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/camera/tescamera.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-namespace { extern bool bDelayClearData; }
 extern SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras;
+namespace { extern bool bDelayClearData; }
 namespace { extern unsigned int iInputLayerID; }
 
 SettingT<INISettingCollection> fDialogueCameraNextSceneDelay("fDialogueCameraNextSceneDelay:Dialogue", 0.75f);
@@ -37,6 +44,29 @@ SettingT<INISettingCollection> fDialogueCameraPlayerDesiredDist2ndWay("fDialogue
 SettingT<INISettingCollection> fDialogueCameraPlayerForceResponseDelay("fDialogueCameraPlayerForceResponseDelay:Dialogue", 1.0f);
 SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras("bDialogueCaemraPlayerShootCameras:Dialogue", false);
 SettingT<INISettingCollection> fDialogueCameraPlayerRotBlendOutTime("fDialogueCameraPlayerRotBlendOutTime:Dialogue", 70.0f);
+
+DialogueCameraState::DialogueCameraState(TESCamera &arCamera, unsigned int auiID) : ThirdPersonState(arCamera, auiID),
+    fCameraTimer(0.0f), fCameraMinTimer(0.0f), pCameraList(0), pCamera(0), pImagespaceMod(0), fPlaybackTimer(0.0f),
+    fNextSceneTimer(0.0f), pCameraPath(0), eDialogueCameraAction(0), eDialogueNewCameraAction(0), fDialoguePathMaxTime(0.0f),
+    pForceCameraPath(0), uiShootActionsAvailable(0), uiShootActionsPlayed(0), CamRotation(NiPoint3::ZERO),
+    CamTranslation(NiPoint3::ZERO), PlayerStartingPos(NiPoint3::ZERO), bPlayerControlsReenabled(false) {
+    bool DVar = bDialgoueCameraPlayShootCameras.uValue.b;
+    bChangedSpeakerAndListener = false;
+    bEnteredFrom1stP = false;
+    bAllow1stP = true;
+    bPlayingEventCam = false;
+    bPlayOpening = DVar;
+}
+
+DialogueCameraState::~DialogueCameraState() {
+    ClearData();
+    TESObjectREFR *primary = spDialoguePrimary;
+    TESObjectREFR *listener = spDialogueListener;
+    TESObjectREFR *speaker = spDialogueSpeaker;
+    TESObjectREFR *target = spDialogueTarget;
+    Actor *player = spDialoguePlayer;
+    NiAVObject *animatedBone = spAnimatedBone;
+}
 
 void DialogueCameraState::UpdateNumCameraShootActions() {
     uiShootActionsAvailable = 0;
@@ -111,6 +141,20 @@ void DialogueCameraState::SetEnteredFrom1stP(bool abEnteredFrom1stP) {
 
 void DialogueCameraState::SetAllow1stP(bool abAllow1stP) {
     bAllow1stP = abAllow1stP;
+}
+
+void DialogueCameraState::PlayEventCamera(BGSCameraShot *apCamera, TESObjectREFR *apLocationRef, TESObjectREFR *apTargetRef) {
+    spDialogueEventCamRef = apLocationRef;
+    spDialogueEventCamTargetRef = apTargetRef;
+    if (pCamera)
+        pCamera->FreeCamera();
+    pCamera = apCamera;
+    fCameraTimer = 0.0f;
+    fCameraMinTimer = 0.0f;
+    pCameraPath = 0;
+    pCameraList = 0;
+    eDialogueCameraAction = eDialogueNewCameraAction = apCamera->GetCameraAction();
+    bChangedSpeakerAndListener = false;
 }
 
 void DialogueCameraState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

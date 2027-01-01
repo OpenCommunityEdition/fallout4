@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkFreeList.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkFreeList;
+
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/memory/allocator/freelist/hkfreelist.h"

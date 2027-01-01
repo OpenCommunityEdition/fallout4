@@ -1,16 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ExamineMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) ShowingFeaturedItemVaultBoyEvent;
-namespace InventoryInterface { class __declspec(dllexport) Handle; }
-class __declspec(dllexport) ExamineConfirmMenu;
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-class __declspec(dllexport) Inventory3DManager;
-class __declspec(dllexport) WorkbenchMenuBase;
-class __declspec(dllexport) BGSMessage;
-class __declspec(dllexport) PipboyManager;
-class __declspec(dllexport) PlayerControls;
-class __declspec(dllexport) ImageSpaceEffectTemporalAA;
-
 #include <memory>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
@@ -31,26 +20,19 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "bsmenu/menucursor.h"
 #include "bsmenu/tmenufactory.h"
 #include "bsmenu/uimessage.h"
-#include "bsshader/imagespaceeffecttemporalaa.h"
 #include "bssystem/bstsmartpointer.h"
-#include "game/ai/movement/playercontrols.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/inventory3dmanager.h"
-#include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/examinemenu.local.h"
 #include "game/interface/menus/workbenchmenubase.h"
-#include "game/interface/pipboymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
-#include "scaleform/gfx/gfx_player.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
-#include "shared/tesforms/gameplay/bgsmessage.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -92,6 +74,7 @@ template unsigned int Find<unsigned short, BSTSmallArrayHeapAllocator<8>, unsign
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<MiscItemFinder>(MiscItemFinder &) const;
 template void BGSInventoryList::ForEach<MiscItemFinder>(MiscItemFinder &) const;
 template void TESObjectREFR::ForEachInventoryItem<MiscItemFinder>(MiscItemFinder &, bool) const;
+template void BGSTypedFormValuePair::ForEachPair<ExamineMenu::ComponentBuilderFunctor>(ExamineMenu::ComponentBuilderFunctor const &, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> const *);
 template BGSComponent * GetFormAsTypeChecked<BGSComponent>(TESForm *);
 template void BSTGlobalEvent::Notify<ShowingFeaturedItemVaultBoyEvent>(ShowingFeaturedItemVaultBoyEvent const &);
 template TESObjectARMO * BGSDefaultObject::QFormT<TESObjectARMO>() const;

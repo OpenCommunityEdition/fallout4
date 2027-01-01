@@ -1112,42 +1112,6 @@ bool CombatCoverUtilities::CheckCover(const CombatCoverEdge& arCoverEdge, const 
 }
 }   // namespace f4m_14100db40
 
-// @f4 0x14100de40
-// CombatCoverUtilities::CalculateLedgeCoverDistance   combatcoverutilities.cpp:2282
-namespace f4m_14100de50 {
-class CombatCoverEdge {
-public:
-    char unknown00[0x18];
-    NiPoint3 start;
-    NiPoint3 end;
-    char unknown30[0xC];
-    NiPoint3 direction;
-};
-
-class CombatCoverUtilities {
-public:
-    static float CalculateLedgeCoverDistance(const CombatCoverEdge& edge, float edgePosition, const NiPoint3& location, float height);
-};
-
-template <class T>
-inline T Min(T a, T b) {
-    return a < b ? a : b;
-}
-
-// src: PC_PDB_2019 0x14100de50
-float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge& edge, float edgePosition, const NiPoint3& location, float height)
-{
-    float ledgeZ = Min(edge.start.z, edge.end.z);
-    if (location.z < ledgeZ + height) {
-        float dx = edge.start.x + edge.direction.x * edgePosition - location.x;
-        float dy = edge.start.y + edge.direction.y * edgePosition - location.y;
-        float distance = sqrtf(dy * dy + dx * dx);
-        return distance * height / (ledgeZ - location.z);
-    }
-    return FLT_MAX;
-}
-}   // namespace f4m_14100de50
-
 // @f4 0x14100e1c0
 // CombatCoverUtilities::CalculateCoverLocations   combatcoverutilities.cpp:2528
 namespace f4m_14100e1d0 {
@@ -1542,51 +1506,6 @@ bool CheckCoverLocation(const Actor *apActor,
 }
 } // namespace CombatCoverActorUtilities
 }   // namespace f4m_141011200
-
-// @f4 0x141012210
-// CombatPathingGoalPolicyFindCover::GetHeuristic   combatcoverutilities.cpp:3057
-namespace f4m_141012220 {
-struct Shape
-{
-    uint8_t unknown000[0x18];
-    float innerRadius;
-    float outerRadius;
-    uint8_t unknown020[0x2c];
-    float centerX;
-    float centerY;
-    float centerZ;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    Shape* shape;
-};
-
-struct Point
-{
-    uint8_t unknown000[0x10];
-    float x;
-    float y;
-    float z;
-};
-
-float CombatPathingGoalPolicyFindCover_GetHeuristic(Object* object, const Point& point)
-{
-    Shape* shape = object->shape;
-    float dx = point.x - shape->centerX;
-    float dy = point.y - shape->centerY;
-    float dz = point.z - shape->centerZ;
-    float distanceSquared = dx * dx + dy * dy + dz * dz;
-    float innerRadius = shape->innerRadius;
-    if (distanceSquared < innerRadius * innerRadius)
-        return innerRadius - sqrtf(distanceSquared);
-    float outerRadius = shape->outerRadius;
-    if (distanceSquared > outerRadius * outerRadius)
-        return sqrtf(distanceSquared) - outerRadius;
-    return 0.0f;
-}
-}   // namespace f4m_141012220
 
 // @f4 0x141012920
 // CombatEnterCoverPathController::Fail   combatcoverutilities.cpp:3204

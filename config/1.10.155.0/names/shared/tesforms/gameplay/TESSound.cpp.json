@@ -7,9 +7,6 @@
 "?destroy_sSoundFactory@f4m_142b6cfb0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sSoundFactory''",
 "?sSoundFactory_f@f4m_142b6cfb0@@3V?$ConcreteFormFactory@VTESSound@f4m_142b6cfb0@@$0BC@@1@A": "sSoundFactory"
 },
-"3": {
-"?DirectX_g_XMIdentityR3@@3T__m128@@B": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B"
-},
 "4": {
 "??$GetChunkDataStructStream@URepeaterData@TESSoundDefs@f4m_140559b40@@@TESFile@f4m_140559b40@@QEAA_NAEAURepeaterData@TESSoundDefs@1@@Z": "??$GetChunkDataStructStream@URepeaterData@TESSoundDefs@@@TESFile@@QEAA_NAEAURepeaterData@TESSoundDefs@@@Z",
 "??$GetChunkDataStructStream@URepeaterData@TESSoundDefs@f4m_14055a1e0@@@TESFile@f4m_14055a1e0@@QEAA_NAEAURepeaterData@TESSoundDefs@1@@Z": "??$GetChunkDataStructStream@URepeaterData@TESSoundDefs@@@TESFile@@QEAA_NAEAURepeaterData@TESSoundDefs@@@Z",

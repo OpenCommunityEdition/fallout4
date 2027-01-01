@@ -113,44 +113,6 @@ void SetLockedPoint(void *object, const NiPoint3 &point) {
 }
 }   // namespace f4m_140f3c180
 
-// @f4 0x140f3c1d0
-// MovementPlannerAgentDirectControl::SetTargetSpeed   movementplanneragentdirectcontrol.cpp:163
-namespace f4m_140f3c1e0 {
-void BSReadWriteLock_LockForWrite(void* object);
-void BSReadWriteLock_UnlockWrite(void* object);
-
-struct ScopedWriteLock_140f3c1e0
-{
-    ScopedWriteLock_140f3c1e0(void* lock) : held(lock)
-    {
-        BSReadWriteLock_LockForWrite(lock);
-    }
-
-    ~ScopedWriteLock_140f3c1e0()
-    {
-        if (held != 0)
-            BSReadWriteLock_UnlockWrite(held);
-    }
-
-    void* held;
-};
-
-struct Owner140f3c1e0_140f3c1e0
-{
-    char pad00[0x30];
-    void* unk30;
-    char pad38[0x18];
-    float unk50;
-};
-
-void MovementPlannerAgentDirectControl_SetTargetSpeed(Owner140f3c1e0_140f3c1e0* self, float value)
-{
-    ScopedWriteLock_140f3c1e0 lock((void*)&self->unk30);
-
-    self->unk50 = value;
-}
-}   // namespace f4m_140f3c1e0
-
 // @f4 0x140f3c2b0
 // MovementPlannerAgentDirectControl::ClearTargetMovement   movementplanneragentdirectcontrol.cpp:180
 namespace f4m_140f3c2c0 {
@@ -275,17 +237,3 @@ uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(Object* self)
     return &self->field40;
 }
 }   // namespace f4m_140f3c360
-
-// @f4 0x142be54b0
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementPlannerAgentDirectControl''
-namespace f4m_142be54c0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c69048;
-extern void* DAT_145ad3b28;
-
-void destroy_autoRegisterMovementPlannerAgentDirectControl()
-{
-    DAT_145ad3b28 = &DAT_142c69048;
-}
-}   // namespace f4m_142be54c0

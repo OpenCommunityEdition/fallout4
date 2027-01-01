@@ -6,40 +6,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x140146e50
-// BGSPickupPutdownSounds::CopyComponent   bgspickupputdownsounds.cpp:75
-namespace f4m_140146e60 {
-class BaseFormComponent
-{
-public:
-    virtual void unknown000();
-};
-
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unknown008;
-    uint64_t unknown010;
-};
-
-struct SoundFields
-{
-    uint8_t unknown000[8];
-    uint64_t unknown008;
-    uint64_t unknown010;
-};
-
-void BGSPickupPutdownSounds_CopyComponent(SoundFields* object, BaseFormComponent* source)
-{
-    BGSPickupPutdownSounds* sounds = dynamic_cast<BGSPickupPutdownSounds*>(source);
-    if (sounds)
-    {
-        object->unknown008 = sounds->unknown008;
-        object->unknown010 = sounds->unknown010;
-    }
-}
-}   // namespace f4m_140146e60
-
 // @f4 0x140146ea0
 // BGSPickupPutdownSounds::InitComponent   bgspickupputdownsounds.cpp:106
 namespace f4m_140146eb0 {

@@ -36,7 +36,9 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMat
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template ConcreteFormFactory<BGSMaterialSwap, 145>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMaterialSwap, 145, 111, 4>::ConcreteObjectFormFactory(char const *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<char const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTDefaultScatterTable<BSFixedString, BGSMaterialSwap::Entry>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, BGSMaterialSwap::Entry, ::BSTDefaultScatterTable>::~BSTHashMap();

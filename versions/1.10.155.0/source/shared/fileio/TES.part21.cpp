@@ -402,17 +402,6 @@ void TES_CleanupTemporaryParticleCache(Owner_1400fdd90* self)
 }
 }   // namespace f4m_1400fdd90
 
-// @f4 0x1400fde50
-// TES::SetAllowUnusedPurge   tes.cpp:8823
-namespace f4m_1400fde60 {
-struct Obj {
-    char m_pad[0xca];
-    unsigned char m_value;
-};
-
-void TES_SetAllowUnusedPurge(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1400fde60
-
 // @f4 0x1400fde60
 // TES::GetNavMeshInfoMap   tes.cpp:8828
 namespace f4m_1400fde70 {

@@ -83,37 +83,6 @@ void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short au
 
 }   // namespace f4m_140d6e4c0
 
-// @f4 0x140d704d0
-// Actor::GetLocationOnActor   actor.cpp:20077
-namespace f4m_140d704e0 {
-uint64_t ActorState_DoGetMoveModeBits(uint64_t, uint32_t);
-float TESObjectREFR_GetRelevantWaterHeight(uint64_t);
-uint64_t AIProcess_GetLocationOffsetByWaterLevel(uint64_t, uint64_t);
-
-extern float DAT_142c4b1f4;
-
-uint64_t Actor_GetLocationOnActor(uint64_t arg1)
-{
-    const uint64_t callResult211 = ActorState_DoGetMoveModeBits((arg1 + 0x128), 0x400);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
-        const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(arg1);
-        const float value381 = DAT_142c4b1f4;
-        if (!(callResult331 == value381)) {
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
-            if (!(value471 == 0)) {
-                return AIProcess_GetLocationOffsetByWaterLevel(value471, arg1);
-            } else {
-                return arg1 + 0xd0;
-            }
-        } else {
-            return arg1 + 0xd0;
-        }
-    } else {
-        return arg1 + 0xd0;
-    }
-}
-}   // namespace f4m_140d704e0
-
 // @f4 0x140d70860
 // Actor::InitLightingPropertyPtr   actor.cpp:20599
 namespace f4m_140d70870 {
@@ -840,70 +809,6 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
 }
 }   // namespace f4m_140d75b80
 
-// @f4 0x140d7a0f0
-// Actor::GetActorValuePercentage   actor.cpp:12040
-namespace f4m_140d7a100 {
-// The element type whose share of the total weight is being computed.
-struct ShareKey;
-
-// Embedded weight table: reports a per-key weight and the total weight.
-struct WeightTable
-{
-    virtual void Unused();                        // vtable slot 0
-    virtual float WeightOf(const ShareKey *key);   // vtable slot 1
-    virtual float TotalWeight();                  // vtable slot 2
-};
-
-// Holder whose weight table lives at offset 0x58.
-struct WeightHolder
-{
-    char pad_0000[0x58];
-    WeightTable table;  // at 0x58
-};
-
-// Returns key's share of the total weight, or 1.0 when the total is zero.
-float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
-{
-    float total = holder->table.TotalWeight();
-    if (total != 0.0f)
-        return holder->table.WeightOf(key) / total;
-    return 1.0f;
-}
-}   // namespace f4m_140d7a100
-
-// @f4 0x140d7a160
-// Actor::GetActorValuePercentage   actor.cpp:12051
-namespace f4m_140d7a170 {
-extern const float DAT_142c48d60; // 1.0
-
-// An embedded scale source: slot 2 returns the divisor.
-struct Scale_140d7a170
-{
-    virtual void  unk00();
-    virtual void  unk01();
-    virtual float Get(); // slot 2
-};
-
-struct Object_140d7a170
-{
-    float Actor_GetActorValuePercentage_2(void* unused, float value);
-
-    uint8_t         unk00[0x58];
-    Scale_140d7a170 scale; // 0x58
-};
-
-// The value divided by the scale, or 1 when the scale is zero.
-float Object_140d7a170::Actor_GetActorValuePercentage_2(void* unused, float value)
-{
-    float d = scale.Get();
-    if (d != 0.0f)
-    {
-        return value / d;
-    }
-    return DAT_142c48d60;
-}
-}   // namespace f4m_140d7a170
-
 // @f4 0x140d7a1b0
 // Actor::GetStaminaPercentage   actor.cpp:12058
 namespace f4m_140d7a1c0 {
@@ -1066,26 +971,6 @@ float Actor::GetHealthPercentage(float afValue) const
 }
 }   // namespace f4m_140d7a310
 
-// @f4 0x140d7a4d0
-// Actor::GetPercentVoiceDone   actor.cpp:16372
-namespace f4m_140d7a4e0 {
-extern "C" float DAT_142c4b7a8;
-
-extern "C" float Actor_GetPercentVoiceDone(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    float a = *reinterpret_cast<float*>(p + 0x390);
-    float zero = 0.0f;
-    if (a > zero) {
-        float b = *reinterpret_cast<float*>(p + 0x38C);
-        if (b > zero && b < a) {
-            return ((a - b) / a) * DAT_142c4b7a8;
-        }
-    }
-    return zero;
-}
-}   // namespace f4m_140d7a4e0
-
 // @f4 0x140d7a5c0
 // Actor::GetSpeedMult   actor.cpp:2901
 namespace f4m_140d7a5d0 {
@@ -1128,55 +1013,6 @@ float Object_140d7a5d0::Actor_GetSpeedMult()
     return DAT_142c48d60;
 }
 }   // namespace f4m_140d7a5d0
-
-// @f4 0x140d7a610
-// Actor::GetAnimationMult   actor.cpp:2911
-namespace f4m_140d7a620 {
-class SingletonData {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* key;
-};
-
-SingletonData* BSTSingletonImplicit_QInstance();
-
-class ValueProvider {
-public:
-    virtual void v000();
-    virtual float GetValue(void* key);
-};
-
-class PercentOwner {
-public:
-    float Actor_GetAnimationMult();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    ValueProvider provider;
-};
-
-// Returns the provider's value for the singleton's key as a fraction (percent / 100), or 1 when it is zero.
-float PercentOwner::Actor_GetAnimationMult()
-{
-    void* key = BSTSingletonImplicit_QInstance()->key;
-    float result = fabsf(provider.GetValue(key)) * 0.01f;
-    return result != 0.0f ? result : 1.0f;
-}
-}   // namespace f4m_140d7a620
 
 // @f4 0x140d7a6b0
 // Actor::Process   actor.cpp:5837
@@ -2748,74 +2584,6 @@ float Actor_GetStanceEyeLevel(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_140d86da0
 
-// @f4 0x140d86e30
-// Actor::GetStanceLookingHeight   actor.cpp:5350
-namespace f4m_140d86e40 {
-extern "C" float Actor_GetStanceLocationHeight(void* self, int a, void* key);
-extern "C" float AIProcess_GetStanceHeight(void* holder, void* key);
-extern "C" float Actor_GetHeight(void* self);
-extern "C" float DAT_14371c620;
-
-struct Cls_140d86e40 {
-    uint8_t unk00[0x300];
-    void* unk300;
-};
-
-extern "C" float Actor_GetStanceLookingHeight(Cls_140d86e40* self, void* key)
-{
-    float result = Actor_GetStanceLocationHeight(self, 2, key);
-    if (!(result > 0.0f)) {
-        void* holder = self->unk300;
-        if (holder != nullptr) {
-            result = AIProcess_GetStanceHeight(holder, key);
-            if (result == 0.0f) {
-                result = Actor_GetHeight(self);
-            }
-        } else {
-            result = Actor_GetHeight(self);
-        }
-        result = result * DAT_14371c620;
-    }
-    return result;
-}
-}   // namespace f4m_140d86e40
-
-// @f4 0x140d86f20
-// Actor::IsPointDeepUnderWater   actor.cpp:5384
-namespace f4m_140d86f30 {
-struct Range {
-    uint8_t pad0[0x8];
-    float threshold;
-};
-
-extern "C" float TESObjectREFR_GetRelevantWaterHeight();
-extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
-extern "C" float Actor_GetHeight(void*);
-
-extern "C" float Actor_IsPointDeepUnderWater(void* self, Range* range, void* actor)
-{
-    float value = 0.0f;
-    if (actor != nullptr)
-    {
-        TESObjectCELL_GetWaterHeight(actor, range, &value);
-    }
-    else
-    {
-        value = TESObjectREFR_GetRelevantWaterHeight();
-    }
-    if (value > range->threshold)
-    {
-        float span = Actor_GetHeight(self);
-        if (span == 0.0f)
-        {
-            return 0.0f;
-        }
-        return (value - range->threshold) / span;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_140d86f30
-
 // @f4 0x140d872e0
 // Actor::GetNormalizedSpeedFromMoveMode   actor.cpp:14416
 namespace f4m_140d872f0 {
@@ -2989,100 +2757,6 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
     return 1.0f;
 }
 }   // namespace f4m_140d872f0
-
-// @f4 0x140d87560
-// Actor::GetNormalizedAcceleration   actor.cpp:14466
-namespace f4m_140d87570 {
-extern float DAT_142c48d60;
-
-struct Target
-{
-    uint8_t unknown000[0x1a4];
-    float unknown1a4;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x418];
-    Target* unknown418;
-};
-
-float Actor_GetNormalizedAcceleration(Object* object)
-{
-    float result = DAT_142c48d60;
-    Target* target = object->unknown418;
-    if (target != nullptr)
-    {
-        if (target->unknown1a4 != 0.0f)
-        {
-            result = result / target->unknown1a4;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140d87570
-
-// @f4 0x140d87590
-// Actor::GetNormalizedDeceleration   actor.cpp:14478
-namespace f4m_140d875a0 {
-struct Child
-{
-    uint8_t unknown000[0x1a8];
-    float unknown1a8;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x418];
-    Child* unknown418;
-};
-
-extern float DAT_142c48d60;
-
-float Actor_GetNormalizedDeceleration(Object* object)
-{
-    float result = DAT_142c48d60;
-    Child* child = object->unknown418;
-    if (child != nullptr && child->unknown1a8 != 0.0f)
-    {
-        result /= child->unknown1a8;
-    }
-    return result;
-}
-}   // namespace f4m_140d875a0
-
-// @f4 0x140d875c0
-// Actor::GetNormalizedAngleAcceleration   actor.cpp:14490
-namespace f4m_140d875d0 {
-struct Value
-{
-    uint8_t unknown000[0x1d0];
-    float unknown1d0;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x418];
-    Value* unknown418;
-};
-
-extern float DAT_142c48d60;
-
-float Actor_GetNormalizedAngleAcceleration(Object* object)
-{
-    float result = DAT_142c48d60;
-    Value* value = object->unknown418;
-    if (value != NULL)
-    {
-        float divisor = value->unknown1d0;
-        if (divisor != 0.0f)
-        {
-            result = result / divisor;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140d875d0
 
 // @f4 0x140d888b0
 // Actor::ShouldTalkTo   actor.cpp:11797
@@ -3359,56 +3033,6 @@ float Actor_SetBanking(Self* self, float x)
     return TESObjectREFR_SetAngleOnReferenceY(self, x);
 }
 }   // namespace f4m_140d984d0
-
-// @f4 0x140d98510
-// Actor::ModBanking   actor.cpp:28264
-namespace f4m_140d98520 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-extern float DAT_142c4cd98;
-extern float DEG_TO_RAD;
-
-class TESObjectREFR
-{
-public:
-    void SetAngleOnReferenceY(float angle);
-};
-
-struct Object
-{
-    uint8_t unknown000[0x274];
-    float unknown274;
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    void Actor_ModBanking(float angle);
-
-    uint8_t unknown000[0xc4];
-    float unknown0c4;
-    uint8_t unknown0c8[0x350];
-    Object* unknown418;
-};
-
-void Actor::Actor_ModBanking(float angle)
-{
-    Object* object = unknown418;
-    angle += unknown0c4;
-    float limit;
-    if (object)
-        limit = object->unknown274;
-    else
-        limit = DAT_142c4cd98;
-    limit *= DEG_TO_RAD;
-    float negLimit = -limit;
-    if (angle > limit)
-        angle = limit;
-    else if (angle < negLimit)
-        angle = negLimit;
-    SetAngleOnReferenceY(angle);
-}
-}   // namespace f4m_140d98520
 
 // @f4 0x140d9cbf0
 // Actor::IsSkinnedToLimb   actor.cpp:22941
@@ -4002,72 +3626,6 @@ void Actor::UpdateVoiceTimer(bool force)
 }
 }   // namespace f4m_140da9af0
 
-// @f4 0x140dab4c0
-// Actor::CalculateViewDelta   actor.cpp:29569
-namespace f4m_140dab4d0 {
-// src: reasoned name; three coordinates passed to the direction calculation.
-struct DirectionVector {
-    float x;
-    float y;
-    float z;
-};
-
-struct PositionedObject;
-
-// src: reasoned name; the object's table of virtual operations.
-struct PositionedObjectVTable {
-    float (*operations[230])(PositionedObject*);
-};
-
-// src: reasoned name; only the position and virtual orientation are understood.
-struct PositionedObject {
-    PositionedObjectVTable* vtable;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    uint64_t unknownA8;
-    uint64_t unknownB0;
-    uint64_t unknownB8;
-    uint64_t unknownC0;
-    uint64_t unknownC8;
-    DirectionVector position;
-};
-
-extern float NiPoint3_GetZAngleFromVector(const DirectionVector* direction);
-extern float GetAngleDelta_f(float orientation, float direction);
-
-// src: reasoned name; absolute horizontal heading difference to a position.
-float Actor_CalculateViewDelta(PositionedObject* object, const DirectionVector* target)
-{
-    DirectionVector direction;
-    direction.x = target->x - object->position.x;
-    direction.y = target->y - object->position.y;
-    direction.z = target->z - object->position.z;
-    if (direction.x == 0.0f && direction.y == 0.0f)
-        return 0.0f;
-    float heading = NiPoint3_GetZAngleFromVector(&direction);
-    float orientation = object->vtable->operations[229](object);
-    return fabsf(GetAngleDelta_f(orientation, heading));
-}
-}   // namespace f4m_140dab4d0
-
 // @f4 0x140dab550
 // Actor::CalculateViewDelta   actor.cpp:29581
 namespace f4m_140dab560 {
@@ -4509,30 +4067,6 @@ float Actor::CalculateAimDelta(const NiPoint3& arPoint) const
     return fabs(GetAngleDelta(fHeading, fAngle));
 }
 }   // namespace f4m_140dab8b0
-
-// @f4 0x140dab930
-// Actor::CanAimAtPoint   actor.cpp:29643
-namespace f4m_140dab940 {
-class Actor
-{
-public:
-    bool GetHeadingFixed() const;
-    bool IsPointInCurrentAimCone(const NiPoint3& arPoint) const;
-    float CalculateAimDelta(const NiPoint3& arPoint) const;
-    bool CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const;
-};
-
-// src: PC_PDB_2019 0x140dab940
-bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
-{
-    if (CalculateAimDelta(arPoint) < afMaxRotation * 2.0f * 0.5f)
-    {
-        if (!GetHeadingFixed() || IsPointInCurrentAimCone(arPoint))
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_140dab940
 
 // @f4 0x140dab9e0
 // Actor::IsPointInHeadingCone   actor.cpp:29664
@@ -5658,94 +5192,6 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
 }
 }   // namespace f4m_140db62f0
 
-// @f4 0x140db6eb0
-// Actor::GetAimHeading   actor.cpp:34571
-namespace f4m_140db6ec0 {
-class NiPoint3 {
-public:
-    float GetZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
-
-class CombatUtilities {
-public:
-    static NiPoint3& CalculateHeadingVector(float heading, float pitch, const NiPoint3& rotation,
-                                            NiPoint3& headingVector);
-};
-
-// Unmodeled virtual methods before the slots used here.
-template <unsigned Index>
-class AnimationSlot;
-
-template <unsigned Count>
-class AnimationSlots : public AnimationSlots<Count - 1> {
-    virtual void Unmodeled(AnimationSlot<Count>*);
-};
-
-template <>
-class AnimationSlots<0> {
-    virtual void Unmodeled(AnimationSlot<0>*);
-};
-
-class IAnimationGraphManagerHolder : public AnimationSlots<15> {
-public:
-    virtual bool GetGraphVariable(unsigned id, float& value) const;
-};
-
-class TESObjectREFR : public AnimationSlots<141> {
-public:
-    virtual bool IsThirdPerson() const;
-
-private:
-    unsigned char unmodeledReferenceState[0x40];
-};
-
-class Actor : public TESObjectREFR, public IAnimationGraphManagerHolder {
-public:
-    NiPoint3& GetActorRotation(NiPoint3& rotation) const;
-    float GetLooking() const;
-    float GetAimHeading() const;
-};
-
-extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer;
-
-enum AimGraphVariable {
-    kAimHeading = 0x16,
-    kAimPitch = 0x17
-};
-
-// src: PC_PDB_2019 0x140db6ec0
-float Actor::GetAimHeading() const {
-    float headingOffset = 0.0f;
-    NiPoint3 rotation;
-    GetActorRotation(rotation);
-    if (rotation.x == 0.0f && rotation.y == 0.0f) {
-        GetGraphVariable(kAimHeading, headingOffset);
-        return rotation.z - headingOffset;
-    }
-
-    float heading = 0.0f;
-    float pitch = 0.0f;
-    if (this == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson()) {
-        heading = 0.0f;
-        pitch = GetLooking();
-    } else if (GetGraphVariable(kAimHeading, heading) && GetGraphVariable(kAimPitch, pitch)) {
-        heading = -heading;
-        pitch = -pitch;
-    } else {
-        return rotation.z;
-    }
-
-    NiPoint3 headingVector;
-    CombatUtilities::CalculateHeadingVector(heading, pitch, rotation, headingVector);
-    return headingVector.GetZAngleFromVector();
-}
-}   // namespace f4m_140db6ec0
-
 // @f4 0x140db7000
 // Actor::GetAimLooking   actor.cpp:34601
 #pragma push_macro("VF")
@@ -6829,28 +6275,6 @@ void Actor::UpdateSprinting() {
   }
 }
 }   // namespace f4m_140dc2c40
-
-// @f4 0x140dc30d0
-// Actor::DoGetEulerAngles   actor.cpp:6958
-namespace f4m_140dc30e0 {
-extern float DAT_142c48d68;
-
-uint32_t Actor_DoGetEulerAngles(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 - 0x68);
-    const float value31 = DAT_142c48d68;
-    *reinterpret_cast<uint32_t*>(arg2) = value1;
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(arg1 - 0x64);
-    const float value161 = *reinterpret_cast<const float*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value131;
-    const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1 - 0x60);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value221;
-    if (!(value31 != value161)) {
-        *reinterpret_cast<uint32_t*>(arg2) = 0;
-    }
-    return value221;
-}
-}   // namespace f4m_140dc30e0
 
 // @f4 0x140dc31c0
 // Actor::DoGetCurrentSpeed   actor.cpp:6985

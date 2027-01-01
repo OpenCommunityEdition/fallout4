@@ -5,6 +5,7 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 namespace DirectX { struct __declspec(dllexport) XMVECTORU32; }
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) NiTransform;
 class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BSGeometrySegmentSharedData;

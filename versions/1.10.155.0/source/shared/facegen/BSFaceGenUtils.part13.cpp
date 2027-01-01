@@ -200,55 +200,6 @@ BSFixedString* BSFaceGenUtils_GetFaceGenMorphText(uint32_t index)
 }
 }   // namespace f4m_140687a70
 
-// @f4 0x140687ad0
-// BSFaceGenUtils::GetFaceGenMorphFromText   bsfacegenutils.cpp:167
-namespace f4m_140687ae0 {
-// Interned string: the pool pointer is the identity of the text.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pData;
-};
-
-// One entry of the face morph name table: the interned name first, 16 bytes per entry.
-// src: reasoned from the caller and the table stride
-struct FaceGenMorphName
-{
-    const char* pData;
-    const char* pName;
-};
-
-extern FaceGenMorphName BSFaceGenMorphData_Morphs[54];
-
-void BSFixedString_ctor(BSFixedString* apString, const char* apText);
-void BSFixedString_dtor(BSFixedString* apString);
-
-namespace BSFaceGenUtils
-{
-int GetFaceGenMorphFromText(const char* apText);
-}
-
-// Maps a face morph name to its morph index; -1 when the text is not a morph name.
-// src: PDB 1.10.155 BSFaceGenUtils::GetFaceGenMorphFromText
-int BSFaceGenUtils::GetFaceGenMorphFromText(const char* apText)
-{
-    uint32_t index = 0xFFFFFFFF;
-    if (apText != nullptr)
-    {
-        BSFixedString compare;
-        BSFixedString_ctor(&compare, apText);
-        for (uint32_t i = 0; i < 54; ++i)
-        {
-            if (index != 0xFFFFFFFF)
-                break;
-            if (BSFaceGenMorphData_Morphs[i].pData == compare.pData)
-                index = i;
-        }
-        BSFixedString_dtor(&compare);
-    }
-    return index;
-}
-}   // namespace f4m_140687ae0
-
 // @f4 0x140687c70
 // BSFaceGenUtils::LoadFaceGenMorphData   bsfacegenutils.cpp:821
 namespace f4m_140687c80 {
@@ -1036,63 +987,6 @@ void BSFaceGenUtils::DuplicateFaceTintData(TintEntryArray const& arOriginal, Tin
 }
 }   // namespace f4m_140689380
 
-// @f4 0x140689430
-// BSFaceGenUtils::GenerateMipmapLevels   bsfacegenutils.cpp:614
-namespace f4m_140689440 {
-namespace BSFaceGenUtils {
-// src: PC_PDB_2019 0x140689440
-void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimensions,
-                          unsigned int auiMipmapLevels) {
-  unsigned char *destination = apucPixelBuffer + 4 * auiDimensions * auiDimensions;
-  unsigned char *source = apucPixelBuffer;
-  for (unsigned int level = 0; level < auiMipmapLevels; ++level) {
-    unsigned char *levelSource = source;
-    unsigned char *levelDestination = destination;
-    const unsigned int previousWidth = auiDimensions;
-    auiDimensions >>= 1;
-    const unsigned int stride = previousWidth * 4;
-    if (previousWidth == 1) {
-      const unsigned char *pair = levelSource;
-      *levelDestination++ =
-          static_cast<unsigned char>((levelSource[0] + pair[4]) / 2u);
-      *levelDestination++ =
-          static_cast<unsigned char>((levelSource[1] + pair[5]) / 2u);
-      *levelDestination++ =
-          static_cast<unsigned char>((levelSource[2] + pair[6]) / 2u);
-      *levelDestination++ =
-          static_cast<unsigned char>((levelSource[3] + pair[7]) / 2u);
-      levelSource += 8;
-    } else {
-      for (unsigned int y = 0; y < auiDimensions; ++y) {
-        for (unsigned int x = 0; x < auiDimensions; ++x) {
-          *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[0] + levelSource[4] + levelSource[stride] +
-               levelSource[stride + 4]) /
-              4u);
-          *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[1] + levelSource[5] + levelSource[stride + 1] +
-               levelSource[stride + 5]) /
-              4u);
-          *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[2] + levelSource[6] + levelSource[stride + 2] +
-               levelSource[stride + 6]) /
-              4u);
-          *levelDestination++ = static_cast<unsigned char>(
-              (levelSource[3] + levelSource[7] + levelSource[stride + 3] +
-               levelSource[stride + 7]) /
-              4u);
-          levelSource += 8;
-        }
-        levelSource += stride;
-      }
-    }
-    source = levelSource;
-    destination = levelDestination;
-  }
-}
-}
-}   // namespace f4m_140689440
-
 // @f4 0x1406896e0
 // BSFaceGenUtils::CopyBaseVertsToBackBuffer   bsfacegenutils.cpp:695
 namespace f4m_1406896f0 {
@@ -1278,43 +1172,6 @@ bool BSFaceGenUtils_VerifyFileOkay(const char* source, bool useExtension)
     return true;
 }
 }   // namespace f4m_14068aed0
-
-// @f4 0x14068bbb0
-// BSFaceGenUtils::PreparePreprocessedHeadPart   bsfacegenutils.cpp:1664
-namespace f4m_14068bbc0 {
-extern "C" int BSFixedString_QLength(void* self);
-extern "C" void BSFixedString_ctor(void* self, const char* str);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" bool BSFaceGenUtils_PrepareHeadGeometry(void* self, void* a, void* b);
-
-struct BSFixedString_14068bbc0 {
-    void* data;
-};
-
-extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* arg2, void* arg3)
-{
-    bool result = false;
-    if (arg3 != nullptr) {
-        if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(arg3) + 0x38)) {
-            void** vtbl = *reinterpret_cast<void***>(arg3);
-            const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(arg3);
-            BSFixedString_14068bbc0 str;
-            BSFixedString_ctor(&str, name);
-            if (arg2 != nullptr) {
-                void** vtbl2 = *reinterpret_cast<void***>(arg2);
-                void* found = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(arg2, &str);
-                if (found != nullptr) {
-                    BSFaceGenUtils_PrepareHeadGeometry(self, found, arg3);
-                    result = true;
-                }
-            }
-            BSFixedString_dtor(&str);
-            return result;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_14068bbc0
 
 // @f4 0x14068c520
 // BSFaceGenUtils::UpdateBodyTintColorsOnScene   bsfacegenutils.cpp:936
@@ -3710,28 +3567,6 @@ int lambda_ba125011_op_call(__int64 a0, __int64 a1)
     goto L14068f45a;
 }
 }   // namespace f4m_14068f1b0
-
-// @f4 0x14068f470
-// BSFaceGenUtils::DoBoneNamesMatch   bsfacegenutils.cpp:2551
-namespace f4m_14068f480 {
-extern "C" int BSsprintf_f(char* buffer, size_t size, const char* format, ...);
-extern "C" void* BSFixedString_QString(void* self);
-extern "C" int (*imp_stricmp)(const char* a, const char* b);
-extern "C" char DAT_142cebb30[];
-
-extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** self, void** other)
-{
-    bool result = (*self == *other);
-    if (!result) {
-        const char* name = static_cast<const char*>(BSFixedString_QString(other));
-        char buffer[0x100];
-        BSsprintf_f(buffer, 0x100, DAT_142cebb30, name);
-        const char* selfName = static_cast<const char*>(BSFixedString_QString(self));
-        result = (imp_stricmp(selfName, buffer) == 0);
-    }
-    return result;
-}
-}   // namespace f4m_14068f480
 
 // @f4 0x14068f4e0
 // BSFaceGenUtils::AddChildBoneNames   bsfacegenutils.cpp:2564
@@ -7328,20 +7163,6 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
     return *this;
 }
 }   // namespace f4m_140693070
-
-// @f4 0x140693550
-// BSFaceGenUtils::AddHeadPartOnActorFunctor::operator()   bsfacegenutils.cpp:1182
-namespace f4m_140693560 {
-struct Target;
-void BSFaceGenUtils_AddHeadPartOnActor(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int BSFaceGenUtils_AddHeadPartOnActorFunctor_op_call(Target** slot)
-{
-    BSFaceGenUtils_AddHeadPartOnActor(*slot);
-    return 1;
-}
-}   // namespace f4m_140693560
 
 // @f4 0x140693570
 // `anonymous namespace'::CacheBoneNamesFunctor::operator()   bsfacegenutils.cpp:114

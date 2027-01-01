@@ -31875,50 +31875,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(GatherDataFunctor&) const;
 }   // namespace f4m_140514230
 
-// @f4 0x140514430
-// BGSEquipSlot::ForEachBaseSlot<<lambda_ba42bcccea5527dfcd8602e3d18a9de0>,<lambda_1f787f867ff244927b1db0c6063de792> >   bgsequipslot.h:126
-namespace f4m_140514440 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140514440
-
 // @f4 0x140514500
 // TESContainer::ForEachContainerObject<<lambda_79ff84d73deba77be1a4d5f54b43c6ec> >   tescontainer.h:183
 namespace f4m_140514510 {
@@ -32844,24 +32800,6 @@ NamedEntry* NamedEntryOwner::SettingCollectionList_GetPtr(const char* name)
     return found;
 }
 }   // namespace f4m_140516d70
-
-// @f4 0x140517050
-// bhkCharacterController::QIsFlying   bhkcharactercontroller.h:611
-namespace f4m_140517060 {
-extern "C" {
-    uint32_t hknpCharacterContext_getState(void* param);
-}
-
-struct FUN_140517060_Param {
-    uint8_t unk00[0x2a0];
-};
-
-bool bhkCharacterController_QIsFlying(FUN_140517060_Param* self) {
-    FUN_140517060_Param* target = reinterpret_cast<FUN_140517060_Param*>(reinterpret_cast<uint8_t*>(self) + 0x2a0);
-    uint32_t result = hknpCharacterContext_getState(target);
-    return (result == 4);
-}
-}   // namespace f4m_140517060
 
 // @f4 0x1405172e0
 // `anonymous namespace'::GraphVarTypeQuery::Visit   tesscriptfunctions.cpp:17766

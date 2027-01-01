@@ -40,6 +40,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RQCacheInte
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_meshkey.h"
+#include "scaleform/render/render_pathdatapacker.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_rasterizer.h"
 #include "scaleform/render/render_shapedatapacked.h"
@@ -200,6 +201,10 @@ template bool Scaleform::List<Scaleform::Render::TextMeshProvider, Scaleform::Re
 template void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::GlyphCache::UpdateRect, 2>>::PushBack(Scaleform::Render::GlyphCache::UpdateRect const &);
 template void Scaleform::List<Scaleform::Render::VectorGlyphShape, Scaleform::Render::VectorGlyphShape>::PushBack(Scaleform::Render::VectorGlyphShape *);
 template void Scaleform::List<Scaleform::Render::TextMeshProvider, Scaleform::Render::TextMeshProvider>::PushBack(Scaleform::Render::TextMeshProvider *);
+template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadEdge(unsigned int, int *) const;
+template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadRawEdge(unsigned int, unsigned char *) const;
+template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadSInt30(unsigned int, int *) const;
+template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadUInt15(unsigned int, unsigned int *) const;
 template void Scaleform::List<Scaleform::Render::VectorGlyphShape, Scaleform::Render::VectorGlyphShape>::Remove(Scaleform::Render::VectorGlyphShape *);
 template void Scaleform::ListNode<Scaleform::Render::TextMeshProvider>::RemoveNode();
 template void Scaleform::ArrayDataBase<float, Scaleform::AllocatorLH_POD<float, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);

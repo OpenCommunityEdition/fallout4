@@ -94,25 +94,6 @@ void BGSMod_Filter_Test(void* p)
 }
 }   // namespace f4m_14004ee30
 
-// @f4 0x14004f1e0
-// BGSMod::Filter::Reader::HasData   bgsmod_filter.cpp:792
-namespace f4m_14004f1e0 {
-// An optional count together with the bound it is measured against. The count is held by
-// reference and may be absent, in which case there is nothing to measure.
-struct BoundedCount {
-    uint32_t* count;   // +0x00  the counted value, or nothing
-    uint32_t bound;    // +0x08  what the value is measured against
-};
-
-// Whether the held count exceeds the bound. Counts are unsigned, so a count above the bound is
-// "over" and one at or below it is not. Without a count there is nothing to exceed the bound,
-// so the answer is no rather than a read of a value that is not there.
-bool Filter_Reader_HasData(BoundedCount* self)
-{
-    return self->count != 0 ? self->bound < *self->count : false;
-}
-}   // namespace f4m_14004f1e0
-
 // @f4 0x14004f210
 // BGSMod::Filter::Stack<BGSMod::Filter::Value,4>::Pop   bgsmod_filter.cpp:78
 namespace f4m_14004f210 {

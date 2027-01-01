@@ -11,41 +11,6 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 
-// @f4 0x1408aaa40
-// CombatRange::SaveGame   combatdefs.cpp:52
-namespace f4m_1408aaa50 {
-struct ByteBuffer_1408aaa50 {
-    void* vtable;        
-    char* data;          
-    uint32_t size;       
-    uint32_t position;   
-};
-
-struct FloatPair_1408aaa50 {
-    float x;             
-    float y;             
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer_1408aaa50* buffer, uint32_t newSize);
-
-void CombatRange_SaveGame(FloatPair_1408aaa50* pair, ByteBuffer_1408aaa50* buffer)
-{
-    uint32_t newPosition = buffer->position + 4;
-    float x = pair->x;
-    if (newPosition > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->data + buffer->position) = x;
-    buffer->position = newPosition;
-
-    newPosition += 4;
-    float y = pair->y;
-    if (newPosition > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->data + buffer->position) = y;
-    buffer->position = newPosition;
-}
-}   // namespace f4m_1408aaa50
-
 // @f4 0x1408aafd0
 // CombatFlagsT<char>::LoadGame   combatdefs.cpp:35
 namespace f4m_1408aafe0 {

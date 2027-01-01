@@ -281,45 +281,6 @@ void NiPSysData::ResolveAddedParticles() {
 }
 }   // namespace f4m_141c644a0
 
-// @f4 0x141c64690
-// NiPSysData::AddParticle   nipsysdata.inl:38
-namespace f4m_141c646a0 {
-class NiParticlesData {
-public:
-    virtual ~NiParticlesData();
-
-    uint8_t pad08[0x0A];
-    unsigned short m_usVertices;
-    unsigned short m_usActiveVertices;
-    uint8_t pad16[0x7A];
-};
-
-class NiPSysData : public NiParticlesData {
-public:
-    virtual unsigned short AddParticle();
-
-    void* m_pkParticleInfo;
-    float* m_pfRotationSpeeds;
-    unsigned short m_usNumAddedParticles;
-    unsigned short m_usAddedParticlesBase;
-};
-
-// src: PC_PDB_2019 0x141c646a0
-unsigned short NiPSysData::AddParticle() {
-    if (m_usNumAddedParticles == 0) {
-        m_usAddedParticlesBase = m_usActiveVertices;
-        if (m_usAddedParticlesBase < m_usVertices) {
-            m_usNumAddedParticles = 1;
-            return m_usAddedParticlesBase;
-        }
-    } else if (m_usAddedParticlesBase + m_usNumAddedParticles < m_usVertices) {
-        return static_cast<unsigned short>(m_usAddedParticlesBase + m_usNumAddedParticles++);
-    }
-
-    return 0xFFFF;
-}
-}   // namespace f4m_141c646a0
-
 // @f4 0x142af2aa0
 // `dynamic initializer for 'NiPSysData::ms_RTTI''   nipsysdata.cpp:20
 namespace f4m_142af2ab0 {

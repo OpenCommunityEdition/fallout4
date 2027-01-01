@@ -1,7 +1,6 @@
 #include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthread.h"
-#include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
@@ -311,15 +310,6 @@ void JobThread::Deactivate(unsigned int aState) {
 }
 
 }  // namespace BSJobs
-
-BSJobs::JobList::~JobList() {
-    BSJobs::JobListLocal::Free(this);
-    BSJobs::JobListLocal *node = pJob;
-    if (node) {
-        node->~JobListLocal();
-        MemoryManager::Instance().Deallocate(node);
-    }
-}
 
 void BSJobs::JobList::InsertSyncPoint(BSJobs::SyncType aeSyncType) {
     pJob->InsertSyncPoint(aeSyncType);

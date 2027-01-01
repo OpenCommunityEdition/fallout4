@@ -438,33 +438,6 @@ void hkCachedHashMap_dtor(Item_141ac3e70* item)
 }
 }   // namespace f4m_141ac3e70
 
-// @f4 0x141ac3f30
-// hkDefaultMemoryTracker::~hkDefaultMemoryTracker
-namespace f4m_141ac3f40 {
-extern uint8_t DAT_142e088f8[];
-extern uint64_t hkDefaultMemoryTrackerAllocator_s_allocator;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
-extern void hkMapBase_dtor(uint64_t);
-extern void hkMapBase_clearAndDeallocate(uint64_t, uint64_t);
-extern void hkFreeList_freeAllMemory(uint64_t);
-extern void hkCachedHashMap_dtor(uint64_t);
-
-void hkDefaultMemoryTracker_dtor(uint64_t *argument1)
-{
-  DeleteCriticalSection((void *)(argument1 + 0x1a));
-  hkCachedHashMap_dtor((uint64_t)(argument1 + 0x16));
-  hkMapBase_clearAndDeallocate((uint64_t)(argument1 + 0x14), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor((uint64_t)(argument1 + 0x14));
-  hkFreeList_freeAllMemory((uint64_t)(argument1 + 6));
-  hkMapBase_clearAndDeallocate((uint64_t)(argument1 + 4), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor((uint64_t)(argument1 + 4));
-  hkMapBase_clearAndDeallocate((uint64_t)(argument1 + 2), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor((uint64_t)(argument1 + 2));
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142e088f8);
-  return;
-}
-}   // namespace f4m_141ac3f40
-
 // @f4 0x141ac4070
 // hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>::operator=   hkcachedhashmap.cxx:52
 namespace f4m_141ac4080 {

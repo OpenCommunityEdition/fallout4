@@ -6,8 +6,6 @@
 "?allocate@hkSolverAllocator@f4m_141e20c40@@AEAAPEAXAEAH_N@Z": "?allocate@hkSolverAllocator@@AEAAPEAXAEAH_N@Z",
 "?bufFree@hkSolverAllocator@f4m_141e20980@@UEAAXPEAXH@Z": "?bufFree@hkSolverAllocator@@UEAAXPEAXH@Z",
 "?canAllocSingleBlock@hkSolverAllocator@f4m_141e20bc0@@QEAA_NH@Z": "?canAllocSingleBlock@hkSolverAllocator@@QEAA_NH@Z",
-"?getEnd@Element@hkSolverAllocator@f4m_141e20ec0@@QEAAPEADXZ": "?getEnd@Element@hkSolverAllocator@@QEAAPEADXZ",
-"?hkSolverAllocator_getAllocatedSize@f4m_141e20ea0@@YAHHHH@Z": "?getAllocatedSize@hkSolverAllocator@@UEBAHPEBXH@Z",
 "?hkSolverAllocator_getMemoryStatistics@f4m_141e20be0@@YAX_JPEA_J@Z": "?getMemoryStatistics@hkSolverAllocator@@UEBAXAEAUMemoryStatistics@hkMemoryAllocator@@@Z",
 "?hkSolverAllocator_resetPeakMemoryStatistics@f4m_141e20c20@@YAXPEAUBufferState_141e20c20@1@@Z": "?resetPeakMemoryStatistics@hkSolverAllocator@@UEAAXXZ",
 "?setBuffer@hkSolverAllocator@f4m_141e20830@@QEAAXPEAXH@Z": "?setBuffer@hkSolverAllocator@@QEAAXPEAXH@Z",

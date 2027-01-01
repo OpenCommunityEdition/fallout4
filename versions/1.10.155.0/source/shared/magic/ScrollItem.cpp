@@ -1,7 +1,15 @@
 #include "shared/ai/actorvalue.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/scrollitem.h"
+#include "shared/magic/spellitem.h"
+
+void ScrollItem::InitItemImpl() {
+    bool skip = (GetFormFlags() >> 3 & 1) != 0;
+    if (!skip)
+        SpellItem::InitItemImpl();
+}
 
 bool ScrollItem::GetSkillUsageData(MagicItem::SkillUsageData &arSkillUsageData) const {
     return false;

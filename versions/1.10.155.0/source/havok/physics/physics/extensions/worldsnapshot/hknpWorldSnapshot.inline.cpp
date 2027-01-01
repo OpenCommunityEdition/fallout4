@@ -9,6 +9,7 @@ class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpMotionManager;
 class __declspec(dllexport) hknpConstraintManager;
+class __declspec(dllexport) hkOstream;
 #endif
 
 #include "havok/common/base/container/array/hkarray.h"
@@ -33,6 +34,7 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/physics/physics/extensions/worldsnapshot/hknpworldsnapshot.h"
 #ifdef BETAVERSION
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/system/io/ostream/hkostream.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -104,6 +106,7 @@ template hkArrayBase<hkReferencedObject *>::~hkArrayBase();
 template hkArrayBase<hknpBody>::~hkArrayBase();
 template hkArrayBase<hknpMotion>::~hkArrayBase();
 template hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> & hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>::operator=(hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>);
+template hkRefPtr<hkStreamWriter>::operator hkStreamWriter *() const;
 template void hkArrayBase<hkReferencedObject *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpBody>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpMotion>::_clearAndDeallocate(hkMemoryAllocator &);

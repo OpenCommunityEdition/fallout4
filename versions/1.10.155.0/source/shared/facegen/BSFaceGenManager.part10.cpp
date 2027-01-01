@@ -455,36 +455,6 @@ cleanup:
 }
 }   // namespace f4m_140679160
 
-// @f4 0x140679290
-// BSFaceGenManager::GetCameraPosition   bsfacegenmanager.cpp:488
-namespace f4m_1406792a0 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-extern Member NiPoint3_ZERO;
-
-// The part's member at +0xa0.  src: reasoned name
-struct Part {
-    char unknown000[0xa0];
-    Member member;
-};
-
-// An object with an optional part at +0x34a8.  src: reasoned name
-struct Owner {
-    char unknown000[0x34a8];
-    Part* part;
-
-    Member* BSFaceGenManager_GetCameraPosition() const;
-};
-
-// The part's member, or the default when there is no part.
-Member* Owner::BSFaceGenManager_GetCameraPosition() const
-{
-    return part ? &part->member : &NiPoint3_ZERO;
-}
-}   // namespace f4m_1406792a0
-
 // @f4 0x140679b10
 // BSFaceGenManager::CheckNPCUsesPreCalcFace   bsfacegenmanager.cpp:579
 namespace f4m_140679b20 {
@@ -1006,48 +976,6 @@ CopyRecord* BSFaceGenManager_PendingCustomizationData_op_assign(CopyRecord* self
 }
 }   // namespace f4m_14067a470
 
-// @f4 0x14067a520
-// BSFaceGenManager::QueueCustomizationTexturesForNPC   bsfacegenmanager.cpp:852
-namespace f4m_14067a530 {
-// Forwards a pending-entry record to BSFaceGenManager_QueueCustomizationTexturesForNPC: three register-held
-// references pass through, while six trailing values are laid down as stack
-// arguments (flag, value, three zeroed fields and an entry reference).
-void BSFaceGenManager_QueueCustomizationTexturesForNPC(void* manager, void* key, void* ref, bool flag,
-                   unsigned char inFlag, void* inValue, void* unusedA,
-                   void* unusedB, void* unusedC, void* inTracker);
-
-void BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* manager, void* key, void* ref, bool flag,
-                   unsigned char inFlag, void* inValue, void* inTracker)
-{
-    BSFaceGenManager_QueueCustomizationTexturesForNPC(manager, key, ref, flag, inFlag, inValue, 0, 0, 0, inTracker);
-}
-}   // namespace f4m_14067a530
-
-// @f4 0x14067a570
-// BSFaceGenManager::QueueCustomizationTexturesForNPC   bsfacegenmanager.cpp:862
-namespace f4m_14067a580 {
-void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSFaceGenManager_QueueCustomizationTexturesForNPC_3(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5)
-{
-	BSFaceGenManager_QueueCustomizationTexturesForNPC(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 0, 0, 0, 0, auiArg5);
-}
-}   // namespace f4m_14067a580
-
-// @f4 0x14067a5c0
-// BSFaceGenManager::QueueCustomizationTexturesForNPC   bsfacegenmanager.cpp:857
-namespace f4m_14067a5d0 {
-void* BSFaceGenManager_QueueCustomizationTexturesForNPC(void* target, void* arg1, void* arg2, void* arg3, bool flag, void* extra, void* arg5, void* arg6,
-                    void* arg7, void* arg8);
-
-// Forwards every argument, with a null sixth argument inserted.
-void* BSFaceGenManager_QueueCustomizationTexturesForNPC_4(void* target, void* arg1, void* arg2, void* arg3, bool flag, void* arg5, void* arg6, void* arg7,
-                    void* arg8)
-{
-    return BSFaceGenManager_QueueCustomizationTexturesForNPC(target, arg1, arg2, arg3, flag, 0, arg5, arg6, arg7, arg8);
-}
-}   // namespace f4m_14067a5d0
-
 // @f4 0x14067a620
 // BSFaceGenManager::UpdateCustomizationTexturesForNPC   bsfacegenmanager.cpp:924
 namespace f4m_14067a630 {
@@ -1334,32 +1262,6 @@ void BSFaceGenManager::OnFinishUpdateCustomization(const PendingCustomizationDat
 }
 }   // namespace f4m_14067aaf0
 
-// @f4 0x14067ab90
-// BSFaceGenManager::GetNextPreloadingIndex   bsfacegenmanager.cpp:1007
-namespace f4m_14067aba0 {
-struct Obj_14067aba0 {
-    char pad[0x3490];
-    uint32_t count;
-    int pad2;
-    int mode;
-    uint32_t cursor;
-
-    uint32_t BSFaceGenManager_GetNextPreloadingIndex(uint32_t index);
-};
-
-uint32_t Obj_14067aba0::BSFaceGenManager_GetNextPreloadingIndex(uint32_t index)
-{
-    if (mode == -2)
-        return cursor;
-    if (cursor != 0 && index > cursor && index != 0)
-        return index - 1;
-    cursor = 0;
-    if (index < count - 1)
-        return index + 1;
-    return 0xffffffff;
-}
-}   // namespace f4m_14067aba0
-
 // @f4 0x14067abe0
 // BSFaceGenPendingHeadData::BSFaceGenPendingHeadData   bsfacegenmanager.cpp:1236
 namespace f4m_14067abf0 {
@@ -1595,70 +1497,6 @@ void TargetAction::BSFaceGenPendingHeadData_Attach()
     object.Release();
 }
 }   // namespace f4m_14067ad50
-
-// @f4 0x14067b380
-// BSFaceGenPendingHeadData::TryCompleteTask   bsfacegenmanager.cpp:1348
-namespace f4m_14067b390 {
-void BSFaceGenPendingHeadData_UpdateLoadState();
-
-void BSFaceGenPendingHeadData_TryCompleteTask(void)
-{
-    BSFaceGenPendingHeadData_UpdateLoadState();
-    return;
-}
-}   // namespace f4m_14067b390
-
-// @f4 0x14067b490
-// BSFaceGenPendingHeadData::DoOnChildrenFinished   bsfacegenmanager.cpp:1269
-namespace f4m_14067b4a0 {
-extern "C" {
-    extern void* pIOManager;
-    extern void IOManager_AddTask(void* rcx, void* rdx);
-}
-
-struct FUN_14067b4a0_Object
-{
-    uint8_t unk00[0x34];
-    uint32_t unk34;
-};
-
-extern "C" void BSFaceGenPendingHeadData_DoOnChildrenFinished(FUN_14067b4a0_Object* self)
-{
-    if (self->unk34 == 0)
-    {
-        void* arg_rcx = pIOManager;
-        void* arg_rdx = self;
-        IOManager_AddTask(arg_rcx, arg_rdx);
-    }
-}
-}   // namespace f4m_14067b4a0
-
-// @f4 0x14067b4b0
-// BSFaceGenPendingHeadData::DoOnTaskFinished   bsfacegenmanager.cpp:1275
-namespace f4m_14067b4c0 {
-class BSFaceGenPendingHeadData;
-
-// The face generation manager; it queues pending head data.
-class BSFaceGenManager {
-public:
-    void IOManager_AddPostProcessTask(BSFaceGenPendingHeadData* data);  // queues the head data
-};
-
-extern BSFaceGenManager* pIOManager;  // the face generation manager
-
-// src: RTTI .?AVBSFaceGenPendingHeadData@@; slot 12 of its vtable (inherited unchanged by derived tasks such as
-// ReplaceHeadTask) hands the head data to the face generation manager. Its real name is not known yet.
-class BSFaceGenPendingHeadData {
-public:
-    virtual void BSFaceGenPendingHeadData_DoOnTaskFinished();  // vtable slot 12
-};
-
-// Queues this head data with the face generation manager.
-void BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_DoOnTaskFinished()
-{
-    pIOManager->IOManager_AddPostProcessTask(this);
-}
-}   // namespace f4m_14067b4c0
 
 // @f4 0x14067b530
 // `anonymous namespace'::UpdateBodyTintHelper   bsfacegenmanager.cpp:139

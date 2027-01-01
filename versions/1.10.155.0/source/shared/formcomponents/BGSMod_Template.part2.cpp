@@ -141,43 +141,6 @@ BGSMod::Template::Item::Item(const Item& arItem, Data& arData)
 }
 }   // namespace f4m_140050720
 
-// @f4 0x140051060
-// BGSMod::Template::Items::~Items   bgsmod_template.cpp:51
-namespace f4m_140051060 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-extern void BSTArrayBase_dtor(BSTArrayBase* elements);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-struct ModItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-    ~ModItemArray() {
-        if (allocator.data) {
-            allocator.Deallocate();
-            elements.size = 0;
-        }
-        BSTArrayBase_dtor(&elements);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent {
-public:
-    virtual ~Items();
-    ModItemArray items;
-};
-}}
-extern void Template_Items_ClearDataComponent(BGSMod::Template::Items* items);
-
-// src: RTTI for BGSMod::Template::Items; destroys its item contents and storage.
-BGSMod::Template::Items::~Items()
-{
-    Template_Items_ClearDataComponent(this);
-}
-}   // namespace f4m_140051060
-
 // @f4 0x140051400
 // BGSMod::Template::Items::Load   bgsmod_template.cpp:275
 namespace f4m_140051400 {

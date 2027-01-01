@@ -7,10 +7,5 @@
 "MovementUtils_ComputeDirectionFromEulerAngles": "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBVNiPoint3@@AEAV2@@Z",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
 "atan2f_f": "atan2f"
-},
-"3": {
-"?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@f4m_14256a5c0@@@f4m_14256a5c0@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@f4m_14256a5c0@@@2@AEAVMovementVector@2@@Z": "?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@@@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
-"?NiPoint3_ZERO@f4m_14256a5c0@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
-"DAT_1430369e0": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@"
 }
 }

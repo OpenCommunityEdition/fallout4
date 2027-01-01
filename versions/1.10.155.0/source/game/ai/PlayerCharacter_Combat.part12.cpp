@@ -438,35 +438,6 @@ void Owner140efbc20::PlayerCharacter_RemoveActorFromPlayercombatList()
 }
 }   // namespace f4m_140efbc20
 
-// @f4 0x140efbc30
-// PlayerCharacter::AddActorToPlayerCombatList   playercharacter_combat.cpp:209
-namespace f4m_140efbc40 {
-extern "C" void* CombatManager_CreateCombatGroup(void* self);
-extern "C" void CombatGroup_AddMember(void* self, void* obj);
-extern "C" void CombatGroup_AddTarget(void* self, void* arg);
-extern "C" void Actor_NotifyCombatStateChanged(void* self, int flag);
-extern "C" void* DAT_1459d9dc8;
-
-struct Cls_140efbc40 {
-    uint8_t unk00[0xc78];
-    void* unk_c78;
-};
-
-extern "C" void PlayerCharacter_AddActorToPlayerCombatList(Cls_140efbc40* self, void* arg)
-{
-    bool created = (self->unk_c78 == nullptr);
-    if (created) {
-        void* obj = CombatManager_CreateCombatGroup(DAT_1459d9dc8);
-        self->unk_c78 = obj;
-        CombatGroup_AddMember(obj, self);
-    }
-    CombatGroup_AddTarget(self->unk_c78, arg);
-    if (created) {
-        Actor_NotifyCombatStateChanged(self, 1);
-    }
-}
-}   // namespace f4m_140efbc40
-
 // @f4 0x140efbcb0
 // PlayerCharacter::UpdatePlayerCombat   playercharacter_combat.cpp:274
 namespace f4m_140efbcc0 {
@@ -602,36 +573,6 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
   }
 }
 }   // namespace f4m_140efbcc0
-
-// @f4 0x140efbe70
-// PlayerCharacter::StopPlayerCombat   playercharacter_combat.cpp:321
-namespace f4m_140efbe80 {
-extern "C" void CombatGroup_RemoveMember(void* a, void* b);
-extern "C" void Actor_NotifyCombatStateChanged(void* self, int flag);
-
-extern "C" void PlayerCharacter_StopPlayerCombat(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* ptr = *reinterpret_cast<void**>(p + 0xC78);
-    if (ptr != nullptr) {
-        CombatGroup_RemoveMember(ptr, self);
-        *reinterpret_cast<void**>(p + 0xC78) = nullptr;
-        Actor_NotifyCombatStateChanged(self, 0);
-    }
-}
-}   // namespace f4m_140efbe80
-
-// @f4 0x140efbfe0
-// PlayerCharacter::CheckValidTarget   playercharacter_combat.cpp:404
-namespace f4m_140efbff0 {
-class PlayerCharacter;
-
-// src: RTTI (slot 244 of PlayerCharacter's vtable); the function's name is not known. It returns true.
-bool PlayerCharacter_CheckValidTarget(PlayerCharacter* object)
-{
-    return true;
-}
-}   // namespace f4m_140efbff0
 
 // @f4 0x140efbff0
 // PlayerCharacter::CanUseCover   playercharacter_combat.cpp:466
@@ -1005,17 +946,6 @@ void PlayerCharacter::ExitIronSights()
     return UpdateGunBlocked(0.0f);
 }
 }   // namespace f4m_140efcd10
-
-// @f4 0x140efd180
-// PlayerCharacter::GetNumberActorsInCombat   playercharacter_combat.cpp:193
-namespace f4m_140efd190 {
-struct Obj {
-    char m_pad_0x0[0xc78];
-    char* m_value;
-};
-
-int PlayerCharacter_GetNumberActorsInCombat(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x18) : 0; }
-}   // namespace f4m_140efd190
 
 // @f4 0x140efe5a0
 // PlayerCharacter::GetAutoAimActor   playercharacter_combat.cpp:1071
@@ -1761,30 +1691,6 @@ void PlayerCharacter_ClearLastOneHandItems(Object* apArg1)
     }
 }
 }   // namespace f4m_140eff9d0
-
-// @f4 0x140effa50
-// PlayerCharacter::AddLastOneHandItem   playercharacter_combat.cpp:1925
-namespace f4m_140effa60 {
-extern "C" {
-    extern void BSTArray_Add(void* rcx);
-}
-
-struct FUN_140effa60_Target
-{
-    uint8_t unk00[0x30];
-    uint32_t type;
-};
-
-extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
-{
-    FUN_140effa60_Target* rax = *(FUN_140effa60_Target**)((uint8_t*)rdx + 0x10);
-    if (rax->type < 2)
-    {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0xC98);
-        BSTArray_Add(next_rcx);
-    }
-}
-}   // namespace f4m_140effa60
 
 // @f4 0x140effa70
 // PlayerCharacter::GetLastOneHandItem   playercharacter_combat.cpp:1934
@@ -2664,50 +2570,6 @@ BSContainer::ForEachResult Unknown140f00560Array::BSTArray_ForEach(const Lambda&
     return result;
 }
 }   // namespace f4m_140f00560
-
-// @f4 0x140f006c0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_0d2081efaebebaf44b51278397988710>,<lambda_968d5fc97d1a787e1ad0b1081d915e61> >   bgsequipslot.h:126
-namespace f4m_140f006d0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140f006d0
 
 // @f4 0x140f00790
 // CombatManager::ForEachCombatGroupMember<PlayerEvaluateCombatFunctor>   combatmanager.h:136

@@ -1,3 +1,4 @@
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorequip.h"
@@ -9,6 +10,11 @@
 #include "game/ai/combat/combatmagiccaster.h"
 #include "game/magic/actormagiccaster.h"
 #include "game/magic/magiccaster.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/magic/magicitem.h"
+#include "shared/magic/magicsystemdefs.h"
 
 CombatBehaviorTreeMagic::CombatBehaviorTreeMagic() : CombatBehaviorTree("Magic") {}
 
@@ -63,6 +69,10 @@ bool CombatBehaviorContextMagic::CheckCasting() const {
     return pMagicCaster->QMagicCasterState() != MagicCaster::NO_SPELL;
 }
 
+MagicSystem::CastingType CombatBehaviorContextMagic::GetCastingType() const {
+    return pMagic->GetCastingType();
+}
+
 bool CombatBehaviorContextMagic::CheckStopCast() const {
     return spCaster->CheckStopCast(CombatBehaviorController::QCurrentThread()->QController()->QCombatController());
 }
@@ -75,4 +85,14 @@ bool CombatBehaviorContextMagic::CheckRange() const {
 
 float CombatBehaviorContextMagic::CalcMagicHoldTime() const {
     return spCaster->CalcMagicHoldTime(CombatBehaviorController::QCurrentThread()->QController()->QCombatController());
+}
+
+void CombatBehaviorCastImmediateSpell::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    HoldTimer.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&bDualCast, 1);
+}
+
+void CombatBehaviorCastConcentrationSpell::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CheckCastTimer.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&bDualCast, 1);
 }

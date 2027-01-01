@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbnpPhysicsInterface.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace hkSerializeUtil { struct __declspec(dllexport) SaveOptions; }
 struct __declspec(dllexport) hkSimplePropertyValue;
 class __declspec(dllexport) hkbPhysicsInterface;
 class __declspec(dllexport) hkFixedBlockStreamAllocator;

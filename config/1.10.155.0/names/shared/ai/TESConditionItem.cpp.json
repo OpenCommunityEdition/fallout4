@@ -68,5 +68,23 @@
 "TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "TESParameters_Copy": "?Copy@TESParameters@@SAXAEBUFUNCTION_DATA@@AEAU2@@Z",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"??1BSFixedString@f4m_14072bb60@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??1FUNCTION_DATA@f4m_14072bb60@@QEAA@XZ": "??1FUNCTION_DATA@@QEAA@XZ",
+"?DAT_1438cc980@f4m_14072bb60@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14072bb60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?FUNCTION_DATA_dtor@f4m_14072bd60@@YAXPEAX@Z": "??1FUNCTION_DATA@@QEAA@XZ",
+"?GetComparisonValue@TESConditionItem@f4m_14072c440@@QEBAMXZ": "?GetComparisonValue@TESConditionItem@@QEBAMXZ",
+"?GetParamCount@TESParameters@f4m_14072bb60@@SAIAEBUFUNCTION_DATA@2@@Z": "?GetParamCount@TESParameters@@SAIAEBUFUNCTION_DATA@@@Z",
+"?GetParamIsString@TESParameters@f4m_14072bb60@@SA_NAEBUFUNCTION_DATA@2@I@Z": "?GetParamIsString@TESParameters@@SA_NAEBUFUNCTION_DATA@@I@Z",
+"?MemoryManager_Deallocate@f4m_14072bb60@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14072bb60@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESConditionItem_dtor@f4m_14072bd60@@YAXPEAUObject@1@@Z": "??1TESConditionItem@@QEAA@XZ",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"TESConditionItem_SetComparisonCondition": "?SetComparisonCondition@TESConditionItem@@QEAAXW4ENUM_COMPARISON_CONDITION@@@Z",
+"TESForm_GetFormByNumericID": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"TESParameters_Copy": "?Copy@TESParameters@@SAXAEBUFUNCTION_DATA@@AEAU2@@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

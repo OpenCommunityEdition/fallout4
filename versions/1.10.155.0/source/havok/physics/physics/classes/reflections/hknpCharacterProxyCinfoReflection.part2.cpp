@@ -48,25 +48,6 @@ void* getVtablehknpCharacterProxyCinfo_f()
 }
 }   // namespace f4m_1419c81a0
 
-// @f4 0x1419c81c0
-// hknpCharacterProxyCinfo::hknpCharacterProxyCinfo   hknpcharacterproxycinfo.h:196
-namespace f4m_1419c81d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd1b18[];
-
-Object* hknpCharacterProxyCinfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd1b18;
-    return apArg1;
-}
-}   // namespace f4m_1419c81d0
-
 // @f4 0x142ae5d90
 // `dynamic initializer for 'hknpCharacterProxyCinfoClass''   hknpcharacterproxycinforeflection.cpp:339
 namespace f4m_142ae5da0 {

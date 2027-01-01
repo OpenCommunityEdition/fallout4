@@ -8,6 +8,7 @@ class __declspec(dllexport) hkFileSystem;
 class __declspec(dllexport) hkStreamReader;
 struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) BGSCollisionLayer;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) bhkCollisionFilter;
 class __declspec(dllexport) HavokError;
 
@@ -17,6 +18,7 @@ class __declspec(dllexport) HavokError;
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkmultithreadedsystem.h"

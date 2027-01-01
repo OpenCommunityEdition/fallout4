@@ -3,13 +3,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x140147200
-// BGSSkinForm::CopyComponent   bgsskinform.cpp:73
-namespace f4m_140147210 {
-// src: FO4 RTTI identifies BaseFormComponent and BGSSkinForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class BGSSkinForm:public BaseFormComponent{public:void* skin;void BGSSkinForm_CopyComponent(BaseFormComponent*);};void BGSSkinForm::BGSSkinForm_CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
-}   // namespace f4m_140147210
-
 // @f4 0x140147250
 // BGSSkinForm::InitComponent   bgsskinform.cpp:123
 namespace f4m_140147260 {

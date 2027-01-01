@@ -192,27 +192,6 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 }
 }   // namespace f4m_1411d7400
 
-// @f4 0x1411d74d0
-// CombatBehaviorContextUsePotion::SaveGame   combatbehaviorusepotion.cpp:92
-namespace f4m_1411d74e0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x20];
-	unsigned __int64 u20;
-};
-
-void CombatBehaviorContextMagic_SaveGame();
-void BGSSaveGameBuffer_SaveFormID(unsigned __int64, unsigned __int64, unsigned int);
-
-void CombatBehaviorContextUsePotion_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatBehaviorContextMagic_SaveGame();
-	BGSSaveGameBuffer_SaveFormID(auiArg1, apThis->u20, 0);
-}
-}   // namespace f4m_1411d74e0
-
 // @f4 0x1411d7510
 // CombatBehaviorContextUsePotion::LoadGame   combatbehaviorusepotion.cpp:101
 namespace f4m_1411d7520 {
@@ -492,19 +471,3 @@ void* CombatBehaviorContextUsePotion_ctor_2(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_1411d8450
-
-// @f4 0x1411d8c60
-// CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::SaveGame   combatbehaviortreenode.inl:357
-namespace f4m_1411d8c70 {
-extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, void* arg);
-extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, void* arg, uint32_t flags);
-
-extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame(void* self, void* param2, void* param3)
-{
-    uint8_t* obj = reinterpret_cast<uint8_t*>(param2);
-    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<uint64_t*>(obj)) + *reinterpret_cast<uint32_t*>(obj + 0x120);
-    CombatBehaviorContextMagic_SaveGame(base, param3);
-    void* field = *reinterpret_cast<void**>(base + 0x20);
-    BGSSaveGameBuffer_SaveFormID(param3, field, 0);
-}
-}   // namespace f4m_1411d8c70

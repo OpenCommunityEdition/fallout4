@@ -20925,32 +20925,6 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* location,
 }
 }   // namespace f4m_1405f5410
 
-// @f4 0x1405f58f0
-// TESTopic::QDialogueType   testopic.h:225
-namespace f4m_1405f5900 {
-struct FUN_1405f5900_Info
-{
-    uint32_t value;
-    uint8_t  unk04[0x24];
-};
-
-extern const FUN_1405f5900_Info DAT_143716438[]; // per-type information (40 bytes each)
-
-// Reasoned: the value from the information of this object's type (0x32).
-struct FUN_1405f5900_Object
-{
-    uint32_t TESTopic_QDialogueType() const;
-
-    uint8_t  unk00[0x32];
-    uint16_t type; // 0x32
-};
-
-uint32_t FUN_1405f5900_Object::TESTopic_QDialogueType() const
-{
-    return DAT_143716438[type].value;
-}
-}   // namespace f4m_1405f5900
-
 // @f4 0x1405f5d80
 // `anonymous namespace'::CheckRefAgainstConditionsFunc::ReGetTimedOutRef   tesquest.cpp:2513
 namespace f4m_1405f5d90 {
@@ -21232,19 +21206,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl(Tree_1405f7910* tree, const uint64_t& 
     return inserted;
 }
 }   // namespace f4m_1405f7910
-
-// @f4 0x1405f7cf0
-// TESObjectREFR::SetLocationOnReferenceSimple   tesobjectrefr.h:1866
-namespace f4m_1405f7d00 {
-class bhkCharRigidBodyControllerCinfo;
-
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
-// vector it is given at +0xD0.
-void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
-{
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
-}
-}   // namespace f4m_1405f7d00
 
 // @f4 0x1405f7d10
 // `anonymous namespace'::CheckRefAgainstConditionsFunc::SetOutputArray   tesquest.cpp:2517

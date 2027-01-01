@@ -21,3 +21,4 @@ class __declspec(dllexport) BSGFxObject;
 #include "game/interface/hud/hudmeterbase.h"
 #include "scaleform/gfx/gfx_player.h"
 
+template void BSGFxObject::InvokeT<unsigned int, unsigned int>(char const *, unsigned int, unsigned int);

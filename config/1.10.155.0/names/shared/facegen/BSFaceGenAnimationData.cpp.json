@@ -85,7 +85,6 @@
 "?BSResource_EntryDBBaseUtil_ReleaseEntryAction@f4m_1406685f0@@YA_NPEAUFaceGenResource@1@@Z": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
 "?BSResource_EntryQueue_Push@f4m_1406685f0@@YAXPEAUResourceReleaseQueue@1@PEAUFaceGenResource@1@@Z": "?Push@?$EntryQueue@V?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSSoundHandle_IsValid@f4m_140669050@@YAEPEBVBSSoundHandle@1@@Z": "?IsValid@BSSoundHandle@@QEBA_NXZ",
-"?BlendInLipFile@?A0x@f4m_1406696a0@@YAXMMPEAMI_N@Z": "?BlendInLipFile@?A0x921d2c37@@YAXMMPEAMI_N@Z",
 "?BlendInLipFile_f@f4m_140669050@@YAXMMPEAMI_N@Z": "?BlendInLipFile@?A0x921d2c37@@YAXMMPEAMI_N@Z",
 "?BlendOutLipFile@f4m_140669050@@YA_NMMPEAMI@Z": "?BlendOutLipFile@?A0x921d2c37@@YA_NMMPEAMI@Z",
 "?DAT_142c5fa44@f4m_140668040@@3MB": "__real@3d088889",

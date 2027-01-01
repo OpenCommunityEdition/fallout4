@@ -2,50 +2,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x142151280
-// Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::SetMatrix   render_shader.h:235
-namespace f4m_142151290 {
-// src: PC_PDB_2019 0x142151290
-extern const unsigned char MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[16][5];
-namespace Scaleform { namespace Render {
-template<class T> class Matrix2x4 { public: T rows[2][4]; void SetToAppend(const Matrix2x4&,const Matrix2x4&,const Matrix2x4&); };
-template<class T> class Matrix3x4 { public: T rows[3][4]; void MultiplyMatrix(const Matrix3x4&,const Matrix2x4<T>&); };
-template<class T> class Matrix4x4 { public: T rows[4][4]; void MultiplyMatrix(const Matrix4x4&,const Matrix3x4<T>&); };
-class MatrixState { public: char matrixData[0x1e0]; Matrix2x4<float> viewport; const Matrix4x4<float>& GetUVP() const; };
-namespace MatrixPoolImpl {
-struct DataHeader { void* owner; unsigned refs; unsigned short size; unsigned char units,format; };
-class HMatrix {
-public: DataHeader** handle;
-    template<class M> const M& Get() const {
-        DataHeader* data=*handle;
-        int offset = MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[data->format&15][4]*16;
-        return *reinterpret_cast<const M*>(reinterpret_cast<const char*>(data+1)+offset);
-    }
-    bool Has3D() const { return ((*handle)->format & 16)!=0; }
-};
-}
-namespace D3D1x { struct Uniform; struct ShaderPair; }
-template<class U,class S> class ShaderInterfaceBase {
-public:
-    void SetUniform(const S&,unsigned,const float*,unsigned,unsigned,unsigned);
-    void SetMatrix(const S&,unsigned,const Matrix2x4<float>&,const MatrixPoolImpl::HMatrix&,const MatrixState*,unsigned,unsigned);
-};
-template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix(const D3D1x::ShaderPair& sd,unsigned var,const Matrix2x4<float>& m1,const MatrixPoolImpl::HMatrix& m2,const MatrixState* matrices,unsigned index,unsigned batch) {
-    if (m2.Has3D()) {
-        Matrix3x4<float> model;
-        model.MultiplyMatrix(m2.Get<Matrix3x4<float> >(),m1);
-        Matrix4x4<float> final;
-        final.MultiplyMatrix(matrices->GetUVP(),model);
-        SetUniform(sd,var,final.rows[0],16,index,batch);
-    } else {
-        Matrix2x4<float> final;
-        final.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),matrices->viewport);
-        SetUniform(sd,var,final.rows[0],8,index*2,batch);
-    }
-}
-}}
-}   // namespace f4m_142151290
-
 // @f4 0x1421513d0
 // Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc,Scaleform::Render::D3D1x::VertexShaderDesc,Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderInterface,Scale   render_shader.h:712
 namespace f4m_1421513e0 {

@@ -59,14 +59,18 @@ template ConcreteFormFactory<BGSImpactDataSet, 104>::ConcreteFormFactory(char co
 template ConcreteObjectFormFactory<BGSImpactDataSet, 104, 45, 6>::ConcreteObjectFormFactory(char const *);
 template BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScrapSet<BGSImpactData *>::Entry::Entry(BSTScrapSet<BGSImpactData *>::Entry const &);
 template BSTScrapSet<BGSImpactData *>::Entry::Entry();
 template BSTScrapSet<BGSTextureSet *>::Entry::Entry(BSTScrapSet<BGSTextureSet *>::Entry const &);
 template BSTScrapSet<BGSTextureSet *>::Entry::Entry();
 template BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
 template BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMaterialType const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSMaterialType const *, BGSImpactData *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTBTree<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
 template BSTBTree<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
 template BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();

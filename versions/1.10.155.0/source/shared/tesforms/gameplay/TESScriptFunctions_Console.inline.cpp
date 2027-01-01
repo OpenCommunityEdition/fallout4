@@ -12,6 +12,7 @@ namespace BSScript { class __declspec(dllexport) TypeInfo; }
 namespace BSScript { class __declspec(dllexport) Variable; }
 namespace BSScript { class __declspec(dllexport) PropertyGroupInfo; }
 class __declspec(dllexport) NiColor;
+class __declspec(dllexport) IAnimationGraphManagerLoadingTask;
 class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) BGSLOSGenerator;
 class __declspec(dllexport) CombatDebugManager;
@@ -57,6 +58,7 @@ class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) Console;
 class __declspec(dllexport) BGSListForm;
+class __declspec(dllexport) bhkCharacterController;
 namespace BSScript { class __declspec(dllexport) Object; }
 class __declspec(dllexport) ActionOutput;
 class __declspec(dllexport) BSMeshCombinerComputeShader;
@@ -117,6 +119,7 @@ class __declspec(dllexport) Atmosphere;
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsbitstream.h"
 #include "bsmain/bsmaterialdb.h"
@@ -219,6 +222,7 @@ class __declspec(dllexport) Atmosphere;
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/camera/tescamera.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
@@ -501,12 +505,22 @@ template std::default_delete<ConsoleData>::default_delete();
 template std::function<BSContainer::ForEachResult (BSScript::Object *)>::function(std::function<BSContainer::ForEachResult (BSScript::Object *)> &&);
 template std::unique_ptr<ConsoleData, std::default_delete<ConsoleData>>::unique_ptr(ConsoleData *);
 template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<UIMessage, std::default_delete<UIMessage>> &&);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESQuest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESQuest *, QuestTargetArray *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSSimpleList<TESQuestStageItem *>::~BSSimpleList();
 template BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSStringT<char, 1024, ::FixedLengthMemoryManagementPol>::~BSStringT();
@@ -759,6 +773,7 @@ template BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefault
 template BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *);
 template ActiveEffect * BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (*)(), &Console::GetTargetREFR>;
 template BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *, unsigned int);
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy>>, 8>>::HashToIndex(unsigned int) const;
 template void BSStringT<char, 512, ::FixedLengthMemoryManagementPol>::Init();

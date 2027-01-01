@@ -7,18 +7,11 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysspawnmodifier.h"
 
-NiPSysSpawnModifier::NiPSysSpawnModifier() {
-    m_usNumSpawnGenerations = 1;
-    m_fPercentageSpawned = 1.0f;
-    m_usMinNumToSpawn = 1;
-    m_usMaxNumToSpawn = 1;
-    m_fSpawnSpeedChaos = 0.0f;
-    m_fSpawnDirChaos = 0.0f;
-    m_fLifeSpan = 0.0f;
-    m_fLifeSpanVar = 0.0f;
-}
+NiPSysSpawnModifier::NiPSysSpawnModifier() : m_usNumSpawnGenerations(1), m_fPercentageSpawned(1.0f), m_usMinNumToSpawn(1),
+                                         m_usMaxNumToSpawn(1), m_fSpawnSpeedChaos(0.0f), m_fSpawnDirChaos(0.0f), m_fLifeSpan(0.0f),
+                                         m_fLifeSpanVar(0.0f) {}
 
-bool NiPSysSpawnModifier::Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *) {
+bool NiPSysSpawnModifier::Update(float afValue, NiPSysData *apPSysData, NiPoint3 *apPoint3, NiPoint3 *apPoint32, NiColorA *apColorA) {
     return true;
 }
 
@@ -31,8 +24,7 @@ void NiPSysSpawnModifier::CopyMembers(NiPSysSpawnModifier *pkDest, NiCloningProc
     pkDest->m_fSpawnSpeedChaos = m_fSpawnSpeedChaos;
     pkDest->m_fSpawnDirChaos = m_fSpawnDirChaos;
     pkDest->m_fLifeSpan = m_fLifeSpan;
-    float fValue = m_fLifeSpanVar;
-    pkDest->m_fLifeSpanVar = fValue;
+    pkDest->m_fLifeSpanVar = m_fLifeSpanVar;
 }
 
 namespace CreateNS_NiPSysSpawnModifier {

@@ -49,6 +49,7 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template PipboyArray & PipboyObject::CreateMember<PipboyArray>(BSFixedString const &);
 template PipboyObject & PipboyObject::CreateMember<PipboyObject>(BSFixedString const &);
@@ -107,6 +108,8 @@ template BSTEventSink<PerkValueEvents::PerkValueChangedEvent>::~BSTEventSink();
 template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>::~BSTEventSink();
 template BSTEventSink<RadioManager::PipboyRadioTuningEvent>::~BSTEventSink();
 template BSTEventSink<PlayerUpdateEvent>::~BSTEventSink();
+template BSTEventSink<TESLocationClearedEvent>::~BSTEventSink();
+template BSTEventSink<TESTrackedStatsEvent>::~BSTEventSink();
 template BSTEventSink<Workshop::WorkshopModeEvent>::~BSTEventSink();
 template BSTHashMap<int, PipboyInventoryData::ItemEntry *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<unsigned int, PipboyObject *, ::BSTDefaultScatterTable>::~BSTHashMap();

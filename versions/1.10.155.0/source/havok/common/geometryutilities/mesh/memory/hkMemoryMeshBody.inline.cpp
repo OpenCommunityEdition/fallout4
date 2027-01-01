@@ -23,6 +23,13 @@ class __declspec(dllexport) hkMemoryMeshBody;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkArrayUtil::construct<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkMeshVertexBuffer *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int, hkTrait::TraitBool<1>);
@@ -58,6 +65,7 @@ template hkMeshBoneIndexMapping const * hkArrayBase<hkMeshBoneIndexMapping>::beg
 template void hkArrayBase<hkMeshVertexBuffer *>::clear();
 template void hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkMeshVertexBuffer *>::getCapacity() const;
+template struct Emit<const hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator> & (hkIndexedTransformSet::*)() const, &hkIndexedTransformSet::getIndexMappings>;
 template int hkArrayBase<hkMeshVertexBuffer *>::getSize() const;
 template int hkArrayBase<hkMeshVertexBuffer *>::indexOf(hkMeshVertexBuffer *const &, int, int) const;
 template void hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::pushBack(hkMeshVertexBuffer *const &);

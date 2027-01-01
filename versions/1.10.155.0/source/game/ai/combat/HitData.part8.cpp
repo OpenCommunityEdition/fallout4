@@ -10,110 +10,6 @@
 #include "NiPoint3A.h"
 #include <stdint.h>
 
-// @f4 0x140fbde10
-// HitData::HitData   hitdata.cpp:80
-namespace f4m_140fbde20 {
-struct TimerBlock;
-struct TrackedObject;
-
-void DamageImpactData_ctor(TrackedObject* object);
-void BGSObjectInstance_ctor(TimerBlock* block, void* first, void* second);
-void HitData_ClearData(TrackedObject* object);
-
-// Reference to another object by pointer and ID.
-struct ObjectRef
-{
-    void* object;
-    uint32_t id;
-
-    void Clear()
-    {
-        object = 0;
-        id = 0;
-    }
-};
-
-// Pair of links with a count between them.
-struct LinkPair
-{
-    void* first;
-    uint64_t count;
-    void* second;
-
-    void Clear()
-    {
-        first = 0;
-        second = 0;
-    }
-};
-
-struct TrackedObject
-{
-    uint8_t base[0x40];
-    ObjectRef target;    // 0x40
-    void* source;        // 0x50
-    uint8_t timer[0x20]; // 0x58
-    LinkPair links;      // 0x78
-    uint8_t pad90[0x38];
-    int32_t index;       // 0xc8
-
-    TrackedObject* HitData_ctor();
-};
-
-// Constructs the object: base part, cleared references, the timer, no index, then the shared reset.
-TrackedObject* TrackedObject::HitData_ctor()
-{
-    DamageImpactData_ctor(this);
-    target.Clear();
-    source = 0;
-    BGSObjectInstance_ctor((TimerBlock*)timer, 0, 0);
-    links.Clear();
-    index = -1;
-    HitData_ClearData(this);
-    return this;
-}
-}   // namespace f4m_140fbde20
-
-// @f4 0x140fbde70
-// HitData::HitData   hitdata.cpp:87
-namespace f4m_140fbde80 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-    int m48; // +0x48
-    uint8_t pad4c[0x4];
-    void* m50; // +0x50
-    unsigned char m58; // +0x58
-    uint8_t pad59[0x1f];
-    void* m78; // +0x78
-    uint8_t pad80[0x8];
-    void* m88; // +0x88
-    uint8_t pad90[0x38];
-    unsigned int mc8; // +0xc8
-};
-
-void BGSObjectInstance_ctor(void*, int, int);
-void HitData_Copy(void*, void*);
-void DamageImpactData_ctor(void*, void*);
-
-void* HitData_ctor_2(Object* apArg1, void* apArg2)
-{
-    DamageImpactData_ctor(apArg1, apArg2);
-    apArg1->m40 = 0;
-    (&apArg1->m48)[0] = 0;
-    apArg1->m50 = 0;
-    BGSObjectInstance_ctor(&apArg1->m58, 0, 0);
-    apArg1->m78 = 0;
-    (&apArg1->m88)[0] = 0;
-    apArg1->mc8 = 0xffffffff;
-    HitData_Copy(apArg1, apArg2);
-    return apArg1;
-}
-}   // namespace f4m_140fbde80
-
 // @f4 0x140fbdee0
 // HitData::~HitData   hitdata.cpp:94
 namespace f4m_140fbdef0 {
@@ -946,44 +842,6 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
 }
 }   // namespace f4m_140fbea70
 
-// @f4 0x140fbed80
-// HitData::InitializeHitData   hitdata.cpp:496
-namespace f4m_140fbed90 {
-struct Target_140fbed90 {
-    uint8_t unk00[0x40];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint8_t unk4c[0x44];
-    float unk90;
-    float unk94;
-};
-
-uint32_t* Actor_GetActorHandle(void* source, void* out);
-uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
-void HitData_ReduceDamage(Target_140fbed90* target, int flag);
-void HitData_DetermineOutcome(Target_140fbed90* target);
-
-void HitData_InitializeHitData(Target_140fbed90* target, void* sourceA, void* sourceB, float value)
-{
-    if (sourceA != 0) {
-        uint32_t scratch;
-        target->unk40 = *Actor_GetActorHandle(sourceA, &scratch);
-        target->unk48 = *TESObjectREFR_GetHandle(sourceA, &scratch);
-    }
-
-    if (sourceB != 0) {
-        uint32_t scratch;
-        target->unk44 = *Actor_GetActorHandle(sourceB, &scratch);
-    }
-
-    target->unk90 = value;
-    target->unk94 = value;
-    HitData_ReduceDamage(target, 0);
-    HitData_DetermineOutcome(target);
-}
-}   // namespace f4m_140fbed90
-
 // @f4 0x140fbee20
 // HitData::InitializeExplosionData   hitdata.cpp:517
 namespace f4m_140fbee30 {
@@ -1169,38 +1027,6 @@ void HitData::InitializeExplosionData(
 }
 }   // namespace f4m_140fbef10
 
-// @f4 0x140fbf350
-// HitData::SetAllDamageToZero   hitdata.cpp:653
-namespace f4m_140fbf360 {
-struct Object;
-
-#pragma pack(push, 1)
-struct Object
-{
-	char pad00[0x90];
-	unsigned __int64 u90;
-	char pad98[0x4];
-	unsigned int u9c;
-	char pada0[0x4];
-	unsigned __int64 ua4;
-	unsigned int uac;
-	char padb0[0x14];
-	unsigned int uc4;
-};
-#pragma pack(pop)
-
-
-
-void HitData_SetAllDamageToZero(Object* apThis)
-{
-	apThis->uc4 = apThis->uc4 & 0xfffffe07;
-	apThis->u90 = 0;
-	apThis->u9c = 0;
-	apThis->ua4 = 0;
-	apThis->uac = 0;
-}
-}   // namespace f4m_140fbf360
-
 // @f4 0x140fbfbf0
 // HitData::ApplyTypedDamageToDestructibleRef   hitdata.cpp:749
 namespace f4m_140fbfc00 {
@@ -1284,51 +1110,6 @@ extern "C" void HitData_ClearVATSCommand(void* rcx)
     }
 }
 }   // namespace f4m_140fbfd40
-
-// @f4 0x140fbfd60
-// HitData::SetAttackData   hitdata.cpp:1459
-namespace f4m_140fbfd70 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (NiPointer)
-class NiObjectPointer {
-public:
-    NiObjectPointer& operator=(const NiObjectPointer& other) {
-        NiRefObject* old = object;
-        NiRefObject* incoming = other.object;
-        if (old != incoming) {
-            if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
-            }
-            object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    NiRefObject* object;
-};
-
-struct ObjectSlot {
-    uint8_t unk00[0x50];
-    NiObjectPointer object;
-
-    void HitData_SetAttackData(const NiObjectPointer& incoming);
-};
-
-// Replaces the slot's object.
-void ObjectSlot::HitData_SetAttackData(const NiObjectPointer& incoming) {
-    object = incoming;
-}
-}   // namespace f4m_140fbfd70
 
 // @f4 0x140fbfda0
 // HitData::SetVATSCommand   hitdata.cpp:1470

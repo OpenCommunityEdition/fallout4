@@ -168,7 +168,9 @@ template BSTTuple<float, bool>::BSTTuple(BSTTuple<float, bool> const &);
 template DefaultPlusAndMultiplyCalculationPolicy<NiPoint3>::DefaultPlusAndMultiplyCalculationPolicy();
 template TupleUtils::FirstObjectSortingFunctor<float, BSFixedString>::FirstObjectSortingFunctor();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BoundAnimationData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BoundAnimationData **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template AutoRegisterCreator<SubgraphAndOffsetDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData>, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::~AutoRegisterFactory();
 template BSScrapArray<BSTTuple<float, BSFixedString>>::~BSScrapArray();

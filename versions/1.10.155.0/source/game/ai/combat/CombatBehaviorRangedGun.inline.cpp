@@ -373,3 +373,15 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCove
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<IndexChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoopFallbackSelector<NextChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFireCharge>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReload>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

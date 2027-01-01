@@ -6,6 +6,7 @@ class __declspec(dllexport) hkDataObject_Value;
 class __declspec(dllexport) hkDataArray;
 class __declspec(dllexport) hkDataObject;
 class __declspec(dllexport) hkDataClass;
+class __declspec(dllexport) hkIArchive;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) hkDataClass;
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/system/io/iarchive/hkiarchive.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"

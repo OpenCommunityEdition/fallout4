@@ -47,7 +47,9 @@ template BSTSetKeyValuePolicy<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer
 template NiPointer<bhkNPCollisionObjectUnlinked>::NiPointer(NiPointer<bhkNPCollisionObjectUnlinked> const &);
 template NiPointer<bhkNPCollisionObjectUnlinked>::NiPointer(bhkNPCollisionObjectUnlinked *);
 template NiTFlags<unsigned short, bhkNPCollisionObjectBase>::NiTFlags(unsigned short const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTScatterTable<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>::~BSTScatterTableDefaultHashPolicy();

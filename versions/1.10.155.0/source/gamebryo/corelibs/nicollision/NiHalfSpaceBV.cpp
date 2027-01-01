@@ -29,7 +29,7 @@ void NiHalfSpaceBV::SetPlane(const NiPlane &kPlane) {
 }
 
 bool NiHalfSpaceBV::operator!=(const NiBoundingVolume &kABV) const {
-    return !(*const_cast<NiHalfSpaceBV *>(this) == kABV);
+    return !(*this == kABV);
 }
 
 void NiHalfSpaceBV::LoadBinary(NiStream &kStream) {

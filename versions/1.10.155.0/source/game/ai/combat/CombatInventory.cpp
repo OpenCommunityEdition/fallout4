@@ -1,5 +1,8 @@
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/setting.h"
+#include "game/ai/actor.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatinventory.local.h"
 #include "game/ai/combat/combatinventoryitem.h"
@@ -13,9 +16,13 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/scrollitem.h"
+#include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsequipslot.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobject.h"
 
+extern SettingT<GameSettingCollection> fCombatInventoryOptimalRangeCollisionOffset;
 extern SettingT<GameSettingCollection> fCombatInventoryOptimalRangeMultMin;
 
 void CombatEquippedItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
@@ -32,6 +39,26 @@ void CombatEquippedItem::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 bool FindEquippedItemFunctor::operator()(const CombatEquippedItem &arEquippedItem, const CombatInventoryItem *apItem) const {
     return arEquippedItem.QItem() == apItem;
+}
+
+bool CombatInventory::AddInventoryItem(const BGSObjectInstance &arItem, const BGSInventoryItem &arInventoryItem) {
+    bool bResult = false;
+    if (arInventoryItem.QObject()->GetFormTypeAsChar() != ALCH_ID || !arInventoryItem.IsQuestObject(0)) {
+        if (AddItem(arItem)) {
+            StoreItemData(arItem, arInventoryItem);
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+
+bool CombatInventory::CanUseInventoryItem(const BGSInventoryItem &arInventoryItem) const {
+    bool bresult = true;
+    if (arInventoryItem.QObject()->GetFormTypeAsChar() == ALCH_ID) {
+        if (arInventoryItem.IsQuestObject(0))
+            bresult = false;
+    }
+    return bresult;
 }
 
 bool CombatInventory::AddScroll(ScrollItem *apScroll) {
@@ -72,6 +99,20 @@ float CombatInventory::CalculateOptimalRange(float afOptimalRange) const {
     return fValue;
 }
 
+float CombatInventory::CalculateModifiedOptimalRange(const CombatInventoryItem *apItem) const {
+    float foptimalRange = const_cast<CombatInventoryItem *>(apItem)->GetOptimalRange();
+    float factorCollisionExtentsOffset = foptimalRange >= fCombatInventoryOptimalRangeMultMin.uValue.f ? fCombatInventoryOptimalRangeMultMin.uValue.f : foptimalRange;
+    float fModifiedRange = foptimalRange * fOptimalRangeMult;
+    if (fModifiedRange <= factorCollisionExtentsOffset)
+        fModifiedRange = factorCollisionExtentsOffset;
+    float fClearance = fActorCollisionExtents - fActorExtents + fCombatInventoryOptimalRangeCollisionOffset.uValue.f;
+    if (fModifiedRange > 0.0f && fModifiedRange < fClearance) {
+        float fMinRange = const_cast<CombatInventoryItem *>(apItem)->GetMaxRange();
+        return fClearance >= fMinRange ? fMinRange : fClearance;
+    }
+    return fModifiedRange;
+}
+
 float CombatInventory::CalculateCurrentMaximumRange(CombatInventoryItem::CATEGORY aeCategory) const {
     CombatInventoryItem *pCurrentMaximumRangeItem = FindCurrentMaximumRangeItem(aeCategory);
     if (pCurrentMaximumRangeItem)
@@ -79,11 +120,26 @@ float CombatInventory::CalculateCurrentMaximumRange(CombatInventoryItem::CATEGOR
     return 0.0f;
 }
 
+void CombatInventory::CalculateCurrentMaximumRanges(CombatInventoryItem::CATEGORY aeCategory, float &arfMaximumRange,
+    float &arfMaximumOptimalRange) const {
+    CombatInventoryItem *pitem = FindCurrentMaximumRangeItem(aeCategory);
+    float fallbackTime = 0.0f;
+    arfMaximumRange = pitem ? pitem->GetMaxRange() : fallbackTime;
+    arfMaximumOptimalRange = pitem ? CalculateModifiedOptimalRange(pitem) : fallbackTime;
+}
+
 float CombatInventory::GetMaximumScore(CombatInventoryItem::CATEGORY aeCategory) const {
     CombatInventoryItem *pCurrentMaximumScoreItem = FindCurrentMaximumScoreItem(aeCategory);
     if (pCurrentMaximumScoreItem)
         return pCurrentMaximumScoreItem->QScore();
     return 0.0f;
+}
+
+CombatInventoryResourceManager::CombatInventoryResourceManager(Actor *apOwner, const CombatInventory *apInventory, float afRequiredMult,
+    float afRegenTime) : fRequiredMult(afRequiredMult) {
+    pOwner = apOwner;
+    pInventory = apInventory;
+    fRegenTime = afRegenTime;
 }
 
 CombatInventoryResourceManager::ActorValueEntry::ActorValueEntry(const ActorValueInfo *apActorValue, float afValue, float afRegenRate) :

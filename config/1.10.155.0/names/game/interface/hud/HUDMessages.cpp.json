@@ -24,8 +24,6 @@
 "?AddQueuedMessage@HUDMessages@f4m_140a3e0f0@@AEAAXXZ": "?AddQueuedMessage@HUDMessages@@AEAAXXZ",
 "?BSGFxObject_ClearElements@BSGFxObject@f4m_140a3e060@@QEAAXXZ": "?ClearElements@BSGFxObject@@QEAAXXZ",
 "?BSGFxObject_Invoke@BSGFxObject@f4m_140a3e060@@QEAA_NPEBDPEAVValue@GFx@Scaleform@2@1I@Z": "?Invoke@BSGFxObject@@QEAA_NPEBDPEAVValue@GFx@Scaleform@@PEBV234@I@Z",
-"?BSGFxObject_Invoke@BSGFxObject@f4m_140a3f310@@QEAA_NPEBDPEAVValue@GFx@Scaleform@2@1I@Z": "?Invoke@BSGFxObject@@QEAA_NPEBDPEAVValue@GFx@Scaleform@@PEBV234@I@Z",
-"?BSGFxObject_InvokeT@BSGFxObject@f4m_140a3f310@@QEAAXPEBD_N@Z": "??$InvokeT@_N@BSGFxObject@@QEAAXPEBD_N@Z",
 "?BSTArray_dtor@f4m_140a3e0f0@@YAXPEAX@Z": "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@@U?$default_delete@VBSGFxFunctionBase@@@std@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?CopyEventData@?$BSTValueEventSink@VHUDMessageDisplayDataEvent@f4m_140a445d0@@@f4m_140a445d0@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VHUDMessageDisplayDataEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
 "?CopyEventData@?$BSTValueEventSink@VHUDQuestVaultBoySwfName@f4m_140a446c0@@@f4m_140a446c0@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VHUDQuestVaultBoySwfName@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
@@ -45,8 +43,7 @@
 "?QMessagesModesA@nsHUDModes@f4m_140a3dae0@@YAAEBUHUDModeInitParams@2@XZ": "?QMessagesModesA@nsHUDModes@@YAAEBUHUDModeInitParams@@XZ",
 "?QString@BSFixedString@f4m_140a3e0f0@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?RegisterSink@?$BSTEventSource@UClearHUDMessagesEvent@f4m_140a3dae0@@@f4m_140a3dae0@@QEAAXPEAV?$BSTEventSink@UClearHUDMessagesEvent@f4m_140a3dae0@@@2@@Z": "?RegisterSink@?$BSTEventSource@UClearHUDMessagesEvent@@@@QEAAXPEAV?$BSTEventSink@UClearHUDMessagesEvent@@@@@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a3e060@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a3f310@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z"
+"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a3e060@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z"
 },
 "5": {
 "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@f4m_140a3dc10@@U?$default_delete@VBSGFxFunctionBase@f4m_140a3dc10@@@std@@@std@@VBSTArrayHeapAllocator@@@f4m_140a3dc10@@QEAA@XZ": "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@@U?$default_delete@VBSGFxFunctionBase@@@std@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
@@ -69,10 +66,8 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSFixedString_ctor@f4m_140a3ddc0@@YAXPEAVBSFixedString@@AEBV2@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSFixedString_dtor@f4m_140a3ddc0@@YAXPEAVBSFixedString@@@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSGFxObject_dtor@f4m_140a42a90@@YAI_K@Z": "??1BSGFxObject@@QEAA@XZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a7ab10@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a7ab10@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
-"?BSTArray_dtor_12@f4m_140a42a90@@YA_K_K@Z": "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@@U?$default_delete@VBSGFxFunctionBase@@@std@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?BroadcastEvent@?$BSTValueEventSource@VCanDisplayNextHUDMessage@f4m_140a3ddc0@@@f4m_140a3ddc0@@QEAAXXZ": "?BroadcastEvent@?$BSTValueEventSource@VCanDisplayNextHUDMessage@@@@QEAAXXZ",
 "?BroadcastEvent@?$BSTValueEventSource@VHasHUDMessagesEvent@f4m_140a3ddc0@@@f4m_140a3ddc0@@QEAAXXZ": "?BroadcastEvent@?$BSTValueEventSource@VHasHUDMessagesEvent@@@@QEAAXXZ",
 "?DAT_1438cc980@f4m_140a438e0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -104,7 +99,6 @@
 "?UnregisterSink@?$BSTEventSource@VShowingFeaturedItemVaultBoyEvent@f4m_140a3dc10@@@f4m_140a3dc10@@QEAAXPEAV?$BSTEventSink@VShowingFeaturedItemVaultBoyEvent@f4m_140a3dc10@@@2@@Z": "?UnregisterSink@?$BSTEventSource@VShowingFeaturedItemVaultBoyEvent@@@@QEAAXPEAV?$BSTEventSink@VShowingFeaturedItemVaultBoyEvent@@@@@Z",
 "?UpdateDisplayObject@HUDComponentBase@f4m_140a3ddc0@@UEAAXXZ": "?UpdateDisplayObject@HUDComponentBase@@UEAAXXZ",
 "?UpdateDisplayObject@HUDMessages@f4m_140a3ddc0@@EEAAXXZ": "?UpdateDisplayObject@HUDMessages@@EEAAXXZ",
-"?Value_ObjectInterface_ObjectRelease@f4m_140a42a90@@YA_K_K00@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "?atexit_f@f4m_142a7aae0@@YAHP6AXXZ@Z": "atexit",
 "?destroy_HandleEntries@f4m_142a7aae0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleEntries@f4m_142a7aae0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",

@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_DrawableImage_Queue.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DICommandContext; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) DICommandSet; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DIQueuePage; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) DISourceImages; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) DICommandSet; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DICommandQueue; } }
 
 #include "scaleform/kernel/sf_allocator.h"

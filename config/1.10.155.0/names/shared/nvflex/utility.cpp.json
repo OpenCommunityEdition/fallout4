@@ -210,7 +210,6 @@
 "4": {
 "??0hknpInplaceTriangleShape@f4m_14027e290@@QEAA@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z",
 "??0hknpShapeCollectorWithInplaceTriangle@f4m_14027e290@@QEAA@XZ": "??0hknpShapeCollectorWithInplaceTriangle@@QEAA@XZ",
-"??1hkGeometry@f4m_14027e910@@UEAA@XZ": "??1hkGeometry@@UEAA@XZ",
 "??_7?$BSTArrayAllocatorFunctor@VPinnedArrayAllocator@NVFlex@f4m_140279ac0@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VPinnedArrayAllocator@NVFlex@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSRandom_FloatNeg1To1@f4m_14027bac0@@YAMXZ": "?FloatNeg1To1@BSRandom@@YAMXZ",
@@ -291,9 +290,7 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_1429be6a0@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_1429be6c0@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_1429be6e0@@3MA": "fSmallAngleSpeedS",
-"?hkGeometry_scalar_deleting_destructor@hkGeometry@f4m_14027e910@@QEAAPEAXI@Z": "??_EhkGeometry@@UEAAPEAXI@Z",
 "?hkMatrix3f_isApproximatelyEqualSimd@f4m_1402808b0@@YA_NPEBUSource_1402808b0@1@PEBEPEAULocal_1402808b0@1@@Z": "?isApproximatelyEqualSimd@hkMatrix3f@@QEBA_NAEBV1@AEBVhkSimdFloat32@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_14027e910@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH@f4m_1402745e0@@YAXPEBT__m128@@0PEAT2@@Z": "hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirectionH",
 "?hkMxVectorUtil_rotateDirection@hkMxVectorUtil@f4m_14027dc30@@YAXAEBUhkMxVectorf4@2@0AEAU32@@Z": "??$rotateDirection@$03@hkMxVectorUtil@@YAXAEBV?$hkMxVectorf@$03@@0AEAV1@@Z",
 "?hkQuaternionf_ctor@f4m_14027e230@@YAPEAXPEAX@Z": "??0hkQuaternionf@@QEAA@AEBVhkRotationf@@@Z",

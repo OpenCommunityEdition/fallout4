@@ -14,6 +14,7 @@ class __declspec(dllexport) BGSMessage;
 class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) BGSReferenceEffect;
 class __declspec(dllexport) BGSInstancedQuestObjective;
@@ -58,6 +59,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmaterialdb.h"
@@ -84,6 +86,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
 #include "game/audio/tesaudio.h"
 #include "game/interface/helpmessagemanager.h"
@@ -129,6 +132,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
+#include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsheadpart.h"
@@ -150,6 +154,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 #ifdef BETAVERSION
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -200,6 +205,7 @@ template BSTArrayIterator<TESFaction *>::BSTArrayIterator(TESFaction **);
 template BSTArrayIterator<BGSInstancedQuestObjective>::BSTArrayIterator(BGSInstancedQuestObjective *);
 template BSTSmallArray<TESFaction *, 128>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<1024>::BSTSmallArrayHeapAllocator();
+template BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template AnimationSystemUtils::VisithkbGraphFunctor<SetAnimationGraphVarFunctor>::VisithkbGraphFunctor(SetAnimationGraphVarFunctor &);
 template BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<TESFaction *, BSTSmallArrayHeapAllocator<1024>>::~BSTArray();
@@ -270,6 +276,8 @@ template HelpMessageManager *& BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManag
 template TESAudio::ScriptedMusicState *& BSTSingletonSDMBase<BSTSDMTraits<TESAudio::ScriptedMusicState, BSTSingletonSDMOpStaticBuffer<TESAudio::ScriptedMusicState>>>::QInstancePtr();
 template struct Emit<BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> & (PlayerCharacter::*)(), &PlayerCharacter::QObjectiveList>;
 template void BSTSmartPointerIntrusiveRefCount<BSPathingDoor>::Release(BSPathingDoor *);
+template struct Emit<void (HitData::*)(BGSBodyPartDefs::LIMB_ENUM), &HitData::SetDamageLimb>;
+template struct Emit<void (HitData::*)(HitData::Flag, bool), &HitData::SetFlag>;
 template bool std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();

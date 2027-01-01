@@ -1,14 +1,11 @@
 {
 "2": {
-"??_R0?AVBaseFormComponent@f4m_140164d20@@@8": "??_R0?AVBaseFormComponent@@@8",
-"??_R0?AVTESRaceForm@f4m_140164d20@@@8": "??_R0?AVTESRaceForm@@@8",
 "?DAT_1436cb140@f4m_140164d70@@3PAEA": "??_R0?AVTESForm@@@8",
 "?DAT_1436d7e80@f4m_140164d70@@3PAEA": "??_R0?AVTESRace@@@8",
 "?RTDynamicCast@f4m_140164d70@@YA_K_KI00I@Z": "__RTDynamicCast",
 "?TESForm_AddCompileIndex@f4m_140164d70@@YA_K_K0@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?TESForm_GetFile@f4m_140164d70@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_140164d70@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?TESRaceForm_CopyComponent@TESRaceForm@f4m_140164d20@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESRaceForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?TESRaceForm_InitComponent@f4m_140164d70@@YAX_K0@Z": "?InitComponent@TESRaceForm@@UEAAXPEAVTESForm@@@Z",
 "DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
 "DAT_1436cb140": "??_R0?AVTESForm@@@8",

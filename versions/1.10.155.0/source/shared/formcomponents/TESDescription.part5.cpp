@@ -13,58 +13,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x14014f9f0
-// TESDescription::TESDescription   tesdescription.cpp:67
-namespace f4m_14014fa00 {
-struct BGSLocalizedStringDL { uint32_t id; };
-extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
-class TESDescription {
-public:
-  TESDescription();
-  virtual ~TESDescription();
-  uint32_t fileOffset;
-  uint32_t chunkOffset;
-  BGSLocalizedStringDL descriptionText;
-};
-
-// src: RTTI and modding community TESDescription layout.
-TESDescription::TESDescription() {
-  BGSLocalizedStringDL_ctor(&descriptionText);
-  fileOffset = 0;
-  chunkOffset = 0;
-}
-}   // namespace f4m_14014fa00
-
-// @f4 0x14014fae0
-// TESDescription::GetDescription   tesdescription.cpp:164
-namespace f4m_14014faf0 {
-class BSString;
-struct DataLoadState {
-    char unk0000[0x1010];
-    bool loading;
-};
-extern DataLoadState* DAT_1458cf080;
-
-// A form component holding the form's description text.  src: F4SE 0.6.23 (GameFormComponents.h)
-class TESDescription {
-public:
-    virtual ~TESDescription();
-    void Get(BSString* out, TESForm* parent);
-};
-
-void TESDescription_LoadDescriptionFromFile(TESDescription* self, BSString* out, TESForm* parent);
-
-// Reads the description into `out`; the owning form is found from the component when not given.
-void TESDescription::Get(BSString* out, TESForm* parent)
-{
-    if (DAT_1458cf080->loading)
-        return;
-    if (!parent)
-        parent = dynamic_cast<TESForm*>(this);
-    TESDescription_LoadDescriptionFromFile(this, out, parent);
-}
-}   // namespace f4m_14014faf0
-
 // @f4 0x14014fb40
 // TESDescription::GetDescriptionFormatted   tesdescription.cpp:186
 namespace f4m_14014fb50 {

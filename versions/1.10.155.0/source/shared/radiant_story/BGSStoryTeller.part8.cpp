@@ -113,28 +113,6 @@ BGSStoryTeller* BGSStoryTeller_ctor(BGSStoryTeller* teller)
 }
 }   // namespace f4m_1407f8980
 
-// @f4 0x1407f8d00
-// BGSStoryTeller::ProcessEvent   bgsstoryteller.cpp:93
-namespace f4m_1407f8d10 {
-struct Object;
-
-// A packed key.  src: reasoned name
-struct Key {
-    uint32_t id;
-    uint16_t index;
-    uint8_t kind;
-};
-
-void BGSStoryTeller_RemoveWaitingStageForQuest(Object* object, uint32_t id, uint16_t index, uint8_t kind);
-
-// Unpacks the key for the call; continues with 0.
-int BGSStoryTeller_ProcessEvent(Object* object, const Key* key)
-{
-    BGSStoryTeller_RemoveWaitingStageForQuest(object, key->id, key->index, key->kind);
-    return 0;
-}
-}   // namespace f4m_1407f8d10
-
 // @f4 0x1407f9410
 // BGSStoryTeller::CompleteQuestSceneActionsforReference   bgsstoryteller.cpp:514
 namespace f4m_1407f9420 {

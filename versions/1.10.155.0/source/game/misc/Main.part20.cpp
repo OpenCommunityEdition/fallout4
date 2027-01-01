@@ -7027,31 +7027,6 @@ void BSTScatterTableBase_KillTable_2(Table* table, void (*callback)(uint32_t* ke
 }
 }   // namespace f4m_140d43f20
 
-// @f4 0x140d45410
-// BSAudioInit::BSAudioInit   bsaudiodefines.h:87
-namespace f4m_140d45420 {
-void BSFixedString_ctor(char*);
-extern char BSAudioCallbacks_DoNothingPostProcessFunc[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSAudioInit_ctor(char* arg0)
-{
-    *reinterpret_cast<char**>((arg0 + 0x10)) = BSAudioCallbacks_DoNothingPostProcessFunc;
-    *reinterpret_cast<char**>(arg0) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
-    BSFixedString_ctor((arg0 + 0x18));
-    BSFixedString_ctor((arg0 + 0x20));
-    *reinterpret_cast<char**>((arg0 + 0x28)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = 0x3F800000;
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x4A)) = static_cast<uint8_t>(0);
-    return arg0;
-}
-}   // namespace f4m_140d45420
-
 // @f4 0x140d45480
 // BSGFxEventBuffer::BSGFxEventBuffer   bsgfxeventbuffer.h:31
 namespace f4m_140d45490 {
@@ -7500,39 +7475,6 @@ void BSTScatterTableBase_dtor_2(EntryTable* table)
     }
 }
 }   // namespace f4m_140d47280
-
-// @f4 0x140d47f20
-// BSAudioInit::~BSAudioInit
-namespace f4m_140d47f30 {
-// src: reasoned name
-struct First {
-    char unknown000[1];
-};
-
-struct Second {
-    char unknown000[1];
-};
-
-// An object with members at +0x18 and +0x20.  src: reasoned name
-struct Owner {
-    char unknown000[0x18];
-    First first;
-    char unknown019[0x7];
-    Second second;
-
-    void BSAudioInit_dtor();
-};
-
-void BSFixedString_dtor(Second* second);
-void BSFixedString_dtor(First* first);
-
-// Tears the members down, last first.
-void Owner::BSAudioInit_dtor()
-{
-    BSFixedString_dtor(&second);
-    BSFixedString_dtor(&first);
-}
-}   // namespace f4m_140d47f30
 
 // @f4 0x140d48250
 // `anonymous namespace'::InitGameDataThread::~InitGameDataThread
@@ -8163,100 +8105,6 @@ SharedResourceOwner* SharedResourceOwner::TESPageCache_scalar_deleting_destructo
     return this;
 }
 }   // namespace f4m_140d4aa80
-
-// @f4 0x140d4ab90
-// UISaveLoadManager::`scalar deleting destructor'
-namespace f4m_140d4aba0 {
-namespace Scaleform
-{
-namespace GFx
-{
-class Value
-{
-public:
-    class ObjectInterface
-    {
-    public:
-        void ObjectRelease(Value* value, void* object);
-    };
-
-    bool IsManaged() const { return ((type >> 6) & 1) != 0; }
-
-    void Reset()
-    {
-        if (IsManaged())
-        {
-            objectInterface->ObjectRelease(this, object);
-            objectInterface = 0;
-        }
-        type = 0;
-    }
-
-    ObjectInterface* objectInterface;
-    uint32_t type;
-    void* object;
-};
-}
-}
-
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-extern const void* const DAT_142d3bb78[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager* GetInstance()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-
-    void Deallocate(void* object, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-class BSScaleformExternalTexture
-{
-public:
-    ~BSScaleformExternalTexture();
-
-private:
-    uint64_t textureState[3];
-};
-
-class UISaveLoadManager;
-extern UISaveLoadManager* DAT_1459da208;
-
-class UISaveLoadManager
-{
-public:
-    void* Destroy(unsigned int flags);
-
-private:
-    const void* const* managerVtable;
-    uint64_t singletonBase;
-    BSScaleformExternalTexture ScreenshotTexture;
-    Scaleform::GFx::Value SaveLoadEntryList;
-};
-
-// src: PC_PDB_2019 0x140d4aba0 (UISaveLoadManager scalar deleting destructor)
-void* UISaveLoadManager::Destroy(unsigned int flags)
-{
-    managerVtable = DAT_142d3bb78;
-    SaveLoadEntryList.Reset();
-    ScreenshotTexture.~BSScaleformExternalTexture();
-    DAT_1459da208 = 0;
-
-    if ((flags & 1) != 0)
-        MemoryManager::GetInstance()->Deallocate(this, false);
-
-    return this;
-}
-}   // namespace f4m_140d4aba0
 
 // @f4 0x140d4ac40
 // `anonymous namespace'::VMInitThread::`scalar deleting destructor'

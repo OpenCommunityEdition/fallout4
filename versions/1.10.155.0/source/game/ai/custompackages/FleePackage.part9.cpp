@@ -343,45 +343,6 @@ void FleePackage::FindGuardFriend(Actor* apActor)
 }
 }   // namespace f4m_140f54e30
 
-// @f4 0x140f54eb0
-// FleePackage::SetRefFleeTo   fleepackage.cpp:261
-namespace f4m_140f54ec0 {
-// A 32-bit object handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-// An object with flag bits at +0x28.  src: reasoned name
-struct Target {
-    char unknown000[0x28];
-    uint32_t flags;
-};
-
-extern Handle BSUntypedPointerHandle_hNull;
-void BSPointerHandleManagerInterface_CreateHandle(Handle* handle, Target* target);
-
-// An object holding a handle at +0xf4.  src: reasoned name
-struct HandleHolder {
-    char unknown000[0xf4];
-    Handle handle;
-
-    void FleePackage_SetRefFleeTo(Target* target);
-};
-
-// Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::FleePackage_SetRefFleeTo(Target* target)
-{
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_hNull;
-    } else {
-        Handle made;
-        BSPointerHandleManagerInterface_CreateHandle(&made, target);
-        self->handle = made;
-    }
-}
-}   // namespace f4m_140f54ec0
-
 // @f4 0x140f55140
 // FleePackage::EvaluateReferenceforGuardorFriend   fleepackage.cpp:384
 namespace f4m_140f55150 {
@@ -474,33 +435,6 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR *apRef, __int6
 
 }
 }   // namespace f4m_140f55150
-
-// @f4 0x140f552f0
-// FleePackage::SetTeleportDoor   fleepackage.cpp:254
-namespace f4m_140f55300 {
-extern int BSUntypedPointerHandle_hNull;
-void BSPointerHandleManagerInterface_CreateHandle(int* out);
-
-struct Obj_140f55300 {
-    char pad[0x28];
-    uint32_t flags;
-};
-
-struct Holder_140f55300 {
-    char pad[0xF0];
-    int value;
-    void FleePackage_SetTeleportDoor(Obj_140f55300* obj);
-};
-void Holder_140f55300::FleePackage_SetTeleportDoor(Obj_140f55300* obj) {
-    int v;
-    if (obj && (obj->flags & 0x3ff) == 0) {
-        v = BSUntypedPointerHandle_hNull;
-    } else {
-        BSPointerHandleManagerInterface_CreateHandle(&v);
-    }
-    value = v;
-}
-}   // namespace f4m_140f55300
 
 // @f4 0x140f55530
 // FleePackage::SaveGame   fleepackage.cpp:562
@@ -1190,18 +1124,6 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140f56530
-
-// @f4 0x142ab1d30
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ab1d40 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ab1d40
 
 // @f4 0x142ab1e70
 // `dynamic initializer for 'spstaticTeleportDoor''   fleepackage.cpp:41

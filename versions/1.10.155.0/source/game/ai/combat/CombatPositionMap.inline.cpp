@@ -88,7 +88,9 @@ template BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatP
 template BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, CombatPositionMap::POSITION>::BSTTuple(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, CombatPositionMap::POSITION const &);
 template CombatDelegate<void (CombatMovementEvent const &)>::CombatDelegate(void const *, void (*)(CombatPtr const &, CombatMovementEvent const &));
 template CombatMathUtilities::ShapeT<CombatMathUtilities::Capsule>::ShapeT();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template AutoRegisterCombatObject<CombatPositionTracker>::~AutoRegisterCombatObject();
 template AutoRegisterCreator<CombatPositionTracker, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();

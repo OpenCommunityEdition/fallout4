@@ -7369,56 +7369,6 @@ void FXPartInfo_PartInfoInit_dtor(Object* apArg1)
 }
 }   // namespace f4m_140be46f0
 
-// @f4 0x140be47f0
-// BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_140be4800 {
-void BSTSmartPointerIntrusiveRefCount_Release(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_op_assign(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    if (value1 != value2) {
-        if (value1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>(value1));
-        }
-        *reinterpret_cast<char**>(arg0) = value1;
-        BSTSmartPointerIntrusiveRefCount_Release(value2);
-    }
-    return arg0;
-}
-}   // namespace f4m_140be4800
-
-// @f4 0x140be4820
-// BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140be4830 {
-struct RefObject
-{
-    long refCount;
-};
-
-struct RefPtr
-{
-    RefObject* object;
-};
-
-void BSTSmartPointerIntrusiveRefCount_Release(RefObject* object);
-
-RefPtr* BSTSmartPointer_op_assign_2(RefPtr* self, RefObject* source)
-{
-    RefObject* previous = self->object;
-    if (source != previous)
-    {
-        if (source != NULL)
-            _InterlockedIncrement(&source->refCount);
-        self->object = source;
-        BSTSmartPointerIntrusiveRefCount_Release(previous);
-    }
-    return self;
-}
-}   // namespace f4m_140be4830
-
 // @f4 0x140be5310
 // VATSMenuPrivate::ASFunctionHandler::`scalar deleting destructor'
 namespace f4m_140be5320 {

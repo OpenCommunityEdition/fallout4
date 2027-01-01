@@ -14,6 +14,14 @@ class __declspec(dllexport) hkMemoryTracker;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/memory/system/util/hkmemorysnapshot.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template hkDefaultMemoryTracker::ClassAlloc * hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>::LoadCast<hkDefaultMemoryTracker::ClassAlloc *>(unsigned __int64);
 template void hkArrayUtil::construct<hkDefaultMemoryTracker::ClassAlloc>(hkDefaultMemoryTracker::ClassAlloc *, int, hkTrait::TraitBool<0>);
@@ -35,6 +43,7 @@ template void hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::_setSize(hkMemory
 template hkDefaultMemoryTracker::ClassAlloc * hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::begin();
 template hkDefaultMemoryTracker::ClassAlloc const * hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::begin() const;
 template void hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::clear();
+template struct Emit<const hkArrayBase<hkMemorySnapshot::Allocation> & (hkMemorySnapshot::*)() const, &hkMemorySnapshot::getAllocations>;
 template int hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::getCapacity() const;
 template int hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::getCapacityAndFlags() const;
 template Dummy * hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>::getIterator() const;

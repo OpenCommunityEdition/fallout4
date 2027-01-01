@@ -283,21 +283,6 @@ bool PluginFile::TESFile_CreateTES(const char* name, char* folder, uint32_t mode
 }
 }   // namespace f4m_14012df80
 
-// @f4 0x14012ed50
-// TESFile::IsOpen   tesfile.cpp:546
-namespace f4m_14012ed60 {
-struct Object
-{
-    uint8_t unknown000[0x50];
-    uint64_t unknown050;
-};
-
-bool TESFile_IsOpen(Object* object)
-{
-    return object->unknown050 != 0;
-}
-}   // namespace f4m_14012ed60
-
 // @f4 0x14012f460
 // TESFile::GetTempOffsetForCell   tesfile.cpp:4281
 namespace f4m_14012f470 {
@@ -524,40 +509,6 @@ void TESFile_14012f600::TESFile_SetInteriorOffsetForCell(TESObjectCELL_14012f600
 }
 }   // namespace f4m_14012f600
 
-// @f4 0x14012f6e0
-// TESFile::GetCreateTime   tesfile.cpp:1248
-namespace f4m_14012f6f0 {
-struct FileTimeHolder
-{
-    uint8_t unknown000[0x318];
-    FILETIME fileTime;
-};
-
-void TESFile_GetCreateTime(FileTimeHolder* object, SYSTEMTIME* systemTime)
-{
-    FILETIME localTime;
-    FileTimeToLocalFileTime(&object->fileTime, &localTime);
-    FileTimeToSystemTime(&localTime, systemTime);
-}
-}   // namespace f4m_14012f6f0
-
-// @f4 0x14012f720
-// TESFile::GetLastWriteTime   tesfile.cpp:1253
-namespace f4m_14012f730 {
-struct FileTimeHolder
-{
-    uint8_t unknown000[0x310];
-    FILETIME fileTime;
-};
-
-void TESFile_GetLastWriteTime(FileTimeHolder* object, SYSTEMTIME* systemTime)
-{
-    FILETIME localTime;
-    FileTimeToLocalFileTime(&object->fileTime, &localTime);
-    FileTimeToSystemTime(&localTime, systemTime);
-}
-}   // namespace f4m_14012f730
-
 // @f4 0x14012f760
 // TESFile::MastersChecked   tesfile.cpp:1315
 namespace f4m_14012f770 {
@@ -591,131 +542,6 @@ bool Owner_14012f770::TESFile_MastersChecked(void* a)
     return result;
 }
 }   // namespace f4m_14012f770
-
-// @f4 0x14012f970
-// TESFile::GetIndexFile   tesfile.cpp:1407
-namespace f4m_14012f980 {
-struct Node14012f980 {
-    uint8_t unk000[0x358];
-    uint32_t childCount;
-    uint32_t unk35C;
-    Node14012f980** children;
-};
-
-// Index 0 is the node itself, 1..childCount its children; anything else gives nothing.
-Node14012f980* TESFile_GetIndexFile(Node14012f980* node, uint32_t index)
-{
-    if (index > node->childCount)
-        return nullptr;
-    if (index == 0)
-        return node;
-    Node14012f980** children = node->children;
-    if (!children)
-        return nullptr;
-    return children[index - 1];
-}
-}   // namespace f4m_14012f980
-
-// @f4 0x14012f9a0
-// TESFile::GetIndexName   tesfile.cpp:1425
-namespace f4m_14012f9b0 {
-struct ReferenceListNode {
-  void *value;
-  ReferenceListNode *next;
-};
-
-// src: reasoned lookup in a list whose first node is embedded in its owner.
-void *GetEmbeddedReferenceListValue(const void *owner, uint32_t index) {
-  const ReferenceListNode *node = reinterpret_cast<const ReferenceListNode *>(
-      static_cast<const uint8_t *>(owner) + 0x338);
-  if (!node->value)
-    return 0;
-  for (uint32_t position = 1; position < index; ++position) {
-    node = node->next;
-    if (!node)
-      return 0;
-  }
-  return node->value;
-}
-}   // namespace f4m_14012f9b0
-
-// @f4 0x14012f9f0
-// TESFile::GetFileIndex   tesfile.cpp:1451
-namespace f4m_14012fa00 {
-struct TableObj {
-    uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
-    uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
-    uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
-    uint64_t uc0, uc8, ud0, ud8, ue0, ue8, uf0, uf8;
-    uint64_t u100, u108, u110, u118, u120, u128, u130, u138;
-    uint64_t u140, u148, u150, u158, u160, u168, u170, u178;
-    uint64_t u180, u188, u190, u198, u1a0, u1a8, u1b0, u1b8;
-    uint64_t u1c0, u1c8, u1d0, u1d8, u1e0, u1e8, u1f0, u1f8;
-    uint64_t u200, u208, u210, u218, u220, u228, u230, u238;
-    uint64_t u240, u248, u250, u258, u260, u268, u270, u278;
-    uint64_t u280, u288, u290, u298, u2a0, u2a8, u2b0, u2b8;
-    uint64_t u2c0, u2c8, u2d0, u2d8, u2e0, u2e8, u2f0, u2f8;
-    uint64_t u300, u308, u310, u318, u320, u328, u330, u338;
-    uint64_t u340, u348, u350;
-    uint32_t count;
-    uint32_t pad35c;
-    const void** items;
-
-    uint32_t TESFile_GetFileIndex(const void* target);
-};
-
-uint32_t TableObj::TESFile_GetFileIndex(const void* target) {
-    const void** arr = items;
-    uint32_t n = count;
-    uint32_t i = 0;
-    if (!arr) {
-        return i;
-    }
-    for (; i < n; ++i) {
-        if (arr[i] == target) {
-            return i + 1;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_14012fa00
-
-// @f4 0x1401301b0
-// TESFile::DependsOnMaster   tesfile.cpp:1609
-namespace f4m_1401301c0 {
-struct Node_1401301c0
-{
-    const char* name;
-    Node_1401301c0* next;
-};
-
-struct Owner_1401301c0
-{
-    char pad[0x338];
-    Node_1401301c0 head;   // 0x338
-
-    bool TESFile_DependsOnMaster(const char* str);
-};
-
-bool Owner_1401301c0::TESFile_DependsOnMaster(const char* str)
-{
-    Node_1401301c0* node = &head;
-    if (node)
-    {
-        for (;;)
-        {
-            if (!node->next && !node->name)
-                return false;
-            if (_stricmp(node->name, str) == 0)
-                return true;
-            node = node->next;
-            if (!node)
-                return false;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1401301c0
 
 // @f4 0x140130220
 // TESFile::MastersChanged   tesfile.cpp:1630
@@ -757,63 +583,6 @@ bool TESFile::MastersChanged()
     return changed;
 }
 }   // namespace f4m_140130230
-
-// @f4 0x140130300
-// TESFile::CheckMastersPresent   tesfile.cpp:1672
-namespace f4m_140130310 {
-class TESDataHandler;
-class TESFile;
-
-extern TESDataHandler* DAT_1458cf080;
-TESFile* TESDataHandler_GetListFile(TESDataHandler* dataHandler, const char* fileName);
-
-// src: reasoned name for a link in the list of master filenames
-struct MasterFileEntry {
-    const char* fileName;
-    MasterFileEntry* next;
-};
-
-// src: modding community
-class TESFile {
-public:
-    bool HasAllMasters() const;
-
-private:
-    // File state preceding the paths.
-    uint64_t : 64, : 64, : 64, : 64, : 64;
-    uint64_t : 64, : 64, : 64, : 64, : 64;
-    char fileName[260];
-    char directory[260];
-
-    // File state between the paths and the record flags.
-    uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
-    uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
-    uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
-    uint32_t flags;
-    uint32_t : 32;
-    MasterFileEntry masters;
-};
-
-// src: reasoned name for checking that each listed master can be found
-bool TESFile::HasAllMasters() const
-{
-    const MasterFileEntry* entry = &masters;
-    if (entry) {
-        do {
-            if (!entry->next && !entry->fileName) {
-                break;
-            }
-            if (!TESDataHandler_GetListFile(DAT_1458cf080, entry->fileName)) {
-                return false;
-            }
-            entry = entry->next;
-        } while (entry);
-        return true;
-    }
-
-    return true;
-}
-}   // namespace f4m_140130310
 
 // @f4 0x140130370
 // TESFile::SetDependenciesChecked   tesfile.cpp:1262
@@ -991,65 +760,6 @@ extern "C" void TESFile_StartGroup(Cls_1401306c0* self, void* a)
     ++self->unk32c;
 }
 }   // namespace f4m_1401306c0
-
-// @f4 0x140130730
-// TESFile::EndGroup   tesfile.cpp:3218
-namespace f4m_140130740 {
-extern uint32_t NiFile_ms_iSeekEnd;
-extern uint32_t NiFile_ms_iSeekSet;
-
-struct Stream
-{
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Seek(uint64_t offset, uint32_t whence);
-    uint8_t unk08[0x58];
-    int32_t index;
-    uint8_t unk64[0x11c];
-    int64_t endPos;
-};
-
-struct Record
-{
-    uint8_t unk00[4];
-    int32_t length;
-    uint8_t unk08[0x10];
-    uint64_t offset;
-};
-
-struct Loader
-{
-    uint8_t unk00[0x50];
-    Stream* stream;
-    uint8_t unk58[0x298];
-    Record* record;
-};
-
-void TESFile_EasyWrite(Loader* loader, Record* record, uint32_t size);
-void TESFile_CloseGroup(Loader* loader);
-
-void TESFile_EndGroup(Loader* loader)
-{
-    Record* record = loader->record;
-    if (record)
-    {
-        if (loader->stream)
-        {
-            loader->stream->Seek(0, NiFile_ms_iSeekEnd);
-            int64_t position = loader->stream->index != -1 ? loader->stream->index : loader->stream->endPos;
-            record->length = (int32_t)position - (int32_t)record->offset;
-            loader->stream->Seek(record->offset, NiFile_ms_iSeekSet);
-            TESFile_EasyWrite(loader, record, 0x18);
-        }
-        TESFile_CloseGroup(loader);
-    }
-}
-}   // namespace f4m_140130740
 
 // @f4 0x1401307c0
 // TESFile::OpenGroup   tesfile.cpp:3243
@@ -1907,27 +1617,6 @@ bool __fastcall TESFile_GetNextForm(TESFile *tesFile)
 }
 }   // namespace f4m_140131110
 
-// @f4 0x140131290
-// TESFile::GetTESForm   tesfile.cpp:2145
-namespace f4m_1401312a0 {
-extern bool TESFile_ReadFormHeader(void *object);
-extern void TESFile_ReadChunkHeader(void *object);
-extern void *TESForm_GetFormTypeFromFormString(uint32_t handle);
-
-// src: reasoned lazy resolution of a stored reference handle.
-void *ResolvePreparedReferenceHandle(void *object) {
-  uint8_t *data = static_cast<uint8_t *>(object);
-  if (!*reinterpret_cast<const uint32_t *>(data + 0x29C)) {
-    if (!TESFile_ReadFormHeader(object))
-      return 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B4) = 0;
-    *reinterpret_cast<uint32_t *>(data + 0x2B8) = 0;
-    TESFile_ReadChunkHeader(object);
-  }
-  return TESForm_GetFormTypeFromFormString(*reinterpret_cast<const uint32_t *>(data + 0x29C));
-}
-}   // namespace f4m_1401312a0
-
 // @f4 0x140131320
 // TESFile::SetOffset   tesfile.cpp:2025
 namespace f4m_140131330 {
@@ -2552,42 +2241,6 @@ bool TESFile::GetChunkData(void* chunkData, uint32_t maxSize)
 }
 }   // namespace f4m_1401317f0
 
-// @f4 0x140131ad0
-// TESFile::SetFilename   tesfile.cpp:1836
-namespace f4m_140131ae0 {
-struct PathHolder
-{
-    void* vtable;
-    void* unknown08;
-    void* unknown10;
-    void* unknown18;
-    void* unknown20;
-    void* unknown28;
-    void* unknown30;
-    void* unknown38;
-    void* unknown40;
-    void* unknown48;
-    void* unknown50;
-    void* unknown58;
-    void* unknown60;
-    void* unknown68;
-    char path[0x104];
-
-    bool TESFile_SetFilename(const char* newPath);
-};
-
-// Copies the path into the fixed buffer; fails for null or too-long input.
-bool PathHolder::TESFile_SetFilename(const char* newPath)
-{
-    if (newPath && strlen(newPath) < sizeof(path))
-    {
-        strcpy_s(path, sizeof(path), newPath);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140131ae0
-
 // @f4 0x140131b20
 // TESFile::AddTESForm   tesfile.cpp:2625
 namespace f4m_140131b30 {
@@ -3129,24 +2782,6 @@ uint64_t TESFile_CloseForm(uint32_t *argument1)
 }
 }   // namespace f4m_140131ea0
 
-// @f4 0x140131f70
-// TESFile::GetSmallFile   tesfile.cpp:1711
-namespace f4m_140131f80 {
-// An object with packed flags at +0x334.  src: reasoned name
-struct Flags {
-    char unknown000[0x334];
-    uint32_t bits;
-
-    uint32_t TESFile_GetSmallFile() const;
-};
-
-// The 1-bit field at bit 9.
-uint32_t Flags::TESFile_GetSmallFile() const
-{
-    return (bits >> 9) & 1;
-}
-}   // namespace f4m_140131f80
-
 // @f4 0x140131f90
 // TESFile::AdjustFormIDFileIndex   tesfile.cpp:1727
 namespace f4m_140131fa0 {
@@ -3183,18 +2818,6 @@ bool TESFile_GetOptimizedFile(const Flags* apThis)
 }
 }   // namespace f4m_140132000
 
-// @f4 0x140132030
-// TESFile::GetChecked   tesfile.cpp:1761
-namespace f4m_140132040 {
-uint32_t TESFile_GetChecked(const void* file)
-{
-    const char* record = static_cast<const char*>(file);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(record + 0x334);
-    const unsigned int checkedBit = 2;
-    return (flags >> checkedBit) & 1u;
-}
-}   // namespace f4m_140132040
-
 // @f4 0x140132070
 // TESFile::GetAltered   tesfile.cpp:1787
 namespace f4m_140132080 {
@@ -3226,59 +2849,6 @@ bool TESFile_GetActive(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_1401320c0
-
-// @f4 0x1401320f0
-// TESFile::QDelocalized   tesfile.cpp:1821
-namespace f4m_140132100 {
-uint32_t TESFile_QDelocalized(const void* file)
-{
-    const char* record = static_cast<const char*>(file);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(record + 0x334);
-    const unsigned int delocalizedBit = 7;
-    return (flags >> delocalizedBit) & 1u;
-}
-}   // namespace f4m_140132100
-
-// @f4 0x140132110
-// TESFile::GetPercentage   tesfile.cpp:2702
-namespace f4m_140132120 {
-struct Object;
-struct Type1_50;
-
-struct Object
-{
-	char pad00[0x50];
-	Type1_50* p50;
-	char pad58[0x264];
-	unsigned int u2bc;
-};
-
-struct Type1_50
-{
-	char pad00[0x60];
-	unsigned int u60;
-	char pad64[0x11c];
-	unsigned int u180;
-};
-
-
-
-float TESFile_GetPercentage(Object* apThis)
-{
-	Type1_50* v0 = apThis->p50;
-	if (!v0)
-	{
-	return 0.0f;
-	}
-	unsigned int v1;
-	v1 = v0->u60;
-	if (v0->u60 == 0xffffffff)
-	{
-	v1 = v0->u180;
-	}
-	return (float)((__int64)((unsigned __int64)v1)) / (float)((__int64)((unsigned __int64)apThis->u2bc));
-}
-}   // namespace f4m_140132120
 
 // @f4 0x140132160
 // TESFile::DeleteFileList   tesfile.cpp:3140
@@ -3411,29 +2981,6 @@ TESFile_1401322b0* TESFile_GetThreadSafeFile(TESFile_1401322b0* apThis, unsigned
     return TESFile_GetThreadSafeFileForThread(pFile, GetCurrentThreadId(), auiBufferSize);
 }
 }   // namespace f4m_1401322b0
-
-// @f4 0x140132350
-// TESFile::GetThreadSafeParent   tesfile.cpp:3675
-namespace f4m_140132360 {
-struct Node140132360 {
-    void* item;
-    Node140132360* next;
-};
-
-struct List140132360 {
-    void* unk00;
-    Node140132360* first;
-};
-
-// The last node of the list, or nothing when it is empty.
-Node140132360* TESFile_GetThreadSafeParent(List140132360* list)
-{
-    Node140132360* node = list->first;
-    while (node && node->next)
-        node = node->next;
-    return node;
-}
-}   // namespace f4m_140132360
 
 // @f4 0x1401323a0
 // TESFile::SetFile   tesfile.cpp:3722

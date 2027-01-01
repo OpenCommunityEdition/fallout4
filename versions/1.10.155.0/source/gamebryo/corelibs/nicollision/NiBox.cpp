@@ -14,17 +14,6 @@ bool NiBox::operator!=(const NiBox &kBox) const {
     return !(*this == kBox);
 }
 
-void NiBox::LoadBinary(NiStream &stream) {
-    m_kCenter.LoadBinary(stream);
-    NiPoint3 *pPoint3 = &m_akAxis[0];
-    for (int i = 0; i < 3; ++i) {
-        pPoint3->LoadBinary(stream);
-        pPoint3 += 1;
-    }
-    NiBinaryStream *sub = &stream.Istr();
-    sub->Read(m_afExtent, 12);
-}
-
 void NiBox::SaveBinary(NiStream &stream) {
     m_kCenter.SaveBinary(stream);
     NiPoint3 *point = &m_akAxis[0];

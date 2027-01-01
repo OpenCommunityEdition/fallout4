@@ -1,26 +1,4 @@
 {
-"5": {
-"??4?$UniquePtr@VUser@bnet@f4m_1425b65d0@@@bnet@f4m_1425b65d0@@QEAAAEAV012@$$QEAV012@@Z": "??4?$UniquePtr@VUser@bnet@@@bnet@@QEAAAEAV01@$$QEAV01@@Z",
-"??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@f4m_1425b65d0@@_K@Z@std@@@BSPlatform@f4m_1425b65d0@@@8": "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@BSPlatform@@@8",
-"??_R0?AVBSAsyncRequestBase@BSPlatform@f4m_1425b65d0@@@8": "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
-"?BSPlatform_BSBNetLogger_SubmitResponseForLogging@f4m_1425b6890@@YAX_KW4BNetError@bnet@1@AEBVAccountAuthenticationStatus@31@@Z": "?SubmitResponseForLogging@BSBNetLogger@BSPlatform@@SAX_KW4BNetError@bnet@@AEBVAccountAuthenticationStatus@4@@Z",
-"?BSPlatform_BSBethesdaPlatform_DeleteRequest@f4m_1425b6890@@YAXPEAX_K@Z": "?DeleteRequest@BSBethesdaPlatform@BSPlatform@@QEAA_N_K@Z",
-"?BSPlatform_BSBethesdaPlatform_GetRequest@f4m_1425b6890@@YA_JPEAX_K@Z": "?GetRequest@BSBethesdaPlatform@BSPlatform@@AEBAPEAVBSAsyncRequestBase@2@_K@Z",
-"?BSPlatform_GetBNetResult@f4m_1425b6890@@YAHW4BNetError@bnet@1@@Z": "?GetBNetResult@BSPlatform@@YA?AW4BNetResult@1@W4BNetError@bnet@@@Z",
-"?DAT_1438adda0@f4m_1425b6890@@3PAEA": "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
-"?DAT_1438ade50@f4m_1425b6890@@3PAEA": "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@BSPlatform@@@8",
-"?DeleteRequest@BSBethesdaPlatform@BSPlatform@f4m_1425b65d0@@QEAA_N_K@Z": "?DeleteRequest@BSBethesdaPlatform@BSPlatform@@QEAA_N_K@Z",
-"?GetBNetResult@BSPlatform@f4m_1425b65d0@@YA?AW4BNetResult@12@W4BNetError@bnet@2@@Z": "?GetBNetResult@BSPlatform@@YA?AW4BNetResult@1@W4BNetError@bnet@@@Z",
-"?GetRequest@BSBethesdaPlatform@BSPlatform@f4m_1425b65d0@@AEBAPEAVBSAsyncRequestBase@23@_K@Z": "?GetRequest@BSBethesdaPlatform@BSPlatform@@AEBAPEAVBSAsyncRequestBase@2@_K@Z",
-"?HandleBNetLogin@BSBizIntEventManager@BSPlatform@f4m_1425b65d0@@QEAAXPEBD@Z": "?HandleBNetLogin@BSBizIntEventManager@BSPlatform@@QEAAXPEBD@Z",
-"?OnAuthenticate@BSBNetAccountManager@BSPlatform@f4m_1425b65d0@@QEAAX_K$$QEAV?$UniquePtr@VAccountResult@bnet@f4m_1425b65d0@@@bnet@3@W4BNetError@53@AEBVAccountAuthenticationStatus@53@@Z": "?OnAuthenticate@BSBNetAccountManager@BSPlatform@@AEAAX_K$$QEAV?$UniquePtr@VAccountResult@bnet@@@bnet@@W4BNetError@4@AEBVAccountAuthenticationStatus@4@@Z",
-"?OnQuickCreate@BSBNetAccountManager@BSPlatform@f4m_1425b6890@@QEAAX_K$$QEAV?$UniquePtr@VAccountResult@bnet@f4m_1425b6890@@@bnet@3@W4BNetError@53@AEBVAccountAuthenticationStatus@53@@Z": "?OnQuickCreate@BSBNetAccountManager@BSPlatform@@AEAAX_K$$QEAV?$UniquePtr@VAccountResult@bnet@@@bnet@@W4BNetError@4@AEBVAccountAuthenticationStatus@4@@Z",
-"?RTDynamicCast@f4m_1425b6890@@YA_J_JH00H@Z": "__RTDynamicCast",
-"?RefreshBNetEntitlementsAsync@BSBethesdaPlatform@BSPlatform@f4m_1425b65d0@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@f4m_1425b65d0@@_K@Z@std@@@Z": "?RefreshBNetEntitlementsAsync@BSBethesdaPlatform@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
-"?SubmitResponseForLogging@BSBNetLogger@BSPlatform@f4m_1425b65d0@@SAX_KW4BNetError@bnet@3@AEBVAccountAuthenticationStatus@53@@Z": "?SubmitResponseForLogging@BSBNetLogger@BSPlatform@@SAX_KW4BNetError@bnet@@AEBVAccountAuthenticationStatus@4@@Z",
-"?bnet_UniquePtr_op_assign@f4m_1425b6890@@YAXPEAV?$UniquePtr@VUser@bnet@f4m_1425b6890@@@bnet@1@PEBV231@@Z": "??4?$UniquePtr@VUser@bnet@@@bnet@@QEAAAEAV01@$$QEAV01@@Z",
-"bnet_User_GetId": "?GetId@User@bnet@@QEBAPEBDXZ"
-},
 "2": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",

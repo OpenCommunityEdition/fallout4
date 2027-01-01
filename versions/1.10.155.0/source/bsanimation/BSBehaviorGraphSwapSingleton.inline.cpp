@@ -103,8 +103,12 @@ template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::hkRefPtr(hkRefPtr<hkb
 template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::hkRefPtr(hkbBehaviorGraph::GlobalTransitionData *);
 template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::hkRefPtr();
 template hkRefPtr<hkbStateMachine>::hkRefPtr();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(unsigned int *, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BShkbAnimationGraph *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BShkbAnimationGraph **, BSTObjectArena<BShkbAnimationGraph *, BSTObjectArenaScrapAlloc, 32>::Page *);

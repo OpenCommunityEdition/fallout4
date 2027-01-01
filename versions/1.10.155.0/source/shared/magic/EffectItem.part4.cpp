@@ -58,92 +58,6 @@ extern "C" void EffectItemData_SaveGame(Src_14006cb60* src, Dst_14006cb60* dst)
 }
 }   // namespace f4m_14006cb60
 
-// @f4 0x14006cc10
-// EffectItemData::LoadGame   effectitem.cpp:241
-namespace f4m_14006cc10 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* field, uint32_t size, uint32_t elementSize);
-
-// src: reasoned name; serializes three 32-bit fields in first, third, second order.
-void SerializeThreeFields(uint32_t* fields, void* stream)
-{
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[2], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fields[1], 4, 4);
-}
-}   // namespace f4m_14006cc10
-
-// @f4 0x14006cc70
-// EffectItem::EffectItem   effectitem.cpp:113
-namespace f4m_14006cc70 {
-struct BlendDefinition;
-struct BlendController;
-
-struct BlendState
-{
-    float blend;
-    int32_t firstIndex;
-    int32_t secondIndex;
-    BlendDefinition* definition;
-    float cachedWeight;
-    BlendController* controller;
-};
-
-void TESCondition_ctor(BlendController** controller);
-void EffectItem_RecalculateRawCost(BlendState* state);
-void EffectItem_Copy(BlendState* state, const BlendState* source);
-
-BlendState* EffectItem_ctor(BlendState* state, const BlendState* source)
-{
-    state->blend = 0.0f;
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->definition = 0;
-    state->cachedWeight = 0.0f;
-    TESCondition_ctor(&state->controller);
-
-    state->definition = source->definition;
-    EffectItem_RecalculateRawCost(state);
-
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->blend = 0.0f;
-    EffectItem_RecalculateRawCost(state);
-
-    EffectItem_Copy(state, source);
-    return state;
-}
-}   // namespace f4m_14006cc70
-
-// @f4 0x14006cce0
-// EffectItem::EffectItem   effectitem.cpp:83
-namespace f4m_14006cce0 {
-extern "C" {
-void TESCondition_ctor(void* state);
-void EffectItem_RecalculateRawCost(void* object);
-}
-
-// src: reasoned name
-void* InitializeStateWithParameters(void* object, void* owner, float value,
-                                    uint32_t flags, uint32_t parameter)
-{
-    uint8_t* state = static_cast<uint8_t*>(object);
-    *reinterpret_cast<uint64_t*>(state) = 0;
-    *reinterpret_cast<uint32_t*>(state + 0x08) = 0;
-    *reinterpret_cast<void**>(state + 0x10) = 0;
-    *reinterpret_cast<uint32_t*>(state + 0x18) = 0;
-    TESCondition_ctor(state + 0x20);
-
-    *reinterpret_cast<void**>(state + 0x10) = owner;
-    EffectItem_RecalculateRawCost(object);
-
-    *reinterpret_cast<float*>(state) = value;
-    *reinterpret_cast<uint32_t*>(state + 0x04) = parameter;
-    *reinterpret_cast<uint32_t*>(state + 0x08) = flags;
-    EffectItem_RecalculateRawCost(object);
-    return object;
-}
-}   // namespace f4m_14006cce0
-
 // @f4 0x14006cd60
 // EffectItem::EffectItem   effectitem.cpp:123
 namespace f4m_14006cd60 {
@@ -179,34 +93,6 @@ EffectItem::EffectItem()
     std::memset(&effectData, 0, sizeof(effectData));
 }
 }   // namespace f4m_14006cd60
-
-// @f4 0x14006cda0
-// EffectItem::~EffectItem   effectitem.cpp:129
-namespace f4m_14006cda0 {
-struct ObjectBufferRange {
-    void* data;
-    uint32_t size;
-};
-struct OwnedObjectNodes {
-    void* head;
-};
-struct DualBufferContext {
-    ObjectBufferRange primary;
-    ObjectBufferRange secondary;
-    OwnedObjectNodes nodes;
-};
-
-extern void TESCondition_ClearAllConditionItems(OwnedObjectNodes* nodes);
-extern void TESCondition_dtor(OwnedObjectNodes* nodes);
-
-// src: reasoned name; clears the owned nodes before destroying their list storage.
-void DestroyDualBufferContext(DualBufferContext* context)
-{
-    OwnedObjectNodes* nodes = &context->nodes;
-    TESCondition_ClearAllConditionItems(nodes);
-    TESCondition_dtor(nodes);
-}
-}   // namespace f4m_14006cda0
 
 // @f4 0x14006cdd0
 // EffectItem::Load   effectitem.cpp:266
@@ -283,28 +169,6 @@ bool EffectItem::EffectItem_Load(PluginFile* file)
     }
 }
 }   // namespace f4m_14006cdd0
-
-// @f4 0x14006cfc0
-// EffectItem::InitItem   effectitem.cpp:137
-namespace f4m_14006cfc0 {
-extern "C" void TESCondition_InitItem(void* a, void* b);
-
-struct B {
-    char pad[0x10];
-    unsigned int flags;
-};
-
-void EffectItem_InitItem(char* a1, B* a2)
-{
-    unsigned int f = a2->flags;
-    unsigned char bit = (unsigned char)(f >> 3);
-    if (bit & 1)
-        return;
-    char* p = a1 + 0x20;
-    if (p)
-        TESCondition_InitItem(p, a2);
-}
-}   // namespace f4m_14006cfc0
 
 // @f4 0x14006d0a0
 // EffectItem::SaveGame   effectitem.cpp:206
@@ -583,112 +447,6 @@ bool Effect::SetDuration(int32_t duration)
 }
 }   // namespace f4m_14006d2b0
 
-// @f4 0x14006d2f0
-// EffectItem::IsHostile   effectitem.cpp:448
-namespace f4m_14006d2f0 {
-class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
-class Effect {
-public:
-    uint32_t GetHostileFlag() const;
-    bool MatchesReferenceEffectSetting() const;
-    const void* GetBaseEffectNameStorage() const;
-    EffectItemData data;
-    EffectSetting* baseEffect;
-};
-
-// src: reasoned name; returns the hostile bit from the base effect flags.
-uint32_t Effect::GetHostileFlag() const
-{
-    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(baseEffect) + 0x70);
-    return flags & 1;
-}
-}   // namespace f4m_14006d2f0
-
-// @f4 0x14006d310
-// EffectItem::IsUsageMonitorEffect   effectitem.cpp:455
-namespace f4m_14006d310 {
-class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
-class Effect {
-public:
-    uint32_t GetHostileFlag() const;
-    bool MatchesReferenceEffectSetting() const;
-    const void* GetBaseEffectNameStorage() const;
-    EffectItemData data;
-    EffectSetting* baseEffect;
-};
-
-extern EffectSetting* EffectSettingCollection_GetUsageMonitorEffectSetting();
-
-// src: reasoned name; compares the stored base effect with the shared reference effect.
-bool Effect::MatchesReferenceEffectSetting() const
-{
-    EffectSetting* effect = baseEffect;
-    return effect == EffectSettingCollection_GetUsageMonitorEffectSetting();
-}
-}   // namespace f4m_14006d310
-
-// @f4 0x14006d340
-// EffectItem::GetEffectName   effectitem.cpp:439
-namespace f4m_14006d340 {
-class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
-class Effect {
-public:
-    uint32_t GetHostileFlag() const;
-    bool MatchesReferenceEffectSetting() const;
-    const void* GetBaseEffectNameStorage() const;
-    EffectItemData data;
-    EffectSetting* baseEffect;
-};
-
-// src: reasoned name; returns the address of the base effect's embedded name storage.
-const void* Effect::GetBaseEffectNameStorage() const
-{
-    return reinterpret_cast<const uint8_t*>(baseEffect) + 0x28;
-}
-}   // namespace f4m_14006d340
-
-// @f4 0x14006d350
-// EffectItem::GetScript   effectitem.cpp:422
-namespace f4m_14006d350 {
-extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
-
-// src: reasoned name
-void* GetLightBaseForm(const void* reference)
-{
-    const uint8_t* data =
-        *reinterpret_cast<const uint8_t* const*>(
-            static_cast<const uint8_t*>(reference) + 0x10);
-
-    if (EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(data + 0xd0)) == 0x16) {
-        const uint8_t* form =
-            *reinterpret_cast<const uint8_t* const*>(data + 0x78);
-        if (form && form[0x1a] == 0x16) {
-            const uint8_t* currentData =
-                *reinterpret_cast<const uint8_t* const*>(
-                    static_cast<const uint8_t*>(reference) + 0x10);
-            return *reinterpret_cast<void* const*>(currentData + 0x78);
-        }
-    }
-
-    return 0;
-}
-}   // namespace f4m_14006d350
-
 // @f4 0x14006d3b0
 // EffectItem::GetCost   effectitem.cpp:193
 namespace f4m_14006d3b0 {
@@ -713,29 +471,6 @@ float GetAdjustedNonnegativeAmount(const void* context, void* target)
     return amount > 0.0f ? amount : 0.0f;
 }
 }   // namespace f4m_14006d3b0
-
-// @f4 0x14006d420
-// EffectItem::SetConditions   effectitem.cpp:464
-namespace f4m_14006d420 {
-extern "C" {
-void TESCondition_ctor(void** handle);
-void TESCondition_dtor(void** handle);
-void TESCondition_Copy(void* member, void* handle, uint32_t flags);
-}
-
-// src: reasoned name
-void SetMemberHandle(void* self, void* handle)
-{
-    if (handle) {
-        TESCondition_Copy(static_cast<char*>(self) + 0x20, handle, 0);
-    } else {
-        void* defaultHandle;
-        TESCondition_ctor(&defaultHandle);
-        TESCondition_Copy(static_cast<char*>(self) + 0x20, &defaultHandle, 0);
-        TESCondition_dtor(&defaultHandle);
-    }
-}
-}   // namespace f4m_14006d420
 
 // @f4 0x14006d480
 // EffectItem::GetDescription   effectitem.cpp:555
@@ -879,36 +614,6 @@ void Params_14006d570::EffectItem_RecalculateRawCost()
     result = MagicFormulas_GetMagicEffectCost(p->value, fy, fz, fx, b == 2, a == 2);
 }
 }   // namespace f4m_14006d570
-
-// @f4 0x14006d610
-// EffectItem::Initialize   effectitem.cpp:93
-namespace f4m_14006d610 {
-struct EffectSetting;
-
-struct EffectValues
-{
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-    EffectSetting* setting;
-    float cost;
-
-    void EffectItem_RecalculateRawCost();
-    void EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
-                       uint32_t newDuration, uint32_t newArea);
-};
-
-void EffectValues::EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
-                                 uint32_t newDuration, uint32_t newArea)
-{
-    setting = effect;
-    EffectItem_RecalculateRawCost();
-    magnitude = newMagnitude;
-    area = newArea;
-    duration = newDuration;
-    EffectItem_RecalculateRawCost();
-}
-}   // namespace f4m_14006d610
 
 // @f4 0x14006d6f0
 // <lambda_3e75b2462a8f94558c64a9ac00d2b01e>::operator()   bsqueuedresourcecollection.h:216

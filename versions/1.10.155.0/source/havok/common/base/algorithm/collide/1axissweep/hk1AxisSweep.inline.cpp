@@ -9,6 +9,13 @@
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkArrayUtil::construct<hkKeyPair>(hkKeyPair *, int, hkTrait::TraitBool<0>);
 template hkArray<hk1AxisSweep::AabbInt, hkContainerTempAllocator>::hkArray(int);
 template hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::hkArray(int);
@@ -19,3 +26,4 @@ template void hkArray<hk1AxisSweep::AabbInt, hkContainerTempAllocator>::clearAnd
 template void hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::clearAndDeallocate();
 template hkKeyPair & hkArray<hkKeyPair, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkKeyPair>::getCapacity() const;
+template struct Emit<const unsigned int & (hk1AxisSweep::AabbInt::*)() const, &hk1AxisSweep::AabbInt::getKey>;

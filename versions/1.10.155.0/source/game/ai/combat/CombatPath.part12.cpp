@@ -1257,36 +1257,6 @@ void CombatPath_Restart(Object* apArg1)
 }
 }   // namespace f4m_1411d9940
 
-// @f4 0x1411d99b0
-// CombatPath::Repath   combatpath.cpp:238
-namespace f4m_1411d99c0 {
-extern "C" void CombatPath_UpdateRequest(void* self);
-extern "C" void CombatPath_SetState(void* self, uint32_t mode);
-
-struct Cls_1411d99c0 {
-    void** vtable;
-    uint8_t unk08[0xc];
-    uint32_t state;
-};
-
-extern "C" void CombatPath_Repath(Cls_1411d99c0* self)
-{
-    CombatPath_UpdateRequest(self);
-    uint32_t mode = self->state;
-    if (mode == 8) {
-        mode = 0;
-    }
-    CombatPath_SetState(self, mode);
-    if (self->state == 9) {
-        void** vt = self->vtable;
-        reinterpret_cast<void(*)(Cls_1411d99c0*)>(vt[6])(self);
-    } else {
-        void** vt = self->vtable;
-        reinterpret_cast<void(*)(Cls_1411d99c0*)>(vt[7])(self);
-    }
-}
-}   // namespace f4m_1411d99c0
-
 // @f4 0x1411d9b60
 // CombatPath::GetPathDestination   combatpath.cpp:553
 namespace f4m_1411d9b70 {
@@ -1616,138 +1586,6 @@ extern "C" void CombatPath_AddAvoidNode(Cls_1411da540* self, void* arg)
 }
 }   // namespace f4m_1411da540
 
-// @f4 0x1411da590
-// CombatPath::GetPathController   combatpath.cpp:918
-namespace f4m_1411da5a0 {
-class KeyedNode_1411da5a0
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual uint32_t unk10();
-
-    KeyedNode_1411da5a0* field08;
-    KeyedNode_1411da5a0* next;
-};
-
-struct KeyedOwner_1411da5a0
-{
-    uint64_t field00;
-    uint64_t field08;
-    uint64_t field10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    KeyedNode_1411da5a0* head;
-};
-
-KeyedNode_1411da5a0* CombatPath_GetPathController(KeyedOwner_1411da5a0* owner, uint32_t key)
-{
-    KeyedNode_1411da5a0* node = owner->head;
-    while (node != 0) {
-        if (node->unk10() == key)
-            break;
-        node = node->next;
-    }
-    return node;
-}
-}   // namespace f4m_1411da5a0
-
-// @f4 0x1411da5d0
-// CombatPath::AddPathController   combatpath.cpp:929
-namespace f4m_1411da5e0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class CombatObject : public NiRefObject {
-};
-
-class CombatPath;
-
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
-
-class CombatPathController : public CombatObject {
-public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void SetCombatPath(CombatPath* apCombatPath);
-    virtual void OnStateChanged(CombatPath* apCombatPath);
-
-    NiPointer<CombatPathController> spNextController;
-};
-
-// src: PC_PDB_2019 (layout from pack)
-class CombatPath : public CombatObject {
-public:
-    enum STATE { STATE_0, STATE_1, STATE_2, STATE_3, STATE_4 };
-    enum SPEED {};
-
-    void AddPathController(CombatPathController* apPathController);
-
-    uint32_t hActor;
-    STATE eState;
-    STATE eLastState;
-    SPEED eSpeed;
-    AITimer RetryTimer;
-    AITimer WaitTimer;
-    NiPointer<CombatPathController> spPathController;
-    int Flags;
-};
-
-// src: PC_PDB_2019 0x1411da5e0
-void CombatPath::AddPathController(CombatPathController* apPathController) {
-    if (apPathController) {
-        if (!spPathController) {
-            spPathController = apPathController;
-        } else {
-            CombatPathController* pController = spPathController;
-            while (pController->spNextController)
-                pController = pController->spNextController;
-            pController->spNextController = apPathController;
-        }
-        apPathController->SetCombatPath(this);
-        if (eState >= STATE_1 && eState <= STATE_4)
-            apPathController->OnStateChanged(this);
-    }
-}
-}   // namespace f4m_1411da5e0
-
 // @f4 0x1411da680
 // CombatPath::RemovePathController   combatpath.cpp:959
 namespace f4m_1411da690 {
@@ -1920,70 +1758,6 @@ void CombatPath::RemovePathController(CombatPathController* apPathController)
 }
 }   // namespace f4m_1411da690
 
-// @f4 0x1411da770
-// CombatPath::StartPathControllers   combatpath.cpp:986
-namespace f4m_1411da780 {
-struct Node_1411da780 {
-    void* vtable;
-    uint64_t unk08;
-    Node_1411da780* next;
-};
-
-struct List_1411da780 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    Node_1411da780* head;
-};
-
-extern "C" void CombatPath_StartPathControllers(List_1411da780* self)
-{
-    Node_1411da780* node = self->head;
-    if (node != nullptr) {
-        do {
-            void** vtable = *reinterpret_cast<void***>(node);
-            Node_1411da780* next = node->next;
-            typedef void (*Func)(Node_1411da780*, List_1411da780*);
-            reinterpret_cast<Func>(vtable[6])(node, self);
-            node = next;
-        } while (node != nullptr);
-    }
-}
-}   // namespace f4m_1411da780
-
-// @f4 0x1411da7c0
-// CombatPath::UpdatePathControllers   combatpath.cpp:992
-namespace f4m_1411da7d0 {
-struct Node_1411da7d0 {
-    void** vtable;
-    uint64_t unk08;
-    Node_1411da7d0* next;
-};
-
-struct Cls_1411da7d0 {
-    uint8_t unk00[0x30];
-    Node_1411da7d0* head;
-};
-
-extern "C" void CombatPath_UpdatePathControllers(Cls_1411da7d0* self)
-{
-    Node_1411da7d0* node = self->head;
-    if (node != nullptr) {
-        do {
-            void** vtable = node->vtable;
-            Node_1411da7d0* next = node->next;
-            typedef void (*Fn)(Node_1411da7d0*, Cls_1411da7d0*);
-            Fn fn = reinterpret_cast<Fn>(vtable[7]);
-            fn(node, self);
-            node = next;
-        } while (node != nullptr);
-    }
-}
-}   // namespace f4m_1411da7d0
-
 // @f4 0x1411da810
 // CombatPath::CalculateSpeed   combatpath.cpp:375
 namespace f4m_1411da820 {
@@ -2061,34 +1835,6 @@ float CombatPath::CalculateSpeed(int speed)
 }
 }   // namespace f4m_1411da820
 
-// @f4 0x1411da8b0
-// CombatPath::SetSpeed   combatpath.cpp:362
-namespace f4m_1411da8c0 {
-struct Entry {
-    uint8_t pad0[0x8];
-    float scale;
-};
-
-struct Owner {
-    uint8_t pad0[0x1c];
-    int32_t index;
-};
-
-extern Entry* pCombatPathSpeedValues_f[];
-
-void CombatPath_SetNormalizedSpeed(Owner* owner, float scale);
-
-void CombatPath_SetSpeed(Owner* owner, int32_t value)
-{
-    if (owner->index == value)
-    {
-        return;
-    }
-    owner->index = value;
-    CombatPath_SetNormalizedSpeed(owner, pCombatPathSpeedValues_f[value]->scale);
-}
-}   // namespace f4m_1411da8c0
-
 // @f4 0x1411da8e0
 // CombatPath::SetSpeed   combatpath.cpp:383
 namespace f4m_1411da8f0 {
@@ -2143,67 +1889,6 @@ void AnimationDriver::CombatPath_SetSpeed_2(float time, void* a, void* b) {
     }
 }
 }   // namespace f4m_1411da8f0
-
-// @f4 0x1411da990
-// CombatPath::ResetSpeed   combatpath.cpp:394
-namespace f4m_1411da9a0 {
-// Computes the value for the owner's field.  src: reasoned name
-extern "C" float CombatPath_CalculateSpeed(void* aSelf, int aValue);
-
-// The part of the owner's virtual table this routine reaches.  src: reasoned name
-struct OwnerVtbl
-{
-    char pad000[0x68];
-    void (*m_pfn68)(void* aSelf, float aValue);  // 0x68
-};
-
-// The owner object.  src: reasoned name
-struct Owner
-{
-    OwnerVtbl* m_pVtbl;  // 0x00
-    char pad008[0x14];
-    int m_i1C;           // 0x1C
-};
-
-// Passes the computed value to the owner's virtual function.
-// src: reasoned name
-void CombatPath_ResetSpeed(Owner* self)
-{
-    float value = CombatPath_CalculateSpeed(self, self->m_i1C);
-    self->m_pVtbl->m_pfn68(self, value);
-}
-}   // namespace f4m_1411da9a0
-
-// @f4 0x1411dabf0
-// CombatPath::CalculateSpeed   combatpath.cpp:431
-namespace f4m_1411dac00 {
-// Target name from PDB 1.10.155: CombatPath::CalculateSpeed.
-
-struct IMovementState
-{
-    float DenormalizeSpeed(float value) const;
-};
-
-struct CombatPath
-{
-    uint8_t unk_00[0x128];
-    IMovementState movementState;
-};
-
-struct SpeedEntry
-{
-    uint8_t unk_00[8];
-    float speed;
-};
-
-extern SpeedEntry* pCombatPathSpeedValues_f[];
-
-float CombatPath_CalculateSpeed_2(CombatPath* self, int index)
-{
-    float value = pCombatPathSpeedValues_f[index]->speed;
-    return self->movementState.DenormalizeSpeed(value);
-}
-}   // namespace f4m_1411dac00
 
 // @f4 0x1411dac20
 // CombatPath::CalculateSpeed   combatpath.cpp:441
@@ -2305,155 +1990,6 @@ float CombatPath::CalculateSpeed(Actor* apActor, SPEED aeSpeed, DIRECTION aeDire
 }
 
 }   // namespace f4m_1411dac30
-
-// @f4 0x1411dad00
-// CombatPath::GetNormalizedSpeed   combatpath.cpp:467
-namespace f4m_1411dad10 {
-extern "C" {
-    extern void* pCombatPathSpeedValues_f[];
-}
-
-float CombatPath_GetNormalizedSpeed(int32_t index) {
-    void* ptr = pCombatPathSpeedValues_f[index];
-    struct Target {
-        uint64_t unk00;
-        float val;
-    };
-    Target* target = (Target*)ptr;
-    return target->val;
-}
-}   // namespace f4m_1411dad10
-
-// @f4 0x1411dad20
-// CombatPath::SetSearchRadius   combatpath.cpp:536
-namespace f4m_1411dad30 {
-class Object;
-struct Result0;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual Result0* V17();
-};
-
-struct Result0
-{
-	char pad00[0x14c];
-	float f14c;
-};
-
-
-
-void CombatPath_SetSearchRadius(Object* apThis, float afArg1)
-{
-	Result0* r0 = apThis->V17();
-	Result0* v0 = r0;
-	r0->f14c = afArg1;
-}
-}   // namespace f4m_1411dad30
-
-// @f4 0x1411dad50
-// CombatPath::SetSearchDistance   combatpath.cpp:544
-namespace f4m_1411dad60 {
-struct CombatSettings;
-struct CombatController;
-
-struct CombatControllerOperations
-{
-    void (*reserved[17])();
-    CombatSettings* (*getSettings)(CombatController*);
-};
-
-struct CombatSettings
-{
-    float tuningValues[84];
-    float responseTime;
-};
-
-struct CombatController
-{
-    const CombatControllerOperations* operations;
-
-    void CombatPath_SetSearchDistance(float responseTime);
-};
-
-void CombatController::CombatPath_SetSearchDistance(float responseTime)
-{
-    operations->getSettings(this)->responseTime = responseTime;
-}
-}   // namespace f4m_1411dad60
-
-// @f4 0x1411dae80
-// CombatPath::LoadGame   combatpath.cpp:1031
-namespace f4m_1411dae90 {
-uint64_t CombatObjectT_LoadGame();
-uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t AITimer_LoadGame(uint64_t, uint64_t);
-uint64_t CombatFlagsT_LoadGame(uint64_t, uint64_t);
-uint64_t CombatObjectT_Load(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface1411dae90_b0 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t CombatPath_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    CombatObjectT_LoadGame();
-    BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x10);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x14, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x18, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x1c, 4, 4);
-    AITimer_LoadGame(arg1 + 0x28, arg2);
-    AITimer_LoadGame(arg1 + 0x20, arg2);
-    CombatFlagsT_LoadGame(arg1 + 0x38, arg2);
-    const uint64_t callResult1351 = CombatObjectT_Load(arg2);
-    const uint64_t value1401 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (!(value1401 == callResult1351)) {
-        if (!(callResult1351 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1351)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = callResult1351;
-        if (!(value1401 == 0)) {
-            const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
-            if (!(atomicValue1671 != 0)) {
-                const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                const uint64_t callResult1761 = reinterpret_cast<DispatchInterface1411dae90_b0*>(value1401)->Invoke();
-                return callResult1761;
-            } else {
-                return callResult1351;
-            }
-        } else {
-            return callResult1351;
-        }
-    } else {
-        return callResult1351;
-    }
-}
-}   // namespace f4m_1411dae90
 
 // @f4 0x1411dbe10
 // CombatPath::CanRetryPath   combatpath.cpp:778
@@ -3139,75 +2675,6 @@ void CombatPath::SetState(STATE aeState)
 }
 }   // namespace f4m_1411dc520
 
-// @f4 0x1411dc620
-// CombatPath::SetLastState   combatpath.cpp:161
-namespace f4m_1411dc630 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-void CombatPath_SetLastState(UnknownRecord* record, int value)
-{
-    record->unk18 = value;
-}
-}   // namespace f4m_1411dc630
-
-// @f4 0x1411dc630
-// CombatPathRequestWeightedMultiGoal::CombatPathRequestWeightedMultiGoal   combatpath.cpp:1076
-namespace f4m_1411dc640 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A combat path request with several weighted goals.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathRequestWeightedMultiGoal();
-
-    void* actor;
-    BSTArray goals;
-};
-
-// src: modding community (Buffout 4 PDB)
-CombatPathRequestWeightedMultiGoal::CombatPathRequestWeightedMultiGoal() : actor(0)
-{
-}
-}   // namespace f4m_1411dc640
-
-// @f4 0x1411dc670
-// CombatPathRequestWeightedMultiGoal::CombatPathRequestWeightedMultiGoal   combatpath.cpp:1082
-namespace f4m_1411dc680 {
-extern "C" {
-    void BSTArray_ctor(void* param1);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-};
-
-TargetObject* CombatPathRequestWeightedMultiGoal_ctor(TargetObject* self) {
-    self->unk_field_0 = 0;
-    BSTArray_ctor(&self->unk_field_1);
-    return self;
-}
-}   // namespace f4m_1411dc680
-
 // @f4 0x1411dc6a0
 // CombatPathRequestWeightedMultiGoal::SetupRequest   combatpath.cpp:1088
 namespace f4m_1411dc6b0 {
@@ -3466,20 +2933,6 @@ bool CombatPathRequestStraightPath::CombatPathRequestStraightPath_Build(CombatPa
 }
 }   // namespace f4m_1411dc9d0
 
-// @f4 0x1411dcb70
-// CombatPathRequestFlight::CombatPathRequestFlight   combatpath.cpp:1157
-namespace f4m_1411dcb80 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* CombatPathRequestFlight_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1411dcb80
-
 // @f4 0x1411dcb90
 // CombatPathRequestFlight::SetupRequest   combatpath.cpp:1163
 namespace f4m_1411dcba0 {
@@ -3520,38 +2973,6 @@ void CombatPathRequestFlight_SetupRequest(Outer* object, const Source* source)
 }
 }   // namespace f4m_1411dcba0
 
-// @f4 0x1411dcbd0
-// CombatPathRequestOrbit::CombatPathRequestOrbit   combatpath.cpp:1171
-namespace f4m_1411dcbe0 {
-struct Pointer {
-    void* ptr;
-};
-
-Pointer* CombatPathRequestOrbit_ctor(Pointer* ptr)
-{
-    ptr->ptr = nullptr;
-    return ptr;
-}
-}   // namespace f4m_1411dcbe0
-
-// @f4 0x1411dcbf0
-// CombatPathRequestOrbit::CombatPathRequestOrbit   combatpath.cpp:1177
-namespace f4m_1411dcc00 {
-extern "C" void* CombatPathRequestOrbit_ctor_2(void* dest, float val)
-{
-    struct Target {
-        uint64_t unk00;
-        float val;
-    };
-
-    Target* target = reinterpret_cast<Target*>(dest);
-    target->val = val;
-    target->unk00 = 0;
-
-    return dest;
-}
-}   // namespace f4m_1411dcc00
-
 // @f4 0x1411dcc10
 // CombatPathRequestOrbit::SetupRequest   combatpath.cpp:1183
 namespace f4m_1411dcc20 {
@@ -3573,43 +2994,6 @@ extern "C" void CombatPathRequestOrbit_SetupRequest(void* self, void* param_rdx)
     }
 }
 }   // namespace f4m_1411dcc20
-
-// @f4 0x1411dcd10
-// CombatPathRequestOrbit::LoadGame   combatpath.cpp:1202
-namespace f4m_1411dcd20 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-};
-
-void CombatPathRequest_LoadGame_2();
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void CombatPathRequestOrbit_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatPathRequest_LoadGame_2();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-}
-}   // namespace f4m_1411dcd20
-
-// @f4 0x1411dcd50
-// CombatPathRequestLanding::CombatPathRequestLanding   combatpath.cpp:1211
-namespace f4m_1411dcd60 {
-void** CombatPathRequestLanding_ctor(void** apThis)
-{
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
-}
-}   // namespace f4m_1411dcd60
 
 // @f4 0x1411dcd70
 // CombatPathRequestLanding::CombatPathRequestLanding   combatpath.cpp:1220
@@ -3641,104 +3025,6 @@ extern "C" Cls_1411dcd80* CombatPathRequestLanding_ctor_2(Cls_1411dcd80* self, v
     return self;
 }
 }   // namespace f4m_1411dcd80
-
-// @f4 0x1411dcff0
-// CombatPathRequestLanding::LoadGame   combatpath.cpp:1257
-namespace f4m_1411dd000 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x4];
-};
-
-struct Memberc_Object
-{
-	char data[0x4];
-};
-
-struct Member10_Object
-{
-	char data[0x4];
-};
-
-struct Member14_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Memberc_Object kc;
-	Member10_Object k10;
-	Member14_Object k14;
-};
-
-void CombatPathRequest_LoadGame_2();
-void BGSLoadGameBuffer_LoadFormID_2(unsigned __int64, void*);
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void CombatPathRequestLanding_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatPathRequest_LoadGame_2();
-	BGSLoadGameBuffer_LoadFormID_2(auiArg1, &apThis->k8);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 4, 4);
-}
-}   // namespace f4m_1411dd000
-
-// @f4 0x1411dd060
-// CombatPathRequestHover::CombatPathRequestHover   combatpath.cpp:1268
-namespace f4m_1411dd070 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A combat path request for an actor that hovers.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class CombatPathRequestHover {
-public:
-    CombatPathRequestHover();
-
-    void* actor;
-    BSTArray goals;
-};
-
-// src: modding community (Buffout 4 PDB)
-CombatPathRequestHover::CombatPathRequestHover() : actor(0)
-{
-}
-}   // namespace f4m_1411dd070
-
-// @f4 0x1411dd0a0
-// CombatPathRequestHover::CombatPathRequestHover   combatpath.cpp:1274
-namespace f4m_1411dd0b0 {
-extern "C" {
-    void BSTArray_ctor_2(void* param1);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-};
-
-TargetObject* CombatPathRequestHover_ctor(TargetObject* self) {
-    self->unk_field_0 = 0;
-    BSTArray_ctor_2(&self->unk_field_1);
-    return self;
-}
-}   // namespace f4m_1411dd0b0
 
 // @f4 0x1411dd0d0
 // CombatPathRequestHover::SetupRequest   combatpath.cpp:1280
@@ -3947,17 +3233,6 @@ void CombatPathRequestHover_LoadGame(CombatPathRequestHover* aThis, BGSLoadGameB
 }
 }   // namespace f4m_1411dd260
 
-// @f4 0x1411dd2e0
-// CombatPathRequestFlyingAttack::CombatPathRequestFlyingAttack   combatpath.cpp:1314
-namespace f4m_1411dd2f0 {
-void** CombatPathRequestFlyingAttack_ctor(void** apThis)
-{
-	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
-	return apThis;
-}
-}   // namespace f4m_1411dd2f0
-
 // @f4 0x1411dd300
 // CombatPathRequestFlyingAttack::CombatPathRequestFlyingAttack   combatpath.cpp:1320
 namespace f4m_1411dd310 {
@@ -4051,32 +3326,6 @@ void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent
     }
 }
 }   // namespace f4m_1411dd330
-
-// @f4 0x1411dd430
-// CombatPathRequestFlyingAttack::LoadGame   combatpath.cpp:1345
-namespace f4m_1411dd440 {
-struct Reference;
-struct ReferenceSource;
-struct ReferencePtr
-{
-    Reference* value;
-};
-
-struct ReferenceSelection
-{
-    ReferencePtr reference;
-    uint32_t handle;
-};
-
-void CombatPathRequest_LoadGame_2(ReferencePtr* reference);
-bool BGSLoadGameBuffer_LoadFormID_2(ReferenceSource* source, uint32_t* handle);
-
-bool CombatPathRequestFlyingAttack_LoadGame(ReferenceSelection* selection, ReferenceSource* source)
-{
-    CombatPathRequest_LoadGame_2(&selection->reference);
-    return BGSLoadGameBuffer_LoadFormID_2(source, &selection->handle);
-}
-}   // namespace f4m_1411dd440
 
 // @f4 0x1411dd470
 // CombatPathDestinationNone::SetupRequest   combatpath.cpp:1355
@@ -4231,35 +3480,6 @@ extern "C" void CombatPathDestinationLocation_SaveGame(Target_140853710* self, B
     list->unk14 = newSize;
 }
 }   // namespace f4m_1411dd550
-
-// @f4 0x1411dd5a0
-// CombatPathDestinationLocation::LoadGame   combatpath.cpp:1392
-namespace f4m_1411dd5b0 {
-struct RecordReader;
-struct TESForm;
-
-struct FormReference
-{
-    uint32_t formId;
-    uint32_t flags;
-    uint32_t revision;
-    TESForm* form;
-};
-
-struct IndexedFormReference : FormReference
-{
-    uint32_t index;
-};
-
-void BGSWorldLocation_LoadGame(FormReference* reference, RecordReader* reader);
-void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, void* destination, uint32_t size, uint32_t chunkSize);
-
-void CombatPathDestinationLocation_LoadGame(IndexedFormReference* reference, RecordReader* reader)
-{
-    BGSWorldLocation_LoadGame(reference, reader);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &reference->index, sizeof(reference->index), sizeof(uint32_t));
-}
-}   // namespace f4m_1411dd5b0
 
 // @f4 0x1411dd5e0
 // CombatPathDestinationLocations::SetupRequest   combatpath.cpp:1404
@@ -5082,29 +4302,6 @@ void CombatPathDestinationRefs::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1411de1e0
 
-// @f4 0x1411de2a0
-// CombatPathDestinationActor::CombatPathDestinationActor   combatpath.cpp:1646
-namespace f4m_1411de2b0 {
-extern "C" void CombatPathDestinationRef_ctor(void* self, void* arg);
-extern "C" float Actor_GetHeight(void* self);
-extern "C" void* DAT_142d08f98;
-
-struct CombatPathDestinationActor_1411de2b0 {
-    void* vtable;
-    uint64_t unk08[6];
-    float unk38;
-};
-
-extern "C" CombatPathDestinationActor_1411de2b0* CombatPathDestinationActor_ctor(CombatPathDestinationActor_1411de2b0* self, void* arg)
-{
-    CombatPathDestinationRef_ctor(self, arg);
-    self->vtable = &DAT_142d08f98;
-    float value = Actor_GetHeight(arg);
-    self->unk38 = value;
-    return self;
-}
-}   // namespace f4m_1411de2b0
-
 // @f4 0x1411de2e0
 // CombatPathDestinationActor::SetupRequest   combatpath.cpp:1653
 namespace f4m_1411de2f0 {
@@ -5119,42 +4316,6 @@ extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 }   // namespace f4m_1411de2f0
-
-// @f4 0x1411de320
-// CombatPathDestinationActor::SaveGame   combatpath.cpp:1685
-namespace f4m_1411de330 {
-void CombatPathDestinationRef_SaveGame(void*);
-void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
-
-struct FloatBuffer {
-    uint64_t unk00;
-    char* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-struct Owner {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    float value;
-};
-
-void CombatPathDestinationActor_SaveGame(Owner* self, FloatBuffer* arr)
-{
-    CombatPathDestinationRef_SaveGame(self);
-    float value = self->value;
-    uint32_t need = arr->size + 4;
-    if (need > arr->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(arr, need);
-    *(float*)(arr->data + arr->size) = value;
-    arr->size = need;
-}
-}   // namespace f4m_1411de330
 
 // @f4 0x1411de380
 // CombatPathDestinationActor::LoadGame   combatpath.cpp:1694
@@ -5545,93 +4706,6 @@ bool CombatPathDestinationFollowActor_1411de750::CombatPathDestinationFollowActo
     return result;
 }
 }   // namespace f4m_1411de750
-
-// @f4 0x1411de7d0
-// CombatPathController::SaveGame   combatpath.cpp:1778
-namespace f4m_1411de7e0 {
-extern "C" {
-    void CombatObjectT_SaveGame(void* param);
-    void CombatObjectT_Save(void* param1, void* param2);
-}
-
-void CombatPathController_SaveGame(void* param_rcx, void* param_rdx) {
-    CombatObjectT_SaveGame(param_rcx);
-    void* arg_rdx = *(void**)((uint8_t*)param_rcx + 0x10);
-    CombatObjectT_Save(param_rdx, arg_rdx);
-}
-}   // namespace f4m_1411de7e0
-
-// @f4 0x1411de810
-// CombatPathController::LoadGame   combatpath.cpp:1787
-namespace f4m_1411de820 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
-
-struct LoadSource;
-
-NiRefObject* CombatObjectT_Load(LoadSource* a_source);
-
-class LoadedObject_1411de820;
-
-void CombatObjectT_LoadGame(LoadedObject_1411de820* a_object, LoadSource* a_source);
-
-// Loads the first part through CombatObjectT_LoadGame, then the object pointer at +0x10 from the source.
-class LoadedObject_1411de820
-{
-public:
-	void CombatPathController_LoadGame(LoadSource* a_source);
-
-	void*                  unk00;     // 00
-	void*                  unk08;     // 08
-	NiPointer<NiRefObject> m_object;  // 10
-};
-
-void LoadedObject_1411de820::CombatPathController_LoadGame(LoadSource* a_source)
-{
-	CombatObjectT_LoadGame(this, a_source);
-	m_object = CombatObjectT_Load(a_source);
-}
-}   // namespace f4m_1411de820
 
 // @f4 0x1411de870
 // CombatPathManager::CombatPathManager   combatpath.cpp:1797
@@ -6235,31 +5309,6 @@ bool LockedMapOwner::CombatPathManager_GetPathData(uint64_t key, Value& out) {
 }
 }   // namespace f4m_1411df2c0
 
-// @f4 0x1411df320
-// CombatAnimatedPath::CombatAnimatedPath   combatpath.cpp:1967
-namespace f4m_1411df330 {
-extern "C" void CombatPath_ctor(void* self, void* a2, void* a3);
-extern "C" void* DAT_142d79ae8;
-
-struct CombatAnimatedPath_1411df330 {
-    void* vtable;
-    uint64_t unk08[7];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-};
-
-extern "C" CombatAnimatedPath_1411df330* CombatAnimatedPath_ctor(CombatAnimatedPath_1411df330* self, void* a2, uint32_t* a3, void* a4)
-{
-    CombatPath_ctor(self, a2, a4);
-    self->vtable = &DAT_142d79ae8;
-    self->unk40 = a3[0];
-    self->unk44 = a3[1];
-    self->unk48 = a3[2];
-    return self;
-}
-}   // namespace f4m_1411df330
-
 // @f4 0x1411df370
 // CombatAnimatedPath::Update   combatpath.cpp:1983
 namespace f4m_1411df380 {
@@ -6442,78 +5491,6 @@ __int64 CombatAnimatedPath_Update(__int64 a0)
     return (__int64)(v1016);
 }
 }   // namespace f4m_1411df380
-
-// @f4 0x1411df670
-// CombatAnimatedPath::SaveGame   combatpath.cpp:1998
-namespace f4m_1411df680 {
-struct CombatAnimatedPath;
-
-struct PathSaveBuffer
-{
-    void* vtable;
-    uint8_t* bytes;
-    uint32_t capacity;
-    uint32_t length;
-
-    void WritePosition(float x, float y, float z);
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(PathSaveBuffer* buffer, uint32_t requiredCapacity);
-void CombatPath_SaveGame(CombatAnimatedPath* path, PathSaveBuffer* buffer);
-
-inline void PathSaveBuffer::WritePosition(float x, float y, float z)
-{
-    const uint32_t end = length + 3 * sizeof(float);
-    if (end > capacity)
-        BGSSaveGameBuffer_ExpandBuffer(this, end);
-
-    float* position = reinterpret_cast<float*>(bytes + length);
-    position[0] = x;
-    position[1] = y;
-    position[2] = z;
-    length = end;
-}
-
-struct CombatAnimatedPath
-{
-    void* vtable;
-    uint32_t referenceCount;
-    uint32_t pathFlags;
-    void* path;
-    void* pathingRequest;
-    void* movementController;
-    void* animation;
-    void* animationState;
-    void* target;
-    float positionX;
-    float positionY;
-    float positionZ;
-
-    void CombatAnimatedPath_SaveGame(PathSaveBuffer* buffer);
-};
-
-void CombatAnimatedPath::CombatAnimatedPath_SaveGame(PathSaveBuffer* buffer)
-{
-    CombatPath_SaveGame(this, buffer);
-    const float x = positionX;
-    const float y = positionY;
-    const float z = positionZ;
-    buffer->WritePosition(x, y, z);
-}
-}   // namespace f4m_1411df680
-
-// @f4 0x1411df700
-// CombatAnimatedPath::LoadGame   combatpath.cpp:2007
-namespace f4m_1411df710 {
-extern "C" void CombatPath_LoadGame(void* self);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* dst, void* src, uint32_t size, uint32_t count);
-
-extern "C" void CombatAnimatedPath_LoadGame(void* self, void* dst)
-{
-    CombatPath_LoadGame(self);
-    BGSLoadGameBuffer_LoadDataEndian(dst, reinterpret_cast<uint8_t*>(self) + 0x40, 0xC, 4);
-}
-}   // namespace f4m_1411df710
 
 // @f4 0x1411df8d0
 // <lambda_46fd67cfc4501e5b091df4aa8c50cd2d>::operator()   combatpath.cpp:146

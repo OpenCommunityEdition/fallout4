@@ -39,6 +39,7 @@ class __declspec(dllexport) DialogueItem;
 class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) TESObjectCONT;
 class __declspec(dllexport) BGSLoadFormData;
+class __declspec(dllexport) TESTopic;
 class __declspec(dllexport) BGSAddonNode;
 class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) ActorPackage;
@@ -73,6 +74,7 @@ class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) LipSynchAnim;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) Explosion;
+class __declspec(dllexport) bhkCharacterController;
 namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
 class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) ExtraAnimationSequencer;
@@ -92,8 +94,10 @@ class __declspec(dllexport) hkVector4fComparison;
 struct __declspec(dllexport) hkcdRay;
 #ifdef BETAVERSION
 class __declspec(dllexport) BGSPrimitive;
+class __declspec(dllexport) DoorTeleportData;
 class __declspec(dllexport) PatrolRefData;
 class __declspec(dllexport) BGSEquipIndex;
+struct __declspec(dllexport) REFR_LOCK;
 #endif
 
 #include <xmmintrin.h>
@@ -123,6 +127,7 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkphysicssystem.h"
@@ -282,6 +287,7 @@ class __declspec(dllexport) BGSEquipIndex;
 #include "bscore/bscoremessage.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/packagedatapatrol.h"
+#include "shared/extradata/teleportdata.h"
 #include "shared/misc/bgsprimitive.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #endif
@@ -485,9 +491,13 @@ template NiPointer<bhkNPCollisionObjectBase>::NiPointer(NiPointer<bhkNPCollision
 template NiPointer<bhkNPCollisionObjectBase>::NiPointer(bhkNPCollisionObjectBase *);
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::NiTMapBase(unsigned int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>>::~AsKeyStorage();
 template BSStringT<char, 256, ::FixedLengthMemoryManagementPol>::~BSStringT();
@@ -723,6 +733,7 @@ template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHan
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefOriginalPersistent>;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefPermanentlyDeleted>;
+template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefSearchForLights>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetSaveGameSaving>;
 template unsigned int NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::GetSize() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<unsigned short>::Hash(unsigned short const &) const;
@@ -784,6 +795,7 @@ template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> HandleDet
 template unsigned short const & BSTScatterTableDefaultKVStorage<unsigned short, bool>::QKey() const;
 template unsigned short const & BSTScatterTableEntry<unsigned short, bool, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::QLODRespectsEnableState>;
 template unsigned __int64 BSStringT<char, 256, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template bhkTTNode<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> * bhkTTNode<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::QNext();
 template struct Emit<bool (BGSInventoryList::CanUnequipObjectFunctor::*)() const, &BGSInventoryList::CanUnequipObjectFunctor::QOK>;
@@ -972,6 +984,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR const *, B
 template bool BSTHashMapBase<BSTHashMapTraits<TESObjectREFR const *, BSFixedString, BSTDefaultScatterTable<TESObjectREFR const *, BSFixedString>>>::SetAt(TESObjectREFR const *const &, BSFixedString const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(TESObjectREFR const *const &, BSFixedString const &);
+template struct Emit<void (TESObjectREFR::*)(bool), &TESObjectREFR::SetIsGroundPiece>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<TESObjectREFR const *, BSFixedString>::SetValue(BSFixedString const &);
 template void BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>::SetValue(BSFixedString const &);

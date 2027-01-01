@@ -283,55 +283,6 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
 }
 }   // namespace f4m_140f9bdc0
 
-// @f4 0x140f9c380
-// `anonymous namespace'::ShouldBodiesCollide   bsragdollcontactlistenermodifierinterface.cpp:64
-namespace f4m_140f9c390 {
-struct hknpBody;
-struct bhkNPCollisionObject { char pad[0x10]; void* node; };
-struct BSFadeNode;
-struct TESObjectREFR;
-struct ExtraDataList;
-struct BSPointerHandle_TESObjectREFR { uint32_t m0; };
-
-extern "C" {
-bhkNPCollisionObject* bhkNPCollisionObject_Getbhk(const hknpBody& body);
-bool bhkNPCollisionObject_IsTrigger(const bhkNPCollisionObject* object);
-BSFadeNode* BSFadeNode_FindParentFadeNode(void* node);
-TESObjectREFR* TESObjectREFR_FindReferenceFor3D(void* node);
-bool ExtraDataList_HasExtra(const ExtraDataList* list, uint8_t index);
-void* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* out);
-void* ExtraDataList_GetItemDropper(const ExtraDataList* list, uint32_t* out);
-}
-
-// src: PC_PDB_2019 0x140f9c390
-bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherBody)
-{
-    bhkNPCollisionObject* bhk1 = bhkNPCollisionObject_Getbhk(arRagdollBody);
-    bhkNPCollisionObject* bhk2 = bhkNPCollisionObject_Getbhk(arOtherBody);
-    BSFadeNode* fade1 = bhk1 ? BSFadeNode_FindParentFadeNode(bhk1->node) : 0;
-    BSFadeNode* fade2 = bhk2 ? BSFadeNode_FindParentFadeNode(bhk2->node) : 0;
-    bool result = true;
-    if (fade1 && fade2 && fade1 == fade2) {
-        result = false;
-    } else if (bhk2 && bhkNPCollisionObject_IsTrigger(bhk2)) {
-        result = false;
-    } else {
-        TESObjectREFR* ref1 = TESObjectREFR_FindReferenceFor3D(fade1);
-        TESObjectREFR* ref2 = TESObjectREFR_FindReferenceFor3D(fade2);
-        if (!ref1 || !ref2 || ref2 == ref1) {
-        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)ref2 + 0x100), 0x38)) {
-        } else {
-            ExtraDataList* extra2 = *(ExtraDataList**)((uint8_t*)ref2 + 0x100);
-            uint32_t h1[2]; uint32_t h2[2];
-            uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(ref1, h1);
-            uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);
-            result = *p2 != *p1;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140f9c390
-
 // @f4 0x140f9c490
 // `anonymous namespace'::onManifoldEvent   bsragdollcontactlistenermodifierinterface.cpp:89
 namespace f4m_140f9c4a0 {

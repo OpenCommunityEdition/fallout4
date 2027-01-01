@@ -5,6 +5,8 @@
 #include "game/ai/actor.h"
 #include "game/ai/combat/chainexplosion.h"
 #include "game/ai/combat/chainexplosion.local.h"
+#include "game/ai/combat/explosion.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/xgamesetting.h"
 
@@ -18,6 +20,10 @@ void ReduceEffectiveness(ChainExplosion &arExplosion) {
 
 }  // namespace
 
+void ChainExplosion::Initialize() {
+    Explosion::Manager::QInstance().Add(this);
+}
+
 SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat", false);
 
 namespace {
@@ -28,3 +34,14 @@ ActorTargetCheck::ActorTargetCheck(const NiPoint3 &arOrigin, Actor *apCaster,
                                    phPastTargetsA(aphPastTargetsA) {}
 
 }  // namespace
+
+void ChainExplosion::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    Explosion::InitLoadGame(apLoadGameBuffer);
+}
+
+void ChainExplosion::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    Explosion::FinishLoadGame(apLoadGameBuffer);
+}
+
+void ChainExplosion::FindTargets() {
+}

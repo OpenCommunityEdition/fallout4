@@ -9,7 +9,6 @@
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysspawnmodifier.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysCollider::NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier *pkSpawnModifier) :
                                m_fBounce(fBounce), m_bSpawnOnCollide(bSpawnOnCollide), m_bDieOnCollide(bDieOnCollide),
@@ -40,23 +39,6 @@ void NiPSysCollider::CopyMembers(NiPSysCollider *pkDest, NiCloningProcess &kClon
         NiObject *pCreateClone = m_spNext->CreateClone(kCloning);
         pkDest->m_spNext = static_cast<NiPSysCollider *>(pCreateClone);
     }
-}
-
-void NiPSysCollider::LoadBinary(NiStream &kStream) {
-    NiObject::LoadBinary(kStream);
-    NiBinaryStream *s = &kStream.Istr();
-    s->Read(&m_fBounce, 4);
-    char spawn;
-    NiBinaryStream *s2 = &kStream.Istr();
-    s2->Read(&spawn, 1);
-    m_bSpawnOnCollide = spawn != 0;
-    char die;
-    NiBinaryStream *s3 = &kStream.Istr();
-    s3->Read(&die, 1);
-    m_bDieOnCollide = die != 0;
-    kStream.ReadLinkID();
-    kStream.ReadLinkID();
-    kStream.ReadLinkID();
 }
 
 void NiPSysCollider::LinkObject(NiStream &kStream) {

@@ -30,6 +30,7 @@ template hkRefPtr<hkStreamWriter>::~hkRefPtr();
 template void hkArrayBase<char>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkStreamWriter>::operator=(hkStreamWriter *);
 template void hkRefPtr<hkStreamWriter>::operator=(hkRefNew<hkStreamWriter>);
+template hkRefPtr<hkStreamWriter>::operator hkStreamWriter *() const;
 template hkStreamWriter * hkRefPtr<hkStreamWriter>::operator->() const;
 template hkFileSystem & hkSingleton<hkFileSystem>::getInstance();
 template int hkArrayBase<unsigned char *>::getSize() const;

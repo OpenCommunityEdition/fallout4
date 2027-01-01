@@ -1250,42 +1250,6 @@ void Render_ViewMatrix3DEffect_GetRange(FUN_14244fa40_Param* a1, FUN_14244fa40_O
 }
 }   // namespace f4m_14244fa80
 
-// @f4 0x14244fb50
-// Scaleform::Render::MatrixPoolImpl::HMatrix::GetUserDataFloat   render_matrixpool.h:382
-namespace f4m_14244fb60 {
-// addr: 0x14214d4b0
-// src: reasoned
-
-struct DataA_14214d4b0
-{
-    uint8_t pad[0xf];
-    uint8_t flags;
-};
-
-struct DataB_14214d4b0
-{
-    uint8_t pad[0xf];
-    volatile uint8_t flags;
-};
-
-struct Holder_14214d4b0
-{
-    DataA_14214d4b0* data;
-};
-
-extern uint8_t DAT_143872fd3[];
-
-void* MatrixPoolImpl_HMatrix_GetUserDataFloat(Holder_14214d4b0** holder)
-{
-    DataA_14214d4b0* data = (*holder)->data;
-    if ((data->flags & 8) == 0)
-        return nullptr;
-    DataB_14214d4b0* other = (DataB_14214d4b0*)data;
-    uint32_t entry = DAT_143872fd3[(other->flags & 0xf) * 5];
-    return (uint8_t*)data + ((int64_t)(int32_t)(entry << 4) + 0x10);
-}
-}   // namespace f4m_14244fb60
-
 // @f4 0x142450320
 // Scaleform::Render::CacheEffectChain::UpdateEffects   render_cacheeffect.cpp:81
 namespace f4m_142450330 {

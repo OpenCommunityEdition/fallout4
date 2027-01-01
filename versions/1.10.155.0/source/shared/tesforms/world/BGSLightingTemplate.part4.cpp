@@ -269,65 +269,6 @@ void BGSLightingTemplate::BGSLightingTemplate_InitItemImpl()
 }
 }   // namespace f4m_1403794c0
 
-// @f4 0x140379600
-// INTERIOR_DATA::INTERIOR_DATA   tesobjectcell.h:288
-namespace f4m_140379610 {
-struct Member28
-{
-	char data[0x20];
-};
-
-#pragma pack(push, 1)
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned __int64 u1c;
-	unsigned int u24;
-	Member28 k28;
-	unsigned int u48;
-	unsigned __int64 u4c;
-	unsigned int u54;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
-	unsigned int u74;
-	unsigned int u78;
-	unsigned __int64 u7c;
-	unsigned __int64 u84;
-};
-#pragma pack(pop)
-void BGSDirectionalAmbientLightingColors_ctor(void* apThis);
-
-Object* INTERIOR_DATA_ctor(Object* apThis)
-{
-	BGSDirectionalAmbientLightingColors_ctor(&apThis->k28);
-	apThis->u1c = 0x3f800000;
-	apThis->u18 = 0;
-	apThis->u48 = 0;
-	apThis->u54 = 0;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u84 = 0;
-	apThis->u68 = 0;
-	apThis->u24 = 0x3f800000;
-	apThis->u4c = 0x3f800000;
-	apThis->u58 = 0x79f;
-	apThis->u60 = 0x461c4000;
-	apThis->u7c = 0x3f800000;
-	apThis->u6c = 0x3f800000;
-	apThis->u70 = 0x3f800000;
-	apThis->u74 = 0x3f800000;
-	apThis->u78 = 0x3f800000;
-	return apThis;
-}
-}   // namespace f4m_140379610
-
 // @f4 0x140379830
 // ConcreteFormFactory<BGSLightingTemplate,112>::Create   tesform.h:210
 namespace f4m_140379840 {

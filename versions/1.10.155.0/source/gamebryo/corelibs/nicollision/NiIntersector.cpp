@@ -13,8 +13,7 @@ NiIntersector::NiIntersector(float fMaxTime, float fDerivativeTimeStep, float fP
     m_fPseudodistanceThreshold = fPseudodistanceThreshold;
 }
 
-NiIntersector::~NiIntersector() {
-}
+NiIntersector::~NiIntersector() {}
 
 void NiIntersector::Test(const NiPoint3 &kV0, const NiPoint3 &kV1) {
     Find(kV0, kV1);

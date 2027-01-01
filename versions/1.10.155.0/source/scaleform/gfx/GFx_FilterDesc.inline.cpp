@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FilterDesc.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext; } }
+
+#include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_filters.h"
 

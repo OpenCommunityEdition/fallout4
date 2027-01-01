@@ -36,9 +36,6 @@
 "?Update@SpectatorThreatInfo@f4m_140f59490@@QEAAXXZ": "?Update@SpectatorThreatInfo@@QEAAXXZ",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"3": {
-"?GetAvoidNode@SpectatorThreatInfo@f4m_140f590e0@@AEBAXAEAVBSPathingAvoidNode@2@@Z": "?GetAvoidNode@SpectatorThreatInfo@@AEBAXAEAVBSPathingAvoidNode@@@Z"
-},
 "4": {
 "?ComputeCenterPoint@SpectatorPackage@f4m_140f5a890@@AEAAXXZ": "?ComputeCenterPoint@SpectatorPackage@@AEAAXXZ"
 },

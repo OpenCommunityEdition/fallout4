@@ -20,6 +20,12 @@ bool BGSBipedObjectForm::FillsMatchingBipedSlots(BGSBipedObjectForm *apOtherBipe
     return (bipedModelData.iBipedObjectSlots & apOtherBiped->bipedModelData.iBipedObjectSlots) != 0;
 }
 
+bool BGSBipedObjectForm::FillsBipedSlot(BIPED_OBJECT aeBipedSlot) const {
+    if (aeBipedSlot >= BIPED_OBJECT_EDITOR_COUNT)
+        return false;
+    return bipedModelData.iBipedObjectSlots & 1 << aeBipedSlot ? true : false;
+}
+
 void BGSBipedObjectForm::SetFillsBipedSlot(BIPED_OBJECT aeBipedSlot, bool abVal) {
     if (abVal)
         bipedModelData.iBipedObjectSlots |= 1 << aeBipedSlot;

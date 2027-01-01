@@ -299,3 +299,13 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipRangedWeapon>:
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipSpell>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPause>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicConditionalNode>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipObject>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipRangedWeapon>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipSpell>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPause>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

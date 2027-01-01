@@ -171,94 +171,6 @@ ThirdPersonState::ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId)
 }
 }   // namespace f4m_141250ab0
 
-// @f4 0x141251cb0
-// ThirdPersonState::GetRotation   thirdpersonstate.cpp:975
-namespace f4m_141251cc0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[10];
-    dest[1] = src[11];
-    dest[2] = src[12];
-    dest[3] = src[13];
-}
-}   // namespace f4m_141251cc0
-
-// @f4 0x141251cd0
-// ThirdPersonState::GetTranslation   thirdpersonstate.cpp:983
-namespace f4m_141251ce0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[18];
-    dest[1] = src[19];
-    dest[2] = src[20];
-}
-}   // namespace f4m_141251ce0
-
-// @f4 0x141251cf0
-// ThirdPersonState::Init3D   thirdpersonstate.cpp:991
-namespace f4m_141251d00 {
-struct Owner_141251d00
-{
-    uint8_t unk000[0xd0];
-    void* unkD0;
-    void* unkD8;
-};
-
-struct VTableObj_141251d00
-{
-    virtual void* unk00() = 0;
-    virtual void* unk08() = 0;
-    virtual void* unk10() = 0;
-    virtual void* unk18() = 0;
-    virtual void* unk20() = 0;
-};
-
-extern void* pPlayer;
-extern uint8_t FixedStrings_strCameraControlNode;
-
-void* ActorUtils_GetBodyPart3D(void* allocator, void* arg, uint32_t* local, uint32_t zero);
-VTableObj_141251d00* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
-
-void ThirdPersonState_Init3D(Owner_141251d00* owner, void* arg)
-{
-    uint32_t local = 0x15;
-    void* created = ActorUtils_GetBodyPart3D(pPlayer, arg, &local, 0);
-    owner->unkD0 = created;
-
-    bool enabled = true;
-    VTableObj_141251d00* found = BSUtilities_GetObjectByName(arg, &FixedStrings_strCameraControlNode, enabled, enabled);
-    if (found != 0)
-        owner->unkD8 = found->unk20();
-    else
-        owner->unkD8 = 0;
-}
-}   // namespace f4m_141251d00
-
-// @f4 0x141251d80
-// ThirdPersonState::InitTransition   thirdpersonstate.cpp:237
-namespace f4m_141251d90 {
-extern float DAT_143805130;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ThirdPersonState_InitTransition(char* arg0, uint8_t arg1)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x60));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x6C)) = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x64));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x70)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x68));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x74)) = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arg0 + 0xFC));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xE8)) = value4;
-    float value5 = DAT_143805130;
-    *reinterpret_cast<float*>((arg0 + 0xEC)) = value5;
-    if (arg1 == 0) {
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0xEC));
-        *reinterpret_cast<uint32_t*>((arg0 + 0xE8)) = value6;
-    }
-}
-}   // namespace f4m_141251d90
-
 // @f4 0x141251dd0
 // ThirdPersonState::ProcessWeaponDrawnChange   thirdpersonstate.cpp:1226
 namespace f4m_141251de0 {
@@ -317,71 +229,6 @@ void ThirdPersonState::ProcessWeaponDrawnChange(bool abDrawn) {
     }
 }
 }   // namespace f4m_141251de0
-
-// @f4 0x141251ea0
-// ThirdPersonState::UpdateTranslation   thirdpersonstate.cpp:463
-namespace f4m_141251eb0 {
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-    void NiQuaternion_ToRotation(struct NiMatrix3& rotation) const;
-};
-
-struct NiMatrix3
-{
-    float entry[3][4];
-};
-
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-class RotationController
-{
-public:
-    virtual ~RotationController();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void GetRotation(NiQuaternion& rotation);
-
-    void ThirdPersonState_UpdateTranslation();
-    void ThirdPersonState_UpdateTranslation_2(const NiMatrix3& rotation, bool immediate);
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    NiPoint3 angularVelocity;
-};
-
-void RotationController::ThirdPersonState_UpdateTranslation()
-{
-    NiQuaternion rotation;
-    GetRotation(rotation);
-    NiMatrix3 matrix;
-    rotation.NiQuaternion_ToRotation(matrix);
-    angularVelocity.x = NiPoint3_ZERO;
-    angularVelocity.y = DAT_145c08da4;
-    angularVelocity.z = DAT_145c08da8;
-    ThirdPersonState_UpdateTranslation_2(matrix, false);
-}
-}   // namespace f4m_141251eb0
 
 // @f4 0x141251f10
 // ThirdPersonState::GetShoulderOffset   thirdpersonstate.cpp:896
@@ -475,68 +322,6 @@ void ThirdPersonState::GetShoulderOffset(NiPoint3& arOffset, bool abIgnoreY)
         arOffset = CurrentShoulderOffset * rotMatrix;
 }
 }   // namespace f4m_141251f20
-
-// @f4 0x141252080
-// ThirdPersonState::GetRootOffset   thirdpersonstate.cpp:912
-namespace f4m_141252090 {
-struct Record_141252090 { unsigned char unknown[0x90]; unsigned values[3]; };
-
-void ThirdPersonState_GetRootOffset(const Record_141252090* record, unsigned* result)
-{
-    result[0] = record->values[0];
-    result[1] = record->values[1];
-    result[2] = record->values[2];
-}
-}   // namespace f4m_141252090
-
-// @f4 0x1412520b0
-// ThirdPersonState::GetFreeRotationMode   thirdpersonstate.cpp:228
-namespace f4m_1412520c0 {
-// Whether the third-person camera rotates freely: in animator mode, with free rotation enabled, or while the player toggles the point of view.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// PlayerControlsData after CommonLibF4 PlayerControls.h (the members before togglePOV as one block).
-struct PlayerControlsData
-{
-    unsigned char unknown00[0x46];
-    bool togglePOV;   // 46
-};
-
-// src: RTTI (PlayerControls); data after CommonLibF4 PlayerControls.h
-class PlayerControls
-{
-public:
-    virtual ~PlayerControls();
-
-    unsigned char unknown008[0x3C];
-    PlayerControlsData data;   // 044
-};
-
-extern PlayerControls* DAT_1459da218;   // PlayerControls::singleton (src: CommonLibF4 PlayerControls.h id 544871; F4SE GameInput.cpp)
-
-// src: RTTI (ThirdPersonState); members after CommonLibF4 TESCamera.h
-class ThirdPersonState
-{
-public:
-    virtual ~ThirdPersonState();
-    bool ThirdPersonState_GetFreeRotationMode() const;   // ThirdPersonState's GetFreeRotationMode (src: CommonLibF4 TESCamera.h, slot 12)
-
-    unsigned char unknown008[0x120];
-    bool freeRotationEnabled;   // 128
-    bool zoomingInto1st;        // 129
-    bool show3rdPersonModel;    // 12A
-    bool preserveRotation;      // 12B
-    bool animatorMode;          // 12C
-};
-
-bool ThirdPersonState::ThirdPersonState_GetFreeRotationMode() const
-{
-    return animatorMode || freeRotationEnabled || DAT_1459da218->data.togglePOV;
-}
-}   // namespace f4m_1412520c0
 
 // @f4 0x1412520e0
 // ThirdPersonState::SetFreeRotationMode   thirdpersonstate.cpp:1004
@@ -1232,32 +1017,6 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_141252820
 
-// @f4 0x141252990
-// ThirdPersonState::LoadGame   thirdpersonstate.cpp:1257
-namespace f4m_1412529a0 {
-uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BGSLoadGameBuffer_LoadStringA(uint64_t, uint64_t);
-
-uint64_t ThirdPersonState_LoadGame(uint64_t arg1, uint64_t arg2)
-{
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x6c) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x74) = value6;
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xe8, 4, 4);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg1 + 0xe8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xec) = value9;
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x128, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xfc, 4, 4);
-    BGSLoadGameBuffer_LoadStringA(arg2, arg1 + 0xc8);
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x12f, 1, 1);
-}
-}   // namespace f4m_1412529a0
-
 // @f4 0x141252a80
 // ThirdPersonState::Revert   thirdpersonstate.cpp:1273
 namespace f4m_141252a90 {
@@ -1472,62 +1231,6 @@ void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
 }
 }   // namespace f4m_141253590
 
-// @f4 0x1412538d0
-// ThirdPersonState::HandleFreeRotationInput   thirdpersonstate.cpp:1135
-namespace f4m_1412538e0 {
-// ThirdPersonState_HandleFreeRotationInput: applies a look/zoom input to a camera state.
-
-struct Input_1412538e0
-{
-    float x;
-    float y;
-};
-
-struct Settings_1412538e0
-{
-    char pad00[0x8a];
-    bool enabled;           // 0x8a
-};
-
-struct State_1412538e0
-{
-    char pad00[0xc0];
-    float yaw;              // 0xc0
-    char pad0c4[0xe8 - 0xc4];
-    float zoom;             // 0xe8
-    float lastZoom;         // 0xec
-    char pad0f0[0x104 - 0xf0];
-    float zoomTravel;       // 0x104
-
-    void ThirdPersonState_HandleFreeRotationInput(const Input_1412538e0* input);
-};
-
-extern Settings_1412538e0* DAT_1459da218;
-extern bool DAT_14379a678;
-extern float DAT_1438051a8;
-extern float DAT_143805130;
-extern float DAT_143805178;
-extern float DAT_145b5b6d4;
-
-void State_1412538e0::ThirdPersonState_HandleFreeRotationInput(const Input_1412538e0* input)
-{
-    if (DAT_1459da218->enabled) {
-        float delta = DAT_1438051a8 * input->y;
-        if (DAT_14379a678)
-            delta *= -1.0f;
-        zoom -= delta;
-        if (zoom > 1.0f)
-            zoom = 1.0f;
-        else if (!(zoom >= DAT_143805130))
-            zoom = DAT_143805130;
-        float change = zoom - lastZoom;
-        zoomTravel += change < 0.0f ? -change : change;
-        lastZoom = zoom;
-    }
-    yaw += DAT_143805178 * input->x * DAT_145b5b6d4;
-}
-}   // namespace f4m_1412538e0
-
 // @f4 0x1412539a0
 // ThirdPersonState::Set1stPersonSittingValues   thirdpersonstate.cpp:1382
 namespace f4m_1412539b0 {
@@ -1613,53 +1316,6 @@ bool ThirdPersonState_CameraParentUpdate(Cls_141254710_a* self, Cls_141254710_b*
     return true;
 }
 }   // namespace f4m_141254710
-
-// @f4 0x1412555c0
-// ThirdPersonState::GetTargetYawHelper   thirdpersonstate.cpp:1403
-namespace f4m_1412555d0 {
-extern "C" bool Actor_UseScreenSpaceMovement(void* self);
-
-struct Cls_1412555d0 {
-    uint8_t unk00[0x20];
-    uint32_t unk20;
-    uint8_t unk24[0xd0];
-    float unk_f4;
-};
-
-struct Vtbl_1412555d0 {
-    uint8_t unk00[0x638];
-    void* unk638;
-    uint8_t unk640[0x268];
-    bool (*unk8a8)(void* self);
-};
-
-extern "C" float ThirdPersonState_GetTargetYawHelper(Cls_1412555d0* self, void** param)
-{
-    void* obj = *param;
-    Vtbl_1412555d0* vtbl = *reinterpret_cast<Vtbl_1412555d0**>(obj);
-    if (vtbl->unk8a8(obj)) {
-        return self->unk_f4;
-    }
-    if (Actor_UseScreenSpaceMovement(*param) && self->unk20 != 5) {
-        return 0.0f;
-    }
-    void* obj2 = *param;
-    Vtbl_1412555d0* vtbl2 = *reinterpret_cast<Vtbl_1412555d0**>(obj2);
-    return reinterpret_cast<float(*)(void*)>(vtbl2->unk638)(obj2);
-}
-}   // namespace f4m_1412555d0
-
-// @f4 0x142ac4ee0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ac4ef0 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ac4ef0
 
 // @f4 0x142ac4f30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162

@@ -1,21 +1,4 @@
 {
-"2": {
-"??$UpdateSimpleDataEntry@KD@PipboySubMenu@f4m_140b9d860@@SAXPEAVPipboyObject@1@AEBVBSFixedString@1@AEBVBSFixedStringCS@1@AEAVValue@GFx@Scaleform@1@@Z": "??$UpdateSimpleDataEntry@KD@PipboySubMenu@@SAXPEBVPipboyObject@@AEBVBSFixedString@@AEBVBSFixedStringCS@@AEAVValue@GFx@Scaleform@@@Z",
-"??$UpdateSimpleDataEntry@KH@PipboySubMenu@f4m_140b9d8f0@@SAXPEAVPipboyObject@1@AEBVBSFixedString@1@AEBVBSFixedStringCS@1@AEAVValue@GFx@Scaleform@1@@Z": "??$UpdateSimpleDataEntry@KH@PipboySubMenu@@SAXPEBVPipboyObject@@AEBVBSFixedString@@AEBVBSFixedStringCS@@AEAVValue@GFx@Scaleform@@@Z",
-"?BSFixedStringCS_QString@BSFixedStringCS@f4m_140b9d860@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
-"?BSFixedStringCS_QString@BSFixedStringCS@f4m_140b9d8f0@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
-"?BSFixedStringCS_QString@BSFixedStringCS@f4m_140b9d980@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
-"?PipboyObject_GetPrimitiveMember@PipboyObject@f4m_140b9d860@@QEAAPEAV?$PipboyPrimitiveValue@D@2@AEBVBSFixedString@2@@Z": "??$GetPrimitiveMember@D@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@D@@AEBVBSFixedString@@@Z",
-"?PipboyObject_GetPrimitiveMember_2@PipboyObject@f4m_140b9d8f0@@QEAAPEAV?$PipboyPrimitiveValue@H@2@AEBVBSFixedString@2@@Z": "??$GetPrimitiveMember@H@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@H@@AEBVBSFixedString@@@Z",
-"?PipboyObject_GetPrimitiveMember_3@PipboyObject@f4m_140b9d980@@QEAAPEAV?$PipboyPrimitiveValue@M@2@AEBVBSFixedString@2@@Z": "??$GetPrimitiveMember@M@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@M@@AEBVBSFixedString@@@Z",
-"?PipboySubMenu_UpdateSimpleDataEntry@f4m_140b9d980@@YAXPEAVPipboyObject@1@AEBVBSFixedString@1@AEBVBSFixedStringCS@1@AEAVValue@GFx@Scaleform@1@@Z": "??$UpdateSimpleDataEntry@NM@PipboySubMenu@@SAXPEBVPipboyObject@@AEBVBSFixedString@@AEBVBSFixedStringCS@@AEAVValue@GFx@Scaleform@@@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d860@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d8f0@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d980@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?Value_ObjectInterface_SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d860@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z",
-"?Value_ObjectInterface_SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d8f0@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z",
-"?Value_ObjectInterface_SetMember@ObjectInterface@Value@GFx@Scaleform@f4m_140b9d980@@QEAA_NPEAXPEBDAEBV2345@_N@Z": "?SetMember@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEBDAEBV234@_N@Z"
-},
 "3": {
 "?BSCRC32_GenerateCRC@f4m_140b9c1b0@@YAXPEAIPEBDI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSFixedStringCS_QString@f4m_140b9c1b0@@YAPEBDPEAUFixedString@1@@Z": "?QString@BSFixedStringCS@@QEBAPEBDXZ",

@@ -12,46 +12,6 @@
 #include "AITimeStamp.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x141024b90
-// CombatSearchLocation::GetModifiedScore   combatgroup.cpp:446
-namespace f4m_141024ba0 {
-struct Entry_141024ba0 { char pad[8]; float value; };
-
-struct Obj_141024ba0
-{
-    char pad[0x1c];
-    int index;
-    float amount;
-
-    float CombatSearchLocation_GetModifiedScore(void* other);
-};
-
-extern float DAT_142c4b1f4;
-extern float DAT_142c48d68;
-extern float AITimer_fTimer;
-extern float DAT_142c4b1f0;
-extern float DAT_143723ee8;
-extern float DAT_143723f00;
-extern Entry_141024ba0* DAT_1437b83e8[];
-
-float BGSWorldLocation_GetDistanceSquared(void* a, Obj_141024ba0* b);
-
-float Obj_141024ba0::CombatSearchLocation_GetModifiedScore(void* other)
-{
-    float a = amount;
-    float base;
-    if (a > DAT_142c4b1f4 && a < DAT_142c48d68)
-        base = DAT_1437b83e8[index]->value - (AITimer_fTimer - a);
-    else
-        base = DAT_142c4b1f0;
-    float d = BGSWorldLocation_GetDistanceSquared(other, this);
-    float m = DAT_143723ee8 * DAT_143723ee8;
-    if (d >= m)
-        d = m;
-    return base - d / (DAT_143723f00 * DAT_143723f00);
-}
-}   // namespace f4m_141024ba0
-
 // @f4 0x141028200
 // CombatGroup::GetTargetDetectionLevel   combatgroup.cpp:2011
 namespace f4m_141028210 {

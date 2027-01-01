@@ -7546,40 +7546,6 @@ uint64_t ShiftRightQwordAt0By4(const uint64_t* fields) {
 }
 }   // namespace f4m_140d65520
 
-// @f4 0x140d655a0
-// BSPackedTaskQueue::Process   bspackedtaskqueue.h:161
-namespace f4m_140d655b0 {
-// The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
-struct ObjectVTable {
-    void* m_pad000[4];
-    bool (*m_pMethod4)(void* self, void* buf);   // +0x20
-};
-
-// The object.  src: reasoned name
-struct Object {
-    ObjectVTable* m_pVTable;          // +0x00
-    uint8_t m_pad008[0x20];
-    void (*m_pMethod5)(void* buf);    // +0x28
-};
-
-// Drains the buffer until the predicate returns false.  src: reasoned name
-bool BSPackedTaskQueue_Process(Object* self)
-{
-    uint8_t buf[0x80];
-    memset(buf, 0, 0x80);
-
-    bool more = true;
-    while (more)
-    {
-        more = self->m_pVTable->m_pMethod4(self, buf);
-        if (more)
-            self->m_pMethod5(buf);
-    }
-
-    return false;
-}
-}   // namespace f4m_140d655b0
-
 // @f4 0x140d65670
 // BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiNode>,NiPointer<NiNode>,BSTSetKeyValuePolicy,`anonymous namespace'::NiNodeSetHashPolicy<NiPointer<NiNode> >,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:916
 namespace f4m_140d65680 {

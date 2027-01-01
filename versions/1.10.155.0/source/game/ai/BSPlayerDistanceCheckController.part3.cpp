@@ -104,29 +104,6 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_140e91440
 
-// @f4 0x140e914e0
-// BSPlayerDistanceCheckController::GetCallback   bsplayerdistancecheckcontroller.cpp:66
-namespace f4m_140e914f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* BSPlayerDistanceCheckController_GetCallback(UnkObject* self) {
-    return self->unk58;
-}
-}   // namespace f4m_140e914f0
-
 // @f4 0x142aa9480
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aa9490 {

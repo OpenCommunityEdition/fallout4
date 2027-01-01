@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSynchronizedAnimationManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ISynchronizedAnimationSingleton;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BoundAnimationData;
+class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSSynchronizedAnimationInstance;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) Actor;
@@ -35,6 +37,7 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
@@ -50,6 +53,7 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/vats.h"
 #include "game/ai/playercharacter.h"
 #include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
@@ -386,6 +390,7 @@ template bool BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimati
 template bool BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaHeapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 template bool BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
+template bool BSTSingletonSDMBase<BSTSDMTraits<VATS, BSTSingletonSDMOpStaticBuffer<VATS>>>::QInitialized();
 template SynchronizedAnimationSingleton *& BSTSingletonSDMBase<BSTSDMTraits<SynchronizedAnimationSingleton, BSTSingletonSDMOpStaticBuffer<SynchronizedAnimationSingleton>>>::QInstancePtr();
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, SyncData *>::QKey() const;
 template SubgraphIdentifier const & BSTScatterTableDefaultKVStorage<SubgraphIdentifier, SyncData *>::QKey() const;

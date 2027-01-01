@@ -73,6 +73,13 @@ class __declspec(dllexport) ReferenceEffect;
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>::operator==<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<SyncQueueObj, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<Actor *, BSScrapArrayAllocator>::Add<NiPointer<Actor>>(NiPointer<Actor>);
 template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::Add<NiPointer<Actor>>(NiPointer<Actor>);
@@ -313,4 +320,5 @@ template bool BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::AppendTo
 template bool IsInArray<NiPointer<BSTempEffect>, ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *>, BSTArrayHeapAllocator, BSTempEffect *>(BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> const &, BSTempEffect *const &, ArrayEqualFunctor<NiPointer<BSTempEffect>, BSTempEffect *> const &);
 template bool IsInArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator, BSTempEffect *>(BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> const &, BSTempEffect *const &);
 template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::QPredestroyed>;
 #endif

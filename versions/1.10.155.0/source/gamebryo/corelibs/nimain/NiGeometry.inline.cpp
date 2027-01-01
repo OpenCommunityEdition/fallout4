@@ -33,9 +33,13 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeome
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template NiPointer<NiGeometryData>::NiPointer(NiGeometryData *);
 template NiPointer<NiSkinInstance>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiGeometry::VertexDist, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<unsigned int, NiGeometry::VertexDist>::~BSTDefaultScatterTable();
 template BSTHashMap<unsigned int, NiGeometry::VertexDist, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, NiGeometry::VertexDist, BSTDefaultScatterTable<unsigned int, NiGeometry::VertexDist>>>::~BSTHashMapBase();

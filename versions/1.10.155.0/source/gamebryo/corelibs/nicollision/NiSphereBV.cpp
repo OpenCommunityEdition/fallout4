@@ -4,7 +4,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 bool NiSphereBV::operator!=(const NiBoundingVolume &kABV) const {
-    return !(*const_cast<NiSphereBV *>(this) == kABV);
+    return !(*this == kABV);
 }
 
 void NiSphereBV::LoadBinary(NiStream &kStream) {

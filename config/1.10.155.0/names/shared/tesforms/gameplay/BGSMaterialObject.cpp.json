@@ -50,7 +50,6 @@
 "??_7BSMaterialObject@f4m_1404b2440@@6B@": "??_7BSMaterialObject@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BGSMaterialObject_ClearData@BGSMaterialObject_1404b17a0@f4m_1404b17a0@@QEAAXXZ": "?ClearData@BGSMaterialObject@@UEAAXXZ",
-"?BGSMaterialObject_PropertyFreeFunc_op_call@PropertyFreeFunc_1404b26e0@f4m_1404b26e0@@QEAAHPEAVTESForm_1404b26e0@2@@Z": "??RPropertyFreeFunc@BGSMaterialObject@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z",
 "?BGSMaterialObject_ctor@BGSMaterialObject@f4m_1404b16a0@@QEAAPEAU12@XZ": "??0BGSMaterialObject@@QEAA@XZ",
 "?BSMaterialObject_ctor@f4m_1404b16a0@@YAXPEAUBSMaterialObject@1@@Z": "??0BSMaterialObject@@QEAA@XZ",
 "?BSMaterialObject_dtor@f4m_1404b2930@@YAXPEAVBSMaterialObject@1@@Z": "??1BSMaterialObject@@UEAA@XZ",

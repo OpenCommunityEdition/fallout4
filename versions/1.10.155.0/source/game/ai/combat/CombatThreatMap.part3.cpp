@@ -40,44 +40,6 @@ extern "C" void CombatThreat_GetThreatHeading(Cls_1410a6580* self, float* out)
 }
 }   // namespace f4m_1410a6580
 
-// @f4 0x1410a7570
-// CombatThreat::CheckValid   combatthreatmap.cpp:247
-namespace f4m_1410a7580 {
-extern float AITimer_fTimer;
-
-struct Inner
-{
-    uint8_t unknown000[0x44];
-    uint8_t unknown044;
-};
-
-struct Object
-{
-    uint8_t unknown000[0xb8];
-    Inner* unknown0b8;
-};
-
-struct Target
-{
-    uint8_t unknown000[0x4c];
-    float unknown04c;
-};
-
-bool CombatThreat_CheckValid(Target* target, Object* object)
-{
-    if (object != nullptr)
-    {
-        Inner* inner = object->unknown0b8;
-        if (inner != nullptr && inner->unknown044 == 8)
-        {
-            if (AITimer_fTimer < target->unknown04c)
-                return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1410a7580
-
 // @f4 0x1410a75c0
 // CombatThreat::CheckDetection   combatthreatmap.cpp:264
 namespace f4m_1410a75d0 {
@@ -125,58 +87,6 @@ bool CombatThreat::CheckDetection(NiPoint3 const& arActorLocation, float afActor
     return limit > (delta >= 0.0f ? delta : -delta);
 }
 }   // namespace f4m_1410a75d0
-
-// @f4 0x1410a7a10
-// CombatThreatMelee::CheckValid   combatthreatmap.cpp:498
-namespace f4m_1410a7a20 {
-// The float threshold.  src: reasoned name
-extern "C" float AITimer_fTimer;
-
-// Runs the final test on the object.  src: reasoned name
-extern "C" bool Actor_IsStartingMeleeAttack(void* aObject);
-
-// The owner.  src: reasoned name
-struct Self
-{
-    char pad000[0x4c];
-    float m_f4c;  // 0x4c
-};
-
-// The sub-record.  src: reasoned name
-struct Sub
-{
-    char pad000[0x44];
-    unsigned char m_b44;  // 0x44
-};
-
-// The candidate object.  src: reasoned name
-struct Obj
-{
-    char pad000[0x1a];
-    unsigned char m_b1a;  // 0x1a
-    char pad01b[0x9d];
-    void* m_pB8;          // 0xb8
-};
-
-// Reports whether the object qualifies.
-// src: reasoned name
-bool CombatThreatMelee_CheckValid(Self* self, Obj* a2)
-{
-    if (a2 != NULL)
-    {
-        Sub* sub = (Sub*)a2->m_pB8;
-        if (sub != NULL)
-        {
-            if (sub->m_b44 == 8)
-            {
-                if (AITimer_fTimer < self->m_f4c)
-                    return Actor_IsStartingMeleeAttack(a2->m_b1a == 0x41 ? a2 : NULL);
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1410a7a20
 
 // @f4 0x1410aae20
 // FindFirstGreaterEqualSorted<NiPointer<CombatThreat>,SortThreatFunctor,BSScrapArrayAllocator,NiPointer<CombatThreat> >   bstarrayalg.inl:210

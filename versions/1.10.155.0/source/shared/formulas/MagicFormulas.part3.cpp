@@ -98,29 +98,6 @@ float MagicFormulas_AdjustMagicSpellCost(Node_140665d50* node, float value, int 
 }
 }   // namespace f4m_140665d50
 
-// @f4 0x140665e00
-// MagicFormulas::CheckExplosionStrength   magicformulas.cpp:326
-namespace f4m_140665e10 {
-extern float DAT_142c48d60;
-extern float DAT_14372d568;
-extern float DAT_14372d550;
-extern float DAT_14372d580;
-
-float MagicFormulas_CheckExplosionStrength(int a, int b, float c, int d)
-{
-    float factor = DAT_142c48d60;
-    if (b > 0) {
-        float fb = (float)b;
-        float ratio = c / fb;
-        factor -= ratio * ratio;
-    }
-    float result = DAT_14372d568 * factor * (float)a;
-    result += DAT_14372d550;
-    result -= (float)d * DAT_14372d580;
-    return result;
-}
-}   // namespace f4m_140665e10
-
 // @f4 0x140665fe0
 // MagicFormulas::CalcAccumulatingModifierEffectRate   magicformulas.cpp:490
 namespace f4m_140665ff0 {
@@ -143,31 +120,6 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arg1, float arg2
     return value1;
 }
 }   // namespace f4m_140665ff0
-
-// @f4 0x140666050
-// MagicFormulas::CalcActiveEffectMagnitude   magicformulas.cpp:461
-namespace f4m_140666060 {
-// MagicFormulas_CalcActiveEffectMagnitude: power-curve falloff: scales a_value by a_scale * (distance / range)^exponent,
-// with distance clamped at zero. At or beyond the range the value is returned unchanged; a
-// negative exponent at a positive distance yields the largest float of the value's sign.
-
-extern float DAT_142c48d68;
-extern float DAT_142c4b1f4;
-
-float MagicFormulas_CalcActiveEffectMagnitude(float a_value, float a_distance, float a_range, float a_scale, float a_exponent)
-{
-    if (!(a_distance >= 0.0f)) {
-        a_distance = 0.0f;
-    }
-    if (!(a_distance >= a_range)) {
-        if (a_distance > 0.0f && !(a_exponent >= 0.0f)) {
-            return a_value > 0.0f ? DAT_142c48d68 : DAT_142c4b1f4;
-        }
-        a_value *= powf(a_distance / a_range, a_exponent) * a_scale;
-    }
-    return a_value;
-}
-}   // namespace f4m_140666060
 
 // @f4 0x140666190
 // MagicFormulas::CalcMaxPlayerRunes   magicformulas.cpp:563

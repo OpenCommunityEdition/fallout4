@@ -1,24 +1,38 @@
+#include <string.h>
 #include <windows.h>
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bssimplelist.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesdatahandler.local.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
+#include "shared/tesforms/objects/bgsaddonnode.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
+static BSSpinLock NextIDLock;
 extern unsigned int iFormsLoaded;
 extern MEM_CONTEXT etMemContextS;
 extern BGSSaveLoadGame *pSaveLoadGame;
@@ -104,6 +118,60 @@ void TESDataHandler::ClearFileList() {
     TESFile::DeleteFileList(&listFiles);
 }
 
+const char *TESDataHandler::GetFormName(unsigned char aeType) const {
+    const char *name = 0;
+    IFormFactory *pfactory = IFormFactory::GetFormFactory(aeType);
+    if (pfactory)
+        name = pfactory->GetFormName();
+    return name;
+}
+
+void TESDataHandler::CloseAllTES(bool abForceClose) {
+    BSSimpleList<TESFile *> *pList = GetFileList();
+    if (pList) {
+        do {
+            TESFile *pfile = pList->GetItem();
+            if (!pfile)
+                break;
+            pfile->CloseTES(abForceClose);
+            if (abForceClose)
+                pfile->ClearThreadSafeFiles();
+            pList = pList->GetNext();
+        } while (pList);
+    }
+}
+
+void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR *apRef, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+    bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) {
+    if (!apRef)
+        return;
+    TESObjectCELL *pint = apRef->GetParentCell();
+    if (pint && !pint->GetInterior())
+        pint = 0;
+    TESWorldSpace *pworld = apRef->GetWorldSpace();
+    if (pint) {
+        TESObjectCELL::EnumReferencesCloseToPointFromInterior(pint, apRef->GetLocationOnReference(), afRadius1, aPoint2, afRadius2,
+            apfnEnumFunc, aiEnumData);
+    } else if (pworld)
+        pworld->EnumReferencesCloseToPoint(apRef->GetLocationOnReference(), afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
+}
+
+unsigned char TESDataHandler::NotUniqueID(const char *newID) {
+    unsigned __int64 iTestIDLen = BSstrlen(newID) + 1;
+    MemoryManager::AutoScrapBuffer buff(iTestIDLen, 8);
+    const char *pTestID = static_cast<const char *>(buff.QPtr());
+    BSstrcpy(const_cast<char *>(pTestID), iTestIDLen, newID);
+    TESForm *pForm = TESForm::GetFormByEditorID(pTestID);
+    unsigned char uiValue = pForm ? pForm->GetFormTypeAsChar() : 0;
+    return uiValue;
+}
+
+BGSAddonNode *TESDataHandler::GetAddonNode(unsigned int aiIndex) {
+    if (aiIndex >= arrayAddonNodes.GetSize())
+        return 0;
+    return arrayAddonNodes.GetAt(aiIndex);
+}
+
 bool TESDataHandler::IsIndexValidForType(unsigned char aeType, unsigned int uiIndex) {
     return uiIndex < pFormArrayA[aeType].QSize();
 }
@@ -125,6 +193,53 @@ int SortScriptArray(TESForm *apFormID1, TESForm *apFormID2) {
 
 void TESDataHandler::SortScriptList() {}
 
+unsigned int TESDataHandler::GetInteriorCellCount() const {
+    return arrayInteriorCells.GetEffectiveSize();
+}
+
+TESObjectCELL *TESDataHandler::GetInteriorCellByIndex(unsigned int aiIndex) {
+    arrayInteriorCells.Compact();
+    return arrayInteriorCells.QBase()[aiIndex];
+}
+
+TESObjectCELL *TESDataHandler::GetCellFromCellCoord(int aiX, int aiY, TESWorldSpace *apWorldSpace, bool abCreateCell) {
+    TESObjectCELL *pCell;
+    if (apWorldSpace) {
+        pCell = apWorldSpace->GetCellFromKey(TESWorldSpace::GetKeyForCellCoord(aiX, aiY & 0xFFFF));
+        if (pCell)
+            return pCell;
+        if (!bSaveLoad && abCreateCell) {
+            pCell = NewCell("", aiX, aiY, apWorldSpace);
+            return pCell;
+        }
+    }
+    return 0;
+}
+
+void TESDataHandler::RegenFileListIndexTables() {
+    BSSimpleList<TESFile *> *pList = GetFileList();
+    for (BSSimpleList<TESFile *> *entry = pList; entry; entry = entry->GetNext()) {
+        if (entry->IsEmpty())
+            break;
+        entry->GetItem()->GenIndexTable(pList, false);
+    }
+}
+
+TESFile *TESDataHandler::GetListFile(const char *pname) {
+    BSSimpleList<TESFile *> *pList;
+    TESFile *pfile;
+    int iValue;
+    pList = GetFileList();
+    if (pname) {
+        for (; pList && (pfile = pList->GetItem(), pfile != 0); pList = pList->GetNext()) {
+            iValue = BSstricmp(pname, pfile->GetFilename());
+            if (!iValue)
+                return pfile;
+        }
+    }
+    return 0;
+}
+
 void TESDataHandler::UpdateCachedFiles() {}
 
 namespace {
@@ -141,8 +256,24 @@ BSContainer::ForEachResult ObstacleRemover::operator()(TESObjectCELL &arCell) co
 
 }  // namespace
 
+TESForm *TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType) {
+    AutoMemContext tempMemContext82(MC_GAME_FORMS, false, __FILE__, __LINE__);
+    TESForm *presult = 0;
+    IFormFactory *pfactory = IFormFactory::GetFormFactory(aType);
+    if (pfactory)
+        presult = pfactory->Create();
+    return presult;
+}
+
 void TESDataHandler::SetActiveFile(TESFile *pFile) {
     pActiveFile = pFile;
+}
+
+void TESDataHandler::RemoveIDFromDataHandler(unsigned int aiID) {
+    if (aiID && (aiID & 0xFF000000) == 0xFF000000 && !bDontRemoveIDs && aiID < iNextID && (aiID & 0xFFFFFF) > 2047) {
+        BSAutoLock<BSSpinLock> lock(NextIDLock);
+        ReleasedFormIDArray.Add(aiID);
+    }
 }
 
 bool TESDataHandler::IsFormIDInUse(unsigned int aiFormID) {

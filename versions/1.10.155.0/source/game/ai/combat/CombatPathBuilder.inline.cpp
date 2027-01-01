@@ -15,6 +15,7 @@ class __declspec(dllexport) BSPathingAvoidNode;
 class __declspec(dllexport) CombatPathingSearchPolicyStandard;
 class __declspec(dllexport) CombatNavmeshSearch;
 class __declspec(dllexport) BSNavmeshInfoSearch;
+class __declspec(dllexport) BSPathingNode;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"

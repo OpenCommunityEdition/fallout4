@@ -13,7 +13,15 @@
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hkrefcountedproperties.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::append<hkRefCountedProperties::Entry>(hkArrayBase<hkRefCountedProperties::Entry> const &);
+template void hkArrayUtil::construct<hkRefCountedProperties::Entry>(hkRefCountedProperties::Entry *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkRefCountedProperties::Entry>(hkRefCountedProperties::Entry *, int, hkRefCountedProperties::Entry const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRefCountedProperties::Entry>(hkRefCountedProperties::Entry *, int, hkTrait::TraitBool<0>);
 template hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
@@ -27,13 +35,17 @@ template hkArrayBase<hkRefCountedProperties::Entry>::~hkArrayBase();
 template hkRefCountedProperties::Entry & hkArrayBase<hkRefCountedProperties::Entry>::operator[](int);
 template void hkArrayBase<hkRefCountedProperties::Entry>::_append(hkMemoryAllocator &, hkRefCountedProperties::Entry const *, int);
 template void hkArrayBase<hkRefCountedProperties::Entry>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkRefCountedProperties::Entry & hkArrayBase<hkRefCountedProperties::Entry>::_expandOne(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkRefCountedProperties::Entry>::_reserve(hkMemoryAllocator &, int);
 template void hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::append(hkRefCountedProperties::Entry const *, int);
 template hkRefCountedProperties::Entry const * hkArrayBase<hkRefCountedProperties::Entry>::begin() const;
 template void hkArrayBase<hkRefCountedProperties::Entry>::clear();
 template void hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::clearAndDeallocate();
+template hkRefCountedProperties::Entry & hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkRefCountedProperties::Entry>::getCapacity() const;
+template struct Emit<unsigned short (hkRefCountedProperties::Entry::*)() const, &hkRefCountedProperties::Entry::getKey>;
 template int hkArrayBase<hkRefCountedProperties::Entry>::getSize() const;
 template void hkArrayBase<hkRefCountedProperties::Entry>::removeAt(int);
 template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject *);
+template struct Emit<void (hkRefCountedProperties::Entry::*)(unsigned short), &hkRefCountedProperties::Entry::setKey>;
 template hkReferencedObject * hkRefPtr<hkReferencedObject>::val() const;

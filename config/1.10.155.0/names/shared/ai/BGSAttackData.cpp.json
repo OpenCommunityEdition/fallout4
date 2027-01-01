@@ -45,7 +45,6 @@
 "?BGSAttackData_GetAttackClipData@f4m_1406a3b90@@YA_NPEADPEAEPEAM11@Z": "?GetAttackClipData@BGSAttackData@@SA_NPEBDAEBVBSFixedString@@AEAMAEAVNiPoint3@@3@Z",
 "?BGSAttackData_ctor@BGSAttackData@f4m_1406a3ef0@@QEAAPEAV12@XZ": "??0BGSAttackData@@QEAA@XZ",
 "?BGSAttackData_spNull@f4m_142bb8400@@3PEAURefObject_142bb8400@1@EA": "?spNull@BGSAttackData@@1V?$NiPointer@VBGSAttackData@@@@A",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_1406a5190@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_631a9d5b5d71609ee74973226385bbd4>@@V<lambda_3f56885dfd3429438da93ad1e1869f7c>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_631a9d5b5d71609ee74973226385bbd4>@@AEBV<lambda_3f56885dfd3429438da93ad1e1869f7c>@@@Z",
 "?BSFixedString_ctor@BSFixedString@f4m_1406a3ef0@@QEAAPEAV12@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@BSFixedString@f4m_1406a3ef0@@QEAAXXZ": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_1406a3e60@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",

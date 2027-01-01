@@ -136,72 +136,6 @@ void MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper_UpdateSm
 }
 }   // namespace f4m_140f3aa40
 
-// @f4 0x140f3b090
-// BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::Create   bstcreatefactory.h:110
-namespace f4m_140f3b0a0 {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t      DAT_1438cce00; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-extern uint8_t DAT_142d48380[]; // the helper's default settings
-
-class MovementHandlerAgentStairsHelper;
-void MovementHandlerAgent_ctor(MovementHandlerAgentStairsHelper* helper) throw(); // base class constructor
-
-// src: RTTI
-class MovementHandlerAgentStairsHelper
-{
-public:
-    // The base class constructor has no name to call it by yet, so this constructor installs the vtable and members.
-    MovementHandlerAgentStairsHelper()
-    {
-        stairs = NULL;
-        settings = DAT_142d48380;
-    }
-    virtual void unk00();
-
-    uint8_t unk08[0x10];
-    void*   settings; // 0x18
-    void*   stairs;   // 0x20
-    uint64_t unk28;
-};
-
-// src: RTTI (BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>)
-struct StairsHelperCreator_140f3b0a0
-{
-    virtual void Unk00();
-    virtual MovementHandlerAgentStairsHelper* Create(); // slot 1
-};
-
-// Virtual slot 1: creates a stairs helper.
-MovementHandlerAgentStairsHelper* StairsHelperCreator_140f3b0a0::Create()
-{
-    MovementHandlerAgentStairsHelper* helper =
-        static_cast<MovementHandlerAgentStairsHelper*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(MovementHandlerAgentStairsHelper), 0, false));
-    if (helper)
-    {
-        MovementHandlerAgent_ctor(helper);
-        helper->MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper();
-        return helper;
-    }
-    return NULL;
-}
-}   // namespace f4m_140f3b0a0
-
 // @f4 0x142aaf320
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aaf330 {
@@ -264,17 +198,3 @@ void DestroyNiPtrArray_142be53c0() {
     }
 }
 }   // namespace f4m_142be53c0
-
-// @f4 0x142be5440
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentStairsHelper''
-namespace f4m_142be5450 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c69048;
-extern void* DAT_145ad3ac0;
-
-void destroy_autoRegisterMovementHandlerAgentStairsHelper()
-{
-    DAT_145ad3ac0 = &DAT_142c69048;
-}
-}   // namespace f4m_142be5450

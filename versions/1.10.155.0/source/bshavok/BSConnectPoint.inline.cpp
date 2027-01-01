@@ -43,7 +43,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFl
 template BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> &&);
 template NiPointer<BSConnectPoint::ChildOrigin>::NiPointer();
 template BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<NiPointer<NiAVObject>, BSFlattenedBoneRef>::ScatterTableType();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, ::BSTScatterTableDefaultKVStorage>>, 256>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSGeometry *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSGeometry *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSGeometry *>::~BSTArrayIterator();

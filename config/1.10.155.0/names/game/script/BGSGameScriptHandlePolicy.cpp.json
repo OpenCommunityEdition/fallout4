@@ -153,7 +153,6 @@
 "?BSTArrayHeapAllocator_Deallocate@f4m_142bf6fc0@@YAXPEAX@Z": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
 "?BSTArrayHeapAllocator_ctor@f4m_142ad2800@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_142bf6fc0@@YAXPEAX@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTArray_Add@CountedPointerArray_1412e7540@f4m_1412e7540@@QEAAIAEBUCountedPointer_1412e7540@2@@Z": "?Add@?$BSTArray@V?$BSTSmartPointer@VBSInputEnableLayer@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAAIAEBV?$BSTSmartPointer@VBSInputEnableLayer@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?BSTArray_DestructItems@f4m_1412e8060@@YAXPEAXII@Z": "?DestructItems@?$BSTArray@V?$BSTSmartPointer@VBSInputEnableLayer@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?BSTArray_ForEach@f4m_1412e4c10@@YAXPEAXPEAUResultPair@1@@Z": "??$ForEach@VFindBaseObjVisitor@?A0x91dad31e@GameScript@@@?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAVFindBaseObjVisitor@?A0x91dad31e@GameScript@@@Z",
 "?BSTArray_ForEach@f4m_1412e5c10@@YA?AW4ForEachResult@BSContainer@1@AEBV?$BSTArray@VBGSInventoryItem@f4m_1412e5c10@@@1@AEAUFindBaseObjVisitor@1@@Z": "??$ForEach@VFindBaseObjVisitor@?A0x91dad31e@GameScript@@@?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAVFindBaseObjVisitor@?A0x91dad31e@GameScript@@@Z",

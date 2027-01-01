@@ -1,12 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSImagespaceShaderHUDGlassClear;
-class __declspec(dllexport) BSImagespaceShaderWaterDisplacementClearSimulation;
-class __declspec(dllexport) BSImagespaceShaderWaterDisplacementRainRipple;
-class __declspec(dllexport) ImageSpaceTexture;
-namespace BSGraphics { class __declspec(dllexport) Renderer; }
-class __declspec(dllexport) ImageSpaceEffect;
-class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSImagespaceShaderAlphaBlend;
 class __declspec(dllexport) BSImagespaceShaderAmbientOcclusion;
 class __declspec(dllexport) BSImagespaceShaderAmbientOcclusionBlur;
@@ -50,6 +43,9 @@ class __declspec(dllexport) BSImagespaceShaderBrightPassBlurY3_270CS;
 class __declspec(dllexport) BSImagespaceShaderBrightPassBlurY5_270CS;
 class __declspec(dllexport) BSImagespaceShaderBrightPassBlurY7_270CS;
 class __declspec(dllexport) BSImagespaceShaderBrightPassBlurY9_270CS;
+class __declspec(dllexport) BSImagespaceShaderBrightPassHDRBlurY15_1024CS;
+class __declspec(dllexport) BSImagespaceShaderBrightPassHDRBlurY15_180CS;
+class __declspec(dllexport) BSImagespaceShaderBrightPassHDRBlurY15_270CS;
 class __declspec(dllexport) BSImagespaceShaderCopy;
 class __declspec(dllexport) BSImagespaceShaderCopyScaleBias;
 class __declspec(dllexport) BSImagespaceShaderCopyShadowMapToArray;
@@ -74,18 +70,24 @@ class __declspec(dllexport) BSImagespaceShaderHDRBlurX15_1024CS;
 class __declspec(dllexport) BSImagespaceShaderHDRBlurX15_320CS;
 class __declspec(dllexport) BSImagespaceShaderHDRBlurX15_480CS;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample16;
+class __declspec(dllexport) BSImagespaceShaderHDRDownSample16LightAdapt;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample16Lum;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample16LumCS;
+class __declspec(dllexport) BSImagespaceShaderHDRDownSample16LumClamp;
+class __declspec(dllexport) BSImagespaceShaderHDRDownSample2LightAdaptCS;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample4;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample4CS;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample4LightAdapt;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample4LumCS;
 class __declspec(dllexport) BSImagespaceShaderHDRDownSample4LumClamp;
+class __declspec(dllexport) BSImagespaceShaderHDRDownSample4RGB2Lum;
+class __declspec(dllexport) BSImagespaceShaderHDRDownSample64RGB2LumCS;
 class __declspec(dllexport) BSImagespaceShaderHDRTonemapBlendCinematic;
 class __declspec(dllexport) BSImagespaceShaderHDRTonemapBlendCinematicFade;
 class __declspec(dllexport) BSImagespaceShaderHUDGlass;
 class __declspec(dllexport) BSImagespaceShaderHUDGlassBlurX;
 class __declspec(dllexport) BSImagespaceShaderHUDGlassBlurY;
+class __declspec(dllexport) BSImagespaceShaderHUDGlassClear;
 class __declspec(dllexport) BSImagespaceShaderHUDGlassCopy;
 class __declspec(dllexport) BSImagespaceShaderHUDGlassDropShadow;
 class __declspec(dllexport) BSImagespaceShaderHUDGlassMarkers;
@@ -127,7 +129,11 @@ class __declspec(dllexport) BSImagespaceShaderSAORawAOCS;
 class __declspec(dllexport) BSImagespaceShaderSAORawAOEditor;
 class __declspec(dllexport) BSImagespaceShaderSSLRBlurH;
 class __declspec(dllexport) BSImagespaceShaderSSLRBlurV;
+class __declspec(dllexport) BSImagespaceShaderSSLRPrepass;
+class __declspec(dllexport) BSImagespaceShaderSSLRRaytracing;
 class __declspec(dllexport) BSImagespaceShaderSunbeams;
+class __declspec(dllexport) BSImagespaceShaderTemporalAA;
+class __declspec(dllexport) BSImagespaceShaderTemporalAAPipboy;
 class __declspec(dllexport) BSImagespaceShaderTemporalAAPowerArmorPipboy;
 class __declspec(dllexport) BSImagespaceShaderTextureMask;
 class __declspec(dllexport) BSImagespaceShaderUpsampleDynamicResolution;
@@ -143,20 +149,24 @@ class __declspec(dllexport) BSImagespaceShaderVLSSpotLight;
 class __declspec(dllexport) BSImagespaceShaderVatsTarget;
 class __declspec(dllexport) BSImagespaceShaderVatsTargetDebug;
 class __declspec(dllexport) BSImagespaceShaderWaterBlendHeightmaps;
+class __declspec(dllexport) BSImagespaceShaderWaterDisplacementClearSimulation;
 class __declspec(dllexport) BSImagespaceShaderWaterDisplacementNormals;
+class __declspec(dllexport) BSImagespaceShaderWaterDisplacementRainRipple;
 class __declspec(dllexport) BSImagespaceShaderWaterDisplacementTexOffset;
 class __declspec(dllexport) BSImagespaceShaderWaterDisplacementWadingRipple;
 class __declspec(dllexport) BSImagespaceShaderWaterRainHeightmap;
 class __declspec(dllexport) BSImagespaceShaderWaterSmoothHeightmap;
 class __declspec(dllexport) BSImagespaceShaderWaterWadingHeightmap;
+class __declspec(dllexport) ImageSpaceTexture;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
+class __declspec(dllexport) ImageSpaceEffect;
+class __declspec(dllexport) BSLight;
 class __declspec(dllexport) ImageSpaceManager;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSImagespaceShader;
 class __declspec(dllexport) NiColor;
 class __declspec(dllexport) BSShadowFrustumLight;
-class __declspec(dllexport) BSImagespaceShaderSSLRPrepass;
-class __declspec(dllexport) BSImagespaceShaderSSLRRaytracing;
 namespace BSGraphics { struct __declspec(dllexport) ShaderMacro; }
 class __declspec(dllexport) NiPoint4;
 
@@ -216,6 +226,7 @@ class __declspec(dllexport) NiPoint4;
 #include "bsshader/shaders/bsimagespaceshadersslrprepass.h"
 #include "bsshader/shaders/bsimagespaceshadersslrraytracing.h"
 #include "bsshader/shaders/bsimagespaceshadersunbeams.h"
+#include "bsshader/shaders/bsimagespaceshadertemporalaa.h"
 #include "bsshader/shaders/bsimagespaceshadertemporalaapipboy.h"
 #include "bsshader/shaders/bsimagespaceshaderupsampledynamicresolution.h"
 #include "bsshader/shaders/bsimagespaceshadervatstarget.h"

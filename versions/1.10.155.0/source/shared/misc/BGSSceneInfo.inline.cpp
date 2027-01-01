@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSceneInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+struct __declspec(dllexport) SCENE_INFO_DATA_STRUCT;
 class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) BGSSceneInfo;
 class __declspec(dllexport) NiPSysData;
 class __declspec(dllexport) NiParticleSystem;
 #endif

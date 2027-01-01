@@ -31,14 +31,6 @@
 "?Suspend@CombatBehaviorThread@f4m_1410c5940@@QEAAXXZ": "?Suspend@CombatBehaviorThread@@QEAAXXZ",
 "BSTArray_Add": "?Add@?$BSTArray@PEAVCombatBehaviorThread@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEAVCombatBehaviorThread@@@Z"
 },
-"4": {
-"?CombatBehaviorAcquireResource_dtor@f4m_1410c6370@@YAXPEAUOwner@1@@Z": "??1CombatBehaviorAcquireResource@@QEAA@XZ",
-"CombatBehaviorThread_dtor": "??1CombatBehaviorThread@@QEAA@XZ",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
 "5": {
 "??1CombatBehaviorThread@f4m_1410c64b0@@QEAA@XZ": "??1CombatBehaviorThread@@QEAA@XZ",
 "?Abort@CombatBehaviorThread@f4m_1410c5a90@@QEAAXXZ": "?Abort@CombatBehaviorThread@@QEAAXXZ",

@@ -77,7 +77,9 @@ template BSContainer::ForEachValueFunctor<unsigned int, BSTArray<BGSLargeRefData
 template NiPointer<QueuedPromoteLargeReferencesTask>::NiPointer(NiPointer<QueuedPromoteLargeReferencesTask> const &);
 template NiPointer<QueuedPromoteLargeReferencesTask>::NiPointer(QueuedPromoteLargeReferencesTask *);
 template NiPointer<QueuedPromoteLargeReferencesTask>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>::~BSTArray();
 template BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>>::~BSTDefaultScatterTable();

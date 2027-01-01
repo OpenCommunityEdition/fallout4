@@ -10,24 +10,6 @@
 NiCamera::~NiCamera() {
 }
 
-void NiCamera::SetViewFrustum(const NiFrustum &kFrustum) {
-    float fValue = kFrustum.m_fNear;
-    m_kViewFrustum.m_fNear = fValue;
-    float fValue2 = kFrustum.m_fFar;
-    float fValue3 = m_fMaxFarNearRatio;
-    if (!(fValue >= fValue2 / fValue3))
-        m_kViewFrustum.m_fNear = fValue2 / fValue3;
-    float fValue4 = m_fMinNearPlaneDist;
-    if (fValue4 > m_kViewFrustum.m_fNear)
-        m_kViewFrustum.m_fNear = fValue4;
-    m_kViewFrustum.m_fLeft = kFrustum.m_fLeft;
-    m_kViewFrustum.m_fRight = kFrustum.m_fRight;
-    m_kViewFrustum.m_fTop = kFrustum.m_fTop;
-    m_kViewFrustum.m_fBottom = kFrustum.m_fBottom;
-    m_kViewFrustum.m_fFar = kFrustum.m_fFar;
-    m_kViewFrustum.m_bOrtho = kFrustum.m_bOrtho;
-}
-
 void NiCamera::AdjustAspectRatio(float fTargetAspectRatio, bool bAdjustVerticalDims) {
     if (bAdjustVerticalDims) {
         float fHoriz = (m_kViewFrustum.m_fTop + m_kViewFrustum.m_fBottom) * 0.5f + (m_kViewFrustum.m_fRight - m_kViewFrustum.m_fLeft) / fTargetAspectRatio * 0.5f;

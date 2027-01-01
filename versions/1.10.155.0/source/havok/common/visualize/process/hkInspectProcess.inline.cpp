@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkInspectProcess;
 class __declspec(dllexport) hkVisualDebugger;
+class __declspec(dllexport) hkIArchive;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -10,6 +11,7 @@ class __declspec(dllexport) hkVisualDebugger;
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/system/io/iarchive/hkiarchive.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkvisualdebugger.h"
 #include "havok/common/visualize/process/hkinspectprocess.h"

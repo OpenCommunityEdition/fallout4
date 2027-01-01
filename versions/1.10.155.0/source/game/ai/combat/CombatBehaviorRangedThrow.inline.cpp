@@ -118,3 +118,7 @@ template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::U
 template bool CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextThrow, float (CombatBehaviorContextThrow::*)() const>>>>>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

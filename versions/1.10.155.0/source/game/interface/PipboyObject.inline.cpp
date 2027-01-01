@@ -23,8 +23,12 @@ template BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDef
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(PipboyValue **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, PipboyValue *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSFixedString, PipboyValue *>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, PipboyValue *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, PipboyValue *, BSTDefaultScatterTable<BSFixedString, PipboyValue *>>>::~BSTHashMapBase();

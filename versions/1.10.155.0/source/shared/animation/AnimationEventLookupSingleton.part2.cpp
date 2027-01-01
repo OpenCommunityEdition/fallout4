@@ -38,21 +38,6 @@ void* ImportantEventData_ctor_2(void* self)
 }
 }   // namespace f4m_14002ad00
 
-// @f4 0x14002ad40
-// ImportantEventData::ImportantEventData   animationeventlookupsingleton.cpp:97
-namespace f4m_14002ad40 {
-void BSFixedString_ctor_3(void*);
-void BSTArray_ctor(void*, void*);
-
-void* ImportantEventData_ctor_3(void* dst, void* src)
-{
-    BSFixedString_ctor_3(dst);
-    BSTArray_ctor((char*)dst + 8, (char*)src + 8);
-    *(char*)((char*)dst + 0x20) = *(char*)((char*)src + 0x20);
-    return dst;
-}
-}   // namespace f4m_14002ad40
-
 // @f4 0x14002ad80
 // ImportantEventData::operator==   animationeventlookupsingleton.cpp:103
 namespace f4m_14002ad80 {
@@ -288,24 +273,6 @@ bool BehaviorNameRemappingSingleton::GetRemappedBehaviorName(BSFixedString& arRo
     return bRemapped;
 }
 }   // namespace f4m_14002af10
-
-// @f4 0x14002b010
-// IAnimationEventDataForEachFunctor::~IAnimationEventDataForEachFunctor   animationeventlookupsingleton.cpp:204
-namespace f4m_14002b010 {
-// Object whose vtable is installed here (src: RTTI IAnimationEventDataForEachFunctor).
-struct IAnimationEventDataForEachFunctor {
-    const void* const* vtable;
-};
-
-// vtable of IAnimationEventDataForEachFunctor (src: RTTI .?AVIAnimationEventDataForEachFunctor@@)
-extern const void* const DAT_142c4b8e8[];
-
-// src: RTTI (constructor of IAnimationEventDataForEachFunctor with nothing to do but install its vtable)
-void ConstructIAnimationEventDataForEachFunctor(IAnimationEventDataForEachFunctor* object)
-{
-    object->vtable = DAT_142c4b8e8;
-}
-}   // namespace f4m_14002b010
 
 // @f4 0x14002b030
 // `anonymous namespace'::BehaviorGraphSpecificDataLookupSingleton::BehaviorGraphSpecificDataLookupSingleton   animationeventlookupsingleton.cpp:209
@@ -1319,37 +1286,6 @@ void* BehaviorGraphSpecificDataLookupSingleton_scalar_deleting_destructor(void* 
     return object;
 }
 }   // namespace f4m_14002e1b0
-
-// @f4 0x14002e210
-// IAnimationEventDataForEachFunctor::`scalar deleting destructor'
-#pragma push_macro("IAnimationEventDataForEachFunctor_DESTRUCTOR_DECLARED")
-namespace f4m_14002e210 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef IAnimationEventDataForEachFunctor_DESTRUCTOR_DECLARED
-#define IAnimationEventDataForEachFunctor_DESTRUCTOR_DECLARED
-class IAnimationEventDataForEachFunctor {
-public:
-    virtual ~IAnimationEventDataForEachFunctor() {}
-};
-#endif
-
-IAnimationEventDataForEachFunctor* IAnimationEventDataForEachFunctor_scalar_deleting_destructor(IAnimationEventDataForEachFunctor* object, unsigned int flags)
-{
-    object->IAnimationEventDataForEachFunctor::~IAnimationEventDataForEachFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14002e210
-#pragma pop_macro("IAnimationEventDataForEachFunctor_DESTRUCTOR_DECLARED")
 
 // @f4 0x14002e650
 // BSstrempty   bsstring.h:350

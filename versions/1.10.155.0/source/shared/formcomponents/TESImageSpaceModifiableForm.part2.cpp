@@ -99,13 +99,6 @@ void TESImageSpaceModifiableForm_InitComponent(Object_14015afb0* obj, Form_14015
 }
 }   // namespace f4m_14015afb0
 
-// @f4 0x14015b030
-// TESImageSpaceModifiableForm::CopyComponent   tesimagespacemodifiableform.cpp:95
-namespace f4m_14015b040 {
-// src: FO4 RTTI identifies BaseFormComponent and TESImageSpaceModifiableForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void TESImageSpaceModifiableForm_CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::TESImageSpaceModifiableForm_CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
-}   // namespace f4m_14015b040
-
 // @f4 0x14015b080
 // TESImageSpaceModifiableForm::`scalar deleting destructor'
 namespace f4m_14015b090 {

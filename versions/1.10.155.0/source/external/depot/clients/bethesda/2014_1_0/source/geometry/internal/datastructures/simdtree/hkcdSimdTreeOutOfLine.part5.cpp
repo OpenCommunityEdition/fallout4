@@ -90,18 +90,6 @@ void hkcdSimdTree_treeOverlaps(void* apArg1, void* apArg2, void* apArg3, void* a
 }
 }   // namespace f4m_14184bef0
 
-// @f4 0x14184bf20
-// hkcdSimdTree::aabbOverlaps<hkcdSimdTreeUtils::LeafCollectorQuery>   hkcdsimdtree.inl:1185
-namespace f4m_14184bf30 {
-void hkcdSimdTreeUtils_aabbOverlaps_Trampoline();
-
-void hkcdSimdTree_aabbOverlaps_2(void)
-{
-    hkcdSimdTreeUtils_aabbOverlaps_Trampoline();
-    return;
-}
-}   // namespace f4m_14184bf30
-
 // @f4 0x14184bf30
 // hkcdSimdTree::aabbOverlaps<hkcdSimdTreeUtils::LeafCollectorQuery>   hkcdsimdtree.inl:1177
 namespace f4m_14184bf40 {

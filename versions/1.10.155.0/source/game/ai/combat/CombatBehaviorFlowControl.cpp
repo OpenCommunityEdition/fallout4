@@ -7,6 +7,7 @@
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -27,8 +28,27 @@ unsigned int NextChildSelector::SelectChild(const CombatBehaviorTreeNode *apNode
     return auiCurrentChild + 1 >= apNode->QChildCount() ? -1 : auiCurrentChild + 1;
 }
 
+unsigned int PriorityChildSelector::SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const {
+    unsigned int uihighestPriority = 0;
+    unsigned int uihighestPriorityIndex = -1;
+    for (unsigned int i = auiCurrentChild + 1; i < apNode->QChildCount(); ++i) {
+        unsigned int uichildValue = static_cast<CombatBehaviorTreeValueNode<unsigned int> *>(apNode->QChild(i))->GetValue();
+        if (uichildValue > uihighestPriority) {
+            uihighestPriority = uichildValue;
+            uihighestPriorityIndex = i;
+            if (uichildValue == 100)
+                break;
+        }
+    }
+    return uihighestPriorityIndex;
+}
+
 bool PriorityChildSelector::Validate(const CombatBehaviorTreeNode *apNode) {
     return ChildSelectorBase::ValidateChildren(apNode, CombatBehaviorTreeValueNode<unsigned int>::GetClassType());
+}
+
+void RandomChanceChildSelector::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&uiSelectedChildren, sizeof(uiSelectedChildren), 0);
 }
 
 void RandomChanceChildSelector::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
@@ -39,12 +59,36 @@ bool RandomChanceChildSelector::Validate(const CombatBehaviorTreeNode *apNode) {
     return ChildSelectorBase::ValidateChildren(apNode, CombatBehaviorTreeValueNode<float>::GetClassType());
 }
 
+void WeightedRandomChildSelector::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&uiSelectedChildren, sizeof(uiSelectedChildren), 0);
+}
+
 void WeightedRandomChildSelector::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
 
 bool WeightedRandomChildSelector::Validate(const CombatBehaviorTreeNode *apNode) {
     return ChildSelectorBase::ValidateChildren(apNode, CombatBehaviorTreeValueNode<float>::GetClassType());
+}
+
+unsigned int ValueChildSelector::SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const {
+    unsigned int uivalue = const_cast<CombatBehaviorTreeValueNode<unsigned int> *>(static_cast<const CombatBehaviorTreeValueNode<unsigned int> *>(apNode))->GetValue();
+    for (unsigned int i = auiCurrentChild + 1; i < apNode->QChildCount(); ++i) {
+        if (static_cast<CombatBehaviorTreeValueNode<unsigned int> *>(apNode->QChild(i))->GetValue() == uivalue)
+            return i;
+    }
+    return -1;
+}
+
+unsigned int ConditionalChildSelector::SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const {
+    unsigned int i = 0xFFFFFFFF;
+    for (unsigned int uichildValue = auiCurrentChild + 1; uichildValue < apNode->QChildCount(); ++uichildValue) {
+        if (static_cast<CombatBehaviorTreeValueNode<unsigned int> *>(apNode->QChild(uichildValue))->GetValue()) {
+            i = uichildValue;
+            break;
+        }
+    }
+    return i;
 }
 
 bool ConditionalChildSelector::Validate(const CombatBehaviorTreeNode *apNode) {
@@ -71,9 +115,17 @@ void CombatBehaviorParallel::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
         CombatBehaviorThread::Save(apSaveGameBuffer, ChildThreadArray[i]);
 }
 
+void CombatBehaviorSpawnParallel::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatBehaviorParallel::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&uiCount, sizeof(uiCount), 0);
+}
+
 void CombatBehaviorSpawnParallel::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatBehaviorParallel::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&uiCount, 4, 4);
+}
+
+CombatBehaviorDynamicConditionalNode::CombatBehaviorDynamicConditionalNode(float afInterval) : pChildThread(0), UpdateTimer(afInterval) {
 }
 
 CombatBehaviorDynamicConditionalNode::~CombatBehaviorDynamicConditionalNode() {

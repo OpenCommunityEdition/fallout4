@@ -7,6 +7,11 @@
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesform.h"
+
+extern const char *PackageTypeNames[45];
+void SaveGameWarning(const char *apMessage, ...);
 
 ActorPackage::ActorPackage() : pPackage(0), pData(0), iCurrentProcedureIndex(-1), fPackageStartTime(-1.0f), iModifiedPackageFlag(0),
                            iModifiedInterruptFlag(0), ucActorPackageFlags(0), ucPreferredSpeed(0) {}
@@ -45,6 +50,19 @@ void ActorPackage::ApplyFlagOverrides(const BGSPackageFlagOverrides *apOverrides
         iModifiedInterruptFlag |= apOverrides->iInterruptFlagsOverrideToTrue;
         if ((apOverrides->iPackageFlagsOverrideToTrue & 0x2000) != 0)
             ucPreferredSpeed = apOverrides->ucPreferredSpeed;
+    }
+}
+
+void ActorPackage::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (ucActorPackageFlags & 1) {
+        ucActorPackageFlags &= ~0x1;
+    } else if (pPackage && TESDataHandler::QInstance().IsFormIDCreated(pPackage->GetFormID()))
+        pPackage->FinishLoadGame(apLoadGameBuffer);
+    if (pData && pPackage && pPackage->GetPackType() != pData->GetPackageType()) {
+        SaveGameWarning("Package '%s' (%08X) changed type from %s to %s, so the actor package data was replaced",
+            pPackage->GetFormEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetPackageType()],
+            PackageTypeNames[pPackage->GetPackType()]);
+        SetPackageData(ActorPackageData::CreateActorPackageData(pPackage));
     }
 }
 

@@ -6,17 +6,11 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nivisiblearray.h"
 
-NiAlphaAccumulator::NiAlphaAccumulator() {
-    m_bObserveNoSortHint = true;
-    m_bSortByClosestPoint = false;
-    m_bInterfaceSort = false;
-}
+NiAlphaAccumulator::NiAlphaAccumulator() : m_bObserveNoSortHint(true), m_bSortByClosestPoint(false), m_bInterfaceSort(false) {}
 
-NiAlphaAccumulator::~NiAlphaAccumulator() {
-}
+NiAlphaAccumulator::~NiAlphaAccumulator() {}
 
-void NiAlphaAccumulator::RegisterObjectArray(NiVisibleArray &kArray) {
-}
+void NiAlphaAccumulator::RegisterObjectArray(NiVisibleArray &kArray) {}
 
 bool NiAlphaAccumulator::RegisterObject(BSGeometry *apGeometry) {
     return false;
@@ -25,8 +19,7 @@ bool NiAlphaAccumulator::RegisterObject(BSGeometry *apGeometry) {
 void NiAlphaAccumulator::CopyMembers(NiAlphaAccumulator *pkDest, NiCloningProcess &kCloning) {
     NiBackToFrontAccumulator::CopyMembers(pkDest, kCloning);
     pkDest->m_bObserveNoSortHint = m_bObserveNoSortHint;
-    bool bResult = m_bSortByClosestPoint;
-    pkDest->m_bSortByClosestPoint = bResult;
+    pkDest->m_bSortByClosestPoint = m_bSortByClosestPoint;
 }
 
 namespace CreateNS_NiAlphaAccumulator {

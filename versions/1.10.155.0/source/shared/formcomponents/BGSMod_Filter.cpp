@@ -11,6 +11,14 @@ Data *Data::Create(unsigned int auiSize, const char *apSource) {
 
 Reader::Reader() : pData(0), uiDataPos(0) {}
 
+}}  // namespace BGSMod::Filter
+
+bool BGSMod::Filter::Reader::HasData() const {
+    return pData ? uiDataPos < pData->QSize() : false;
+}
+
+namespace BGSMod { namespace Filter {
+
 void Reader::Init(const Data *apData) {
     pData = apData;
     uiDataPos = 0;

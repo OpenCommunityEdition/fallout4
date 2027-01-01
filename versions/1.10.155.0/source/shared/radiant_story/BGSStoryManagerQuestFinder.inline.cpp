@@ -4,6 +4,9 @@ class __declspec(dllexport) BGSStoryManagerTreeForm;
 class __declspec(dllexport) BGSStoryManagerQuestNode;
 class __declspec(dllexport) BGSStoryManagerNodeBase;
 class __declspec(dllexport) TESQuest;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSStoryManagerEventNode;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -29,6 +32,9 @@ class __declspec(dllexport) TESQuest;
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
+#ifdef BETAVERSION
+#include "shared/radiant_story/bgsstorymanagereventnode.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

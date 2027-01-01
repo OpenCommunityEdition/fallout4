@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshInfoMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NavMeshInfo;
+class __declspec(dllexport) BSNavmeshInfo;
 struct __declspec(dllexport) PathingCellInfo;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -87,11 +88,19 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NavMeshInfo *
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(NavMeshInfo **);
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSNavmeshInfo *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<NavMeshInfo *, BSScrapArrayAllocator>::~BSTArray();

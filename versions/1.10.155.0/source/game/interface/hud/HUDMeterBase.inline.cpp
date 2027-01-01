@@ -8,11 +8,13 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 
+template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> BSGFxObject::AcquireOptionalMember<BSGFxShaderFXTarget>(char const *);
 template std::default_delete<BSGFxShaderFXTarget> && std::forward<std::default_delete<BSGFxShaderFXTarget>>(std::default_delete<BSGFxShaderFXTarget> &);
 template BSTOptional<BSFixedStringCS>::BSTOptional();
 template std::_Unique_ptr_base<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>, 1>::_Unique_ptr_base(BSGFxShaderFXTarget *, std::default_delete<BSGFxShaderFXTarget>);

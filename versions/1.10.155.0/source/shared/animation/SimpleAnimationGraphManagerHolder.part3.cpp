@@ -94,44 +94,6 @@ void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
 }
 }   // namespace f4m_140821720
 
-// @f4 0x140821a80
-// SimpleAnimationGraphManagerHolder::IsAnimationLoadingComplete   simpleanimationgraphmanagerholder.cpp:125
-namespace f4m_140821a90 {
-// src: reasoned name. The fields this function touches.
-struct Record_140821a90 {
-    char unk0[0x310];
-    uint32_t state;  // 310
-};
-
-// src: reasoned name. An object holding the record at +0x10.
-struct StateHolder {
-    char unk00[0x10];
-    Record_140821a90* record;  // 10
-};
-
-// src: reasoned name. True when there is no record or its state is 3.
-bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHolder* holder)
-{
-    Record_140821a90* record = holder->record;
-    if (!record || record->state == 3) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140821a90
-
-// @f4 0x140821aa0
-// SimpleAnimationGraphManagerHolder::ClearAnimationLoadingTask   simpleanimationgraphmanagerholder.cpp:131
-namespace f4m_140821ab0 {
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask();
-
-void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void)
-{
-    SimpleAnimationGraphManagerHolder_ClearLoadingTask();
-    return;
-}
-}   // namespace f4m_140821ab0
-
 // @f4 0x140821ab0
 // SimpleAnimationGraphManagerHolder::GetAnimationGraphManagerImpl   simpleanimationgraphmanagerholder.cpp:140
 namespace f4m_140821ac0 {
@@ -161,60 +123,6 @@ extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(R
     return *other != nullptr;
 }
 }   // namespace f4m_140821ac0
-
-// @f4 0x140821b00
-// SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl   simpleanimationgraphmanagerholder.cpp:149
-namespace f4m_140821b10 {
-// Reference-counted object base: the count sits at +0x08 and the virtual
-// destructor is the first vtable slot.
-struct NiRefObject
-{
-    virtual void DeleteThis(int freeMemory);  // 0x00
-    long refCount;                             // 0x08
-};
-
-// Smart pointer that keeps a reference on the object it holds.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (object != old)
-        {
-            if (object)
-                _InterlockedIncrement(&object->refCount);
-            m_pObject = object;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis(1);
-        }
-        return *this;
-    }
-
-    T* m_pObject;  // 0x00
-};
-
-// Preloads the animation graph of a loaded object.
-// src: RTTI ExtraAnimGraphPreload
-class ExtraAnimGraphPreload
-{
-public:
-    virtual bool SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(NiPointer<NiRefObject>* graph);  // slot 5
-
-    NiPointer<NiRefObject> m_spGraph;  // 0x08
-};
-
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask(ExtraAnimGraphPreload* self);
-
-bool ExtraAnimGraphPreload::SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(NiPointer<NiRefObject>* graph)
-{
-    m_spGraph = graph->m_pObject;
-    if (!m_spGraph.m_pObject)
-        SimpleAnimationGraphManagerHolder_ClearLoadingTask(this);
-    return true;
-}
-}   // namespace f4m_140821b10
 
 // @f4 0x140821b60
 // SimpleAnimationGraphManagerHolder::ConstructAnimationGraph   simpleanimationgraphmanagerholder.cpp:159
@@ -266,15 +174,6 @@ bool Holder_140821b70::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph
     return *out != 0;
 }
 }   // namespace f4m_140821b70
-
-// @f4 0x140821c00
-// SimpleAnimationGraphManagerHolder::BackgroundTaskFinishedLoading   simpleanimationgraphmanagerholder.cpp:165
-namespace f4m_140821c10 {
-// Does nothing (an empty override or callback).
-void SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading()
-{
-}
-}   // namespace f4m_140821c10
 
 // @f4 0x140821c10
 // SimpleAnimationGraphManagerHolder::ClearLoadingTask   simpleanimationgraphmanagerholder.cpp:169

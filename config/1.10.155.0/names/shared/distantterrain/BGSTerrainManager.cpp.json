@@ -344,5 +344,28 @@
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"7": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BGSDistantObjectBlock_UpdateMultiBoundVisibility@f4m_1407c2310@@YAXPEAUArg1@1@PEAX@Z": "?UpdateMultiBoundVisibility@BGSDistantObjectBlock@@SAXPEBVNiCamera@@AEAVBSCullingProcess@@@Z",
+"?BGSTerrainChunk_UpdateMultiBoundVisibility@f4m_1407c2310@@YAXPEAUArg1@1@PEAX@Z": "?UpdateMultiBoundVisibility@BGSTerrainChunk@@SAXPEBVNiCamera@@AEAVBSCullingProcess@@@Z",
+"?BGSTerrainManager_QNodeIsFromBuffer@f4m_1407c2de0@@YA_NPEBUObject@1@_K@Z": "?QNodeIsFromBuffer@BGSTerrainManager@@QEAA_NPEBVBGSTerrainNode@@@Z",
+"?BGSTerrainManager_UpdateMultiBoundVisibility@f4m_1407c2310@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?UpdateMultiBoundVisibility@BGSTerrainManager@@QEAAXPEBVNiCamera@@@Z",
+"?BSCullingProcess_ctor@f4m_1407c2310@@YAXPEAXI@Z": "??0BSCullingProcess@@QEAA@PEAVNiVisibleArray@@@Z",
+"?BSCullingProcess_dtor@f4m_1407c2310@@YAXPEAX@Z": "??1BSCullingProcess@@UEAA@XZ",
+"?BSPreCulledObjects_QEnabled@f4m_1407c2310@@YAEXZ": "?QEnabled@BSPreCulledObjects@@YA_NXZ",
+"?NiCullingProcess_SetFrustum@f4m_1407c2310@@YAXPEAX0@Z": "?SetFrustum@NiCullingProcess@@QEAAXAEBVNiFrustum@@@Z",
+"BSDistantObjectInstanceRenderer_dtor": "??1BSDistantObjectInstanceRenderer@@QEAA@XZ",
+"BSDistantObjectInstanceRenderer_pInstance": "?pInstance@BSDistantObjectInstanceRenderer@@0PEAV1@EA",
+"BSResource_IEntryDB_FlushLoads": "?FlushLoads@IEntryDB@BSResource@@QEAAIPEAUNotifyLoadDone@12@I@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_145a077c8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@XZ@4PEAV34@EA",
+"DAT_145a1cc18": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@XZ@4PEAV34@EA",
+"DAT_145a40070": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@XZ@4PEAV34@EA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

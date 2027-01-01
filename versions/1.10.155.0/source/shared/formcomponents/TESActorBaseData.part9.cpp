@@ -111,49 +111,6 @@ void FactionUtil_CopyFactionArray(void* a1, void* a2) {
 }
 }   // namespace f4m_140148010
 
-// @f4 0x1401481c0
-// TESActorBaseData::InitializeDataComponent   tesactorbasedata.cpp:138
-namespace f4m_1401481d0 {
-struct Object;
-
-#pragma pack(push, 1)
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned __int64 uc;
-	unsigned short u14;
-	unsigned int u16;
-	char pad1a[0x2];
-	unsigned int u1c;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-};
-#pragma pack(pop)
-
-extern unsigned char DAT_1436d6438;
-
-void TESActorBaseData_InitializeDataComponent(Object* apThis)
-{
-	apThis->uc = 0x10000;
-	apThis->u8 = 0;
-	unsigned int v0 = DAT_1436d6438;
-	apThis->u28 = 0;
-	apThis->u20 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u14 = (unsigned short)v0;
-	apThis->u48 = 0;
-	apThis->u40 = 0;
-	apThis->u16 = 0;
-	apThis->u1c = 0;
-}
-}   // namespace f4m_1401481d0
-
 // @f4 0x140148200
 // TESActorBaseData::ClearDataComponent   tesactorbasedata.cpp:163
 namespace f4m_140148210 {
@@ -375,58 +332,6 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 }
 }   // namespace f4m_140148490
 
-// @f4 0x140148840
-// TESActorBaseData::GetTemplateUseFlag   tesactorbasedata.cpp:267
-namespace f4m_140148850 {
-// Reasoned: whether the given flag (0x16) is set; a negative index counts as set.
-struct FUN_140148850_Object
-{
-    bool TESActorBaseData_GetTemplateUseFlag(int32_t index) const;
-
-    uint8_t  unk00[0x16];
-    uint16_t flags; // 0x16
-};
-
-bool FUN_140148850_Object::TESActorBaseData_GetTemplateUseFlag(int32_t index) const
-{
-    if (index >= 0)
-        return (flags & (uint16_t)(1 << index)) ? true : false;
-    return true;
-}
-}   // namespace f4m_140148850
-
-// @f4 0x140148880
-// TESActorBaseData::GetTemplateForm   tesactorbasedata.cpp:286
-namespace f4m_140148890 {
-// addr: 0x140148890
-// src: reasoned name
-
-struct Self_140148890
-{
-    char pad000[0x16];
-    uint16_t m_w16;
-    char pad018[0x18];
-    void* m_p30;
-    void** m_p38;
-};
-
-void* TESActorBaseData_GetTemplateForm(Self_140148890* self, int a2)
-{
-    void* p = NULL;
-    bool ok = true;
-    if (a2 >= 0)
-        ok = (self->m_w16 & (uint16_t)(1 << a2)) != 0;
-    if (ok)
-    {
-        if (self->m_p38)
-            p = self->m_p38[a2];
-        if (!p)
-            p = self->m_p30;
-    }
-    return p;
-}
-}   // namespace f4m_140148890
-
 // @f4 0x1401488e0
 // TESActorBaseData::SetTemplateForm   tesactorbasedata.cpp:308
 #pragma push_macro("MemoryManager_1401488f0")
@@ -578,84 +483,6 @@ bool TESActorBaseData::GetUsesLeveledTemplate(uint32_t checkFlags) const
     return false;
 }
 }   // namespace f4m_140148a20
-
-// @f4 0x140148a80
-// TESActorBaseData::GetUsesTemplate   tesactorbasedata.cpp:377
-namespace f4m_140148a90 {
-struct FUN_140148a90_Obj {  // src: reasoned
-    uint8_t pad0[0x16];
-    uint16_t count;
-    uint8_t pad1[0x30 - 0x18];
-    void* direct;
-    void** table;
-    bool TESActorBaseData_GetUsesTemplate();
-};
-
-bool FUN_140148a90_Obj::TESActorBaseData_GetUsesTemplate()
-{
-    bool found = false;
-    if (count != 0) {
-        found = direct != 0;
-        if (!found) {
-            void** p = table;
-            if (p) {
-                for (uint32_t i = 0; i < 13 && !found; i++)
-                    found = p[i] != 0;
-            }
-        }
-    }
-    return found;
-}
-}   // namespace f4m_140148a90
-
-// @f4 0x140148ad0
-// TESActorBaseData::IsTemplateLeveled   tesactorbasedata.cpp:397
-namespace f4m_140148ae0 {
-// Attached object; only its type byte is read.
-struct AttachedObject
-{
-    uint8_t headerData[0x1a];
-    uint8_t type;  // 0x1a
-};
-
-// Container with one primary attachment and thirteen masked slots.
-struct AttachmentSet
-{
-    uint8_t headerData[0x16];
-    uint16_t count;                // 0x16
-    uint8_t pad[0x18];
-    AttachedObject* primary;       // 0x30
-    AttachedObject** slots;        // 0x38
-};
-
-// True when the primary (for an all-slots mask) or any slot selected by mask holds a type 0x2e object.
-bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
-{
-    if (set->count)
-    {
-        if (mask == 0xffffffff && set->primary && set->primary->type == 0x2e)
-            return true;
-
-        AttachedObject** slots = set->slots;
-        bool found = false;
-        if (slots)
-        {
-            uint32_t index = 0;
-            uint32_t bit = 1;
-            for (; index < 13; ++index)
-            {
-                if (found)
-                    break;
-                found = (mask & bit) > 0 && *slots && (*slots)->type == 0x2e;
-                bit = _rotl(bit, 1);
-                ++slots;
-            }
-        }
-        return found;
-    }
-    return false;
-}
-}   // namespace f4m_140148ae0
 
 // @f4 0x140148b40
 // TESActorBaseData::ShouldCalcLegendary   tesactorbasedata.cpp:417
@@ -857,51 +684,6 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor_140149410* actor)
 #pragma pop_macro("DAT_1458d3610")
 #pragma pop_macro("DAT_1458d3618")
 #pragma pop_macro("DAT_1458d361c")
-
-// @f4 0x1401495c0
-// TESActorBaseData::IsActorBaseInTemplateHierarchy   tesactorbasedata.cpp:653
-namespace f4m_1401495d0 {
-struct Node_1401495d0 {
-    uint8_t unk00[0x1a];
-    uint8_t type;              
-};
-
-struct Container_1401495d0 {
-    uint8_t unk00[0x98];
-    Node_1401495d0* child;     
-    Node_1401495d0** slots;    
-};
-
-bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node_1401495d0* self, Container_1401495d0* container);
-
-bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node_1401495d0* self, Container_1401495d0* container)
-{
-    bool found = false;
-    Node_1401495d0* child = container->child;
-    if (child != 0) {
-        if (child == self) {
-            found = true;
-        } else if (child->type == 0x2d) {
-            found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (Container_1401495d0*)child);
-        }
-    }
-    if (container->slots != 0) {
-        for (uint32_t i = 0; i < 0xd; ++i) {
-            if (found)
-                break;
-            Node_1401495d0* slot = container->slots[i];
-            if (slot != 0) {
-                if (slot == self) {
-                    found = true;
-                } else if (slot->type == 0x2d) {
-                    found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (Container_1401495d0*)slot);
-                }
-            }
-        }
-    }
-    return found;
-}
-}   // namespace f4m_1401495d0
 
 // @f4 0x140149680
 // TESActorBaseData::GetLeveledTemplateForFlagInHierarchy   tesactorbasedata.cpp:686
@@ -1997,28 +1779,6 @@ void lambda_94e5e77e_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14014a3f0
 
-// @f4 0x14014a4b0
-// `anonymous namespace'::SetFactionPCAttack   tesactorbasedata.cpp:2889
-namespace f4m_14014a4c0 {
-void TESFaction_SetFlag(void*, unsigned, bool);
-
-void SetFactionPCAttack_f(void* self)
-{
-    TESFaction_SetFlag(self, 0x10, true);
-}
-}   // namespace f4m_14014a4c0
-
-// @f4 0x14014a4d0
-// `anonymous namespace'::SetFactionPCMurder   tesactorbasedata.cpp:2893
-namespace f4m_14014a4e0 {
-void TESFaction_SetFlag(void*, unsigned, bool);
-
-void SetFactionPCMurder_f(void* self)
-{
-    TESFaction_SetFlag(self, 0x20, true);
-}
-}   // namespace f4m_14014a4e0
-
 // @f4 0x14014a520
 // <lambda_169b9149a99695de050b21ee50886070>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14014a530 {
@@ -2299,24 +2059,6 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_destructor(TESActorBaseData* 
     return self;
 }
 }   // namespace f4m_14014b930
-
-// @f4 0x14014bef0
-// TESActorBaseData::GetInvulnerable   tesactorbasedata.h:305
-namespace f4m_14014bf00 {
-// Reasoned: the top bit of the word at 0x08.
-struct FUN_14014bf00_Object
-{
-    bool TESActorBaseData_GetInvulnerable() const;
-
-    uint64_t unk00;
-    int32_t  flags; // 0x08
-};
-
-bool FUN_14014bf00_Object::TESActorBaseData_GetInvulnerable() const
-{
-    return (flags & (int32_t)0x80000000) != 0;
-}
-}   // namespace f4m_14014bf00
 
 // @f4 0x14014bf10
 // TESActorBaseData::GetLevelExact   tesactorbasedata.h:319

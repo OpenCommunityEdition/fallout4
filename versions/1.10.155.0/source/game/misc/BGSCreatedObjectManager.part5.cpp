@@ -2151,45 +2151,6 @@ extern "C" void FreeFunc_RunOn(Cls_140d16c00* self, void* value)
 }
 }   // namespace f4m_140d16c00
 
-// @f4 0x140d17720
-// BSTSmartPointer<AlchemyItem,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::operator=   bstsmartpointer.h:175
-namespace f4m_140d17730 {
-uint8_t TESForm_IsCreated(char*);
-void BGSCreatedObjectManager_IncrementRef(char*, char*);
-void BGSCreatedObjectManager_DecrementRef(char*, char*);
-extern char* DAT_1458d0788;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_op_assign(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
-        if (arg1 != 0) {
-            uint8_t result2 = TESForm_IsCreated(arg1);
-            if (result2 != 0) {
-                uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0x1A));
-                if (value3 == 0x30) {
-                    char* value4 = DAT_1458d0788;
-                    BGSCreatedObjectManager_IncrementRef(value4, arg1);
-                }
-            }
-        }
-        *reinterpret_cast<char**>(arg0) = arg1;
-        if (value1 != 0) {
-            uint8_t result8 = TESForm_IsCreated(value1);
-            if (result8 != 0) {
-                uint8_t value9 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
-                if (value9 == 0x30) {
-                    char* value10 = DAT_1458d0788;
-                    BGSCreatedObjectManager_DecrementRef(value10, value1);
-                }
-            }
-        }
-    }
-    return arg0;
-}
-}   // namespace f4m_140d17730
-
 // @f4 0x140d178b0
 // BSTSetBase<BSTSetTraits<MagicItem *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachShimFunctor<`anonymous namespace'::FreeFunc>::operator()   bstset.h:136
 namespace f4m_140d178c0 {
@@ -2209,41 +2170,3 @@ extern "C" int32_t BSTSetBase_SetForEachShimFunctor_op_call(void* self, void** p
     return 1;
 }
 }   // namespace f4m_140d178c0
-
-// @f4 0x140d17aa0
-// BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<AlchemyItem>::Acquire   bgscreatedobjectmanager.h:48
-namespace f4m_140d17ab0 {
-extern "C" bool TESForm_IsCreated(void* self);
-extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* arg);
-extern "C" void* DAT_1458d0788;
-
-extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire(void* self)
-{
-    if (self != nullptr) {
-        if (TESForm_IsCreated(self)) {
-            if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x1A) == 0x30) {
-                BGSCreatedObjectManager_IncrementRef(DAT_1458d0788, self);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_140d17ab0
-
-// @f4 0x140d186e0
-// BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<AlchemyItem>::Release   bgscreatedobjectmanager.h:60
-namespace f4m_140d186f0 {
-struct FormRegistry;
-
-extern FormRegistry* DAT_1458d0788;
-
-bool TESForm_IsCreated(TESForm* form);
-void BGSCreatedObjectManager_DecrementRef(FormRegistry* registry, TESForm* form);
-
-// Hands a form of type 0x30 that passes the check to the registry.
-void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release(TESForm* form)
-{
-    if (form && TESForm_IsCreated(form) && form->cFormType == 0x30)
-        BGSCreatedObjectManager_DecrementRef(DAT_1458d0788, form);
-}
-}   // namespace f4m_140d186f0

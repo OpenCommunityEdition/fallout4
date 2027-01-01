@@ -5,114 +5,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14123b720
-// CombatAIFormulas::CalcOffensiveMultOffset   combataiformulas.cpp:51
-namespace f4m_14123b730 {
-extern "C" void* Actor_GetCombatStyle(void* self);
-
-extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
-{
-    void* a = Actor_GetCombatStyle(self);
-    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x20);
-    void* b = Actor_GetCombatStyle(self);
-    value -= *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x24);
-    return value;
-}
-}   // namespace f4m_14123b730
-
-// @f4 0x14123b760
-// CombatAIFormulas::CalcDefensiveMultOffset   combataiformulas.cpp:59
-namespace f4m_14123b770 {
-extern "C" void* Actor_GetCombatStyle(void* self);
-
-extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(void* self)
-{
-    void* a = Actor_GetCombatStyle(self);
-    float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);
-    void* b = Actor_GetCombatStyle(self);
-    float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x20);
-    return hi - lo;
-}
-}   // namespace f4m_14123b770
-
-// @f4 0x14123b7a0
-// CombatAIFormulas::CalcModifiedOffensiveMult   combataiformulas.cpp:67
-namespace f4m_14123b7b0 {
-extern "C" void* Actor_GetCombatStyle(void* self);
-extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
-extern "C" float DAT_14371cbe0;
-
-extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(void* self)
-{
-    void* obj = Actor_GetCombatStyle(self);
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x20);
-    float xmm0 = CombatAIFormulas_CalcGroupOffensiveMult(self);
-    float xmm1 = DAT_14371cbe0;
-    if (!(xmm0 > xmm1)) {
-        xmm0 = xmm1;
-    }
-    return xmm0 * xmm6;
-}
-}   // namespace f4m_14123b7b0
-
-// @f4 0x14123b7f0
-// CombatAIFormulas::CalcModifiedOffensiveMultOffset   combataiformulas.cpp:80
-namespace f4m_14123b800 {
-struct Actor;
-struct MovementType;
-
-struct MovementTuning
-{
-    const void* vtable;
-    uint32_t referenceCount;
-    const char* name;
-    MovementType* type;
-    float scale;
-    float offset;
-};
-
-extern float DAT_14371cbe0;
-const MovementTuning* Actor_GetCombatStyle(const Actor* actor);
-float CombatAIFormulas_CalcGroupOffensiveMult(const Actor* actor);
-
-float CombatAIFormulas_CalcModifiedOffensiveMultOffset(const Actor* actor)
-{
-    const float scale = Actor_GetCombatStyle(actor)->scale;
-    float movement = CombatAIFormulas_CalcGroupOffensiveMult(actor);
-    const float minimum = DAT_14371cbe0;
-    if (!(movement > minimum))
-    {
-        movement = minimum;
-    }
-    const MovementTuning* tuning = Actor_GetCombatStyle(actor);
-    return movement * scale - tuning->offset;
-}
-}   // namespace f4m_14123b800
-
-// @f4 0x14123b860
-// CombatAIFormulas::CalcModifiedDefensiveMultOffset   combataiformulas.cpp:88
-namespace f4m_14123b870 {
-extern "C" void* Actor_GetCombatStyle(void* self);
-extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
-extern "C" float DAT_14371cbe0;
-
-extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset(void* self)
-{
-    void* a = Actor_GetCombatStyle(self);
-    float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);
-    void* b = Actor_GetCombatStyle(self);
-    float xmm7 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x20);
-    float xmm0 = CombatAIFormulas_CalcGroupOffensiveMult(self);
-    float xmm1 = DAT_14371cbe0;
-    if (!(xmm0 > xmm1)) {
-        xmm0 = xmm1;
-    }
-    xmm0 = xmm0 * xmm7;
-    xmm6 = xmm6 - xmm0;
-    return xmm6;
-}
-}   // namespace f4m_14123b870
-
 // @f4 0x14123b8d0
 // CombatAIFormulas::CalcGroupOffensiveMult   combataiformulas.cpp:96
 namespace f4m_14123b8e0 {
@@ -181,23 +73,6 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
     return fMult;
 }
 }   // namespace f4m_14123b8e0
-
-// @f4 0x14123ba80
-// CombatAIFormulas::Interpolate   combataiformulas.cpp:150
-namespace f4m_14123ba90 {
-// Blends between the two ranges depending on the factor.  src: reasoned name
-float CombatAIFormulas_Interpolate(float fFactor, float fFrom, float fMiddle, float fTo)
-{
-    float fResult;
-
-    if (fFactor > 0.0f)
-        fResult = (fTo - fMiddle) * fFactor + fMiddle;
-    else
-        fResult = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
-
-    return fResult;
-}
-}   // namespace f4m_14123ba90
 
 // @f4 0x14123bb60
 // <lambda_b234320dd108571be0a9083bc9c196d4>::operator()   combatmathutilities.h:346

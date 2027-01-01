@@ -143,36 +143,6 @@ bool lambda_5bf39951_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140c4cdf0
 
-// @f4 0x140c4cf80
-// ActiveEffect::QCaster   activeeffect.h:131
-namespace f4m_140c4cf90 {
-// ActiveEffect_QCaster: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c4cf90 {
-    Handle_140c4cf90(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_140c4cf90 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
-
-    Handle_140c4cf90 ActiveEffect_QCaster();
-};
-
-Handle_140c4cf90 Object_140c4cf90::ActiveEffect_QCaster()
-{
-    return Handle_140c4cf90(handle);
-}
-}   // namespace f4m_140c4cf90
-
 // @f4 0x142a93fc0
 // `anonymous namespace'::`dynamic initializer for 'absorbRegistrar''   absorbeffect.cpp:39
 namespace f4m_142a93fd0 {

@@ -2,23 +2,34 @@
 #include <windows.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bseventflags.h"
+#include "bscore/bsprecisiontimer.h"
+#include "bscore/bssimplelist.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/imovementformidmanager.h"
 #include "game/ai/actor.h"
+#include "game/ai/bgsplayerevents.h"
 #include "game/ai/combat/muzzleflash.h"
+#include "game/ai/custompackages/alarmpackage.h"
 #include "game/ai/movement/movementcontrollernpc.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/ai/processlists.local.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/ai/packagedefs.h"
 #include "shared/tempeffects/bstempeffect.h"
+#include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+static float fSystemTimeClock = 0.0f;
+namespace { extern BSTArray<PackageLocationsAwaitingPaths> PackageLocationsAwaitingPathsA; }
 namespace ActorRelativeToPlayer { extern unsigned int uiFront; }
 namespace ActorRelativeToPlayer { extern unsigned int uiCount[2]; }
 namespace ActorRelativeToPlayer { extern Entry ActorsA[2][64]; }
@@ -37,6 +48,9 @@ SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Clot
 SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General", false);
 SettingT<INISettingCollection> bTaskletActorSceneGraphUpdates("bTaskletActorSceneGraphUpdates:General", true);
 SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
+
+IMovementControllerNPCFunctor::~IMovementControllerNPCFunctor() {
+}
 
 namespace {
 
@@ -176,8 +190,20 @@ bool LowListIndex::QSleeping() {
     return bSleeping;
 }
 
+bool LowListIndex::CheckTime(bool abCheckTime) {
+    if (abCheckTime)
+        bTimeout = Timer.Check();
+    return bTimeout;
+}
+
 void ProcessLists::ResetLowListUpdateHelper() {
     LowListIndex::Reset();
+}
+
+BSEventNotifyControl ProcessLists::ProcessEvent(const PositionPlayerEvent &arEvent, BSTEventSource<PositionPlayerEvent> *) {
+    if (arEvent.QType() == PositionPlayerEvent::FINISH_POSITION_PLAYER)
+        RemoveStaleHandles();
+    return Continue;
 }
 
 namespace ProcessListJobs {
@@ -204,9 +230,184 @@ SettingT<INISettingCollection> fClothTimingBudget("fClothTimingBudget:Cloth", 0.
 SettingT<INISettingCollection> uMaxSimulatedClothCount("uMaxClothCount:Cloth", 100u);
 SettingT<INISettingCollection> uMaxAnimatedClothCount("uMaxClothCount:Cloth", 200u);
 
+}  // namespace
+
+void ProcessLists::SetSystemTimeClock(float afvalue) {
+    fSystemTimeClock = afvalue;
+    if (100000.0 < afvalue)
+        fSystemTimeClock = 0.0f;
+    int i = _isnan(fSystemTimeClock);
+    if (!i && (i = _finite(fSystemTimeClock), i ? true : false))
+        return;
+    fSystemTimeClock = 0.0f;
+}
+
+void ProcessLists::EnableAI(bool abEnable) {
+    bRunSchedules = abEnable;
+    if (abEnable)
+        return;
+    TurnOffMovementinHigh();
+}
+
+void ProcessLists::ToggleAI() {
+    bRunSchedules = !bRunSchedules;
+    if (!bRunSchedules)
+        TurnOffMovementinHigh();
+}
+
+void ProcessLists::ToggleMovement() {
+    bRunMovement = !bRunMovement;
+}
+
+void ProcessLists::ToggleAnimation() {
+    bRunAnimations = !bRunAnimations;
+}
+
+namespace {
+
 bool ChangeProcessLevelFunctor::QStartOver() const {
     return bStartOver;
 }
+
+}  // namespace
+
+BSSimpleList<BSPointerHandle<Actor> > *ProcessLists::GetAliveActorList() {
+    return &AliveActorList;
+}
+
+void ProcessLists::RemoveIdleChatterActorList(BSPointerHandle<Actor> ahActor) {
+    IdleChatterActorList.Remove(ahActor, 0, 0);
+}
+
+bool ProcessLists::IsInIdleChatterActorList(BSPointerHandle<Actor> ahActor) {
+    BSSimpleList<BSPointerHandle<Actor> > *pkFirst = &IdleChatterActorList;
+    while (pkFirst && pkFirst->GetItem() != ahActor)
+        pkFirst = pkFirst->GetNext();
+    return pkFirst != 0;
+}
+
+void ProcessLists::RemoveRandomDialogueActorList(BSPointerHandle<Actor> ahActor) {
+    RandomDialogueActorList.Remove(ahActor, 0, 0);
+}
+
+bool ProcessLists::IsInRandomDialogueActorList(BSPointerHandle<Actor> ahActor) {
+    BSSimpleList<BSPointerHandle<Actor> > *pkFirst = &RandomDialogueActorList;
+    if (pkFirst) {
+        while (pkFirst && pkFirst->GetItem() != ahActor)
+            pkFirst = pkFirst->GetNext();
+    }
+    return pkFirst != 0;
+}
+
+void ProcessLists::RemoveAliveActor(BSPointerHandle<Actor> ahActor) {
+    AliveActorList.Remove(ahActor, 0, 0);
+}
+
+bool ProcessLists::InitPackageLocationsStillWaitingP() const {
+    return PackageLocationsAwaitingPathsA.QSize() != 0;
+}
+
+bool ProcessLists::IsEnemyFactionofOtherCrime(TESFaction *apFaction, Crime *apCrime) {
+    bool bflag = false;
+    BSSimpleList<Crime *> *plist = GlobalCrimeListArray[3];
+    if (plist) {
+        for (BSSimpleList<Crime *> *pNode = plist; pNode; pNode = pNode->GetNext()) {
+            if (pNode->IsEmpty())
+                break;
+            if (bflag)
+                break;
+            Crime *pcrime = pNode->GetItem();
+            if (pcrime != apCrime && pcrime->QCrimeFaction() == apFaction)
+                bflag = true;
+        }
+    }
+    if (!bflag) {
+        plist = GlobalCrimeListArray[4];
+        if (plist) {
+            for (BSSimpleList<Crime *> *pSimpleList = plist; pSimpleList; pSimpleList = pSimpleList->GetNext()) {
+                if (pSimpleList->IsEmpty())
+                    break;
+                if (bflag)
+                    break;
+                Crime *pCrime = pSimpleList->GetItem();
+                if (pCrime != apCrime && pCrime->QCrimeFaction() == apFaction)
+                    bflag = true;
+            }
+        }
+    }
+    return bflag;
+}
+
+Crime *ProcessLists::GetCrimeinGlobalCrimeList(PackageNS::CRIME_TYPE aeType, unsigned int aiCrime) {
+    if (static_cast<unsigned int>(aeType) <= 7) {
+        BSSimpleList<Crime *> *pitem = GlobalCrimeListArray[aeType];
+        Crime *preturncrime = 0;
+        while (pitem && pitem->GetItem() && !preturncrime) {
+            Crime *pcrime = pitem->GetItem();
+            pitem = pitem->GetNext();
+            if (pcrime && pcrime->GetCrimeNumber() == aiCrime)
+                preturncrime = pcrime;
+        }
+        return preturncrime;
+    }
+    return 0;
+}
+
+void ProcessLists::RemoveCrimeGlobalCrimeList(Crime *apCrime) {
+    if (apCrime) {
+        PackageNS::CRIME_TYPE type = apCrime->GetCrimeType();
+        if (type >= PackageNS::CRIME_TYPE_STEAL && type < static_cast<PackageNS::CRIME_TYPE>(8)) {
+            BSSimpleList<Crime *> *pGlobalCrimeList = GlobalCrimeListArray[type];
+            if (pGlobalCrimeList)
+                pGlobalCrimeList->Remove(*reinterpret_cast<Crime *const *>(&apCrime), 0, 0);
+        }
+    }
+}
+
+unsigned short ProcessLists::GetCrimeIndex(PackageNS::CRIME_TYPE aeType, Crime *apCrime) {
+    unsigned short iindex = 0;
+    BSSimpleList<Crime *> *plist = GlobalCrimeListArray[aeType];
+    for (;;) {
+        if (!plist)
+            return 0;
+        BSSimpleList<Crime *> *next = static_cast<BSSimpleList<Crime *> *>(plist->GetNext());
+        if (plist->IsEmpty())
+            return 0;
+        if (apCrime == plist->GetItem())
+            return iindex;
+        ++iindex;
+        plist = next;
+    }
+}
+
+Crime *ProcessLists::GetCrimeByIndex(PackageNS::CRIME_TYPE aeType, unsigned short aiCrimeIndex) {
+    unsigned short iindex = 0;
+    for (BSSimpleList<Crime *> *plist = GlobalCrimeListArray[aeType]; plist; plist = plist->GetNext()) {
+        if (plist->IsEmpty())
+            return 0;
+        if (iindex == aiCrimeIndex)
+            return plist->GetItem();
+        ++iindex;
+    }
+    return 0;
+}
+
+void ProcessLists::AddTempEffect(BSTempEffect *apTempEffect) {
+    TaskQueueInterface::GetInstance()->QueueAddTempEffect(apTempEffect);
+}
+
+void ProcessLists::RemoveTempEffect(BSTempEffect *apTempEffect) {
+    TaskQueueInterface::GetInstance()->QueueRemoveTempEffect(apTempEffect);
+}
+
+void ProcessLists::PrintActorsInDialog() {
+}
+
+void ProcessLists::InitLoadGame(BGSLoadGameBuffer *) {
+    CalculateAliveActorList();
+}
+
+namespace {
 
 CountSavedTempEffectsVisitor::CountSavedTempEffectsVisitor() : uiCount(0) {}
 
@@ -236,8 +437,15 @@ void ProcessLists::ResetPlayerActionsCommentTimer() {
     fPlayerActionCommentTimer -= 0.5f;
 }
 
+void ProcessLists::CleanUpHandleListsAndMaps() {
+}
+
 void ProcessListMovementInterface::ForOneMovementController(unsigned int aID, IMovementControllerFunctor &arFunctor) const {
     ProcessLists::QInstance().ForOneMovementController(aID, arFunctor);
+}
+
+bool ProcessListMovementInterface::IsPlayerWaiting() const {
+    return pPlayer->IsSleepingorResting();
 }
 
 namespace {

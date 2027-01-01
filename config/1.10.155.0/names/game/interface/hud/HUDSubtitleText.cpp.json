@@ -85,7 +85,6 @@
 "?HUDSubtitleText_dtor@f4m_140ad77d0@@YAXPEAXH@Z": "??1HUDSubtitleText@@UEAA@XZ",
 "?HUDSubtitleText_scalar_deleting_destructor@f4m_140ad77d0@@YAPEAXPEAXH@Z": "??_EHUDSubtitleText@@UEAAPEAXI@Z",
 "?InitIdentityMatrix_142a81750@f4m_142a81750@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
-"?InvokeAndReturnT@BSGFxObject@f4m_140ad6090@@QEAA?AUValue@GFx@Scaleform@2@PEBD@Z": "??$InvokeAndReturnT@VValue@GFx@Scaleform@@@BSGFxObject@@QEAA?AVValue@GFx@Scaleform@@PEBD@Z",
 "?MemoryManager_Deallocate@f4m_140ad77d0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140ad77d0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?Render_Matrix3x4_Identity@f4m_142a81750@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",

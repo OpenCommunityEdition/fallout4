@@ -1,20 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ContainerMenuBase.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) Inventory3DManager;
-class __declspec(dllexport) InventoryUserUIInterface;
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-class __declspec(dllexport) IMenu;
-class __declspec(dllexport) InputEvent;
-
 #include <memory>
 #include <xmemory0>
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
-#include "bsdevices/bsinputevent.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
-#include "bsmenu/imenu.h"
-#include "game/interface/inventory3dmanager.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/containermenubase.h"
 #include "scaleform/gfx/gfx_player.h"

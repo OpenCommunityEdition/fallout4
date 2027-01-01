@@ -10,43 +10,6 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x1409c3c40
-// MovementParametersFixed::MovementParametersFixed   movementparametersfixed.cpp:29
-namespace f4m_1409c3c50 {
-// src: PC_PDB_2019 0x1409c3c50 (class layout from the same build)
-extern char DAT_142d10ad8[];   // MovementParametersFixed's vtable
-
-class MovementParametersFixed
-{
-public:
-    MovementParametersFixed();
-
-    void* vtable;                    // 00 (IMovementParameters)
-    uint32_t unk08;                  // 08 (IMovementParameters)
-    uint32_t pad0C;                  // 0C
-    NiPoint3 MaxRotationSpeedMult;   // 10
-    float fMaxSpeed;                 // 1C
-    float fAcceleration;             // 20
-    float fDeceleration;             // 24
-    float fAngleAcceleration;        // 28
-    uint32_t hActor;                 // 2C
-};
-
-MovementParametersFixed::MovementParametersFixed()
-{
-    unk08 = 0;
-    ((void**)this)[0] = (void*)DAT_142d10ad8;
-    MaxRotationSpeedMult.x = -1.0f;
-    MaxRotationSpeedMult.y = -1.0f;
-    MaxRotationSpeedMult.z = -1.0f;
-    fMaxSpeed = -1.0f;
-    fAcceleration = -1.0f;
-    fDeceleration = -1.0f;
-    fAngleAcceleration = -1.0f;
-    hActor = 0;
-}
-}   // namespace f4m_1409c3c50
-
 // @f4 0x1409c3d10
 // MovementParametersFixed::GetMaxSpeed   movementparametersfixed.cpp:64
 namespace f4m_1409c3d20 {

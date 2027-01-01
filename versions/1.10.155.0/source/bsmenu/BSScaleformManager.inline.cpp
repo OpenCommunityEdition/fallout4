@@ -30,6 +30,7 @@ namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/src/gfx/gfx_drawtext.h"
 #include "scaleform/src/kernel/sf_sysalloc.h"
 #ifdef BETAVERSION
 #include "scaleform/render/render_color.h"
@@ -61,6 +62,7 @@ template BSTSingletonSDMOpStaticBuffer<BSScaleformManager>::BSTSingletonSDMOpSta
 template Scaleform::Ptr<Scaleform::GFx::ASSupport>::Ptr(Scaleform::GFx::ASSupport &);
 template Scaleform::Ptr<BSScaleformImageLoader>::Ptr();
 template Scaleform::Ptr<BSScaleformTranslator>::Ptr(BSScaleformTranslator &);
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr();
 template Scaleform::Ptr<LoggingDisabler>::Ptr(LoggingDisabler &);
 template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::Ptr(Scaleform::GFx::ZlibSupportBase &);
 template Scaleform::RefCountBase<Scaleform::Log, 2>::RefCountBase();
@@ -83,17 +85,23 @@ template BSTSingletonSDMOpStaticBuffer<BSScaleformAllocatorPaged>::~BSTSingleton
 template BSTSingletonSDMOpStaticBuffer<BSScaleformManager>::~BSTSingletonSDMOpStaticBuffer();
 template Scaleform::Ptr<BSScaleformImageLoader>::~Ptr();
 template Scaleform::Ptr<BSScaleformTranslator>::~Ptr();
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr();
 template Scaleform::Ptr<LoggingDisabler>::~Ptr();
 template Scaleform::RefCountBase<Scaleform::Log, 2>::~RefCountBase();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 2>::operator new(unsigned __int64);
 template Scaleform::Ptr<BSScaleformImageLoader> const & Scaleform::Ptr<BSScaleformImageLoader>::operator=(BSScaleformImageLoader &);
 template Scaleform::Ptr<BSScaleformImageLoader> const & Scaleform::Ptr<BSScaleformImageLoader>::operator=(BSScaleformImageLoader *);
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::GFx::DrawTextManager &);
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const &);
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager> const & Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator=(Scaleform::GFx::DrawTextManager *);
 template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform::GFx::Movie>::operator=(Scaleform::GFx::Movie &);
 template Scaleform::Ptr<Scaleform::GFx::Movie> const & Scaleform::Ptr<Scaleform::GFx::Movie>::operator=(Scaleform::Ptr<Scaleform::GFx::Movie> const &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::GFx::MovieDef &);
 template Scaleform::Ptr<Scaleform::GFx::MovieDef> const & Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator=(Scaleform::Ptr<Scaleform::GFx::MovieDef> const &);
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator Scaleform::GFx::DrawTextManager *() const;
 template Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator Scaleform::GFx::MovieDef *() const;
 template BSScaleformTranslator * Scaleform::Ptr<BSScaleformTranslator>::operator->() const;
+template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
 template Scaleform::GFx::FontLib * Scaleform::Ptr<Scaleform::GFx::FontLib>::operator->() const;
 template Scaleform::GFx::FontMap * Scaleform::Ptr<Scaleform::GFx::FontMap>::operator->() const;
 template Scaleform::GFx::MovieDef * Scaleform::Ptr<Scaleform::GFx::MovieDef>::operator->() const;

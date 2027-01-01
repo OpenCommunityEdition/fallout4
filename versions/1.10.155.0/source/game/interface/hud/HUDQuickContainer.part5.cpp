@@ -656,34 +656,6 @@ void HUDQuickContainer_RefreshRolloverIconsFromMappings(Object_140a8ac10* object
 }
 }   // namespace f4m_140a8ac10
 
-// @f4 0x140a8b220
-// BSTArray<BSGFxObject,BSTSmallArrayHeapAllocator<280> >::ConstructItems<Scaleform::GFx::Value>   bstarray.inl:1352
-namespace f4m_140a8b230 {
-// addr: 0x140a8b230
-// src: public PC_PDB_2019 0x140a8b230
-extern "C" void BSGFxObject_ctor(void*, const void*);
-extern "C" void Value_ObjectInterface_ObjectRelease(void*, void*, void*);
-struct Arr_140a8b230 { unsigned int flags; char pad[4]; void* data; };
-struct Val_140a8b230 { void* obj; unsigned int type; unsigned int pad; void* extra; };
-void BSTArray_ConstructItems(Arr_140a8b230* self, unsigned int idx, unsigned int n, Val_140a8b230* v) {
-    char* base = (self->flags & 0x80000000) ? (char*)self + 8 : (char*)self->data;
-    char* p = base + (unsigned long long)idx * 0x38;
-    if (n) {
-        unsigned long long i = n;
-        do {
-            if (p) BSGFxObject_ctor(p, v);
-            p += 0x38;
-        } while (--i);
-    }
-    unsigned int t = v->type >> 6;
-    if ((unsigned char)t & 1) {
-        Value_ObjectInterface_ObjectRelease(v->obj, v, v->extra);
-        v->obj = 0;
-    }
-    v->type = 0;
-}
-}   // namespace f4m_140a8b230
-
 // @f4 0x140a8cbe0
 // BSTSmallArray<BSGFxObject,5>::~BSTSmallArray<BSGFxObject,5>
 namespace f4m_140a8cbf0 {
@@ -885,69 +857,6 @@ BSTEventValueData* BSTValueEventSink_140a8db70::CopyEventData(BSTEventValueData*
     return result;
 }
 }   // namespace f4m_140a8db70
-
-// @f4 0x140a8de80
-// BSTArray<BSGFxObject,BSTSmallArrayHeapAllocator<280> >::DestructItems   bstarray.inl:1452
-namespace f4m_140a8de90 {
-struct VObject {
-    virtual void Unk_00(int);
-};
-
-void BSTArrayBase_dtor(__int64);
-void BSTArrayHeapAllocator_Deallocate(__int64);
-void BSTArrayHeapAllocator_dtor(__int64);
-void Value_ObjectInterface_ObjectRelease(__int64, __int64, __int64);
-
-void BSTArray_DestructItems(__int64 obj, int value, int value2)
-{
-    __int64 value3;
-    __int64 count;
-    __int64 cursor2;
-    __int64 cursor3;
-    unsigned int value4;
-    __int64 count2;
-    __int64 ptr;
-    if ((*(int*)obj & (-2147483647 - 1)) != 0) {
-        value3 = obj + 8;
-    } else {
-        value3 = *(__int64*)((char*)obj + 8);
-    }
-    __int64 cursor = (__int64)(unsigned int)value * 56 + value3;
-    if (value2 != (unsigned int)0) {
-        count = (unsigned int)value2;
-        cursor2 = cursor + 32;
-        do {
-            cursor3 = *(__int64*)cursor2;
-            if (cursor3 != 0) {
-                value4 = *(int*)((char*)cursor2 + 0x10);
-                if (value4 != 0) {
-                    count2 = value4;
-                    do {
-                        ptr = *(__int64*)cursor3;
-                        if (ptr != 0) {
-                            ((VObject*)ptr)->Unk_00(1);
-                        }
-                        cursor3 += 8;
-                        --count2;
-                    } while (count2 != 0);
-                }
-                BSTArrayHeapAllocator_Deallocate(cursor2);
-                *(int*)((char*)cursor2 + 0x10) = (unsigned int)(__int64)(unsigned int)0;
-            }
-            BSTArrayBase_dtor(cursor2 + 16);
-            BSTArrayHeapAllocator_dtor(cursor2);
-            if (((unsigned char)((unsigned int)*(int*)((char*)cursor2 - 0x18) >> 6) & 1) != 0) {
-                Value_ObjectInterface_ObjectRelease(*(__int64*)cursor, cursor, *(__int64*)((char*)cursor2 - 0x10));
-                *(__int64*)cursor = 0;
-            }
-            *(int*)((char*)cursor2 - 0x18) = (unsigned int)(__int64)(unsigned int)0;
-            cursor2 += 56;
-            cursor += 56;
-            --count;
-        } while (count != 0);
-    }
-}
-}   // namespace f4m_140a8de90
 
 // @f4 0x140a8ead0
 // UserEvents::QActivate   usereventdefines.h:101

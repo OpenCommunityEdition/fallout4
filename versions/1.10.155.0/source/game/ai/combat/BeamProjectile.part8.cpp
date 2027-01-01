@@ -14,52 +14,6 @@
 #include <cstdlib>
 #include <cstring>
 
-// @f4 0x140fa4e50
-// BeamProjectile::GetCastResultValid   beamprojectile.cpp:573
-namespace f4m_140fa4e60 {
-bool BeamProjectile_GetCastResultValid(const void* self)
-{
-    return *reinterpret_cast<const uint64_t*>(static_cast<const unsigned char*>(self) + 0x370) != 0xffffffffffffffffULL;
-}
-}   // namespace f4m_140fa4e60
-
-// @f4 0x140fa4e70
-// BeamProjectile::ProcessEvent   beamprojectile.cpp:478
-namespace f4m_140fa4e80 {
-extern "C" float BeamProjectile_FindBeamLength(void* self, void* arg);
-extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
-
-struct Cls_140fa4e80 {
-    uint8_t unk00[0x220];
-    float f220;
-};
-
-extern "C" int BeamProjectile_ProcessEvent(Cls_140fa4e80* self)
-{
-    Cls_140fa4e80* obj = reinterpret_cast<Cls_140fa4e80*>(reinterpret_cast<uint8_t*>(self) - 0x270);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn460)(void*);
-    void* result = reinterpret_cast<Fn460>(vtable[0x460 / 8])(obj);
-    float f = BeamProjectile_FindBeamLength(obj, result);
-    if (f > 0.0f && result != nullptr) {
-        float value = obj->f220 / f;
-        ScaleBeamUtil_ScaleYRotation(result, value);
-    }
-    return 0;
-}
-}   // namespace f4m_140fa4e80
-
-// @f4 0x140fa4ed0
-// BeamProjectile::IsBeamProjectile   beamprojectile.cpp:88
-namespace f4m_140fa4ee0 {
-class BeamProjectile;
-
-bool BeamProjectile_IsBeamProjectile(const BeamProjectile*)
-{
-    return true;
-}
-}   // namespace f4m_140fa4ee0
-
 // @f4 0x140fa4ee0
 // BeamProjectile::InitializeImpl   beamprojectile.cpp:77
 namespace f4m_140fa4ef0 {
@@ -99,45 +53,6 @@ char BeamProjectile::InitializeImpl()
     return result;
 }
 }   // namespace f4m_140fa4ef0
-
-// @f4 0x140fa4f50
-// BeamProjectile::Relaunch   beamprojectile.cpp:579
-namespace f4m_140fa4f60 {
-// An object with a byte flag at +0x37e.  src: reasoned name
-struct Object {
-    char unknown000[0x37e];
-    uint8_t flag;
-
-    void BeamProjectile_Relaunch();
-};
-
-void Projectile_Relaunch(Object* object);
-
-// Runs the shared step, then sets the flag to 0.
-void Object::BeamProjectile_Relaunch()
-{
-    Projectile_Relaunch(this);
-    flag = 0;
-}
-}   // namespace f4m_140fa4f60
-
-// @f4 0x140fa4f80
-// BeamProjectile::PostLoad3D   beamprojectile.cpp:121
-namespace f4m_140fa4f90 {
-// src: RTTI (BeamProjectile vtable, slot 206)
-class BeamProjectile
-{
-public:
-    void CullModel(NiAVObject* model);
-};
-
-// src: reasoned name. Hides the given 3D model by app-culling it.
-void BeamProjectile::CullModel(NiAVObject* model)
-{
-    if (model)
-        model->SetAppCulled(true);
-}
-}   // namespace f4m_140fa4f90
 
 // @f4 0x140fa4fa0
 // BeamProjectile::Handle3DLoaded   beamprojectile.cpp:129
@@ -324,17 +239,6 @@ extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
     Projectile_Set3D(self, arg, flag);
 }
 }   // namespace f4m_140fa5210
-
-// @f4 0x140fa5590
-// BeamProjectile::GetKillOnCollision   beamprojectile.cpp:93
-namespace f4m_140fa55a0 {
-class BeamProjectile;
-
-bool BeamProjectile_GetKillOnCollision(const BeamProjectile*)
-{
-    return false;
-}
-}   // namespace f4m_140fa55a0
 
 // @f4 0x140fa55a0
 // BeamProjectile::AddImpact   beamprojectile.cpp:415
@@ -539,83 +443,6 @@ bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectileView* projectile)
     return result;
 }
 }   // namespace f4m_140fa5700
-
-// @f4 0x140fa57b0
-// BeamProjectile::SaveGame   beamprojectile.cpp:486
-namespace f4m_140fa57c0 {
-void Projectile_SaveGame();
-
-void BeamProjectile_SaveGame(void)
-{
-    Projectile_SaveGame();
-    return;
-}
-}   // namespace f4m_140fa57c0
-
-// @f4 0x140fa57c0
-// BeamProjectile::LoadGame   beamprojectile.cpp:493
-namespace f4m_140fa57d0 {
-void Projectile_LoadGame();
-
-void BeamProjectile_LoadGame(void)
-{
-    Projectile_LoadGame();
-    return;
-}
-}   // namespace f4m_140fa57d0
-
-// @f4 0x140fa57d0
-// BeamProjectile::InitLoadGame   beamprojectile.cpp:500
-namespace f4m_140fa57e0 {
-void Projectile_InitLoadGame();
-
-void BeamProjectile_InitLoadGame(void)
-{
-    Projectile_InitLoadGame();
-    return;
-}
-}   // namespace f4m_140fa57e0
-
-// @f4 0x140fa57e0
-// BeamProjectile::FinishLoadGame   beamprojectile.cpp:507
-namespace f4m_140fa57f0 {
-void Projectile_FinishLoadGame();
-
-void BeamProjectile_FinishLoadGame(void)
-{
-    Projectile_FinishLoadGame();
-    return;
-}
-}   // namespace f4m_140fa57f0
-
-// @f4 0x140fa57f0
-// BeamProjectile::Revert   beamprojectile.cpp:514
-namespace f4m_140fa5800 {
-void Projectile_Revert();
-
-void BeamProjectile_Revert(void)
-{
-    Projectile_Revert();
-    return;
-}
-}   // namespace f4m_140fa5800
-
-// @f4 0x140fa5800
-// BeamProjectile::ScaleBeam3D   beamprojectile.cpp:446
-namespace f4m_140fa5810 {
-extern "C" float BeamProjectile_FindBeamLength(void* self);
-extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
-
-extern "C" void BeamProjectile_ScaleBeam3D(void* self, void* param)
-{
-    float result = BeamProjectile_FindBeamLength(self);
-    if (result > 0.0f && param != nullptr) {
-        float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x220);
-        value /= result;
-        ScaleBeamUtil_ScaleYRotation(param, value);
-    }
-}
-}   // namespace f4m_140fa5810
 
 // @f4 0x140fa5850
 // BeamProjectile::FindBeamLength   beamprojectile.cpp:458
@@ -1233,92 +1060,6 @@ uint64_t ProjectileLaunchData_ctor(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140fa64e0
 
-// @f4 0x140fa68e0
-// BSTEventSource<BeamProjectileImpactEvent>::~BSTEventSource<BeamProjectileImpactEvent>
-namespace f4m_140fa68f0 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_140fa68f0
-
-// @f4 0x140fa6980
-// BeamProjectile::~BeamProjectile
-namespace f4m_140fa6990 {
-extern "C" void* DAT_142d53438;
-extern "C" void BSTEventSource_dtor(void* self);
-extern "C" void Projectile_dtor(void* self);
-
-struct Ref_140fa6990 {
-    void* vtable;
-    volatile long refCount;
-};
-
-struct Cls_140fa6990 {
-    uint8_t unk00[0x270];
-    void* vtable270;
-    uint8_t unk278[0x90];
-    Ref_140fa6990* ptr308;
-};
-
-extern "C" void BeamProjectile_dtor(Cls_140fa6990* self)
-{
-    Ref_140fa6990* p = self->ptr308;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
-        }
-    }
-    self->vtable270 = &DAT_142d53438;
-    BSTEventSource_dtor(reinterpret_cast<uint8_t*>(self) + 0x278);
-    Projectile_dtor(self);
-}
-}   // namespace f4m_140fa6990
-
 // @f4 0x140fa6ab0
 // `anonymous namespace'::RegisterProceduralGeomFunctor::operator()   beamprojectile.cpp:49
 namespace f4m_140fa6ac0 {
@@ -1444,114 +1185,6 @@ BSVisit::BSVisitControl RegisterProceduralGeomFunctor::operator()(NiNode* apNode
 }
 }
 }   // namespace f4m_140fa6ac0
-
-// @f4 0x140fa6c00
-// BeamProjectile::`scalar deleting destructor'
-namespace f4m_140fa6c10 {
-// Reference: saved FNV nialphacontroller.cpp retained-entry/base/delete workflow; target also tears down an embedded event sink and uses aligned MemoryManager release.
-struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
-struct Member {void* field0;void BSTEventSource_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern const unsigned char DAT_142d53438[];
-// src: original RTTI BSTEventSink<BSProceduralGeomEvent> at offset270; concrete outer type remains unknown.
-struct Object {
-void* field0;
-void* field8;
-void* field10;
-void* field18;
-void* field20;
-void* field28;
-void* field30;
-void* field38;
-void* field40;
-void* field48;
-void* field50;
-void* field58;
-void* field60;
-void* field68;
-void* field70;
-void* field78;
-void* field80;
-void* field88;
-void* field90;
-void* field98;
-void* fielda0;
-void* fielda8;
-void* fieldb0;
-void* fieldb8;
-void* fieldc0;
-void* fieldc8;
-void* fieldd0;
-void* fieldd8;
-void* fielde0;
-void* fielde8;
-void* fieldf0;
-void* fieldf8;
-void* field100;
-void* field108;
-void* field110;
-void* field118;
-void* field120;
-void* field128;
-void* field130;
-void* field138;
-void* field140;
-void* field148;
-void* field150;
-void* field158;
-void* field160;
-void* field168;
-void* field170;
-void* field178;
-void* field180;
-void* field188;
-void* field190;
-void* field198;
-void* field1a0;
-void* field1a8;
-void* field1b0;
-void* field1b8;
-void* field1c0;
-void* field1c8;
-void* field1d0;
-void* field1d8;
-void* field1e0;
-void* field1e8;
-void* field1f0;
-void* field1f8;
-void* field200;
-void* field208;
-void* field210;
-void* field218;
-void* field220;
-void* field228;
-void* field230;
-void* field238;
-void* field240;
-void* field248;
-void* field250;
-void* field258;
-void* field260;
-void* field268;
-const void* sinkVtable;Member member278;
-void* field280;
-void* field288;
-void* field290;
-void* field298;
-void* field2a0;
-void* field2a8;
-void* field2b0;
-void* field2b8;
-void* field2c0;
-void* field2c8;
-void* field2d0;
-void* field2d8;
-void* field2e0;
-void* field2e8;
-void* field2f0;
-void* field2f8;
-void* field300;
-Child* child;void Projectile_dtor();Object* BeamProjectile_scalar_deleting_destructor(unsigned);};
-Object* Object::BeamProjectile_scalar_deleting_destructor(unsigned flags){Release(child);sinkVtable=DAT_142d53438;member278.BSTEventSource_dtor();Projectile_dtor();if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,true);}return this;}
-}   // namespace f4m_140fa6c10
 
 // @f4 0x142ab4860
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

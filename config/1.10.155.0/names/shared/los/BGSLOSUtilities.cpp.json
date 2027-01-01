@@ -3,7 +3,6 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?CheckLOS@BGSLOSData@f4m_1407fdf00@@QEBA_NIG@Z": "?CheckLOS@BGSLOSData@@QEBA_NIG@Z",
 "?GetFullLOSData@BGSLOSData@f4m_1407fdf00@@QEBAXIPEAEII@Z": "?GetFullLOSData@BGSLOSData@@QEBAXIPEAEII@Z",
-"?GetFullLOSData@BGSLOSUtilities@f4m_1407fdf00@@SAPEAEGPEAVBGSLOSQuadGrid@2@PEAVBGSLOSData@2@@Z": "?GetFullLOSData@BGSLOSUtilities@@SAPEAEGPEAVBGSLOSQuadGrid@@PEAVBGSLOSData@@@Z",
-"?SetBit@BGSLOSUtilities@f4m_1407fde70@@SAXPEAEI_N@Z": "?SetBit@BGSLOSUtilities@@SAXPEAEI_N@Z"
+"?GetFullLOSData@BGSLOSUtilities@f4m_1407fdf00@@SAPEAEGPEAVBGSLOSQuadGrid@2@PEAVBGSLOSData@2@@Z": "?GetFullLOSData@BGSLOSUtilities@@SAPEAEGPEAVBGSLOSQuadGrid@@PEAVBGSLOSData@@@Z"
 }
 }

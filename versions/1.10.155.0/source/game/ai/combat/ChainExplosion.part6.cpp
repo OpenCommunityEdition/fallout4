@@ -7,18 +7,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x140d20490
-// ChainExplosion::Initialize   chainexplosion.cpp:108
-namespace f4m_140d204a0 {
-extern void* DAT_145a6ad70;
-void Explosion_Manager_Add(void*, void*);
-
-void ChainExplosion_Initialize(void* apArg1)
-{
-    Explosion_Manager_Add(DAT_145a6ad70, apArg1);
-}
-}   // namespace f4m_140d204a0
-
 // @f4 0x140d20760
 // ChainExplosion::LoadGame   chainexplosion.cpp:428
 namespace f4m_140d20770 {
@@ -158,30 +146,6 @@ void ChainExplosion::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140d20770
 
-// @f4 0x140d20890
-// ChainExplosion::InitLoadGame   chainexplosion.cpp:446
-namespace f4m_140d208a0 {
-void Explosion_InitLoadGame();
-
-void ChainExplosion_InitLoadGame(void)
-{
-    Explosion_InitLoadGame();
-    return;
-}
-}   // namespace f4m_140d208a0
-
-// @f4 0x140d208a0
-// ChainExplosion::FinishLoadGame   chainexplosion.cpp:453
-namespace f4m_140d208b0 {
-void Explosion_FinishLoadGame();
-
-void ChainExplosion_FinishLoadGame(void)
-{
-    Explosion_FinishLoadGame();
-    return;
-}
-}   // namespace f4m_140d208b0
-
 // @f4 0x140d208b0
 // ChainExplosion::Revert   chainexplosion.cpp:460
 namespace f4m_140d208c0 {
@@ -255,17 +219,6 @@ void ChainExplosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     etMemContextS = state.saved;
 }
 }   // namespace f4m_140d208c0
-
-// @f4 0x140d20aa0
-// ChainExplosion::FindTargets   chainexplosion.cpp:475
-namespace f4m_140d20ab0 {
-class ChainExplosion;
-
-// src: RTTI (slot 200 of ChainExplosion's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void ChainExplosion_FindTargets(ChainExplosion* object)
-{
-}
-}   // namespace f4m_140d20ab0
 
 // @f4 0x140d20e40
 // ChainExplosion::SetCurrentTarget   chainexplosion.cpp:402
@@ -397,28 +350,6 @@ void* ChainExplosion_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d21a10
-
-// @f4 0x140d21b60
-// ConcreteExplosionFactory<ChainExplosion,1>::Create   explosion.h:126
-namespace f4m_140d21b70 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void ChainExplosion_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, bool);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void ConcreteExplosionFactory_Create(void*, void* object)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* result = MemoryManager_Allocate(DAT_1438cc980, 1648, 16, true);
-    if (result != 0) {
-        ChainExplosion_ctor(result, object);
-    }
-}
-}   // namespace f4m_140d21b70
 
 // @f4 0x142a9ed30
 // `anonymous namespace'::`dynamic initializer for 'sDefaultChainExplosionFactory''   chainexplosion.cpp:49

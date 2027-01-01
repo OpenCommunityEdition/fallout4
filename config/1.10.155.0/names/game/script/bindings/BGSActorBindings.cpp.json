@@ -894,7 +894,6 @@
 "?Actor_UnequipAll@f4m_14138bfa0@@YAXPEAX00@Z": "?UnequipAll@Actor@@QEAAXXZ",
 "?AddWornOutfit@TESObjectREFR@f4m_14138aed0@@QEAAXPEAVBGSOutfit@2@_N@Z": "?AddWornOutfit@TESObjectREFR@@QEAAXPEAVBGSOutfit@@_N@Z",
 "?AsObjectReference@Variable@BSScript@f4m_14139f150@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@f4m_14139f150@@UBSTSmartPointerIntrusiveRefCount@3@@3@XZ": "?AsObjectReference@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_141393a70@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_c7ca7e0a21a0d96c88de5b9d5be3741f>@@V<lambda_fe502d4c9973486f805544f08ce99d7d>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_c7ca7e0a21a0d96c88de5b9d5be3741f>@@AEBV<lambda_fe502d4c9973486f805544f08ce99d7d>@@@Z",
 "?BGSEquipType_GetEquipTypeID@f4m_141388c10@@YAFPEAUItem@1@@Z": "?GetEquipTypeID@BGSEquipType@@SAFPEAVTESForm@@@Z",
 "?BGSInventoryItem_ForEachStack@f4m_141393d50@@YAHPEAUContainer@1@PEAUSearchKey@1@@Z": "??$ForEachStack@V<lambda_7c024ea40152a4aacd174f533140d0e4>@@@BGSInventoryItem@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_7c024ea40152a4aacd174f533140d0e4>@@@Z",
 "?BGSInventoryItem_GetScratchItem@f4m_141393cc0@@YAPEAUInventoryScratch@1@XZ": "?GetScratchItem@BGSInventoryItem@@SAAEAV1@XZ",

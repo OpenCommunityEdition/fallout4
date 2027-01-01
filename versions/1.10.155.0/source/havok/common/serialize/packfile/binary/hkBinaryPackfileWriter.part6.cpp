@@ -246,29 +246,6 @@ void saveFileHeader_f(Owner_1417e1130* owner, void* target, Config_1417e1130* co
 }
 }   // namespace f4m_1417e1130
 
-// @f4 0x1417e1300
-// hkArrayUtil::construct<hkPackfileSectionHeader>   hkarrayutil.inl:15
-namespace f4m_1417e1310 {
-extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
-
-void hkArrayUtil_construct(int64_t argument1,uint32_t argument2)
-{
-  uint64_t value1;
-
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
-    do {
-      if (argument1 != 0) {
-        hkString_memSet((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(8));
-      }
-      argument1 = argument1 + 0x40;
-      value1 = value1 - 1;
-    } while (value1 != 0);
-  }
-  return;
-}
-}   // namespace f4m_1417e1310
-
 // @f4 0x1417e1420
 // `anonymous namespace'::getArraySizeInBytes<hkPackfileSectionHeader>   hkbinarypackfilewriter.cpp:83
 namespace f4m_1417e1430 {
@@ -341,33 +318,6 @@ Object* hkRelocationInfo_Local_ctor(Object* apArg1, int apArg2, int apArg3)
     return apArg1;
 }
 }   // namespace f4m_1417e1550
-
-// @f4 0x1417e15e0
-// hkPackfileSectionHeader::hkPackfileSectionHeader   hkpackfilesectionheader.h:34
-namespace f4m_1417e15f0 {
-void hkString_memSet(void* dst, int value, unsigned int count);
-
-struct hkPackfileSectionHeader // src: PC_PDB_2019 0x1417e15f0
-{
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    int m_pad[4];
-
-    hkPackfileSectionHeader(); // src: PC_PDB_2019 0x1417e15f0
-};
-
-hkPackfileSectionHeader::hkPackfileSectionHeader()
-{
-    hkString_memSet(this, 0, 8);
-}
-}   // namespace f4m_1417e15f0
 
 // @f4 0x1417e17a0
 // hkBinaryPackfileWriter::SaveContext::~SaveContext
@@ -502,62 +452,3 @@ void hkRelocationInfo::addLocal(int fromOffset, int toOffset)
     m_local._pushBack(hkContainerHeapAllocator_s_alloc, relocation);
 }
 }   // namespace f4m_1417e20f0
-
-// @f4 0x1417e2720
-// hkArray<hkPackfileSectionHeader,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_1417e2730 {
-struct hkResult { hkResult() {} int res; };
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int n, int elemSize);
-
-    template <typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            new (t + i) T;
-    }
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-void hkString_memSet(void* dest, int value, int count) throw();     // hkString::memSet
-
-struct hkPackfileSectionHeader
-{
-    hkPackfileSectionHeader() throw() { hkString_memSet(m_sectionTag, 0, 8); }
-
-    char m_sectionTag[0x40];
-};
-
-template <typename T>
-struct hkArray
-{
-    void reserve(int n)
-    {
-        int capacity = m_capacityAndFlags & 0x3fffffff;
-        if (capacity < n)
-        {
-            int grown = capacity * 2;
-            if (n < grown)
-                n = grown;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, n, sizeof(T));
-        }
-    }
-
-    void hkArray_setSize(int size);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1417e2730
-template <>
-void hkArray<hkPackfileSectionHeader>::hkArray_setSize(int size)
-{
-    reserve(size);
-    hkArrayUtil::construct(m_data + m_size, size - m_size);
-    m_size = size;
-}
-}   // namespace f4m_1417e2730

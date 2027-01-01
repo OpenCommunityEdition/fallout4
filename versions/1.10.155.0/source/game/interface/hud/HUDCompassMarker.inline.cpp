@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDCompassMarker.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) HUDCompassDirectionMarker;
 class __declspec(dllexport) HUDCompassMarker;
 class __declspec(dllexport) HUDMarkerData;
@@ -22,6 +23,7 @@ class __declspec(dllexport) HUDMarkerData;
 #include "game/interface/hud/hudcompassmarker.h"
 #include "game/interface/hud/hudmarkerdata.h"
 #include "game/interface/uiutils.h"
+#include "scaleform/gfx/gfx_player.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
 #endif

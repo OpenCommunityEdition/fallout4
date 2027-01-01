@@ -407,51 +407,6 @@ void HandleList::BSPathingAvoidNodeArray_dtor() {
 }
 }   // namespace f4m_1407a3340
 
-// @f4 0x1407a3770
-// BSTList<PathBuilderFlight::ActionPathData,BSTListScrapAllocator>::AddBack   bstlist.inl:311
-namespace f4m_1407a3780 {
-extern "C" bool BSTList_CreateList(void* self);
-extern "C" void* BSTList_CreateNode(void* self, void* value);
-
-// One node of the circular doubly linked list.  src: reasoned name
-struct LinkNode
-{
-    LinkNode* m_pNext;       // 0x00
-    LinkNode* m_pPrev;       // 0x08
-};
-
-// An entry of the list.  src: reasoned name
-struct LinkEntry
-{
-    LinkNode m_kNode;        // 0x00
-};
-
-// The list head holder.  src: reasoned name
-struct LinkList
-{
-    LinkNode* m_pHead;       // 0x00
-};
-
-// src: reasoned name — appends the new entry before the head.
-bool BSTList_AddBack(LinkList* self, LinkEntry* value)
-{
-    if (self->m_pHead || BSTList_CreateList(self))
-    {
-        LinkNode* node = (LinkNode*)BSTList_CreateNode(self, value);
-        if (node)
-        {
-            node->m_pNext = self->m_pHead;
-            node->m_pPrev = self->m_pHead->m_pPrev;
-            self->m_pHead->m_pPrev->m_pNext = node;
-            self->m_pHead->m_pPrev = node;
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_1407a3780
-
 // @f4 0x1407a3f30
 // BSPathingSolution::ClearCurrentDetailedPath   bspathingsolution.h:655
 namespace f4m_1407a3f40 {

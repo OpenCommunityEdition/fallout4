@@ -260,43 +260,6 @@ extern "C" void ImageSpaceManager_Shutdown(Cls_1427d9c70* self)
 }
 }   // namespace f4m_1427d9c70
 
-// @f4 0x1427d9ce0
-// ImageSpaceManager::AddEffect   imagespacemanager.cpp:869
-namespace f4m_1427d9cf0 {
-struct SlotTable
-{
-    uint8_t unknown000[0x18];
-    void** slots;
-    uint8_t unknown020[2];
-    uint16_t usedCount;
-    uint16_t occupied;
-};
-
-void ImageSpaceManager_AddEffect(SlotTable* table, uint32_t index, void* value)
-{
-    if (index >= table->usedCount)
-    {
-        table->usedCount = (uint16_t)(index + 1);
-        if (value)
-            ++table->occupied;
-    }
-    else
-    {
-        if (value)
-        {
-            if (table->slots[index] == NULL)
-                ++table->occupied;
-        }
-        else
-        {
-            if (table->slots[index] != NULL)
-                table->occupied = (uint16_t)(table->occupied + 0xFFFF);
-        }
-    }
-    table->slots[index] = value;
-}
-}   // namespace f4m_1427d9cf0
-
 // @f4 0x1427d9d50
 // ImageSpaceManager::IsEffectActive   imagespacemanager.cpp:894
 namespace f4m_1427d9d60 {

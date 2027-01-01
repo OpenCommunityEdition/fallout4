@@ -10,6 +10,7 @@ class __declspec(dllexport) SummonCreatureEffect;
 #include "bscore/bscoremath.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -19,6 +20,7 @@ class __declspec(dllexport) SummonCreatureEffect;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/summoncreatureeffect.h"
@@ -27,6 +29,13 @@ class __declspec(dllexport) SummonCreatureEffect;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tempeffects/bstempeffect.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSPathingAvoidNode && std::move<BSPathingAvoidNode &>(BSPathingAvoidNode &);
 template ConcreteTempEffectFactory<SummonPlacementEffect, 11>::ConcreteTempEffectFactory();
@@ -38,4 +47,5 @@ template bool NiPointer<SummonPlacementEffect>::operator!=(SummonPlacementEffect
 template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::operator->() const;
 template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::Acquire(SummonPlacementEffect *);
 template BSTempEffect * ConcreteTempEffectFactory<SummonPlacementEffect, 11>::Create();
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (SummonCreatureEffect::*)() const, &SummonCreatureEffect::QSummonedCreature>;
 template void NiPointer<SummonPlacementEffect>::Release(SummonPlacementEffect *);

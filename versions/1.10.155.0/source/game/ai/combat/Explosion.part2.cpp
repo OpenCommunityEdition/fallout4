@@ -248,45 +248,6 @@ void Explosion::Manager::Remove(Explosion* apExplosion)
 }
 }   // namespace f4m_140fa9ed0
 
-// @f4 0x140faa000
-// Explosion::Manager::RemoveAll   explosion.cpp:246
-namespace f4m_140faa010 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct MemoryContextScope_140faa010 {
-    explicit MemoryContextScope_140faa010(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
-    ~MemoryContextScope_140faa010() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-namespace Explosion {
-class Manager {
-public:
-    void RemoveAll();
-
-private:
-    void RemoveAtChecked(uint32_t a_index);
-
-public:
-    uint32_t unk00;
-    BSSpinLock lock;          // +0x04
-    uint8_t unk0c[0x14];
-    uint32_t count;           // +0x20
-};
-}
-
-// Removes every explosion, first one each time, under the manager's lock, with the memory context set to 0x5d.
-// src: PC_PDB_2019 0x140faa010
-void Explosion::Manager::RemoveAll()
-{
-    MemoryContextScope_140faa010 context(0x5d);
-    BSAutoLock<BSSpinLock> guard(lock);
-    while (count) {
-        RemoveAtChecked(0);
-    }
-}
-}   // namespace f4m_140faa010
-
 // @f4 0x140faa150
 // Explosion::Manager::Update   explosion.cpp:292
 namespace f4m_140faa160 {

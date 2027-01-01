@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESSound.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
+class __declspec(dllexport) NiMatrix3;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -10,6 +11,7 @@ namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/tessound.h"

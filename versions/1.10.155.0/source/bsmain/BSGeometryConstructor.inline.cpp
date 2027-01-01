@@ -21,12 +21,17 @@ class __declspec(dllexport) BSNiTriShapeConstructor;
 #include "bsmain/bsnitrishapeconstructor.h"
 #include "bsmain/bsshapeconstructor.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 template BSScrapArray<NiColorA>::BSScrapArray();
+template BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::BSSupportedShapeConstructor(BSRoundedConeSupportFunctor const &);
 template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
+template BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::~BSSupportedShapeConstructor();
 template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();
 template NiColorA & BSTArray<NiColorA, BSScrapArrayAllocator>::operator[](unsigned int);
 template void BSTArray<NiColorA, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiColorA, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template bool BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::CreateTriangleData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<unsigned short> &);
+template bool BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::CreateWireData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<unsigned char> &);
 template void BSTArray<NiColorA, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<NiColorA, BSScrapArrayAllocator>::SetSize(unsigned int);

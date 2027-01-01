@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPathingGoal;
+class __declspec(dllexport) BSPathingNode;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
@@ -11,10 +12,12 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
+#include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingsolution.local.h"
+#include "bspathfinding/bspathingspline.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
@@ -23,6 +26,15 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::ConstructItems<BSVirtualPathingNode const &>(unsigned int, unsigned int, BSVirtualPathingNode const &);
 template bool BSPathingStreamRead::Read<BSTArray<BSPathingNode, BSScrapArrayAllocator>>(BSTArray<BSPathingNode, BSScrapArrayAllocator> &);
@@ -70,6 +82,7 @@ template BSPathingSolution * BSTDerivedCreator<BSPathingSolution, BSPathingSolut
 template void BSTDerivedCreator<BSPathingSolution, BSPathingSolution>::Destroy(BSPathingSolution const *) const;
 template void BSTArray<BSPathingNode *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::DestructItems(unsigned int, unsigned int);
+template struct Emit<const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & (BSPathingNode::*)() const, &BSPathingNode::GetCell>;
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::GetFirst() const;
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::GetLast() const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetNewEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> *);
@@ -94,6 +107,7 @@ template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::S
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, IBSTCreator<BSPathingSolution> const *>::SetValue(IBSTCreator<BSPathingSolution> const *const &);
 template void BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<BSPathingSolution> const *const &);
+template struct Emit<float (BSPathingSpline::SqrLengthFromPointFunctor::*)(const NiPoint3 &) const, &BSPathingSpline::SqrLengthFromPointFunctor::SqrLength>;
 template bool BSPathingStream::Trait<BSTArray<BSPathingNode, BSScrapArrayAllocator>>::Write(BSPathingStreamWrite &, BSTArray<BSPathingNode, BSScrapArrayAllocator> const &);
 template bool BSPathingStream::Trait<BSTArray<BSPathingNode, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<BSPathingNode, BSTArrayHeapAllocator> const &);
 template bool BSPathingStream::Trait<BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>>::Write(BSPathingStreamWrite &, BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>> const &);

@@ -10,7 +10,6 @@
 "??_R0?AVBGSLocation@f4m_1407ec940@@@8": "??_R0?AVBGSLocation@@@8",
 "??_R0?AVTESForm@f4m_1407ec940@@@8": "??_R0?AVTESForm@@@8",
 "??_R0?AVTESObjectREFR@f4m_1407ec940@@@8": "??_R0?AVTESObjectREFR@@@8",
-"?BGSStoryEvent_QRef@f4m_1407ec6d0@@YA_K_K00@Z": "?QRef@BGSStoryEvent@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@Z",
 "?BSPointerHandleManagerInterface_GetSmartPointer_2@f4m_1407ec760@@YA_NAEAUObjectRefHandle@1@AEAPEAVTESObjectREFR@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?BSUntypedPointerHandle_hNull@f4m_1407ec940@@3IA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
 "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1407ec940@@VHandleManager@2@@f4m_1407ec940@@SA?AV?$BSPointerHandle@VTESObjectREFR@f4m_1407ec940@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@PEAVTESObjectREFR@2@@Z": "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z",

@@ -66,3 +66,8 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Update(
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::UpdateContext(CombatBehaviorThread *, CombatBehaviorContextBase *) const;
 template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(CombatBehaviorThread *) const;
+#endif

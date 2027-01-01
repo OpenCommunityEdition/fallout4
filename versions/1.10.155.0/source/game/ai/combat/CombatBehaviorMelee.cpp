@@ -1,6 +1,7 @@
 #include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataiformulas.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorequip.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviormelee.h"
@@ -84,6 +85,9 @@ void CombatBehaviorTreeMelee::Initialize() {
 }
 
 CombatBehaviorTreeMelee MeleeTree;
+
+CombatBehaviorContextMelee::~CombatBehaviorContextMelee() {
+}
 
 void CombatBehaviorContextMelee::Enter() {
     GatherAttackData();

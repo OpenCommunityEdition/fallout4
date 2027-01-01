@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) Setting;
+namespace BGSMod { class __declspec(dllexport) Container; }
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #ifdef BETAVERSION
 class __declspec(dllexport) TESForm;
@@ -52,6 +53,7 @@ template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayA
 template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::ConstructItems<BGSMod::Attachment::Instance const &>(unsigned int, unsigned int, BGSMod::Attachment::Instance const &);
 template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &, unsigned int, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>> const &);
 template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template BGSMod::Attachment::Instance * BSTDataBuffer<2, BSDataBufferHeapAllocator>::GetBuffer<BGSMod::Attachment::Instance>(unsigned char, unsigned int &) const;
 template bool TESForm::InitItemT<BGSMod::Attachment::Mod>(BGSMod::Attachment::Mod *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSMod::Attachment::Mod, TESForm::DefaultFormIDResolver<BGSMod::Attachment::Mod>>(BGSMod::Attachment::Mod *&, unsigned int &, TESForm *);
 template BGSKeyword * BGSDefaultObject::QFormT<BGSKeyword>() const;
@@ -117,6 +119,7 @@ template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAl
 template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template bool BSTDataBuffer<2, BSDataBufferHeapAllocator>::SetSize(unsigned int);
 template void BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Write(unsigned char const *, unsigned int);
+template void BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBuffer(unsigned int);
 template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end() const;
 

@@ -535,115 +535,6 @@ void CombatBehaviorContextCover::ChangeCoverStance(ACTOR_STANCE aeNewStance, boo
 }
 }   // namespace f4m_1411ba9d0
 
-// @f4 0x1411bab50
-// CombatBehaviorContextCover::CalcChangeStanceChance   combatbehaviorusecover.cpp:430
-namespace f4m_1411bab60 {
-struct CombatCoverLocation;            // src: PDB 1.10.155
-struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
-
-template <typename T>
-struct NiPointer  // src: PDB 1.10.155
-{
-  T* m_pObject;
-};
-
-struct AITimer  // src: PDB 1.10.155
-{
-  float fStartTime;
-  float fTargetTime;
-};
-
-struct AITimeStamp  // src: PDB 1.10.155
-{
-  float fTimeStamp;
-};
-
-// src: PDB 1.10.155
-struct CombatBehaviorContextCover
-{
-  NiPointer<CombatCoverLocation> spCoverLocation;                     // 0x00
-  NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;  // 0x08
-  AITimer UpdateTimer;                                                // 0x10
-  AITimeStamp fEnteredCoverTimeStamp;                                 // 0x18
-  AITimeStamp fAttackedFromCoverTimeStamp;                            // 0x1c
-  unsigned char ucAttackFromCoverFailedCount;                         // 0x20
-  bool bAttackLocationThreatened;                                     // 0x21
-  bool bAttackLocationInvalid;                                        // 0x22
-
-  float CalcChangeStanceChance();  // src: PDB 1.10.155
-};
-
-extern "C" float CombatAIFormulas_CalcCoverChangeStanceChance();  // CombatAIFormulas::CalcCoverChangeStanceChance  // src: PDB 1.10.155
-extern "C" float CombatAIFormulas_Approach(float afValue, float afDesiredValue, float afPercent);  // CombatAIFormulas::Approach  // src: PDB 1.10.155
-
-extern "C" const float DAT_142c48d60;
-extern "C" float DAT_143720de0;
-
-// CombatBehaviorContextCover::CalcChangeStanceChance  // src: PDB 1.10.155
-float CombatBehaviorContextCover::CalcChangeStanceChance()
-{
-  float chance = 0.0f;
-  if (spCoverLocation.m_pObject != nullptr && ucAttackFromCoverFailedCount <= 0)
-  {
-    chance = CombatAIFormulas_CalcCoverChangeStanceChance();
-    if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
-      chance = CombatAIFormulas_Approach(chance, DAT_142c48d60, DAT_143720de0);
-  }
-  return chance;
-}
-}   // namespace f4m_1411bab60
-
-// @f4 0x1411bb140
-// CombatBehaviorContextCover::CalcChangeCoverChance   combatbehaviorusecover.cpp:542
-namespace f4m_1411bb150 {
-float Lerp(float a, float b, float t);
-extern float DAT_1437212a8;
-
-class CombatAIFormulas
-{
-public:
-    static float CalcCoverChangeCoverChance();
-};
-
-class CombatBehaviorContextCover
-{
-public:
-    float CalcChangeCoverChance() const;
-
-    void* pCoverLocation;
-    char pad8[0x20 - 8];
-    uint8_t uiCoverAttempts;
-    uint8_t pad21;
-    bool bCoverExposed;
-};
-
-// src: PC_PDB_2019 0x1411bb150
-float CombatBehaviorContextCover::CalcChangeCoverChance() const
-{
-    float fResult = 0.0f;
-    if (pCoverLocation)
-    {
-        float fChance = CombatAIFormulas::CalcCoverChangeCoverChance();
-        if (fChance > fResult && (bCoverExposed || uiCoverAttempts > 0))
-            fResult = Lerp(fChance, 1.0f, DAT_1437212a8);
-        else
-            fResult = fChance;
-    }
-    return fResult;
-}
-}   // namespace f4m_1411bb150
-
-// @f4 0x1411bbba0
-// CombatBehaviorContextCover::CheckAtCoverLocation   combatbehaviorusecover.cpp:699
-namespace f4m_1411bbbb0 {
-// Same code as 0x14042bb70 (matched). Original name unknown.
-
-bool CombatBehaviorContextCover_CheckAtCoverLocation(void *const *block)
-{
-    return block[0] != 0;
-}
-}   // namespace f4m_1411bbbb0
-
 // @f4 0x1411bbbb0
 // CombatBehaviorContextCover::CheckShouldFail   combatbehaviorusecover.cpp:706
 namespace f4m_1411bbbc0 {
@@ -1949,35 +1840,6 @@ void CombatBehaviorCoverFlank::Update()
 }
 }   // namespace f4m_1411be890
 
-// @f4 0x1411bf180
-// CombatBehaviorCoverRush::SaveGame   combatbehaviorusecover.cpp:1453
-namespace f4m_1411bf190 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	Member10_Object k10;
-};
-
-void CombatObjectT_Save(unsigned __int64, unsigned __int64);
-void CombatObjectT_Save_2(unsigned __int64, unsigned __int64);
-void AITimer_SaveGame(void*, unsigned __int64);
-
-void CombatBehaviorCoverRush_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatObjectT_Save(auiArg1, apThis->u0);
-	CombatObjectT_Save_2(auiArg1, apThis->u8);
-	AITimer_SaveGame(&apThis->k10, auiArg1);
-}
-}   // namespace f4m_1411bf190
-
 // @f4 0x1411bf1d0
 // CombatBehaviorCoverRush::LoadGame   combatbehaviorusecover.cpp:1464
 namespace f4m_1411bf1e0 {
@@ -2214,19 +2076,6 @@ void CombatBehaviorCoverRush::StartPath() {
     pPath->Start();
 }
 }   // namespace f4m_1411bf280
-
-// @f4 0x1411bf9a0
-// CombatBehaviorCoverPairedRush::SaveGame   combatbehaviorusecover.cpp:1553
-namespace f4m_1411bf9b0 {
-void AITimer_SaveGame(void*, void*);
-void CombatObjectT_Save(void*, void*);
-
-void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apArg2)
-{
-    CombatObjectT_Save(apArg2, *reinterpret_cast<void**>(apArg1));
-    AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apArg2);
-}
-}   // namespace f4m_1411bf9b0
 
 // @f4 0x1411bf9e0
 // CombatBehaviorCoverPairedRush::LoadGame   combatbehaviorusecover.cpp:1563
@@ -2910,21 +2759,6 @@ void CombatBehaviorAttackFromCover::ProcessEvent(CombatSuppressiveFireRequest& a
 }
 }   // namespace f4m_1411c1290
 
-// @f4 0x1411c15c0
-// CombatBehaviorAttackFromCover::SaveGame   combatbehaviorusecover.cpp:1963
-namespace f4m_1411c15d0 {
-extern "C" void AITimer_SaveGame(void* self, void* arg);
-extern "C" void CombatObjectT_Save(void* self, void* arg);
-
-extern "C" void CombatBehaviorAttackFromCover_SaveGame(void* self, void* arg)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    AITimer_SaveGame(p + 4, arg);
-    AITimer_SaveGame(p + 0xc, arg);
-    CombatObjectT_Save(arg, *reinterpret_cast<void**>(p + 0x18));
-}
-}   // namespace f4m_1411c15d0
-
 // @f4 0x1411c1610
 // CombatBehaviorAttackFromCover::LoadGame   combatbehaviorusecover.cpp:1974
 namespace f4m_1411c1620 {
@@ -3326,35 +3160,6 @@ void CombatBehaviorWaitBehindCover::ProcessEvent(CombatSuppressiveFireRequest& a
     }
 }
 }   // namespace f4m_1411c1f20
-
-// @f4 0x1411c2050
-// CombatBehaviorWaitBehindCover::SaveGame   combatbehaviorusecover.cpp:2152
-namespace f4m_1411c2060 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	Member18_Object k18;
-};
-
-void AITimer_SaveGame(void*);
-void CombatObjectT_Save(unsigned __int64, unsigned __int64);
-
-void CombatBehaviorWaitBehindCover_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	AITimer_SaveGame(&apThis->k18);
-	CombatObjectT_Save(auiArg1, apThis->u10);
-	CombatObjectT_Save(auiArg1, apThis->u8);
-}
-}   // namespace f4m_1411c2060
 
 // @f4 0x1411c20a0
 // CombatBehaviorWaitBehindCover::LoadGame   combatbehaviorusecover.cpp:2163
@@ -3967,28 +3772,6 @@ bool CombatPathingGoalPolicyFindFlankCover_CheckAngle(AngleTester* self, WorldPo
 }
 }   // namespace f4m_1411c4730
 
-// @f4 0x1411c47a0
-// CombatPathingGoalPolicyFindFlankCover::IsGoal   combatbehaviorusecover.cpp:1264
-namespace f4m_1411c47b0 {
-extern uint64_t CombatPathingGoalPolicyFindCover_IsGoal(uint64_t, uint64_t);
-extern uint64_t CombatPathingGoalPolicyFindFlankCover_CheckAngle(uint64_t, uint64_t);
-
-uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t argument1,int64_t argument2)
-{
-  char value1;
-  uint64_t value2;
-
-  if (*(char *)(argument2 + 0x26) != '\x01') {
-    value1 = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(argument1), (uint64_t)(argument2 + 0x10)));
-    if (value1 == '\0') {
-      return 0;
-    }
-  }
-  value2 = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(argument1), (uint64_t)(argument2));
-  return value2;
-}
-}   // namespace f4m_1411c47b0
-
 // @f4 0x1411c47f0
 // CombatPathingGoalPolicyFindFlankCover::SaveGame   combatbehaviorusecover.cpp:1274
 namespace f4m_1411c4800 {
@@ -4011,32 +3794,6 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(uint64_t arg1, uint64_t 
     return value551;
 }
 }   // namespace f4m_1411c4800
-
-// @f4 0x1411c4850
-// CombatPathingGoalPolicyFindFlankCover::LoadGame   combatbehaviorusecover.cpp:1283
-namespace f4m_1411c4860 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-void CombatPathingGoalPolicyFindCover_LoadGame();
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void CombatPathingGoalPolicyFindFlankCover_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatPathingGoalPolicyFindCover_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-}
-}   // namespace f4m_1411c4860
 
 // @f4 0x1411c48b0
 // <lambda_8843e56172738e2a39e4ccafe3c3a3ec>::operator()   combatbehaviorusecover.cpp:1316
@@ -12568,52 +12325,6 @@ uint64_t CombatBehaviorBlindFireFromCover_ctor(uint64_t arg1)
     return arg1;
 }
 }   // namespace f4m_1411cace0
-
-// @f4 0x1411cae40
-// CombatBehaviorMoveInCover::CombatBehaviorMoveInCover   combatbehaviorusecover.cpp:189
-namespace f4m_1411cae50 {
-// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorMoveInCover {
-    const void* const* vtable;
-};
-
-// vtable of CombatBehaviorMoveInCover (src: RTTI)
-extern const void* const DAT_142d77970[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-
-// src: RTTI + STRING "MoveInCover": constructor of CombatBehaviorMoveInCover
-CombatBehaviorMoveInCover* ConstructCombatBehaviorMoveInCover(CombatBehaviorMoveInCover* tree)
-{
-    CombatBehaviorTree_ctor(tree, "MoveInCover");
-    tree->vtable = DAT_142d77970;
-    return tree;
-}
-}   // namespace f4m_1411cae50
-
-// @f4 0x1411cae70
-// CombatBehaviorTreeUseCover::CombatBehaviorTreeUseCover   combatbehaviorusecover.cpp:154
-namespace f4m_1411cae80 {
-// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
-struct CombatBehaviorTreeUseCover {
-    const void* const* vtable;
-};
-
-// vtable of CombatBehaviorTreeUseCover (src: RTTI)
-extern const void* const DAT_142d77838[];
-
-// CombatBehaviorTree base constructor (tree name).
-void CombatBehaviorTree_ctor(void* tree, const char* name);
-
-// src: RTTI + STRING "UseCover": constructor of CombatBehaviorTreeUseCover
-CombatBehaviorTreeUseCover* ConstructCombatBehaviorTreeUseCover(CombatBehaviorTreeUseCover* tree)
-{
-    CombatBehaviorTree_ctor(tree, "UseCover");
-    tree->vtable = DAT_142d77838;
-    return tree;
-}
-}   // namespace f4m_1411cae80
 
 // @f4 0x1411caea0
 // CombatBehaviorWaitBehindCover::CombatBehaviorWaitBehindCover   combatbehaviorusecover.h:242
@@ -24459,35 +24170,6 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
     } while (--count != 0);
 }
 }   // namespace f4m_1411d4e90
-
-// @f4 0x1411d4f90
-// CombatChangePositionPathController::LoadGame   combatbehaviorusecover.cpp:1604
-namespace f4m_1411d4fa0 {
-struct Stream_1411d4fa0;
-
-// src: RTTI (CombatChangePositionPathController, virtual slot 4)
-class CombatChangePositionPathController
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void CombatChangePositionPathController_LoadGame(Stream_1411d4fa0* stream);
-
-    char pad08[0x18 - 0x8];
-    uint32_t value;   // 0x18
-};
-
-void CombatPathController_LoadGame(CombatChangePositionPathController* self, Stream_1411d4fa0* stream);
-void BGSLoadGameBuffer_LoadDataEndian(Stream_1411d4fa0* stream, void* data, uint32_t size, uint32_t count);
-
-void CombatChangePositionPathController::CombatChangePositionPathController_LoadGame(Stream_1411d4fa0* stream)
-{
-    CombatPathController_LoadGame(this, stream);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
-}
-}   // namespace f4m_1411d4fa0
 
 // @f4 0x1411d50a0
 // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCover,CombatBehaviorContextBase> > >::QInstance   bstsingleton.h:412

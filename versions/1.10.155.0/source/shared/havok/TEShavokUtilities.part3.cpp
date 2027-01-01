@@ -54,35 +54,3 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned i
     return DAT_14372bee0 * fFactor * afBaseForce;
 }
 }   // namespace f4m_14063bb20
-
-// @f4 0x14063bd40
-// TESHavokUtilities::GetDamageForImpact   teshavokutilities.cpp:324
-namespace f4m_14063bd50 {
-extern float DAT_143727f08;
-extern float DAT_143727f20;
-extern float DAT_143727f38;
-extern float DAT_143727f50;
-extern float DAT_143727f68;
-extern float DAT_143727f80;
-extern float DAT_143727f98;
-extern float DAT_143727fb0;
-extern float DAT_143727fc8;
-
-float TESHavokUtilities_GetDamageForImpact(float value, float factor)
-{
-    float multiplier;
-    if (value < DAT_143727f08)
-        multiplier = 0.0f;
-    else if (value < DAT_143727f20)
-        multiplier = DAT_143727f50;
-    else if (value < DAT_143727f38)
-        multiplier = DAT_143727f68;
-    else
-        multiplier = DAT_143727f80;
-
-    float result = 0.0f;
-    if (factor > DAT_143727fc8)
-        result = DAT_143727fb0 * factor + DAT_143727f98;
-    return result * multiplier;
-}
-}   // namespace f4m_14063bd50

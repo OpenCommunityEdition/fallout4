@@ -77,8 +77,12 @@ template BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::BSTArrayIter
 template BSTEventSource<LocalMapCameraUpdate::Event>::BSTEventSource();
 template BSTEventSource<LocalMapPostRendered::Event>::BSTEventSource();
 template BSTEventSource<LocalMapRendered::Event>::BSTEventSource();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray();

@@ -426,36 +426,6 @@ ObjectRefHandle_140e0f990 FUN_140e0f990_Actor::Actor_GetInteractionHandle()
 }
 }   // namespace f4m_140e0f990
 
-// @f4 0x140e0fa20
-// Actor::SeatAvailableOnMount   actor_interaction.cpp:505
-namespace f4m_140e0fa30 {
-struct Condition {
-    virtual void Vfunc0();
-    virtual bool Evaluate(void* subject, void* extra);
-};
-
-struct Ref {
-    char pad[0x50];
-    Condition condition;
-};
-
-struct Handler;
-
-bool Actor_IsBeingRidden(Ref* ref);
-void* InteractionUtils_GetPassengerMountKeyword();
-bool PassengerInteraction_SeatIsAvailable(Handler* handler, Ref* ref, int flags);
-
-bool Actor_SeatAvailableOnMount(Handler* handler, Ref* ref)
-{
-    if (Actor_IsBeingRidden(ref)) {
-        void* subject = InteractionUtils_GetPassengerMountKeyword();
-        if (!ref->condition.Evaluate(subject, 0) || !PassengerInteraction_SeatIsAvailable(handler, ref, 0))
-            return false;
-    }
-    return true;
-}
-}   // namespace f4m_140e0fa30
-
 // @f4 0x140e0fd40
 // Actor::IsSeatOccupied   actor_interaction.cpp:515
 namespace f4m_140e0fd50 {

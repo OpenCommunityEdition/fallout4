@@ -1402,24 +1402,6 @@ void BSTArray_DestructItems(ElementTable_1403097d0* table, uint32_t index, uint3
 }
 }   // namespace f4m_1403097d0
 
-// @f4 0x140309910
-// REFR_LOCK::QLeveled   extradataobjects.h:367
-namespace f4m_140309920 {
-// Reasoned: bit 2 of the signed flag byte at 0x10.
-struct FUN_140309920_Object
-{
-    int32_t REFR_LOCK_QLeveled() const;
-
-    uint8_t unk00[0x10];
-    char    flags; // 0x10
-};
-
-int32_t FUN_140309920_Object::REFR_LOCK_QLeveled() const
-{
-    return ((uint32_t)flags & 4) >> 2;
-}
-}   // namespace f4m_140309920
-
 // @f4 0x1429c2b10
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_1429c2b20 {

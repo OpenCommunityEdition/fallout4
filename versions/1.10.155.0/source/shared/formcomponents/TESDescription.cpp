@@ -1,9 +1,12 @@
 #include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesdescription.h"
 #include "shared/formcomponents/tesdescription.local.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgslocalizedstring.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -22,6 +25,11 @@ const char *DescriptionReplaceTagsFunc::operator()(const char *apString, const c
 
 }  // namespace
 
+TESDescription::TESDescription() {
+    uiFileOffset = 0;
+    uiChunkOffset = 0;
+}
+
 void TESDescription::InitializeDataComponent() {
     uiFileOffset = 0;
     uiChunkOffset = 0;
@@ -36,4 +44,12 @@ void TESDescription::LoadDescriptionData(TESDescription *apDesc, TESFile *apFile
         apDesc->uiFileOffset = apFile->GetOffset();
         apDesc->uiChunkOffset = apFile->GetOffsetChunk();
     }
+}
+
+void TESDescription::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString, const TESForm *apForm) const {
+    if (TESDataHandler::QInstance().GetLoadingFiles())
+        return;
+    if (!apForm)
+        apForm = dynamic_cast<const TESForm *>(this);
+    LoadDescriptionFromFile(arOutString, apForm);
 }

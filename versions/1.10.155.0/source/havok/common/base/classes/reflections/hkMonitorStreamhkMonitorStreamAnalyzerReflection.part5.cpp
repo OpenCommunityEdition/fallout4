@@ -161,42 +161,6 @@ void* hkMonitorStreamColorTable_ColorPair_ctor(void* apArg1)
 }
 }   // namespace f4m_141aa9300
 
-// @f4 0x141aa95d0
-// hkMonitorStreamColorTable::`scalar deleting destructor'
-namespace f4m_141aa95e0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkMonitorStreamColorTable_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141aa95e0(hkObj* self, uint32_t flags) {
-    hkMonitorStreamColorTable_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141aa95e0
-
 // @f4 0x141aa9630
 // hkMonitorStreamStringMap::`scalar deleting destructor'
 namespace f4m_141aa9640 {

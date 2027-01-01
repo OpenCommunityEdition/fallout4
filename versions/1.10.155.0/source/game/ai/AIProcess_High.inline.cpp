@@ -135,6 +135,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 #ifdef BETAVERSION
 #include "bsanimation/bsanimationgraphevent.h"
 #endif
@@ -240,6 +241,7 @@ template BSTArrayIterator<QueuedDialogueType *>::~BSTArrayIterator();
 template BSTArrayIterator<AnimationSpeedInformationTypes::AnimationStateAdjustment>::~BSTArrayIterator();
 template BSTArrayIterator<AnimationSystemUtils::UtilsClipData>::~BSTArrayIterator();
 template BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>::~BSTDefaultScatterTable();
+template BSTEventSink<BGSEventProcessedEvent>::~BSTEventSink();
 template BSTEventSink<FirstThirdPersonSwitch::Event>::~BSTEventSink();
 template BSTHashMap<BGSKeyword const *, AITimeStamp, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword const *, AITimeStamp, BSTDefaultScatterTable<BGSKeyword const *, AITimeStamp>>>::~BSTHashMapBase();

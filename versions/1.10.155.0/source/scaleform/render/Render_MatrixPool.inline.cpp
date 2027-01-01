@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MatrixPool.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrix; } } }
+namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) HMatrixConstants; } } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) MatrixPool; } } }
 
 #include "scaleform/kernel/sf_list.h"

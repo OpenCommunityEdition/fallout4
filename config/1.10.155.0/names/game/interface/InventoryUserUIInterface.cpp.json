@@ -316,7 +316,6 @@
 "?ActorValueInfo_QAbbreviation@f4m_140af2080@@YAPEBDPEAUGameForm@1@@Z": "?QAbbreviation@ActorValueInfo@@QEBAPEBDXZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AssignStringHandle@f4m_140aecec0@@YAPEAPEAXPEAPEAXPEBD@Z": "??6BSFixedStringCS@@QEAAAEAV0@PEBD@Z",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_140af59f0@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_a62d061dbb2c6f1be78dd26b3d0c7a42>@@V<lambda_dcd76be2a372d1ee24ff1cace263f748>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_a62d061dbb2c6f1be78dd26b3d0c7a42>@@AEBV<lambda_dcd76be2a372d1ee24ff1cace263f748>@@@Z",
 "?BGSInventoryInterface_EquippedItemData_ctor@f4m_140af7360@@YAPEAUObject@1@PEAU21@@Z": "??0EquippedItemData@BGSInventoryInterface@@QEAA@XZ",
 "?BGSInventoryInterface_GetDisplayFullName@f4m_140af0b00@@YAPEBDPEAUInventoryInterface@1@PEBII@Z": "?GetDisplayFullName@BGSInventoryInterface@@QEBAPEBDAEBII@Z",
 "?BGSInventoryInterface_GetObjectA@f4m_140af1170@@YAPEAUObject@1@PEAX0@Z": "?GetObjectA@BGSInventoryInterface@@QEBAPEAVTESBoundObject@@AEBI@Z",

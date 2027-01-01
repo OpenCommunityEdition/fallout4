@@ -11,71 +11,6 @@
 #include <cstdint>
 #include <string.h>
 
-// @f4 0x140f8c780
-// AnimationObject::AnimationObject   animationobjects.cpp:53
-namespace f4m_140f8c790 {
-// src: PC_PDB_2019 0x140f8c790 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class TESObjectANIO;
-
-class SimpleAnimationGraphManagerHolder
-{
-protected:
-    SimpleAnimationGraphManagerHolder();
-    virtual ~SimpleAnimationGraphManagerHolder();
-    uint8_t pad08[0x10];
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    BSIntrusiveRefCounted() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a
-{
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct NiPointer_NiAVObject
-{
-    NiPointer_NiAVObject() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-};
-
-struct NiPointer_QueuedAnimationObject
-{
-    NiPointer_QueuedAnimationObject() : unk00(0) {}
-
-    uint64_t unk00;   // 00
-};
-
-class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
-{
-public:
-    AnimationObject();
-
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a hRef;   // 1C BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
-    TESObjectANIO* pTESAnimObject;   // 20
-    NiPointer_NiAVObject spLoaded3D;   // 28 NiPointer<NiAVObject>
-    NiPointer_QueuedAnimationObject spQueuedAnimObj;   // 30 NiPointer<QueuedAnimationObject>
-    unsigned __int64 BackupCheckOnRelease;   // 38
-    bool bAttachVisible;   // 40
-    bool bLoadOnFinishLoadSave;   // 41
-};
-
-AnimationObject::AnimationObject()
-    : SimpleAnimationGraphManagerHolder(), hRef(), pTESAnimObject(0), spLoaded3D(), spQueuedAnimObj(), BackupCheckOnRelease(0), bAttachVisible(false), bLoadOnFinishLoadSave(false)
-{
-}
-}   // namespace f4m_140f8c790
-
 // @f4 0x140f8c7d0
 // AnimationObject::AnimationObject   animationobjects.cpp:63
 namespace f4m_140f8c7e0 {
@@ -281,52 +216,6 @@ uint8_t* AnimationObject_op_assign(uint8_t* self, uint8_t* a1)
     return self;
 }
 }   // namespace f4m_140f8ca60
-
-// @f4 0x140f8cc00
-// AnimationObjects::AnimationObjects   animationobjects.cpp:160
-namespace f4m_140f8cc10 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Makes the one object of a class reachable through a global.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-template <class T, T** Instance>
-struct BSTSingletonSDM {
-    BSTSingletonSDM() { *Instance = static_cast<T*>(this); }
-};
-
-
-class AnimationObjects;
-// The one AnimationObjects.  src: reasoned (.data)
-extern AnimationObjects* DAT_1459d75c0;
-
-// The objects actors hold in their animations.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class AnimationObjects : public BSTSingletonSDM<AnimationObjects, &DAT_1459d75c0> {
-public:
-    AnimationObjects();
-
-    uint64_t unknown00;
-    BSTArray objects;
-    void* current;
-    uint32_t lowestIndex;
-    uint32_t unknown2c;
-};
-
-// src: modding community (Buffout 4 PDB)
-AnimationObjects::AnimationObjects() : current(0), lowestIndex(0x7fffffff), unknown2c(0)
-{
-}
-}   // namespace f4m_140f8cc10
 
 // @f4 0x140f8cc50
 // AnimationObjects::~AnimationObjects   animationobjects.cpp:165
@@ -1621,33 +1510,6 @@ BSVisitControl TraverseScenegraphAVObjects( NiAVObject* apAVObject, const TVisit
 template BSVisitControl TraverseScenegraphAVObjects<GraphVisitor>( NiAVObject* apAVObject, const GraphVisitor* visitor );
 }  // namespace BSVisit
 }   // namespace f4m_140f8f190
-
-// @f4 0x140f8f5d0
-// AnimationObject::`scalar deleting destructor'
-namespace f4m_140f8f5e0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class AnimationObject;
-
-void AnimationObject_dtor(AnimationObject* object);  // AnimationObject's destructor
-
-// src: RTTI (slot 0 of AnimationObject's vtable, .?AVAnimationObject@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
-{
-    AnimationObject_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f8f5e0
 
 // @f4 0x142ab3740
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

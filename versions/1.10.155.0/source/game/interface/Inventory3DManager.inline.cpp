@@ -1,23 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Inventory3DManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) EaseInEaseOutInterpolator;
-namespace nsInventory3DManager { class __declspec(dllexport) NewInventoryMenuItemMaterialSwapMaterialLoadTask; }
-namespace nsInventory3DManager { class __declspec(dllexport) NewInventoryMenuItemMaterialSwapTextureLoadTask; }
-class __declspec(dllexport) Inventory3DManager;
-namespace Interface3D { class __declspec(dllexport) Renderer; }
-namespace nsInventory3DManager { class __declspec(dllexport) NewInventoryMenuItemLoadTask; }
-class __declspec(dllexport) BGSTransform;
-class __declspec(dllexport) TESObjectLIGH;
-class __declspec(dllexport) TESBoundObject;
-
 #include <iosfwd>
 #include <string>
 #include <xmemory0>
 #include <xstddef>
 #include <xstring>
-#include "bsanimation/bshkbhkxdb.h"
-#include "bsanimation/bssubgraphdatatypes.h"
-#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
@@ -28,45 +15,36 @@ class __declspec(dllexport) TESBoundObject;
 #include "bscore/bstset.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
-#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
-#include "bsmain/bsnodevisitation.h"
-#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
-#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmenu/bstinterpolator.h"
-#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
-#include "bsresource/bsresourcestreamer.h"
 #include "bsresource/bsresourceutil.h"
 #include "bsshader/bsshaderdata.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bssystem/bsfixedstring.h"
-#include "bssystem/bstsmartpointer.h"
-#include "game/interface/interface3drenderer.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/inventory3dmanager.local.h"
-#include "game/interface/inventoryuseruiinterface.h"
-#include "game/misc/bgscreatedobjectmanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
-#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/misc/bgsinventoryitem.h"
-#include "shared/misc/globalfunc.h"
-#include "shared/tesforms/gameplay/bgsmaterialswap.h"
-#include "shared/tesforms/gameplay/bgstransform.h"
-#include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/objects/tesobject.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void GetCurrentRotationPositionFunctor<RotationPositionInfo>::operator()<RotationPositionInfo>(RotationPositionInfo &, RotationPositionInfo, RotationPositionInfo, float) const;
 template unsigned int BSCRC32::CRC<Inventory3DManager *>(Inventory3DManager *const &, unsigned int);
@@ -121,8 +99,12 @@ template GetCurrentRotationPositionFunctor<RotationPositionInfo>::GetCurrentRota
 template NiPointer<BSShaderTextureSet>::NiPointer(BSShaderTextureSet *);
 template NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::NiPointer();
 template BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::RHandleType(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> &&);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<Inventory3DManager *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry::HandleEntry(BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry &&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry::HandleEntry(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> &&, BSFixedString &&);
 template BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry::HandleEntry(BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry &&);
@@ -240,7 +222,6 @@ template BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTable
 template BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<Inventory3DManager *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>>, 8>>::GetOccupied(BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> const *);
 template BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> const *);
 template float BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, ::GetCurrentRotationPositionFunctor>::GetPercent();
-template TESForm * BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::GetPtr() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<Inventory3DManager *>::Hash(Inventory3DManager *const &) const;
 template BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<Inventory3DManager *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy> *, unsigned int);
 template BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -259,6 +240,7 @@ template NiPointer<NiAVObject> const & BSTScatterTableDefaultKVStorage<NiPointer
 template Inventory3DManager *const & BSTScatterTableEntry<Inventory3DManager *, Inventory3DManager *, ::BSTSetKeyValuePolicy>::QKey() const;
 template NiPointer<NiAVObject> const & BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template Inventory3DManager *const & BSTSetKeyValuePolicy<Inventory3DManager *, Inventory3DManager *>::QKey() const;
+template struct Emit<const BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1> & (nsInventory3DManager::NewInventoryMenuItemLoadTask::*)() const, &nsInventory3DManager::NewInventoryMenuItemLoadTask::QModelHandles>;
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry, 1> & BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::QRequestedHandles();
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1> const & BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::QRequestedHandles() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiNode *, BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode *>>>::QSize() const;

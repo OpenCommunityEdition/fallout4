@@ -4,7 +4,6 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nivectorextradata.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiVectorExtraData::NiVectorExtraData() {
     m_afVector[2] = 0.0f;
@@ -18,16 +17,6 @@ NiVectorExtraData::NiVectorExtraData(const float *pfVector4) {
     m_afVector[1] = pfVector4[1];
     m_afVector[2] = pfVector4[2];
     m_afVector[3] = pfVector4[3];
-}
-
-NiVectorExtraData::NiVectorExtraData(NiPoint3 kVector) {
-    float fValue = kVector.x;
-    float fValue2 = kVector.y;
-    float fValue3 = kVector.z;
-    m_afVector[3] = 0.0f;
-    m_afVector[0] = fValue;
-    m_afVector[1] = fValue2;
-    m_afVector[2] = fValue3;
 }
 
 void NiVectorExtraData::SetValue(const float *pfVector4) {
@@ -58,18 +47,6 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiVectorExtraData
-
-void NiVectorExtraData::LoadBinary(NiStream &kStream) {
-    NiExtraData::LoadBinary(kStream);
-    NiBinaryStream *in = &kStream.Istr();
-    in->Read(m_afVector, 4);
-    NiBinaryStream *in2 = &kStream.Istr();
-    in2->Read(&m_afVector[1], 4);
-    NiBinaryStream *in3 = &kStream.Istr();
-    in3->Read(&m_afVector[2], 4);
-    NiBinaryStream *in4 = &kStream.Istr();
-    in4->Read(&m_afVector[3], 4);
-}
 
 void NiVectorExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

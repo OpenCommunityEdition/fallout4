@@ -4,8 +4,51 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "game/ai/actor.h"
+#include "shared/ai/actorvalueowner.h"
+#include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgsentrypoint.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+extern SettingT<GameSettingCollection> fMoveWeightFactorSpeedPercentageMin;
+extern SettingT<GameSettingCollection> fMoveWeightMax;
+extern SettingT<GameSettingCollection> fMoveWeightMin;
+extern SettingT<GameSettingCollection> fMoveFlyWalkMult;
+namespace GamePlayFormulas { float GetActorWalkSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking); }
+extern SettingT<GameSettingCollection> fMoveFlyRunMult;
+namespace GamePlayFormulas { float GetActorRunSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking, bool abSprinting); }
+extern SettingT<GameSettingCollection> fLowLevelNPCBaseHealthMult;
+extern SettingT<GameSettingCollection> iLowLevelNPCMaxLevel;
+extern SettingT<GameSettingCollection> fMagicCostScale;
+extern SettingT<GameSettingCollection> fMagicDurMagBaseCostMult;
+extern SettingT<GameSettingCollection> fPotionT3AleMagMult;
+extern SettingT<GameSettingCollection> fPotionT3CalMagMult;
+extern SettingT<GameSettingCollection> fPotionT3RetMagMult;
+extern SettingT<GameSettingCollection> fActorSwimBreathTime;
+extern SettingT<GameSettingCollection> fLockMaxChance;
+extern SettingT<GameSettingCollection> fLockMinChance;
+extern SettingT<GameSettingCollection> fLockSkillBase;
+extern SettingT<GameSettingCollection> fLockSkillMult;
+extern SettingT<GameSettingCollection> fLockpickBrokenPicksMult;
+extern SettingT<GameSettingCollection> fLockpickSkillSweetSpotBase;
+extern SettingT<GameSettingCollection> fLockpickSkillSweetSpotMult;
+extern SettingT<GameSettingCollection> fSweetSpotAverage;
+extern SettingT<GameSettingCollection> fSweetSpotEasy;
+extern SettingT<GameSettingCollection> fSweetSpotHard;
+extern SettingT<GameSettingCollection> fSweetSpotVeryHard;
+extern SettingT<GameSettingCollection> fLockpickSkillPartialPickBase;
+extern SettingT<GameSettingCollection> fLockpickSkillPartialPickMult;
+extern SettingT<GameSettingCollection> fPartialPickAverage;
+extern SettingT<GameSettingCollection> fPartialPickEasy;
+extern SettingT<GameSettingCollection> fPartialPickHard;
+extern SettingT<GameSettingCollection> fPartialPickVeryHard;
+extern SettingT<GameSettingCollection> fLockpickBreakAdept;
+extern SettingT<GameSettingCollection> fLockpickBreakApprentice;
+extern SettingT<GameSettingCollection> fLockpickBreakExpert;
+extern SettingT<GameSettingCollection> fLockpickBreakMaster;
+extern SettingT<GameSettingCollection> fLockpickBreakSkillBase;
+extern SettingT<GameSettingCollection> fLockpickBreakSkillMult;
 extern SettingT<GameSettingCollection> fRechargeGoldMult;
 extern SettingT<GameSettingCollection> fPotionMortPestleMult;
 extern SettingT<GameSettingCollection> fPickpocketSkillUsesCurve;
@@ -470,6 +513,26 @@ SettingT<GameSettingCollection> fMoveWeightMax("fMoveWeightMax", 150.0f);
 SettingT<GameSettingCollection> fMoveEncumEffect("fMoveEncumEffect", 0.4f);
 SettingT<GameSettingCollection> fMoveEncumEffectNoWeapon("fMoveEncumEffectNoWeapon", 0.3f);
 SettingT<GameSettingCollection> fMoveWeightFactorSpeedPercentageMin("fMoveWeightFactorSpeedPercentageMin", 0.5f);
+
+namespace GamePlayFormulas {
+
+float GetHavokMovementMult(float afDrawnWeaponWeight) {
+    float fresult = 1.0f;
+    if (afDrawnWeaponWeight > 0.0f) {
+        float fweightC = fMoveWeightMax.uValue.f;
+        float w = afDrawnWeaponWeight;
+        if (w >= fweightC)
+            w = fweightC;
+        float lo = fMoveWeightMin.uValue.f;
+        if (!(w > lo))
+            w = lo;
+        fresult = (1.0f - (w - lo) / (fweightC - lo)) * (1.0f - fMoveWeightFactorSpeedPercentageMin.uValue.f) + fMoveWeightFactorSpeedPercentageMin.uValue.f;
+    }
+    return fresult;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fMoveCharWalkBase("fMoveCharWalkBase", 85.0f);
 SettingT<GameSettingCollection> fMoveFlyWalkMult("fMoveFlyWalkMult", 50.0f);
 SettingT<GameSettingCollection> fMoveFlyRunMult("fMoveFlyRunMult", 20.0f);
@@ -479,6 +542,18 @@ SettingT<GameSettingCollection> fSprintEncumbranceMult("fSprintEncumbranceMult",
 
 namespace GamePlayFormulas {
 
+float GetActorFlyWalkSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking) {
+    float flySpeed = GetActorWalkSpeed(apActor, afEquippedWeight, abSneaking);
+    float factor = fMoveFlyWalkMult.uValue.f;
+    return flySpeed * factor;
+}
+
+float GetActorFlyRunSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking, bool abSprinting) {
+    float flySpeed = GetActorRunSpeed(apActor, afEquippedWeight, abSneaking, abSprinting);
+    float factor = fMoveFlyRunMult.uValue.f;
+    return flySpeed * factor;
+}
+
 float GetActorMaxEncumbrance(float afStrength) {
     if (fActorStrengthEncumbranceMult.Float() * afStrength >= 0.0f)
         return fActorStrengthEncumbranceMult.Float() * afStrength;
@@ -487,6 +562,17 @@ float GetActorMaxEncumbrance(float afStrength) {
 
 float GetActorObjectDesirability(unsigned int aiValue) {
     return static_cast<float>(aiValue);
+}
+
+float CalcLowLevelNPCHealthMult(int aiCalcLevel) {
+    int count = iLowLevelNPCMaxLevel.uValue.i;
+    float fretval = 1.0f;
+    if (aiCalcLevel < count) {
+        float range = 1.0f - fLowLevelNPCBaseHealthMult.uValue.f;
+        float ratio = static_cast<float>(aiCalcLevel) / count;
+        fretval = ratio * range + fLowLevelNPCBaseHealthMult.uValue.f;
+    }
+    return fretval;
 }
 
 int CalcPCBaseHealth(int aiValue, int aiValue2) {
@@ -499,6 +585,48 @@ int BuyRecharge(float afMaxCharge, float afCurrentCharge) {
 
 float CalculatePotionStrength(float afMortorQuality, float afChance) {
     return fPotionMortPestleMult.Float() * afMortorQuality + afChance;
+}
+
+void CalculatePotionMagnitude(float &aiMagnitude, float afEffectCost, float afPotionStrength, int aiEquipment, bool bhostile,
+    float afRetortQuality, float afAlembicQuality, float afCalcinatorQuality, bool abPoison) {
+    float base = powf(afPotionStrength / afEffectCost / fMagicDurMagBaseCostMult.uValue.f, 1.0f / fMagicCostScale.uValue.f);
+    aiMagnitude = base;
+    switch (aiEquipment) {
+    case 1:
+        if (!bhostile) {
+            if (!abPoison)
+                aiMagnitude = base * afRetortQuality * fPotionT3RetMagMult.uValue.f + base;
+            break;
+        }
+    case 2:
+        if (bhostile && !abPoison)
+            aiMagnitude = base * afAlembicQuality * fPotionT3AleMagMult.uValue.f + base;
+        break;
+    case 4:
+        if (!bhostile && !abPoison) {
+            aiMagnitude = base * afRetortQuality * fPotionT3RetMagMult.uValue.f * afCalcinatorQuality * fPotionT3CalMagMult.uValue.f + base;
+            break;
+        }
+    case 3:
+        aiMagnitude = base * afCalcinatorQuality * fPotionT3CalMagMult.uValue.f + base;
+        break;
+    case 5:
+        if (bhostile && !abPoison)
+            aiMagnitude = base * afAlembicQuality * fPotionT3AleMagMult.uValue.f * afCalcinatorQuality * fPotionT3CalMagMult.uValue.f + base;
+        else
+            aiMagnitude = base * afCalcinatorQuality * fPotionT3CalMagMult.uValue.f + base;
+        break;
+    }
+}
+
+float SwimBreathTime(TESObjectREFR &arRef) {
+    TESObjectREFR *target = 0;
+    if (arRef.GetFormTypeAsChar() == 65)
+        target = &arRef;
+    float result = fActorSwimBreathTime.uValue.f;
+    if (target)
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_BREATH_TIMER, static_cast<Actor *>(target), &result);
+    return result;
 }
 
 float SwimBreathDamage(int aiMaxHealth) {
@@ -593,16 +721,82 @@ SettingT<GameSettingCollection> fLockSkillBase("fLockSkillBase", 0.0f);
 SettingT<GameSettingCollection> fLockSkillMult("fLockSkillMult", 12.0f);
 SettingT<GameSettingCollection> fLockMaxChance("fLockMaxChance", 1.0f);
 SettingT<GameSettingCollection> fLockMinChance("fLockMinChance", 0.0f);
+
+namespace GamePlayFormulas {
+
+float GetForceLockChance(float afPlayerPerception, int aiLockLevel) {
+    float v = fLockSkillMult.uValue.f * afPlayerPerception;
+    v += fLockSkillBase.uValue.f;
+    v -= aiLockLevel;
+    v *= 0.01f;
+    if (v >= fLockMaxChance.uValue.f)
+        v = fLockMaxChance.uValue.f;
+    float fValue = fLockMinChance.uValue.f;
+    if (v > fValue)
+        fValue = v;
+    return fValue;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> iHackingMinWords("iHackingMinWords", 6);
 SettingT<GameSettingCollection> iHackingMaxWords("iHackingMaxWords", 20);
 SettingT<GameSettingCollection> fLockpickXPRewardEasy("fLockpickXPRewardEasy", 30.0f);
 SettingT<GameSettingCollection> fLockpickXPRewardAverage("fLockpickXPRewardAverage", 40.0f);
 SettingT<GameSettingCollection> fLockpickXPRewardHard("fLockpickXPRewardHard", 50.0f);
 SettingT<GameSettingCollection> fLockpickXPRewardVeryHard("fLockpickXPRewardVeryHard", 60.0f);
+
+namespace GamePlayFormulas {
+
+float GetLockXPReward(LOCK_LEVEL aeLockLevel) {
+    float uResult = 0.0f;
+    switch (aeLockLevel) {
+    case LL_EASY:
+        uResult = 30.0f;
+        break;
+    case LL_AVERAGE:
+        uResult = 40.0f;
+        break;
+    case LL_HARD:
+        uResult = 50.0f;
+        break;
+    case LL_VERYHARD:
+        uResult = 60.0f;
+        break;
+    }
+    return uResult;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fSkillUsageLockPickEasy("fSkillUsageLockPickEasy", 2.0f);
 SettingT<GameSettingCollection> fSkillUsageLockPickAverage("fSkillUsageLockPickAverage", 3.0f);
 SettingT<GameSettingCollection> fSkillUsageLockPickHard("fSkillUsageLockPickHard", 4.0f);
 SettingT<GameSettingCollection> fSkillUsageLockPickVeryHard("fSkillUsageLockPickVeryHard", 5.0f);
+
+namespace GamePlayFormulas {
+
+float GetLockPickSkillUsage(unsigned int auiLockLevel) {
+    float uResult = 0.0f;
+    switch (auiLockLevel) {
+    case 0:
+        uResult = 2.0f;
+        break;
+    case 1:
+        uResult = 3.0f;
+        break;
+    case 2:
+        uResult = 4.0f;
+        break;
+    case 3:
+        uResult = 5.0f;
+        break;
+    }
+    return uResult;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fSkillUsageLockPickBroken("fSkillUsageLockPickBroken", 1.0f);
 
 namespace GamePlayFormulas {
@@ -620,18 +814,93 @@ SettingT<GameSettingCollection> fSweetSpotEasy("fSweetSpotEasy", 17.0f);
 SettingT<GameSettingCollection> fSweetSpotAverage("fSweetSpotAverage", 8.0f);
 SettingT<GameSettingCollection> fSweetSpotHard("fSweetSpotHard", 5.0f);
 SettingT<GameSettingCollection> fSweetSpotVeryHard("fSweetSpotVeryHard", 3.0f);
+
+namespace GamePlayFormulas {
+
+float GetSweetSpotAngle(float afPlayerSkill, unsigned int auiLockLevel, unsigned int auiNumPicksBroken, float afPerkBonuses) {
+    float fsweetSpotSetting = (fLockpickSkillSweetSpotMult.uValue.f * afPlayerSkill + fLockpickSkillSweetSpotBase.uValue.f) * afPerkBonuses;
+    float fsweetSpotSkillFactor = auiNumPicksBroken * fLockpickBrokenPicksMult.uValue.f;
+    float fbrokenPickFactor = 0.0f;
+    switch (auiLockLevel) {
+    case 0:
+        fbrokenPickFactor = fSweetSpotEasy.uValue.f;
+        break;
+    case 1:
+        fbrokenPickFactor = fSweetSpotAverage.uValue.f;
+        break;
+    case 2:
+        fbrokenPickFactor = fSweetSpotHard.uValue.f;
+        break;
+    case 3:
+        fbrokenPickFactor = fSweetSpotVeryHard.uValue.f;
+        break;
+    }
+    return fbrokenPickFactor * fsweetSpotSetting + fsweetSpotSkillFactor;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fLockpickSkillPartialPickBase("fLockpickSkillPartialPickBase", 1.0f);
 SettingT<GameSettingCollection> fLockpickSkillPartialPickMult("fLockpickSkillPartialPickMult", 0.0f);
 SettingT<GameSettingCollection> fPartialPickEasy("fPartialPickEasy", 26.0f);
 SettingT<GameSettingCollection> fPartialPickAverage("fPartialPickAverage", 26.0f);
 SettingT<GameSettingCollection> fPartialPickHard("fPartialPickHard", 26.0f);
 SettingT<GameSettingCollection> fPartialPickVeryHard("fPartialPickVeryHard", 26.0f);
+
+namespace GamePlayFormulas {
+
+float GetPartialPickAngle(float afPlayerSkill, unsigned int auiLockLevel) {
+    float fpartialPickSetting = fLockpickSkillPartialPickMult.uValue.f * afPlayerSkill + fLockpickSkillPartialPickBase.uValue.f;
+    float fpartialPickSkillFactor = 0.0f;
+    if (auiLockLevel) {
+        switch (auiLockLevel) {
+        case 1:
+            return fPartialPickAverage.uValue.f * fpartialPickSetting;
+        case 2:
+            return fPartialPickHard.uValue.f * fpartialPickSetting;
+        case 3:
+            return fPartialPickVeryHard.uValue.f * fpartialPickSetting;
+        default:
+            break;
+        }
+    } else {
+        fpartialPickSkillFactor = fPartialPickEasy.uValue.f;
+    }
+    return fpartialPickSkillFactor * fpartialPickSetting;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fLockpickBreakSkillBase("fLockpickBreakSkillBase", 1.0f);
 SettingT<GameSettingCollection> fLockpickBreakSkillMult("fLockpickBreakSkillMult", 0.005f);
 SettingT<GameSettingCollection> fLockpickBreakApprentice("fLockpickBreakApprentice", 1.0f);
 SettingT<GameSettingCollection> fLockpickBreakAdept("fLockpickBreakAdept", 0.75f);
 SettingT<GameSettingCollection> fLockpickBreakExpert("fLockpickBreakExpert", 0.5f);
 SettingT<GameSettingCollection> fLockpickBreakMaster("fLockpickBreakMaster", 0.25f);
+
+namespace GamePlayFormulas {
+
+float GetPickBreakSeconds(float afPlayerSkill, unsigned int auiLockLevel, float fPerkBonus) {
+    float flockBreakSecs = 0.0f;
+    switch (auiLockLevel) {
+    case 0:
+        flockBreakSecs = fLockpickBreakApprentice.uValue.f;
+        break;
+    case 1:
+        flockBreakSecs = fLockpickBreakAdept.uValue.f;
+        break;
+    case 2:
+        flockBreakSecs = fLockpickBreakExpert.uValue.f;
+        break;
+    case 3:
+        flockBreakSecs = fLockpickBreakMaster.uValue.f;
+        break;
+    }
+    return (fLockpickBreakSkillMult.uValue.f * afPlayerSkill + fLockpickBreakSkillBase.uValue.f) * (flockBreakSecs * fPerkBonus);
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> iSkillUsageSneakMinDetection("iSkillUsageSneakMinDetection", -18);
 SettingT<GameSettingCollection> iSkillUsageSneakFullDetection("iSkillUsageSneakFullDetection", 100);
 SettingT<GameSettingCollection> fSkillUsageSneakPerSecond("fSkillUsageSneakPerSecond", 0.5f);

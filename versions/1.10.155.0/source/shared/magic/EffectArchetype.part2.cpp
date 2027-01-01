@@ -4,44 +4,6 @@
 #include <cstring>
 #include <intrin.h>
 
-// @f4 0x14006c380
-// EffectArchetypes::GetArchetypeName   effectarchetype.cpp:167
-namespace f4m_14006c380 {
-struct E {
-    void* ptr;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-extern "C" E EffectArchetypes_Archetypes[];
-
-void* EffectArchetypes_GetArchetypeName(int idx)
-{
-    return EffectArchetypes_Archetypes[idx].ptr;
-}
-}   // namespace f4m_14006c380
-
-// @f4 0x14006c3a0
-// EffectArchetypes::GetFixedActorValue   effectarchetype.cpp:176
-namespace f4m_14006c3a0 {
-struct E {
-    void* ptr;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-extern "C" E DAT_1436cf0c8[];
-
-void* EffectArchetypes_GetFixedActorValue(int idx)
-{
-    return DAT_1436cf0c8[idx].ptr;
-}
-}   // namespace f4m_14006c3a0
-
 // @f4 0x14006c3c0
 // EffectArchetypes::IsFlagSet   effectarchetype.cpp:185
 namespace f4m_14006c3c0 {
@@ -59,78 +21,6 @@ bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask)
     return (DAT_1436cf0b8[index].flags & mask) != 0;
 }
 }   // namespace f4m_14006c3c0
-
-// @f4 0x14006c3e0
-// EffectArchetypes::GetEffectSettingFlags   effectarchetype.cpp:157
-namespace f4m_14006c3e0 {
-struct E {
-    void* ptr;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-extern "C" E EffectArchetypes_Archetypes[];
-
-void EffectArchetypes_GetEffectSettingFlags(int idx, uint32_t* out1, uint32_t* out2)
-{
-    *out1 = EffectArchetypes_Archetypes[idx].unk0c;
-    *out2 = EffectArchetypes_Archetypes[idx].unk10;
-}
-}   // namespace f4m_14006c3e0
-
-// @f4 0x14006c410
-// EffectArchetypes::GetAssociatedFormType   effectarchetype.cpp:194
-namespace f4m_14006c410 {
-struct Entry40 {
-    int value;
-    char pad[36];
-};
-
-extern "C" Entry40 DAT_1436cf0d0[];
-
-int EffectArchetypes_GetAssociatedFormType(int a1)
-{
-    return DAT_1436cf0d0[a1].value;
-}
-}   // namespace f4m_14006c410
-
-// @f4 0x14006c430
-// EffectArchetypes::InitArchetypeActorValuePointers   effectarchetype.cpp:108
-namespace f4m_14006c430 {
-void* BSTSingletonImplicit_QInstance();
-extern void* DAT_1436cf1b8;
-extern void* DAT_1436cf1e0;
-extern void* DAT_1436cf208;
-extern void* DAT_1436cf280;
-extern void* DAT_1436cf2f8;
-extern void* DAT_1436cf410;
-extern void* DAT_1436cf488;
-extern void* DAT_1436cf5a0;
-extern void* DAT_1436cf6b8;
-extern void* DAT_1436cf6e0;
-extern void* DAT_1436cf758;
-extern void* DAT_1436cf870;
-
-void EffectArchetypes_InitArchetypeActorValuePointers()
-{
-    DAT_1436cf1b8 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x10);
-    DAT_1436cf1e0 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x98);
-    DAT_1436cf208 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x10);
-    DAT_1436cf280 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x108);
-    DAT_1436cf2f8 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x168);
-    DAT_1436cf410 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x320);
-    DAT_1436cf488 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x98);
-    DAT_1436cf5a0 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0xd8);
-    DAT_1436cf6b8 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x98);
-    DAT_1436cf6e0 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x290);
-    DAT_1436cf758 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x98);
-    DAT_1436cf870 = *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x108);
-}
-}   // namespace f4m_14006c430
 
 // @f4 0x1429a3050
 // EffectArchetypes::`dynamic initializer for 'Archetypes''   effectarchetype.cpp:53

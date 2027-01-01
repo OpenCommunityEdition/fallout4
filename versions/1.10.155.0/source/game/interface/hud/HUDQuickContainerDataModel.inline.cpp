@@ -71,6 +71,7 @@ class __declspec(dllexport) InputEvent;
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
 #include "bscore/bsstring.h"
@@ -355,6 +356,7 @@ template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArra
 template BSTArrayIterator<InventoryUserUIInterfaceEntry>::~BSTArrayIterator();
 template BSTEventSink<ClearQuickContainerEvent>::~BSTEventSink();
 template BSTEventSink<OpenContainerMenuEventData>::~BSTEventSink();
+template BSTEventSink<TESContainerChangedEvent>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>::~BSTEventSink();

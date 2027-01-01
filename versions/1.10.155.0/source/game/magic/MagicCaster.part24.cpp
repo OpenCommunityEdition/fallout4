@@ -917,39 +917,6 @@ void* MagicCaster_PostCreationCallback_scalar_deleting_destructor(void* apArg1, 
 }
 }   // namespace f4m_140c69a60
 
-// @f4 0x140c69b20
-// bhkCharacterController::GetCollisionGroup   bhkcharactercontroller.h:565
-namespace f4m_140c69b30 {
-class CFilter
-{
-public:
-    CFilter();
-
-    unsigned int GetGroup() const { return uiFilter >> 16; }
-
-    unsigned int uiFilter;   // 0x0
-};
-
-class bhkNPCollisionObject
-{
-public:
-    CFilter GetCollisionFilterInfo() const;
-};
-
-class bhkCharacterController : public bhkNPCollisionObject
-{
-public:
-    unsigned int GetCollisionGroup() const;
-};
-
-// The group is the upper half of the filter.
-// src: PC_PDB_2019 0x140c69b30
-unsigned int bhkCharacterController::GetCollisionGroup() const
-{
-    return GetCollisionFilterInfo().GetGroup();
-}
-}   // namespace f4m_140c69b30
-
 // @f4 0x140c69cc0
 // ActorTargetCheck::IsValid   magiccaster.cpp:1950
 namespace f4m_140c69cd0 {

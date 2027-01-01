@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbnpCharacterController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpCharacterSurfaceInfo;
 class __declspec(dllexport) hkbCharacterController;
 class __declspec(dllexport) hkbnpCharacterController;
 class __declspec(dllexport) hkbDockingDriver;

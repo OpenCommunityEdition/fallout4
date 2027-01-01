@@ -3265,31 +3265,6 @@ V4a_1402a0640* op_times_3(V4a_1402a0640* self, float s, V4a_1402a0640* src)
 }
 }   // namespace f4m_1402a0640
 
-// @f4 0x1402a06d0
-// NiTransform::operator*   nitransform.h:198
-namespace f4m_1402a06e0 {
-struct __declspec(align(16)) V4a_1402a06e0 { float x, y, z, w; };
-struct __declspec(align(16)) M4_1402a06e0 { V4a_1402a06e0 c0, c1, c2, c3; };
-V4a_1402a06e0* NiTransform_op_times(M4_1402a06e0* m, V4a_1402a06e0* out, V4a_1402a06e0* v)
-{
-    __m128 vv = _mm_load_ps(&v->x);
-    __m128 c3 = _mm_load_ps(&m->c3.x);
-    __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
-    __m128 vx = _mm_shuffle_ps(vv, vv, 0x00);
-    __m128 vz = _mm_shuffle_ps(vv, vv, 0xaa);
-    __m128 p1 = _mm_mul_ps(vy, _mm_load_ps(&m->c1.x));
-    __m128 p0 = _mm_mul_ps(vx, _mm_load_ps(&m->c0.x));
-    __m128 p2 = _mm_mul_ps(vz, _mm_load_ps(&m->c2.x));
-    __m128 r = _mm_add_ps(p1, p0);
-    r = _mm_add_ps(r, p2);
-    __m128 vw = _mm_shuffle_ps(c3, c3, 0xff);
-    r = _mm_mul_ps(r, vw);
-    r = _mm_add_ps(r, c3);
-    _mm_store_ps(&out->x, r);
-    return out;
-}
-}   // namespace f4m_1402a06e0
-
 // @f4 0x1402a0920
 // std::_Func_impl<std::_Callable_obj<<lambda_df3f751e4063cc55eb9b1b40f2ea0816>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std:
 namespace f4m_1402a0930 {

@@ -78,7 +78,6 @@
 "?NMFM_InternalInstanceData_dtor@f4m_1409c53a0@@YAXPEAXH@Z": "??1NMFM_InternalInstanceData@?A0xd725aba8@@QEAA@XZ",
 "?NMFM_InternalInstanceData_scalar_deleting_destructor@f4m_1409c53a0@@YAPEAXPEAXH@Z": "??_GNMFM_InternalInstanceData@?A0xd725aba8@@QEAAPEAXI@Z",
 "?NonMorphFaceManagement_InitSDM@f4m_1409c43d0@@YAXXZ": "?InitSDM@NonMorphFaceManagement@@YAXXZ",
-"?NonMorphFaceManagement_InstanceData_ctor@f4m_1409c4350@@YAPEAXPEAX0@Z": "??0InstanceData@NonMorphFaceManagement@@QEAA@AEAU01@@Z",
 "?NonMorphFaceManagement_InstanceData_dtor@f4m_1409c4330@@YAXPEBQEAX@Z": "??1InstanceData@NonMorphFaceManagement@@QEAA@XZ",
 "?NonMorphFaceManagement_KillSDM@f4m_1409c4430@@YAXXZ": "?KillSDM@NonMorphFaceManagement@@YAXXZ",
 "?Push@?$EntryQueue@V?$Entry@PEAVLipSynchAnim@f4m_1409c4a10@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c4a10@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4a10@@@BSResource@3@@BSResource@2@@BSResource@f4m_1409c4a10@@@BSResource@f4m_1409c4a10@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@f4m_1409c4a10@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c4a10@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4a10@@@BSResource@3@@BSResource@2@@23@@Z": "?Push@?$EntryQueue@V?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@@Z",

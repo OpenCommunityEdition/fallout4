@@ -521,7 +521,9 @@ template hkRefPtr<hkbEventPayload>::hkRefPtr();
 template hkRefPtr<hkbFootIkDriverInfo>::hkRefPtr(hkRefPtr<hkbFootIkDriverInfo> const &);
 template hkRefPtr<hkbFootIkDriverInfo>::hkRefPtr(hkbFootIkDriverInfo *);
 template hkStringMap<int, hkContainerHeapAllocator>::hkStringMap();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<BSFixedString, short> *, BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData> *, BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>, BSTObjectArenaScrapAlloc, 32>::Page *);

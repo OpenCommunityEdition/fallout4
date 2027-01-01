@@ -2,5 +2,4 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-void NiOldAnimationConverter::Convert(NiStream &kStream, NiObject *pkObject) {
-}
+void NiOldAnimationConverter::Convert(NiStream &kStream, NiObject *pkObject) {}

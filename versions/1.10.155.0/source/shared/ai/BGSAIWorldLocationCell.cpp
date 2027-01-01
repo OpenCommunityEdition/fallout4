@@ -13,14 +13,6 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BGSAIWorldLocationInteriorCell::BGSAIWorldLocationInteriorCell() : pCell(0), Point(NiPoint3::ZERO) {}
 
-BGSAIWorldLocationInteriorCell *BGSAIWorldLocationInteriorCell::Allocate(TESObjectCELL *apCell) {
-    IAIWorldLocation *node = const_cast<IBSTCreator<IAIWorldLocation> *>(LocFactory)->Create();
-    static_cast<BGSAIWorldLocationInteriorCell *>(node)->pCell = apCell;
-    NiPoint3 unusedRotationInfo;
-    apCell->DetermineCOCPlacement(static_cast<BGSAIWorldLocationInteriorCell *>(node)->Point, unusedRotationInfo);
-    return static_cast<BGSAIWorldLocationInteriorCell *>(node);
-}
-
 IAIWorldLocation *BGSAIWorldLocationInteriorCell::Clone() const {
     AutoMemContext memContext(MC_AI_PROCESS, true, __FILE__, __LINE__);
     TESObjectCELL *pCell2 = pCell;

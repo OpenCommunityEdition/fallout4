@@ -21,6 +21,7 @@ class __declspec(dllexport) BGSProjectile;
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/magic/magiccaster.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/spellitem.h"
@@ -28,5 +29,14 @@ class __declspec(dllexport) BGSProjectile;
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template SpellItem * BSBetaDyncast<SpellItem *, TESForm *>(TESForm *);
 template TESNPC * BSBetaDyncast<TESNPC *, TESForm *>(TESForm *);
+template struct Emit<bool (HitData::*)(HitData::Flag) const, &HitData::IsFlagSet>;
+template struct Emit<SpellItem * (HitData::*)() const, &HitData::QCriticalEffect>;

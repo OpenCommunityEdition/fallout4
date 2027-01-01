@@ -31,6 +31,7 @@ class __declspec(dllexport) BGSGrassManager;
 class __declspec(dllexport) MainMenu;
 class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) BSMultiBoundNode;
+namespace BSDeferredDecal { class __declspec(dllexport) BSDFDecal; }
 namespace BSPrecomputedVisibility { class __declspec(dllexport) MultiCellVisibilityData; }
 class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSCullingProcess;
@@ -46,6 +47,7 @@ class __declspec(dllexport) BSOcclusionShape;
 class __declspec(dllexport) bhkWorld;
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) BSTaskThread;
 class __declspec(dllexport) BSRangeNode;
@@ -87,6 +89,7 @@ class __declspec(dllexport) CombatController;
 #include "bscore/bsttuple.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsstate.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"

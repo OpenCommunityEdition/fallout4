@@ -15,5 +15,9 @@
 "?NiBoolKeyautoloaderresult@f4m_142af1fd0@@3IA": "?NiBoolKeyautoloaderresult@@3HA",
 "?init_theNiBoolKeyautoloader@f4m_142af1fd0@@YAXXZ": "`dynamic initializer for 'theNiBoolKeyautoloader''",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"?NiBoolKey_LoadBinary@f4m_141c4d0a0@@YAX_K0@Z": "?LoadBinary@NiBoolKey@@IEAAXAEAVNiStream@@@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

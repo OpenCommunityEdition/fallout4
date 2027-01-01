@@ -41,5 +41,9 @@
 "?NiRTTI_ctor@f4m_142af3060@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?SaveBinary@f4m_141c6cb70@@YAXPEAUNiPSysBoxEmitterStreamView@1@AEAUPairStream@1@@Z": "?SaveBinary@NiPSysBoxEmitter@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af3060@@YAXXZ": "`dynamic initializer for 'NiPSysBoxEmitter::ms_RTTI''"
+},
+"6": {
+"?NiPSysBoxEmitter_LoadBinary@f4m_141c6cac0@@YAXPEAUNiPSysBoxEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysBoxEmitter@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysVolumeEmitter_LoadBinary@f4m_141c6cac0@@YAXPEAUNiPSysBoxEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z"
 }
 }

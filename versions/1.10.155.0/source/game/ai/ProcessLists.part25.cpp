@@ -28,26 +28,6 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 
-// @f4 0x140f02da0
-// IMovementControllerNPCFunctor::~IMovementControllerNPCFunctor   processlists.cpp:209
-namespace f4m_140f02db0 {
-// src: RTTI
-class IMovementControllerNPCFunctor
-{
-public:
-    IMovementControllerNPCFunctor() {}
-    virtual ~IMovementControllerNPCFunctor();
-
-    void IMovementControllerNPCFunctor_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void IMovementControllerNPCFunctor::IMovementControllerNPCFunctor_dtor()
-{
-    this->IMovementControllerNPCFunctor::IMovementControllerNPCFunctor();
-}
-}   // namespace f4m_140f02db0
-
 // @f4 0x140f02dc0
 // ActorRelativeToPlayer::GetNActors   processlists.cpp:639
 namespace f4m_140f02dd0 {
@@ -735,24 +715,6 @@ void ProcessLists_RemoveReference(Owner* self, const int32_t* value, int index)
     DAT_145ac8ed0.Unlock();
 }
 }   // namespace f4m_140f03950
-
-// @f4 0x140f03c40
-// ProcessLists::ProcessEvent   processlists.cpp:940
-namespace f4m_140f03c50 {
-// Reasoned: an event sink: handles events of kind 4; always continues.
-struct FUN_140f03c50_Sink
-{
-    void ProcessLists_RemoveStaleHandles(const int32_t* kind);
-    int32_t ProcessLists_ProcessEvent(const int32_t* kind);
-};
-
-int32_t FUN_140f03c50_Sink::ProcessLists_ProcessEvent(const int32_t* kind)
-{
-    if (*kind == 4)
-        ProcessLists_RemoveStaleHandles(kind);
-    return 0;
-}
-}   // namespace f4m_140f03c50
 
 // @f4 0x140f048f0
 // ProcessLists::QueueLowMovementMessage   processlists.cpp:925
@@ -1765,27 +1727,6 @@ void ProcessLists_ProcessSyncPositionQueue(Obj_140f06090* self) {
 }
 }   // namespace f4m_140f06090
 
-// @f4 0x140f060f0
-// ProcessLists::InitPackageLocationsStillWaitingP   processlists.cpp:3470
-namespace f4m_140f06100 {
-extern uint32_t DAT_145ac8ee8;
-
-bool ProcessLists_InitPackageLocationsStillWaitingP()
-{
-    return DAT_145ac8ee8 != 0;
-}
-}   // namespace f4m_140f06100
-
-// @f4 0x140f061f0
-// ProcessLists::GetAliveActorList   processlists.cpp:2626
-namespace f4m_140f06200 {
-// src: reasoned - address of subobject at 0x180
-void* ProcessLists_GetAliveActorList(void* self)
-{
-    return (char*)self + 0x180;
-}
-}   // namespace f4m_140f06200
-
 // @f4 0x140f06200
 // ProcessLists::InsertAliveActor   processlists.cpp:2720
 namespace f4m_140f06210 {
@@ -1899,17 +1840,6 @@ void ProcessLists::InsertAliveActor(BSPointerHandle<Actor> ahActor)
         AliveActorList.AddHead(ahActor);
 }
 }   // namespace f4m_140f06210
-
-// @f4 0x140f06300
-// ProcessLists::RemoveAliveActor   processlists.cpp:2730
-namespace f4m_140f06310 {
-void BSSimpleList_Remove(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void ProcessLists_RemoveAliveActor(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	BSSimpleList_Remove(auiArg0 + 0x180, auiArg1, 0, 0);
-}
-}   // namespace f4m_140f06310
 
 // @f4 0x140f064e0
 // ProcessLists::PopIdleChatterActorList   processlists.cpp:2634
@@ -2130,44 +2060,6 @@ void ProcessLists::InsertIdleChatterActorList(BSPointerHandle<Actor> ahActor)
 }
 }   // namespace f4m_140f066d0
 
-// @f4 0x140f06750
-// ProcessLists::RemoveIdleChatterActorList   processlists.cpp:2672
-namespace f4m_140f06760 {
-void BSSimpleList_Remove(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void ProcessLists_RemoveIdleChatterActorList(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	BSSimpleList_Remove(auiArg0 + 0x190, auiArg1, 0, 0);
-}
-}   // namespace f4m_140f06760
-
-// @f4 0x140f06770
-// ProcessLists::IsInIdleChatterActorList   processlists.cpp:2677
-namespace f4m_140f06780 {
-struct FUN_140f06780_Node
-{
-    uint32_t            item; // 0x00
-    FUN_140f06780_Node* next; // 0x08
-};
-
-// Reasoned: whether the list at 0x190 contains the item.
-struct FUN_140f06780_Object
-{
-    bool ProcessLists_IsInIdleChatterActorList(const uint32_t* item) const;
-
-    uint8_t            unk00[0x190];
-    FUN_140f06780_Node list; // 0x190
-};
-
-bool FUN_140f06780_Object::ProcessLists_IsInIdleChatterActorList(const uint32_t* item) const
-{
-    const FUN_140f06780_Node* node = &list;
-    while (node && node->item != *item)
-        node = node->next;
-    return node != NULL;
-}
-}   // namespace f4m_140f06780
-
 // @f4 0x140f068a0
 // ProcessLists::InsertRandomDialogueActorList   processlists.cpp:2700
 namespace f4m_140f068b0 {
@@ -2260,117 +2152,6 @@ void ProcessLists::InsertRandomDialogueActorList(ActorHandle ahActor)
     }
 }
 }   // namespace f4m_140f068b0
-
-// @f4 0x140f06990
-// ProcessLists::RemoveRandomDialogueActorList   processlists.cpp:2707
-namespace f4m_140f069a0 {
-void BSSimpleList_Remove(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void ProcessLists_RemoveRandomDialogueActorList(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	BSSimpleList_Remove(auiArg0 + 0x1a0, auiArg1, 0, 0);
-}
-}   // namespace f4m_140f069a0
-
-// @f4 0x140f069b0
-// ProcessLists::IsInRandomDialogueActorList   processlists.cpp:2713
-namespace f4m_140f069c0 {
-struct Node
-{
-    uint32_t value;
-    uint8_t unknown004[0x4];
-    Node* next;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x1a0];
-    Node head;
-};
-
-bool ProcessLists_IsInRandomDialogueActorList(Object* object, const uint32_t& value)
-{
-    Node* node = &object->head;
-    if (node != nullptr)
-    {
-        uint32_t target = value;
-        while (node != nullptr && node->value != target)
-            node = node->next;
-    }
-    return node != nullptr;
-}
-}   // namespace f4m_140f069c0
-
-// @f4 0x140f070c0
-// ProcessLists::EnableAI   processlists.cpp:2238
-namespace f4m_140f070d0 {
-void ProcessLists_TurnOffMovementinHigh();
-
-void ProcessLists_EnableAI(void *object, uint8_t value) {
-  *reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0x214) = value;
-  if (value) {
-    return;
-  }
-  ProcessLists_TurnOffMovementinHigh();
-}
-}   // namespace f4m_140f070d0
-
-// @f4 0x140f070e0
-// ProcessLists::ToggleAI   processlists.cpp:2248
-namespace f4m_140f070f0 {
-// Reasoned: flips the flag at 0x214; turning it off runs ProcessLists_TurnOffMovementinHigh.
-struct FUN_140f070f0_Object
-{
-    void ProcessLists_TurnOffMovementinHigh();
-    void ProcessLists_ToggleAI();
-
-    uint8_t unk000[0x214];
-    bool    flag; // 0x214
-};
-
-void FUN_140f070f0_Object::ProcessLists_ToggleAI()
-{
-    flag = !flag;
-    if (!flag)
-        ProcessLists_TurnOffMovementinHigh();
-}
-}   // namespace f4m_140f070f0
-
-// @f4 0x140f07100
-// ProcessLists::ToggleMovement   processlists.cpp:2256
-namespace f4m_140f07110 {
-// Reasoned: flips the flag at 0x215.
-struct FUN_140f07110_Object
-{
-    void ProcessLists_ToggleMovement();
-
-    uint8_t unk000[0x215];
-    bool    flag; // 0x215
-};
-
-void FUN_140f07110_Object::ProcessLists_ToggleMovement()
-{
-    flag = !flag;
-}
-}   // namespace f4m_140f07110
-
-// @f4 0x140f07120
-// ProcessLists::ToggleAnimation   processlists.cpp:2263
-namespace f4m_140f07130 {
-// Reasoned: flips the flag at 0x216.
-struct FUN_140f07130_Object
-{
-    void ProcessLists_ToggleAnimation();
-
-    uint8_t unk000[0x216];
-    bool    flag; // 0x216
-};
-
-void FUN_140f07130_Object::ProcessLists_ToggleAnimation()
-{
-    flag = !flag;
-}
-}   // namespace f4m_140f07130
 
 // @f4 0x140f07140
 // ProcessLists::UpdateHighListTargets   processlists.cpp:6600
@@ -3074,256 +2855,6 @@ bool ProcessLists::IsCrimeinGlobalCrimeList(Actor *apTarget, Actor *apCriminal,
 }
 }   // namespace f4m_140f0a9b0
 
-// @f4 0x140f0aba0
-// ProcessLists::RemoveCrimeGlobalCrimeList   processlists.cpp:3975
-namespace f4m_140f0abb0 {
-struct Item_140f0abb0
-{
-    uint32_t unk00;
-    int32_t  type; // 0x04
-};
-
-struct Handler_140f0abb0;
-void BSSimpleList_Remove_2(Handler_140f0abb0* handler, Item_140f0abb0*& item, void* a, void* b);
-
-struct Object_140f0abb0
-{
-    void ProcessLists_RemoveCrimeGlobalCrimeList(Item_140f0abb0* item);
-
-    uint8_t            unk00[0xc0];
-    Handler_140f0abb0* handlers[8]; // 0xc0
-};
-
-// Hands the item to the handler registered for its type.
-void Object_140f0abb0::ProcessLists_RemoveCrimeGlobalCrimeList(Item_140f0abb0* item)
-{
-    if (item)
-    {
-        int32_t type = item->type;
-        if (type >= 0 && type < 8)
-        {
-            Handler_140f0abb0* handler = handlers[type];
-            if (handler)
-            {
-                BSSimpleList_Remove_2(handler, item, NULL, NULL);
-            }
-        }
-    }
-}
-}   // namespace f4m_140f0abb0
-
-// @f4 0x140f0af00
-// ProcessLists::IsEnemyFactionofOtherCrime   processlists.cpp:3775
-namespace f4m_140f0af10 {
-class TESFaction;
-
-class Crime {
-public:
-    unsigned int iRefCount;
-    int ecrime;
-    unsigned int hCrimetarget;
-    unsigned int hCriminal;
-    bool breported;
-    void* pObjectStolen;
-    unsigned int iNumberstolen;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pOwnership;
-    unsigned int iCrimeNumber;
-    bool bguardrespond;
-    unsigned int iCrimeStamp;
-    float fCrimeTimeStamp;
-    unsigned int iCrimeGoldAdded;
-    TESFaction* pCrimeFaction;
-};
-
-class ProcessLists {
-public:
-    virtual void VirtualSlot00();
-
-    bool IsEnemyFactionofOtherCrime(TESFaction* apFaction, Crime* apCrime);
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
-    void* pUnknown68;
-    void* pUnknown70;
-    void* pUnknown78;
-    void* pUnknown80;
-    void* pUnknown88;
-    void* pUnknown90;
-    void* pUnknown98;
-    void* pUnknownA0;
-    void* pUnknownA8;
-    void* pUnknownB0;
-    void* pUnknownB8;
-    BSSimpleList<Crime*>* GlobalCrimeListArray[7];
-};
-
-// src: PC_PDB_2019 0x140f0af10
-bool ProcessLists::IsEnemyFactionofOtherCrime(TESFaction* apFaction, Crime* apCrime) {
-    bool bEnemy = false;
-    BSSimpleList<Crime*>* pList = GlobalCrimeListArray[3];
-    if (pList) {
-        for (BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
-            if (!pNode->m_pkNext && !pNode->m_item) {
-                break;
-            }
-            if (bEnemy) {
-                break;
-            }
-            Crime* pCrime = pNode->m_item;
-            if (pCrime != apCrime && pCrime->pCrimeFaction == apFaction) {
-                bEnemy = true;
-            }
-        }
-    }
-    if (!bEnemy) {
-        pList = GlobalCrimeListArray[4];
-        if (pList) {
-            for (BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
-                if (!pNode->m_pkNext && !pNode->m_item) {
-                    break;
-                }
-                if (bEnemy) {
-                    break;
-                }
-                Crime* pCrime = pNode->m_item;
-                if (pCrime != apCrime && pCrime->pCrimeFaction == apFaction) {
-                    bEnemy = true;
-                }
-            }
-        }
-    }
-    return bEnemy;
-}
-}   // namespace f4m_140f0af10
-
-// @f4 0x140f0b070
-// ProcessLists::GetCrimeinGlobalCrimeList   processlists.cpp:3906
-namespace f4m_140f0b080 {
-struct Item_140f0b080
-{
-    char pad00[0x48];
-    int32_t key;                // 0x48
-};
-
-struct Node_140f0b080
-{
-    Item_140f0b080* item;       // 0x00
-    Node_140f0b080* next;       // 0x08
-};
-
-class Owner_140f0b080
-{
-public:
-    Item_140f0b080* ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, int32_t key);
-
-    char pad00[0xc0];
-    Node_140f0b080* lists[8];   // 0xc0
-};
-
-Item_140f0b080* Owner_140f0b080::ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, int32_t key)
-{
-    if ((uint32_t)kind <= 7)
-    {
-        Node_140f0b080* node = lists[kind];
-        Item_140f0b080* result = 0;
-        while (node && node->item && !result)
-        {
-            Item_140f0b080* item = node->item;
-            node = node->next;
-            if (item && item->key == key)
-                result = item;
-        }
-        return result;
-    }
-    return 0;
-}
-}   // namespace f4m_140f0b080
-
-// @f4 0x140f0b200
-// ProcessLists::GetCrimeIndex   processlists.cpp:3988
-namespace f4m_140f0b210 {
-struct Node_140f0b210 {
-    uint64_t key;
-    Node_140f0b210* next;
-};
-
-struct Container_140f0b210 {
-    uint8_t unk00[0xC0];
-    Node_140f0b210* buckets[1];
-};
-
-extern "C" uint16_t ProcessLists_GetCrimeIndex(Container_140f0b210* self, int32_t index, uint64_t key)
-{
-    uint16_t count = 0;
-    Node_140f0b210* node = self->buckets[index];
-    for (;;) {
-        if (node == nullptr) {
-            return 0;
-        }
-        Node_140f0b210* next = node->next;
-        if (next == nullptr && node->key == 0) {
-            return 0;
-        }
-        if (key == node->key) {
-            return count;
-        }
-        ++count;
-        node = next;
-    }
-}
-}   // namespace f4m_140f0b210
-
-// @f4 0x140f0b250
-// ProcessLists::GetCrimeByIndex   processlists.cpp:4012
-namespace f4m_140f0b260 {
-// A singly linked list node (an empty list is one node with no item).
-struct Node_140f0b260
-{
-    void*           item; // 0x00
-    Node_140f0b260* next; // 0x08
-};
-
-struct Object_140f0b260
-{
-    void* ProcessLists_GetCrimeByIndex(int32_t list, uint16_t index) const;
-
-    uint8_t         unk00[0xc0];
-    Node_140f0b260* lists[8]; // 0xc0
-};
-
-// Returns the item at the index in one of the lists, or null.
-void* Object_140f0b260::ProcessLists_GetCrimeByIndex(int32_t list, uint16_t index) const
-{
-    uint16_t i = 0;
-    for (Node_140f0b260* node = lists[list]; node; node = node->next)
-    {
-        if (!node->next && !node->item)
-        {
-            return NULL;
-        }
-        if (i == index)
-        {
-            return node->item;
-        }
-        ++i;
-    }
-    return NULL;
-}
-}   // namespace f4m_140f0b260
-
 // @f4 0x140f0b660
 // ProcessLists::RemoveCrimeFactionCrime   processlists.cpp:3814
 namespace f4m_140f0b670 {
@@ -3932,30 +3463,6 @@ void ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR *apParentRef) {
   }
 }
 }   // namespace f4m_140f0d770
-
-// @f4 0x140f0d910
-// ProcessLists::AddTempEffect   processlists.cpp:4406
-namespace f4m_140f0d920 {
-extern void* TaskQueueInterface_pInstance;
-void TaskQueueInterface_QueueAddTempEffect(void*);
-
-void ProcessLists_AddTempEffect()
-{
-    TaskQueueInterface_QueueAddTempEffect(TaskQueueInterface_pInstance);
-}
-}   // namespace f4m_140f0d920
-
-// @f4 0x140f0d930
-// ProcessLists::RemoveTempEffect   processlists.cpp:4463
-namespace f4m_140f0d940 {
-extern void* TaskQueueInterface_pInstance;
-void TaskQueueInterface_QueueRemoveTempEffect(void*);
-
-void ProcessLists_RemoveTempEffect()
-{
-    TaskQueueInterface_QueueRemoveTempEffect(TaskQueueInterface_pInstance);
-}
-}   // namespace f4m_140f0d940
 
 // @f4 0x140f0daf0
 // ProcessLists::RemoveParticleTempEffectsFor3D   processlists.cpp:4538
@@ -4659,15 +4166,6 @@ void ProcessLists_Accumulate1stPersonEffects(void* arg) {
 }
 }   // namespace f4m_140f0e5d0
 
-// @f4 0x140f0e640
-// ProcessLists::PrintActorsInDialog   processlists.cpp:4859
-namespace f4m_140f0e650 {
-// Does nothing (an empty override or callback).
-void ProcessLists_PrintActorsInDialog()
-{
-}
-}   // namespace f4m_140f0e650
-
 // @f4 0x140f0f080
 // ProcessLists::AlertGuardsToPlayerResistingArrest   processlists.cpp:6552
 namespace f4m_140f0f090 {
@@ -4911,15 +4409,6 @@ void ProcessLists_ClearCachedFactionFightReactions(const ProcessLists_140f0f410*
 }
 }   // namespace f4m_140f0f410
 
-// @f4 0x140f0f730
-// ProcessLists::CleanUpHandleListsAndMaps   processlists.cpp:6079
-namespace f4m_140f0f740 {
-// Does nothing (an empty override or callback).
-void ProcessLists_CleanUpHandleListsAndMaps()
-{
-}
-}   // namespace f4m_140f0f740
-
 // @f4 0x140f0f740
 // ProcessLists::SaveGame   processlists.cpp:4936
 namespace f4m_140f0f750 {
@@ -5125,18 +4614,6 @@ void ProcessLists::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_140f0f8a0
-
-// @f4 0x140f0fa80
-// ProcessLists::InitLoadGame   processlists.cpp:4974
-namespace f4m_140f0fa90 {
-void ProcessLists_CalculateAliveActorList();
-
-void ProcessLists_InitLoadGame(void)
-{
-    ProcessLists_CalculateAliveActorList();
-    return;
-}
-}   // namespace f4m_140f0fa90
 
 // @f4 0x140f0fa90
 // ProcessLists::Revert   processlists.cpp:4981
@@ -11164,43 +10641,6 @@ int SuspendReferenceTempEffectFunctor_op_call(Closure_140f19640* c, Obj_140f1964
 }
 }   // namespace f4m_140f19640
 
-// @f4 0x140f19a40
-// `anonymous namespace'::MovementControllerAIAdapter::`scalar deleting destructor'
-namespace f4m_140f19a50 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
-class IMovementControllerNPCFunctor
-{
-public:
-    virtual ~IMovementControllerNPCFunctor() {}
-    virtual void Invoke() = 0;
-};
-
-class MovementControllerAIAdapter : public IMovementControllerNPCFunctor
-{
-public:
-    virtual ~MovementControllerAIAdapter() {}
-    virtual void Invoke() {}
-};
-
-MovementControllerAIAdapter* MovementControllerAIAdapter_scalar_deleting_destructor(MovementControllerAIAdapter* adapter, unsigned int flags)
-{
-    adapter->IMovementControllerNPCFunctor::~IMovementControllerNPCFunctor();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, adapter, false);
-    }
-    return adapter;
-}
-}   // namespace f4m_140f19a50
-
 // @f4 0x140f19b20
 // ProcessListMovementInterface::`scalar deleting destructor'
 namespace f4m_140f19b30 {
@@ -11311,24 +10751,6 @@ uint32_t BSTArray_Add_12(ActorProcessArray* this_)
     return index;
 }
 }   // namespace f4m_140f19cc0
-
-// @f4 0x140f1a4c0
-// LowListIndex::CheckTime   processlists.cpp:769
-namespace f4m_140f1a4d0 {
-extern "C" uint64_t BSPrecisionTimer_GetTimer();
-extern "C" uint64_t LowListIndex_Timer;
-extern "C" uint64_t DAT_145ac92f8;
-extern "C" uint8_t LowListIndex_bTimeout;
-
-extern "C" uint8_t LowListIndex_CheckTime(uint8_t flag)
-{
-    if (flag) {
-        int64_t delta = (int64_t)(BSPrecisionTimer_GetTimer() - LowListIndex_Timer);
-        LowListIndex_bTimeout = (delta > (int64_t)DAT_145ac92f8) ? 1 : 0;
-    }
-    return LowListIndex_bTimeout;
-}
-}   // namespace f4m_140f1a4d0
 
 // @f4 0x140f1a870
 // BSTObjectArena<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -11447,18 +10869,6 @@ void* ProcessListMovementInterface_GetMovementState(void* self, uint32_t id)
 	return result;
 }
 }   // namespace f4m_140f1ac90
-
-// @f4 0x140f1aec0
-// ProcessListMovementInterface::IsPlayerWaiting   processlists.cpp:6127
-namespace f4m_140f1aed0 {
-extern void* pPlayer_f;
-void PlayerCharacter_IsSleepingorResting(void*);
-
-void ProcessListMovementInterface_IsPlayerWaiting()
-{
-    PlayerCharacter_IsSleepingorResting(pPlayer_f);
-}
-}   // namespace f4m_140f1aed0
 
 // @f4 0x140f1b050
 // LowListIndex::Next   processlists.cpp:719

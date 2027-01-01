@@ -10,6 +10,13 @@
 #include "havok/common/internal/convexhull/hkplaneequationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::constructWithCopy<hkPlaneEquationUtil::IntersectionPoint>(hkPlaneEquationUtil::IntersectionPoint *, int, hkPlaneEquationUtil::IntersectionPoint const &, hkTrait::TraitBool<0>);
@@ -30,6 +37,8 @@ template hkArray<hkPlaneEquationUtil::hkpPlaneEqnIndexPair, hkContainerHeapAlloc
 template hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::~hkArrayBase();
 template hkArrayBase<hkPlaneEquationUtil::hkpPlaneEqnIndexPair>::~hkArrayBase();
 template hkInplaceArray<hkPlaneEquationUtil::hkpPlaneEqnIndexPair, 32, hkContainerHeapAllocator>::~hkInplaceArray();
+template struct Emit<hkBool (hkPlaneEquationUtil::VisitedEdge::*)(const hkPlaneEquationUtil::VisitedEdge &), &hkPlaneEquationUtil::VisitedEdge::operator==>;
+template struct Emit<hkBool (hkPlaneEquationUtil::hkpPlaneEqnIndexPair::*)(const hkPlaneEquationUtil::hkpPlaneEqnIndexPair &), &hkPlaneEquationUtil::hkpPlaneEqnIndexPair::operator==>;
 template hkPlaneEquationUtil::IntersectionPoint & hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::operator[](int);
 template void hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkPlaneEquationUtil::hkpPlaneEqnIndexPair>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -44,6 +53,9 @@ template int hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::getCapacity() 
 template int hkArrayBase<hkPlaneEquationUtil::VisitedEdge>::getCapacity() const;
 template int hkArrayBase<hkPlaneEquationUtil::hkpPlaneEqnIndexPair>::getCapacity() const;
 template int hkArrayBase<hkPlaneEquationUtil::IntersectionPoint>::getSize() const;
+template int hkArrayBase<hkPlaneEquationUtil::VisitedEdge>::indexOf(hkPlaneEquationUtil::VisitedEdge const &, int, int) const;
+template int hkArrayBase<hkPlaneEquationUtil::hkpPlaneEqnIndexPair>::indexOf(hkPlaneEquationUtil::hkpPlaneEqnIndexPair const &, int, int) const;
 template void hkArray<hkPlaneEquationUtil::IntersectionPoint, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::IntersectionPoint const &);
 template void hkArray<hkPlaneEquationUtil::VisitedEdge, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::VisitedEdge const &);
 template void hkArray<hkPlaneEquationUtil::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::pushBack(hkPlaneEquationUtil::hkpPlaneEqnIndexPair const &);
+template struct Emit<void (hkPlaneEquationUtil::IntersectionPoint::*)(), &hkPlaneEquationUtil::IntersectionPoint::sort>;

@@ -1,7 +1,10 @@
+#include "bscore/bstsingleton.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bsfixedstring.local.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortree.h"
+#include "game/ai/combat/combatbehaviortreemanager.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -42,6 +45,25 @@ void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode *apParent) {
     pParent = apParent;
 }
 
+CombatBehaviorTreeNode *CombatBehaviorTreeNode::FindChild(const BSFixedString &arID) const {
+    unsigned int i = uiChildCount;
+    unsigned int index = 0;
+    if (i) {
+        CombatBehaviorTreeNode **items = pChildArray;
+        CombatBehaviorTreeNode **item = items;
+        do {
+            if (operator==((*item)->Name, arID)) {
+                if (index != 0xFFFFFFFF)
+                    return items[index];
+                return 0;
+            }
+            ++index;
+            ++item;
+        } while (index < i);
+    }
+    return 0;
+}
+
 unsigned int CombatBehaviorTreeNode::FindChildIndex(const BSFixedString &arID) const {
     for (unsigned int i = 0; i < uiChildCount; ++i) {
         if (pChildArray[i]->Name == arID)
@@ -64,6 +86,15 @@ void CombatBehaviorTreeLinkNode::Enter(CombatBehaviorThread *apThread) const {
         apThread->SetStatus(CombatBehaviorThread::FAILED);
         apThread->Ascend();
     }
+}
+
+bool CombatBehaviorTreeLinkNode::Validate(const CombatBehaviorTreeNode *apNode) const {
+    bool bvalid = true;
+    if (apNode->QChildCount())
+        bvalid = false;
+    if (!BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance().FindTree(LinkName))
+        bvalid = false;
+    return bvalid;
 }
 
 const BSFixedString &CombatBehaviorTreeWrapperNode::GetName() const {

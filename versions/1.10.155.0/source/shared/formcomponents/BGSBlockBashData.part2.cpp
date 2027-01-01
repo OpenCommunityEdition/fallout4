@@ -49,37 +49,6 @@ extern "C" void BGSBlockBashData_InitComponent(Cls_140138e40* self, void* form)
 }
 }   // namespace f4m_140138e40
 
-// @f4 0x140138f00
-// BGSBlockBashData::CopyComponent   bgsblockbashdata.cpp:124
-namespace f4m_140138f10 {
-class BGSImpactDataSet;
-class BGSSoundDescriptorForm;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    void BGSBlockBashData_CopyComponent(BaseFormComponent* source);
-
-    BGSImpactDataSet* bashImpact;
-    BGSSoundDescriptorForm* blockSound;
-};
-
-void BGSBlockBashData::BGSBlockBashData_CopyComponent(BaseFormComponent* source)
-{
-    if (const BGSBlockBashData* data = dynamic_cast<BGSBlockBashData*>(source))
-    {
-        bashImpact = data->bashImpact;
-        blockSound = data->blockSound;
-    }
-}
-}   // namespace f4m_140138f10
-
 // @f4 0x140138f50
 // BGSBlockBashData::GetBlockBashDataForForm   bgsblockbashdata.cpp:171
 namespace f4m_140138f60 {

@@ -125,20 +125,5 @@
 "bhkCharacterController_fMinHurtfulMass": "?fMinHurtfulMass@bhkCharacterController@@1MA",
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "pPlayer": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
-},
-"7": {
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?bhkCharacterController_GetMinHurtfulMass@f4m_140c8a240@@YAMXZ": "?GetMinHurtfulMass@bhkCharacterController@@SAMXZ",
-"?bhkCharacterController_fMinHurtfulMass@f4m_140c8a240@@3MA": "?fMinHurtfulMass@bhkCharacterController@@1MA",
-"ActiveEffect_ctor": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"DAT_142d339a8": "??_7TelekinesisEffect@@6B@",
-"DAT_14372d8c8": "?fMagicTelekinesisThrow@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"DAT_14372da00": "?fMagicTelekinesisDualCastThrowMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"DAT_14372da30": "?fMagicTelekinesisDamageMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"DAT_14372da48": "?fMagicTelekinesisDualCastDamageMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"TelekinesisEffect_ctor": "??0TelekinesisEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"bhkCharacterController_fMinHurtfulMass": "?fMinHurtfulMass@bhkCharacterController@@1MA",
-"fBS2HkScaleSC_f": "fBS2HkScaleSC",
-"pPlayer": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 }
 }

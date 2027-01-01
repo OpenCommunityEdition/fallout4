@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) BSNavmeshEdgeHandle;
 struct __declspec(dllexport) BSNavmeshTriHandle;
+class __declspec(dllexport) BSNavmeshObstacleCoverData;
 class __declspec(dllexport) BSNavmeshCoverEdge;
 
 #include "bscore/bscoremath.h"
@@ -13,6 +14,7 @@ class __declspec(dllexport) BSNavmeshCoverEdge;
 #include "bshavok/bhkconvert.h"
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshhandles.h"
+#include "bspathfinding/bsnavmeshobstaclecutter.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.local.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -45,7 +47,9 @@ template BSTScatterTableDefaultKVStorage<BSNavmeshEdgeHandle, unsigned short>::B
 template BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSNavmeshEdgeHandle const &, unsigned short const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<PortalEdgeSwap, BSTArrayHeapAllocator>::~BSTArray();
 template BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::~BSTDefaultScatterTable();
@@ -106,6 +110,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshEdgeHandle, uns
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSNavmeshEdgeHandle, unsigned short>::SetValue(unsigned short const &);
 template void BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned short const &);
+template struct Emit<float (BSNavmeshObstacleCutter::Segment::*)() const, &BSNavmeshObstacleCutter::Segment::SqrLength>;
 
 #ifdef BETAVERSION
 template unsigned int SortedInsert<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator> &, ObstacleCoverEdgeSegment const &);

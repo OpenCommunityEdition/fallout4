@@ -293,4 +293,6 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Validate(C
 #ifdef BETAVERSION
 template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase>::AddMember<AITimer>(CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase>, AITimer> *);
 template CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase>, AITimer>::CombatStaticBlackboardMember(char const *);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 #endif

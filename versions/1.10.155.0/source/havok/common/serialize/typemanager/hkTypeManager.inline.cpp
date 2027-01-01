@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkTypeManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkFreeList;
 class __declspec(dllexport) hkTypeManager;
 
 #include "havok/common/base/container/array/hkarray.h"
@@ -18,6 +19,7 @@ class __declspec(dllexport) hkTypeManager;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/container/pointermultimap/hkmultimap.h"
+#include "havok/source/common/base/memory/allocator/freelist/hkfreelist.h"
 
 template <class Function, Function pFunction>
 struct Emit {

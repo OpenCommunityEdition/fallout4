@@ -10,58 +10,6 @@
 #include <new>
 #include <stdlib.h>
 
-// @f4 0x1409c5570
-// PassengerInteraction::PassengerInteraction   passengerinteraction.cpp:39
-namespace f4m_1409c5580 {
-extern const void* const DAT_142d10c88[];
-extern uint8_t* RefrInteraction_ctor(uint8_t*);
-
-// src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializePassengerInteraction(uint8_t* fields) {
-    RefrInteraction_ctor(fields);
-    *reinterpret_cast<const void* const**>(fields) = DAT_142d10c88;
-    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
-    return fields;
-}
-}   // namespace f4m_1409c5580
-
-// @f4 0x1409c55a0
-// PassengerInteraction::PassengerInteraction   passengerinteraction.cpp:47
-namespace f4m_1409c55b0 {
-extern const void* const DAT_142d10c88[];
-extern uint8_t* RefrInteraction_ctor_2(uint8_t*, void* input, void* context);
-
-// src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializePassengerInteraction_1409c55b0(uint8_t* fields, void* input, void* context) {
-    RefrInteraction_ctor_2(fields, input, context);
-    *reinterpret_cast<const void* const**>(fields) = DAT_142d10c88;
-    *reinterpret_cast<uint64_t*>(fields + 0x20) = 0;
-    return fields;
-}
-}   // namespace f4m_1409c55b0
-
-// @f4 0x1409c55d0
-// PassengerInteraction::QInteractMethod   passengerinteraction.cpp:62
-namespace f4m_1409c55e0 {
-class PassengerInteraction;
-
-unsigned int PassengerInteraction_QInteractMethod(const PassengerInteraction*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_1409c55e0
-
-// @f4 0x1409c55e0
-// PassengerInteraction::CanInteractionTeleport   passengerinteraction.cpp:621
-namespace f4m_1409c55f0 {
-class PassengerInteraction;
-
-bool PassengerInteraction_CanInteractionTeleport(const PassengerInteraction*)
-{
-    return false;
-}
-}   // namespace f4m_1409c55f0
-
 // @f4 0x1409c56e0
 // PassengerInteraction::ActorsGettingOnOrOff   passengerinteraction.cpp:73
 namespace f4m_1409c56f0 {
@@ -518,17 +466,6 @@ bool PassengerInteraction_SeatIsAvailable(void* owner, Provider_1409c5950* provi
     return succeeded;
 }
 }   // namespace f4m_1409c5950
-
-// @f4 0x1409c5a10
-// PassengerInteraction::QExpectedSitSleepState   passengerinteraction.cpp:66
-namespace f4m_1409c5a20 {
-class PassengerInteraction;
-
-unsigned int PassengerInteraction_QExpectedSitSleepState(const PassengerInteraction*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_1409c5a20
 
 // @f4 0x1409c5a20
 // PassengerInteraction::GetTargetActorHandle   passengerinteraction.cpp:267
@@ -2746,30 +2683,6 @@ uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
     return result;
 }
 }   // namespace f4m_1409c7ab0
-
-// @f4 0x1409c80b0
-// PassengerInteraction::`scalar deleting destructor'
-namespace f4m_1409c80c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void RefrInteraction_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PassengerInteraction_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    RefrInteraction_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409c80c0
 
 // @f4 0x1409c8150
 // BSTDerivedCreator<PassengerInteraction,RefrInteraction>::Create   bstcreatefactory.h:110

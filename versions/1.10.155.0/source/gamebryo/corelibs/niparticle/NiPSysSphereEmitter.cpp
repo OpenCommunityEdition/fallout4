@@ -5,14 +5,11 @@
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-NiPSysSphereEmitter::NiPSysSphereEmitter() {
-    m_fEmitterRadius = 0.0f;
-}
+NiPSysSphereEmitter::NiPSysSphereEmitter() : m_fEmitterRadius(0.0f) {}
 
 void NiPSysSphereEmitter::CopyMembers(NiPSysSphereEmitter *pkDest, NiCloningProcess &kCloning) {
     NiPSysVolumeEmitter::CopyMembers(pkDest, kCloning);
-    float fValue = m_fEmitterRadius;
-    pkDest->m_fEmitterRadius = fValue;
+    pkDest->m_fEmitterRadius = m_fEmitterRadius;
 }
 
 void NiPSysSphereEmitter::ProcessClone(NiCloningProcess &kCloning) {

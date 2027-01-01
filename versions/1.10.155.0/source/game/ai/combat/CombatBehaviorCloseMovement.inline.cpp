@@ -372,3 +372,8 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<Condi
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

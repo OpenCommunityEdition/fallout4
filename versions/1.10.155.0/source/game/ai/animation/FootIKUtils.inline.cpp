@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for FootIKUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) hkbCharacterSetup;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) hkbCharacter;
@@ -7,6 +8,7 @@ class __declspec(dllexport) hkbCharacter;
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/animation/footikutils.local.h"

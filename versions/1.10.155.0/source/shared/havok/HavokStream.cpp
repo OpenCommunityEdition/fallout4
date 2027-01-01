@@ -2,6 +2,7 @@
 #include "bshavok/bhkmultithreadedsystem.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfile.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/havok/havokstream.h"
 #include "shared/havok/havokstream.local.h"
 
@@ -48,6 +49,10 @@ HavokFileStreambufReader::~HavokFileStreambufReader() {
         delete pFile;
 }
 
+int HavokFileStreambufReader::read(void *apBuf, int aiBytes) {
+    return pFile->Read(apBuf, aiBytes);
+}
+
 int HavokFileStreambufReader::sysGetFileSize() {
     if (pFile)
         return pFile->GetSize();
@@ -57,6 +62,10 @@ int HavokFileStreambufReader::sysGetFileSize() {
 HavokFileStreambufWriter::~HavokFileStreambufWriter() {
     if (bOwned && pFile)
         delete pFile;
+}
+
+int HavokFileStreambufWriter::write(const void *apBuf, int aiBytes) {
+    return pFile->Write(apBuf, aiBytes);
 }
 
 void HavokFileStreambufWriter::flush() {}

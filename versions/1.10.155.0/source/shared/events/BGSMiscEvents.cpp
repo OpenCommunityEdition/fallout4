@@ -2,17 +2,11 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/bgslocation.h"
 
-BGSClearLocationEvent::BGSClearLocationEvent(BGSLocation *apLocation) {
-    pLocation = apLocation;
-}
+BGSClearLocationEvent::BGSClearLocationEvent(BGSLocation *apLocation) : pLocation(apLocation) {}
 
-BGSCureEvent::BGSCureEvent(TESForm *apInfection) {
-    pInfection = apInfection;
-}
+BGSCureEvent::BGSCureEvent(TESForm *apInfection) : pInfection(apInfection) {}
 
-BGSIncreaseLevelEvent::BGSIncreaseLevelEvent(unsigned int aiLevel) {
-    iLevel = aiLevel;
-}
+BGSIncreaseLevelEvent::BGSIncreaseLevelEvent(unsigned int aiLevel) : iLevel(aiLevel) {}
 
 BGSServedTime::BGSServedTime(unsigned int aiCrimegold, TESForm *apCrimeGroup, BGSLocation *apLocation, unsigned int aiDaysinJail) {
     iCrimeGold = aiCrimegold;
@@ -21,15 +15,8 @@ BGSServedTime::BGSServedTime(unsigned int aiCrimegold, TESForm *apCrimeGroup, BG
     pLocation = apLocation;
 }
 
-BGSEscapeJailEvent::BGSEscapeJailEvent(BGSLocation *apLocation, TESForm *apCrimeGroup) {
-    pLocation = apLocation;
-    pCrimeGroup = apCrimeGroup;
-}
+BGSEscapeJailEvent::BGSEscapeJailEvent(BGSLocation *apLocation, TESForm *apCrimeGroup) : pLocation(apLocation), pCrimeGroup(apCrimeGroup) {}
 
-BGSLocationLoadedStoryEvent::BGSLocationLoadedStoryEvent(BGSLocation *apLocation) {
-    pLocation = apLocation;
-}
+BGSLocationLoadedStoryEvent::BGSLocationLoadedStoryEvent(BGSLocation *apLocation) : pLocation(apLocation) {}
 
-BGSStartQuestEvent::BGSStartQuestEvent(TESForm *apQuest) {
-    pQuest = apQuest;
-}
+BGSStartQuestEvent::BGSStartQuestEvent(TESForm *apQuest) : pQuest(apQuest) {}

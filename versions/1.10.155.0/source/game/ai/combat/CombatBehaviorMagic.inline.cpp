@@ -194,3 +194,8 @@ template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::V
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

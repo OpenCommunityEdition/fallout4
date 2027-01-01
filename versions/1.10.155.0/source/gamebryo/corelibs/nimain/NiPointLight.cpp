@@ -4,12 +4,6 @@
 #include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-NiPointLight::NiPointLight() {
-    m_fAtten0 = 0.0f;
-    m_fAtten1 = 1.0f;
-    m_fAtten2 = 2.0f;
-}
-
 void NiPointLight::CopyMembers(NiPointLight *pDest, NiCloningProcess &kCloning) {
     NiLight::CopyMembers(pDest, kCloning);
     pDest->m_fAtten0 = m_fAtten0;

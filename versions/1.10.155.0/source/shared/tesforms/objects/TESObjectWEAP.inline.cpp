@@ -40,9 +40,12 @@ class __declspec(dllexport) TESRace;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/projectile.h"
+#include "game/ai/combat/vats.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -206,6 +209,7 @@ template BSTScrapSet<SubgraphIdentifier>::Entry const & BSTScrapSet<SubgraphIden
 template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(SubgraphIdentifier const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(MELEE_ATTACK_SPEED const &);
+template bool BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BGSMod::Property::Bridge<TESObjectWEAP::InstanceData>::Entry::operator==(char const *) const;
 template bool BSTArrayConstIterator<BSTEventSink<WeaponFiredEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<WeaponFiredEvent> *> const &) const;
 template bool NiPointer<Projectile>::operator!=(Projectile *) const;
@@ -277,6 +281,7 @@ template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet
 template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, MELEE_ATTACK_SPEED const &);
 template void BSTEventSource<WeaponFiredEvent>::Notify(WeaponFiredEvent const &);
+template struct Emit<const NiPointer<Actor> & (VATS::*)() const, &VATS::QAttacker>;
 template unsigned char const * BSStreamer::StaticAllocator<10>::QBuffer() const;
 template unsigned char const * BSStreamer::StaticAllocator<312>::QBuffer() const;
 template unsigned char const * BSStreamer::StaticAllocator<32>::QBuffer() const;
@@ -293,6 +298,7 @@ template unsigned int BSStreamer::StaticAllocator<312>::QMaxSize();
 template unsigned int BSStreamer::StaticAllocator<32>::QMaxSize();
 template char const * BGSMod::Property::Bridge<TESObjectWEAP::InstanceData>::Entry::QName() const;
 template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
+template struct Emit<const NiPointer<Actor> & (VATS::*)() const, &VATS::QStranger>;
 template BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template MELEE_ATTACK_SPEED const & BSTScatterTableDefaultKVStorage<unsigned int, MELEE_ATTACK_SPEED>::QValue() const;
 template MELEE_ATTACK_SPEED const & BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage>::QValue() const;

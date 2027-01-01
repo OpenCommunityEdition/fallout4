@@ -26,5 +26,11 @@
 "?Restore@ContextSave_NiPSysDragModifier_CreateClone@f4m_141c6ef50@@QEAAXXZ": "?CreateClone@NiPSysDragModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?etMemContextS@f4m_141c6ef50@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af3220@@YAXXZ": "`dynamic initializer for 'NiPSysDragModifier::ms_RTTI''"
+},
+"2": {
+"?NiPSysDragModifier_LoadBinary@f4m_141c6f090@@YAXPEAUNiPSysDragModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysDragModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysModifier_LoadBinary@f4m_141c6f090@@YAXPEAUNiPSysDragModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPoint3_LoadBinary@f4m_141c6f090@@YAXPEAVNiPoint3@@PEAUNiStream@1@@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"?NiStream_ReadLinkID@f4m_141c6f090@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ"
 }
 }

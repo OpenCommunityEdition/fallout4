@@ -55,55 +55,6 @@ void AlchemyItem::TESTexture_InitializeDataComponent() {
 }
 }   // namespace f4m_140169100
 
-// @f4 0x140169190
-// TESTexture::CopyComponent   testexture.cpp:110
-namespace f4m_1401691a0 {
-struct FixedString
-{
-    const char* text;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESTexture : public BaseFormComponent
-{
-public:
-    FixedString path;
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-FixedString* BSFixedString_op_assign(FixedString* destination, const FixedString& source);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t next)
-    {
-        previous = etMemContextS;
-        etMemContextS = next;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* source)
-{
-    AllocationContextScope scope;
-    scope.Enter(0x62);
-    if (const TESTexture* texture = dynamic_cast<const TESTexture*>(source))
-        BSFixedString_op_assign(&destination->path, texture->path);
-    scope.Leave();
-}
-}   // namespace f4m_1401691a0
-
 // @f4 0x140169220
 // TESTexture::CompareComponent   testexture.cpp:124
 namespace f4m_140169230 {
@@ -307,38 +258,6 @@ uint64_t TESTexture_GetTextureNameLength(uint64_t arg1)
     return callResult1;
 }
 }   // namespace f4m_140169630
-
-// @f4 0x140169660
-// TESTexture::GetTextureName   testexture.cpp:601
-namespace f4m_140169670 {
-// Pooled engine string.
-struct BSFixedString {
-    const char* BSFixedString_QString() const;
-
-    void* data;
-};
-
-// Form component holding a texture path.  src: RTTI (class name)
-class TESTexture {
-public:
-    virtual ~TESTexture();
-
-    BSFixedString textureName;
-};
-
-const char* TESBipedModelForm_GetIcon(TESForm* form, void* owner);
-
-// Returns the form's texture path when it has a texture component, otherwise its model path or an empty string.
-const char* TESTexture_GetTextureName(TESForm* form, void* owner)
-{
-    TESTexture* texture = dynamic_cast<TESTexture*>(form);
-    if (!texture) {
-        const char* path = TESBipedModelForm_GetIcon(form, owner);
-        return path ? path : "";
-    }
-    return texture->textureName.BSFixedString_QString();
-}
-}   // namespace f4m_140169670
 
 // @f4 0x1401696e0
 // TESTexture::GetMessageIconName   testexture.cpp:619

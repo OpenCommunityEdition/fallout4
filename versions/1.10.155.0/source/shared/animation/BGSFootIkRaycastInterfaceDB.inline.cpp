@@ -4,6 +4,7 @@ class __declspec(dllexport) BSIFootIkRaycastInterfaceDB;
 class __declspec(dllexport) hkaRaycastInterface;
 class __declspec(dllexport) hkbSpatialQueryInterface;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BShkbAnimationGraph;
 class __declspec(dllexport) TESRace;
 #ifdef BETAVERSION
@@ -24,6 +25,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"

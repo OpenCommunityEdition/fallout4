@@ -759,14 +759,6 @@ uint16_t& hkSkinnedMeshShape_addBoneSet(void* location, uint16_t& value)
 }
 }   // namespace f4m_141f59410
 
-// @f4 0x141f59410
-// hkSkinnedMeshShape::addPart   hkskinnedmeshshape.h:143
-namespace f4m_141f59420 {
-// Empty stub: returns immediately without touching any state.
-void hkSkinnedMeshShape_addPart() {
-}
-}   // namespace f4m_141f59420
-
 // @f4 0x141f59840
 // hkSkinnedMeshShape::Part::less   hkskinnedmeshshape.h:72
 namespace f4m_141f59850 {

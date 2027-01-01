@@ -248,12 +248,3 @@ CountedEntry* CountedList::TESContainer_AddObject(const void* key, uint32_t amou
     return entry;
 }
 }   // namespace f4m_14014e9d0
-
-// @f4 0x14014ed60
-// TESContainer::AddDuplicateObject   tescontainer.cpp:970
-namespace f4m_14014ed70 {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int DAT_1438cce00;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap DAT_1438cc980;
-// src: PC_PDB_2019 0x14014ed70
-class TESBoundObject;class ContainerItemExtra;class ContainerObject{public:int i_count;TESBoundObject*pObj;ContainerItemExtra*pItemExtra;ContainerObject():i_count(1),pObj(0),pItemExtra(0){}void Copy(ContainerObject*);};class TESContainer{public:virtual ~TESContainer();ContainerObject**pContainerObjectsA;unsigned uiNumContainerObjects;void AddDuplicateObject(ContainerObject*);protected:void AddToHead(ContainerObject*);};
-void TESContainer::AddDuplicateObject(ContainerObject*pCObj){if(pCObj){Tag tag(0x62);if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);void*memory=DAT_1438cc980.MemoryManager_Allocate(sizeof(ContainerObject),0,false);ContainerObject*copy=memory?new(memory)ContainerObject:0;copy->Copy(pCObj);AddToHead(copy);}}
-}   // namespace f4m_14014ed70

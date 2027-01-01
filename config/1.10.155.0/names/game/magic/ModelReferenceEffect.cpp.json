@@ -157,7 +157,6 @@
 "?ReferenceEffect_GetAttachRoot@ReferenceEffect@f4m_140c757e0@@QEAAPEAVNiAVObject@2@XZ": "?GetAttachRoot@ReferenceEffect@@UEAAPEAVNiAVObject@@XZ",
 "?ReferenceEffect_GetTargetActor@TargetTracker@f4m_140c75e80@@QEAAPEAVActor@2@XZ": "?GetTargetActor@ReferenceEffect@@QEAAPEAVActor@@XZ",
 "?ReferenceEffect_GetTargetActor@f4m_140c76270@@YAPEAUModelReferenceModel@1@PEAVModelReferenceEffectBase@1@@Z": "?GetTargetActor@ReferenceEffect@@QEAAPEAVActor@@XZ",
-"?ReferenceEffect_QTarget@Object_140c76d40@f4m_140c76d40@@QEAA?AUHandle_140c76d40@2@XZ": "?QTarget@ReferenceEffect@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?ReferenceEffect_UpdateParentCell@ReferenceEffect@f4m_140c757c0@@QEAAXPEAVNiAVObject@2@@Z": "?UpdateParentCell@ReferenceEffect@@UEAAXPEAVNiAVObject@@@Z",
 "?ReferenceEffect_ctor@f4m_140c74890@@YAXPEAX@Z": "??0ReferenceEffect@@QEAA@XZ",
 "?ReferenceEffect_ctor_2@f4m_140c74950@@YAXPEAX0@Z": "??0ReferenceEffect@@QEAA@AEAVReferenceEffectController@@@Z",

@@ -4,5 +4,9 @@
 "?CreateFromData@NiBox@f4m_141bfb590@@QEAAXGPEBVNiPoint3@2@@Z": "?CreateFromData@NiBox@@QEAAXGPEBVNiPoint3@@@Z",
 "?EigenSolveSymmetric@NiMatrix3@f4m_141bfb590@@QEAAXQEAMQEAVNiPoint3@2@@Z": "?EigenSolveSymmetric@NiMatrix3@@QEAAXQEAMQEAVNiPoint3@@@Z",
 "NiMatrix3_ZERO": "?ZERO@NiMatrix3@@2V1@B"
+},
+"3": {
+"NiBox_LoadBinary": "?LoadBinary@NiBox@@QEAAXAEAVNiStream@@@Z",
+"NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
 }
 }

@@ -546,81 +546,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_5(void)
 }
 }   // namespace f4m_14081d440
 
-// @f4 0x14081d440
-// IAnimationGraphManagerHolder::Retarget3D   ianimationgraphmanagerholder.cpp:315
-namespace f4m_14081d450 {
-void IAnimationGraphManagerHolder_SetAnimationGraphTargets();
-
-void IAnimationGraphManagerHolder_Retarget3D(void)
-{
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets();
-    return;
-}
-}   // namespace f4m_14081d450
-
-// @f4 0x14081d450
-// IAnimationGraphManagerHolder::IAnimationGraphManagerHolder   ianimationgraphmanagerholder.cpp:29
-namespace f4m_14081d460 {
-struct DispatchObject14081d460 { const void* dispatch; };
-extern const char DAT_142d05d68[];
-
-DispatchObject14081d460* IAnimationGraphManagerHolder_ctor(DispatchObject14081d460* self)
-{
-    self->dispatch = DAT_142d05d68;
-    return self;
-}
-}   // namespace f4m_14081d460
-
-// @f4 0x14081d470
-// IAnimationGraphManagerHolder::~IAnimationGraphManagerHolder   ianimationgraphmanagerholder.cpp:34
-namespace f4m_14081d480 {
-// src: RTTI
-class IAnimationGraphManagerHolder
-{
-public:
-    IAnimationGraphManagerHolder() {}
-    virtual ~IAnimationGraphManagerHolder();
-
-    void IAnimationGraphManagerHolder_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_dtor()
-{
-    this->IAnimationGraphManagerHolder::IAnimationGraphManagerHolder();
-}
-}   // namespace f4m_14081d480
-
-// @f4 0x14081d490
-// IAnimationGraphManagerHolder::InitializeGraph   ianimationgraphmanagerholder.cpp:112
-namespace f4m_14081d4a0 {
-class UpdateArgument;
-
-// src: reasoned name. An object updated through its virtuals at slots 8 and 9.
-class TwoSlotObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Prepare();  // slot 0x8
-    virtual void Apply(UpdateArgument* argument);  // slot 9
-
-    void IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* argument);
-};
-
-// Prepares the object (slot 8), then applies the argument (slot 9).
-void TwoSlotObject::IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* argument)
-{
-    Prepare();
-    Apply(argument);
-}
-}   // namespace f4m_14081d4a0
-
 // @f4 0x14081d4d0
 // IAnimationGraphManagerHolder::InitializeGraphManager   ianimationgraphmanagerholder.cpp:122
 namespace f4m_14081d4e0 {
@@ -1135,24 +1060,6 @@ bool IAnimationGraphManagerHolder_14081de60::IAnimationGraphManagerHolder_SetAni
 }
 }   // namespace f4m_14081de60
 
-// @f4 0x14081e040
-// IAnimationGraphManagerHolder::EventSuccessfullyProcessed   ianimationgraphmanagerholder.cpp:589
-namespace f4m_14081e050 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_EventSuccessfullyProcessed()
-{
-}
-}   // namespace f4m_14081e050
-
-// @f4 0x14081e050
-// IAnimationGraphManagerHolder::ModifyInitialAnimationStateImpl   ianimationgraphmanagerholder.cpp:583
-namespace f4m_14081e060 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_ModifyInitialAnimationStateImpl()
-{
-}
-}   // namespace f4m_14081e060
-
 // @f4 0x14081e060
 // IAnimationGraphManagerHolder::CreateAnimationGraph   ianimationgraphmanagerholder.cpp:506
 namespace f4m_14081e070 {
@@ -1222,122 +1129,6 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraph(const BSStaticStringT<26
 }
 }   // namespace f4m_14081e070
 
-// @f4 0x14081e0e0
-// IAnimationGraphManagerHolder::PopulateGraphNodesToTarget   ianimationgraphmanagerholder.cpp:522
-namespace f4m_14081e0f0 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_PopulateGraphNodesToTarget(const ExtraAnimGraphPreload*)
-{
-    return false;
-}
-}   // namespace f4m_14081e0f0
-
-// @f4 0x14081e0f0
-// IAnimationGraphManagerHolder::InitializeAnimationGraphVariables   ianimationgraphmanagerholder.cpp:531
-namespace f4m_14081e100 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_InitializeAnimationGraphVariables(const ExtraAnimGraphPreload*)
-{
-    return true;
-}
-}   // namespace f4m_14081e100
-
-// @f4 0x14081e100
-// IAnimationGraphManagerHolder::SetupAnimEventSinks   ianimationgraphmanagerholder.cpp:540
-namespace f4m_14081e110 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_SetupAnimEventSinks(const ExtraAnimGraphPreload*)
-{
-    return true;
-}
-}   // namespace f4m_14081e110
-
-// @f4 0x14081e110
-// IAnimationGraphManagerHolder::DoFailedToLoadGraph   ianimationgraphmanagerholder.cpp:547
-namespace f4m_14081e120 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_DoFailedToLoadGraph()
-{
-}
-}   // namespace f4m_14081e120
-
-// @f4 0x14081e120
-// IAnimationGraphManagerHolder::CreateAnimationChannels   ianimationgraphmanagerholder.cpp:554
-namespace f4m_14081e130 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_CreateAnimationChannels(const ExtraAnimGraphPreload*)
-{
-    return false;
-}
-}   // namespace f4m_14081e130
-
-// @f4 0x14081e130
-// IAnimationGraphManagerHolder::SetupAnimationChannels   ianimationgraphmanagerholder.cpp:563
-namespace f4m_14081e140 {
-class HeldTarget;
-
-// src: reasoned name. A holder of a target object.
-struct TargetHolder {
-    HeldTarget* target;  // 00
-};
-
-bool BSAnimationGraphManager_RegisterChannels(HeldTarget* target, void* argument);  // the test on the target
-
-// src: reasoned name (one instance of a functor template; the first parameter is unused). Runs the test on the held
-// target with the argument; false without one.
-bool IAnimationGraphManagerHolder_SetupAnimationChannels(void* owner, TargetHolder* holder, void* argument)
-{
-    if (holder->target) {
-        return BSAnimationGraphManager_RegisterChannels(holder->target, argument);
-    }
-    return false;
-}
-}   // namespace f4m_14081e140
-
-// @f4 0x14081e150
-// IAnimationGraphManagerHolder::PostCreateAnimationGraphManager   ianimationgraphmanagerholder.cpp:576
-namespace f4m_14081e160 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PostCreateAnimationGraphManager()
-{
-}
-}   // namespace f4m_14081e160
-
-// @f4 0x14081e160
-// IAnimationGraphManagerHolder::PostChangeAnimationManager   ianimationgraphmanagerholder.cpp:597
-namespace f4m_14081e170 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PostChangeAnimationManager()
-{
-}
-}   // namespace f4m_14081e170
-
-// @f4 0x14081e170
-// IAnimationGraphManagerHolder::ShouldUpdateAnimation   ianimationgraphmanagerholder.cpp:604
-namespace f4m_14081e180 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_ShouldUpdateAnimation(const ExtraAnimGraphPreload*)
-{
-    return true;
-}
-}   // namespace f4m_14081e180
-
-// @f4 0x14081e180
-// IAnimationGraphManagerHolder::GetGraphVariableCacheSize   ianimationgraphmanagerholder.cpp:610
-namespace f4m_14081e190 {
-class TESObjectREFR;
-
-int IAnimationGraphManagerHolder_GetGraphVariableCacheSize(const TESObjectREFR*)
-{
-    return 0;
-}
-}   // namespace f4m_14081e190
-
 // @f4 0x14081e190
 // IAnimationGraphManagerHolder::GetGraphVariableImpl   ianimationgraphmanagerholder.cpp:202
 namespace f4m_14081e1a0 {
@@ -1373,75 +1164,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableImpl_3(void)
     return;
 }
 }   // namespace f4m_14081e1c0
-
-// @f4 0x14081e1c0
-// IAnimationGraphManagerHolder::GetGraphVariableImpl   ianimationgraphmanagerholder.cpp:255
-namespace f4m_14081e1d0 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_GetGraphVariableImpl_4(const ExtraAnimGraphPreload*)
-{
-    return false;
-}
-}   // namespace f4m_14081e1d0
-
-// @f4 0x14081e1d0
-// IAnimationGraphManagerHolder::GetGraphVariableImpl   ianimationgraphmanagerholder.cpp:243
-namespace f4m_14081e1e0 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_GetGraphVariableImpl_5(const ExtraAnimGraphPreload*)
-{
-    return false;
-}
-}   // namespace f4m_14081e1e0
-
-// @f4 0x14081e1e0
-// IAnimationGraphManagerHolder::GetGraphVariableImpl   ianimationgraphmanagerholder.cpp:231
-namespace f4m_14081e1f0 {
-class ExtraAnimGraphPreload;
-
-bool IAnimationGraphManagerHolder_GetGraphVariableImpl_6(const ExtraAnimGraphPreload*)
-{
-    return false;
-}
-}   // namespace f4m_14081e1f0
-
-// @f4 0x14081e1f0
-// IAnimationGraphManagerHolder::PreUpdateAnimationGraphManager   ianimationgraphmanagerholder.cpp:670
-namespace f4m_14081e200 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PreUpdateAnimationGraphManager()
-{
-}
-}   // namespace f4m_14081e200
-
-// @f4 0x14081e200
-// IAnimationGraphManagerHolder::PostUpdateAnimationGraphManager   ianimationgraphmanagerholder.cpp:675
-namespace f4m_14081e210 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PostUpdateAnimationGraphManager()
-{
-}
-}   // namespace f4m_14081e210
-
-// @f4 0x14081e210
-// IAnimationGraphManagerHolder::PreLoadAnimationGraphManager   ianimationgraphmanagerholder.cpp:680
-namespace f4m_14081e220 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PreLoadAnimationGraphManager()
-{
-}
-}   // namespace f4m_14081e220
-
-// @f4 0x14081e220
-// IAnimationGraphManagerHolder::PostLoadAnimationGraphManager   ianimationgraphmanagerholder.cpp:685
-namespace f4m_14081e230 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerHolder_PostLoadAnimationGraphManager()
-{
-}
-}   // namespace f4m_14081e230
 
 // @f4 0x14081e230
 // IAnimationGraphManagerHolder::RevertAnimationGraphManager   ianimationgraphmanagerholder.cpp:692
@@ -1890,15 +1612,6 @@ void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject_14081
     }
 }
 }   // namespace f4m_14081ead0
-
-// @f4 0x14081eb00
-// IAnimationGraphManagerLoadingTask::ReportTaskFinished   ianimationgraphmanagerholder.cpp:843
-namespace f4m_14081eb10 {
-// Does nothing (an empty override or callback).
-void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
-{
-}
-}   // namespace f4m_14081eb10
 
 // @f4 0x14081eb20
 // <lambda_181c3e484a88cdcd0ef4dba02adbde7c>::operator()   ianimationgraphmanagerholder.cpp:379
@@ -2843,40 +2556,6 @@ uint32_t ResetVariableFunctor_op_call(AllAnswersVisitor* visitor)
     return 1;
 }
 }   // namespace f4m_140820920
-
-// @f4 0x140820a40
-// IAnimationGraphManagerHolder::`scalar deleting destructor'
-namespace f4m_140820a50 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142d05d68;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* IAnimationGraphManagerHolder_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142d05d68;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140820a50
 
 // @f4 0x140820a90
 // IAnimationGraphManagerLoadingTask::`scalar deleting destructor'

@@ -98,10 +98,14 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPoint
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template BGSSaveLoadUtilities::ScrapBuffer<4096>::ScrapBuffer(unsigned int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
 template BSTBTreePolicy<__int64, int, ExpiredCellMapEntry, BSTObjectArenaScrapAlloc, 128, 0>::ExtractValueFunctor::ExtractValueFunctor(int &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<SaveForm, BSScrapArrayAllocator>::~BSTArray();

@@ -10,5 +10,19 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiBoolInterpolator_ctor": "??0NiBoolInterpolator@@QEAA@_N@Z",
 "NiPSysModifierBoolCtlr_CreatePoseInterpolator": "?CreatePoseInterpolator@NiPSysModifierBoolCtlr@@UEAAPEAVNiInterpolator@@G@Z"
+},
+"2": {
+"?NiBoolInterpolator_SetPoseValue@f4m_141c80a40@@YAX_K0@Z": "?SetPoseValue@NiBoolInterpolator@@QEAAX_N@Z",
+"?NiBoolInterpolator_ms_RTTI@f4m_141c80a40@@3PAEA": "?ms_RTTI@NiBoolInterpolator@@2VNiRTTI@@B",
+"?NiInterpController_INVALID_TIME@f4m_141c80940@@3MA": "?INVALID_TIME@NiInterpController@@2MB",
+"?NiPSysModifierBoolCtlr_SynchronizePoseInterpolator@f4m_141c80a40@@YAXPEA_J0@Z": "?SynchronizePoseInterpolator@NiPSysModifierBoolCtlr@@UEAAXPEAVNiInterpolator@@G@Z",
+"?NiPSysModifierBoolCtlr_Update@f4m_141c80940@@YAXPEAUNiPSysModifierActiveCtlr@1@PEAX@Z": "?Update@NiPSysModifierBoolCtlr@@UEAAXAEAVNiUpdateData@@@Z",
+"?NiTimeController_DontDoUpdate@f4m_141c80940@@YA_NPEAXM@Z": "?DontDoUpdate@NiTimeController@@QEAA_NM@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiBoolInterpolator_ctor": "??0NiBoolInterpolator@@QEAA@_N@Z",
+"NiPSysModifierBoolCtlr_CreatePoseInterpolator": "?CreatePoseInterpolator@NiPSysModifierBoolCtlr@@UEAAPEAVNiInterpolator@@G@Z"
 }
 }

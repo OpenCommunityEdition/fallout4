@@ -14,4 +14,17 @@ class __declspec(dllexport) ScriptRunner;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/gameplay/tesscriptrunmanager.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/gameplay/tesscript.h"
+#endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<void (Script::*)(float), &Script::AddProfilerTime>;
+#endif

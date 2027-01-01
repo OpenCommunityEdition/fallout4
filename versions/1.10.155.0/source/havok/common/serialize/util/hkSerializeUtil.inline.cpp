@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDataClass;
 class __declspec(dllexport) hkDataObject;
+class __declspec(dllexport) hkPackfileHeader;
 class __declspec(dllexport) hkBinaryTagfileWriter;
 class __declspec(dllexport) hkTagfileReader;
 class __declspec(dllexport) hkTagfileWriter;
@@ -12,6 +13,7 @@ class __declspec(dllexport) hkDataRefCounted;
 class __declspec(dllexport) hkPackfileSectionHeader;
 class __declspec(dllexport) hkContentPredicate;
 class __declspec(dllexport) hkVersionPatchManager;
+class __declspec(dllexport) hkIstream;
 class __declspec(dllexport) hkTypeInfo;
 namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
 namespace hkSerializeUtil { struct __declspec(dllexport) FormatDetails; }
@@ -30,6 +32,7 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/reflection/hktypeinfo.h"
 #include "havok/common/base/reflection/registry/hktypeinforegistry.h"
+#include "havok/common/base/system/io/istream/hkistream.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -60,6 +63,7 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/serialize/packfile/binary/hkpackfileheader.h"
 #include "havok/source/common/serialize/resource/hkresource.h"
 #include "havok/source/common/serialize/serialize/hkcontentpredicate.h"
 #include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
@@ -110,6 +114,7 @@ template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator==(
 template hkBool hkEnum<hkSerializeUtil::FormatType, int>::operator==(hkSerializeUtil::FormatType) const;
 template hkDataClassImpl *& hkArrayBase<hkDataClassImpl *>::operator[](int);
 template hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::operator hkContentPredicate::PredicateIdEnum() const;
+template hkRefPtr<hkStreamReader>::operator hkStreamReader *() const;
 template hkResource * hkRefPtr<hkResource>::operator->() const;
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
 template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);

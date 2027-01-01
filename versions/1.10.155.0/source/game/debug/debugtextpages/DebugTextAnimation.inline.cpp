@@ -9,6 +9,7 @@ namespace BSAnimGraphVisit { class __declspec(dllexport) BShkbVisitor; }
 class __declspec(dllexport) IMovementQueryState;
 class __declspec(dllexport) AnimationObjects;
 class __declspec(dllexport) hkbBlendingTransitionEffect;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) hkbEventDrivenModifier;
 class __declspec(dllexport) BShkbAnimationGraph;
@@ -36,6 +37,7 @@ class __declspec(dllexport) hkbStateMachine;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"

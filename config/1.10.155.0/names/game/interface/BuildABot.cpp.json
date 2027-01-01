@@ -383,7 +383,6 @@
 "?AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState@f4m_1409eaaf0@@YAPEAVBGSAction@1@XZ": "?GetDefaultObjectForActionInstantInitializeToBaseState@AnimationSystemUtils@@YAPEAVBGSAction@@XZ",
 "?BGSConstructibleObject_FindRecipe@f4m_1409e9620@@YA_K_K@Z": "?FindRecipe@BGSConstructibleObject@@SAPEAV1@PEBVTESForm@@@Z",
 "?BGSConstructibleObject_FindRecipe@f4m_1409e9bc0@@YAPEAXPEAX@Z": "?FindRecipe@BGSConstructibleObject@@SAPEAV1@PEBVTESForm@@@Z",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_1409efda0@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_e0ef338884f31e7f366955213e223bc2>@@V<lambda_326af00f8c9295e6f7a60819cc327b4e>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_e0ef338884f31e7f366955213e223bc2>@@AEBV<lambda_326af00f8c9295e6f7a60819cc327b4e>@@@Z",
 "?BGSKeywordForm_GetFormAsKeywordForm@f4m_1409ed820@@YA_K_K@Z": "?GetFormAsKeywordForm@BGSKeywordForm@@SAPEAV1@PEAVTESForm@@@Z",
 "?BGSKeywordForm_GetInstanceKeywordData@f4m_1409ed820@@YA_K_K0@Z": "?GetInstanceKeywordData@BGSKeywordForm@@QEBAPEBV1@PEBVTBO_InstanceData@@@Z",
 "?BGSKeyword_GetTypedKeywordByIndex@f4m_1409e8870@@YAPEAUBGSKeyword@1@IG@Z": "?GetTypedKeywordByIndex@BGSKeyword@@SAPEAV1@W4KeywordType@1@G@Z",

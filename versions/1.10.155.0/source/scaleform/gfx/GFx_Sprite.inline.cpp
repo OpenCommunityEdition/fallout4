@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_Sprite.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) FontHandle; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TimelineSnapshot; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Sprite; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontResource; } }

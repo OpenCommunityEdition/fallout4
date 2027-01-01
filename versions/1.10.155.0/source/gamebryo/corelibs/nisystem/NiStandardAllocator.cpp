@@ -17,7 +17,7 @@ void *NiStandardAllocator::ReallocateExternal(void *pvMemory, unsigned __int64 &
     return pmem;
 }
 
-bool NiStandardAllocator::VerifyAddress(const void *) {
+bool NiStandardAllocator::VerifyAddress(const void *apBuffer) {
     return true;
 }
 

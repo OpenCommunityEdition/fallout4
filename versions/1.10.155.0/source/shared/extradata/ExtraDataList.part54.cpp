@@ -3578,21 +3578,6 @@ bool RemoveFavoriteExtraData(ExtraDataList* list)
 }
 }   // namespace f4m_14008a730
 
-// @f4 0x14008a740
-// ExtraDataList::GetFromAlias   extradatalist.cpp:14359
-namespace f4m_14008a740 {
-class ExtraDataList;
-
-bool ExtraDataList_HasExtra(const ExtraDataList* list, unsigned char type);
-
-// src: CommonLibF4 kFromAlias type and the extra-data presence test.
-bool ContainsFromAliasExtraData(const ExtraDataList* list)
-{
-    const unsigned char fromAliasType = 0x95;
-    return ExtraDataList_HasExtra(list, fromAliasType);
-}
-}   // namespace f4m_14008a740
-
 // @f4 0x14008a750
 // ExtraDataList::SetFromAlias   extradatalist.cpp:14367
 namespace f4m_14008a750 {
@@ -4250,21 +4235,6 @@ namespace f4m_14008b1d0 {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 uint8_t ExtraDataList_GetGhost(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x1f); if (r) return *(uint8_t*)((char*)r + 0x18); else return 0; }
 }   // namespace f4m_14008b1d0
-
-// @f4 0x14008b220
-// ExtraDataList::HasLeveledItem   extradatalist.cpp:6253
-namespace f4m_14008b220 {
-class ExtraDataList;
-
-bool ExtraDataList_HasExtra(const ExtraDataList* list, unsigned char type);
-
-// src: CommonLibF4 kLevelItem type and the extra-data presence test.
-bool ContainsLevelItemExtraData(const ExtraDataList* list)
-{
-    const unsigned char levelItemType = 0x2e;
-    return ExtraDataList_HasExtra(list, levelItemType);
-}
-}   // namespace f4m_14008b220
 
 // @f4 0x14008b230
 // ExtraDataList::GetOutfitItem   extradatalist.cpp:6247
@@ -8204,21 +8174,6 @@ bool RemoveNoRumorsExtraData(ExtraDataList* list)
 }
 }   // namespace f4m_14008f800
 
-// @f4 0x14008f810
-// ExtraDataList::HasLevCreaCalced   extradatalist.cpp:10843
-namespace f4m_14008f810 {
-class ExtraDataList;
-
-bool ExtraDataList_HasExtra(const ExtraDataList* list, unsigned char type);
-
-// src: CommonLibF4 kLeveledCreature type and the extra-data presence test.
-bool ContainsLeveledCreatureExtraData(const ExtraDataList* list)
-{
-    const unsigned char leveledCreatureType = 0x2d;
-    return ExtraDataList_HasExtra(list, leveledCreatureType);
-}
-}   // namespace f4m_14008f810
-
 // @f4 0x14008f820
 // ExtraDataList::GetLevCreaOriginalBase   extradatalist.cpp:10854
 namespace f4m_14008f820 {
@@ -8401,21 +8356,6 @@ bool RemoveBadPositionExtraData(ExtraDataList* list)
     return ExtraDataList_RemoveExtra(list, badPositionType);
 }
 }   // namespace f4m_14008fc80
-
-// @f4 0x14008fc90
-// ExtraDataList::HasBadPosition   extradatalist.cpp:15732
-namespace f4m_14008fc90 {
-class ExtraDataList;
-
-bool ExtraDataList_HasExtra(const ExtraDataList* list, unsigned char type);
-
-// src: CommonLibF4 kBadPosition type and the extra-data presence test.
-bool ContainsBadPositionExtraData(const ExtraDataList* list)
-{
-    const unsigned char badPositionType = 0x93;
-    return ExtraDataList_HasExtra(list, badPositionType);
-}
-}   // namespace f4m_14008fc90
 
 // @f4 0x14008fca0
 // ExtraDataList::GetPoisonExtra   extradatalist.cpp:6307
@@ -12855,21 +12795,6 @@ void ExtraDataList::SetIgnoredBySandbox(bool abVal)
 }
 }   // namespace f4m_1400978b0
 
-// @f4 0x1400979a0
-// ExtraDataList::GetIgnoredBySandbox   extradatalist.cpp:14905
-namespace f4m_1400979a0 {
-class ExtraDataList;
-
-bool ExtraDataList_HasExtra(const ExtraDataList* list, unsigned char type);
-
-// src: CommonLibF4 kIgnoredBySandbox type and the extra-data presence test.
-bool ContainsIgnoredBySandboxExtraData(const ExtraDataList* list)
-{
-    const unsigned char ignoredBySandboxType = 0x7c;
-    return ExtraDataList_HasExtra(list, ignoredBySandboxType);
-}
-}   // namespace f4m_1400979a0
-
 // @f4 0x140097ac0
 // ExtraDataList::GetHeadTrackingWeight   extradatalist.cpp:15760
 namespace f4m_140097ac0 {
@@ -16866,40 +16791,6 @@ void WORLD_LOCATION_LoadFrom(Record* record, Reader* reader)
 }
 }   // namespace f4m_1400a1fc0
 
-// @f4 0x1400a2110
-// ExtraPrimitive::~ExtraPrimitive   extradatalist.cpp:10100
-namespace f4m_1400a2110 {
-// The primitive an ExtraPrimitive owns (deleted through its virtual destructor).
-struct ExtraPrimitiveShape
-{
-	virtual ~ExtraPrimitiveShape();
-};
-
-// The vtables of ExtraPrimitive and of its base BSExtraData.
-extern const void* DAT_142c525c8;
-extern const void* DAT_142c4bdf0;
-
-// ExtraPrimitive's layout: BSExtraData (vtable, next, type) then the owned primitive at +0x18.
-struct ExtraPrimitiveLayout
-{
-	const void* m_vtable;
-	void* m_next;
-	void* m_type;
-	ExtraPrimitiveShape* m_primitive;
-
-	void ExtraPrimitive_dtor();
-};
-
-// ExtraPrimitive's destructor, written out because the target must carry the FUN_ name: deletes the owned
-// primitive, then leaves the object as a BSExtraData.
-void ExtraPrimitiveLayout::ExtraPrimitive_dtor()
-{
-	m_vtable = &DAT_142c525c8;
-	delete m_primitive;
-	m_vtable = &DAT_142c4bdf0;
-}
-}   // namespace f4m_1400a2110
-
 // @f4 0x1400a2160
 // <lambda_5b49e42918cc4ee85acbdd915d0922b1>::operator()   extrainitactions.h:136
 namespace f4m_1400a2160 {
@@ -17010,20 +16901,6 @@ int lambda_92fe5861_op_call(void** a, void* b, void* c) {
     return 1;
 }
 }   // namespace f4m_1400a22e0
-
-// @f4 0x1400a2310
-// ComparisonQualifiers::ContainerQualifier   extradatalist.cpp:2576
-namespace f4m_1400a2310 {
-// src: reasoned name (the filter ExtraDataList::CompareListForContainer hands to CompareList)
-// Tells whether this kind of extra data counts when two items in a container are compared.
-bool ShouldCompareForContainer(const BSExtraData* extra)
-{
-    bool counts = true;
-    if (extra->cEtype == 0x24 || extra->cEtype == 0x49 || extra->cEtype == 0x70)
-        counts = false;
-    return counts;
-}
-}   // namespace f4m_1400a2310
 
 // @f4 0x1400a2330
 // ComparisonQualifiers::UIQualifier   extradatalist.cpp:2592
@@ -26990,45 +26867,6 @@ BSExtraData* ExtraPreVisRefs_scalar_deleting_destructor(BSExtraData* self, uint3
     return self;
 }
 }   // namespace f4m_1400afb40
-
-// @f4 0x1400afbb0
-// ExtraPrimitive::`scalar deleting destructor'
-namespace f4m_1400afbb0 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-
-class ExtraPrimitive {
-public:
-    virtual ~ExtraPrimitive() {}
-    char pad[0x10];
-    void* p18;
-    ExtraPrimitive(uint32_t b) {
-        if (p18)
-            delete (ExtraPrimitive*)p18;
-    }
-};
-
-class BSExtraData {
-public:
-    virtual void anchor() {}
-    BSExtraData(uint32_t b) {
-        if (b & 1) {
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-        }
-    }
-};
-
-BSExtraData* ExtraPrimitive_scalar_deleting_destructor(BSExtraData* self, uint32_t b)
-{
-    ((ExtraPrimitive*)self)->ExtraPrimitive::ExtraPrimitive(b);
-    self->BSExtraData::BSExtraData(b);
-    return self;
-}
-}   // namespace f4m_1400afbb0
 
 // @f4 0x1400afc30
 // ExtraProjectedDecalData::`scalar deleting destructor'

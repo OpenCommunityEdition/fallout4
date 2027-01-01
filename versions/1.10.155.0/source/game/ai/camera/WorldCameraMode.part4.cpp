@@ -5,101 +5,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x140840b50
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140840b60 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140840b60
-
-// @f4 0x140840ba0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140840bb0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140840bb0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140840bb0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140840bb0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140840bb0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140840bb0** item)
-{
-    EntryManager140840bb0* manager = DAT_1458cd0a0;
-    Entry140840bb0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140840bb0
-
-// @f4 0x140840bf0
-// WorldCameraMode::ReturnAllToNormal   worldcameramode.cpp:248
-namespace f4m_140840c00 {
-extern "C" void WorldCameraMode_UndoCameraMoveTransition();
-extern "C" void WorldCameraMode_ReturnWorldToNormal();
-extern "C" void* Main_GetCameraPortalGraphEntry(void* self);
-extern "C" void* appMain;
-extern "C" uint8_t WorldCameraMode_bSwitchLODImmediately;
-extern "C" uint8_t WorldCameraMode_bUndidCameraMoveTransition;
-extern "C" uint8_t WorldCameraMode_bInMapMode;
-extern "C" uint8_t BGSTerrainManager_bLockedUpdates;
-
-extern "C" void WorldCameraMode_ReturnAllToNormal()
-{
-    WorldCameraMode_UndoCameraMoveTransition();
-    if (WorldCameraMode_bInMapMode != 0) {
-        if (WorldCameraMode_bSwitchLODImmediately != 0) {
-            WorldCameraMode_ReturnWorldToNormal();
-        }
-        if (WorldCameraMode_bUndidCameraMoveTransition == 0) {
-            WorldCameraMode_UndoCameraMoveTransition();
-        }
-        BGSTerrainManager_bLockedUpdates = 0;
-        void* obj = Main_GetCameraPortalGraphEntry(appMain);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
-        WorldCameraMode_bInMapMode = 0;
-    }
-}
-}   // namespace f4m_140840c00
-
 // @f4 0x140840c50
 // WorldCameraMode::DoImmediateTransition   worldcameramode.cpp:255
 namespace f4m_140840c60 {
@@ -237,37 +142,6 @@ void WorldCameraMode_DoImmediateTransition()
         WorldCameraMode_SwitchWorldToLOD();
 }
 }   // namespace f4m_140840c60
-
-// @f4 0x140840df0
-// WorldCameraMode::UndoImmediateTransition   worldcameramode.cpp:351
-namespace f4m_140840e00 {
-extern "C" void WorldCameraMode_ReturnWorldToNormal();
-extern "C" void WorldCameraMode_UndoCameraMoveTransition();
-extern "C" void* Main_GetCameraPortalGraphEntry(void* self);
-extern "C" char WorldCameraMode_bInMapMode;
-extern "C" char WorldCameraMode_bSwitchLODImmediately;
-extern "C" char WorldCameraMode_bUndidCameraMoveTransition;
-extern "C" char BGSTerrainManager_bLockedUpdates;
-extern "C" void* appMain;
-
-extern "C" void WorldCameraMode_UndoImmediateTransition()
-{
-    if (WorldCameraMode_bInMapMode == 0) {
-        return;
-    }
-    if (WorldCameraMode_bSwitchLODImmediately != 0) {
-        WorldCameraMode_ReturnWorldToNormal();
-    }
-    if (WorldCameraMode_bUndidCameraMoveTransition == 0) {
-        WorldCameraMode_UndoCameraMoveTransition();
-    }
-    void* self = appMain;
-    BGSTerrainManager_bLockedUpdates = 0;
-    void* obj = Main_GetCameraPortalGraphEntry(self);
-    *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
-    WorldCameraMode_bInMapMode = 0;
-}
-}   // namespace f4m_140840e00
 
 // @f4 0x140840e50
 // WorldCameraMode::DoCameraMoveTransition   worldcameramode.cpp:295
@@ -717,140 +591,6 @@ bool WorldCameraMode::QCloudsVisible()
     return WorldCameraMode_spCloudLayer ? !WorldCameraMode_spCloudLayer->GetAppCulled() : false;
 }
 }   // namespace f4m_1408411d0
-
-// @f4 0x1408411f0
-// WorldCameraMode::SetCloudsVisible   worldcameramode.cpp:440
-namespace f4m_140841200 {
-// src: reasoned name. The settings object: virtual slot 45 switches it on or off, and its first flag bit at +0x108
-// says it is off.
-class SettingsSwitch {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void SetEnabled(bool enabled);  // 2D (reasoned name)
-
-    char unk008[0x100];
-    uint8_t disabled : 1;  // 108
-};
-
-extern SettingsSwitch* WorldCameraMode_spCloudLayer;  // the settings object, when it exists
-
-// src: reasoned name. Switches the setting on unless the flag says otherwise.
-void WorldCameraMode_SetCloudsVisible(bool disabled)
-{
-    if (WorldCameraMode_spCloudLayer) {
-        WorldCameraMode_spCloudLayer->SetEnabled(!disabled);
-    }
-}
-}   // namespace f4m_140841200
-
-// @f4 0x140841220
-// WorldCameraMode::DetermineMapWorld   worldcameramode.cpp:215
-namespace f4m_140841230 {
-// src: PC_PDB_2019 (BGSTerrainManager: whether its map terrain is ready at 0x3d, name assumed)
-class BGSTerrainManager
-{
-public:
-    char cData00[0x3d];
-    bool bHasMapData;   // 0x3d
-};
-
-// src: PC_PDB_2019 (TESWorldSpace)
-class TESWorldSpace
-{
-public:
-    TESWorldSpace* GetParentWorldSimple() const;
-    BGSTerrainManager* GetTerrainManager(bool abCreate);
-};
-
-// src: PC_PDB_2019 (TES)
-class TES
-{
-public:
-    TESWorldSpace* GetWorldSpace() const;
-};
-
-// src: PC_PDB_2019 (PlayerCharacter: the world the map is forced to at 0x8b0, name assumed)
-class PlayerCharacter
-{
-public:
-    char cData00[0x8b0];
-    TESWorldSpace* pMapWorldOverride;   // 0x8b0
-};
-
-extern PlayerCharacter* pPlayer;   // the player
-extern TES* tes_f;               // the world
-extern const char* DAT_14374d8c8;        // the editor ID of the default map world
-
-TESWorldSpace* TESForm_GetFormByEditorID(const char* apEditorID);   // the world space with that editor ID
-
-// src: PC_PDB_2019 (WorldCameraMode)
-class WorldCameraMode
-{
-public:
-    static TESWorldSpace* DetermineMapWorld();
-};
-
-// The world the map shows: the player's forced map world or the current one, taken up to its root parent; the default
-// world when there is none or its terrain has no map data.
-// src: PC_PDB_2019 0x140841230
-TESWorldSpace* WorldCameraMode::DetermineMapWorld()
-{
-    TESWorldSpace* pWorld = pPlayer->pMapWorldOverride;
-    if (!pWorld)
-        pWorld = tes_f->GetWorldSpace();
-    while (pWorld && pWorld->GetParentWorldSimple())
-        pWorld = pWorld->GetParentWorldSimple();
-    if (!pWorld)
-        pWorld = TESForm_GetFormByEditorID(DAT_14374d8c8);
-    if (pWorld && !pWorld->GetTerrainManager(false)->bHasMapData)
-        pWorld = TESForm_GetFormByEditorID(DAT_14374d8c8);
-    return pWorld;
-}
-}   // namespace f4m_140841230
 
 // @f4 0x1408412c0
 // WorldCameraMode::SwitchWorldToLOD   worldcameramode.cpp:126
@@ -1314,38 +1054,6 @@ bool lambda_70ccfebf_op_call(const RegistryKey* key, RegistryItem* const& item)
 }
 }   // namespace f4m_140841850
 
-// @f4 0x1408418c0
-// <lambda_9fe1b1a381c43f7a6bfa0c99e6adbd92>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1408418d0 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_9fe1b1a3_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1408418d0
-
 // @f4 0x140841950
 // <lambda_f148fc29c745e848579502f74808edf4>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140841960 {
@@ -1373,62 +1081,6 @@ bool lambda_f148fc29(void* const& item)
     return true;
 }
 }   // namespace f4m_140841980
-
-// @f4 0x1408419c0
-// <lambda_14fd76e7b26e6abd0dc5640dce4dc964>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1408419d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_14fd76e7_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1408419d0
-
-// @f4 0x140841a10
-// <lambda_14fd76e7b26e6abd0dc5640dce4dc964>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140841a20 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_14fd76e7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140841a20
 
 // @f4 0x140841d70
 // `anonymous namespace'::CullCellNodeFunctor::operator()   worldcameramode.cpp:109
@@ -1631,39 +1283,6 @@ int MoveMapRefFunctor_op_call(Mgr_140841e10* self, Target_140841e10* target)
 }
 }   // namespace f4m_140841e10
 
-// @f4 0x142a6fb80
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a6fb90 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a6fb90
-
-// @f4 0x142a6fbb0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a6fbc0 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a6fbc0
-
 // @f4 0x142a6fbc0
 // `dynamic initializer for 'WorldCameraMode::MapTimer''   worldcameramode.cpp:70
 namespace f4m_142a6fbd0 {
@@ -1675,32 +1294,6 @@ void init_MapTimer()
 	BSTimer_Init(WorldCameraMode_MapTimer, 0);
 }
 }   // namespace f4m_142a6fbd0
-
-// @f4 0x142a6fbd0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a6fbe0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a6fbe0
-
-// @f4 0x142a6fbe0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a6fbf0 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a6fbf0
 
 // @f4 0x142a6fbf0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits   bsresourcestreamer.h:162
@@ -1789,15 +1382,6 @@ void atexit_f(void *object);
 void init_spCloudLayer() { atexit_f(&destroy_spCloudLayer); }
 }   // namespace f4m_142a6fc60
 
-// @f4 0x142a6fca0
-// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
-namespace f4m_142a6fcb0 {
-extern char EmptyIdentifierSC_f;
-void SubgraphIdentifier_ctor(void *object, int value);
-
-void SubgraphDataUtils_init_EmptyIdentifierSC() { SubgraphIdentifier_ctor(&EmptyIdentifierSC_f, 0); }
-}   // namespace f4m_142a6fcb0
-
 // @f4 0x142a6fcb0
 // bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
 namespace f4m_142a6fcc0 {
@@ -1810,42 +1394,6 @@ void bhkConvert_init_fBS2HkScaleSC()
     fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
 }
 }   // namespace f4m_142a6fcc0
-
-// @f4 0x142a6fcd0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a6fce0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a6fce0
-
-// @f4 0x142a6feb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a6fec0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6fec0
-
-// @f4 0x142a6fed0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a6fee0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a6fee0
 
 // @f4 0x142a702a0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -1884,56 +1432,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145a59338 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142a702e0
-
-// @f4 0x142bc42a0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc42b0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc42b0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc42b0
-
-// @f4 0x142bc4300
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc4310 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bc4310
-
-// @f4 0x142bc4310
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::
-namespace f4m_142bc4320 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bc4320
 
 // @f4 0x142bc4320
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DB

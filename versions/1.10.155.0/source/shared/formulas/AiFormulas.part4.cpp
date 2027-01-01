@@ -11,64 +11,6 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 
-// @f4 0x14065c0b0
-// AiFormulas::GetDetectionDistance   aiformulas.cpp:1039
-namespace f4m_14065c0c0 {
-enum RACE_SIZE {
-    RACE_SIZE_SMALL = 0,
-    RACE_SIZE_MEDIUM = 1,
-    RACE_SIZE_LARGE = 2,
-    RACE_SIZE_EXTRALARGE = 3,
-};
-
-extern SettingT<GameSettingCollection> fSneakMaxDistance;
-extern SettingT<GameSettingCollection> fSneakExteriorDistanceMult;
-extern SettingT<GameSettingCollection> fSneakTargetObservedDistanceMult;
-extern SettingT<GameSettingCollection> fSneakFlyingDistanceMult;
-extern SettingT<GameSettingCollection> fSneakDetectionSizeSmall;
-extern SettingT<GameSettingCollection> fSneakDetectionSizeNormal;
-extern SettingT<GameSettingCollection> fSneakDetectionSizeLarge;
-extern SettingT<GameSettingCollection> fSneakDetectionSizeVeryLarge;
-extern SettingT<GameSettingCollection> fSneakLargeActorDistanceMult;
-
-class AiFormulas {
-public:
-    static float GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, bool abFlying, bool abTargetObserved);
-};
-
-// src: PC_PDB_2019 0x14065c0c0
-float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, bool abFlying, bool abTargetObserved) {
-    float fDistance = fSneakMaxDistance.uValue.f;
-    if (abExterior) {
-        fDistance *= fSneakExteriorDistanceMult.uValue.f;
-    }
-    fDistance *= abTargetObserved ? fSneakTargetObservedDistanceMult.uValue.f : 1.0f;
-    fDistance *= abFlying ? fSneakFlyingDistanceMult.uValue.f : 1.0f;
-
-    float fSizeMult;
-    switch (aeTargetSize) {
-    case RACE_SIZE_SMALL:
-        fSizeMult = fSneakDetectionSizeSmall.uValue.f;
-        break;
-    case RACE_SIZE_MEDIUM:
-        fSizeMult = fSneakDetectionSizeNormal.uValue.f;
-        break;
-    case RACE_SIZE_LARGE:
-        fSizeMult = fSneakDetectionSizeLarge.uValue.f;
-        break;
-    case RACE_SIZE_EXTRALARGE:
-        fSizeMult = fSneakDetectionSizeVeryLarge.uValue.f;
-        break;
-    default:
-        return fDistance;
-    }
-    if (fSizeMult > 1.0f) {
-        fDistance *= fSneakLargeActorDistanceMult.uValue.f * fSizeMult;
-    }
-    return fDistance;
-}
-}   // namespace f4m_14065c0c0
-
 // @f4 0x14065c150
 // AiFormulas::CalculateDetectionDistanceAttenuation   aiformulas.cpp:1055
 namespace f4m_14065c160 {
@@ -272,39 +214,6 @@ bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
     return result;
 }
 }   // namespace f4m_14065c2b0
-
-// @f4 0x14065cb50
-// AiFormulas::GetSoundLevelValue   aiformulas.cpp:824
-namespace f4m_14065cb60 {
-enum SOUND_LEVEL { SOUND_LEVEL_LOUD, SOUND_LEVEL_NORMAL, SOUND_LEVEL_SILENT, SOUND_LEVEL_VERY_LOUD, SOUND_LEVEL_QUIET };
-
-extern Setting iSoundLevelLoud_f;
-extern Setting iSoundLevelNormal_f;
-extern Setting iSoundLevelSilent_f;
-extern Setting iSoundLevelVeryLoud_f;
-extern Setting iSoundLevelQuiet_f;
-
-class AiFormulas
-{
-public:
-    static int GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult);
-};
-
-// src: PC_PDB_2019 0x14065cb60
-int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult)
-{
-    int iValue = 0;
-    switch (aeSoundLevel)
-    {
-    case 0: iValue = iSoundLevelLoud_f.uValue.i; break;
-    case 1: iValue = iSoundLevelNormal_f.uValue.i; break;
-    case 2: iValue = iSoundLevelSilent_f.uValue.i; break;
-    case 3: iValue = iSoundLevelVeryLoud_f.uValue.i; break;
-    case 4: iValue = iSoundLevelQuiet_f.uValue.i; break;
-    }
-    return (int)(iValue * afSoundLevelMult);
-}
-}   // namespace f4m_14065cb60
 
 // @f4 0x14065cbe0
 // AiFormulas::GetSpeechChallengeChance   aiformulas.cpp:846
@@ -565,67 +474,6 @@ done:
     return fResult;
 }
 }   // namespace f4m_14065cdc0
-
-// @f4 0x14065cf50
-// AiFormulas::GetWaterKnockdownMult   aiformulas.cpp:1008
-namespace f4m_14065cf60 {
-enum RACE_SIZE { RACE_SIZE_SMALL, RACE_SIZE_MEDIUM, RACE_SIZE_LARGE, RACE_SIZE_EXTRALARGE };
-
-extern float DAT_143719f80;  // fWaterKnockdownSizeSmall
-extern float DAT_143719f98;  // fWaterKnockdownSizeNormal
-extern float DAT_143719fb0;  // fWaterKnockdownSizeLarge
-extern float DAT_143719fc8;  // fWaterKnockdownSizeHuge
-extern const float DAT_142c48d60;  // 1.0f
-
-namespace AiFormulas
-{
-	float GetWaterKnockdownMult(RACE_SIZE aeSize);
-
-	// src: PC_PDB_2019 0x14065cf60
-	float GetWaterKnockdownMult(RACE_SIZE aeSize)
-	{
-		float fMult = DAT_142c48d60;
-		switch (aeSize) {
-		case RACE_SIZE_SMALL:
-			fMult = DAT_143719f80;
-			break;
-		case RACE_SIZE_MEDIUM:
-			fMult = DAT_143719f98;
-			break;
-		case RACE_SIZE_LARGE:
-			fMult = DAT_143719fb0;
-			break;
-		case RACE_SIZE_EXTRALARGE:
-			fMult = DAT_143719fc8;
-			break;
-		}
-		return fMult;
-	}
-}
-}   // namespace f4m_14065cf60
-
-// @f4 0x14065cfa0
-// AiFormulas::GetFollowRadiusStop   aiformulas.cpp:1433
-namespace f4m_14065cfb0 {
-extern "C" float DAT_14371c170;
-extern "C" float DAT_14371c158;
-
-extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
-{
-    float half = DAT_14371c170;
-    float threshold = DAT_14371c158;
-
-    float diff = scalar - threshold;
-    float product = half * scalar;
-
-    if (product > diff)
-    {
-        return product;
-    }
-
-    return diff;
-}
-}   // namespace f4m_14065cfb0
 
 // @f4 0x14065d350
 // AiFormulas::ComputePickpocketSuccess   aiformulas.cpp:1288

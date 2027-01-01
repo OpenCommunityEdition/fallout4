@@ -306,24 +306,6 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
 }
 }   // namespace f4m_1400fc0d0
 
-// @f4 0x1400fc330
-// TES::PreloadInterior   tes.cpp:8152
-namespace f4m_1400fc340 {
-uint64_t ExteriorCellLoader_QueueCellLoad(uint64_t, uint64_t, uint32_t, uint32_t, uint16_t, uint8_t, uint32_t, uint8_t);
-
-extern uint64_t pExteriorCellLoader;
-
-void TES_PreloadInterior(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return;
-    }
-    const uint64_t value1 = pExteriorCellLoader;
-    ExteriorCellLoader_QueueCellLoad(value1, arg2, 0, 0, static_cast<uint16_t>(0), 1, 5, static_cast<uint8_t>(0));
-    return;
-}
-}   // namespace f4m_1400fc340
-
 // @f4 0x1400fc5e0
 // TES::LoadGame   tes.cpp:8204
 namespace f4m_1400fc5f0 {
@@ -474,47 +456,6 @@ bool TES_IsHandleInQueuedRefArray(void* unused, uint32_t* value)
     return index != ~0u;
 }
 }   // namespace f4m_1400fcd40
-
-// @f4 0x1400fcd80
-// TES::InitGridCellArray   tes.cpp:8356
-namespace f4m_1400fcd90 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-class Controller {
-public:
-    virtual ~Controller();
-};
-
-Controller* GridCellArray_ctor(void* memory);
-void GridCellArray_Init(Controller* controller, bool flag);
-
-struct ControllerOwner {
-    void TES_InitGridCellArray(bool flag);
-
-    uint8_t unk00[0x18];
-    Controller* controller;
-};
-
-// Replaces the controller with a fresh one.
-void ControllerOwner::TES_InitGridCellArray(bool flag) {
-    if (controller) {
-        delete controller;
-    }
-    void* memory = GetMemoryManager()->Allocate(0x68, 0, false);
-    Controller* created = memory ? GridCellArray_ctor(memory) : 0;
-    controller = created;
-    GridCellArray_Init(created, flag);
-}
-}   // namespace f4m_1400fcd90
 
 // @f4 0x1400fcef0
 // TES::GetExteriorBufferSize   tes.cpp:3249

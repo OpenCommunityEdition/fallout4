@@ -9,6 +9,7 @@ class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainUtils;
 class __declspec(dllexport) BGSTerrainUpdateManager;
 class __declspec(dllexport) BSSubIndexTriShape;
+class __declspec(dllexport) BSDistantObjectInstanceRenderer;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -27,6 +28,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsdistantobjectinstancerenderer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"

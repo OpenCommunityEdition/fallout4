@@ -192,9 +192,13 @@ template hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkCont
 template hkArrayBase<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::hkArrayBase();
 template hkLocalArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>>::hkLocalArray(int);
 template std::pair<long, double>::pair();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<FlexTriangleMesh *, NVFlex::CollisionGeometryCache::CachedShape, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<int, NVFlex::PinnedArrayAllocator>::~BSTArray();
 template BSTArray<FlexCollisionGeometry, NVFlex::PinnedArrayAllocator>::~BSTArray();
 template BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>::~BSTArray();

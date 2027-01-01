@@ -244,8 +244,12 @@ template NiPointer<CombatObject>::NiPointer(CombatObject *);
 template NiPointer<CombatObject>::NiPointer();
 template NiPointer<CombatTargetSelector>::NiPointer();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(CombatBehaviorTree const **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<CombatAimController *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<CombatViewController *, BSTArrayHeapAllocator>::~BSTArray();

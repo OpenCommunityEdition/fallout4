@@ -57,9 +57,15 @@ template BSTTuple<BSFixedString, unsigned __int64>::BSTTuple(BSTTuple<BSFixedStr
 template BSTTuple<BSFixedString, unsigned __int64>::BSTTuple(BSFixedString const &, unsigned __int64 const &);
 template FixedLengthMemoryManagementPol<char, 36>::FixedLengthMemoryManagementPol();
 template FixedLengthMemoryManagementPol<char, 37>::FixedLengthMemoryManagementPol();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSLog *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSLog *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSLog *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSStringT<char, 36, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSStringT<char, 37, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator>::~BSTArray();

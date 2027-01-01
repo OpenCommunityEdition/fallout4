@@ -58,8 +58,6 @@
 "?TESReactionForm_CopyComponent@TESReactionForm@f4m_1401652e0@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESReactionForm@@UEAAXPEAVBaseFormComponent@@@Z",
 "?TESReactionForm_FreeReactionList@ItemList_140165e20@f4m_140165e20@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
 "?TESReactionForm_FreeReactionList@TESReactionForm@f4m_1401652e0@@QEAAXXZ": "?FreeReactionList@TESReactionForm@@QEAAXXZ",
-"?TESReactionForm_GetHighestReaction@PriorityList@f4m_1401657b0@@QEAAHPEAPEAXP6A_NPEAX1@Z1@Z": "?GetHighestReaction@TESReactionForm@@QEAAHPEAPEAVTESForm@@P6A_NPEAV2@_J@Z2@Z",
-"?TESReactionForm_GetLowestReaction@RankedItemOwner@f4m_140165710@@QEAAHPEAPEAXP6A_NPEAX1@Z1@Z": "?GetLowestReaction@TESReactionForm@@QEAAHPEAPEAVTESForm@@P6A_NPEAV2@_J@Z2@Z",
 "?TESReactionForm_LoadGame@ItemList_140165e20@f4m_140165e20@@QEAAXPEAUTESFile_140165e20@2@@Z": "?LoadGame@TESReactionForm@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?TESReactionForm_RemoveReactionItem@List_140165fd0@f4m_140165fd0@@QEAAXPEAX@Z": "?RemoveReactionItem@TESReactionForm@@IEAAXPEAUGROUP_REACTION@@@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",

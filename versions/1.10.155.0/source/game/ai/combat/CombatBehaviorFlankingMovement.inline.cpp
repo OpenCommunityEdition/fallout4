@@ -883,4 +883,6 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>::Valid
 #ifdef BETAVERSION
 template CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CombatNavmeshSearchT(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 #endif

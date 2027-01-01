@@ -4,18 +4,16 @@
 namespace NiBSScrapAdapter {
 
 void *AllocateFromBSScrap(unsigned int auiSize) {
-    ScrapHeap *pscrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    if (pscrapHeap)
-        return pscrapHeap->Allocate(auiSize, 8);
+    ScrapHeap *pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    if (pThreadScrapHeap)
+        return pThreadScrapHeap->Allocate(auiSize, 8);
     return 0;
 }
 
 void DeallocateFromScrap(void *apBuffer) {
-    ScrapHeap *pscrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    if (apBuffer) {
-        if (pscrapHeap)
-            pscrapHeap->Deallocate(apBuffer);
-    }
+    ScrapHeap *pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    if (apBuffer && pThreadScrapHeap)
+        pThreadScrapHeap->Deallocate(apBuffer);
 }
 
 }  // namespace NiBSScrapAdapter

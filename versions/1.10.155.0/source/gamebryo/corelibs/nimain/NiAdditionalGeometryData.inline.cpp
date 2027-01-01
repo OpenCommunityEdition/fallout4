@@ -4,6 +4,7 @@ class __declspec(dllexport) NiAdditionalGeometryData;
 
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -22,9 +23,13 @@ template void NiStreamLoadBinary<void>(NiStream &, void *, unsigned int, unsigne
 template void NiStreamSaveBinary<NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>>(NiStream &, NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> const &);
 template NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::NiTFlags();
 template NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> & NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::operator=(unsigned char const &);
+template struct Emit<unsigned char (NiAdditionalGeometryData::NiAGDDataStream::*)(NiGeometryData::Consistency) const, &NiAdditionalGeometryData::NiAGDDataStream::ConvertFromConsistency>;
+template struct Emit<NiGeometryData::Consistency (NiAdditionalGeometryData::NiAGDDataStream::*)(unsigned char) const, &NiAdditionalGeometryData::NiAGDDataStream::ConvertToConsistency>;
 template bool NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::GetBit(unsigned char) const;
 template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)(unsigned char) const, &NiAdditionalGeometryData::NiAGDDataStream::GetBit>;
+template struct Emit<NiGeometryData::Consistency (NiAdditionalGeometryData::NiAGDDataStream::*)() const, &NiAdditionalGeometryData::NiAGDDataStream::GetConsistency>;
 template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)() const, &NiAdditionalGeometryData::NiAGDDataStream::GetKeep>;
 template void NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::SetBit(bool, unsigned char);
 template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool, unsigned char), &NiAdditionalGeometryData::NiAGDDataStream::SetBit>;
+template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(NiGeometryData::Consistency), &NiAdditionalGeometryData::NiAGDDataStream::SetConsistency>;
 template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool), &NiAdditionalGeometryData::NiAGDDataStream::SetKeep>;

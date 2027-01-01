@@ -7,48 +7,6 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// @f4 0x140709820
-// BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState   bgsprocedureuseidlemarker.cpp:600
-namespace f4m_140709830 {
-extern unsigned int BSUntypedPointerHandle_hNull;
-class IProcedureTreeExecState { public: virtual ~IProcedureTreeExecState(); };
-template<class Derived, class Base> class BGSTypedItem : public Base {};
-struct TESPickNewIdleEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-void TESObjectREFR_Events_RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent>*);
-struct RefHandle {
-    unsigned int value;
-    RefHandle() : value(BSUntypedPointerHandle_hNull) {}
-    RefHandle(unsigned int handle) : value(handle) {}
-};
-struct PathRequestPointer {
-    void* pointer;
-    PathRequestPointer() : pointer(0) {}
-};
-struct AITimeStamp {
-    float time;
-    AITimeStamp() : time(-FLT_MAX) {}
-};
-class TESIdleForm;
-class BGSProcedureUseIdleMarkerExecState : public BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>, public BSTEventSink<TESPickNewIdleEvent> {
-public:
-    bool bNewPackage;
-    RefHandle hActorRef, hTarget;
-    TESIdleForm* pCurrentIdle;
-    int iPackageIdleNumber;
-    PathRequestPointer spPathRequest;
-    AITimeStamp AllowIdleTimer;
-    int PathingFailedCounter;
-    bool bSkipMovement;
-    BGSProcedureUseIdleMarkerExecState();
-};
-// src: PC_PDB_2019 0x140709830
-BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState()
-    : bNewPackage(true), hActorRef(0), pCurrentIdle(0), iPackageIdleNumber(-1), PathingFailedCounter(0), bSkipMovement(false) {
-    TESObjectREFR_Events_RegisterForPickNewIdleEvent(this);
-}
-}   // namespace f4m_140709830
-
 // @f4 0x14070a570
 // BGSProcedureUseIdleMarkerExecState::UpdateMovingToTarget   bgsprocedureuseidlemarker.cpp:321
 namespace f4m_14070a580 {

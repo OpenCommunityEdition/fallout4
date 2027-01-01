@@ -1,5 +1,4 @@
 #include "bscore/bscoretypes.h"
-#include "bscore/memorymanager.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentry.h"
@@ -85,17 +84,6 @@ const BGSBtoDB::DBTraits::ArgsType &BGSBtoDB::DBTraits::ArgsType::operator=(cons
     Normal = aRhs.Normal;
     Specular = aRhs.Specular;
     return *this;
-}
-
-void BGSBtoDB::DBTraits::Destroy(BGSDistantObjectBlock *&arpBlock) {
-    BGSDistantObjectBlock *ptr = arpBlock;
-    if (ptr) {
-        ptr->~BGSDistantObjectBlock();
-        MemoryManager::Instance().Deallocate(ptr);
-        arpBlock = 0;
-        return;
-    }
-    arpBlock = 0;
 }
 
 bool BGSBtoDB::DBTraits::IsReleasable(const BSResource::ID &, BGSDistantObjectBlock *const &) {

@@ -65,5 +65,10 @@
 "?init_ms_RTTI@f4m_142aef040@@YAXXZ": "`dynamic initializer for 'NiCamera::ms_RTTI''",
 "NiCamera_WorldPtToScreenPt3": "?WorldPtToScreenPt3@NiCamera@@SA_NQEAY03$$CBMAEBV?$NiRect@M@@AEBVNiPoint3@@AEAM33M@Z",
 "NiCamera_WorldPtToScreenPt3_2": "?WorldPtToScreenPt3@NiCamera@@QEBA_NAEBVNiPoint3@@AEAM11M@Z"
+},
+"7": {
+"?NiCamera_SetViewFrustum@f4m_141bac520@@YAI_K0@Z": "?SetViewFrustum@NiCamera@@QEAAXAEBVNiFrustum@@@Z",
+"NiCamera_WorldPtToScreenPt3": "?WorldPtToScreenPt3@NiCamera@@SA_NQEAY03$$CBMAEBV?$NiRect@M@@AEBVNiPoint3@@AEAM33M@Z",
+"NiCamera_WorldPtToScreenPt3_2": "?WorldPtToScreenPt3@NiCamera@@QEBA_NAEBVNiPoint3@@AEAM11M@Z"
 }
 }

@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSNavmeshInfoSearch.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSNavmeshInfo;
+
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"

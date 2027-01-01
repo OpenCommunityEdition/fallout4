@@ -11,7 +11,6 @@
 
 namespace NiCollisionUtils { bool TriToBndVolTestIntersect(float fTime, NiAVObject *pkTBG, NiAVObject *pkOther, bool &bCollision); }
 namespace NiCollisionUtils { bool BoundingVolumeTestIntersect(float fTime, NiAVObject *pkObj1, NiAVObject *pkObj2); }
-namespace NiCollisionUtils { int TriTriTestIntersect(float fTime, NiAVObject *pkGeom1, NiAVObject *pkGeom2, bool &bCollision); }
 namespace NiCollisionUtils { int TriToBndVolFindIntersect(float, NiAVObject *, NiAVObject *, bool, NiCollisionGroup::Intersect &, bool &); }
 
 namespace NiCollisionTraversals { namespace {
@@ -68,25 +67,6 @@ int Test_NIBOUNDvsNIBOUND(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkOb
     return 0;
 }
 
-bool Test_OBBvsTRI(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, NiCollisionGroup::Record &kRecord0,
-    NiCollisionGroup::Record &kRecord1) {
-    NiCollisionObject *t0 = pkObj1->GetCollisionObject();
-    NiCollisionObject *t1 = pkObj2->GetCollisionObject();
-    if (!static_cast<NiCollisionData *>(t0)->GetWorldVertices())
-        static_cast<NiCollisionData *>(t0)->CreateWorldVertices();
-    if (!static_cast<NiCollisionData *>(t1)->GetWorldVertices())
-        static_cast<NiCollisionData *>(t1)->CreateWorldVertices();
-    static_cast<NiCollisionData *>(t0)->UpdateWorldVertices();
-    static_cast<NiCollisionData *>(t1)->UpdateWorldVertices();
-    static_cast<NiCollisionData *>(t0)->CreateOBB(kRecord0.GetBinSize());
-    static_cast<NiCollisionData *>(t1)->CreateOBB(kRecord1.GetBinSize());
-    int t2 = kRecord1.GetMaxDepth();
-    int t3 = kRecord0.GetMaxDepth();
-    NiAVObject *t4 = kRecord1.GetAVObject();
-    NiAVObject *t5 = kRecord0.GetAVObject();
-    return static_cast<NiCollisionData *>(t0)->TestOBBCollisions(fDeltaTime, static_cast<NiCollisionData *>(t1), t5, t4, t3, t2);
-}
-
 int Test_OBBvsABV(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, NiCollisionGroup::Record &kRecord0,
     NiCollisionGroup::Record &kRecord1, bool &bCollision) {
     NiCollisionObject *objectA = pkObj1->GetCollisionObject();
@@ -103,18 +83,6 @@ int Test_OBBvsABV(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, NiCo
     int secondExtra = kRecord1.GetMaxDepth();
     return static_cast<NiCollisionData *>(objectA)->TestOBBCollisions(fDeltaTime, static_cast<NiCollisionData *>(objectB), firstData,
         secondData, firstExtra, secondExtra);
-}
-
-int Test_TRIvsTRI(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, bool &bCollision) {
-    NiCollisionObject *pCollisionObject = pkObj1->GetCollisionObject();
-    NiCollisionObject *pCollisionObject2 = pkObj2->GetCollisionObject();
-    if (!static_cast<NiCollisionData *>(pkObj1->GetCollisionObject())->GetWorldVertices())
-        static_cast<NiCollisionData *>(pCollisionObject)->CreateWorldVertices();
-    if (!static_cast<NiCollisionData *>(pCollisionObject2)->GetWorldVertices())
-        static_cast<NiCollisionData *>(pCollisionObject2)->CreateWorldVertices();
-    static_cast<NiCollisionData *>(pCollisionObject)->UpdateWorldVertices();
-    static_cast<NiCollisionData *>(pCollisionObject2)->UpdateWorldVertices();
-    return NiCollisionUtils::TriTriTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision);
 }
 
 int Test_TRIvsABV(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, bool &bCollision) {

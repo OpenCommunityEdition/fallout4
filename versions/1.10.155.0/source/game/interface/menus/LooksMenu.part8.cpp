@@ -977,63 +977,6 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
 }
 }   // namespace f4m_140b42e70
 
-// @f4 0x140b433a0
-// BSTHashMapBase<BSTHashMapTraits<enum BGSHeadPart::HeadPartType,unsigned int,BSTDefaultScatterTable<enum BGSHeadPart::HeadPartType,unsigned int> > >::CopyTo<BSTHashMapTraits<enum BGSHeadPart::HeadPartT   bsthashmap.inl:35
-namespace f4m_140b433b0 {
-// The 16-byte element walked by the clear loop.
-struct Entry {
-    uint32_t field00;
-    uint32_t field04;
-    void*    field08;
-};
-
-// The array that the loop clears: size at +4, two range fields after it and
-// the element block at +0x20.
-struct Inner {
-    uint32_t unk00;
-    uint32_t count;      // +0x04
-    uint32_t count10;    // +0x08
-    uint32_t count14;    // +0x0c
-    uint8_t  unk18[0x10];
-    Entry*   data;       // +0x20
-};
-
-struct Container {
-    uint8_t vtablePad[8];
-    Inner   inner;       // +0x08
-};
-
-extern void BSTScatterTableKernel_NoOpFunctor(void* object, void* field);
-extern void BSTScatterTableBase_ForEachImpl(Inner* inner, Container** source);
-
-void BSTHashMapBase_CopyTo(Container* self, Container* source)
-{
-    if (self == source)
-        return;
-
-    Entry* entry = source->inner.data;
-    if (entry != 0) {
-        uint32_t count = source->inner.count;
-        while (count != 0) {
-            --count;
-            if (entry->field08 != 0) {
-                BSTScatterTableKernel_NoOpFunctor(entry, &entry->field04);
-                entry->field08 = 0;
-            }
-            ++entry;
-        }
-    } else {
-        source->inner.count = 0;
-    }
-
-    uint32_t count = source->inner.count;
-    source->inner.count10 = count;
-    source->inner.count14 = count;
-    Container* temp = source;
-    BSTScatterTableBase_ForEachImpl(&self->inner, &temp);
-}
-}   // namespace f4m_140b433b0
-
 // @f4 0x140b436c0
 // BSTScatterTableBase<BSTScatterTableTraits<enum BGSHeadPart::HeadPartType,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<enum BGSHeadPart::HeadPartType>,BSTScatterTableHe   bstscattertable.h:1505
 namespace f4m_140b436d0 {

@@ -61,19 +61,6 @@ void NiTCBPosKey::LoadBinary(NiStream &stream) {
     NiStreamLoadBinary(stream, m_fBias);
 }
 
-void NiTCBPosKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
-    for (unsigned int i = 0; i < uiNumKeys; ++i) {
-        NiTCBPosKey *record = &static_cast<NiTCBPosKey *>(pkKeys)[i];
-        NiPosKey::SaveBinary(stream, record);
-        NiBinaryStream *stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fTension);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fContinuity);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fBias);
-    }
-}
-
 void NiTCBPosKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiPosKey::SaveBinary(stream, pkKey);
     NiStreamSaveBinary(stream, pkKey[4]);

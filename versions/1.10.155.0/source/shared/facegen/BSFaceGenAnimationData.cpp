@@ -1,5 +1,6 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "shared/facegen/bsfacegenmorphdata.h"
 #include "shared/misc/xgamesetting.h"
 
 namespace { extern SettingT<GameSettingCollection> fBlinkDownTime; }
@@ -136,5 +137,11 @@ void UpdateBlendInTimeRecip(const Setting &arSetting) {
 
 SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond("fAllowedBlendLipMorphOutSpeedPerSecond", 5.0f);
 SettingT<GameSettingCollection> fBlendOutTimeAtEndOfLine("fBlendOutTimeAtEndOfLine", 0.5f);
+
+void BlendInLipFile(float afWeight, float afWeightLips, float *apModify, unsigned int auiNumValues, bool abGenerated) {
+    unsigned int i = 0;
+    for (; i < auiNumValues; ++i)
+        apModify[i] *= abGenerated && !BSFaceGenMorphData::Morphs[i].bBlendIn ? afWeightLips : afWeight;
+}
 
 }  // namespace

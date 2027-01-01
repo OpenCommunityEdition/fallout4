@@ -3,6 +3,7 @@
 struct __declspec(dllexport) bhkCollisionQueryResult;
 struct __declspec(dllexport) bhkCollisionQueryResultHandle;
 class __declspec(dllexport) bhkCollisionQueryRequest;
+class __declspec(dllexport) bhkCharacterController;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 
 #include <xmmintrin.h>
@@ -10,6 +11,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcollisionquery.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
@@ -22,6 +24,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/dialoguecamerastate.h"
+#include "game/ai/combat/vats.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -55,6 +58,7 @@ int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 template BSSpring::SpringState<NiPoint2>::SpringState();
 template hkRefPtr<hknpShape>::hkRefPtr(hknpShape *);
 template struct Emit<const NiPointer<TESObjectREFR> & (DialogueCameraState::*)() const, &DialogueCameraState::QTarget>;
+template struct Emit<const NiPointer<TESObjectREFR> & (VATS::*)() const, &VATS::QTarget>;
 template struct Emit<void (BSSpring::SpringState<NiPoint2>::*)(), &BSSpring::SpringState<NiPoint2>::Reset>;
 template void BSSpring::SpringState<NiPoint2>::Simulate(float, NiPoint2 const &);
 

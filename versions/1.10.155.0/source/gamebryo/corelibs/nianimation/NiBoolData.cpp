@@ -7,13 +7,11 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 void NiBoolData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
-    if (m_uiNumKeys <= 0)
-        return;
-    NiBoolKey *pBoolKey = m_pkKeys;
-    NiAnimationKey::KeyType eValue = m_eType;
-    NiAnimationKey *pkKeys = pBoolKey;
-    NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, eValue, pkKeys, m_uiNumKeys, fStartTime, fEndTime);
-    m_pkKeys = static_cast<NiBoolKey *>(pkKeys);
+    if (m_uiNumKeys > 0) {
+        NiAnimationKey *pPkKeys = m_pkKeys;
+        NiAnimationKey::GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, m_eType, pPkKeys, m_uiNumKeys, fStartTime, fEndTime);
+        m_pkKeys = static_cast<NiBoolKey *>(pPkKeys);
+    }
 }
 
 namespace CreateNS_NiBoolData {

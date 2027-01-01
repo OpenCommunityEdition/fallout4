@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for QuestOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSStoryTeller;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstscattertable.h"
 #include "shared/radiant_story/bgsstoryteller.h"

@@ -69,6 +69,7 @@ class __declspec(dllexport) BGSReverbParameters;
 #include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/gameplay/tessound.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template unsigned int BSTArray<BSISoundOutputModel *, BSTArrayHeapAllocator>::Add<BGSSoundOutput *>(BGSSoundOutput *);
 template unsigned int BSCRC32::CRC<Setting const *>(Setting const *const &, unsigned int);
@@ -229,14 +230,28 @@ template BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, ::BSTSmartPoi
 template BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(TESAudio::VoiceCategoryMgmt::SpeechEntry *);
 template FixedLengthMemoryManagementPol<char, 128>::FixedLengthMemoryManagementPol();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSSoundHandle **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSSoundHandle *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSSoundCategory *, BGSSoundCategory *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, BGSSoundCategory *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSSoundCategory *, BGSSoundCategory *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSSoundCategory *, BGSSoundCategory *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSSoundCategory *, TESAudio::SnapTransitionData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, TESAudio::SnapTransitionData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSSoundCategory *, TESAudio::SnapTransitionData, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSSoundCategory *, TESAudio::SnapTransitionData, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESAudio::CategoryDuckingType, TESAudio::CategoryDuckingType, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<TESAudio::CategoryDuckingType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESAudio::CategoryDuckingType, TESAudio::CategoryDuckingType, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESAudio::CategoryDuckingType, TESAudio::CategoryDuckingType, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<TESAudio::CategoryDuckingType, TESAudio::CategoryDuckingType, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<TESAudio::RepeaterData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<ChildMarkerSet, ::BSTSmartPointerIntrusiveRefCount>>::~AsKeyStorage();
 template BSStringT<char, 128, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template BSTArray<BGSMusicType *, BSTSmallArrayHeapAllocator<16>>::~BSTArray();
@@ -259,6 +274,7 @@ template BSTDefaultScrapScatterTable<BGSScene const *, float>::~BSTDefaultScrapS
 template BSTEventSink<BGSActorDeathEvent>::~BSTEventSink();
 template BSTEventSink<BGSHotloadCompletedEvent>::~BSTEventSink();
 template BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSink();
+template BSTEventSink<TESLoadGameEvent>::~BSTEventSink();
 template BSTEventSink<MenuModeCounterChangedEvent>::~BSTEventSink();
 template BSTHashMap<unsigned int, BSSoundHandle *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<BGSSoundCategory *, TESAudio::SnapTransitionData, ::BSTDefaultScatterTable>::~BSTHashMap();

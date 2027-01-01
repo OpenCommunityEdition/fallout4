@@ -42,51 +42,6 @@ void IExplosionFactory::IExplosionFactory_dtor()
 }
 }   // namespace f4m_140fa9cb0
 
-// @f4 0x140fa9cc0
-// IExplosionFactory::GetFactory   explosion.cpp:165
-namespace f4m_140fa9cd0 {
-extern uint8_t bExplosionFactoriesInitialized_f;
-extern uint64_t pExplosionFactoriesA_f;
-extern uint64_t DAT_145ad6d08;
-
-uint64_t IExplosionFactory_GetFactory(uint8_t index)
-{
-    if (bExplosionFactoriesInitialized_f == 0)
-    {
-        bExplosionFactoriesInitialized_f = 1;
-        pExplosionFactoriesA_f = 0;
-        DAT_145ad6d08 = 0;
-    }
-    if (index < 2)
-        return (&pExplosionFactoriesA_f)[index];
-    return 0;
-}
-}   // namespace f4m_140fa9cd0
-
-// @f4 0x140fa9d00
-// IExplosionFactory::RegisterFactory   explosion.cpp:180
-namespace f4m_140fa9d10 {
-extern uint8_t bExplosionFactoriesInitialized_f;
-extern uint64_t pExplosionFactoriesA_f;
-extern uint64_t DAT_145ad6d08;
-
-void IExplosionFactory_RegisterFactory(uint8_t index, uint64_t value)
-{
-    if (bExplosionFactoriesInitialized_f == 0)
-    {
-        bExplosionFactoriesInitialized_f = 1;
-        pExplosionFactoriesA_f = 0;
-        DAT_145ad6d08 = 0;
-    }
-
-    if (index < 2)
-    {
-        uint64_t* slots = &pExplosionFactoriesA_f;
-        slots[index] = value;
-    }
-}
-}   // namespace f4m_140fa9d10
-
 // @f4 0x140fa9d40
 // IExplosionFactory::UnregisterFactory   explosion.cpp:190
 namespace f4m_140fa9d50 {
@@ -104,95 +59,6 @@ void IExplosionFactory_UnregisterFactory(uint8_t index)
         pExplosionFactoriesA_f[index] = 0;
 }
 }   // namespace f4m_140fa9d50
-
-// @f4 0x140faa0a0
-// Explosion::Manager::AddTransientRef   explosion.cpp:274
-namespace f4m_140faa0b0 {
-// Under the lock, stores a float value for the reference's handle in the value map.
-
-struct ObjectRefHandle
-{
-	uint32_t handle;  // 00
-};
-
-struct HandleSource
-{
-	ObjectRefHandle* TESObjectREFR_GetHandle(ObjectRefHandle* a_out) throw();  // the object's handle
-};
-
-struct HandleValueMap
-{
-	void BSTArray_Add(const ObjectRefHandle& a_handle, float a_value) throw();
-};
-
-struct LockedSpinLock : BSSpinLock
-{
-	void BSSpinLock_Lock(const char* a_name) throw();  // lock
-
-	void Unlock()
-	{
-		uint32_t expected = lockCount;
-		uint32_t desired = expected - 1;
-		if (desired == 0) {
-			owningThread = 0;
-			_mm_mfence();
-			_InterlockedCompareExchange((long*)&lockCount, desired, expected);
-		} else {
-			_InterlockedDecrement((long*)&lockCount);
-		}
-	}
-};
-
-// Holds a spin lock for the lifetime of the guard.
-struct SpinLockGuard
-{
-	explicit SpinLockGuard(LockedSpinLock* a_lock) :
-		lock(a_lock)
-	{
-		lock->BSSpinLock_Lock(0);
-	}
-
-	~SpinLockGuard()
-	{
-		if (lock)
-			lock->Unlock();
-	}
-
-	LockedSpinLock* lock;
-};
-
-struct HandleValueTable
-{
-	void Explosion_Manager_AddTransientRef(HandleSource* a_source, float a_value);
-
-	uint32_t unk00;          // 00
-	LockedSpinLock lock;     // 04
-	uint32_t unk0C;          // 0C
-	uint64_t unk10;          // 10
-	uint64_t unk18;          // 18
-	uint64_t unk20;          // 20
-	HandleValueMap values;   // 28
-};
-
-void HandleValueTable::Explosion_Manager_AddTransientRef(HandleSource* a_source, float a_value)
-{
-	SpinLockGuard guard(&lock);
-	ObjectRefHandle handle;
-	values.BSTArray_Add(*a_source->TESObjectREFR_GetHandle(&handle), a_value);
-}
-}   // namespace f4m_140faa0b0
-
-// @f4 0x140faa130
-// Explosion::Manager::Update   explosion.cpp:283
-namespace f4m_140faa140 {
-extern float DAT_145b5b6d0;
-void Explosion_Manager_Update(void*, float);
-
-void Explosion_Manager_Update_2(void* apArg1)
-{
-    Explosion_Manager_Update(apArg1, DAT_145b5b6d0);
-}
-}   // namespace f4m_140faa140
 
 // @f4 0x140faa610
 // Explosion::Manager::LoadGame   explosion.cpp:381
@@ -500,253 +366,6 @@ extern "C" void Explosion_InitHavok(void* rcx)
 }
 }   // namespace f4m_140fac400
 
-// @f4 0x140fac410
-// Explosion::AttachDistant   explosion.cpp:675
-namespace f4m_140fac420 {
-class Object;
-class Type_145a544c8;
-
-class Object
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
-	virtual void V76();
-	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
-	virtual void V112();
-	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
-	virtual void V139();
-	virtual unsigned __int64 V140();
-};
-
-class Type_145a544c8
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58(unsigned __int64, unsigned char);
-};
-
-extern unsigned __int64 tes_f;
-extern Type_145a544c8* BGSTerrainManager_spLODRoot;
-unsigned __int64 TES_GetWorldSpace(unsigned __int64);
-unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int);
-
-void Explosion_AttachDistant(Object* apThis)
-{
-	unsigned __int64 r0 = apThis->V140();
-	if (r0)
-	{
-	unsigned __int64 r1 = TES_GetWorldSpace(tes_f);
-	if (r1)
-	{
-	unsigned __int64 r2 = TES_GetWorldSpace(tes_f);
-	unsigned __int64 r3 = TESWorldSpace_GetTerrainManager(r2, 0);
-	if (r3)
-	{
-	Type_145a544c8* v0 = BGSTerrainManager_spLODRoot;
-	if (v0)
-	{
-	v0->V58(r0, 1);
-	return;
-	}
-	}
-	}
-	}
-}
-}   // namespace f4m_140fac420
-
 // @f4 0x140fac480
 // Explosion::Update   explosion.cpp:987
 namespace f4m_140fac490 {
@@ -852,47 +471,6 @@ void Explosion::Update(float afDelta)
     fAge += afDelta;
 }
 }   // namespace f4m_140fac490
-
-// @f4 0x140fac5c0
-// Explosion::GetExplosionBase   explosion.cpp:2473
-namespace f4m_140fac5d0 {
-// Explosion_GetExplosionBase: qword field getter at far offset 0xe0.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Explosion_GetExplosionBase(void* self) { return *(long long*)((char*)self + 0xe0); }
-}   // namespace f4m_140fac5d0
-
-// @f4 0x140fac5d0
-// Explosion::GetAllowPromoteToPersistent   explosion.cpp:2479
-namespace f4m_140fac5e0 {
-class ChainExplosion;
-
-bool Explosion_GetAllowPromoteToPersistent(const ChainExplosion*)
-{
-    return false;
-}
-}   // namespace f4m_140fac5e0
-
-// @f4 0x140fac5e0
-// Explosion::IsExplosion   explosion.cpp:596
-namespace f4m_140fac5f0 {
-class ChainExplosion;
-
-ChainExplosion* Explosion_IsExplosion(ChainExplosion* self)
-{
-    return self;
-}
-}   // namespace f4m_140fac5f0
-
-// @f4 0x140fac5f0
-// Explosion::IsExplosion   explosion.cpp:602
-namespace f4m_140fac600 {
-class ChainExplosion;
-
-ChainExplosion* Explosion_IsExplosion_2(ChainExplosion* self)
-{
-    return self;
-}
-}   // namespace f4m_140fac600
 
 // @f4 0x140fac600
 // Explosion::IsDistant   explosion.cpp:608
@@ -1228,69 +806,6 @@ void Explosion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_140fac640
 
-// @f4 0x140facd10
-// Explosion::InitLoadGame   explosion.cpp:2375
-namespace f4m_140facd20 {
-// The object queried for the flag word at +0x10.  src: reasoned name
-struct FlagSource {
-    char pad00[0x10];
-    uint32_t m_uiFlags;   // +0x10
-};
-
-// The step object: a flag source at +0xb8 and the tail dispatch at vtable
-// slot 0x630.  src: reasoned name
-class StepBase;
-
-class StepVtable
-{
-public:
-    void* m_apSlots[0xc6];                    // 0x000..0x62f
-    void (*m_pfnDispatch)(StepBase* pSelf);   // 0x630
-};
-
-class StepBase
-{
-public:
-    StepVtable* m_pVtable;                    // +0x00
-    char pad08[0xb0];                         // +0x08
-    FlagSource* m_pFlags;                     // +0xb8
-};
-
-// The step's per-frame update.  src: reasoned name
-extern "C" void TESObjectREFR_InitLoadGame(StepBase* pSelf);
-
-// Runs the base update, then dispatches unless the object's bit 13 is clear.
-// src: reasoned name
-void Explosion_InitLoadGame(StepBase* pSelf)
-{
-    TESObjectREFR_InitLoadGame(pSelf);
-
-    FlagSource* pFlags = pSelf->m_pFlags;
-    if (pFlags != NULL)
-    {
-        uint8_t uiBit = (uint8_t)(pFlags->m_uiFlags >> 0x0d) & 1;
-        if (uiBit == 0)
-            return;
-    }
-
-    pSelf->m_pVtable->m_pfnDispatch(pSelf);
-}
-}   // namespace f4m_140facd20
-
-// @f4 0x140facd60
-// Explosion::FinishLoadGame   explosion.cpp:2386
-namespace f4m_140facd70 {
-extern void* DAT_145a6ad70;
-void TESObjectREFR_FinishLoadGame(void*);
-void Explosion_Manager_Add(void*, void*);
-
-void Explosion_FinishLoadGame(void* apArg1)
-{
-    TESObjectREFR_FinishLoadGame(apArg1);
-    Explosion_Manager_Add(DAT_145a6ad70, apArg1);
-}
-}   // namespace f4m_140facd70
-
 // @f4 0x140facd90
 // Explosion::Revert   explosion.cpp:2394
 namespace f4m_140facda0 {
@@ -1474,14 +989,6 @@ void* Explosion_GetOwnerActor(Object_140fad0d0* apArg1)
     return value6;
 }
 }   // namespace f4m_140fad0d0
-
-// @f4 0x140fad120
-// Explosion::GetActorCause   explosion.cpp:2482
-namespace f4m_140fad130 {
-// Explosion_GetActorCause: qword field getter at far offset 0x5a0.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long Explosion_GetActorCause(void* self) { return *(long long*)((char*)self + 0x5a0); }
-}   // namespace f4m_140fad130
 
 // @f4 0x140fad1f0
 // Explosion::FindTargets   explosion.cpp:1337
@@ -2168,48 +1675,6 @@ void Explosion::FindTargets()
 }
 }   // namespace f4m_140fad200
 
-// @f4 0x140faf900
-// Explosion::PushActor   explosion.cpp:1800
-namespace f4m_140faf910 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x300];
-	unsigned __int64 u300;
-};
-
-struct Memberd0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0xd0];
-	Memberd0_Object kd0;
-};
-
-void AIProcess_KnockExplosion(unsigned __int64, Arg1*, void*, float);
-
-void Explosion_PushActor(Object* apThis, Arg1* apArg1, float afArg2)
-{
-	if (apArg1)
-	{
-	unsigned __int64 v0 = apArg1->u300;
-	if (v0)
-	{
-	if (afArg2 > 0.15f)
-	{
-	AIProcess_KnockExplosion(v0, apArg1, &apThis->kd0, 0.0f);
-	return;
-	}
-	}
-	}
-}
-}   // namespace f4m_140faf910
-
 // @f4 0x140faf940
 // Explosion::AddSound   explosion.cpp:1898
 namespace f4m_140faf950 {
@@ -2799,35 +2264,6 @@ BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const* Explosion::GetAf
 }
 }   // namespace f4m_140fafed0
 
-// @f4 0x140faff40
-// Explosion::GetMagicCaster   explosion.cpp:2468
-namespace f4m_140faff50 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// The part's member at +0x18.  src: reasoned name
-struct Part {
-    char unknown000[0x18];
-    Member member;
-};
-
-// An object with an optional part at +0x5a8.  src: reasoned name
-struct Owner {
-    char unknown000[0x5a8];
-    Part* part;
-
-    Member* Explosion_GetMagicCaster() const;
-};
-
-// The part's member, or the default when there is no part.
-Member* Owner::Explosion_GetMagicCaster() const
-{
-    return part ? &part->member : 0;
-}
-}   // namespace f4m_140faff50
-
 // @f4 0x140faff60
 // Explosion::Release3DRelatedData   explosion.cpp:550
 namespace f4m_140faff70 {
@@ -3075,17 +2511,6 @@ void Explosion_Release3DRelatedData(ExplosionRef* self)
     }
 }
 }   // namespace f4m_140faff70
-
-// @f4 0x140fb0500
-// Explosion::OnAddCellPerformQueueReference   explosion.cpp:2495
-namespace f4m_140fb0510 {
-class ChainExplosion;
-
-bool Explosion_OnAddCellPerformQueueReference(const ChainExplosion*)
-{
-    return false;
-}
-}   // namespace f4m_140fb0510
 
 // @f4 0x140fb1270
 // `anonymous namespace'::hknpClosestPointFuncs::convexVsConvex   hknpcollisionquerydispatcher.inl:450
@@ -5082,28 +4507,6 @@ Object_140fb5800* Explosion_ExplosionTarget_scalar_deleting_destructor(Object_14
 }
 }   // namespace f4m_140fb5800
 
-// @f4 0x140fb5c40
-// ConcreteExplosionFactory<Explosion,0>::Create   explosion.h:126
-namespace f4m_140fb5c50 {
-extern uint8_t DAT_1438cc980[]; // memory manager
-extern int DAT_1438cce00;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void* Explosion_ctor_2(void* object, void* source);
-
-// Factory method (the creator itself is unused): allocates a 0x600-byte, 16-aligned object from the memory manager
-// and constructs it from source.
-void* ConcreteExplosionFactory_Create(void* creator, void* source)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(DAT_1438cc980, 0x600, 0x10, true);
-    if (memory)
-        return Explosion_ctor_2(memory, source);
-    return 0;
-}
-}   // namespace f4m_140fb5c50
-
 // @f4 0x140fb6750
 // BSSimpleList<Explosion::ExplosionTarget *>::RemoveHead   bssimplelist.inl:190
 namespace f4m_140fb6760 {
@@ -5325,18 +4728,6 @@ void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* colle
 }
 }   // namespace f4m_140fb6b50
 
-// @f4 0x142ab4ca0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab4cb0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab4cb0
-
 // @f4 0x142ab4cb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142ab4cc0 {
@@ -5386,18 +4777,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142ab4d80
 
-// @f4 0x142ab4e00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ab4e10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab4e10
-
 // @f4 0x142ab4e20
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142ab4e30 {
@@ -5409,30 +4788,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142ab4e30
-
-// @f4 0x142ab4eb0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ab4ec0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab4ec0
-
-// @f4 0x142ab4ed0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ab4ee0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ab4ee0
 
 // @f4 0x142ab4f50
 // `anonymous namespace'::`dynamic initializer for 'sDefaultExplosionFactory''   explosion.cpp:197
@@ -5497,16 +4852,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_145ad6ce8 = value;
 }
 }   // namespace f4m_142ab4fd0
-
-// @f4 0x142be85d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be85e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be85e0
 
 // @f4 0x142be85e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

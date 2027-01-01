@@ -25,25 +25,6 @@ void BGSBipedObjectForm_CopyComponent(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140138a40
 
-// @f4 0x140138a90
-// BGSBipedObjectForm::FillsBipedSlot   bgsbipedobjectform.cpp:131
-namespace f4m_140138aa0 {
-// A 32-bit set at +0x08.  src: reasoned name
-struct BitSet {
-    char unknown000[8];
-    uint32_t bits;
-
-    bool BGSBipedObjectForm_FillsBipedSlot(int bit) const;
-};
-
-bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int bit) const
-{
-    if (bit >= 32)
-        return false;
-    return (bits & (1 << bit)) ? true : false;
-}
-}   // namespace f4m_140138aa0
-
 // @f4 0x140138ae0
 // BGSBipedObjectForm::GetFormAsBipedObject   bgsbipedobjectform.cpp:153
 namespace f4m_140138af0 {

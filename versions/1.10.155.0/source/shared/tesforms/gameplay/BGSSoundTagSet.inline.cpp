@@ -40,7 +40,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDesc
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template ConcreteFormFactory<BGSSoundTagSet, 153>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSSoundTagSet, 153, 122, 8>::ConcreteObjectFormFactory(char const *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm *>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, BGSSoundDescriptorForm *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSSoundDescriptorForm *, BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm *>>>::~BSTHashMapBase();

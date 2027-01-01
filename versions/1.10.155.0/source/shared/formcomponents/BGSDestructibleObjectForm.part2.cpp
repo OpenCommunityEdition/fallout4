@@ -584,55 +584,6 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 }
 }   // namespace f4m_14013c5b0
 
-// @f4 0x14013cb00
-// BGSDestructibleObjectForm::IsDangerousObject   bgsdestructibleobjectform.cpp:1307
-namespace f4m_14013cb10 {
-extern "C" {
-extern float DAT_143725af0;
-extern float DAT_143725ad8;
-struct DestructibleData_14013cb10* BGSDestructibleObjectForm_GetDestructionForm(void*);
-}
-
-struct Explosive_14013cb10 {
-    uint8_t base00[0x120];
-    float f120;
-    float f124;
-    float f128;
-};
-
-struct Stage_14013cb10 {
-    uint64_t q00;
-    Explosive_14013cb10* exp;
-};
-
-struct StageList_14013cb10 {
-    uint32_t d00;
-    uint8_t count;
-    uint8_t align05[3];
-    Stage_14013cb10** stages;
-};
-
-struct DestructibleData_14013cb10 {
-    uint64_t q00;
-    StageList_14013cb10* list;
-};
-
-// src: PC_PDB_2019 0x14013cb10
-bool fn_14013cb10(void* self) {
-    DestructibleData_14013cb10* data = BGSDestructibleObjectForm_GetDestructionForm(self);
-    if (data && data->list) {
-        uint32_t count = data->list->count;
-        for (uint32_t i = 0; i < count; ++i) {
-            Explosive_14013cb10* exp = data->list->stages[i]->exp;
-            if (exp && exp->f128 >= DAT_143725af0 && exp->f120 >= DAT_143725ad8) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_14013cb10
-
 // @f4 0x14013cb80
 // BGSDestructibleObjectForm::CalculateDangerousExplosionDamage   bgsdestructibleobjectform.cpp:1333
 namespace f4m_14013cb90 {

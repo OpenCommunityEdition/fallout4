@@ -97,7 +97,6 @@
 "NiAVObject_ms_RTTI": "?ms_RTTI@NiAVObject@@2VNiRTTI@@B"
 },
 "6": {
-"??0BSGeometrySegmentSharedData@f4m_141b9fa30@@QEAA@II@Z": "??0BSGeometrySegmentSharedData@@QEAA@II@Z",
 "??0BSTObjectArenaScrapAllocBase@f4m_141b9dc40@@QEAA@XZ": "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ",
 "??1BSFixedString@f4m_141b9f0b0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1BSGeometrySegmentData@f4m_141b9c620@@UEAA@XZ": "??1BSGeometrySegmentData@@UEAA@XZ",
@@ -112,8 +111,6 @@
 "?BSFixedString_ctor@f4m_141b9ce60@@YAXPEAUName@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142aeea80@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142aeeab0@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_ctor_2@f4m_141b9fa30@@YAXPEAVBSFixedString@1@@Z": "??0BSFixedString@@QEAA@XZ",
-"?BSFixedString_ctor_3@f4m_141b9fa30@@YAXPEAVBSFixedString@1@AEBV21@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSFixedString_dtor@f4m_141b9ce60@@YAXPEAUName@1@@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_141b9ecc0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142bfdfd0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
@@ -148,7 +145,6 @@
 "?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_141b9a610@@3PAEA": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
 "?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_141b9a840@@3VBSFixedString@1@A": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
 "?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_141b9f5d0@@3VBSFixedString@1@A": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
-"?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_141b9fa30@@3VBSFixedString@1@B": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
 "?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_142aeeab0@@3VBSFixedString@1@A": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
 "?BSGeometrySegmentFlagData_SegmentBoneDisabledC@f4m_142bfdfe0@@3DA": "?SegmentBoneDisabledC@BSGeometrySegmentFlagData@@2VBSFixedString@@B",
 "?BSGeometrySegmentFlagData_op_assign@f4m_141b9a9c0@@YA_K_K0@Z": "??4BSGeometrySegmentFlagData@@QEAAAEAV0@AEBV0@@Z",
@@ -165,7 +161,6 @@
 "?CollectMatchingSubsegments@f4m_141b9dc40@@YAXPEAUSegments@1@IAEBUName@1@PEAUIndexList@1@_N@Z": "?GetSubSegmentIndicesForBoneName@BSGeometrySegmentData@@QEBAXIAEBVBSFixedString@@AEAV?$BSTObjectArena@IU?$BSTObjectArenaScrapAlignAlloc@$0BA@@@$0CA@@@_N@Z",
 "?ConditionalRemoveAt@ScatterTable_141b9ecc0@f4m_141b9ecc0@@QEAA_NPEAUScatterEntry_141b9ecc0@2@IPEBIPEAUExtractFunctor_141b9ecc0@2@@Z": "??$ConditionalRemoveAt@UAlwaysMatchExtractValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEAUAlwaysMatchExtractValueFunctor@0@@Z",
 "?CopyFrom@BSGeometrySegmentData@f4m_141b9c710@@QEAAXAEBV12@@Z": "?CopyFrom@BSGeometrySegmentData@@QEAAXAEBV1@@Z",
-"?DAT_1436dba00@f4m_141b9fa30@@3EB": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAPEAU?$BSTScatterTableEntry@IVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
 "?DAT_1438cc980@f4m_141b9c620@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141b9c710@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141b9e210@@3UHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

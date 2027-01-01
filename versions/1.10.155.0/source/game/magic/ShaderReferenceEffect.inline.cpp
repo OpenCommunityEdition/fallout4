@@ -3,6 +3,7 @@
 class __declspec(dllexport) TESEffectShader;
 class __declspec(dllexport) ShaderReferenceEffect;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) BSEffectShaderData;
 class __declspec(dllexport) BSMagicShaderParticles;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -20,6 +21,7 @@ class __declspec(dllexport) BSMagicShaderParticles;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/shaders/bseffectshaderdata.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "game/magic/shaderreferenceeffect.h"
 #include "gamebryo/corelibs/nimain/ninode.h"

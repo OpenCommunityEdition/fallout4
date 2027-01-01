@@ -5,14 +5,9 @@
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
-ContainerItemExtra::ContainerItemExtra() {
-    pOwnerForm = 0;
-    pOwnerGlobal = 0;
-    fHealthMult = 1.0f;
-}
+ContainerItemExtra::ContainerItemExtra() : pOwnerForm(0), pOwnerGlobal(0), fHealthMult(1.0f) {}
 
-ContainerItemExtra::~ContainerItemExtra() {
-}
+ContainerItemExtra::~ContainerItemExtra() {}
 
 bool ContainerItemExtra::Compare(const ContainerItemExtra *apCompare) const {
     if (!apCompare)
@@ -27,19 +22,19 @@ bool ContainerItemExtra::Compare(const ContainerItemExtra *apCompare) const {
 }
 
 void ContainerItemExtra::Copy(const ContainerItemExtra *apCopy) {
-    if (!apCopy)
-        return;
-    pOwnerForm = apCopy->pOwnerForm;
-    pOwnerGlobal = apCopy->pOwnerGlobal;
-    fHealthMult = apCopy->fHealthMult;
+    if (apCopy) {
+        pOwnerForm = apCopy->pOwnerForm;
+        pOwnerGlobal = apCopy->pOwnerGlobal;
+        fHealthMult = apCopy->fHealthMult;
+    }
 }
 
 bool ContainerItemExtra::IsDefault() const {
-    return !pOwnerForm && fHealthMult == 1.0f;
+    return !pOwnerForm && 1.0f == fHealthMult;
 }
 
 bool ContainerItemExtra::IsEmpty() const {
-    return !pOwnerForm && fHealthMult == 1.0f;
+    return !pOwnerForm && 1.0f == fHealthMult;
 }
 
 TESForm *ContainerItemExtra::GetOwnerForm() {
@@ -47,9 +42,8 @@ TESForm *ContainerItemExtra::GetOwnerForm() {
 }
 
 TESNPC *ContainerItemExtra::GetOwnerNPC() {
-    TESForm *pForm = pOwnerForm;
-    if (pForm && pForm->GetFormTypeAsChar() == 45)
-        return static_cast<TESNPC *>(pForm);
+    if (pOwnerForm && pOwnerForm->GetFormTypeAsChar() == 45)
+        return static_cast<TESNPC *>(pOwnerForm);
     return 0;
 }
 
@@ -79,9 +73,8 @@ void ContainerItemExtra::SetOwnerGlobal(TESGlobal *apGlobal) {
 }
 
 TESFaction *ContainerItemExtra::GetOwnerFaction() {
-    TESForm *pForm = pOwnerForm;
-    if (pForm && pForm->GetFormTypeAsChar() == 14)
-        return static_cast<TESFaction *>(pForm);
+    if (pOwnerForm && pOwnerForm->GetFormTypeAsChar() == 14)
+        return static_cast<TESFaction *>(pOwnerForm);
     return 0;
 }
 
@@ -111,5 +104,5 @@ void ContainerItemExtra::SetOwnerFactionRank(int aiRank) {
 }
 
 bool ContainerItemExtra::CanFormHaveHealthData(TESForm *apForm) {
-    return apForm && TESHealthForm::GetFormHealth(apForm, 0);
+    return apForm && TESHealthForm::GetFormHealth(apForm, 0) != 0;
 }

@@ -392,67 +392,6 @@ void RegisterProcedureUseIdleMarkerFactory() // src: RTTI
 }
 }   // namespace f4m_140709700
 
-// @f4 0x140709890
-// BGSProcedureUseIdleMarkerExecState::Init   bgsprocedureuseidlemarker.cpp:607
-namespace f4m_1407098a0 {
-class BSIntrusiveRefCounted
-{
-public:
-    virtual void DeleteThis(int aiFlags);
-    volatile long uiRefCount;
-};
-
-template <class T> struct BSTSmartPointer
-{
-    void reset()
-    {
-        if (pObject)
-        {
-            T* pOld = pObject;
-            pObject = 0;
-            if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
-                pOld->DeleteThis(1);
-        }
-    }
-    T* pObject;
-};
-
-struct ObjectHandle { uint32_t uiHandle; };
-
-class BGSProcedureUseIdleMarkerExecState
-{
-public:
-    void Init(const ObjectHandle& ahTarget, bool abSkipMovement);
-
-    char pad0[0x10];
-    bool bInitialized;
-    char pad11[7];
-    ObjectHandle hTarget;
-    uint32_t pad1c;
-    struct MarkerRef
-    {
-        void* pMarker;
-        int32_t iIndex;
-        void Clear() { iIndex = -1; pMarker = 0; }
-    } kMarker;
-    BSTSmartPointer<BSIntrusiveRefCounted> spIdle;
-    uint32_t pad38;
-    uint32_t uiState;
-    bool bSkipMovement;
-};
-
-// src: PC_PDB_2019 0x1407098a0
-void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool abSkipMovement)
-{
-    bInitialized = true;
-    hTarget = ahTarget;
-    kMarker.Clear();
-    spIdle.reset();
-    uiState = 0;
-    bSkipMovement = abSkipMovement;
-}
-}   // namespace f4m_1407098a0
-
 // @f4 0x140709900
 // BGSProcedureUseIdleMarkerExecState::~BGSProcedureUseIdleMarkerExecState   bgsprocedureuseidlemarker.cpp:639
 namespace f4m_140709910 {
@@ -1588,40 +1527,6 @@ void TESIdleFormPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_14070b180
-
-// @f4 0x14070b310
-// BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_14070b320 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14070b320
 
 // @f4 0x14070b410
 // BGSProcedureUseIdleMarkerExecState::`scalar deleting destructor'

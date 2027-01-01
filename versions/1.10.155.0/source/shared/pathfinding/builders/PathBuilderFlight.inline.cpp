@@ -97,6 +97,7 @@ template PathingRequestFlyTakeOff * BSTSmartPointerIntrusiveRefCount<PathingRequ
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(float &&);
 template unsigned int BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::Add(PathBuilderFlight::ActionInfo const &);
 template void BSTList<PathBuilderFlight::ActionPathData, ::BSTListScrapAllocator>::AddBack(BSTListNode<PathBuilderFlight::ActionPathData> *);
+template bool BSTList<PathBuilderFlight::ActionPathData, ::BSTListScrapAllocator>::AddBack(PathBuilderFlight::ActionPathData const &);
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::AddUninitialized();
 template BSTListNode<PathBuilderFlight::ActionPathData> * BSTListScrapAllocator<PathBuilderFlight::ActionPathData>::Allocate();

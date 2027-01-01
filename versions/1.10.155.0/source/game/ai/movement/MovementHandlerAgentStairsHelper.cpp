@@ -1,10 +1,17 @@
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementhandleragentstairshelper.h"
 
 SettingT<INISettingCollection> fMinStairSpeedSC("fMinStairSpeed:Pathfinding", 80.0f);
+
+namespace {
+
+AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper> autoRegisterMovementHandlerAgentStairsHelper(MovementHandlerAgentStairsHelper::QClassAgentType(), MovementHandlerAgentStairsHelper::QClassAgentSaveType());
+
+}  // namespace
 
 MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper() : pActor(0) {}
 

@@ -36,6 +36,7 @@ class __declspec(dllexport) CombatState;
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
@@ -50,6 +51,13 @@ class __declspec(dllexport) CombatState;
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BGSObjectInstance::operator Actor *() const;
 template STAGGER_MAGNITUDE BSLimit<STAGGER_MAGNITUDE>(STAGGER_MAGNITUDE, STAGGER_MAGNITUDE, STAGGER_MAGNITUDE);
 template NiPointer<BGSAttackData>::NiPointer(NiPointer<BGSAttackData> const &);
@@ -57,3 +65,6 @@ template NiPointer<BGSAttackData>::NiPointer(BGSAttackData *);
 template NiPointer<EquippedItemData>::operator EquippedItemData *() const;
 template BGSAttackData * NiPointer<BGSAttackData>::Acquire(BGSAttackData *);
 template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::GetObjectInstanceData(BGSObjectInstanceT<TESObjectWEAP> const &);
+template struct Emit<float (HitData::*)() const, &HitData::QPercentBlocked>;
+template struct Emit<STAGGER_MAGNITUDE (HitData::*)() const, &HitData::QStagger>;
+template struct Emit<float (HitData::*)() const, &HitData::QTotalDamage>;

@@ -63,5 +63,18 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiPSysModifier_dtor": "??1NiPSysModifier@@MEAA@XZ"
+},
+"5": {
+"?NiPSysBoundUpdateModifier_IsEqual@f4m_141c6b770@@YA_NPEAUNiPSysBoundUpdateModifier@1@0@Z": "?IsEqual@NiPSysBoundUpdateModifier@@UEAA_NPEAVNiObject@@@Z",
+"?NiPSysBoundUpdateModifier_LoadBinary@f4m_141c6b670@@YAXPEAUNiPSysBoundUpdateModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysBoundUpdateModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysBoundUpdateModifier_SetUpdateSkip@f4m_141c6b670@@YAXPEAUNiPSysBoundUpdateModifier@1@G@Z": "?SetUpdateSkip@NiPSysBoundUpdateModifier@@QEAAXF@Z",
+"?NiPSysModifier_IsEqual@f4m_141c6b770@@YA_NPEAUNiPSysBoundUpdateModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z",
+"?NiPSysModifier_LoadBinary@f4m_141c6b670@@YAXPEAUNiPSysBoundUpdateModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
+"DAT_142e28b38": "??_7NiPSysBoundUpdateModifier@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiPSysModifier_dtor": "??1NiPSysModifier@@MEAA@XZ"
 }
 }

@@ -6,16 +6,19 @@ class __declspec(dllexport) CombatPathTeleportEvent;
 class __declspec(dllexport) CombatTunnelPathController;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) BGSMaterialType;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) CombatPathingRequest;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
@@ -87,6 +90,7 @@ template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::Creat
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::CreateObject(void *) const;
 template void BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::DestroyObject(void *) const;
+template struct Emit<const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & (BSPathingNode::*)() const, &BSPathingNode::GetActionAtNode>;
 template unsigned int CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType();
 template unsigned int CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::GetObjectSize() const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::LoadObject(BGSLoadGameBuffer *, void *) const;

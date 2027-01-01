@@ -19,39 +19,6 @@ void NiMatrix3::TransformVectors(unsigned short uiVerts, const NiPoint3 *pModel,
     TransformNormals(*this, uiVerts, pModel, pWorld);
 }
 
-bool NiMatrix3::ToEulerAnglesXZY(float &rfXAngle, float &rfZAngle, float &rfYAngle) const {
-    float fRmY = NI_HALF_PI;
-    float fRpY = m_pEntry[1].X();
-    float fZ;
-    if (fRpY > -1.0f) {
-        if (fRpY < 1.0f)
-            fZ = asinf(fRpY);
-        else
-            fZ = fRmY;
-    } else {
-        fZ = -fRmY;
-    }
-    rfZAngle = fZ;
-    float fX;
-    if (fZ < fRmY) {
-        if (fZ > -fRmY) {
-            rfXAngle = -NiFastATan2(m_pEntry[1].Z(), m_pEntry[1].v.y);
-            rfYAngle = -NiFastATan2(m_pEntry[2].X(), m_pEntry[0].X());
-            return true;
-        }
-        float fB = m_pEntry[2].Z();
-        float fA = -m_pEntry[0].Z();
-        fX = NiFastATan2(fA, fB);
-    } else {
-        float fB2 = m_pEntry[2].Z();
-        float fA2 = -m_pEntry[0].Z();
-        fX = -NiFastATan2(fA2, fB2);
-    }
-    rfYAngle = 0.0f;
-    rfXAngle = fX;
-    return false;
-}
-
 bool NiMatrix3::ToEulerAnglesZYX(float &rfZAngle, float &rfYAngle, float &rfXAngle) const {
     float fRmY = NI_HALF_PI;
     float fRpY = m_pEntry[0].Z();
@@ -78,36 +45,5 @@ bool NiMatrix3::ToEulerAnglesZYX(float &rfZAngle, float &rfYAngle, float &rfXAng
     }
     rfXAngle = 0.0f;
     rfZAngle = z;
-    return false;
-}
-
-bool NiMatrix3::SlowToEulerAngleXYZ(NiPoint3 &aOutAngle) const {
-    float halfPi = NI_HALF_PI;
-    float angle;
-    if (m_pEntry[2].v.x > -1.0f) {
-        if (!(m_pEntry[2].v.x >= 1.0f))
-            angle = asinf(m_pEntry[2].v.x);
-        else
-            angle = halfPi;
-    } else {
-        angle = -halfPi;
-    }
-    aOutAngle.y = -angle;
-    if (!(aOutAngle.y > halfPi)) {
-        if (aOutAngle.y >= -halfPi) {
-            aOutAngle.x = -atan2f(-m_pEntry[2].Y(), m_pEntry[2].v.z);
-            aOutAngle.z = -atan2f(-m_pEntry[1].v.x, m_pEntry[0].v.x);
-            return true;
-        }
-        float y = m_pEntry[1].Y();
-        float fValue = m_pEntry[0].Y();
-        aOutAngle.z = 0.0f;
-        aOutAngle.x = atan2f(fValue, y);
-    } else {
-        float y2 = m_pEntry[1].Y();
-        float fValue2 = m_pEntry[0].Y();
-        aOutAngle.z = 0.0f;
-        aOutAngle.x = -atan2f(fValue2, y2);
-    }
     return false;
 }

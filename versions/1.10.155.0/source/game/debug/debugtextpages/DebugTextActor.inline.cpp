@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextActor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSAbilityPerkEntry;
 class __declspec(dllexport) ModelReferenceEffect;
 class __declspec(dllexport) TESRace;
+class __declspec(dllexport) ActorValueInfo;
+class __declspec(dllexport) BGSQuestPerkEntry;
 class __declspec(dllexport) AIProcess;
+class __declspec(dllexport) BGSAttackDataMap;
 class __declspec(dllexport) ActorValue;
 #endif
 
@@ -49,6 +53,7 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"

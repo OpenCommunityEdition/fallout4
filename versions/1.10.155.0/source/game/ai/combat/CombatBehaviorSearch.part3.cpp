@@ -309,53 +309,6 @@ void CombatBehaviorSearch::Update() throw() {
 }
 }   // namespace f4m_141196970
 
-// @f4 0x141198570
-// CombatBehaviorSearchLocation::CheckSearchLocationSeen   combatbehaviorsearch.cpp:918
-namespace f4m_141198580 {
-struct Bounds_141198580
-{
-    uint8_t unk00[0x20];
-};
-
-struct Source_141198580
-{
-    uint8_t unk00[0x20];
-};
-
-struct Object_141198580
-{
-    uint8_t unk00[0x30];
-    Bounds_141198580 unk30;
-    uint8_t unk50[4];
-    float unk54;
-    uint8_t unk58[8];
-    uint8_t unk60[0x20];
-};
-
-extern float DAT_143723cd8;
-
-void TESObjectREFR_GetWorldLocation(const Source_141198580* source, Bounds_141198580* destination);
-float BGSWorldLocation_GetDistanceSquared(const Bounds_141198580* left, const Bounds_141198580* right);
-void BSPathingLocation_ClearTriangleData(uint8_t* entry);
-bool CombatUtilities_CheckNavmeshLineOfSight(uint8_t* entry, const Bounds_141198580* bounds);
-
-bool CombatBehaviorSearchLocation_CheckSearchLocationSeen(Object_141198580* object, const Source_141198580* source)
-{
-    bool changed = false;
-    Bounds_141198580 bounds;
-    TESObjectREFR_GetWorldLocation(source, &bounds);
-    float limit = DAT_143723cd8 + object->unk54;
-    float distance = BGSWorldLocation_GetDistanceSquared(&bounds, &object->unk30);
-    if (distance < limit * limit)
-    {
-        BSPathingLocation_ClearTriangleData(object->unk60);
-        if (CombatUtilities_CheckNavmeshLineOfSight(object->unk60, &bounds))
-            changed = true;
-    }
-    return changed;
-}
-}   // namespace f4m_141198580
-
 // @f4 0x141198f80
 // CombatBehaviorSearchInvestigateDoor::Exit   combatbehaviorsearch.cpp:1145
 namespace f4m_141198f90 {

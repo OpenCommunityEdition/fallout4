@@ -28,27 +28,6 @@ void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
 }
 }   // namespace f4m_140e90a80
 
-// @f4 0x140e90aa0
-// BSDoorHavokController::BSDoorHavokController   bsdoorhavokcontroller.cpp:40
-namespace f4m_140e90ab0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x40];
-	unsigned char uiValue;
-};
-extern void* DAT_142d42bf8[];
-void NiTimeController_ctor(Object* apThis);
-
-Object* BSDoorHavokController_ctor(Object* apThis)
-{
-	NiTimeController_ctor(apThis);
-	apThis->pVtable = DAT_142d42bf8;
-	apThis->uiValue = 0;
-	return apThis;
-}
-}   // namespace f4m_140e90ab0
-
 // @f4 0x140e90af0
 // BSDoorHavokController::AttachController   bsdoorhavokcontroller.cpp:52
 namespace f4m_140e90b00 {
@@ -447,61 +426,6 @@ class BSDoorHavokController:public BSSimpleList<TESObjectREFR*>{public:static vo
 void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apSetting){if(apSetting){BSSimpleList<TESObjectREFR*>*next=DAT_145ac7a68.m_pkNext;if(next||DAT_145ac7a68.m_item){BSSimpleList<TESObjectREFR*>*current=&DAT_145ac7a68;BSSimpleList<TESObjectREFR*>*previous=current;while(current){if(current->m_item==apSetting)break;previous=current;current=current->m_pkNext;}if(current){if(current==&DAT_145ac7a68){if(next){DAT_145ac7a68.m_pkNext=next->m_pkNext;DAT_145ac7a68.m_item=next->m_item;next->m_pkNext=0;BSSimpleList_dtor(next);if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.MemoryManager_Deallocate(next,false);}else DAT_145ac7a68.m_item=0;}else{previous->m_pkNext=current->m_pkNext;current->m_pkNext=0;BSSimpleList_dtor(current);if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);DAT_1438cc980.MemoryManager_Deallocate(current,false);}}}
 }}
 }   // namespace f4m_140e90e20
-
-// @f4 0x140e90f40
-// BSDoorHavokController::TargetIsRequiredType   bsdoorhavokcontroller.cpp:152
-namespace f4m_140e90f50 {
-struct T {
-    virtual void t0();
-    virtual void t1();
-    virtual void t2();
-    virtual void t3();
-    virtual void* r4();
-};
-struct A {
-    void* unk00; void* unk08; void* unk10; void* unk18;
-    void* unk20; void* unk28; void* unk30;
-    T* unk38;
-};
-bool BSDoorHavokController_TargetIsRequiredType(A* self) {
-    T* t = self->unk38;
-    return t ? t->r4() != nullptr : false;
-}
-}   // namespace f4m_140e90f50
-
-// @f4 0x140e911b0
-// BSDoorHavokController::`scalar deleting destructor'
-namespace f4m_140e911c0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void NiTimeController_dtor(void* object);
-
-// src: RTTI (BSDoorHavokController, vtable slot 0 is its scalar deleting destructor)
-class BSDoorHavokController
-{
-public:
-	virtual ~BSDoorHavokController() { NiTimeController_dtor(this); }
-
-	void* BSDoorHavokController_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSDoorHavokController::~BSDoorHavokController();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140e911c0
 
 // @f4 0x142aa93f0
 // `dynamic initializer for 'BSDoorHavokController::ListCritSection''   bsdoorhavokcontroller.cpp:33

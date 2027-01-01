@@ -1,5 +1,4 @@
 #include "bsmain/xinisetting.h"
-#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/camera/cameracaster.h"
 #include "shared/camera/cameracaster.local.h"
@@ -39,13 +38,4 @@ CameraCollisionRig::CameraCollisionRig() {
 void CameraCollisionRig::SamplePoints(const NiPoint3 &arFrom, const NiPoint3 &arTo) {
     if (pImpl)
         pImpl->SamplePoints(arFrom, arTo);
-}
-
-NiPoint2 CameraCollisionRig::CalculateAdjustment() {
-    NiPoint2 kPoint2;
-    CameraCollisionRigImpl *thing = pImpl;
-    kPoint2 = NiPoint2::ZERO;
-    if (thing)
-        kPoint2 = thing->CalculateAdjustment();
-    return kPoint2;
 }

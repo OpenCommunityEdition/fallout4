@@ -2,18 +2,6 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x1421513a0
-// Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::SetMatrix   render_shader.h:229
-namespace f4m_1421513b0 {
-void Render_ShaderInterfaceBase_SetUniform(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t a, uint32_t b, uint32_t c);
-
-void Render_ShaderInterfaceBase_SetMatrix(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t count, uint32_t extra)
-{
-    uint32_t doubled = count + count;
-    Render_ShaderInterfaceBase_SetUniform(arg0, arg1, arg2, arg3, 8, doubled, extra);
-}
-}   // namespace f4m_1421513b0
-
 // @f4 0x142151ea0
 // Scaleform::Render::HAL::SetStereoDisplay   render_hal.h:672
 namespace f4m_142151eb0 {
@@ -107,59 +95,3 @@ void Render_HAL_SetStereoParams(Owner_142151f20* owner, Param_142151f20* param)
         handler->unk08(param);
 }
 }   // namespace f4m_142151f20
-
-// @f4 0x142151f90
-// Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::SetUniform0   render_shader.h:176
-namespace f4m_142151fa0 {
-// src: PC_PDB_2019 0x142151fa0
-namespace Scaleform { namespace Render {
-
-class Texture;
-class VertexFormat;
-
-namespace D3D1x {
-struct Uniform
-{
-    short ShadowOffset;          // +0x00
-    short Location;              // +0x02
-    unsigned char ElementSize;   // +0x04
-    unsigned char pad05;
-    short Size;                  // +0x06
-    short BatchSize;             // +0x08
-};
-struct ShaderDescBase { char pad[0x20]; const Uniform* Uniforms; };
-struct VertexShaderDesc : ShaderDescBase {};
-struct FragShaderDesc : ShaderDescBase {};
-struct VertexShader;
-struct FragShader;
-struct ShaderPair
-{
-    const VertexShader* pVS;
-    const VertexShaderDesc* pVDesc;
-    const FragShader* pFS;
-    const FragShaderDesc* pFDesc;
-    const VertexFormat* pVFormat;
-};
-}
-
-template <class Uniform, class Shader> class ShaderInterfaceBase
-{
-public:
-    void SetUniform0(const Shader& sd, unsigned int var, const float* v, unsigned int n, unsigned int index, unsigned int batch)
-    {
-        if (sd.pVDesc->Uniforms[var].Size)
-            memcpy(UniformData + sd.pVDesc->Uniforms[var].Location + index * sd.pVDesc->Uniforms[var].ElementSize, v, n * sizeof(float));
-        if (sd.pFDesc->Uniforms[var].Size)
-            memcpy(UniformData + sd.pFDesc->Uniforms[var].Location + index * sd.pFDesc->Uniforms[var].ElementSize, v, n * sizeof(float));
-        UniformSet[var] = true;
-    }
-    float UniformData[1088];      // +0x0000
-    bool UniformSet[25];          // +0x1100
-    Texture* Textures[4];         // +0x1120
-    bool PrimitiveOpen;           // +0x1140
-};
-
-template void ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::SetUniform0(const D3D1x::ShaderPair&, unsigned int, const float*, unsigned int, unsigned int, unsigned int);
-
-} }
-}   // namespace f4m_142151fa0

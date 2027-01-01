@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GrenadeProjectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) Projectile;
 
@@ -7,6 +8,7 @@ class __declspec(dllexport) Projectile;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"

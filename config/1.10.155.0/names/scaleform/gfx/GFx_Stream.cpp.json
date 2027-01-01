@@ -24,8 +24,6 @@
 "?DAT_142ee90a8@f4m_1422fb9f0@@3PEAXEA": "??_7StringReader@?1??ReadStringWithLength@Stream@GFx@Scaleform@@QEAA_NPEAVString@4@@Z@6B@",
 "?DAT_142ee90b8@f4m_1422fa340@@3QBDB": "??_C@_0DM@FHBPNNHM@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9Tag?5type?5?$DN?5?$CFd?0?5Ta@",
 "?DAT_142ee90f8@GFx@Scaleform@f4m_1422fa480@@3QBDB": "??_C@_0CP@JNFPEKBC@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9Tag?5type?5?$DN?5?$CFd?0?5Ta@",
-"?GFx_StreamContext_ReadSInt@f4m_1422fb5e0@@YAIII@Z": "?ReadSInt@StreamContext@GFx@Scaleform@@QEAAHI@Z",
-"?GFx_StreamContext_ReadUInt@f4m_1422fb5e0@@YAIXZ": "?ReadUInt@StreamContext@GFx@Scaleform@@QEAAII@Z",
 "?GFx_Stream_GetTagEndPosition@f4m_1422fa170@@YAHQEAVStream@GFx@Scaleform@1@@Z": "?GetTagEndPosition@Stream@GFx@Scaleform@@QEAAHXZ",
 "?GFx_Stream_Initialize@f4m_1422f9d80@@YAXPEAX000@Z": "?Initialize@Stream@GFx@Scaleform@@QEAAXPEAVFile@3@PEAVLog@3@PEAVParseControl@23@@Z",
 "?GFx_Stream_IsVerboseParseShape@Stream@GFx@Scaleform@f4m_1422fa330@@QEBA_NXZ": "?IsVerboseParseShape@Stream@GFx@Scaleform@@QEBA_NXZ",

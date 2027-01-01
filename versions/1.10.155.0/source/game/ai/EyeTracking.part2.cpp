@@ -358,61 +358,6 @@ namespace
 }
 }   // namespace f4m_1409becb0
 
-// @f4 0x1409beed0
-// `anonymous namespace'::GenerateSmallSaccade   eyetracking.cpp:299
-namespace f4m_1409beee0 {
-extern uint32_t BSRandom_UnsignedInt();
-extern float DAT_145a5d360[16];
-extern float DAT_145a5d320[16];
-extern float DAT_1437331e8;
-extern float DAT_1437331d0;
-extern float DAT_1437331b8;
-
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
-// src: reasoned (computes next eye saccade coordinate using fEyeLeftRightMaximumSaccadeCoordOffset,
-// fEyeDownMaximumSaccadeCoordOffset, and fEyeUpMaximumSaccadeCoordOffset)
-void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& outCoord) {
-    NiPoint2 result;
-    result.x = DAT_145a5d360[BSRandom_UnsignedInt() % 16];
-    result.y = DAT_145a5d320[BSRandom_UnsignedInt() % 16];
-
-    if (fabsf(currentCoord.x) > DAT_1437331e8) {
-        if (currentCoord.x > 0.0f) {
-            result.x = currentCoord.x - result.x;
-        } else {
-            result.x += currentCoord.x;
-        }
-    } else {
-        if (BSRandom_UnsignedInt() >= 0x7FFFFFFFu) {
-            result.x = -result.x;
-        }
-        result.x += currentCoord.x;
-    }
-
-    if (currentCoord.y < DAT_1437331d0) {
-        if (result.y > 0.0f) {
-            result.y += currentCoord.y;
-        } else {
-            result.y = currentCoord.y - result.y;
-        }
-    } else if (currentCoord.y > DAT_1437331b8) {
-        if (result.y > 0.0f) {
-            result.y = currentCoord.y - result.y;
-        } else {
-            result.y += currentCoord.y;
-        }
-    } else {
-        result.y += currentCoord.y;
-    }
-
-    outCoord = result;
-}
-}   // namespace f4m_1409beee0
-
 // @f4 0x1409befe0
 // `anonymous namespace'::UpdateExtentsDiscomfort   eyetracking.cpp:329
 namespace f4m_1409beff0 {

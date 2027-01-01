@@ -68,7 +68,6 @@
 "?DoRemovePerk@Perks@f4m_1409c8e50@@QEAAXAEAVActor@2@PEAVBGSPerk@2@_N@Z": "?DoRemovePerk@Perks@@QEAAXAEAVActor@@PEAVBGSPerk@@_N@Z",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_1409c9020@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?FindReferenceCountedPerk_f@f4m_1409c8e50@@YA_NPEBUReferenceCountedPerk@1@PEAVBGSPerk@1@@Z": "`anonymous namespace'::FindReferenceCountedPerk",
-"?FindReferenceCountedPerk_f@f4m_1409c98c0@@YA_NPEAPEAXPEAX@Z": "`anonymous namespace'::FindReferenceCountedPerk",
 "?GetOrCreateTypeHandler@f4m_1409c9be0@@YAPEAXPEAXH@Z": "??$CheckAllocArray@PEAVBGSPerk@@@?A0xd3d85e05@@YAPEAV?$BSTArray@PEAVBGSPerk@@VBSTArrayHeapAllocator@@@@PEAV1@I@Z",
 "?GetPerkRank@Actor@f4m_1409c95d0@@QEAAEPEBVBGSPerk@2@@Z": "?GetPerkRank@Actor@@QEAAEPEBVBGSPerk@@@Z",
 "?MemoryManager_Allocate@f4m_1409c9190@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",

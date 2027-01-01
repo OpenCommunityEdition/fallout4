@@ -57,40 +57,6 @@ void BGSDualCastDataDEF_14006b480::LoadFrom(LoadBuf_14006b480* buf) {
 }
 }   // namespace f4m_14006b480
 
-// @f4 0x14006b620
-// BGSDualCastData::BGSDualCastData   bgsdualcastdata.cpp:64
-namespace f4m_14006b620 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x12];
-	volatile unsigned char u1a;
-	char pad1b[0x4d];
-	volatile unsigned __int64 u68;
-	volatile unsigned __int64 u70;
-	volatile unsigned __int64 u78;
-	volatile unsigned __int64 u80;
-	volatile unsigned __int64 u88;
-	volatile unsigned int u90;
-};
-extern void* DAT_142c4d8a8[];
-void TESBoundObject_ctor(Object* apThis);
-
-Object* BGSDualCastData_ctor(Object* apThis)
-{
-	TESBoundObject_ctor(apThis);
-	apThis->pVtable = DAT_142c4d8a8;
-	apThis->u68 = 0;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	apThis->u1a = 0x85;
-	return apThis;
-}
-}   // namespace f4m_14006b620
-
 // @f4 0x14006b6a0
 // BGSDualCastData::Load   bgsdualcastdata.cpp:78
 namespace f4m_14006b6a0 {

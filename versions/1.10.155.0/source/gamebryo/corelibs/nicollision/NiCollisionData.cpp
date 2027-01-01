@@ -62,13 +62,6 @@ void NiCollisionData::CreateWorldVertices() {
 void NiCollisionData::UpdateWorldVertices() {
 }
 
-void NiCollisionData::DestroyWorldVertices() {
-    NiPoint3 *pPoint3 = m_pkWorldVertex;
-    MemoryManager::Instance().Deallocate(pPoint3);
-    m_pkWorldVertex = 0;
-    m_bWorldVerticesNeedUpdate = false;
-}
-
 void NiCollisionData::CreateWorldNormals() {
 }
 

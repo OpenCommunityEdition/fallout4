@@ -186,9 +186,15 @@ template PipboyPrimitiveValue<unsigned int>::PipboyPrimitiveValue(unsigned int, 
 template PipboyPrimitiveValue<float>::PipboyPrimitiveValue(float, PipboyValue *);
 template PipboyPrimitiveValue<BSFixedStringCS>::PipboyPrimitiveValue(BSFixedStringCS, PipboyValue *);
 template PipboyPrimitiveValue<bool>::PipboyPrimitiveValue(bool, PipboyValue *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<PipboyInventoryData::StackEntry *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<PipboyInventoryData::StackEntry *>::~BSTArrayConstIterator();
 template BSTArrayIterator<PipboyInventoryData::StackEntry *>::~BSTArrayIterator();

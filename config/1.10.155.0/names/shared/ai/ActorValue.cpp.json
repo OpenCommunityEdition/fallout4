@@ -187,5 +187,27 @@
 "etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "lambda_c07e0742": "<lambda_c07e0742cd943f5aa030a09578697e46>::<helper_func_cdecl>",
 "std_function_op_assign": "??4?$function@$$A6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z@std@@QEAAAEAV01@AEAV01@@Z"
+},
+"6": {
+"?ActorValueInfo_AddEnumeration@f4m_14069f5f0@@YAX_K0@Z": "?AddEnumeration@ActorValueInfo@@QEAAXPEBD@Z",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"ActorValueInfo_SetModifiedCallback": "?SetModifiedCallback@ActorValueInfo@@QEAAXV?$function@$$A6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z@std@@@Z",
+"ActorValue_AddConditionActorValue": "?AddConditionActorValue@ActorValue@@SAXPEAVActorValueInfo@@@Z",
+"ActorValue_RegisterActorValues": "?RegisterActorValues@ActorValue@@QEAAXXZ",
+"Actor_ConditionModifiedCallback": "?ConditionModifiedCallback@Actor@@SAXPEAV1@AEBVActorValueInfo@@MM0@Z",
+"AddUnique_f": "??$AddUnique@PEAVActorValueInfo@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@PEAVActorValueInfo@@VBSTArrayHeapAllocator@@@@AEBQEAVActorValueInfo@@@Z",
+"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
+"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"DAT_142c57b00": "??_C@_02DKCKIIND@?$CFs?$AA@",
+"DAT_142cedbcc": "??_C@_02JNAHDLMI@AV?$AA@",
+"DAT_142cedc98": "??_7?$_Func_impl@U?$_Callable_fun@Q6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z$0A@@std@@V?$allocator@V?$_Func_class@XPEAVActor@@AEBVActorValueInfo@@MMPEAV1@U_Nil@std@@U34@@std@@@2@XPEAVActor@@AEBVActorValueInfo@@MMPEAV4@U_Nil@2@U62@@std@@6B@",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"TESDataHandler_AddFormToDataHandler": "?AddFormToDataHandler@TESDataHandler@@QEAA_NPEAVTESForm@@@Z",
+"etMemContextS": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"lambda_c07e0742": "<lambda_c07e0742cd943f5aa030a09578697e46>::<helper_func_cdecl>",
+"std_function_op_assign": "??4?$function@$$A6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z@std@@QEAAAEAV01@AEAV01@@Z"
 }
 }

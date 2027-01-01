@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProjectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) Projectile;
 class __declspec(dllexport) BGSCollisionLayer;
 

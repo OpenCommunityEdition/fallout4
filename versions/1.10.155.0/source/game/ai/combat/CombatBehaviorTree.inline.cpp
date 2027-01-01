@@ -16,6 +16,9 @@ class __declspec(dllexport) CombatBehaviorTreeLinkNode;
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehaviortree.local.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -30,3 +33,7 @@ template CombatBehaviorTreeNode *const & BSTArray<CombatBehaviorTreeNode *, BSTA
 template unsigned int BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::Add(CombatBehaviorTreeNode *const &);
 template unsigned int BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::AddUninitialized();
 template struct Emit<const BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator> & (CombatBehaviorTree::TreeBuilder::*)() const, &CombatBehaviorTree::TreeBuilder::QNodeArray>;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNode::Visit<ValidateTreeFunctor>(ValidateTreeFunctor &) const;
+#endif

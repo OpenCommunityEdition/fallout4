@@ -2,46 +2,6 @@
 #include <limits.h>
 #include <stddef.h>
 
-// @f4 0x140e290a0
-// AIProcess::GetTimeDelta   aiprocess.cpp:2700
-namespace f4m_140e290b0 {
-// Elapsed time since the stored start hour (+0x48), wrapping past midnight (DAT_142cb8f90 hours), scaled by
-// DAT_142d305c0 over the value of global 0x3a (TESForm_GetFormByNumericID; value at +0x30). The current hour comes from the
-// calendar in DAT_1458d0ac0 (Calendar_GetHour). Real names unknown.
-
-extern const float DAT_142cb8f90;   // hours per day
-extern const float DAT_142d305c0;   // scale numerator
-
-struct Global140e290b0
-{
-    char unk00[0x30];
-    float value;   // 30
-};
-
-Global140e290b0* TESForm_GetFormByNumericID(uint32_t index);
-
-struct Calendar140e290b0;
-extern Calendar140e290b0* DAT_1458d0ac0;
-float Calendar_GetHour(Calendar140e290b0* calendar);
-
-struct Timer140e290b0
-{
-    float GetElapsed() const;
-
-    char unk00[0x48];
-    float startHour;   // 48
-};
-
-float Timer140e290b0::GetElapsed() const
-{
-    Global140e290b0* global = TESForm_GetFormByNumericID(0x3a);
-    float now = Calendar_GetHour(DAT_1458d0ac0);
-    if (now < startHour)
-        now += DAT_142cb8f90;
-    return (DAT_142d305c0 / global->value) * (now - startHour);
-}
-}   // namespace f4m_140e290b0
-
 // @f4 0x140e33a60
 // BuildMultiTargetObjectListFunctor::operator()   aiprocess.cpp:3214
 namespace f4m_140e33a70 {

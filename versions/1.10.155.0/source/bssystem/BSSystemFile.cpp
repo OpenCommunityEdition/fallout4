@@ -1,10 +1,8 @@
 #include "bssystem/bssystemfile.h"
 
-BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor() {
-}
+BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor() {}
 
-void BSSystemFileAsyncFunctor::operator()(BSSystemFile::ErrorCode, unsigned __int64) {
-}
+void BSSystemFileAsyncFunctor::operator()(BSSystemFile::ErrorCode aeErrorCode, unsigned __int64 aiValue) {}
 
 BSSystemFile::BSSystemFile(const char *apName, BSSystemFile::AccessMode aeAccessMode, BSSystemFile::OpenMode aeOpenMode,
     bool abAllowAsync, unsigned __int64 aInitialSizeHint, bool abAllowNoSystemCache) {
@@ -18,11 +16,11 @@ BSSystemFile::~BSSystemFile() {
 }
 
 BSSystemFile::ErrorCode BSSystemFile::DoTruncate(unsigned __int64 auiBytes) const {
-    unsigned __int64 uiPos;
-    BSSystemFile::ErrorCode eResult = const_cast<BSSystemFile *>(this)->DoSeek(-auiBytes, SM_END, uiPos);
-    if (!eResult)
-        eResult = const_cast<BSSystemFile *>(this)->DoSetEndOfFile();
-    return eResult;
+    unsigned __int64 uiValue;
+    BSSystemFile::ErrorCode eDoSeek = DoSeek(-auiBytes, SM_END, uiValue);
+    if (eDoSeek == EC_NONE)
+        return DoSetEndOfFile();
+    return eDoSeek;
 }
 
 void BSSystemFile::SetErrorCallback(bool (*apErrorCallback)(const char *, BSSystemFile::FileOperation, int)) {

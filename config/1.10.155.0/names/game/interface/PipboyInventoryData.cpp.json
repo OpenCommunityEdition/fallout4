@@ -607,7 +607,6 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSEntryPoint_HandleEntryPoint@f4m_140c12200@@YAXHPEAX00PEAM@Z": "?HandleEntryPoint@BGSEntryPoint@@SA_NW4ENTRY_POINT@1@PEAVActor@@ZZ",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_140c16350@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_cf2873d92e9101d404e38680208e8293>@@V<lambda_6ad8a0515b265d79b256420a7e3167fc>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_cf2873d92e9101d404e38680208e8293>@@AEBV<lambda_6ad8a0515b265d79b256420a7e3167fc>@@@Z",
 "?BGSInventoryItemEvent_UnregisterSink@f4m_140c0bfb0@@YAXPEAUEventSink@1@@Z": "?UnregisterSink@BGSInventoryItemEvent@@YAXPEAV?$BSTEventSink@UEvent@BGSInventoryItemEvent@@@@@Z",
 "?BGSInventoryItem_ForEachStack_2@BGSInventoryItem@f4m_140c16da0@@QEBA?AW4ForEachResult@BSContainer@2@AEBUForEachStackFunctor@2@@Z": "??$ForEachStack@V<lambda_c53eda144a7c6956f7c287d822f05583>@@@BGSInventoryItem@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_c53eda144a7c6956f7c287d822f05583>@@@Z",
 "?BGSInventoryItem_GetEquippedStackID@f4m_140c12d70@@YAIPEAE@Z": "?GetEquippedStackID@BGSInventoryItem@@QEBAIXZ",

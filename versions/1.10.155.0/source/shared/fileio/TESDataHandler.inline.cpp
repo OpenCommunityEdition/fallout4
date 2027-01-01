@@ -13,6 +13,7 @@ class __declspec(dllexport) BGSDefaultObject;
 class __declspec(dllexport) BGSImpactDataSet;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BGSEncounterZone;
+class __declspec(dllexport) BGSRelationship;
 class __declspec(dllexport) TES;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveLoadScrapBuffer;
@@ -37,7 +38,9 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 class __declspec(dllexport) TaskQueueInterface;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) BSSystemDir;
+class __declspec(dllexport) BSGameDataSystemUtility;
 class __declspec(dllexport) BGSInventoryItem;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) GameVM;
@@ -50,6 +53,7 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 class __declspec(dllexport) TESGlobal;
 class __declspec(dllexport) TESObjectWEAP;
 #ifdef BETAVERSION
+class __declspec(dllexport) TESBipedModelForm;
 class __declspec(dllexport) TESTexture;
 class __declspec(dllexport) FileFinder;
 class __declspec(dllexport) BSMaterialObject;
@@ -105,6 +109,8 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bssystem/bssystemdir.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
+#include "bssystemutilities/bsgamedatasystemutility.h"
+#include "bssystemutilities/bssystemutility.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/hazard.h"
@@ -192,6 +198,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "bssystem/filefinder.h"
 #include "game/interface/menus/consolelog.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "shared/formcomponents/tesbipedmodelform.h"
 #include "shared/formcomponents/testexture.h"
 #endif
 
@@ -361,10 +368,18 @@ template std::_Unique_ptr_base<InitJL, std::default_delete<InitJL>, 1>::_Unique_
 template std::default_delete<InitJL>::default_delete();
 template std::unique_ptr<InitJL, std::default_delete<InitJL>>::unique_ptr();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount> *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *>::~AsKeyStorage();
 template BGSObjectInstanceT<TESObjectWEAP>::~BGSObjectInstanceT();
 template BSSimpleList<TESFile *>::~BSSimpleList();
@@ -801,6 +816,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, TESForm
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *);
 template void NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::SetAt(unsigned int, BGSAddonNode *const &);
 template void NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::SetAt(unsigned int, TESObjectCELL *const &);
+template struct Emit<bool (TESForm::AllFormsByEditorID::*)(const char *, TESForm *), &TESForm::AllFormsByEditorID::SetAt>;
 template unsigned int NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::SetAtGrow(unsigned int, BGSAddonNode *const &);
 template unsigned int NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::SetAtGrow(unsigned int, TESObjectCELL *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, bool const &);
@@ -874,4 +890,5 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointe
 template ConsoleLog & BSTSingletonSDM<ConsoleLog, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ConsoleLog & BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInstance();
 template ConsoleLog *& BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInstancePtr();
+template struct Emit<void (TESDataHandler::*)(bool), &TESDataHandler::SetCheckingModels>;
 #endif

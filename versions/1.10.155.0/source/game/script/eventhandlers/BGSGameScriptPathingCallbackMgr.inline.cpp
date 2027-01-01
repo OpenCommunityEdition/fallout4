@@ -37,7 +37,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, GameScript::I
 template BSTSingletonSDM<GameScript::PathingCallbackMgr, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::PathingCallbackMgr, BSTSingletonSDMOpStaticBuffer<GameScript::PathingCallbackMgr>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::PathingCallbackMgr>::BSTSingletonSDMOpStaticBuffer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, GameScript::Internal::LatentPathingCallback, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, GameScript::Internal::LatentPathingCallback, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, GameScript::Internal::LatentPathingCallback, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, GameScript::Internal::LatentPathingCallback, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<unsigned int, GameScript::Internal::LatentPathingCallback>::~BSTDefaultScatterTable();
 template BSTEventSink<BSPathEvent>::~BSTEventSink();
 template BSTHashMap<unsigned int, GameScript::Internal::LatentPathingCallback, ::BSTDefaultScatterTable>::~BSTHashMap();

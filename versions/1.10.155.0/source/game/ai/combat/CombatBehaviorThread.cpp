@@ -5,6 +5,8 @@
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/tesforms/gameplay/genericstack.h"
@@ -33,6 +35,15 @@ void CombatBehaviorThread::Ascend(const CombatBehaviorTreeNode *apNode) {
     pPreviousNode = pCurrentNode2;
 }
 
+void CombatBehaviorThread::Descend(unsigned int auiIndex) {
+    const CombatBehaviorTreeNode *pCombatBehaviorTreeNode = pCurrentNode;
+    if (pCombatBehaviorTreeNode) {
+        pPreviousNode = pCombatBehaviorTreeNode;
+        pCurrentNode = pCombatBehaviorTreeNode->QChild(auiIndex);
+        eState = DESCENDING;
+    }
+}
+
 void CombatBehaviorThread::Descend(const CombatBehaviorTreeNode *auiIndex) {
     const CombatBehaviorTreeNode *pCurrentNode2 = pCurrentNode;
     eState = DESCENDING;
@@ -58,6 +69,18 @@ bool CombatBehaviorThread::GetAscendingUpdate() const {
     return pCurrentNode && pPreviousNode && pCurrentNode == pPreviousNode->QParent();
 }
 
+bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread *apThread) const {
+    CombatBehaviorThread *pparent = QParentThread();
+    if (pparent) {
+        do {
+            if (pparent == apThread)
+                break;
+            pparent = pparent->QParentThread();
+        } while (pparent);
+    }
+    return pparent == apThread;
+}
+
 void CombatBehaviorThread::PushStackFrame() {
     uiStackPosition = Stack.QSize();
     StackFrameArray.Add(pCurrentNode, Stack.QSize());
@@ -68,4 +91,13 @@ void CombatBehaviorThread::Save(BGSSaveFormBuffer *apSaveGameBuffer, CombatBehav
     unsigned int uiDataSize = apSaveGameBuffer->GetDataSize();
     apThread->SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetDataSize() - uiDataSize, uiStartVariableSizedValue);
+}
+
+void CombatBehaviorThread::Load(BGSLoadFormBuffer *apLoadGameBuffer, CombatBehaviorThread *apThread) {
+    unsigned int uisaveGameBufferPosition = apLoadGameBuffer->LoadVariableSizedValue();
+    unsigned int uisaveGameSubBufferSize = apLoadGameBuffer->QBufferPosition();
+    apThread->LoadGame(apLoadGameBuffer);
+    unsigned int total = uisaveGameSubBufferSize + uisaveGameBufferPosition;
+    if (apLoadGameBuffer->QBufferPosition() < total)
+        apLoadGameBuffer->AdvanceBuffer(uisaveGameSubBufferSize, uisaveGameBufferPosition);
 }

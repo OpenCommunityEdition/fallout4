@@ -4,17 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1407ec6c0
-// BGSStoryEvent::QRef   bgsstoryevent.cpp:163
-namespace f4m_1407ec6d0 {
-uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 8) + 0x8);
-    *reinterpret_cast<uint32_t*>(arg2) = value1;
-    return arg2;
-}
-}   // namespace f4m_1407ec6d0
-
 // @f4 0x1407ec750
 // BGSStoryEvent::SaveGame   bgsstoryevent.cpp:233
 namespace f4m_1407ec760 {

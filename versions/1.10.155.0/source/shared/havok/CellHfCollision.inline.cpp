@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CellHfCollision.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CFilter;
+namespace hkSerializeUtil { struct __declspec(dllexport) LoadOptions; }
 class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) NiRefObject;
 class __declspec(dllexport) hkAabb;
@@ -16,6 +17,7 @@ class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) NiCollisionObject;
 class __declspec(dllexport) NiAVObject;
 struct __declspec(dllexport) hkContainerHeapAllocator;
+class __declspec(dllexport) hkBuiltinTypeRegistry;
 class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hkVector4f;
 

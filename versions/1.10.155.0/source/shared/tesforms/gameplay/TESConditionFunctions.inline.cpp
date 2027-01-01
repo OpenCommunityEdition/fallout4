@@ -31,6 +31,7 @@ class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TrespassPackage;
 class __declspec(dllexport) GuardActorPackageData;
 class __declspec(dllexport) TESWeather;
+class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSRelationship;
 class __declspec(dllexport) ActionInput;
 class __declspec(dllexport) BGSAttackData;
@@ -38,6 +39,7 @@ class __declspec(dllexport) TESCameraState;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSLocation;
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PipboyRadioController;
 class __declspec(dllexport) BGSVisitProceduresCheckGuardWarnTarget;
@@ -64,6 +66,7 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bsdevices/xprefsettings.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
 #include "bsmain/bsmaterialdb.h"
@@ -93,6 +96,8 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatmanager.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "game/ai/combat/hitdata.h"
+#include "game/ai/combat/vats.h"
 #include "game/ai/custompackages/alarmpackage.h"
 #include "game/ai/custompackages/guardpackage.h"
 #include "game/ai/custompackages/trespasspackage.h"
@@ -128,6 +133,7 @@ class __declspec(dllexport) ActorValue;
 #include "shared/misc/miscstats.h"
 #include "shared/sky/sky.h"
 #include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/character/bgsrelationship.h"
@@ -198,8 +204,10 @@ template TESCameraState * BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntru
 template struct Emit<float (Script::*)(), &Script::GetQuestScriptGetSecondsBuffer>;
 template bool BSSimpleList<Crime *>::IsEmpty() const;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::IsInWater>;
+template struct Emit<bool (*)(), &HitData::IsPredictingBaseDamage>;
 template void const * BSTSmallArrayHeapAllocator<104>::QBuffer() const;
 template struct Emit<const BGSActionData * (*)(), &TESIdleManager::QCurrentActionData>;
+template struct Emit<BGSBodyPartDefs::LIMB_ENUM (HitData::*)() const, &HitData::QDamageLimb>;
 template CombatManager & BSTSingletonSDM<CombatManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template PipboyManager & BSTSingletonSDM<PipboyManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatManager & BSTSingletonSDMBase<BSTSDMTraits<CombatManager, BSTSingletonSDMOpStaticBuffer<CombatManager>>>::QInstance();

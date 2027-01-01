@@ -47,5 +47,7 @@ unsigned int BSResourceNiBinaryStream::GetLine(char *apDest, unsigned int auiBuf
 }
 
 unsigned int BSResourceNiBinaryStream::GetSize() const {
-    return spStream.GetPtr() ? spStream.GetPtr()->QTotalSize() : 0;
+    if (spStream)
+        return spStream->QTotalSize();
+    return 0;
 }

@@ -173,7 +173,9 @@ template std::function<bool (float, float)>::function(std::function<bool (float,
 template std::function<bool (float, float)>::function();
 template std::function<bool (bool, bool)>::function(std::function<bool (bool, bool)> const &);
 template std::function<bool (bool, bool)>::function();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTEventSource<PlayerUpdateEvent>::~BSTEventSource();
 template BSTList<NiPointer<TESObjectREFR>, ::BSTListScrapAllocator>::~BSTList();

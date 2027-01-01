@@ -16,10 +16,12 @@ class __declspec(dllexport) ShowingWideSubtitleEvent;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxobject.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/subtitlemanager.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &);
 template void BSTArray<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDSubtitleDisplayEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDSubtitleDisplayEvent> *const &);
@@ -33,6 +35,7 @@ template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<H
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
+template Scaleform::GFx::Value BSGFxObject::InvokeAndReturnT<Scaleform::GFx::Value>(char const *);
 template bool IsInArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>, BSTArrayHeapAllocator, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>(BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &, ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *> const &);
 template bool IsInArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *>(BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *const &);
 template bool IsInArray<BSTEventSink<HUDSubtitleDisplayEvent> *, ArrayEqualFunctor<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTEventSink<HUDSubtitleDisplayEvent> *>, BSTArrayHeapAllocator, BSTEventSink<HUDSubtitleDisplayEvent> *>(BSTArray<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<HUDSubtitleDisplayEvent> *const &, ArrayEqualFunctor<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTEventSink<HUDSubtitleDisplayEvent> *> const &);

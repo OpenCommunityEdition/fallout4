@@ -27,7 +27,6 @@
 "?AllocatePerkRankArray@BGSPerkRankArray@f4m_140146450@@AEAAXI@Z": "?AllocatePerkRankArray@BGSPerkRankArray@@AEAAXI@Z",
 "?AllocatePerkRankArray@BGSPerkRankArray@f4m_140146500@@AEAAXI@Z": "?AllocatePerkRankArray@BGSPerkRankArray@@AEAAXI@Z",
 "?AllocatePerkRankArray@BGSPerkRankArray@f4m_140146a10@@AEAAXI@Z": "?AllocatePerkRankArray@BGSPerkRankArray@@AEAAXI@Z",
-"?BGSPerkRankArray_ForEachPerk@EntryCollection@f4m_1401468f0@@QEAAXAEAUEntryVisitor@2@@Z": "?ForEachPerk@BGSPerkRankArray@@QEAAXAEAVPerkRankVisitor@@@Z",
 "?BSStreamer_ScrapAllocator_Allocate@ScrapAllocator@BSStreamer@f4m_140146500@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?BSStreamer_ScrapAllocator_Free@ScrapAllocator@BSStreamer@f4m_140146500@@QEAAXXZ": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
 "?ClearPerks@BGSPerkRankArray@f4m_140146450@@IEAAX_N@Z": "?ClearPerks@BGSPerkRankArray@@IEAAX_N@Z",

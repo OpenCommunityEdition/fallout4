@@ -49,6 +49,7 @@ struct __declspec(dllexport) hknpClosestPointsQueryResult;
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectionlistener.h"
 #include "game/ai/detection/detectionstate.h"
@@ -142,6 +143,7 @@ template void BSTArray<BSTEventSink<Bleedout::Event> *, BSTArrayHeapAllocator>::
 template void BSTArray<BSTEventSink<ContractedDisease::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<Bleedout::Event>::Notify(Bleedout::Event const &);
 template void BSTEventSource<ContractedDisease::Event>::Notify(ContractedDisease::Event const &);
+template struct Emit<const NiPointer<BGSAttackData> & (HitData::*)() const, &HitData::QAttackData>;
 template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
 template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation() const;
 template BSTPoint2<char, BSTPointDefaultOps<char>> const & AnimationStanceFireLocationData<NiPoint3>::QGridExtents() const;
@@ -150,6 +152,8 @@ template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFire
 template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<NiPoint3>::QGridStart() const;
 template bool AnimationStanceFireLocationData<NiPoint3>::QHasGrid() const;
 template struct Emit<const NiPointer<BGSAttackData> & (*)(), &BGSAttackData::QNull>;
+template struct Emit<float (HitData::*)() const, &HitData::QPushBack>;
+template struct Emit<float (HitData::*)() const, &HitData::QReflectedDamage>;
 template void BSTEventSource<Bleedout::Event>::RegisterSink(BSTEventSink<Bleedout::Event> *);
 template void BSTEventSource<ContractedDisease::Event>::RegisterSink(BSTEventSink<ContractedDisease::Event> *);
 template void BSTArray<BSTEventSink<Bleedout::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

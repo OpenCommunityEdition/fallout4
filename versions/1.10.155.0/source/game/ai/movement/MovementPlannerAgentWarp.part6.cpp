@@ -265,15 +265,6 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarpLockView* a
 }
 }   // namespace f4m_140f3dae0
 
-// @f4 0x140f3db60
-// MovementPlannerAgentWarp::OnCommandModeTravel   movementplanneragentwarp.cpp:612
-namespace f4m_140f3db70 {
-void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
-{
-    *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0x94) = 0;
-}
-}   // namespace f4m_140f3db70
-
 // @f4 0x140f3db80
 // MovementPlannerAgentWarp::SaveGame   movementplanneragentwarp.cpp:621
 namespace f4m_140f3db90 {
@@ -756,24 +747,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142aaf8b0
 
-// @f4 0x142aaf8e0
-// `dynamic initializer for 'IMovementSetWarp::TypeString''   movementplanneragentwarp.cpp:44
-namespace f4m_142aaf8f0 {
-class BSFixedString;
-
-extern BSFixedString IMovementSetWarp_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementSetWarpFixedString()
-{
-    BSFixedString_ctor(&IMovementSetWarp_TypeString, "IMovementSetWarp");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142aaf8f0
-
 // @f4 0x142be54d0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142be54e0 {
@@ -803,28 +776,3 @@ void DestroyNiPtrArray_142be54e0() {
     }
 }
 }   // namespace f4m_142be54e0
-
-// @f4 0x142be5560
-// `dynamic atexit destructor for 'IMovementSetWarp::TypeString''
-namespace f4m_142be5570 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementSetWarp_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementSetWarp_TypeString); }
-}   // namespace f4m_142be5570
-
-// @f4 0x142be5570
-// `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementPathManagerAgentFailSafeWarp''
-namespace f4m_142be5580 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c69048;
-extern void* DAT_145ad3b68;
-
-void destroy_autoRegisterMovementPathManagerAgentFailSafeWarp()
-{
-    DAT_145ad3b68 = &DAT_142c69048;
-}
-}   // namespace f4m_142be5580

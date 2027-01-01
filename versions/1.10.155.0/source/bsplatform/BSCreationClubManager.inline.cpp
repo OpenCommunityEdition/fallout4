@@ -5,6 +5,7 @@
 #include <xmemory0>
 #include <xtr1common>
 #include "bscore/bstarray.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bscreationclubmanager.h"
 #include "bsplatform/bsplatformenums.h"
@@ -399,6 +400,9 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcContent>, bnet:
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcCreationResult>, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcListCategoriesResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcListCategoriesResult>, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::UgcPagedContentListResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::UgcPagedContentListResult>, bnet::HttpResponseInfo>, BSPlatform::BSCreationClubManager>::MakePtr();
+template bnet::UniquePtr<bnet::VCCS::Wallet::Balance> && bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::Balance>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::VCCS::Catalog::Item> && bnet::Callback<bnet::UniquePtr<bnet::VCCS::Catalog::Item>, bnet::HttpResponseInfo>::MoveData();
+template bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> && bnet::Callback<bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>, bnet::HttpResponseInfo>::MoveData();
 template bool std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;

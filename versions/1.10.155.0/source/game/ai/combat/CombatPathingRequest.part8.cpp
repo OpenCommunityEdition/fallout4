@@ -169,45 +169,6 @@ void CombatPathingRequest_dtor(Object* apArg1)
 }
 }   // namespace f4m_1411ed740
 
-// @f4 0x1411eda20
-// CombatPathingRequest::SetupSearch   combatpathingrequest.cpp:182
-namespace f4m_1411eda30 {
-class CombatPathingRequest;
-
-bool CombatPathingRequest_SetupSearch(const CombatPathingRequest*)
-{
-    return true;
-}
-}   // namespace f4m_1411eda30
-
-// @f4 0x1411eda30
-// CombatPathingRequest::StartSearch   combatpathingrequest.cpp:35
-namespace f4m_1411eda40 {
-class CombatPathingGoalPolicyCharge;
-class CombatPathingSearchPolicyCharge;
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathingRequestGeneric;
-
-bool CombatPathingRequest_StartSearch(const CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>*)
-{
-    return true;
-}
-}   // namespace f4m_1411eda40
-
-// @f4 0x1411eda40
-// CombatPathingRequest::FinishSearch   combatpathingrequest.cpp:36
-namespace f4m_1411eda50 {
-class CombatPathingGoalPolicyCharge;
-class CombatPathingSearchPolicyCharge;
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathingRequestGeneric;
-
-bool CombatPathingRequest_FinishSearch(const CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>*)
-{
-    return true;
-}
-}   // namespace f4m_1411eda50
-
 // @f4 0x1411eda50
 // CombatPathingRequest::FinishedPath   combatpathingrequest.cpp:194
 namespace f4m_1411eda60 {
@@ -273,16 +234,6 @@ void CombatPathingRequest_FinishedPath(Owner_1411eda60* owner, Source_1411eda60*
     owner->flags83 = saved;
 }
 }   // namespace f4m_1411eda60
-
-// @f4 0x1411edac0
-// CombatPathingRequest::FinishedSearch   combatpathingrequest.cpp:211
-namespace f4m_1411edad0 {
-class CombatPathingRequest;
-
-void CombatPathingRequest_FinishedSearch(CombatPathingRequest*)
-{
-}
-}   // namespace f4m_1411edad0
 
 // @f4 0x1411edad0
 // CombatPathingRequest::FinishedBuilding   combatpathingrequest.cpp:231
@@ -403,31 +354,6 @@ void* CombatPathingRequest_AddAvoidNode(Owner* owner, void* item)
 }
 }   // namespace f4m_1411edb70
 
-// @f4 0x1411edc40
-// CombatPathingRequest::GetSpeed   combatpathingrequest.cpp:174
-namespace f4m_1411edc50 {
-class PathValueContext;
-
-class PathValueSource {
-public:
-    virtual ~PathValueSource();
-    virtual float GetValue() const;
-};
-
-extern const float DAT_142c48d60;
-
-// src: reasoned name from forwarding the value query or returning the default.
-float QueryPathValueOrDefault(const PathValueContext* context)
-{
-    PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
-        reinterpret_cast<const unsigned char*>(context) + 0x100);
-    if (source) {
-        return source->GetValue();
-    }
-    return DAT_142c48d60;
-}
-}   // namespace f4m_1411edc50
-
 // @f4 0x1411edc70
 // CombatPathingRequest::CopyTo   combatpathingrequest.cpp:329
 namespace f4m_1411edc80 {
@@ -475,47 +401,6 @@ void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* a1)
     }
 }
 }   // namespace f4m_1411edc80
-
-// @f4 0x1411edd10
-// CombatPathingRequest::GetBuilderType   combatpathingrequest.cpp:37
-namespace f4m_1411edd20 {
-class CombatPathingRequestCovered;
-
-int CombatPathingRequest_GetBuilderType(const CombatPathingRequestCovered*)
-{
-    return 0;
-}
-}   // namespace f4m_1411edd20
-
-// @f4 0x1411edd20
-// CombatPathingRequest::CreateBuilder   combatpathingrequest.cpp:38
-namespace f4m_1411edd30 {
-class CombatPathingRequest;
-
-int CombatPathingRequest_CreateBuilder(const CombatPathingRequest*)
-{
-    return 0;
-}
-}   // namespace f4m_1411edd30
-
-// @f4 0x1411edd30
-// CombatPathingRequest::SetUpdatingPath   combatpathingrequest.cpp:345
-namespace f4m_1411edd40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x160];
-    unsigned char m160; // +0x160
-};
-
-void BSTSmartPointer_op_assign(void*);
-
-void CombatPathingRequest_SetUpdatingPath(Object* apArg1)
-{
-    BSTSmartPointer_op_assign(&apArg1->m160);
-}
-}   // namespace f4m_1411edd40
 
 // @f4 0x1411edd50
 // CombatPathingRequest::CheckLocationBlocked   combatpathingrequest.cpp:159
@@ -579,30 +464,6 @@ bool CombatPathingRequest::CheckLocationBlocked(const NiPoint3& arLocation, floa
     return notBlocked == 0;
 }
 }   // namespace f4m_1411edd60
-
-// @f4 0x1411ede00
-// CombatPathingRequest::AddAlternatePathStart   combatpathingrequest.cpp:253
-namespace f4m_1411ede10 {
-struct EntryCollection;
-
-struct CollectionEntry
-{
-    std::aligned_storage<0x2b, 1>::type entryState;
-    unsigned char mode : 2;
-    unsigned char reservedFlag : 1;
-    unsigned char optionEnabled : 1;
-    uint32_t optionData;
-    float parameter;
-};
-
-void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const CollectionEntry& entry,
-                   bool useParameter, float parameter, bool optionEnabled);
-
-void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const CollectionEntry& entry)
-{
-    BSPathingRequest_AddOptionalStart(collection, entry, entry.mode == 1, entry.parameter, entry.optionEnabled != 0);
-}
-}   // namespace f4m_1411ede10
 
 // @f4 0x1411ede40
 // CombatPathingRequest::AddAlternatePathStarts   combatpathingrequest.cpp:260
@@ -768,36 +629,6 @@ void CombatPathingRequest_AddSearchArea(Owner* self, void* key, uint16_t type, b
     items[index].type = type;
 }
 }   // namespace f4m_1411edee0
-
-// @f4 0x1411ee250
-// CombatPathingRequest::RemoveSearchAreas   combatpathingrequest.cpp:321
-namespace f4m_1411ee260 {
-struct FUN_1411ee260_Part
-{
-    void CombatMathUtilities_ShapeCollection_RemoveShapes();
-};
-
-struct FUN_1411ee260_Data
-{
-    uint8_t            unk00[0x10];
-    FUN_1411ee260_Part part; // 0x10
-};
-
-// Reasoned: forwards to the part inside the optional data at 0x158.
-struct FUN_1411ee260_Owner
-{
-    void CombatPathingRequest_RemoveSearchAreas();
-
-    uint8_t             unk000[0x158];
-    FUN_1411ee260_Data* data; // 0x158
-};
-
-void FUN_1411ee260_Owner::CombatPathingRequest_RemoveSearchAreas()
-{
-    if (data)
-        data->part.CombatMathUtilities_ShapeCollection_RemoveShapes();
-}
-}   // namespace f4m_1411ee260
 
 // @f4 0x1411ee270
 // CombatPathingRequest::Write   combatpathingrequest.cpp:353

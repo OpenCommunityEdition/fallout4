@@ -7,13 +7,6 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 
-// @f4 0x140164d10
-// TESRaceForm::CopyComponent   tesraceform.cpp:65
-namespace f4m_140164d20 {
-// src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESRaceForm:public BaseFormComponent{public:void* race;void TESRaceForm_CopyComponent(BaseFormComponent*);};void TESRaceForm::TESRaceForm_CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
-}   // namespace f4m_140164d20
-
 // @f4 0x140164d60
 // TESRaceForm::InitComponent   tesraceform.cpp:115
 namespace f4m_140164d70 {

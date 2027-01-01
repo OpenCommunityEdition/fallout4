@@ -365,4 +365,24 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::Validate(
 
 #ifdef BETAVERSION
 template void ProcessLists::ForHighProcessArray<FindLandingAvoidActorsFunctor>(FindLandingAvoidActorsFunctor &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorLand, float>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby, float>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorFlyingAttack>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorHover>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorLand>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 #endif

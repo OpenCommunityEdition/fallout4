@@ -4,49 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140142140
-// BGSMenuDisplayObject::CopyComponent   bgsmenudisplayobject.cpp:103
-namespace f4m_140142150 {
-// Copies the menu display object of another menu-display component, when the other component is one.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class TESForm;
-
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
-
-class TESBoundObject;
-
-// src: RTTI (BGSMenuDisplayObject); its field after CommonLibF4 FormComponents.h.
-class BGSMenuDisplayObject : public BaseFormComponent
-{
-public:
-    void BGSMenuDisplayObject_CopyComponent(BaseFormComponent* copy);
-
-    TESBoundObject* menuDispObject;
-};
-
-void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent* copy)
-{
-    BGSMenuDisplayObject* object = dynamic_cast<BGSMenuDisplayObject*>(copy);
-    if (object)
-        menuDispObject = object->menuDispObject;
-}
-}   // namespace f4m_140142150
-
 // @f4 0x140142190
 // BGSMenuDisplayObject::InitComponent   bgsmenudisplayobject.cpp:73
 namespace f4m_1401421a0 {

@@ -62,6 +62,7 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/objects/tesflora.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template void BSSwap<char *>(char *&, char *&);
 template void BSTArray<BSTEventSink<HUDCommmandModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDCommmandModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDCommmandModeEvent> *const &);
@@ -447,6 +448,8 @@ template BSTArrayIterator<BSTEventSink<PlayerCrosshairModeEvent> *>::~BSTArrayIt
 template BSTEventSink<AutoLoadDoorRolloverEvent>::~BSTEventSink();
 template BSTEventSink<HUDReinitializedEvent>::~BSTEventSink();
 template BSTEventSink<PickRefStateChangedEvent>::~BSTEventSink();
+template BSTEventSink<TESCommandModeEnterEvent>::~BSTEventSink();
+template BSTEventSink<TESCommandModeExitEvent>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>::~BSTEventSink();
 template BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>::~BSTEventSink();

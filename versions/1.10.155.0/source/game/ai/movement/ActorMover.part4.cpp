@@ -127,51 +127,6 @@ uint8_t ActorMover_SetGoalAndAngle(ActorMover* mover, void* aGoalLocation, void*
 }
 }   // namespace f4m_140f1f0d0
 
-// @f4 0x140f1f880
-// ActorMover::SetLookAtTarget   actormover.cpp:332
-namespace f4m_140f1f890 {
-struct ScaledRadiusSource {
-    char pad0[0x1d4];
-    float baseRadius;
-};
-
-struct RadiusOwnerObject;
-
-struct RadiusOwnerObjectVtbl {
-    void* earlierSlots[0x91];
-    ScaledRadiusSource* (*GetRadiusSource)(RadiusOwnerObject* object);
-};
-
-struct RadiusOwnerObject {
-    RadiusOwnerObjectVtbl* vtbl;
-};
-
-struct RadiusQuery {
-    void* vtbl;
-    RadiusOwnerObject* owner;
-};
-
-extern const float DAT_142c9bdc0;
-extern const float DEG_TO_RAD;
-extern const float DAT_14371c308;
-
-void ActorMover_SetLookAtTarget(RadiusQuery* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
-
-// Replaces the default radius with the owner's scaled one, then runs the query
-// src: reasoned name
-void ActorMover_SetLookAtTarget_2(RadiusQuery* query, void* target, float radius, float minValue, float maxValue)
-{
-    if (radius == DAT_142c9bdc0) {
-        if (query->owner->vtbl->GetRadiusSource(query->owner)) {
-            radius = DEG_TO_RAD * query->owner->vtbl->GetRadiusSource(query->owner)->baseRadius;
-        } else {
-            radius = DAT_14371c308;
-        }
-    }
-    ActorMover_SetLookAtTarget(query, target, radius, radius, minValue, maxValue);
-}
-}   // namespace f4m_140f1f890
-
 // @f4 0x140f1fa00
 // ActorMover::SetLookAtTarget   actormover.cpp:308
 namespace f4m_140f1fa10 {

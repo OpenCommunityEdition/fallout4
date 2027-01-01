@@ -36,15 +36,6 @@ void NiColorA::Clamp() {
         a = 1.0f;
 }
 
-void NiColor::SaveBinary(NiStream &stream) {
-    NiBinaryStream *stream2 = &stream.Ostr();
-    stream2->Write(this, 4);
-    stream2 = &stream.Ostr();
-    stream2->Write(&g, 4);
-    stream2 = &stream.Ostr();
-    stream2->Write(&b, 4);
-}
-
 void NiColor::LoadBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNumValues) {
     NiBinaryStream *s = &stream.Istr();
     s->Read(pkValues, static_cast<unsigned __int64>(uiNumValues * 3) << 2);
@@ -53,17 +44,6 @@ void NiColor::LoadBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNum
 void NiColor::SaveBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNumValues) {
     NiBinaryStream *out = &stream.Ostr();
     out->Write(pkValues, uiNumValues * 12);
-}
-
-void NiColorA::LoadBinary(NiStream &stream) {
-    NiBinaryStream *stream2 = &stream.Istr();
-    stream2->Read(this, 4);
-    stream2 = &stream.Istr();
-    stream2->Read(&g, 4);
-    stream2 = &stream.Istr();
-    stream2->Read(&b, 4);
-    stream2 = &stream.Istr();
-    stream2->Read(&a, 4);
 }
 
 void NiColorA::LoadBinary(NiStream &stream, NiColorA *pkValues, unsigned int uiNumValues) {

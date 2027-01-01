@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkBinaryPackfileWriter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkPackfileSectionHeader;
 class __declspec(dllexport) hkSubStreamWriter;
 class __declspec(dllexport) hkBinaryPackfileWriter;
 class __declspec(dllexport) hkRelocationInfo;
@@ -29,6 +30,7 @@ template void const * hkPointerMap<void const *, char const *, hkContainerHeapAl
 template void hkArrayUtil::construct<hkRelocationInfo::Global>(hkRelocationInfo::Global *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkRelocationInfo::Import>(hkRelocationInfo::Import *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<WriteLocation>(WriteLocation *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkPackfileSectionHeader>(hkPackfileSectionHeader *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkRelocationInfo>(hkRelocationInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Local>(hkRelocationInfo::Local *, int, hkRelocationInfo::Local const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<WriteLocation>(WriteLocation *, int, hkTrait::TraitBool<0>);
@@ -64,6 +66,7 @@ template hkResult hkArrayBase<hkRelocationInfo>::_reserve(hkMemoryAllocator &, i
 template void hkArrayBase<char>::_setSize(hkMemoryAllocator &, int, char const &);
 template void hkArrayBase<hkRelocationInfo::Global>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<WriteLocation>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkPackfileSectionHeader>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkRelocationInfo>::_setSize(hkMemoryAllocator &, int);
 template hkRelocationInfo::Local * hkArrayBase<hkRelocationInfo::Local>::begin();
 template hkPackfileSectionHeader * hkArrayBase<hkPackfileSectionHeader>::begin();
@@ -91,6 +94,7 @@ template void hkArrayBase<hkRelocationInfo::Global>::removeAt(int);
 template void hkArray<char, hkContainerHeapAllocator>::setSize(int, char const &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<WriteLocation, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkPackfileSectionHeader, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator> &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator> &);

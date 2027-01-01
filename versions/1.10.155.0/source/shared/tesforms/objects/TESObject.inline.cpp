@@ -34,7 +34,6 @@ class __declspec(dllexport) BSFadeNode;
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aiprocess.h"
-#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmod_template.h"

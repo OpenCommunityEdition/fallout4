@@ -113,7 +113,6 @@
 "??__FsMagicTypeWortcraft@f4m_142b541a0@@YAXXZ": "`dynamic atexit destructor for 'sMagicTypeWortcraft''",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AppendPointerAndGetId@f4m_14007bb40@@YAIPEAX@Z": "?RegisterNoCastReason@MagicSystem@@YAIP6APEBDXZ@Z",
-"?BGSEquipSlot_ForEachBaseSlot@Node@f4m_14007c2b0@@QEAAIPEAVVisitor@2@AEBQEAPEAVValue@2@@Z": "??$ForEachBaseSlot@V<lambda_15c2dda6139ee87d6761ea95acd555e3>@@V<lambda_37dac662bb45a72ba2489df78107c162>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_15c2dda6139ee87d6761ea95acd555e3>@@AEBV<lambda_37dac662bb45a72ba2489df78107c162>@@@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_1429a4430@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_1429a4430@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_14007bff0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",

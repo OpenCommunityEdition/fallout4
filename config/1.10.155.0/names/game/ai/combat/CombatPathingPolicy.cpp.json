@@ -15,9 +15,6 @@
 "?SaveGame@CombatPathingSearchPolicyStandard@f4m_1411ece80@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@CombatPathingSearchPolicyStandard@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
 },
 "4": {
-"?Actor_DoesWalk@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?DoesWalk@Actor@@QEBA_NXZ",
-"?Actor_FightsInWater@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?FightsInWater@Actor@@QEBA_NXZ",
-"?Actor_UsesLargeActorPathing@f4m_1411ece20@@YA_NPEAVActor@1@@Z": "?UsesLargeActorPathing@Actor@@QEBA_NXZ",
 "?BGSLoadGameBuffer_LoadDataEndian@f4m_1411ecfc0@@YAXPEAUSinkObj@1@PEBDHH@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "?BSPathingLocation_GetFastNavMeshTriLocation@f4m_1411ec7e0@@YAXPEAUFUN_1411ec7e0_Part@1@PEAX@Z": "?GetFastNavMeshTriLocation@BSPathingLocation@@QEBA_NAEAUBSFastNavmeshTriLocation@@@Z",
 "?BSPathingRequest_GetLargeCreature@f4m_1411ecd60@@YA_NPEAUData_1411ecd60@1@@Z": "?GetLargeCreature@BSPathingRequest@@QEBA_NXZ",
@@ -28,7 +25,6 @@
 "?CombatPathingSearchPolicyStandard_LoadGame@f4m_1411ecfc0@@YAXPEAUOwnerObj@1@PEAUSinkObj@1@@Z": "?LoadGame@CombatPathingSearchPolicyStandard@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
 "?CombatPathingSearchPolicyStandard_Setup@State_1411ecd60@f4m_1411ecd60@@QEAAXPEAUSource_1411ecd60@2@@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVCombatNavmeshSearch@@@Z",
 "?CombatPathingSearchPolicyStandard_Setup_2@f4m_1411ecdc0@@YAX_K0@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVCombatPathingRequest@@@Z",
-"?CombatPathingSearchPolicyStandard_Setup_3@ActorStateSnapshot@f4m_1411ece20@@QEAAXPEAVActor@2@@Z": "?Setup@CombatPathingSearchPolicyStandard@@QEAAXPEAVActor@@@Z",
 "?DAT_142c4b1c4@f4m_1411ec750@@3MA": "__real@42800000",
 "?GetEdgeType@BSNavmesh@f4m_1411ec800@@SA?AW4EDGE_EXTRA_INFO_TYPE@2@AEBUBSFastNavmeshEdgeHandle@2@@Z": "?GetEdgeType@BSNavmesh@@SA?AW4EDGE_EXTRA_INFO_TYPE@@AEBUBSFastNavmeshEdgeHandle@@@Z",
 "?PathingStreamLoadGame_ctor@f4m_1411ecfc0@@YAXPEAUResolverObj@1@@Z": "??0PathingStreamLoadGame@@QEAA@PEAVBGSLoadGameBuffer@@@Z",

@@ -1273,53 +1273,6 @@ struct FileNode:BSSimpleList<TESFile*>{FileNode(TESFile*p){m_item=p;m_pkNext=0;}
 void TESFile::AddToDataHandler(){MemoryContext context(0x56);BSSimpleList<TESFile*>*list=&DAT_1458cf080->files;BSSimpleList<TESFile*>*node=list;while(node){if(node->m_item==this)break;node=node->m_pkNext;}if(!node&&this){BSSimpleList<TESFile*>*last=list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);void*memory=DAT_1438cc980.MemoryManager_Allocate(sizeof(FileNode),0,false);last->m_pkNext=memory?new(memory)FileNode(this):0;}else last->m_item=this;}if(IsActive())DAT_1458cf080->TESDataHandler_AddCompiledFile(this);}
 }   // namespace f4m_140130570
 
-// @f4 0x140131a50
-// TESFile::GetChunkString   tesfile.cpp:2394
-namespace f4m_140131a60 {
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	const char* data;  // 00
-};
-
-class MemoryManager  // src: RTTI
-{
-public:
-	class AutoScrapBuffer  // src: symbol registry
-	{
-	public:
-		AutoScrapBuffer(uint64_t a_size, uint64_t a_alignment);
-		~AutoScrapBuffer();
-
-		void* data;  // 00
-	};
-};
-
-class TESFile  // src: RTTI
-{
-public:
-	bool GetChunkData(void* a_buffer, uint32_t a_size);
-	bool TESFile_GetChunkString(BSFixedString& a_string);
-
-	uint8_t  unk000[0x2B8];
-	uint32_t chunkSize;  // 2B8
-};
-
-bool TESFile::TESFile_GetChunkString(BSFixedString& a_string)
-{
-	uint32_t size = chunkSize;
-	if (size) {
-		MemoryManager::AutoScrapBuffer buffer(size, 8);
-		void* data = buffer.data;
-		GetChunkData(data, chunkSize);
-		a_string = static_cast<const char*>(data);
-	}
-	return true;
-}
-}   // namespace f4m_140131a60
-
 // @f4 0x140132420
 // TESFile::ClearThreadSafeFiles   tesfile.cpp:3604
 namespace f4m_140132430 {

@@ -96,31 +96,6 @@ bool TESDataHandler_LoadForm(Obj_FUN_14010e680* obj, uint32_t* source)
 }
 }   // namespace f4m_14010e680
 
-// @f4 0x14010e6f0
-// TESDataHandler::GetFormName   tesdatahandler.cpp:1257
-namespace f4m_14010e700 {
-class IFormFactory {
-public:
-    virtual ~IFormFactory();
-    virtual void* CreateForm();
-    virtual const char* GetName();
-    static IFormFactory* GetFormFactory(unsigned char formType);
-};
-
-struct TESDataHandler {
-    const char* TESDataHandler_GetFormName(unsigned char formType);
-};
-
-const char* TESDataHandler::TESDataHandler_GetFormName(unsigned char formType)
-{
-    const char* name = 0;
-    if (IFormFactory* factory = IFormFactory::GetFormFactory(formType)) {
-        name = factory->GetName();
-    }
-    return name;
-}
-}   // namespace f4m_14010e700
-
 // @f4 0x14010e720
 // TESDataHandler::CleanUpBadForms   tesdatahandler.cpp:6005
 namespace f4m_14010e730 {
@@ -262,29 +237,6 @@ void TESDataHandler::CleanUpBadForms()
     etMemContextS = scope.previous;
 }
 }   // namespace f4m_14010e730
-
-// @f4 0x14010eea0
-// TESDataHandler::NotUniqueID   tesdatahandler.cpp:1671
-namespace f4m_14010eeb0 {
-struct Form_14010eeb0 { char pad[0x1a]; uint8_t type; };
-
-void MemoryManager_AutoScrapBuffer_ctor(char**, size_t, unsigned int);
-void MemoryManager_AutoScrapBuffer_dtor(char**);
-Form_14010eeb0* TESForm_GetFormByEditorID(const char*);
-
-uint8_t TESDataHandler_NotUniqueID(void* unused, const char* name)
-{
-    size_t size = strlen(name) + 1;
-    char* buffer;
-    MemoryManager_AutoScrapBuffer_ctor(&buffer, size, 8);
-    char* text = buffer;
-    strcpy_s(text, size, name);
-    Form_14010eeb0* form = TESForm_GetFormByEditorID(text);
-    uint8_t result = form ? form->type : 0;
-    MemoryManager_AutoScrapBuffer_dtor(&buffer);
-    return result;
-}
-}   // namespace f4m_14010eeb0
 
 // @f4 0x14010ef30
 // TESDataHandler::GetObjectCounts   tesdatahandler.cpp:1717
@@ -444,43 +396,6 @@ void TESDataHandler_EnumReferencesCloseToPoint_2(void* a, Obj* b, void* c, float
 }
 }   // namespace f4m_1401125e0
 
-// @f4 0x140112660
-// TESDataHandler::EnumReferencesCloseToRef   tesdatahandler.cpp:1648
-namespace f4m_140112670 {
-struct ImpactEffectTarget
-{
-    char pad00[0x40];
-    uint8_t flags;
-};
-
-struct ImpactEffectOwner
-{
-    char pad00[0xb8];
-    ImpactEffectTarget* effectTarget;
-    char padC0[0x10];
-    char position[0x10];
-};
-
-void* TESObjectREFR_GetWorldSpace(ImpactEffectOwner* owner);
-void TESObjectCELL_EnumReferencesCloseToPointFromInterior(ImpactEffectTarget* target, void* position, float scale, void* data, float time, void* extraA, void* extraB);
-void TESWorldSpace_EnumReferencesCloseToPoint(void* handler, void* position, float scale, void* data, float time, void* extraA, void* extraB);
-
-// src: reasoned name (forwards an effect to the owner's enabled target, or to its fallback handler)
-void ForwardImpactEffect(void* self, ImpactEffectOwner* owner, float scale, void* data, float time, void* extraA, void* extraB)
-{
-    if (!owner)
-        return;
-    ImpactEffectTarget* target = owner->effectTarget;
-    if (target && !(target->flags & 1))
-        target = 0;
-    void* handler = TESObjectREFR_GetWorldSpace(owner);
-    if (target)
-        TESObjectCELL_EnumReferencesCloseToPointFromInterior(target, owner->position, scale, data, time, extraA, extraB);
-    else if (handler)
-        TESWorldSpace_EnumReferencesCloseToPoint(handler, owner->position, scale, data, time, extraA, extraB);
-}
-}   // namespace f4m_140112670
-
 // @f4 0x140112750
 // TESDataHandler::GetFormOfTypeAtIndex   tesdatahandler.cpp:2088
 namespace f4m_140112760 {
@@ -582,27 +497,6 @@ void GroupSet::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
     }
 }
 }   // namespace f4m_1401127e0
-
-// @f4 0x1401128b0
-// TESDataHandler::GetAddonNode   tesdatahandler.cpp:2035
-namespace f4m_1401128c0 {
-struct Owner_1401128c0
-{
-    char pad00[0xf78];
-    void** items;           // 0xf78
-    uint8_t padf80[2];
-    uint16_t count;         // 0xf82
-
-    void* TESDataHandler_GetAddonNode(uint32_t index);
-};
-
-void* Owner_1401128c0::TESDataHandler_GetAddonNode(uint32_t index)
-{
-    if (index >= count)
-        return 0;
-    return items[index];
-}
-}   // namespace f4m_1401128c0
 
 // @f4 0x1401129e0
 // TESDataHandler::RemoveAddonNode   tesdatahandler.cpp:2078
@@ -814,38 +708,6 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName, int aiX, int aiY, TES
 }
 }   // namespace f4m_140112a80
 
-// @f4 0x140112ce0
-// TESDataHandler::GetInteriorCellCount   tesdatahandler.cpp:2137
-namespace f4m_140112cf0 {
-struct Object_140112cf0
-{
-    uint16_t TESDataHandler_GetInteriorCellCount() const;
-
-    uint8_t unk00[0xF6C];
-    uint16_t value; // 0xF6C
-};
-
-// Returns the field at 0xF6C.
-uint16_t Object_140112cf0::TESDataHandler_GetInteriorCellCount() const
-{
-    return value;
-}
-}   // namespace f4m_140112cf0
-
-// @f4 0x140112cf0
-// TESDataHandler::GetInteriorCellByIndex   tesdatahandler.cpp:2146
-namespace f4m_140112d00 {
-extern "C" void NiTArray_Compact(void* self);
-
-extern "C" void* TESDataHandler_GetInteriorCellByIndex(void* self, uint32_t index)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    NiTArray_Compact(p + 0xF58);
-    void** table = *reinterpret_cast<void***>(p + 0xF60);
-    return table[index];
-}
-}   // namespace f4m_140112d00
-
 // @f4 0x140112d30
 // TESDataHandler::SortInteriorCells   tesdatahandler.cpp:2155
 namespace f4m_140112d40 {
@@ -1039,32 +901,6 @@ void TESDataHandler_GetCellFromWorldCoord(Obj_140113420* self, float x, float y,
     TESDataHandler_GetCellFromCellCoord(self, cx, cy, c, flag);
 }
 }   // namespace f4m_140113420
-
-// @f4 0x140113470
-// TESDataHandler::GetCellFromCellCoord   tesdatahandler.cpp:2282
-namespace f4m_140113480 {
-extern uint8_t DAT_142c4bb83[];
-extern __declspec(thread) char TESDataHandler_bSaveLoad;
-uint64_t TESWorldSpace_GetCellFromKey(uint64_t, uint32_t);
-uint64_t TESDataHandler_NewCell(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
-
-int64_t TESDataHandler_GetCellFromCellCoord(uint64_t argument1,int argument2,uint32_t argument3,int64_t argument4,char argument5)
-
-{
-  int64_t value1;
-  if (argument4 != 0) {
-    value1 = TESWorldSpace_GetCellFromKey((uint64_t)(argument4),(uint32_t)(argument2 << 0x10 | argument3 & 0xffff));
-    if (value1 != 0) {
-      return value1;
-    }
-    if ((TESDataHandler_bSaveLoad == '\0') && (argument5 != '\0')) {
-      value1 = TESDataHandler_NewCell((uint64_t)(argument1),(uint64_t)(DAT_142c4bb83),(uint32_t)(argument2),(uint32_t)(argument3),(uint64_t)(argument4));
-      return value1;
-    }
-  }
-  return 0;
-}
-}   // namespace f4m_140113480
 
 // @f4 0x140113920
 // TESDataHandler::GetWorldSpaceForCell   tesdatahandler.cpp:2306
@@ -1670,103 +1506,6 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
 }
 }   // namespace f4m_1401151e0
 
-// @f4 0x140115380
-// TESDataHandler::GetListFile   tesdatahandler.cpp:3533
-namespace f4m_140115390 {
-int64_t TESDataHandler_GetListFile(int64_t argument1,int64_t argument2)
-
-
-
-{
-
-  int64_t *value1;
-
-  int64_t value2;
-
-  int value3;
-
-  
-
-  value1 = (int64_t *)(argument1 + 0xfb0);
-
-  if (argument2 != 0) {
-
-    for (; (value1 != (int64_t *)0x0 && (value2 = *value1, value2 != 0));
-
-        value1 = (int64_t *)value1[1]) {
-
-      value3 = _stricmp((const char*)(argument2), (const char*)(value2 + 0x70));
-
-      if (value3 == 0) {
-
-        return value2;
-
-      }
-
-    }
-
-  }
-
-  return 0;
-
-}
-}   // namespace f4m_140115390
-
-// @f4 0x140115690
-// TESDataHandler::RemoveIDFromDataHandler   tesdatahandler.cpp:8351
-namespace f4m_1401156a0 {
-extern BSSpinLock NextIDLock_f;
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
-
-struct BSAutoLock_1401156a0
-{
-    explicit BSAutoLock_1401156a0(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock_1401156a0() throw()
-    {
-        if (lock)
-        {
-            uint32_t expected = lock->lockCount;
-            uint32_t count = expected - 1;
-            if (count == 0)
-            {
-                lock->owningThread = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
-            }
-            else
-            {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-struct Registry_1401156a0
-{
-    char pad00[0xfa0];
-    uint32_t count;                   // 0xfa0
-    char pad_fa4[0xff0 - 0xfa4];
-    char table[0x21];                 // 0xff0
-    uint8_t locked;                   // 0x1011
-
-    void TESDataHandler_RemoveIDFromDataHandler(uint32_t id);
-};
-
-void BSTArray_Add(void* table, uint32_t* id) throw();
-
-void Registry_1401156a0::TESDataHandler_RemoveIDFromDataHandler(uint32_t id)
-{
-    if (id != 0 && (id & 0xff000000) == 0xff000000 && locked == 0 && id < count && (id & 0xffffff) > 0x7ff)
-    {
-        BSAutoLock_1401156a0 guard(&NextIDLock_f);
-        BSTArray_Add(table, &id);
-    }
-}
-}   // namespace f4m_1401156a0
-
 // @f4 0x140115730
 // TESDataHandler::GetNextID   tesdatahandler.cpp:8401
 namespace f4m_140115740 {
@@ -2054,33 +1793,6 @@ class TESDataHandler{public:unsigned long long unk00,unk08,unk10,unk18,unk20,unk
 // src: PC_PDB_2019 0x140116460
 void TESDataHandler::SortFileListByParentage(){List* head=&files;List* current=head;while(current){if(!current->m_pkNext&&!current->m_item)break;TESFile* file=current->m_item;bool moved=false;if(file->TESFile_GetMaster()){file->TESFile_GenIndexTable(head,0);unsigned i=0;if(file->TESFile_GetIndexCount()){do{TESFile* parent=file->TESFile_GetIndexFile(++i);if(parent){List* found=current;while(found&&found->m_item!=parent)found=found->m_pkNext;if(found){List* next=current->m_pkNext;if(next||current->m_item){List* node=current;List* prev=current;while(node&&node->m_item!=parent){prev=node;node=node->m_pkNext;}if(node){if(node==current){if(next){current->m_pkNext=next->m_pkNext;current->m_item=next->m_item;next->m_pkNext=0;BSSimpleList_RemoveAll(next,false,false);Free(next);}else current->m_item=0;}else{prev->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_RemoveAll(node,false,false);Free(node);}}if(current->m_item){List* added=new Node(current->m_item);added->m_pkNext=current->m_pkNext;current->m_pkNext=added;}}current->m_item=parent;moved=true;}}}while(i<file->TESFile_GetIndexCount());}}if(!moved)current=current->m_pkNext;}}
 }   // namespace f4m_140116460
-
-// @f4 0x1401166a0
-// TESDataHandler::RegenFileListIndexTables   tesdatahandler.cpp:3444
-namespace f4m_1401166b0 {
-class TESDataHandler;
-class TESFile;
-
-struct LoadedFileListEntry {
-    TESFile* file;
-    LoadedFileListEntry* next;
-};
-
-bool TESFile_GenIndexTable(TESFile* file, LoadedFileListEntry* loadedFiles, bool);
-
-// src: reasoned name from resolving each file's master names against the loaded file list.
-void ResolveLoadedFileMasters(TESDataHandler* dataHandler)
-{
-    LoadedFileListEntry* loadedFiles = reinterpret_cast<LoadedFileListEntry*>(
-        reinterpret_cast<unsigned char*>(dataHandler) + 0xfb0);
-    for (LoadedFileListEntry* entry = loadedFiles; entry; entry = entry->next) {
-        if (!entry->next && !entry->file) {
-            break;
-        }
-        TESFile_GenIndexTable(entry->file, loadedFiles, false);
-    }
-}
-}   // namespace f4m_1401166b0
 
 // @f4 0x140116700
 // TESDataHandler::MoveFileAfterFileInFileList   tesdatahandler.cpp:3460
@@ -2600,36 +2312,6 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool abSortOnly) {
     return result;
 }
 }   // namespace f4m_140117d80
-
-// @f4 0x1401186e0
-// TESDataHandler::CloseAllTES   tesdatahandler.cpp:1272
-namespace f4m_1401186f0 {
-extern "C" void TESFile_CloseTES(void* self, uint8_t flag);
-extern "C" void TESFile_ClearThreadSafeFiles(void* self);
-
-struct Node_1401186f0 {
-    Node_1401186f0* unk00;
-    Node_1401186f0* unk08;
-};
-
-extern "C" void TESDataHandler_CloseAllTES(void* self, uint8_t flag)
-{
-    Node_1401186f0* node = reinterpret_cast<Node_1401186f0*>(reinterpret_cast<uint8_t*>(self) + 0xFB0);
-    if (node != nullptr) {
-        do {
-            Node_1401186f0* cur = node->unk00;
-            if (cur == nullptr) {
-                break;
-            }
-            TESFile_CloseTES(cur, flag);
-            if (flag != 0) {
-                TESFile_ClearThreadSafeFiles(cur);
-            }
-            node = node->unk08;
-        } while (node != nullptr);
-    }
-}
-}   // namespace f4m_1401186f0
 
 // @f4 0x140118740
 // TESDataHandler::ConstructObjectList   tesdatahandler.cpp:6904
@@ -6180,50 +5862,6 @@ scan:
 }
 }   // namespace f4m_140120b00
 
-// @f4 0x140120ba0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_d079204da9bbe4f0d34e47f98dd32262>,<lambda_106cba1f811a336f32853bad8ffd68d7> >   bgsequipslot.h:126
-namespace f4m_140120bb0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140120bb0
-
 // @f4 0x140120c70
 // TESDataHandler::ForEachCompiledFileInLoadOrder<<lambda_e042c9363bcbd9fa0f89905d551c1da1> >   tesdatahandler.h:570
 namespace f4m_140120c80 {
@@ -8094,53 +7732,6 @@ char* BSstristr(char* apString1, const char* apString2) {
 }
 }   // namespace f4m_140127220
 
-// @f4 0x140127910
-// BGSRelationship::ClearRelationshipMap   bgsrelationship.h:143
-namespace f4m_140127920 {
-// addr: 0x140127920
-// src: public PDB name BGSRelationship::ClearRelationshipMap, PC_PDB_2019 0x140127920
-
-struct RelationshipEntry_140127920 {
-    void* key;
-    void* value;
-    RelationshipEntry_140127920* next;
-};
-
-struct RelationshipMap_140127920 {
-    uint64_t pad00;
-    uint32_t pad08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    void* sentinel;
-    void* pad20;
-    RelationshipEntry_140127920* entries;
-};
-
-extern RelationshipMap_140127920 BGSRelationship_RelationshipMap;
-extern void BSTScatterTableKernel_NoOpFunctor_3(RelationshipEntry_140127920* entry, void** value);
-
-void BGSRelationship_ClearRelationshipMap()
-{
-    RelationshipEntry_140127920* entry = BGSRelationship_RelationshipMap.entries;
-    if (entry) {
-        uint32_t count = BGSRelationship_RelationshipMap.capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                BSTScatterTableKernel_NoOpFunctor_3(entry, &entry->value);
-                entry->next = 0;
-            }
-            ++entry;
-        }
-    } else {
-        BGSRelationship_RelationshipMap.capacity = 0;
-    }
-    BGSRelationship_RelationshipMap.free = BGSRelationship_RelationshipMap.capacity;
-    BGSRelationship_RelationshipMap.good = BGSRelationship_RelationshipMap.capacity;
-}
-}   // namespace f4m_140127920
-
 // @f4 0x1401279b0
 // BSLensFlareSpriteRenderData::ClearTexture   bsimagespaceshaderlensflare.h:90
 namespace f4m_1401279c0 {
@@ -8539,13 +8130,6 @@ void InitJL_DoIt()
     }
 }
 }   // namespace f4m_1401285c0
-
-// @f4 0x140128be0
-// TESDataHandler::GetFileList   tesdatahandler.h:373
-namespace f4m_140128bf0 {
-struct Obj { char m_pad[1]; };
-Obj* TESDataHandler_GetFileList(Obj* self) { return (Obj*)((char*)self + 0xfb0); }
-}   // namespace f4m_140128bf0
 
 // @f4 0x140128c60
 // BSSystemDir::GetInfo   bssystemdir_win32.inl:32
@@ -8967,66 +8551,6 @@ void BSSimpleList_RemoveHead(ItemList* list, NodeCallback callback, void* contex
 }
 }   // namespace f4m_14012bfc0
 
-// @f4 0x14012c7b0
-// TESForm::AllFormsByEditorID::SetAt   tesform.h:1005
-namespace f4m_14012c7c0 {
-struct Object;
-struct AllFormsByEditorID;
-struct Object3;
-
-struct Object
-{
-    void* m0;
-};
-
-struct AllFormsByEditorID
-{
-    uint8_t pad0[0x8];
-    unsigned char m8;
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    void* m20;
-};
-
-struct StackObj60
-{
-};
-
-unsigned char BSTScatterTableKernel_SetAt_2(Object3*, void*, int, Object*, void*, void*);
-void BSTScatterTableBase_Rehash_4(Object3*);
-void BSCRC32_GenerateCRC(void*, void*, int);
-Object* BSFixedString_ctor(void*, const char*);
-void BSFixedString_dtor(void*);
-
-uint8_t TESForm_AllFormsByEditorID_SetAt(AllFormsByEditorID* apThis, const char* apStr, void* apValue)
-{
-    unsigned char tmp[16];
-    int tmp2;
-    StackObj60 tmp3;
-    Object* result = BSFixedString_ctor(tmp, apStr);
-    Object3* sub = (Object3*)&apThis->m8;
-    BSCRC32_GenerateCRC(&tmp2, result->m0, 0);
-    int value4 = tmp2;
-    unsigned char result3 = BSTScatterTableKernel_SetAt_2(sub, sub->m20, tmp2, result, &apValue, &tmp3);
-    unsigned char value8 = result3;
-    if (result3 == 0)
-    {
-        unsigned char result5;
-        do
-        {
-            BSTScatterTableBase_Rehash_4(sub);
-            result5 = BSTScatterTableKernel_SetAt_2(sub, sub->m20, value4, result, &apValue, &tmp3);
-        } while (result5 == 0);
-        value8 = result5;
-    }
-    BSFixedString_dtor(tmp);
-    return value8;
-}
-}   // namespace f4m_14012c7c0
-
 // @f4 0x1429a9930
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeomet   bsresourcestreamer.h:162
 namespace f4m_1429a9940 {
@@ -9135,17 +8659,6 @@ void init_ExamineMenuCraftingLoopSound_DO()
     atexit_f(destroy_ExamineMenuCraftingLoopSound_DO);
 }
 }   // namespace f4m_1429a9a60
-
-// @f4 0x1429a9a90
-// `dynamic initializer for 'NextIDLock''   tesdatahandler.cpp:8346
-namespace f4m_1429a9aa0 {
-extern uint32_t DAT_1458d31c4;
-
-void init_NextIDLock()
-{
-    DAT_1458d31c4 = 0;
-}
-}   // namespace f4m_1429a9aa0
 
 // @f4 0x1429a9aa0
 // `anonymous namespace'::`dynamic initializer for 'RegisteredPluginArchiveLock''   tesdatahandler.cpp:674

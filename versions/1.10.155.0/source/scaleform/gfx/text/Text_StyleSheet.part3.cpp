@@ -696,33 +696,6 @@ extern "C" Dst_142454120* Scaleform_HashsetNodeEntry_ctor(Dst_142454120* self, S
 }
 }   // namespace f4m_142454120
 
-// @f4 0x142454190
-// Scaleform::Render::Text::Style::Style   text_styledtext.h:49
-namespace f4m_1424541a0 {
-struct Object
-{
-	char pad00[0x50];
-	unsigned __int64 u50;
-	unsigned int u58;
-	char pad5c[0x4];
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned int u70;
-};
-void Text_TextFormat_ctor(Object* apThis);
-
-Object* Text_Style_ctor(Object* apThis)
-{
-	Text_TextFormat_ctor(apThis);
-	apThis->u50 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u70 = 0;
-	apThis->u58 = 1;
-	return apThis;
-}
-}   // namespace f4m_1424541a0
-
 // @f4 0x1424541c0
 // Scaleform::GFx::Text::StyleKey::StyleKey
 namespace f4m_1424541d0 {
@@ -737,20 +710,6 @@ void* Text_StyleKey_ctor(void* apArg1, void* apArg2)
     return apArg1;
 }
 }   // namespace f4m_1424541d0
-
-// @f4 0x142454350
-// Scaleform::Render::Text::Style::~Style
-namespace f4m_142454360 {
-extern "C" {
-    void Text_ParagraphFormat_dtor(void* param);
-    void Text_TextFormat_dtor(void* param);
-}
-
-void Text_Style_dtor(void* self) {
-    Text_ParagraphFormat_dtor((uint8_t*)self + 0x50);
-    Text_TextFormat_dtor(self);
-}
-}   // namespace f4m_142454360
 
 // @f4 0x142454370
 // Scaleform::GFx::Text::StyleManager::~StyleManager   text_stylesheet.cpp:1419

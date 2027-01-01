@@ -5370,50 +5370,6 @@ uint32_t BSTArray_ForEach_11(WalkedElementArray* array, ElementWalker_140af2a80*
 }
 }   // namespace f4m_140af5970
 
-// @f4 0x140af59e0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_a62d061dbb2c6f1be78dd26b3d0c7a42>,<lambda_dcd76be2a372d1ee24ff1cace263f748> >   bgsequipslot.h:126
-namespace f4m_140af59f0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140af59f0
-
 // @f4 0x140af5ab0
 // TESContainer::ForEachContainerObject<<lambda_5ea149ddf8d39bd48914b3fd37ccbf78> >   tescontainer.h:183
 namespace f4m_140af5ac0 {

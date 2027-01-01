@@ -42,7 +42,9 @@ template std::function<void (char const *)>::function(std::function<void (char c
 template std::function<void (char const *)>::function();
 template BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::~BSStringT();
 template FixedLengthMemoryManagementPol<char, 520>::~FixedLengthMemoryManagementPol();
+#ifndef BETAVERSION
 template std::basic_ifstream<char, std::char_traits<char>> & std::basic_ifstream<char, std::char_traits<char>>::operator=(std::basic_ifstream<char, std::char_traits<char>> &&);
+#endif
 template std::function<TESForm * ()> & std::function<TESForm * ()>::operator=(std::function<TESForm * ()> &&);
 template std::function<TESForm * ()> & std::function<TESForm * ()>::operator=(std::nullptr_t);
 template std::function<void (char const *)> & std::function<void (char const *)>::operator=(std::function<void (char const *)> &&);
@@ -64,7 +66,9 @@ template bool BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::Set(char c
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template int BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
+#ifndef BETAVERSION
 template void std::basic_ifstream<char, std::char_traits<char>>::_Assign_rv(std::basic_ifstream<char, std::char_traits<char>> &&);
+#endif
 template bool std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template bool std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
 template void std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Reset(std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> const &);
@@ -73,5 +77,7 @@ template void std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_N
 template void std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Reset();
 template void std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<TESForm *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template void std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
+#ifndef BETAVERSION
 template void std::basic_ifstream<char, std::char_traits<char>>::swap(std::basic_ifstream<char, std::char_traits<char>> &);
+#endif
 #endif

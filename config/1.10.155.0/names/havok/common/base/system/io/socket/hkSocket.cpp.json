@@ -13,7 +13,6 @@
 "?hkSocketCreate_f@f4m_1419978e0@@YAXXZ": "hkSocketCreate",
 "?hkSocket_ReaderAdapter_read@f4m_141997780@@YAHPEAUStream_141997780@1@PEAXH@Z": "?read@ReaderAdapter@hkSocket@@UEAAHPEAXH@Z",
 "?hkSocket_WriterAdapter_write@f4m_141997830@@YAHPEAUStream_141997830@1@PEADH@Z": "?write@WriterAdapter@hkSocket@@UEAAHPEBXH@Z",
-"?hkSocket_asyncSelect@f4m_141997bf0@@YAPEAUObject@1@PEAXPEAU21@@Z": "?asyncSelect@hkSocket@@UEAA?AUhkResult@@PEAXIW4SOCKET_EVENTS@1@@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

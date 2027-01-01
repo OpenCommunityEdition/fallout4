@@ -14,31 +14,6 @@ BGSPackageDataList::~BGSPackageDataList() {
     DeleteData();
 }
 
-unsigned char BGSPackageDataList::GetNextUID() {
-    unsigned char ucresult = ucNextUID;
-    bool bkeepLooking = true;
-    unsigned int uiattempts = 0;
-    while (bkeepLooking && uiattempts < 255) {
-        ucresult = ucNextUID;
-        unsigned int i = uiDataSize;
-        ++uiattempts;
-        unsigned char ucNext = ucresult + 1;
-        ucNextUID = ucNext;
-        if (ucNextUID >= 255)
-            ucNextUID = 0;
-        bkeepLooking = false;
-        for (unsigned int i2 = 0; i2 < i; ++i2) {
-            if (pUIDsA[i2] == ucresult) {
-                bkeepLooking = true;
-                i2 = i;
-            }
-        }
-    }
-    if (bkeepLooking)
-        ucresult = 255;
-    return ucresult;
-}
-
 IPackageData *BGSPackageDataList::GetByUID(unsigned char aiUid) const {
     IPackageData *presult = 0;
     unsigned short count = uiDataSize;
@@ -67,40 +42,6 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid) {
         }
         ++i;
     }
-}
-
-bool BGSPackageDataList::MoveTowardFront(const IPackageData *apData) {
-    unsigned int iresult = uiDataSize;
-    unsigned int i = 0xFFFFFFFF;
-    unsigned int i2 = 0;
-    if (iresult) {
-        do {
-            if (pDataA[i2] == apData) {
-                i = i2;
-                i2 = iresult;
-            }
-            ++i2;
-        } while (i2 < iresult);
-        if (!i)
-            goto notFound;
-    }
-    if (i >= iresult) {
-    notFound:
-        return false;
-    }
-    unsigned int prev = i - 1;
-    if (prev >= iresult)
-        return true;
-    IPackageData *ptemp = pDataA[prev];
-    pDataA[prev] = pDataA[i];
-    pDataA[i] = ptemp;
-    unsigned char *uids = pUIDsA;
-    unsigned char *a = &uids[i];
-    unsigned char *b = &uids[prev];
-    unsigned char temp = *a;
-    *a = *b;
-    *b = temp;
-    return true;
 }
 
 bool BGSPackageDataList::QUsesCurrLoc() const {

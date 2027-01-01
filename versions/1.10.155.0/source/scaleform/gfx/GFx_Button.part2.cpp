@@ -766,49 +766,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1422740f0
 
-// @f4 0x1422743f0
-// Scaleform::GFx::ButtonDef::GetScale9Grid   gfx_buttondef.h:161
-namespace f4m_142274400 {
-namespace Scaleform {
-namespace Render {
-template <class T> class RectData {
-public:
-    T x1, y1, x2, y2;
-};
-
-template <class T> class __declspec(align(16)) Rect : public RectData<T> {
-public:
-    Rect() { _mm_store_ps(&this->x1, _mm_setzero_ps()); }
-    Rect(const Rect& other) {
-        this->x1 = other.x1;
-        this->y1 = other.y1;
-        this->x2 = other.x2;
-        this->y2 = other.y2;
-    }
-};
-}
-
-namespace GFx {
-class Scale9Grid {
-public:
-    Render::Rect<float> Rect;
-};
-
-class ButtonDef {
-public:
-    unsigned char characterAndButtonRecords[80];
-    Scale9Grid* pScale9Grid;
-    Render::Rect<float> GetScale9Grid() const;
-};
-
-// src: PC_PDB_2019 0x142274400
-Render::Rect<float> ButtonDef::GetScale9Grid() const {
-    return pScale9Grid ? pScale9Grid->Rect : Render::Rect<float>();
-}
-}
-}
-}   // namespace f4m_142274400
-
 // @f4 0x142274a60
 // Scaleform::GFx::Button::PointTestLocal   gfx_button.cpp:293
 namespace f4m_142274a70 {

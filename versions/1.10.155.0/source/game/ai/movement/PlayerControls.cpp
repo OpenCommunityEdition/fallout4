@@ -2,14 +2,26 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstimer.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsdevices/usereventdefines.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/ai/movement/playercontrols.local.h"
+#include "game/ai/playercharacter.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/magic/magicitem.h"
+#include "shared/misc/bgsactiondata.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
+namespace SpellAttack { namespace { BSTEventSource<SpellAttack::Event> &QEventSource(); } }
 namespace PlayerControlsUtils { void ProcessLookControls(PlayerControlsData &); }
 namespace SpellAttack { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern BSTimer appTimer;
@@ -65,11 +77,35 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
     QEventSource().UnregisterSink(apSink);
 }
 
+void NotifyOfSpellAttack(MagicItem *apSpell) {
+    MagicItem *pValue = apSpell;
+    QEventSource().Notify(*reinterpret_cast<const Event *>(&pValue));
+}
+
 }  // namespace SpellAttack
 
 SettingT<INISettingCollection> uPlayerControlScheme("uPlayerControlScheme:Controls", 0u);
 SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensitivityThreshold:Controls", 0.1f);
 SettingT<INISettingCollection> fLookSnapToAxisStrength_G("fLookSnapToAxisStrength:Controls", 0.15f);
+
+namespace PlayerControlsUtils {
+
+void RemoveDeadzone(NiPoint2 &arInput, float afDeadzone) {
+    float fsign = fabsf(arInput.x);
+    float signX = arInput.x < 0.0f ? -1.0f : 1.0f;
+    if (fsign < afDeadzone)
+        arInput.x = 0.0f;
+    else
+        arInput.x = (fsign - afDeadzone) * signX / (1.0f - afDeadzone);
+    float absY = fabsf(arInput.y);
+    float signY = arInput.y < 0.0f ? -1.0f : 1.0f;
+    if (absY < afDeadzone)
+        arInput.y = 0.0f;
+    else
+        arInput.y = (absY - afDeadzone) * signY / (1.0f - afDeadzone);
+}
+
+}  // namespace PlayerControlsUtils
 
 void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY) {
     CameraAutoRotationX = aDirectionX;
@@ -83,6 +119,21 @@ void PlayerControls::HandleLookingInput() {
 bool PlayerControls::QIsRunning() const {
     bool bGamepadConnected = BSInputDeviceManager::QInstance().IsGamepadConnected();
     return bGamepadConnected || Data.bRunning != bGamepadConnected;
+}
+
+bool PlayerControls::AddLerpGraphPoint(PlayerControls::LERP_GRAPH aeGraphID, float afInputVal, float afGraphVal) {
+    if (static_cast<unsigned int>(aeGraphID) > 2)
+        aeGraphID = LG_MOVEMENT_THIRD;
+    float (*pflerpGraph)[2] = &pfGraphPointsA[aeGraphID][0];
+    if (uiTopGraphPoint[aeGraphID] + 1 < 10) {
+        pflerpGraph[uiTopGraphPoint[aeGraphID]][0] = afInputVal;
+        pflerpGraph[uiTopGraphPoint[aeGraphID]][1] = afGraphVal;
+        ++uiTopGraphPoint[aeGraphID];
+        pflerpGraph[uiTopGraphPoint[aeGraphID]][0] = 1.0f;
+        pflerpGraph[uiTopGraphPoint[aeGraphID]][1] = 1.0f;
+        return true;
+    }
+    return false;
 }
 
 void LookHandler::PerFrameUpdate() {
@@ -128,6 +179,43 @@ void AttackBlockHandler::SetHeldStateActive(bool abFlag) {
     }
 }
 
+void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs) {
+    float fTime = afHeldSecs;
+    if (uiNumPowerAttacks)
+        fTime -= pInitialDelay->uValue.f;
+    if (uiNumPowerAttacks > 1)
+        fTime -= (uiNumPowerAttacks - 1) * pSubsequentDelay->uValue.f;
+    if ((!uiNumPowerAttacks && fTime > pInitialDelay->uValue.f) || (uiNumPowerAttacks && fTime > pSubsequentDelay->uValue.f)) {
+        DEFAULT_OBJECT edoPowerAttackAction = DO_COUNT;
+        switch (eCheckForPowerAttack) {
+        case PAS_LEFT:
+            edoPowerAttackAction = DO_ACTION_LEFT_POWER_ATTACK;
+            break;
+        case PAS_RIGHT:
+            edoPowerAttackAction = DO_ACTION_RIGHT_POWER_ATTACK;
+            break;
+        case PAS_DUAL:
+            edoPowerAttackAction = DO_ACTION_DUAL_POWER_ATTACK;
+            break;
+        }
+        PlayerControls::QInstance().DoAction(edoPowerAttackAction, ActionInput::AP_TRY);
+        ++uiNumPowerAttacks;
+    }
+}
+
+void ActivateHandler::DisableInput() {
+    ActivateHandler *pActivateHandler = this;
+    BSTSmartPointer<BSInputEnableLayer> *slot = &pActivateHandler->spInputLayer;
+    if (!*slot) {
+        BSInputEnableManager::QInstance().AllocateNewLayer(*slot, "Activation Handler Disable");
+        BSInputEnableLayer *obj = (*slot).GetPtr();
+        if (obj) {
+            unsigned int id = obj->QLayerID();
+            obj->EnableUserEvent(256, false, UserEvents::SENDER_MENU);
+        }
+    }
+}
+
 void TogglePOVHandler::DebounceTogglePOV() {
     bPressRegistered = false;
     NearbyWorkshop = false;
@@ -150,6 +238,28 @@ void PlayerControls::ClearTogglePOV() {
         pTogglePOVHandler2->bPressRegistered = false;
         pTogglePOVHandler2->NearbyWorkshop = false;
     }
+}
+
+BSEventNotifyControl PlayerControls::ProcessEvent(const TESFurnitureEvent &arEvent, BSTEventSource<TESFurnitureEvent> *) {
+    PlayerCharacter *pPlayerCharacter = pPlayer;
+    TESObjectREFR *pObjectREFR = arEvent.hActor;
+    if (pObjectREFR == pPlayerCharacter) {
+        TESFurnitureEvent::FurnitureEventType eValue = arEvent.eType;
+        if (!eValue) {
+            Data.bAutoMove = false;
+            return Continue;
+        }
+        return Continue;
+    }
+    return Continue;
+}
+
+BSEventNotifyControl PlayerControls::ProcessEvent(const UserEventEnabledEvent &arEvent, BSTEventSource<UserEventEnabledEvent> *) {
+    if (static_cast<unsigned char>(arEvent.QOldUserEventFlag()) & 1 && !(static_cast<unsigned char>(arEvent.QUserEventFlag()) & 1)) {
+        DoAction(DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
+        ClearAutoMove();
+    }
+    return Continue;
 }
 
 void PlayerControls::PerFrameReset() {

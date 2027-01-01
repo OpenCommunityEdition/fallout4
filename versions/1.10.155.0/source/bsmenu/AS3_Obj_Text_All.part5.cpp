@@ -5701,76 +5701,6 @@ void* ConstructScaleformRefCountObject(void* object)
 }
 }   // namespace f4m_1423ab690
 
-// @f4 0x1423ab6b0
-// Scaleform::GFx::Text::StyleKey::StyleKey   text_stylesheet.h:53
-namespace f4m_1423ab6c0 {
-struct Member8
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Member8 k8;
-};
-void Scaleform_StringLH_ctor(void* apThis);
-
-Object* Text_StyleKey_ctor(Object* apThis)
-{
-	apThis->u0 = 2;
-	Scaleform_StringLH_ctor(&apThis->k8);
-	return apThis;
-}
-}   // namespace f4m_1423ab6c0
-
-// @f4 0x1423ab6e0
-// Scaleform::GFx::Text::StyleManager::StyleManager   text_stylesheet.h:133
-namespace f4m_1423ab6f0 {
-extern void* DAT_142f044a0;
-
-namespace Scaleform {
-class StringLH {
-public:
-    StringLH();
-    void* data;
-};
-
-namespace GFx {
-namespace Text {
-struct StyleHash {
-    void* pTable;
-    StyleHash() : pTable(0) {}
-};
-
-class StyleManager {
-public:
-    void* vtable;
-    StyleHash styles;
-    int state;
-    int pad14;
-    StringLH text;
-    void* pad20;
-    int flags;
-
-    StyleManager();
-};
-
-// src: PDB 1.10.155
-StyleManager::StyleManager()
-    : vtable(&DAT_142f044a0)
-    , styles()
-    , state(2)
-    , text()
-    , flags(0)
-{
-}
-}
-}
-}
-}   // namespace f4m_1423ab6f0
-
 // @f4 0x1423ab730
 // Scaleform::GFx::AS3::ClassTraits::fl_text::StyleSheet::StyleSheet   as3_obj_text_stylesheet.cpp:638
 namespace f4m_1423ab740 {
@@ -7254,46 +7184,6 @@ void fl_text_StaticText_dtor(HandleOwner* object) {
 }
 }   // namespace f4m_1423acf00
 
-// @f4 0x1423acf70
-// Scaleform::GFx::StaticTextSnapshotData::~StaticTextSnapshotData
-namespace f4m_1423acf80 {
-struct Allocator
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* refCounted);
-};
-
-struct Owner
-{
-    uint8_t unknown000[0x18];
-    void* target;
-};
-
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ArrayDataBase_dtor_2(Owner* object);
-
-void GFx_StaticTextSnapshotData_dtor(Owner* object)
-{
-    void* target = object->target;
-    uintptr_t alignedBits = (uintptr_t)target & ~(uintptr_t)3;
-    if (_InterlockedDecrement((long*)(alignedBits + 8)) == 0)
-        Scaleform_Memory_pGlobalHeap->unknown060((void*)alignedBits);
-    Scaleform_ArrayDataBase_dtor_2(object);
-}
-}   // namespace f4m_1423acf80
-
 // @f4 0x1423acfe0
 // Scaleform::GFx::AS3::ClassTraits::fl_text::StyleSheet::~StyleSheet
 namespace f4m_1423acff0 {
@@ -7330,42 +7220,6 @@ void fl_text_StyleSheet_dtor(HandleOwner* object) {
     AS3_Traits_dtor(object);
 }
 }   // namespace f4m_1423acff0
-
-// @f4 0x1423ad050
-// Scaleform::GFx::AS3::Instances::fl_text::StyleSheet::~StyleSheet
-namespace f4m_1423ad060 {
-// fl_text_StyleSheet_dtor_2: runs Text_StyleManager_dtor on its part at +0x58, then fl_events_EventDispatcher_dtor on itself.
-// src: reasoned (name unknown)
-struct Inner_1423ad060 {
-    uint64_t unk00;  // 00
-
-    void Text_StyleManager_dtor();
-};
-
-struct Object_1423ad060 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    Inner_1423ad060 part;  // 58
-
-    void fl_events_EventDispatcher_dtor();
-    void fl_text_StyleSheet_dtor_2();
-};
-
-void Object_1423ad060::fl_text_StyleSheet_dtor_2()
-{
-    part.Text_StyleManager_dtor();
-    fl_events_EventDispatcher_dtor();
-}
-}   // namespace f4m_1423ad060
 
 // @f4 0x1423ad070
 // Scaleform::GFx::AS3::ClassTraits::fl_text::TextColorType::~TextColorType
@@ -7589,112 +7443,6 @@ void fl_text_TextFormat_dtor(HandleOwner* object) {
 }
 }   // namespace f4m_1423ad2c0
 
-// @f4 0x1423ad320
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::~TextFormat
-namespace f4m_1423ad330 {
-struct Self_1423ad7e0;
-
-struct Value_1423ad330
-{
-    uint32_t flags;       
-    uint8_t unk04[0x1c];  
-};
-
-void AS3_Value_ReleaseWeakRef(Value_1423ad330* value);
-void AS3_Value_ReleaseInternal(Value_1423ad330* value);
-
-static inline void releaseValue_1423ad330(Value_1423ad330* value)
-{
-    uint32_t flags = value->flags;
-    int32_t type = (int32_t)(flags & 0x1f);
-    if (type > 9)
-    {
-        if ((uint8_t)(flags >> 9) & 1)
-            AS3_Value_ReleaseWeakRef(value);
-        else
-            AS3_Value_ReleaseInternal(value);
-    }
-}
-
-struct RefObject_1423ad330
-{
-    uint64_t unk00;     
-    uint64_t unk08;     
-    uint64_t unk10;     
-    uint64_t unk18;     
-    uint32_t refCount;  
-};
-
-void AS3_RefCountBaseGC_ReleaseInternal(RefObject_1423ad330* object);
-
-struct TextFormat_1423ad330
-{
-    uint8_t unk00[0x40];       
-    Value_1423ad330 value40;   
-    Value_1423ad330 value60;   
-    Value_1423ad330 value80;   
-    Value_1423ad330 valuea0;   
-    Value_1423ad330 valuec0;   
-    Value_1423ad330 valuee0;   
-    Value_1423ad330 value100;  
-    Value_1423ad330 value120;  
-    Value_1423ad330 value140;  
-    Value_1423ad330 value160;  
-    Value_1423ad330 value180;  
-    Value_1423ad330 value1a0;  
-    Value_1423ad330 value1c0;  
-    Value_1423ad330 value1e0;  
-    uintptr_t weakTarget;      
-    Value_1423ad330 value208;  
-    Value_1423ad330 value228;  
-    Value_1423ad330 value248;  
-};
-void AS3_Instance_dtor(Self_1423ad7e0*);
-
-void fl_text_TextFormat_dtor_2(TextFormat_1423ad330* self)
-{
-    releaseValue_1423ad330(&self->value248);
-    releaseValue_1423ad330(&self->value228);
-    releaseValue_1423ad330(&self->value208);
-
-    uintptr_t target = self->weakTarget;
-    if (target != 0)
-    {
-        if ((target & 1) != 0)
-        {
-            self->weakTarget = target - 1;
-        }
-        else
-        {
-            RefObject_1423ad330* object = (RefObject_1423ad330*)target;
-            uint32_t count = object->refCount;
-            if ((count & 0x3fffff) != 0)
-            {
-                object->refCount = count - 1;
-                AS3_RefCountBaseGC_ReleaseInternal(object);
-            }
-        }
-    }
-
-    releaseValue_1423ad330(&self->value1e0);
-    releaseValue_1423ad330(&self->value1c0);
-    releaseValue_1423ad330(&self->value1a0);
-    releaseValue_1423ad330(&self->value180);
-    releaseValue_1423ad330(&self->value160);
-    releaseValue_1423ad330(&self->value140);
-    releaseValue_1423ad330(&self->value120);
-    releaseValue_1423ad330(&self->value100);
-    releaseValue_1423ad330(&self->valuee0);
-    releaseValue_1423ad330(&self->valuec0);
-    releaseValue_1423ad330(&self->valuea0);
-    releaseValue_1423ad330(&self->value80);
-    releaseValue_1423ad330(&self->value60);
-    releaseValue_1423ad330(&self->value40);
-
-    AS3_Instance_dtor((Self_1423ad7e0*)self);
-}
-}   // namespace f4m_1423ad330
-
 // @f4 0x1423ad600
 // Scaleform::GFx::AS3::ClassTraits::fl_text::TextFormatAlign::~TextFormatAlign
 namespace f4m_1423ad610 {
@@ -7842,62 +7590,6 @@ void fl_text_TextSnapshot_dtor(HandleOwner* object) {
     AS3_Traits_dtor(object);
 }
 }   // namespace f4m_1423ad770
-
-// @f4 0x1423ad7d0
-// Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot::~TextSnapshot
-namespace f4m_1423ad7e0 {
-struct Manager_1423ad7e0 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-};
-
-extern Manager_1423ad7e0* Scaleform_Memory_pGlobalHeap;
-
-struct RefTarget_1423ad7e0 {
-    void* unk00;               
-    long refCount;             
-};
-
-struct Self_1423ad7e0 {
-    void* unk00;               
-    void* unk08;               
-    void* unk10;               
-    void* unk18;               
-    void* unk20;               
-    void* unk28;               
-    void* unk30;               
-    void* unk38;               
-    uint64_t unk40;            
-    void* unk48;               
-    void* unk50;               
-    uintptr_t taggedRef;       
-};
-
-void Scaleform_ArrayDataBase_dtor_2(void* self);
-void AS3_Instance_dtor(Self_1423ad7e0* self);
-
-void fl_text_TextSnapshot_dtor_2(Self_1423ad7e0* self)
-{
-    RefTarget_1423ad7e0* target = (RefTarget_1423ad7e0*)(self->taggedRef & ~3ull);
-    void* slot = &self->unk40;
-    if (_InterlockedDecrement(&target->refCount) == 0) {
-        Scaleform_Memory_pGlobalHeap->unk60();
-    }
-    Scaleform_ArrayDataBase_dtor_2(slot);
-    AS3_Instance_dtor(self);
-}
-}   // namespace f4m_1423ad7e0
 
 // @f4 0x1423ad850
 // Scaleform::ConstPtr<Scaleform::Render::Text::ParagraphFormat>::operator=
@@ -8957,38 +8649,6 @@ void* fl_text_StaticText_scalar_deleting_destructor_2(void* apThis, unsigned int
 }
 }   // namespace f4m_1423ae550
 
-// @f4 0x1423ae5e0
-// Scaleform::GFx::Text::StyleManager::`scalar deleting destructor'
-namespace f4m_1423ae5f0 {
-void Text_StyleManager_dtor(void* apArg1, int apArg2);
-void FreeDefaultAlignedAllocation(void* apArg1);
-
-void* Text_StyleManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Text_StyleManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        FreeDefaultAlignedAllocation(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1423ae5f0
-
-// @f4 0x1423ae610
-// Scaleform::Render::Text::StyleManagerBase::`scalar deleting destructor'
-namespace f4m_1423ae620 {
-extern void* DAT_142f04480[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Text_StyleManagerBase_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f04480;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423ae620
-
 // @f4 0x1423ae640
 // Scaleform::GFx::AS3::ClassTraits::fl_text::StyleSheet::`scalar deleting destructor'
 namespace f4m_1423ae650 {
@@ -9082,58 +8742,6 @@ void* Owner_Destroy_1423ae6c0(Owner* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_1423ae6c0
-
-// @f4 0x1423ae6f0
-// Scaleform::GFx::AS3::Instances::fl_text::StyleSheet::`scalar deleting destructor'
-namespace f4m_1423ae700 {
-struct Object;
-class Type_146577eb0;
-
-struct Member58_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x58];
-	Member58_Object k58;
-};
-
-class Type_146577eb0
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
-};
-
-extern Type_146577eb0* Scaleform_Memory_pGlobalHeap;
-void Text_StyleManager_dtor(void*);
-void fl_events_EventDispatcher_dtor(Object*);
-
-Object* fl_text_StyleSheet_scalar_deleting_destructor_2(Object* apThis, unsigned int auiArg1)
-{
-	Text_StyleManager_dtor(&apThis->k58);
-	fl_events_EventDispatcher_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
-	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
-	}
-	return apThis;
-}
-}   // namespace f4m_1423ae700
 
 // @f4 0x1423ae740
 // Scaleform::GFx::AS3::ClassTraits::fl_text::TextColorType::`scalar deleting destructor'
@@ -9768,28 +9376,6 @@ void* Owner_Destroy_1423aeb70(Owner* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_1423aeb70
-
-// @f4 0x1423aeba0
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::`scalar deleting destructor'
-namespace f4m_1423aebb0 {
-// Scaleform::GFx::AS3::Instances::fl_text::TextFormat::`scalar deleting destructor' // src: PDB 1.10.155
-
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap // src: PDB 1.10.155
-
-void __fastcall fl_text_TextFormat_dtor_2(void *thisPtr); // Scaleform::GFx::AS3::Instances::fl_text::TextFormat::~TextFormat // src: PDB 1.10.155
-
-void * __fastcall fl_text_TextFormat_scalar_deleting_destructor_2(void *thisPtr, int shouldFree) // src: PDB 1.10.155
-{
-    fl_text_TextFormat_dtor_2(thisPtr);
-    if ((shouldFree & 1) != 0)
-    {
-        void *heapPtr = (void *)Scaleform_Memory_pGlobalHeap;
-        void **vtable = (void **)*(void **)heapPtr;
-        ((void(__fastcall **)(void *, void *))vtable)[0x60 / 8](heapPtr, thisPtr);
-    }
-    return thisPtr;
-}
-}   // namespace f4m_1423aebb0
 
 // @f4 0x1423aebe0
 // Scaleform::GFx::AS3::ClassTraits::fl_text::TextFormatAlign::`scalar deleting destructor'
@@ -10471,29 +10057,6 @@ void fl_text_TextLineMetrics_AS3Constructor(Owner_1423af0f0* owner, uint32_t cou
 }
 }   // namespace f4m_1423af0f0
 
-// @f4 0x1423af220
-// Scaleform::GFx::TextField::AppendText   gfx_textfield.h:354
-namespace f4m_1423af230 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xe0];
-	unsigned __int64 ue0;
-	char pade8[0x14];
-	unsigned int ufc;
-};
-
-unsigned __int64 Text_DocView_AppendText(unsigned __int64);
-
-void GFx_TextField_AppendText(Object* apThis)
-{
-	unsigned __int64 r0 = Text_DocView_AppendText(apThis->ue0);
-	unsigned __int64 v0 = r0;
-	apThis->ufc = apThis->ufc | 0x10000;
-}
-}   // namespace f4m_1423af230
-
 // @f4 0x1423af6e0
 // Scaleform::GFx::AS3::Instances::fl_text::TextField::CreateStageObject   as3_obj_text_textfield.cpp:1245
 namespace f4m_1423af6f0 {
@@ -10911,45 +10474,6 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextFormat::ForEachChild_GC(
 }
 }   // namespace f4m_1423af8c0
 
-// @f4 0x1423afcb0
-// Scaleform::GFx::TextField::GetHScrollOffset   gfx_textfield.h:436
-namespace f4m_1423afcc0 {
-struct Object
-{
-    uint8_t unknown000[0xe0];
-    uint64_t unknown0e0;
-};
-
-extern double DAT_142d46b20;
-
-uint32_t Text_DocView_GetHScrollOffset(uint64_t value);
-
-double GFx_TextField_GetHScrollOffset(Object* object)
-{
-    return (double)Text_DocView_GetHScrollOffset(object->unknown0e0) * DAT_142d46b20;
-}
-}   // namespace f4m_1423afcc0
-
-// @f4 0x1423afd70
-// Scaleform::GFx::TextField::GetMaxHScroll   gfx_textfield.h:440
-namespace f4m_1423afd80 {
-struct PlaybackTimer;
-uint32_t Text_DocView_GetMaxHScroll(PlaybackTimer* timer);
-
-struct PlaybackState {
-    unsigned char playbackData[0xe0];
-    PlaybackTimer* timer;
-
-    double GFx_TextField_GetMaxHScroll();
-};
-
-double PlaybackState::GFx_TextField_GetMaxHScroll()
-{
-    const uint32_t remainingTicks = Text_DocView_GetMaxHScroll(timer);
-    return remainingTicks * 0.05;
-}
-}   // namespace f4m_1423afd80
-
 // @f4 0x1423aff20
 // Scaleform::GFx::AS3::Instances::fl_text::TextFormat::GetTextFormat   as3_obj_text_textformat.cpp:482
 namespace f4m_1423aff30 {
@@ -11282,57 +10806,6 @@ void* StateHolder::AvmTextField_CSSHolder_GetTextStyleManager()
 }
 }   // namespace f4m_1423b06e0
 
-// @f4 0x1423b0730
-// Scaleform::GFx::TextField::GetVScrollOffset   gfx_textfield.h:512
-namespace f4m_1423b0740 {
-// GFx_TextField_GetVScrollOffset: passes the call on to the object held at +0xE0.
-// src: reasoned (name unknown)
-struct Inner_1423b0740 {
-    uint64_t unk00;  // 00
-
-    void Text_DocView_GetVScrollOffset();
-};
-
-struct Object_1423b0740 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    Inner_1423b0740* inner;  // E0
-
-    void GFx_TextField_GetVScrollOffset();
-};
-
-void Object_1423b0740::GFx_TextField_GetVScrollOffset()
-{
-    inner->Text_DocView_GetVScrollOffset();
-}
-}   // namespace f4m_1423b0740
-
 // @f4 0x1423b0740
 // Scaleform::GFx::AS3::AvmTextField::CSSHolder::HasASStyleSheet   as3_avmtextfield.h:58
 namespace f4m_1423b0750 {
@@ -11351,80 +10824,6 @@ int AvmTextField_CSSHolder_HasASStyleSheet(Object *object)
     return object->value != 0;
 }
 }   // namespace f4m_1423b0750
-
-// @f4 0x1423b0750
-// Scaleform::GFx::TextField::HasBackground   gfx_textfield.h:513
-namespace f4m_1423b0760 {
-struct FUN_1423b0760_Data
-{
-    uint8_t  unk000[0x13c];
-    volatile uint32_t flags; // 0x13c, updated by other threads
-};
-
-// Reasoned: whether the top byte of the data's flags is nonzero.
-struct FUN_1423b0760_Owner
-{
-    bool GFx_TextField_HasBackground() const;
-
-    uint8_t             unk00[0xe0];
-    FUN_1423b0760_Data* data; // 0xe0
-};
-
-bool FUN_1423b0760_Owner::GFx_TextField_HasBackground() const
-{
-    return (uint8_t)(data->flags >> 24) != 0;
-}
-}   // namespace f4m_1423b0760
-
-// @f4 0x1423b0770
-// Scaleform::GFx::TextField::HasBorder   gfx_textfield.h:514
-namespace f4m_1423b0780 {
-// src: reasoned
-struct Data_1423b0780
-{
-    uint8_t  unk000[0x138];
-    volatile uint32_t packed; // 0x138, shared state; the top byte is a count
-};
-
-// src: reasoned
-struct Owner_1423b0780
-{
-    bool GFx_TextField_HasBorder() const;
-
-    uint8_t         unk00[0xE0];
-    Data_1423b0780* data; // 0xE0
-};
-
-// Whether the data's top-byte count is non-zero.
-bool Owner_1423b0780::GFx_TextField_HasBorder() const
-{
-    return (uint8_t)(data->packed >> 24) != 0;
-}
-}   // namespace f4m_1423b0780
-
-// @f4 0x1423b0790
-// Scaleform::GFx::TextField::HasMaxLength   gfx_textfield.h:516
-namespace f4m_1423b07a0 {
-struct FUN_1423b07a0_Data
-{
-    uint8_t  unk00[0xc8];
-    uint32_t count; // 0xc8
-};
-
-// Reasoned: whether the data at 0xe0 has a nonzero count.
-struct FUN_1423b07a0_Owner
-{
-    bool GFx_TextField_HasMaxLength() const;
-
-    uint8_t             unk00[0xe0];
-    FUN_1423b07a0_Data* data; // 0xe0
-};
-
-bool FUN_1423b07a0_Owner::GFx_TextField_HasMaxLength() const
-{
-    return data->count != 0;
-}
-}   // namespace f4m_1423b07a0
 
 // @f4 0x1423b07b0
 // Scaleform::GFx::AS3::Instances::fl_text::Font::InitInstance   as3_obj_text_font.cpp:136
@@ -12237,27 +11636,6 @@ void fl_text_TextSnapshot_MakeObject(void*, unsigned __int64 auiArg1, unsigned _
 	AS3_Value_Pick(auiArg1, v0);
 }
 }   // namespace f4m_1423b0f60
-
-// @f4 0x1423b20b0
-// Scaleform::Render::Text::ParagraphFormat::SetTabStopsNum   text_core.h:487
-namespace f4m_1423b20c0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x22];
-	unsigned short u22;
-};
-
-unsigned __int64 Text_ParagraphFormat_AllocTabStops();
-
-void Text_ParagraphFormat_SetTabStopsNum(Object* apThis)
-{
-	unsigned __int64 r0 = Text_ParagraphFormat_AllocTabStops();
-	unsigned __int64 v0 = r0;
-	apThis->u22 = apThis->u22 | 0x40;
-}
-}   // namespace f4m_1423b20c0
 
 // @f4 0x1423b30a0
 // Scaleform::GFx::AS3::ToAvmTextField   as3_avmtextfield.h:191

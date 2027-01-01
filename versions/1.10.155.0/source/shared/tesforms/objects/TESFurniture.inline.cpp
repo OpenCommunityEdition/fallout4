@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSFurnitureMarker;
 namespace BGSMod { namespace Property { class __declspec(dllexport) InterpValue; } }
 struct __declspec(dllexport) WorkbenchData;
+class __declspec(dllexport) TESContainer;
 class __declspec(dllexport) TESFurniture;
 class __declspec(dllexport) PlayerCharacter;
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }

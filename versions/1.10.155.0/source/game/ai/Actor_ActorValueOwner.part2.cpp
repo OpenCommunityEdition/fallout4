@@ -911,22 +911,6 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 }
 }   // namespace f4m_140df8260
 
-// @f4 0x140df8350
-// Actor::BlockFlyingModifiedCallback   actor_actorvalueowner.cpp:1963
-namespace f4m_140df8360 {
-class ActorValueInfo;
-
-
-// Actor value callback: flight is blocked while the value is above zero.
-void Actor_BlockFlyingModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
-{
-    if (oldValue == 0.0f && change > 0.0f)
-        actor->bFlightBlocked = true;
-    else if (oldValue > 0.0f && oldValue + change <= 0.0f)
-        actor->bFlightBlocked = false;
-}
-}   // namespace f4m_140df8360
-
 // @f4 0x140df90d0
 // Actor::GetDamagedActorValueRegenDelay   actor_actorvalueowner.cpp:144
 namespace f4m_140df90e0 {

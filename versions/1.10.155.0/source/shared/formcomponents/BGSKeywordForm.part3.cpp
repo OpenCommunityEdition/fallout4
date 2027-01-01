@@ -10,44 +10,6 @@
 #include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x140140f20
-// BGSKeywordForm::~BGSKeywordForm   bgskeywordform.cpp:51
-namespace f4m_140140f30 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	void** pVtable8;
-	unsigned __int64 u10;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142c58278[];
-extern void* DAT_142c582c0[];
-extern void* DAT_142c58250[];
-extern void* DAT_142c4bf38[];
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BGSKeywordForm_dtor(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u10;
-	apThis->pVtable = DAT_142c58278;
-	apThis->pVtable8 = DAT_142c582c0;
-	if (v0)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v0, false);
-	}
-	apThis->pVtable8 = DAT_142c58250;
-	apThis->pVtable = DAT_142c4bf38;
-}
-}   // namespace f4m_140140f30
-
 // @f4 0x140140fc0
 // BGSKeywordForm::CopyComponent   bgskeywordform.cpp:71
 namespace f4m_140140fd0 {
@@ -372,53 +334,6 @@ const BGSKeywordForm_1414e0* TESForm_1414e0::GetFormAsKeywordFormConst(const TES
     return ret;
 }
 }   // namespace f4m_1401414e0
-
-// @f4 0x140141630
-// BGSKeywordForm::ClearAllKeywords   bgskeywordform.cpp:293
-namespace f4m_140141640 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-struct ScopedMemoryContext_140141640
-{
-    explicit ScopedMemoryContext_140141640(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_140141640() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* block, bool aligned) throw();
-};
-
-struct Buffer_140141640
-{
-    char pad00[0x10];
-    void* data;                 // 0x10
-    uint32_t count;             // 0x18
-
-    void BGSKeywordForm_ClearAllKeywords();
-};
-
-void Buffer_140141640::BGSKeywordForm_ClearAllKeywords()
-{
-    ScopedMemoryContext_140141640 scope(0x62);
-    void* block = data;
-    if (block)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(block, false);
-        data = 0;
-    }
-    count = 0;
-}
-}   // namespace f4m_140141640
 
 // @f4 0x1401416d0
 // BGSKeywordForm::AddKeyword   bgskeywordform.cpp:254

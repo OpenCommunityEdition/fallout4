@@ -2729,82 +2729,6 @@ void Collection140ca86a0::BGSInventoryList_ForEach(void* argument)
 }
 }   // namespace f4m_140ca86a0
 
-// @f4 0x140ca86e0
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_dfefadc81debdb4370c15d366ce80547> >   bstarray.h:712
-namespace f4m_140ca86f0 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_3(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140ca86f0
-
-// @f4 0x140ca8860
-// BGSEquipSlot::ForEachBaseSlot<<lambda_e417bb30ecbf66ada6c44cfca3156b7e>,<lambda_821a44ef78a2f487574bb14356452e0f> >   bgsequipslot.h:126
-namespace f4m_140ca8870 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140ca8870
-
 // @f4 0x140ca8930
 // TESObjectARMO::InstanceData::ForEachDamageType<`anonymous namespace'::DamageResistanceCollector>   tesobjectarmo.h:129
 namespace f4m_140ca8940 {
@@ -2919,18 +2843,6 @@ void TESObjectARMO_InstanceData_ForEachDamageType(const TESObjectARMOInstanceDat
     }
 }
 }   // namespace f4m_140ca8940
-
-// @f4 0x140ca89a0
-// TESObjectARMO::InstanceData::ForEachDamageType<`anonymous namespace'::ResistanceCollection>   tesobjectarmo.h:129
-namespace f4m_140ca89b0 {
-struct Obj {
-    char m_pad_0[0x30];
-    void* m_v;
-};
-
-extern "C" void BGSTypedFormValuePair_ForEachPair_3(unsigned __int64, void*);
-void TESObjectARMO_InstanceData_ForEachDamageType_2(Obj* self, unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_3(a, self->m_v); }
-}   // namespace f4m_140ca89b0
 
 // @f4 0x140ca8a60
 // TESObjectREFR::ForEachEquippedItem<`anonymous namespace'::ResistanceCollection>   tesobjectrefr.h:1058
@@ -3058,35 +2970,6 @@ void TESDataHandler_ForEachFormOfType(ListOwner* owner, int index, void* context
 }
 }   // namespace f4m_140ca8c60
 
-// @f4 0x140ca8d50
-// BGSTypedFormValuePair::ForEachPair<`anonymous namespace'::ResistanceCollection>   tesform.h:1571
-namespace f4m_140ca8d60 {
-extern "C" int ResistanceCollection_op_call(void* self, void* a, uint32_t b);
-struct Pair {
-    void* first;
-    uint32_t second;
-};
-struct Arr {
-    Pair* data;
-    uint32_t cap;
-    uint32_t unk;
-    uint32_t size;
-};
-void BGSTypedFormValuePair_ForEachPair_3(void* self, Arr* arr) {
-    if (!arr) return;
-    Pair* end = 0;
-    Pair* begin = 0;
-    uint32_t n = arr->size;
-    if (n) {
-        begin = arr->data;
-        end = begin + n;
-    }
-    for (Pair* it = begin; it != end; ++it) {
-        if (!ResistanceCollection_op_call(self, it->first, it->second)) break;
-    }
-}
-}   // namespace f4m_140ca8d60
-
 // @f4 0x140ca8dc0
 // BGSTypedFormValuePair::ForEachPair<<lambda_a2a3701dddf765035b85d4cc8f7f87d3> >   tesform.h:1571
 namespace f4m_140ca8dd0 {
@@ -3198,20 +3081,6 @@ void BGSTypedFormValuePair_ForEachPair_2(Lambda const& arFunc, BSTArray<PairVal,
     }
 }
 }   // namespace f4m_140ca8e90
-
-// @f4 0x140ca8f40
-// BGSEquipSlot::ForEachRequiredBaseSlot<<lambda_821a44ef78a2f487574bb14356452e0f> >   bgsequipslot.h:79
-namespace f4m_140ca8f50 {
-// An empty tag object.
-struct Tag140ca8f50 {
-};
-void BGSEquipSlot_ForEachBaseSlot(void* a, const Tag140ca8f50& tag, void* b);
-
-void BGSEquipSlot_ForEachRequiredBaseSlot(void* a, void* b)
-{
-    BGSEquipSlot_ForEachBaseSlot(a, Tag140ca8f50(), b);
-}
-}   // namespace f4m_140ca8f50
 
 // @f4 0x140ca95f0
 // `anonymous namespace'::DamageResistanceCollector::DamageResistanceCollector   actorutils.cpp:525
@@ -3531,74 +3400,6 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
     --size;
 }
 }   // namespace f4m_140ca9f00
-
-// @f4 0x140ca9f80
-// BGSEquipSlot::ConditionRequired   bgsequipslot.h:67
-namespace f4m_140ca9f90 {
-class ActorValueInfo;
-namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
-}
-
-// src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
-class BGSEquipSlot {
-public:
-    bool ConditionRequired(const ActorValueInfo* apActorValue) const;
-
-    uint8_t pad00[0x20];
-    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> kParentSlots;   // 0x20
-    uint32_t uiFlags;                                              // 0x38
-    const ActorValueInfo* pConditionActorValue;                    // 0x40
-};
-
-// src: PC_PDB_2019 (functor roles).  Reasoned: the base-slot walk skips parents of slots flagged 0x2.
-struct CheckSlotFunctor {
-    bool operator()(const BGSEquipSlot* apSlot) const { return !((apSlot->uiFlags >> 1) & 1); }
-};
-
-struct ConditionSlotFunctor {
-    BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
-    {
-        return apSlot->pConditionActorValue != rpActorValue ? BSContainer::kContinue : BSContainer::kStop;
-    }
-    const ActorValueInfo* const& rpActorValue;
-};
-
-// The out-of-line instance of BGSEquipSlot::ForEachBaseSlot for these two functors.
-extern BSContainer::ForEachResult BGSEquipSlot_ForEachBaseSlot(const BGSEquipSlot* apSlot, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit);
-
-inline BSContainer::ForEachResult ForEachParent(const BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>& arSlots, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
-{
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    BGSEquipSlot* const* ppSlot = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data);
-    BGSEquipSlot* const* ppEnd = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data) + arSlots.size;
-    for (; ppSlot != ppEnd; ++ppSlot) {
-        eResult = BGSEquipSlot_ForEachBaseSlot(*ppSlot, arCheck, arVisit);
-        if (eResult != BSContainer::kContinue) {
-            break;
-        }
-    }
-    return eResult;
-}
-
-inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
-{
-    if (apSlot->kParentSlots.size != 0) {
-        if (!arCheck(apSlot)) {
-            return BSContainer::kContinue;
-        }
-        return ForEachParent(apSlot->kParentSlots, arCheck, arVisit);
-    }
-    return arVisit(apSlot);
-}
-
-// src: PC_PDB_2019 0x140ca9f90
-bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
-    const ConditionSlotFunctor kVisit = {apActorValue};
-    const CheckSlotFunctor kCheck = {};
-    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
-}
-}   // namespace f4m_140ca9f90
 
 // @f4 0x140caa3a0
 // bhkCharacterController::GetPosition   bhkcharactercontroller.inl:143

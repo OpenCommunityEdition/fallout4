@@ -84,15 +84,6 @@ extern "C" void CombatViewController_dtor(CombatViewController_1409bbe40* self)
 }
 }   // namespace f4m_1409bbe40
 
-// @f4 0x1409bbe70
-// CombatViewController::Update   combatviewcontroller.cpp:52
-namespace f4m_1409bbe80 {
-// Does nothing (an empty override or callback).
-void CombatViewController_Update()
-{
-}
-}   // namespace f4m_1409bbe80
-
 // @f4 0x1409bbe80
 // CombatViewController::SetView   combatviewcontroller.cpp:76
 namespace f4m_1409bbe90 {
@@ -205,15 +196,6 @@ extern "C" void CombatViewController_LoadGame(Cls_1409bbf80* self, void* src)
     CombatFlagsT_LoadGame(self->unk2c, src);
 }
 }   // namespace f4m_1409bbf80
-
-// @f4 0x1409bbfe0
-// CombatViewController::FinishLoadGame   combatviewcontroller.cpp:115
-namespace f4m_1409bbff0 {
-// Does nothing (an empty override or callback).
-void CombatViewController_FinishLoadGame()
-{
-}
-}   // namespace f4m_1409bbff0
 
 // @f4 0x1409bbff0
 // CombatViewController::GetObjectType   combatviewcontroller.cpp:53
@@ -618,35 +600,6 @@ extern "C" void CombatViewControllerPath_ClearCombatController(Cls_1409bca70* se
     self->ptr20 = nullptr;
 }
 }   // namespace f4m_1409bca70
-
-// @f4 0x1409bcb00
-// CombatViewControllerPath::SaveGame   combatviewcontroller.cpp:382
-namespace f4m_1409bcb10 {
-struct Arg;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// An object with a member at +0x30.  src: reasoned name
-struct Owner {
-    char unknown000[0x30];
-    Member member;
-
-    void CombatViewControllerPath_SaveGame(Arg* arg);
-};
-
-void CombatViewController_SaveGame(Owner* owner, Arg* arg);
-void AITimer_SaveGame(Member* member, Arg* arg);
-
-// Lets the object and then its member handle the argument.
-void Owner::CombatViewControllerPath_SaveGame(Arg* arg)
-{
-    CombatViewController_SaveGame(this, arg);
-    AITimer_SaveGame(&member, arg);
-}
-}   // namespace f4m_1409bcb10
 
 // @f4 0x1409bcb40
 // CombatViewControllerPath::LoadGame   combatviewcontroller.cpp:391
@@ -1079,51 +1032,6 @@ void init_uiEventID()
 }
 }   // namespace f4m_142a73820
 
-// @f4 0x142a73900
-// `anonymous namespace'::`dynamic initializer for 'registerCombatViewControllerGlance''   combatviewcontroller.cpp:42
-namespace f4m_142a73910 {
-extern unsigned char DAT_145a5d1b8[];
-void AutoRegisterCombatObject_ctor(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatViewControllerGlance();
-
-void init_registerCombatViewControllerGlance()
-{
-    AutoRegisterCombatObject_ctor(DAT_145a5d1b8);
-    atexit_f(destroy_registerCombatViewControllerGlance);
-}
-}   // namespace f4m_142a73910
-
-// @f4 0x142a73920
-// `anonymous namespace'::`dynamic initializer for 'registerCombatViewControllerPath''   combatviewcontroller.cpp:43
-namespace f4m_142a73930 {
-extern unsigned char DAT_145a5d1c0[];
-void AutoRegisterCombatObject_ctor_2(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatViewControllerPath();
-
-void init_registerCombatViewControllerPath()
-{
-    AutoRegisterCombatObject_ctor_2(DAT_145a5d1c0);
-    atexit_f(destroy_registerCombatViewControllerPath);
-}
-}   // namespace f4m_142a73930
-
-// @f4 0x142a73940
-// `anonymous namespace'::`dynamic initializer for 'registerCombatViewControllerStandard''   combatviewcontroller.cpp:41
-namespace f4m_142a73950 {
-extern unsigned char DAT_145a5d1b0[];
-void AutoRegisterCombatObject_ctor_3(void*);
-void atexit_f(void (*)());
-void destroy_registerCombatViewControllerStandard();
-
-void init_registerCombatViewControllerStandard()
-{
-    AutoRegisterCombatObject_ctor_3(DAT_145a5d1b0);
-    atexit_f(destroy_registerCombatViewControllerStandard);
-}
-}   // namespace f4m_142a73950
-
 // @f4 0x142bc5f10
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc5f20 {
@@ -1153,45 +1061,3 @@ void DestroyNiPtrArray_142bc5f20() {
     }
 }
 }   // namespace f4m_142bc5f20
-
-// @f4 0x142bc5fa0
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatViewControllerGlance''
-namespace f4m_142bc5fb0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5d1b8;
-
-void destroy_registerCombatViewControllerGlance()
-{
-    DAT_145a5d1b8 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5fb0
-
-// @f4 0x142bc5fb0
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatViewControllerPath''
-namespace f4m_142bc5fc0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5d1c0;
-
-void destroy_registerCombatViewControllerPath()
-{
-    DAT_145a5d1c0 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5fc0
-
-// @f4 0x142bc5fc0
-// `anonymous namespace'::`dynamic atexit destructor for 'registerCombatViewControllerStandard''
-namespace f4m_142bc5fd0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d096b8;
-extern void* DAT_145a5d1b0;
-
-void destroy_registerCombatViewControllerStandard()
-{
-    DAT_145a5d1b0 = &DAT_142d096b8;
-}
-}   // namespace f4m_142bc5fd0

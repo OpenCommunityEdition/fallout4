@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingNodeGenerator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) ISmoothingRayValidator;
+class __declspec(dllexport) BSPathingNode;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"

@@ -641,27 +641,6 @@ void MarkIndexedFormListEntry(uint32_t formID, uint32_t index) {
 }
 }   // namespace f4m_14059f6e0
 
-// @f4 0x14059f710
-// BGSScenePhase::CheckStartConditions   bgsscenephase.cpp:298
-namespace f4m_14059f720 {
-extern "C" void* pPlayer_f;
-extern "C" void ConditionCheckParams_ctor(void* self, void* a2, void* a3, void* a4);
-extern "C" void TESCondition_IsTrue(void* self, void* a2);
-
-extern "C" void BGSScenePhase_CheckStartConditions(void* self, void* obj)
-{
-    void* r9;
-    if (obj != nullptr) {
-        r9 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8);
-    } else {
-        r9 = nullptr;
-    }
-    uint8_t buffer[0x70];
-    ConditionCheckParams_ctor(buffer, pPlayer_f, nullptr, r9);
-    TESCondition_IsTrue(self, buffer);
-}
-}   // namespace f4m_14059f720
-
 // @f4 0x14059f7c0
 // BGSScenePhase::SaveGame   bgsscenephase.cpp:424
 namespace f4m_14059f7d0 {
@@ -747,57 +726,6 @@ extern "C" void ScenePhaseResultsCallBack_op_call(Obj_1405a02e0* self)
     }
 }
 }   // namespace f4m_1405a02e0
-
-// @f4 0x1405a0360
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::`scalar deleting destructor'
-namespace f4m_1405a0370 {
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const DAT_142cb7de0[];
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ConcreteEventCallbackFactoryOfScenePhaseResultsCallBack; REASONED destroys the object and conditionally releases its storage.
-void* DeleteConcreteEventCallbackFactoryOfScenePhaseResultsCallBack(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142cb7de0;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
-    REFREventCallbacks_IEventCallbackFactory_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1405a0370
-
-// @f4 0x1405a03d0
-// `anonymous namespace'::ScenePhaseResultsCallBack::`scalar deleting destructor'
-namespace f4m_1405a03e0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* ScenePhaseResultsCallBack_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    REFREventCallbacks_IEventCallback_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405a03e0
 
 // @f4 0x1405a04b0
 // REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::Create   tesobjectrefr_events.h:100
@@ -904,18 +832,6 @@ public:
 // src: PC_PDB_2019 0x1405a04c0
 template class REFREventCallbacks::ConcreteEventCallbackFactory<ScenePhaseResultsCallBack>;
 }   // namespace f4m_1405a04c0
-
-// @f4 0x1405a0730
-// `anonymous namespace'::ScenePhaseResultsCallBack::GetType   bgsscenephase.cpp:63
-namespace f4m_1405a0740 {
-extern void* DAT_1459daae0;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459daae0.
-void* ScenePhaseResultsCallBack_GetType()
-{
-    return &DAT_1459daae0;
-}
-}   // namespace f4m_1405a0740
 
 // @f4 0x1405a07d0
 // `anonymous namespace'::ScenePhaseResultsCallBack::Load   bgsscenephase.cpp:66
@@ -1057,38 +973,6 @@ bool Object_1405a0ad0::ScenePhaseResultsCallBack_Save(Storage_1405a0ad0* a_stora
 }
 }   // namespace f4m_1405a0ad0
 
-// @f4 0x1429d5420
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429d5430 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429d5430
-
-// @f4 0x1429d5450
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429d5460 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429d5460
-
 // @f4 0x1429d5490
 // `dynamic initializer for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''   bgsscenephase.cpp:85
 namespace f4m_1429d54a0 {
@@ -1142,36 +1026,6 @@ void init_sScenPhaseResultsCallbackFactory()
     atexit_f(destroy_sScenPhaseResultsCallbackFactory);
 }
 }   // namespace f4m_1429d55b0
-
-// @f4 0x142b6e010
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b6e020 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142b6e020() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b6e020
 
 // @f4 0x142b6e0a0
 // `dynamic atexit destructor for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''

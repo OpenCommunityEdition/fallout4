@@ -33220,42 +33220,6 @@ struct PrimitiveCache;
 template void hkArrayBase<hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache*>::_setSize(hkMemoryAllocator& alloc, int n, hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache* const& fill);
 }   // namespace f4m_1415db4c0
 
-// @f4 0x1415db690
-// hkArrayBase<hkcdSimdTree::Node>::_setSize   hkarray.inl:310
-namespace f4m_1415db6a0 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem_1415db6a0 {
-    uint8_t unk00[112];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x1415db6a0
-template <>
-void hkArrayBase<Elem_1415db6a0>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem_1415db6a0)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_1415db6a0
-
 // @f4 0x1415db6f0
 // hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_setSize   hkarray.inl:310
 namespace f4m_1415db700 {
@@ -35188,47 +35152,6 @@ template <> void MeshTree::clear() {
   m_primitiveDataRuns.clearAndDeallocate();
 }
 }   // namespace f4m_1415df000
-
-// @f4 0x1415df260
-// hkcdSimdTree::clear   hkcdsimdtree.inl:916
-namespace f4m_1415df270 {
-struct hkcdSimdTree : public hkBaseObject
-{
-    struct Node
-    {
-        void clear()
-        {
-            m_lx = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-            m_ly = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-            m_lz = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-            m_hx = hkVector4f::getConstant<HK_QUADREAL_MINUS_MAX>();
-            m_hy = hkVector4f::getConstant<HK_QUADREAL_MINUS_MAX>();
-            m_hz = hkVector4f::getConstant<HK_QUADREAL_MINUS_MAX>();
-            m_data[0] = m_data[1] = m_data[2] = m_data[3] = 0;
-        }
-
-        hkVector4f m_lx;
-        hkVector4f m_hx;
-        hkVector4f m_ly;
-        hkVector4f m_hy;
-        hkVector4f m_lz;
-        hkVector4f m_hz;
-        hkUint32 m_data[4];
-    };
-
-    void clear();
-
-    hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-// src: PC_PDB_2019 0x1415df270
-void hkcdSimdTree::clear()
-{
-    m_nodes.setSize(2);
-    m_nodes[0].clear();
-    m_nodes[1].clear();
-}
-}   // namespace f4m_1415df270
 
 // @f4 0x1415df3c0
 // hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::DynamicTree *,hkContainerHeapAllocator>::clearAndDeallocate   hkarray.h:343
@@ -44747,40 +44670,6 @@ void hkcdLinksArray::hkArray_setSize_7(int size)
     m_size = size;
 }
 }   // namespace f4m_1416022f0
-
-// @f4 0x141602370
-// hkArray<hkcdSimdTree::Node,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_141602380 {
-struct ArrayAllocator;
-struct ConstraintRecord;
-struct ConstraintArray;
-
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(int32_t* result, ArrayAllocator* allocator,
-                  ConstraintArray* array, int32_t capacity, int32_t elementSize);
-
-struct ConstraintArray
-{
-    ConstraintRecord* entries;
-    int32_t size;
-    int32_t capacityAndFlags;
-
-    void hkArray_setSize_8(int32_t count);
-};
-
-void ConstraintArray::hkArray_setSize_8(int32_t count)
-{
-    const int32_t capacity = capacityAndFlags & 0x3fffffff;
-    if (capacity < count)
-    {
-        const int32_t grownCapacity = capacity * 2;
-        int32_t result;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this,
-                      count < grownCapacity ? grownCapacity : count, 0x70);
-    }
-    size = count;
-}
-}   // namespace f4m_141602380
 
 // @f4 0x1416023d0
 // hkArray<hkcdStaticMeshTreeBase::Primitive,hkContainerHeapAllocator>::setSize   hkarray.h:348

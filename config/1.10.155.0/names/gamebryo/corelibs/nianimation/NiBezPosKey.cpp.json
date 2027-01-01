@@ -39,5 +39,9 @@
 "?NiBezPosKeyautoloaderresult@f4m_142af1f40@@3IA": "?NiBezPosKeyautoloaderresult@@3HA",
 "?init_theNiBezPosKeyautoloader@f4m_142af1f40@@YAXXZ": "`dynamic initializer for 'theNiBezPosKeyautoloader''",
 "__ImageBase": "_sub_140000000"
+},
+"6": {
+"?FillDerivedVals@NiBezPosKey@f4m_141c4c370@@KAXPEAVNiAnimationKey@2@IE@Z": "?FillDerivedVals@NiBezPosKey@@KAXPEAVNiAnimationKey@@IE@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

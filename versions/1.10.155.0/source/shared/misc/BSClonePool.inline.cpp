@@ -34,7 +34,9 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSClonePools, BSTSingletonSDMOpStaticB
 template BSTSingletonSDMOpStaticBuffer<BSClonePools>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
 template BSTHashMap<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSClonePools::ClonePool, ::BSTSmartPointerIntrusiveRefCount>>>>::~BSTHashMapBase();

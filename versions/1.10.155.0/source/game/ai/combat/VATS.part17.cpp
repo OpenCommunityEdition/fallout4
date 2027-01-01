@@ -114,37 +114,6 @@ VATSCommand::VATSCommand(const VATSCommand& rhs)
 }
 }   // namespace f4m_140fdf8a0
 
-// @f4 0x140fdfa80
-// VATSCommand::~VATSCommand   vats.cpp:3124
-namespace f4m_140fdfa90 {
-extern "C" void HitData_dtor(void* self);
-
-struct RefCounted_140fdfa90 {
-    void* vtable;
-    long refCount;
-};
-
-struct Object_140fdfa90 {
-    uint64_t unk00;
-    uint64_t unk08;
-    RefCounted_140fdfa90* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-extern "C" void VATSCommand_dtor(Object_140fdfa90* self)
-{
-    HitData_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted_140fdfa90* ref = self->unk10;
-    if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(RefCounted_140fdfa90*)>(vtable[1])(ref);
-        }
-    }
-}
-}   // namespace f4m_140fdfa90
-
 // @f4 0x140fdfb30
 // VATS::VATS   vats.cpp:1618
 namespace f4m_140fdfb40 {
@@ -1138,99 +1107,6 @@ void VATS::SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointer
 }
 }   // namespace f4m_140fe05b0
 
-// @f4 0x140fe0680
-// VATS::InitVATSActor   vats.cpp:4535
-namespace f4m_140fe0690 {
-class TESObjectREFR;
-
-extern void* DAT_1459dc520;
-
-struct ObjectRefPointer
-{
-    TESObjectREFR* object;
-
-    ObjectRefPointer& NiPointer_op_assign(TESObjectREFR* ref);
-};
-
-struct RefTracker
-{
-    uint8_t unk00[0xa0];
-    ObjectRefPointer ref;
-
-    void VATS_InitVATSActor(TESObjectREFR* candidate);
-};
-
-// Takes the candidate reference when none is held yet and its field at +0xe0 is the expected one.
-void RefTracker::VATS_InitVATSActor(TESObjectREFR* candidate)
-{
-    if (!ref.object && candidate && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(candidate) + 0xe0) == DAT_1459dc520)
-        ref.NiPointer_op_assign(candidate);
-}
-}   // namespace f4m_140fe0690
-
-// @f4 0x140fe06b0
-// VATS::ClearVATSActors   vats.cpp:4548
-namespace f4m_140fe06c0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    inline NiPointer() : m_pObject(0) {}
-
-    inline NiPointer<T>& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-};
-
-class VATS
-{
-public:
-    uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
-    uint64_t unk80; uint64_t unk88;
-    NiPointer<TESObjectREFR> spVATSTarget;   // 0x90
-    NiPointer<Actor> spVATSAttacker;         // 0x98
-    NiPointer<Actor> spStranger;             // 0xa0
-
-    void ClearVATSActors();
-};
-
-// src: PC_PDB_2019 0x140fe06c0
-void VATS::ClearVATSActors()
-{
-    spStranger = 0;
-    spVATSAttacker = 0;
-    spVATSTarget = 0;
-}
-}   // namespace f4m_140fe06c0
-
 // @f4 0x140fe0d20
 // VATS::GetPlayerDamageTakenMult   vats.cpp:4391
 namespace f4m_140fe0d30 {
@@ -2065,77 +1941,6 @@ void Queue_140fe3de0::VATS_ClearCommandList()
 }
 }   // namespace f4m_140fe3de0
 
-// @f4 0x140fe3f70
-// VATS::GetCurrentCamera   vats.cpp:1797
-namespace f4m_140fe3f80 {
-struct Inner140fe3f80 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* value;
-};
-
-struct Self140fe3f80 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40;
-    Inner140fe3f80* inner;
-};
-
-// src: reasoned — returns a pointer held by a sub-object
-void* VATS_GetCurrentCamera(Self140fe3f80* self)
-{
-    return self->inner->value;
-}
-}   // namespace f4m_140fe3f80
-
-// @f4 0x140fe3f80
-// VATS::GetCurrentCameraTimer   vats.cpp:1798
-namespace f4m_140fe3f90 {
-struct Inner_140fe3f90
-{
-    uint8_t unk00[0x48];
-    float value; // 0x48
-};
-
-struct Object_140fe3f90
-{
-    float VATS_GetCurrentCameraTimer() const;
-
-    uint8_t unk00[0x48];
-    Inner_140fe3f90* inner; // 0x48
-};
-
-// Returns the inner object's value.
-float Object_140fe3f90::VATS_GetCurrentCameraTimer() const
-{
-    return inner->value;
-}
-}   // namespace f4m_140fe3f90
-
-// @f4 0x140fe3f90
-// VATS::GetCurrentCameraMinTimer   vats.cpp:1799
-namespace f4m_140fe3fa0 {
-struct Inner_140fe3fa0
-{
-    uint8_t unk00[0x4C];
-    float value; // 0x4C
-};
-
-struct Object_140fe3fa0
-{
-    float VATS_GetCurrentCameraMinTimer() const;
-
-    uint8_t unk00[0x48];
-    Inner_140fe3fa0* inner; // 0x48
-};
-
-// Returns the inner object's value.
-float Object_140fe3fa0::VATS_GetCurrentCameraMinTimer() const
-{
-    return inner->value;
-}
-}   // namespace f4m_140fe3fa0
-
 // @f4 0x140fe4070
 // VATS::ApplyCritical   vats.cpp:4126
 namespace f4m_140fe4080 {
@@ -2672,25 +2477,6 @@ void VATS_140fe5c40::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_140fe5c40
 
-// @f4 0x140fe5cd0
-// VATS::LoadGame   vats.cpp:3076
-namespace f4m_140fe5ce0 {
-struct LoadStream;
-struct Component;
-
-void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* destination, uint32_t size, uint32_t elementSize);
-void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
-
-void VATS_LoadGame(Component* component, LoadStream* stream)
-{
-    float scale = 1.0f;
-    float value;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, sizeof(value), sizeof(value));
-    BGSLoadGameBuffer_LoadDataEndian(stream, &scale, sizeof(scale), sizeof(scale));
-    VATS_SetMagicTimeSlowdown(component, value, scale);
-}
-}   // namespace f4m_140fe5ce0
-
 // @f4 0x140fe6210
 // VATS::EvaluateCommand   vats.cpp:2756
 namespace f4m_140fe6220 {
@@ -2979,102 +2765,6 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 }
 }   // namespace f4m_140fe6710
 
-// @f4 0x140fe6a90
-// VATS::ClearCurrentCamera   vats.cpp:2908
-namespace f4m_140fe6aa0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
-
-// Reference count in the low ten bits, handle state above them.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class Projectile : public TESForm, public BSHandleRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-
-class VATSCameraContext
-{
-public:
-    void ClearContext();
-};
-
-class VATS
-{
-public:
-    void ClearCurrentCamera();
-
-    void* pEventSinks[4];
-    void* pSingletonBuffer;
-    BSTArray<void*> CommandsA;
-    int eMode;
-    VATSCameraContext* rCameraContext;
-    float fCastingAfterKillDelay;
-    NiPointer<Projectile> spFirstProjectile;
-    NiPointer<Projectile> spLastProjectile;
-    float fFakeShotCounter;
-    void* pMeleeAttack;
-    void* spVATSLight;
-    int iKillCount;
-    float fMagicTimeSlowdown;
-    float fPlayerMagicTimeSlowdown;
-    void* spVATSTarget;
-    void* spVATSAttacker;
-    void* spStranger;
-    void* spPredictionProjectile;
-    void* spReloadCommand;
-    void* spSightedCommand;
-    float fVATSPlaybackTimer;
-    float fVATSCommandTimer;
-};
-
-// src: PC_PDB_2019 0x140fe6aa0
-void VATS::ClearCurrentCamera()
-{
-    rCameraContext->ClearContext();
-    spFirstProjectile = 0;
-    spLastProjectile = 0;
-    fVATSCommandTimer = 0.0f;
-}
-}   // namespace f4m_140fe6aa0
-
 // @f4 0x140fe6f60
 // VATS::ExecuteCommandAction   vats.cpp:2461
 namespace f4m_140fe6f70 {
@@ -3264,21 +2954,6 @@ void NotifyModeChange_f(int32_t first, int32_t second)
     BSTEventSource_Notify_2(QModeChangeSource_f(), &argument);
 }
 }   // namespace f4m_140fe73f0
-
-// @f4 0x140fe7410
-// `anonymous namespace'::NotifyVATSCommand   vats.cpp:225
-namespace f4m_140fe7420 {
-struct Object;
-struct Owner;
-Owner* QVATSCommandSource_f(Object* object);
-void BSTEventSource_Notify(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void NotifyVATSCommand_f(Object* object)
-{
-    BSTEventSource_Notify(QVATSCommandSource_f(object), object);
-}
-}   // namespace f4m_140fe7420
 
 // @f4 0x140fe7b30
 // `anonymous namespace'::GetVATSWeapon   vats.cpp:389
@@ -3602,26 +3277,6 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
 }
 }   // namespace f4m_140fe7bb0
 
-// @f4 0x140fe83a0
-// VATSUtils::WarpAttacker   vats.cpp:1516
-namespace f4m_140fe83b0 {
-extern "C" void Actor_SetHeading(void* a, void* b);
-extern "C" void Actor_SettleActorAtLocation(void* self);
-
-extern "C" void VATSUtils_WarpAttacker(void** self, void** a, void* b)
-{
-    void* obj = *self;
-    if (obj != nullptr && *a != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void(*Fn)(void*, void*, uint8_t);
-        Fn fn = reinterpret_cast<Fn>(vtable[0x650 / 8]);
-        fn(obj, b, 1);
-        Actor_SetHeading(*self, *a);
-        Actor_SettleActorAtLocation(*self);
-    }
-}
-}   // namespace f4m_140fe83b0
-
 // @f4 0x140fe8400
 // VATSUtils::ApplyPathStraightLine   vats.cpp:1535
 namespace f4m_140fe8410 {
@@ -3896,56 +3551,6 @@ void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 	}
 }
 }   // namespace f4m_140fe8410
-
-// @f4 0x140fe8670
-// VATSUtils::OnINIChange   vats.cpp:1581
-namespace f4m_140fe8680 {
-// generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
-
-struct Object_140fe8680;
-struct Object2_140fe8680;
-
-struct Object_140fe8680
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-struct Object2_140fe8680
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-extern Object2_140fe8680* DAT_1458e2a30;
-extern int DAT_1437b3168;
-void TESObjectREFR_Events_RegisterForHit(void*);
-void TESObjectREFR_Events_UnregisterForHit(void*);
-
-void VATSUtils_OnINIChange(Object_140fe8680* apArg1)
-{
-    if (apArg1->m8 == DAT_1437b3168)
-    {
-        if ((*(unsigned char*)&apArg1->m8) != 0)
-        {
-            if (DAT_1458e2a30 != 0)
-            {
-                TESObjectREFR_Events_RegisterForHit(&DAT_1458e2a30->m10);
-                return;
-            }
-            TESObjectREFR_Events_RegisterForHit(DAT_1458e2a30);
-            return;
-        }
-        if (DAT_1458e2a30 != 0)
-        {
-            TESObjectREFR_Events_UnregisterForHit(&DAT_1458e2a30->m10);
-            return;
-        }
-        TESObjectREFR_Events_UnregisterForHit(DAT_1458e2a30);
-        return;
-    }
-}
-}   // namespace f4m_140fe8680
 
 // @f4 0x140fe86d0
 // <lambda_bbf9dfafdc526262390b5e3491a41544>::operator()   vats.cpp:1830
@@ -5319,33 +4924,6 @@ int32_t MatchCounter_Sample(MatchCounter* self, void** arg)
 }
 }   // namespace f4m_140feb3b0
 
-// @f4 0x140feb750
-// BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140feb760 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct Object_14275ff40 {
-    void* member;  // 00
-};
-void BSTSmartPointerIntrusiveRefCount_Release(void* member);
-
-// Destroys the object (BSTSmartPointerIntrusiveRefCount_Release on its member), freeing it on the engine heap when flags bit 0 is set.
-Object_14275ff40* BSTSmartPointer_scalar_deleting_destructor(Object_14275ff40* object, uint32_t flags)
-{
-    BSTSmartPointerIntrusiveRefCount_Release(object->member);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140feb760
-
 // @f4 0x140feb800
 // VATS::`scalar deleting destructor'
 namespace f4m_140feb810 {
@@ -5443,141 +5021,6 @@ void ElementArray::BSTArray_Clear(bool release)
     }
 }
 }   // namespace f4m_140febb50
-
-// @f4 0x140febb80
-// VATSCameraContext::ClearCamera   vats.cpp:448
-namespace f4m_140febb90 {
-extern "C" void BGSCameraShot_FreeCamera(void* ptr);
-
-extern "C" void VATSCameraContext_ClearCamera(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* ptr = *reinterpret_cast<void**>(p + 0x18);
-    if (ptr != nullptr) {
-        BGSCameraShot_FreeCamera(ptr);
-    }
-    *reinterpret_cast<uint32_t*>(p + 0x50) = 0xBF800000U;
-    *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
-    *reinterpret_cast<uint64_t*>(p + 0x48) = 0;
-    *reinterpret_cast<uint64_t*>(p + 0x54) = 0;
-    *reinterpret_cast<uint64_t*>(p + 0x5C) = 0;
-}
-}   // namespace f4m_140febb90
-
-// @f4 0x140febbc0
-// VATSCameraContext::ClearContext   vats.cpp:473
-namespace f4m_140febbd0 {
-class BGSCameraPath;
-class ImageSpaceModifierInstanceForm;
-class ImageSpaceModifierInstanceRB;
-class VATSCommand;
-template <class T> class BSSimpleList;
-
-class BGSCameraShot
-{
-public:
-    enum CAM_ACTION { };
-    void FreeCamera() throw();
-};
-
-class ImageSpaceModifierInstance
-{
-public:
-    static void Stop(ImageSpaceModifierInstance* apInstance) throw();
-};
-
-class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {};
-class ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstance {};
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
-
-extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
-
-template <class T>
-class BSTSmartPointer_140febbd0
-{
-public:
-    T* pObject;
-};
-
-class VATSCameraContext
-{
-public:
-    void ClearContext();
-
-    BGSCameraPath* pForceCameraPath;                        // 0x00
-    BGSCameraPath* pCameraPath;                             // 0x08
-    BSSimpleList<BGSCameraShot*>* pCameraList;              // 0x10
-    BGSCameraShot* pCamera;                                 // 0x18
-    ImageSpaceModifierInstanceForm* pImagespaceMod;         // 0x20
-    ImageSpaceModifierInstanceRB* pTransitionImagespaceMod; // 0x28
-    BGSCameraShot::CAM_ACTION eCameraAction;                // 0x30
-    BSTSmartPointer_140febbd0<VATSCommand> spCameraCommand; // 0x38
-    BSTSmartPointer_140febbd0<VATSCommand> spPreviousCommand; // 0x40
-    float fCameraTimer;                                     // 0x48
-    float fCameraMinTimer;                                  // 0x4c
-    float fDynamicCamCutTime;                               // 0x50
-    float fDynamicCamShotTimer;                             // 0x54
-    float fDynamicCamActionTime;                            // 0x58
-    float fDynamicCamIntroTime;                             // 0x5c
-    float fDynamicCamOutroTime;                             // 0x60
-    float fNextHitFrameSec;                                 // 0x64
-    bool bAdvanceCameraShot;                                // 0x68
-    bool bHasFollowCamera;                                  // 0x69
-    bool bHasHitCamera;                                     // 0x6a
-    bool bDynamicCameraTimes;                               // 0x6b
-    bool bCalculateHitFrame;                                // 0x6c
-    bool bForce1stPerson;                                   // 0x6d
-    bool bCameraPathFinished;                               // 0x6e
-    NiPoint3 DollyStartingPos;                              // 0x70
-    float fDollyStartTime;                                  // 0x7c
-    float fDollyPercentage;                                 // 0x80
-    float fDollyTime;                                       // 0x84
-    bool bDollyToNewPos;                                    // 0x88
-    bool bPlayCameraZoomSounds;                             // 0x89
-};
-
-// src: PC_PDB_2019 0x140febbd0
-void VATSCameraContext::ClearContext()
-{
-    DollyStartingPos = NiPoint3_ZERO;
-    fDollyStartTime = -1.0f;
-    fDollyPercentage = 0.0f;
-    fDollyTime = 0.0f;
-    bDollyToNewPos = false;
-    bPlayCameraZoomSounds = false;
-    if (pCamera)
-        pCamera->FreeCamera();
-    pCamera = 0;
-    fCameraTimer = 0.0f;
-    fCameraMinTimer = 0.0f;
-    fDynamicCamCutTime = -1.0f;
-    fDynamicCamShotTimer = 0.0f;
-    fDynamicCamActionTime = 0.0f;
-    fDynamicCamIntroTime = 0.0f;
-    fDynamicCamOutroTime = 0.0f;
-    pCameraPath = 0;
-    pCameraList = 0;
-    fNextHitFrameSec = 3.402823466e+38f;
-    bAdvanceCameraShot = false;
-    bHasFollowCamera = false;
-    bHasHitCamera = false;
-    bDynamicCameraTimes = false;
-    bCameraPathFinished = true;
-    eCameraAction = (BGSCameraShot::CAM_ACTION)0;
-    if (pImagespaceMod)
-        ImageSpaceModifierInstance::Stop(pImagespaceMod);
-    pImagespaceMod = 0;
-    if (pTransitionImagespaceMod)
-        ImageSpaceModifierInstance::Stop(pTransitionImagespaceMod);
-    pTransitionImagespaceMod = 0;
-}
-}   // namespace f4m_140febbd0
 
 // @f4 0x140febca0
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
@@ -5749,38 +5192,6 @@ void* FUN_140fec300_Object::Projectile_GetImpactData() const
     return object;
 }
 }   // namespace f4m_140fec300
-
-// @f4 0x140fec330
-// VATSCameraContext::GetNextCamera   vats.cpp:764
-namespace f4m_140fec340 {
-struct Node_140fec340
-{
-    void* item;                 // 0x00
-    Node_140fec340* next;       // 0x08
-};
-
-struct List_140fec340
-{
-    char pad00[0x10];
-    Node_140fec340* head;       // 0x10
-};
-
-void* VATSCameraContext_GetNextCamera(List_140fec340* list, void* key)
-{
-    Node_140fec340* node = list->head;
-    if (key)
-    {
-        while (node)
-        {
-            Node_140fec340* current = node;
-            node = node->next;
-            if (current->item == key)
-                break;
-        }
-    }
-    return node ? node->item : 0;
-}
-}   // namespace f4m_140fec340
 
 // @f4 0x140fed090
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RRemoveAt   bstarray.inl:1098
@@ -6009,67 +5420,6 @@ VatsCameraState* VatsCameraState::Clear() {
 }
 }   // namespace f4m_140fed790
 
-// @f4 0x140fed7f0
-// VATSCameraContext::ScaleByInversePlayerMult   vats.cpp:629
-namespace f4m_140fed800 {
-struct Source_140fed800
-{
-    char pad00[0x70];
-    float base;         // 0x70
-    char pad74[4];
-    float scale;        // 0x78
-};
-
-extern void* DAT_1458e2a30;
-
-float VATS_GetPlayerUpdateMult(void* object);
-
-float VATSCameraContext_ScaleByInversePlayerMult(float value, Source_140fed800* source, bool useGlobal)
-{
-    float divisor;
-    if (useGlobal)
-        divisor = VATS_GetPlayerUpdateMult(DAT_1458e2a30);
-    else
-        divisor = source->base;
-    divisor *= source->scale;
-    if (divisor > 0.0f)
-        value /= divisor;
-    return value;
-}
-}   // namespace f4m_140fed800
-
-// @f4 0x140fed840
-// VATSCameraContext::ScaleByPlayerMult   vats.cpp:642
-namespace f4m_140fed850 {
-extern void* DAT_1458e2a30;
-
-float VATS_GetPlayerUpdateMult(void* source);
-
-struct ScaleSource
-{
-    uint8_t unk00[0x70];
-    float baseScale;     
-    uint8_t unk74[0x78 - 0x74];
-    float scaleFactor;   
-};
-
-float VATSCameraContext_ScaleByPlayerMult(float value, ScaleSource* target, uint8_t useGlobal)
-{
-    float scale;
-    if (useGlobal)
-        scale = VATS_GetPlayerUpdateMult(DAT_1458e2a30);
-    else
-        scale = target->baseScale;
-
-    scale *= target->scaleFactor;
-
-    if (scale > 0.0f)
-        value *= scale;
-
-    return value;
-}
-}   // namespace f4m_140fed850
-
 // @f4 0x140feda00
 // VATSCameraContext::StartCameraImagespaceMod   vats.cpp:610
 namespace f4m_140feda10 {
@@ -6200,84 +5550,6 @@ void Menu_140fedaa0::VATSCameraContext_StartPlayback()
         created->flags |= 1;
 }
 }   // namespace f4m_140fedaa0
-
-// @f4 0x140feeaf0
-// VATSCameraContext::UseNextCamera   vats.cpp:1222
-namespace f4m_140feeb00 {
-// src: PC_PDB_2019 0x140feeb00
-// bool VATSCameraContext::UseNextCamera() (Game/AI/Combat/VATS.cpp): moves on to the camera shot after the current one
-// in the camera list; marks the camera path finished when there is none.
-
-// src: PC_PDB_2019 (BGSCameraShot, reduced)
-class BGSCameraShot
-{
-public:
-    void FreeCamera();
-};
-
-class BGSCameraPath;
-
-// src: PC_PDB_2019 (VATSCameraContext, fields this function uses)
-class VATSCameraContext
-{
-public:
-    bool UseNextCamera();
-
-    BGSCameraPath* pForceCameraPath;                  // 00
-    BGSCameraPath* pCameraPath;                       // 08
-    BSSimpleList<BGSCameraShot*>* pCameraList;        // 10
-    BGSCameraShot* pCamera;                           // 18
-    void* pImagespaceMod;                             // 20
-    void* pTransitionImagespaceMod;                   // 28
-    int eCameraAction;                                // 30
-    void* spCameraCommand;                            // 38
-    void* spPreviousCommand;                          // 40
-    float fCameraTimer;                               // 48
-    float fCameraMinTimer;                            // 4c
-    float fDynamicCamCutTime;                         // 50
-    float fDynamicCamShotTimer;                       // 54
-    float fDynamicCamActionTime;                      // 58
-    float fDynamicCamIntroTime;                       // 5c
-    float fDynamicCamOutroTime;                       // 60
-    float fNextHitFrameSec;                           // 64
-    bool bAdvanceCameraShot;                          // 68
-    bool bHasFollowCamera;                            // 69
-    bool bHasHitCamera;                               // 6a
-    bool bDynamicCameraTimes;                         // 6b
-    bool bCalculateHitFrame;                          // 6c
-    bool bForce1stPerson;                             // 6d
-    bool bCameraPathFinished;                         // 6e
-};
-
-bool VATSCameraContext::UseNextCamera()
-{
-    BGSCameraShot* pCurrent = pCamera;
-    BSSimpleList<BGSCameraShot*>* pNode = pCameraList;
-    if (pCurrent) {
-        for (; pNode; pNode = pNode->m_pkNext) {
-            if (pNode->m_item == pCurrent) {
-                pNode = pNode->m_pkNext;
-                break;
-            }
-        }
-    }
-    BGSCameraShot* pNextCamera = pNode ? pNode->m_item : 0;
-    if (pNextCamera) {
-        if (pCurrent)
-            pCurrent->FreeCamera();
-        fCameraTimer = 0.0f;
-        fCameraMinTimer = 0.0f;
-        fDynamicCamCutTime = -1.0f;
-        fDynamicCamShotTimer = 0.0f;
-        fDynamicCamActionTime = 0.0f;
-        fDynamicCamIntroTime = 0.0f;
-        fDynamicCamOutroTime = 0.0f;
-        pCamera = pNextCamera;
-    }
-    bCameraPathFinished = pNextCamera == 0;
-    return !bCameraPathFinished;
-}
-}   // namespace f4m_140feeb00
 
 // @f4 0x142ab6290
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstscattertable.h:163
@@ -6447,24 +5719,6 @@ void VATSUtils_init_DeferredPathLoc()
 }
 }   // namespace f4m_142ab6500
 
-// @f4 0x142ab6540
-// `dynamic initializer for 'VATSFillCrit''   vats.cpp:202
-namespace f4m_142ab6550 {
-class BSFixedString;
-
-extern BSFixedString VATSFillCrit_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_VATSFillCrit();
-
-// src: The initializer's string literal supplies the name.
-void InitializeVATSFillCritFixedString()
-{
-    BSFixedString_ctor(&VATSFillCrit_f, "VATSFillCrit");
-    atexit_f(destroy_VATSFillCrit);
-}
-}   // namespace f4m_142ab6550
-
 // @f4 0x142be9210
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142be9220 {
@@ -6557,17 +5811,6 @@ extern "C" void VATSUtils_destroy_DeferredPathHelper()
     }
 }
 }   // namespace f4m_142be92e0
-
-// @f4 0x142be9320
-// `dynamic atexit destructor for 'VATSFillCrit''
-namespace f4m_142be9330 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char VATSFillCrit_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_VATSFillCrit() { BSFixedString_dtor(&VATSFillCrit_f); }
-}   // namespace f4m_142be9330
 
 // @f4 0x142be9af0
 // ``anonymous namespace'::QModeChangeSource'::`2'::`dynamic atexit destructor for 'src''

@@ -17,8 +17,6 @@
 "?hkDebugDisplay_addDebugDisplayHandler@f4m_1418e9ea0@@YAXPEAX0@Z": "?addDebugDisplayHandler@hkDebugDisplay@@QEAAXPEAVhkDebugDisplayHandler@@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_1418e9f80@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkSingleton_s_instance@f4m_1418e9ea0@@3PEAXEA": "?s_instance@?$hkSingleton@VhkDebugDisplay@@@@2PEAVhkDebugDisplay@@EA",
-"?isOk@hkOArchive@f4m_1418ea940@@QEBA?AVhkBool@2@XZ": "?isOk@hkOArchive@@QEBA?AVhkBool@@XZ",
-"?isOk@hkProcess@f4m_1418ea940@@UEAA_NXZ": "?isOk@hkProcess@@UEAA_NXZ",
 "?removeGeometry@hkDebugDisplayProcess@f4m_1418ea220@@UEAA_K_KH00@Z": "?removeGeometry@hkDebugDisplayProcess@@UEAA?AUhkResult@@_KH0@Z",
 "hkDebugDisplayProcess_dtor": "??1hkDebugDisplayProcess@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

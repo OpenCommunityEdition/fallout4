@@ -1503,24 +1503,6 @@ Button::ButtonState Button::GetButtonState(ButtonRecord::MouseState mouseState)
 }
 }   // namespace f4m_142273f00
 
-// @f4 0x142273f10
-// Scaleform::GFx::Button::GetCharacterDef   gfx_button.h:127
-namespace f4m_142273f20 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd8];
-    void* md8; // +0xd8
-};
-
-
-void* GFx_Button_GetCharacterDef(Object* apArg1)
-{
-    return apArg1->md8;
-}
-}   // namespace f4m_142273f20
-
 // @f4 0x142273f20
 // Scaleform::GFx::Button::GetCharacters   gfx_button.h:196
 namespace f4m_142273f30 {

@@ -571,44 +571,6 @@ HashSlot_1415dafa0* hkArrayBase_reserve_5(HashTable_1415dafa0* table, HashSlot_1
 }
 }   // namespace f4m_1415dafa0
 
-// @f4 0x1415db0d0
-// hkArrayBase<hkcdSimdTree::Node>::_reserve   hkarray.inl:76
-namespace f4m_1415db0e0 {
-struct HashSlot_1415daff0;
-struct HashTable_1415daff0;
-
-struct HashSlot_1415db0e0
-{
-    uint32_t value;
-};
-
-struct HashTable_1415db0e0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-void hkArrayUtil_reserve(HashSlot_1415daff0*,void*,HashTable_1415daff0*,int,int);
-
-HashSlot_1415db0e0* hkArrayBase_reserve_8(HashTable_1415db0e0* table, HashSlot_1415db0e0* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1415daff0*)slot, key, (HashTable_1415daff0*)table, capacity, 0x70);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace f4m_1415db0e0
-
 // @f4 0x1415db260
 // hkArrayBase<hkGeometry::Triangle>::_reserve   hkarray.inl:76
 namespace f4m_1415db270 {

@@ -29,7 +29,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BS
 template NiPointer<BSFaceGenModelMap::Entry>::NiPointer(NiPointer<BSFaceGenModelMap::Entry> const &);
 template NiPointer<BSFaceGenModelMap::Entry>::NiPointer(BSFaceGenModelMap::Entry *);
 template NiPointer<BSFaceGenModelMap::Entry>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, BSTDefaultScatterTable<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>>>>::~BSTHashMapBase();

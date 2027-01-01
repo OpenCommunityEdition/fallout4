@@ -13,36 +13,6 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 
-// @f4 0x140df60d0
-// DragonSoulGained::RegisterSink   actor_actorvalueowner.cpp:76
-namespace f4m_140df60e0 {
-struct Object;
-struct Owner;
-Owner* DragonSoulGained_QEventSource(Object* object);
-void BSTEventSource_RegisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DragonSoulGained_RegisterSink(Object* object)
-{
-    BSTEventSource_RegisterSink(DragonSoulGained_QEventSource(object), object);
-}
-}   // namespace f4m_140df60e0
-
-// @f4 0x140df6100
-// DragonSoulGained::UnregisterSink   actor_actorvalueowner.cpp:81
-namespace f4m_140df6110 {
-struct Object;
-struct Owner;
-Owner* DragonSoulGained_QEventSource(Object* object);
-void BSTEventSource_UnregisterSink(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void DragonSoulGained_UnregisterSink(Object* object)
-{
-    BSTEventSource_UnregisterSink(DragonSoulGained_QEventSource(object), object);
-}
-}   // namespace f4m_140df6110
-
 // @f4 0x140df6130
 // Actor::IsActorValueDamaged   actor_actorvalueowner.cpp:876
 namespace f4m_140df6140 {
@@ -473,41 +443,6 @@ void Actor::RestoreRads(float delta)
     }
 }
 }   // namespace f4m_140df65a0
-
-// @f4 0x140df6660
-// Actor::HandleRestoreActorValue   actor_actorvalueowner.cpp:1755
-namespace f4m_140df6670 {
-struct Target;
-
-class Effect {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Apply(Target* target, float amount);
-};
-
-struct EffectOwner {
-    void Actor_HandleRestoreActorValue(Target* target, float scale);
-    float Actor_GetRestoreActorValueRate(Target* target, float scale);
-
-    uint8_t unk00[0x58];
-    Effect effect;
-};
-
-// Applies the scaled strength when positive.
-void EffectOwner::Actor_HandleRestoreActorValue(Target* target, float scale) {
-    float strength = Actor_GetRestoreActorValueRate(target, scale);
-    if (strength > 0.0f) {
-        effect.Apply(target, strength * scale);
-    }
-}
-}   // namespace f4m_140df6670
 
 // @f4 0x140df6b10
 // Actor::UpdateRegenDelay   actor_actorvalueowner.cpp:1510
@@ -949,39 +884,6 @@ uint64_t Actor_ModBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
 }
 }   // namespace f4m_140df7050
 
-// @f4 0x140df7100
-// Actor::ModActorValue   actor_actorvalueowner.cpp:492
-namespace f4m_140df7110 {
-void Actor_ModActorValue(char*, void*, void*, void*, uint64_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Actor_ModActorValue_2(char* p0, void* p1, void* p2, void* p3)
-{
-    Actor_ModActorValue((p0 - 0x58), p1, p2, p3, 0x0);
-}
-}   // namespace f4m_140df7110
-
-// @f4 0x140df72c0
-// Actor::GetModifier   actor_actorvalueowner.cpp:595
-namespace f4m_140df72d0 {
-extern "C" void* Actor_GetLocalModifiers(void* self, void* arg);
-extern "C" void* ActorValueStorage_GetModifiers(void* self, void* arg);
-
-extern "C" float Actor_GetModifier(void* self, int index, void* arg)
-{
-    void* base = reinterpret_cast<uint8_t*>(self) - 0x58;
-    void* rbx = arg;
-    void* rcx = Actor_GetLocalModifiers(base, arg);
-    if (rcx == nullptr) {
-        rcx = ActorValueStorage_GetModifiers(reinterpret_cast<uint8_t*>(base) + 0x338, rbx);
-        if (rcx == nullptr) {
-            return 0.0f;
-        }
-    }
-    return *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rcx) + static_cast<int64_t>(index) * 4);
-}
-}   // namespace f4m_140df72d0
-
 // @f4 0x140df7440
 // Actor::GetModifiers   actor_actorvalueowner.cpp:394
 namespace f4m_140df7450 {
@@ -1013,41 +915,6 @@ void Actor_AddModifiers(char* arg0, char* arg1)
     }
 }
 }   // namespace f4m_140df7490
-
-// @f4 0x140df74c0
-// Actor::DeleteModifiers   actor_actorvalueowner.cpp:419
-namespace f4m_140df74d0 {
-char* Actor_GetLocalModifiers();
-void ActorValueStorage_DeleteModifiers(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_DeleteModifiers(char* arg0, char* arg1)
-{
-    char* result1 = Actor_GetLocalModifiers();
-    if (result1 == 0) {
-        ActorValueStorage_DeleteModifiers((arg0 + 0x338), arg1);
-    }
-}
-}   // namespace f4m_140df74d0
-
-// @f4 0x140df7500
-// Actor::ClearCachedActorValues   actor_actorvalueowner.cpp:2014
-namespace f4m_140df7510 {
-void AIProcess_ClearCachedActorValues(char*);
-void ActorValueStorage_ClearBaseValues(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearCachedActorValues(char* arg0, uint8_t arg1)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
-    if (value1 != 0) {
-        AIProcess_ClearCachedActorValues(value1);
-    }
-    if (arg1 != 0) {
-        ActorValueStorage_ClearBaseValues((arg0 + 0x338));
-    }
-}
-}   // namespace f4m_140df7510
 
 // @f4 0x140df7550
 // Actor::PreDeleteCachedActorValues   actor_actorvalueowner.cpp:1987
@@ -1185,18 +1052,6 @@ void FUN_140df76a0_Object::Actor_HandleUpdatePlayerLevel()
         Actor_ClearBaseSkillsAndAttributes();
 }
 }   // namespace f4m_140df76a0
-
-// @f4 0x140df7760
-// Actor::GetActionCostActorValue   actor_actorvalueowner.cpp:2110
-namespace f4m_140df7770 {
-struct Ret {
-    char m_pad_0x0[0x8];
-    void* m_value;
-};
-
-extern "C" void* BSTSingletonImplicit_QInstance();
-void* Actor_GetActionCostActorValue() { return *(void**)((char*)BSTSingletonImplicit_QInstance() + 0x8); }
-}   // namespace f4m_140df7770
 
 // @f4 0x140df7780
 // Actor::IsCrippled   actor_actorvalueowner.cpp:2119
@@ -1566,39 +1421,6 @@ void Actor::ItemChargeModifiedCallback(Actor* apActor, ActorValueInfo const& arI
     }
 }
 }   // namespace f4m_140df7cb0
-
-// @f4 0x140df7d40
-// Actor::StaminaModifiedCallback   actor_actorvalueowner.cpp:1399
-namespace f4m_140df7d50 {
-void Actor_NotifyOfActorValueChanged(void*, void*);
-void Actor_CheckActorValueDamaged(void*, void*);
-
-void Actor_StaminaModifiedCallback(void* apArg1, void* apArg2)
-{
-    Actor_CheckActorValueDamaged(apArg1, apArg2);
-    Actor_NotifyOfActorValueChanged(apArg1, apArg2);
-}
-}   // namespace f4m_140df7d50
-
-// @f4 0x140df7fb0
-// Actor::ExperienceModifiedCallback   actor_actorvalueowner.cpp:1482
-namespace f4m_140df7fc0 {
-void PlayerCharacter_OnExperienceModified(char*, float, float);
-void Actor_NotifyOfActorValueChanged(char*, char*);
-extern char* TESObjectREFR_pPlayerRefr;
-extern char* pPlayer_f;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ExperienceModifiedCallback(char* arg0, char* arg1, float arg2, float arg3)
-{
-    char* value1 = TESObjectREFR_pPlayerRefr;
-    if (arg0 == value1) {
-        char* value2 = pPlayer_f;
-        PlayerCharacter_OnExperienceModified(value2, arg2, arg3);
-    }
-    Actor_NotifyOfActorValueChanged(arg0, arg1);
-}
-}   // namespace f4m_140df7fc0
 
 // @f4 0x140df8000
 // Actor::WardPowerModifiedCallback   actor_actorvalueowner.cpp:1835
@@ -2366,301 +2188,6 @@ void Actor_SetCachedActorValueDirty(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140df9000
 
-// @f4 0x140df9060
-// Actor::GetUncachedPermanentActorValue   actor_actorvalueowner.cpp:583
-namespace f4m_140df9070 {
-// src: PC_PDB_2019 0x140df9070
-
-// Types this unit uses that the shared headers do not declare yet (standards Q5 debt).
-struct TESFullName;
-struct TESDescription;
-
-// The form-state bits of TESForm::flags, read one at a time.
-struct TESFormFlagBits {
-    unsigned int bit0 : 5;
-    unsigned int bit5 : 1;
-    unsigned int bit6 : 1;
-    unsigned int bit7 : 25;
-};
-
-// TESForm: the base of every plugin form.
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pStatic;
-    union {
-        unsigned int flags;
-        TESFormFlagBits flagBits;
-    };
-    unsigned char formFlags;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned int formID;
-    unsigned int referenceID;
-};
-
-// An actor value and its metadata.  src: PC_PDB_2019 0x140df9070
-class ActorValueInfo : public TESForm {
-public:
-    void* fullName_a;
-    void* fullName_b;
-    void* description_a;
-    void* description_b;
-    void* pModifiedCallback_a;
-    void* pModifiedCallback_b;
-    void* cFormEditorID_a;
-    void* cFormEditorID_b;
-    void* pDependentActorValues_a;
-    void* pDependentActorValues_b;
-    void* pDerivationFunction_a;
-    void* pDerivationFunction_b;
-    void* sEnumNames_a;
-    void* sEnumNames_b;
-    void* strAbbreviation;
-    int iOldActorValue;
-    unsigned int uFlags;
-    int eAVType;
-    unsigned int uiNumDependentActorValues;
-    unsigned int uiEnumCount;
-    int iFullCacheIndex;
-    int iPermanentCacheIndex;
-    float fDefaultValue;
-    unsigned int uiSortIndex;
-};
-
-// One accumulated modifier on an actor value; the running total is the first member.
-struct Modifiers {
-    float fValue;
-};
-
-// ActorValueOwner: the interface an object implements so actors can read and write actor values
-// through it.  src: PC_PDB_2019 0x140df9070
-class ActorValueOwner {
-public:
-    virtual float GetFloat(const ActorValueInfo& arInfo) const;
-    virtual int GetInt(const ActorValueInfo& arInfo) const;
-    virtual bool GetBool(const ActorValueInfo& arInfo) const;
-    virtual float GetCacheValue(const ActorValueInfo& arInfo) const;
-};
-
-// BSPointerHandleOwner: the handle a reference owns in the reference table.
-class BSPointerHandleOwner {
-public:
-    virtual ~BSPointerHandleOwner();
-    unsigned int hHandle;
-    unsigned int unk0C;
-};
-
-// TESObjectREFR: a placed, movable form in the world. Only the bases this unit reaches through
-// are modelled; the members past offset 96 are not touched here.
-class TESReferenceOwner {
-public:
-    virtual ~TESReferenceOwner();
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-};
-
-class TESObjectREFR : public TESForm, public BSPointerHandleOwner, public TESReferenceOwner, public ActorValueOwner {
-public:
-    void* hReference_a;
-    void* hReference_b;
-    void* pPersistable;
-    void* pParentCell;
-    void* position_a;
-    void* position_b;
-    void* position_c;
-    void* angle_a;
-    void* angle_b;
-    void* angle_c;
-    void* matrix_a;
-    void* matrix_b;
-    void* matrix_c;
-    void* matrix_d;
-    void* matrix_e;
-    void* matrix_f;
-    void* matrix_g;
-    void* matrix_h;
-    void* matrix_i;
-    void* pWorldSpace;
-    void* nodeName_a;
-    void* nodeName_b;
-};
-
-// MagicTarget: the caster-facing half of an actor's magic.
-class MagicTarget {
-public:
-    void* vtbl;
-    void* unk08;
-    void* unk10;
-};
-
-// ActorState: the shared state an actor and its reference share.
-class ActorState {
-public:
-    void* vtbl;
-    void* unk08;
-};
-
-// BSTEventSink: one link in a source's sink list.
-template <class TEvent>
-class BSTEventSink {
-public:
-    void* vtbl;
-};
-
-// BSTEventSource: the sink list an object fires events into.
-template <class TEvent>
-class BSTEventSource {
-public:
-    void* vtbl;
-    void* pHead;
-    void* pTail;
-    void* pLock_a;
-    void* pLock_b;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-};
-
-// IPostAnimationChannelUpdateFunctor: callback into animation channel updates.
-class IPostAnimationChannelUpdateFunctor {
-public:
-    void* vtbl;
-};
-
-// The events Actor subscribes to and fires.
-struct BSMovementDataChangedEvent {
-    void* unk00;
-};
-struct BSTransformDeltaEvent {
-    void* unk00;
-};
-struct BSSubGraphActivationUpdate {
-    void* unk00;
-};
-struct bhkCharacterMoveFinishEvent {
-    void* unk00;
-};
-struct bhkNonSupportContactEvent {
-    void* unk00;
-};
-struct bhkCharacterStateChangeEvent {
-    void* unk00;
-};
-struct MovementMessageUpdateRequestImmediate {
-    void* unk00;
-};
-struct ActorCPMEvent {
-    void* unk00;
-};
-namespace PerkValueEvents {
-struct PerkValueChangedEvent {
-    void* unk00;
-};
-struct PerkEntryUpdatedEvent {
-    void* unk00;
-};
-}  // namespace PerkValueEvents
-
-// ActorValueStorage: the per-actor cache of actor values and their modifiers.
-class ActorValueStorage {
-public:
-    void* unk000;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-
-    const Modifiers* GetModifiers(const ActorValueInfo& arInfo) const;
-};
-
-// Actor: a living form that fights, talks and casts.  src: PC_PDB_2019 0x140df9070
-class Actor : public TESObjectREFR,
-              public MagicTarget,
-              public ActorState,
-              public BSTEventSink<BSMovementDataChangedEvent>,
-              public BSTEventSink<BSTransformDeltaEvent>,
-              public BSTEventSink<BSSubGraphActivationUpdate>,
-              public BSTEventSink<bhkCharacterMoveFinishEvent>,
-              public BSTEventSink<bhkNonSupportContactEvent>,
-              public BSTEventSink<bhkCharacterStateChangeEvent>,
-              public IPostAnimationChannelUpdateFunctor,
-              public BSTEventSource<MovementMessageUpdateRequestImmediate>,
-              public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
-              public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>,
-              public BSTEventSource<ActorCPMEvent> {
-public:
-    unsigned int m_uFlags;
-    float fUpdateTargetTimer;
-    float EditorLocCoord_x;
-    float EditorLocCoord_y;
-    float EditorLocCoord_z;
-    float EditorLocRot_x;
-    float EditorLocRot_y;
-    float EditorLocRot_z;
-    TESForm* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
-    ActorValueStorage AVStorage;
-
-private:
-    float GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const;
-};
-
-// Actor::GetLocalModifiers is bound in the symbol map at 0x140df8ef0 under a decorated name
-// (private, old mangling form) that this toolchain does not emit, so it is called through its
-// placeholder name; the call passes 'this' in the first argument as a member call would.
-extern Modifiers* Actor_GetLocalModifiers(const Actor* pActor, const ActorValueInfo& arInfo);
-
-float Actor::GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const {
-    float fCacheValue = GetCacheValue(arInfo);
-    const Modifiers* pModifiers = Actor_GetLocalModifiers(this, arInfo);
-    if (pModifiers == NULL) {
-        pModifiers = AVStorage.GetModifiers(arInfo);
-    }
-    float fModifier = (pModifiers != NULL) ? pModifiers->fValue : 0.0f;
-    return fModifier + fCacheValue;
-}
-}   // namespace f4m_140df9070
-
-// @f4 0x140df9480
-// Actor::CheckActorValueDamaged   actor_actorvalueowner.cpp:827
-namespace f4m_140df9490 {
-extern "C" void Actor_CheckActorValueDamaged(void* self, void* a, float b, float c);
-
-struct Cls_140df9490 {
-    uint8_t unk00[0x58];
-    void* vtable58;
-};
-
-extern "C" void Actor_CheckActorValueDamaged_2(Cls_140df9490* self, void* a)
-{
-    void* vt = self->vtable58;
-    float f0 = reinterpret_cast<float(__fastcall*)(void*)>(reinterpret_cast<void**>(vt)[2])(reinterpret_cast<char*>(self) + 0x58);
-    void* vt2 = self->vtable58;
-    float f1 = reinterpret_cast<float(__fastcall*)(void*, void*)>(reinterpret_cast<void**>(vt2)[1])(reinterpret_cast<char*>(self) + 0x58, a);
-    Actor_CheckActorValueDamaged(self, a, f0, f1 - f0);
-}
-}   // namespace f4m_140df9490
-
 // @f4 0x140df9690
 // DragonSoulGained::`anonymous namespace'::QEventSource   actor_actorvalueowner.cpp:69
 namespace f4m_140df96a0 {
@@ -2708,27 +2235,6 @@ BSTEventSource_140df96a0* GetEventSource_140df96a0()
     return &evtSource_f;
 }
 }   // namespace f4m_140df96a0
-
-// @f4 0x140df9730
-// DragonSoulGained::NotifyOfDragonSoulGained   actor_actorvalueowner.cpp:86
-namespace f4m_140df9740 {
-struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
-Manager* DragonSoulGained_QEventSource();
-void BSTEventSource_Notify(Manager* manager, Scratch* scratch);
-
-// Runs the step on the current manager.
-void DragonSoulGained_NotifyOfDragonSoulGained()
-{
-    Scratch scratch;
-    BSTEventSource_Notify(DragonSoulGained_QEventSource(), &scratch);
-}
-}   // namespace f4m_140df9740
 
 // @f4 0x140df9760
 // `anonymous namespace'::SetCachedValueFlag   actor_actorvalueowner.cpp:348
@@ -3601,55 +3107,6 @@ namespace
     }
 }
 }   // namespace f4m_140df9e20
-
-// @f4 0x140df9f20
-// `anonymous namespace'::BrainConditionModified   actor_actorvalueowner.cpp:1207
-namespace f4m_140df9f30 {
-extern const float DAT_142c4b1b0;
-
-struct Manager
-{
-    uint8_t unk00[0x10];
-    void* unk10;
-};
-
-Manager* BSTSingletonImplicit_QInstance();
-
-struct ValueSink
-{
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void SetValue(void* owner, float value);
-};
-
-struct SinkOwner
-{
-    uint8_t unk00[0x58];
-    ValueSink sink;
-
-    int Actor_GetActorBaseAggression();
-    void BrainConditionModified_f(bool enabled, float amount);
-};
-
-void SinkOwner::BrainConditionModified_f(bool enabled, float amount)
-{
-    if (enabled)
-    {
-        if (amount > 0.0f)
-        {
-            void* owner = BSTSingletonImplicit_QInstance()->unk10;
-            sink.SetValue(owner, static_cast<float>(Actor_GetActorBaseAggression()));
-        }
-        else
-        {
-            void* owner = BSTSingletonImplicit_QInstance()->unk10;
-            sink.SetValue(owner, DAT_142c4b1b0);
-        }
-    }
-}
-}   // namespace f4m_140df9f30
 
 // @f4 0x140df9fd0
 // <lambda_8e475e2eb9a25bc1d065771c1bee637f>::operator()   actor_actorvalueowner.cpp:1563
@@ -4804,50 +4261,6 @@ void Object_140dfb5f0::IAnimationGraphManagerHolder_ForEachAnimationGraph(void* 
 }
 }   // namespace f4m_140dfb5f0
 
-// @f4 0x140dfb630
-// BGSEquipSlot::ForEachBaseSlot<<lambda_eaa6391d8dff8ab17bca3b5861435907>,<lambda_ebdcf8e36932ee76e33ca81bbde3e8c8> >   bgsequipslot.h:126
-namespace f4m_140dfb640 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140dfb640
-
 // @f4 0x140dfb700
 // TESDataHandler::ForEachFormOfType<<lambda_0a1bb52984644f8db16cda0acde8464b> >   tesdatahandler.h:413
 namespace f4m_140dfb710 {
@@ -5405,49 +4818,6 @@ bool InterruptWardSpellsMagicCasterVisitor_op_call(void* owner, CallerArg* arg) 
     return true;
 }
 }   // namespace f4m_140dfbd00
-
-// @f4 0x140dfbd60
-// ModBaseActorValueFunctor::operator()   actor_actorvalueowner.cpp:289
-namespace f4m_140dfbd70 {
-extern "C" void ActorValueStorage_GetBaseValueAt(void* self, void* a, float* out);
-extern "C" void ActorValueStorage_SetBaseActorValue(void* self, void* a, float value);
-
-struct Cls_140dfbd70 {
-    void* unk00;
-    void* unk08;
-    float unk10;
-};
-
-extern "C" float ModBaseActorValueFunctor_op_call(Cls_140dfbd70* self)
-{
-    float local = 0.0f;
-    ActorValueStorage_GetBaseValueAt(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, &local);
-    float value = local + self->unk10;
-    ActorValueStorage_SetBaseActorValue(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, value);
-    return value - local;
-}
-}   // namespace f4m_140dfbd70
-
-// @f4 0x140dfbdd0
-// SetBaseActorValueFunctor::operator()   actor_actorvalueowner.cpp:254
-namespace f4m_140dfbde0 {
-extern "C" void ActorValueStorage_GetBaseValueAt(void* self, void* a, float* out);
-extern "C" void ActorValueStorage_SetBaseActorValue(void* self, void* a, float b);
-
-struct Cls_140dfbde0 {
-    void* ptr00;
-    void* ptr08;
-    float f10;
-};
-
-extern "C" float SetBaseActorValueFunctor_op_call(Cls_140dfbde0* self)
-{
-    float local = 0.0f;
-    ActorValueStorage_GetBaseValueAt(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, &local);
-    ActorValueStorage_SetBaseActorValue(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, self->f10);
-    return self->f10 - local;
-}
-}   // namespace f4m_140dfbde0
 
 // @f4 0x142aa6a00
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstscattertable.h:163

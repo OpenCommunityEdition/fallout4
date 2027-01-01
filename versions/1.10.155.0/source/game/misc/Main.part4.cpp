@@ -3,63 +3,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140d48910
-// UISaveLoadManager::~UISaveLoadManager   uisaveloadmanager.h:48
-namespace f4m_140d48920 {
-void Value_ObjectInterface_ObjectRelease(void* objectInterface, void* value, void* data) throw();
-void BSScaleformExternalTexture_dtor(void* value) throw();
-
-// src: community, Scaleform GFx::Value; the managed bit lives in bit 6 of the type.
-struct ScaleformValue_FUN_142114350
-{
-    ~ScaleformValue_FUN_142114350() throw() { BSScaleformExternalTexture_dtor(this); }
-    void* objectInterface;
-    uint32_t type;
-    uint32_t pad0c;
-    void* value;
-};
-
-struct ScaleformValueInline
-{
-    ~ScaleformValueInline() throw()
-    {
-        if (IsManaged())
-        {
-            Value_ObjectInterface_ObjectRelease(objectInterface, this, value);
-            objectInterface = 0;
-        }
-        type = 0;
-    }
-    bool IsManaged() const { return ((type >> 6) & 1) == 1; }
-    void* objectInterface;
-    uint32_t type;
-    uint32_t pad0c;
-    void* value;
-};
-
-extern class UISaveLoadManager* DAT_1459da208;
-
-struct Singleton_140d48920
-{
-    ~Singleton_140d48920() throw() { DAT_1459da208 = 0; }
-    void* unknown08;
-};
-
-// src: RTTI (class name)
-class UISaveLoadManager : public Singleton_140d48920
-{
-public:
-    virtual ~UISaveLoadManager() throw();
-
-    ScaleformValue_FUN_142114350 first;     // 0x10
-    ScaleformValueInline second;            // 0x28
-};
-
-UISaveLoadManager::~UISaveLoadManager() throw()
-{
-}
-}   // namespace f4m_140d48920
-
 // @f4 0x140d48970
 // `anonymous namespace'::VMInitThread::~VMInitThread
 namespace f4m_140d48980 {

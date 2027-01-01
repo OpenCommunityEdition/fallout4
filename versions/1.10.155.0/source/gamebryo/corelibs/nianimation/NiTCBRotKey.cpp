@@ -14,13 +14,13 @@ NiTCBRotKeyautoloader::NiTCBRotKeyautoloader() {
 }
 
 void NiTCBRotKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
-    SetInterpFunction(eContent, eType, Interpolate);
-    SetCurvatureFunction(eContent, eType, 0);
-    SetEqualFunction(eContent, eType, Equal);
-    SetInterpD1Function(eContent, eType, 0);
-    SetFillDerivedValsFunction(eContent, eType, FillDerivedVals);
-    SetInterpD2Function(eContent, eType, 0);
-    SetInsertFunction(eContent, eType, Insert);
+    NiAnimationKey::ms_interps[eType + eContent * 3 * 2] = Interpolate;
+    NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_equals[eType + eContent * 3 * 2] = Equal;
+    NiAnimationKey::ms_interpd1s[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
+    NiAnimationKey::ms_interpd2s[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
 void NiTCBRotKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
@@ -42,19 +42,6 @@ void NiTCBRotKey::Interpolate(float fTime, const NiAnimationKey *pKey0, const Ni
     static_cast<NiQuaternion *>(pResult)->Squad(fTime, static_cast<const NiTCBRotKey *>(pKey0)->m_quat,
         static_cast<const NiTCBRotKey *>(pKey0)->m_A, static_cast<const NiTCBRotKey *>(pKey1)->m_B,
         static_cast<const NiTCBRotKey *>(pKey1)->m_quat);
-}
-
-void NiTCBRotKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
-    for (unsigned int i = 0; i < uiNumKeys; ++i) {
-        NiTCBRotKey *record = &static_cast<NiTCBRotKey *>(pkKeys)[i];
-        NiRotKey::SaveBinary(stream, record);
-        NiBinaryStream *stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fTension);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fContinuity);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record->m_fBias);
-    }
 }
 
 void NiTCBRotKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {

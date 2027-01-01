@@ -354,8 +354,6 @@
 "?GFxMovieDataDefFileKeyInterface_Instance_f@f4m_142c01700@@3PEAXEA": "GFxMovieDataDefFileKeyInterface_Instance",
 "?GFxMovieDefImplKeyInterface_Instance_f@f4m_1421f84f0@@3PAEA": "GFxMovieDefImplKeyInterface_Instance",
 "?GFxMovieDefImplKeyInterface_Instance_f@f4m_142c01710@@3PEAXEA": "GFxMovieDefImplKeyInterface_Instance",
-"?GFx_CharacterDef_GetBoundsLocal@f4m_1421f9500@@YAPEAUObject@1@PEAXPEAU21@@Z": "?GetBoundsLocal@CharacterDef@GFx@Scaleform@@UEBA?AV?$Rect@M@Render@3@M@Z",
-"?GFx_CharacterDef_GetRectBoundsLocal@f4m_1421fb2c0@@YAPEAUObject@1@PEAXPEAU21@@Z": "?GetRectBoundsLocal@CharacterDef@GFx@Scaleform@@UEBA?AV?$Rect@M@Render@3@M@Z",
 "?GFx_DataAllocator_AllocIndividual@f4m_1421f6800@@YAPEA_K_J0@Z": "?AllocIndividual@DataAllocator@GFx@Scaleform@@QEAAPEAX_K@Z",
 "?GFx_FontDataUseNode_scalar_deleting_destructor@f4m_1421f5b60@@YAPEAXPEAUObject@1@H@Z": "??_GFontDataUseNode@GFx@Scaleform@@QEAAPEAXI@Z",
 "?GFx_GFxMovieDataDefFileKeyData_GetHashCode@f4m_1421fa920@@YA_KPEAUHashState_1421fa920@1@@Z": "?GetHashCode@GFxMovieDataDefFileKeyData@GFx@Scaleform@@QEBA_KXZ",

@@ -72,25 +72,6 @@ extern "C" Cls_14007c770* ScrollItem_ctor(Cls_14007c770* self)
 }
 }   // namespace f4m_14007c770
 
-// @f4 0x14007c8b0
-// ScrollItem::InitItemImpl   scrollitem.cpp:46
-namespace f4m_14007c8b0 {
-struct Object14007c8b0 {
-    uint8_t unk00[0x10];
-    uint32_t flags;
-};
-
-void SpellItem_InitItemImpl(Object14007c8b0* object);
-
-// Runs the update unless the object is marked to skip it.
-void ScrollItem_InitItemImpl(Object14007c8b0* object)
-{
-    bool skip = (object->flags >> 3) & 1;
-    if (!skip)
-        SpellItem_InitItemImpl(object);
-}
-}   // namespace f4m_14007c8b0
-
 // @f4 0x14007c900
 // ScrollItem::LoadMagicItemChunk   scrollitem.cpp:57
 namespace f4m_14007c900 {

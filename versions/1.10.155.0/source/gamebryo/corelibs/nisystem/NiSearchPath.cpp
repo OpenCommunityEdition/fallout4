@@ -2,14 +2,12 @@
 #include "gamebryo/corelibs/nisystem/nipath.h"
 #include "gamebryo/corelibs/nisystem/nisearchpath.h"
 
-NiSearchPath::NiSearchPath() {
-    m_uiNextPath = 0;
-    m_acFilePath[0] = '\0';
-    m_acReferencePath[0] = '\0';
+NiSearchPath::NiSearchPath() : m_uiNextPath(0) {
+    m_acFilePath[0] = 0;
+    m_acReferencePath[0] = 0;
 }
 
-NiSearchPath::~NiSearchPath() {
-}
+NiSearchPath::~NiSearchPath() {}
 
 void NiSearchPath::SetFilePath(const char *pcFilePath) {
     if (pcFilePath) {

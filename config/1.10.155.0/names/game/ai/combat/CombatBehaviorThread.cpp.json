@@ -20,7 +20,6 @@
 "?CombatBehaviorController_pCurrentThread@f4m_1410c8200@@3PEAVCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorController_pCurrentThread@f4m_1410c83c0@@3PEAVCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorThread_Abort@f4m_1410c7e40@@YAX_K@Z": "?Abort@CombatBehaviorThread@@QEAAXXZ",
-"?CombatBehaviorThread_CheckParent@f4m_1410c7d50@@YA_NPEAUNode@1@0@Z": "?CheckParent@CombatBehaviorThread@@QEBA_NPEBV1@@Z",
 "?CombatBehaviorThread_ContainsNode@f4m_1410c7ff0@@YA_NPEAUContainer_1410c7ff0@1@PEAX@Z": "?ContainsNode@CombatBehaviorThread@@QEBA_NPEBVCombatBehaviorTreeNode@@@Z",
 "?CombatBehaviorThread_SetAborted@f4m_1410c7e40@@YA_KXZ": "?SetAborted@CombatBehaviorThread@@IEAAXXZ",
 "?CombatBehaviorThread_SetFailed@f4m_1410c7fd0@@YAXPEAUFlagOwner@1@_N@Z": "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",

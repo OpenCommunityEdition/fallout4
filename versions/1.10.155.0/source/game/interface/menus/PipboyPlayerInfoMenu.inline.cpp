@@ -15,13 +15,18 @@ class __declspec(dllexport) PipboyDataManager;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/menus/pipboysubmenu.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyvalue.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template PipboyPrimitiveValue<char> * BSBetaDyncast<PipboyPrimitiveValue<char> *, PipboyValue *>(PipboyValue *);
 template PipboyArray const * PipboyArray::GetElement<PipboyArray>(unsigned int) const;
 template PipboyPrimitiveValue<char> const * PipboyObject::GetPrimitiveMember<char>(BSFixedString const &) const;
+template void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, char>(PipboyObject const *, BSFixedString const &, BSFixedStringCS const &, Scaleform::GFx::Value &);
+template void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, int>(PipboyObject const *, BSFixedString const &, BSFixedStringCS const &, Scaleform::GFx::Value &);
+template void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject const *, BSFixedString const &, BSFixedStringCS const &, Scaleform::GFx::Value &);
 template PipboyPrimitiveValue<char>::operator char() const;

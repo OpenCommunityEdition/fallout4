@@ -51,7 +51,6 @@
 "?BSEffectShaderData_SetBaseTexture@f4m_1401d1d60@@YAXPEAURefHolder1d1d60_1401d1d60@1@PEAURefCountedObject@1@@Z": "?SetBaseTexture@BSEffectShaderData@@QEAAXPEAVNiTexture@@@Z",
 "?BSEffectShaderData_ctor@f4m_1401cfbe0@@YAPEAUSharedDataBlock@1@PEAX@Z": "??0BSEffectShaderData@@QEAA@XZ",
 "?BSEffectShaderData_ctor@f4m_1401d10c0@@YA_KPEAE@Z": "??0BSEffectShaderData@@QEAA@XZ",
-"?BSEffectShaderData_dtor@f4m_1401d1500@@YAXPEBUObservedLayout1@1@@Z": "??1BSEffectShaderData@@QEAA@XZ",
 "?BSEffectShaderData_scalar_deleting_destructor@f4m_1401cfd50@@YAXPEAUShared_1401cfd50@1@I@Z": "??_GBSEffectShaderData@@QEAAPEAXI@Z",
 "?BSEffectShaderData_scalar_deleting_destructor@f4m_1401d1940@@YAPEAXPEAUObject@1@H@Z": "??_GBSEffectShaderData@@QEAAPEAXI@Z",
 "?BSEffectShaderData_scalar_deleting_destructor@f4m_1401d1df0@@YAXPEAUSharedDataBlock@1@H@Z": "??_GBSEffectShaderData@@QEAAPEAXI@Z",

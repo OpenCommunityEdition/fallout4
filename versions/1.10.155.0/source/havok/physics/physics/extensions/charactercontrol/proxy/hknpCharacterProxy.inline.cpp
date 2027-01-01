@@ -8,6 +8,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasedefs.h"
@@ -31,10 +32,18 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxyinternals.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxylistener.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template void hkArrayUtil::construct<hknpCharacterProxy::ObjectInteraction>(hknpCharacterProxy::ObjectInteraction *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hknpCharacterProxyInternals::TriggerHit>(hknpCharacterProxyInternals::TriggerHit *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkSurfaceConstraintInteraction>(hkSurfaceConstraintInteraction *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hknpCharacterProxy::Contact>(hknpCharacterProxy::Contact *, int, hknpCharacterProxy::Contact const &, hkTrait::TraitBool<0>);
@@ -67,6 +76,7 @@ template hkArrayBase<hknpCharacterProxy::TriggerShape>::hkArrayBase();
 template hkArrayBase<hkSurfaceConstraintInfo>::hkArrayBase();
 template hkArrayBase<hkSurfaceConstraintInteraction>::hkArrayBase();
 template hkDebugOnlyMember<hkBool>::hkDebugOnlyMember();
+template hkInplaceArray<hknpCharacterProxyInternals::TriggerHit, 4, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkLocalArray<hknpCharacterProxy::TriggerShape>::hkLocalArray(int);
 template hkLocalArray<hkSurfaceConstraintInfo>::hkLocalArray(int);
 template hkLocalArray<hkSurfaceConstraintInteraction>::hkLocalArray(int);
@@ -87,6 +97,7 @@ template hkLocalArray<hknpCharacterProxy::TriggerShape>::~hkLocalArray();
 template hkLocalArray<hkSurfaceConstraintInfo>::~hkLocalArray();
 template hkLocalArray<hkSurfaceConstraintInteraction>::~hkLocalArray();
 template void hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::operator=(hknpCharacterSurfaceInfo::SupportedState);
+template struct Emit<bool (hknpCharacterProxy::TriggerShape::*)(const hknpCharacterProxy::TriggerShape &), &hknpCharacterProxy::TriggerShape::operator==>;
 template hknpCharacterProxyListener *& hkArrayBase<hknpCharacterProxyListener *>::operator[](int);
 template hknpCharacterProxy::Contact & hkArrayBase<hknpCharacterProxy::Contact>::operator[](int);
 template hknpCharacterProxy::ObjectInteraction const & hkArrayBase<hknpCharacterProxy::ObjectInteraction>::operator[](int) const;
@@ -102,6 +113,7 @@ template void hkArrayBase<hknpCharacterProxy::TriggerShape>::_clearAndDeallocate
 template void hkArrayBase<hkSurfaceConstraintInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkSurfaceConstraintInteraction>::_clearAndDeallocate(hkMemoryAllocator &);
 template hknpCharacterProxy::ObjectInteraction & hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_expandOne(hkMemoryAllocator &);
+template hknpCharacterProxyInternals::TriggerHit & hkArrayBase<hknpCharacterProxyInternals::TriggerHit>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpCharacterProxy::Contact>::_pushBack(hkMemoryAllocator &, hknpCharacterProxy::Contact const &);
 template void hkArrayBase<hknpCharacterProxy::TriggerShape>::_pushBack(hkMemoryAllocator &, hknpCharacterProxy::TriggerShape const &);
 template hkResult hkArrayBase<hknpCharacterProxy::ObjectInteraction>::_reserve(hkMemoryAllocator &, int);
@@ -124,6 +136,7 @@ template void hkArray<hknpCharacterProxy::TriggerShape, hkContainerHeapAllocator
 template void hkArray<hkSurfaceConstraintInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkSurfaceConstraintInteraction, hkContainerHeapAllocator>::clearAndDeallocate();
 template hknpCharacterProxy::ObjectInteraction & hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::expandOne();
+template hknpCharacterProxyInternals::TriggerHit & hkArray<hknpCharacterProxyInternals::TriggerHit, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hknpCharacterProxyListener *>::getCapacity() const;
 template int hkArrayBase<hknpCharacterProxy::Contact>::getCapacity() const;
 template int hkArrayBase<hknpCharacterProxy::ObjectInteraction>::getCapacity() const;
@@ -137,11 +150,13 @@ template int hkArrayBase<hknpCharacterProxy::ObjectInteraction>::getSize() const
 template int hkArrayBase<hknpCharacterProxyInternals::TriggerHit>::getSize() const;
 template int hkArrayBase<hknpCharacterProxy::TriggerShape>::getSize() const;
 template int hkArrayBase<hkSurfaceConstraintInfo>::getSize() const;
+template int hkArrayBase<hknpCharacterProxy::TriggerShape>::indexOf(hknpCharacterProxy::TriggerShape const &, int, int) const;
 template hkBool hkArrayBase<hknpCharacterProxy::Contact>::isEmpty() const;
 template void hkArray<hknpCharacterProxy::Contact, hkContainerHeapAllocator>::pushBack(hknpCharacterProxy::Contact const &);
 template void hkArray<hknpCharacterProxy::TriggerShape, hkContainerHeapAllocator>::pushBack(hknpCharacterProxy::TriggerShape const &);
 template void hkArrayBase<hknpCharacterProxy::TriggerShape>::removeAt(int);
 template hkResult hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::reserve(int);
+template struct Emit<void (hknpCharacterProxy::Contact::*)(const hknpShapeCastQueryResult &, const hkVector4f &), &hknpCharacterProxy::Contact::set>;
 template void hkArray<hkSurfaceConstraintInfo, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkSurfaceConstraintInteraction, hkContainerHeapAllocator>::setSize(int);
 template void hkArrayBase<hkSurfaceConstraintInteraction>::setSizeUnchecked(int);

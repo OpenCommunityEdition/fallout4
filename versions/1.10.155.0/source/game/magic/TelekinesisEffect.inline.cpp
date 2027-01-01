@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TelekinesisEffect.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MagicCaster;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PlayerCharacter;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -8,6 +9,7 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/hknpbsmousespringaction.h"
 #include "bsmain/bsmodeldb.h"

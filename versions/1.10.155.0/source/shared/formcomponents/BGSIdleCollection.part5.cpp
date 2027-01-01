@@ -11,30 +11,6 @@
 #include "IKeywordFormBase.h"
 #include <intrin.h>
 
-// @f4 0x140140520
-// BGSIdleCollection::SetPickType   bgsidlecollection.cpp:265
-namespace f4m_140140530 {
-// Object whose two selectable state bits live in the byte at offset 8.
-// Bits 0 and 1 are cleared first, then bit 0 is set for state 1.
-struct StateFlags {
-    uint64_t reserved;
-    uint8_t flags;
-};
-
-void BGSIdleCollection_SetPickType(StateFlags* self, int state) {
-    self->flags &= 0xFC;
-    uint8_t flags = self->flags;
-    switch (state) {
-    case 1:
-        flags |= 1;
-        self->flags = flags;
-        break;
-    default:
-        break;
-    }
-}
-}   // namespace f4m_140140530
-
 // @f4 0x140140890
 // BGSIdleCollection::HasIdleForActor   bgsidlecollection.cpp:819
 namespace f4m_1401408a0 {

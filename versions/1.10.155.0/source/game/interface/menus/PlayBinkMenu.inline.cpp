@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace nsPlayBinkMenu { struct __declspec(dllexport) InitData; }
 class __declspec(dllexport) MoviePlayer;
+class __declspec(dllexport) BSSystemUtility;
 
 #include <memory>
 #include "bsanimation/bshkbhkxdb.h"
@@ -26,6 +27,7 @@ class __declspec(dllexport) MoviePlayer;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystemutilities/bssystemutility.h"
 #include "game/interface/menus/playbinkmenu.h"
 #include "game/interface/menus/playbinkmenu.local.h"
 #ifdef BETAVERSION

@@ -2,8 +2,6 @@
 #include "bscore/memorymanager.h"
 #include "game/ai/actor.h"
 #include "game/ai/custompackages/guardpackage.h"
-#include "game/savegame/bgschangeflags.h"
-#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/package.h"
 #include "shared/ai/package.local.h"
 #include "shared/ai/packagedata.h"
@@ -37,11 +35,11 @@ extern const char *PackageTypeNames[45];
 SettingT<GameSettingCollection> fTargetSearchRadius("fTargetSearchRadius", 20000.0f);
 
 PackageCreator::PackageCreator() {
-    RegisterFormFactory(82, this);
+    IFormFactory::RegisterFormFactory(82, this);
 }
 
 PackageCreator::~PackageCreator() {
-    UnregisterFormFactory(82);
+    IFormFactory::UnregisterFormFactory(82);
 }
 
 const char *PackageCreator::GetFormName() const {
@@ -190,11 +188,6 @@ void TESPackage::SetIsCreated(bool abVal) {
     }
 }
 
-bool TESPackage::GetLoadIntoFurniture() const {
-    unsigned char bits = PackData.iPackFlags >> 12;
-    return static_cast<unsigned char>(static_cast<unsigned __int64>(static_cast<unsigned char>(~static_cast<int>(bits))) & 1);
-}
-
 void TESPackage::SetLoadIntoFurniture(bool abVal) {
     if (abVal)
         PackData.iPackFlags &= ~0x1000;
@@ -276,15 +269,6 @@ bool TESPackage::IsInterruptPackage() {
         break;
     }
     return bflag;
-}
-
-void TESPackage::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
-    if (!TESDataHandler::QInstance().IsFormIDCreated(GetFormID())) {
-        if (apLoadGameBuffer->GetOldChangeFlags().CheckFlags(0x80000000))
-            PackData.iPackFlags &= 0xFFFF7FFF;
-        if (static_cast<unsigned char>(static_cast<unsigned int>(apLoadGameBuffer->GetOldChangeFlags()) >> 30) & 1)
-            PackData.iPackFlags &= 0xFFFEFFFF;
-    }
 }
 
 bool TestHour(float aftime, int aiduration, float afcurrenttime) {

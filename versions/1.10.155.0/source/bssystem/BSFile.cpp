@@ -1,5 +1,4 @@
 #include <windows.h>
-#include "bscore/memorymanager.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
@@ -59,19 +58,6 @@ bool BSFile::AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex) {
 }
 
 void BSFile::RemoveAuxBuffer() {}
-
-void BSFile::AllocateBuffer(unsigned __int64 auiNewSize) {
-    char *pcString = m_pBuffer;
-    if (pcString) {
-        delete[] pcString;
-        m_pBuffer = 0;
-    }
-    m_uiBufferAllocSize = auiNewSize;
-    if (auiNewSize) {
-        char *r3 = new char[auiNewSize];
-        m_pBuffer = r3;
-    }
-}
 
 void BSFile::SetPageCache(const BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> &aspPageCache,
                           unsigned char aBasePageOffset) {

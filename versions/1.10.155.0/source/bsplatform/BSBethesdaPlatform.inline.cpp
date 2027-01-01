@@ -28,6 +28,7 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbethesdaplatform.local.h"
@@ -303,6 +304,7 @@ template bnet::UniquePtr<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus
 template bnet::UniquePtr<bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo>> bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>> bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, void (*)(unsigned __int64, bnet::BNetErrorResult &&, bnet::BNetError, bnet::EmptyStatus const &)>::MakePtr();
 template void BSStringT<char, -1, ::DynamicMemoryManagementPol>::MakeUpper();
+template bnet::BNetErrorResult && bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>::MoveData();
 template void * BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform>::QBuffer();
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char>>::Reset();
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllocator<char>>::Reset();

@@ -89,12 +89,20 @@ template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFor
 template BSTScrapHashMap<unsigned int, BGSFormChanges>::BSTScrapHashMap();
 template NiTMap<ENUM_FORM_ID, BSSimpleList<SavedFormData *> *>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID, BSSimpleList<SavedFormData *> *>>, ENUM_FORM_ID, BSSimpleList<SavedFormData *> *>::NiTMapBase(unsigned int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSSimpleList<MiscSaveStat *>::~BSSimpleList();
 template BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>::~BSTArray();

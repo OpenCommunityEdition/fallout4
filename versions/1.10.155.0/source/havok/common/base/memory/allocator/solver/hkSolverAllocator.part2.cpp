@@ -476,35 +476,3 @@ void* hkSolverAllocator::allocate(int& numBytesIn, bool useExactSize)
     return result;
 }
 }   // namespace f4m_141e20c40
-
-// @f4 0x141e20e90
-// hkSolverAllocator::getAllocatedSize   hksolverallocator.h:66
-namespace f4m_141e20ea0 {
-// Returns the third integer argument.
-int hkSolverAllocator_getAllocatedSize(int a, int b, int c) {
-    return c;
-}
-}   // namespace f4m_141e20ea0
-
-// @f4 0x141e20eb0
-// hkSolverAllocator::Element::getEnd   hksolverallocator.h:58
-namespace f4m_141e20ec0 {
-class hkSolverAllocator
-{
-public:
-    struct Element
-    {
-        char* m_start;
-        int m_size;
-
-        char* getEnd();
-    };
-};
-
-// One past the last byte of the element's block.
-// src: PC_PDB_2019 0x141e20ec0
-char* hkSolverAllocator::Element::getEnd()
-{
-    return m_start + m_size;
-}
-}   // namespace f4m_141e20ec0

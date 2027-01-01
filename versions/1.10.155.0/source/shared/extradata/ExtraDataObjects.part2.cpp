@@ -1584,48 +1584,6 @@ void ExtraFriendHits::AddHit() {
 }
 }   // namespace f4m_1400bcd00
 
-// @f4 0x1400bd490
-// ExtraFactionChanges::~ExtraFactionChanges   extradataobjects.cpp:3127
-namespace f4m_1400bd490 {
-// BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: PC_PDB_2019 0x141b11250
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// A BSTArray of plain items on the game heap: the destructor frees the block, then runs the base destructors.
-// src: PC_PDB_2019 (class name BSTArray)
-struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ~HeapArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-// src: RTTI (class name; its destructor is inline and empty)
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-    uint8_t pad08[0x18];
-};
-
-// src: PC_PDB_2019 (class name); layout src: reasoned (the destructor's code)
-class ExtraFactionChanges : public BSExtraData {
-public:
-    ~ExtraFactionChanges();
-    HeapArray unk20;  // BSTArray  src: reasoned (offset)
-};
-
-// Destroys the members in reverse order.  src: PC_PDB_2019 0x1400bd490
-ExtraFactionChanges::~ExtraFactionChanges()
-{
-}
-}   // namespace f4m_1400bd490
-
 // @f4 0x1400bd540
 // ExtraFactionChanges::AddToFaction   extradataobjects.cpp:3160
 namespace f4m_1400bd540 {

@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) BSGeometry;
 
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmaterialobject.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -25,6 +26,13 @@ class __declspec(dllexport) BSGeometry;
 #include "shared/tesforms/gameplay/bgsmaterialobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add<NiAlphaProperty *>(NiAlphaProperty *);
 template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add<NiShadeProperty *>(NiShadeProperty *);
 template void BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::ConstructItems<BGSMaterialObject::FILE_DATA const &>(unsigned int, unsigned int, BGSMaterialObject::FILE_DATA const &);
@@ -45,6 +53,7 @@ template ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::~ConcreteObjectFormFactory();
 template NiPointer<NiProperty>::~NiPointer();
 template BGSMaterialObject::FILE_DATA & BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::operator[](unsigned int);
+template struct Emit<BSContainer::ForEachResult (BGSMaterialObject::PropertyFreeFunc::*)(TESForm *), &BGSMaterialObject::PropertyFreeFunc::operator()>;
 template unsigned int BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::Add(BGSMaterialObject::FILE_DATA const &);
 template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add(NiPointer<NiProperty> const &);
 template unsigned int BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::AddUninitialized();

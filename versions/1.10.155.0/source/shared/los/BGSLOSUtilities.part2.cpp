@@ -7,26 +7,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x1407fde60
-// BGSLOSUtilities::SetBit   bgslosutilities.cpp:21
-namespace f4m_1407fde70 {
-class BGSLOSUtilities {
-public:
-    static void SetBit(unsigned char* bits, unsigned int index, bool value);
-};
-
-// src: PC_PDB_2019 0x1407fde70
-void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value) {
-    const unsigned int byte = index >> 3;
-    index &= 7;
-    if (value) {
-        bits[byte] |= static_cast<unsigned char>(1u << index);
-    } else {
-        bits[byte] &= static_cast<unsigned char>(~(1u << index));
-    }
-}
-}   // namespace f4m_1407fde70
-
 // @f4 0x1407fdef0
 // BGSLOSUtilities::GetFullLOSData   bgslosutilities.cpp:64
 namespace f4m_1407fdf00 {

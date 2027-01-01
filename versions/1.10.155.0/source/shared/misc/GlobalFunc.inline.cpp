@@ -17,6 +17,7 @@ class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSSystemFile;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) BSEffectShaderData;
 class __declspec(dllexport) NiTimeController;
 
 #include <deque>
@@ -36,6 +37,7 @@ class __declspec(dllexport) NiTimeController;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/shaders/bseffectshaderdata.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bssystemfile.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"

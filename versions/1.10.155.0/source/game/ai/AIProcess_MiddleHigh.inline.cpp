@@ -9,6 +9,7 @@ class __declspec(dllexport) EquippedWeaponData;
 class __declspec(dllexport) TrespassPackage;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) MuzzleFlash;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) bhkWorld;
@@ -39,6 +40,7 @@ class __declspec(dllexport) ActorPackage;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkragdollpenetrationutil.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsclothextradata.h"
@@ -157,6 +159,7 @@ template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::BSTOb
 template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::FirstObjectComparisonFunctor();
 template NiPointer<BSLightingShaderProperty>::NiPointer(NiPointer<BSLightingShaderProperty> const &);
 template NiPointer<EquippedWeaponData>::NiPointer();
+template NiPointer<bhkCharacterController>::NiPointer();
 template hkRefPtr<hknpConvexShape const>::hkRefPtr(hknpConvexShape const *);
 template BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSClothExtraData **, BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSClothExtraData *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
@@ -191,6 +194,8 @@ template BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCoun
 template BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<BSCloneReserver> & NiPointer<BSCloneReserver>::operator=(BSCloneReserver *);
 template NiPointer<EquippedWeaponData> & NiPointer<EquippedWeaponData>::operator=(EquippedWeaponData *);
+template NiPointer<bhkCharacterController> & NiPointer<bhkCharacterController>::operator=(NiPointer<bhkCharacterController> const &);
+template NiPointer<bhkCharacterController> & NiPointer<bhkCharacterController>::operator=(bhkCharacterController *);
 template bool BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<bhkRagdollPenetrationUtil, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy> const *) const;
@@ -217,6 +222,7 @@ template SubGraphIdleRootData & BSTArray<SubGraphIdleRootData, BSTArrayHeapAlloc
 template SubGraphIdleRootData const & BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template EquippedItemData * NiPointer<EquippedItemData>::operator->() const;
 template EquippedWeaponData * NiPointer<EquippedWeaponData>::operator->() const;
+template bhkCharacterController * NiPointer<bhkCharacterController>::operator->() const;
 template AnimationSystemUtils::TESModelAndAnimationHandles & BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*();
 template BSTEventSink<ActorInventoryEvent> *& BSTArrayIterator<BSTEventSink<ActorInventoryEvent> *>::operator*() const;
 template CommandedActorData & BSTArrayIterator<CommandedActorData>::operator*() const;

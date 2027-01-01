@@ -1,8 +1,15 @@
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementhandleragentplayercontrolsactiontrigger.h"
 #include "game/ai/movement/playercontrols.h"
+
+namespace {
+
+AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControlsActionTrigger> autoRegisterMovementHandlerAgentPlayerControlsActionTrigger(MovementHandlerAgentPlayerControlsActionTrigger::QClassAgentType(), MovementHandlerAgentPlayerControlsActionTrigger::QClassAgentSaveType());
+
+}  // namespace
 
 MovementHandlerAgentPlayerControlsActionTrigger::MovementHandlerAgentPlayerControlsActionTrigger() {}
 

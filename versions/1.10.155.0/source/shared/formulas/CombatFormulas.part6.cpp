@@ -135,20 +135,6 @@ float CombatFormulas::CalcWeaponDamage(
 }
 }   // namespace f4m_14065f030
 
-// @f4 0x14065f2e0
-// CombatFormulas::CalcWeaponDamagePerSecond   combatformulas.cpp:1327
-namespace f4m_14065f2f0 {
-extern "C" float HitData_PredictBaseDamage(void* self, void* arg);
-extern "C" float CombatFormulas_CalcWeaponAttacksPerSecond(void* self, void* arg);
-
-extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* self, void* arg, void* arg2)
-{
-    float scale = HitData_PredictBaseDamage(self, arg);
-    float value = CombatFormulas_CalcWeaponAttacksPerSecond(self, arg2);
-    return value * scale;
-}
-}   // namespace f4m_14065f2f0
-
 // @f4 0x14065f330
 // CombatFormulas::CalcWeaponAttacksPerSecond   combatformulas.cpp:1339
 namespace f4m_14065f340 {
@@ -884,36 +870,6 @@ done:
 }
 }   // namespace f4m_14065f920
 
-// @f4 0x14065ff60
-// CombatFormulas::CalcBlock   combatformulas.cpp:1773
-namespace f4m_14065ff70 {
-extern float DAT_1437299c0;
-extern float DAT_1437299d8;
-extern float DAT_142c4b198;
-extern float DAT_143729a50;
-extern float DAT_143729a68;
-extern float DAT_143729a98;
-extern float DAT_143729a80;
-extern float DAT_143729ab0;
-
-float CombatFormulas_CalcBlock(float scale, float factor, float bonus, bool firstFlag, bool secondFlag, bool finalFlag)
-{
-    float value = (DAT_1437299c0 - DAT_1437299d8) * factor * DAT_142c4b198 + DAT_1437299d8;
-
-    if (!secondFlag && !firstFlag) {
-        value = (value + bonus) * scale * DAT_143729a50 + DAT_143729a68;
-    }
-    else {
-        value = value * scale * DAT_143729a98 + DAT_143729a80;
-    }
-
-    if (finalFlag)
-        value = value * DAT_143729ab0;
-
-    return value;
-}
-}   // namespace f4m_14065ff70
-
 // @f4 0x140660000
 // CombatFormulas::CalcAttackStagger   combatformulas.cpp:1811
 namespace f4m_140660010 {
@@ -1045,51 +1001,6 @@ int32_t CombatFormulas_CalcAttackStagger(Object4_140660010* victim, Object4_1406
     return CombatFormulas_CalcStagger(victim, attacker, weaponDamage + attackDamage);
 }
 }   // namespace f4m_140660010
-
-// @f4 0x1406612f0
-// CombatFormulas::CalculateActorAccuracyMult   combatformulas.cpp:2414
-namespace f4m_140661300 {
-struct ValueHolder {
-    char pad[0x78];
-    float value;
-};
-
-struct FlagData {
-    char pad[0x21];
-    uint8_t flag;
-};
-
-struct SubObject {
-    char pad[0x48];
-    FlagData* flag;
-};
-
-struct Owner {
-    char pad[0x328];
-    SubObject* sub;
-};
-
-extern float DAT_1437272a8;
-extern float DAT_1437272c0;
-extern float DAT_1437272d8;
-extern float DAT_1437272f0;
-
-extern ValueHolder* Actor_GetCombatStyle();
-extern float CombatAIFormulas_CalcGroupOffensiveMult(Owner* owner);
-extern float CombatAIFormulas_Interpolate(float a, float b, float c);
-extern bool Actor_IsBlindFiring(Owner* owner);
-
-float CombatFormulas_CalculateActorAccuracyMult(Owner* owner) {
-    float result = Actor_GetCombatStyle()->value;
-    result *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(owner), DAT_1437272a8, DAT_1437272c0);
-    if (Actor_IsBlindFiring(owner))
-        result *= DAT_1437272d8;
-    SubObject* sub = owner->sub;
-    if (sub && sub->flag->flag != 0)
-        result *= DAT_1437272f0;
-    return result;
-}
-}   // namespace f4m_140661300
 
 // @f4 0x140661370
 // CombatFormulas::CalculateActorAimStability   combatformulas.cpp:2438
@@ -1936,23 +1847,6 @@ extern "C" void CombatFormulas_CalcWeaponRanges(void* a, Cls_140661a00* b, float
 }
 }   // namespace f4m_140661a00
 
-// @f4 0x140661bd0
-// CombatFormulas::CalcScopeSteadyActionPointDrain   combatformulas.cpp:2655
-namespace f4m_140661be0 {
-struct ObjectReference;
-extern const float DAT_142c48d60;
-extern float DAT_143728610;
-
-bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject, float* result, ...);
-
-float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, float magnitude)
-{
-    float multiplier = DAT_142c48d60;
-    BGSEntryPoint_HandleEntryPoint(0x8e, subject, &multiplier);
-    return -(DAT_143728610 * multiplier * magnitude);
-}
-}   // namespace f4m_140661be0
-
 // @f4 0x140661c30
 // CombatFormulas::GetWeaponDisplayDamage   combatformulas.cpp:2670
 namespace f4m_140661c40 {
@@ -2250,21 +2144,6 @@ float CombatFormulas::GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWE
     return fDispRangeMaxRangeMult.uValue.f * fMaxRange + fDispRangeMinRangeMult.uValue.f * fMinRange;
 }
 }   // namespace f4m_140661dd0
-
-// @f4 0x140661e70
-// CombatFormulas::GetWeaponDisplayRateOfFire   combatformulas.cpp:2727
-namespace f4m_140661e80 {
-extern "C" float DAT_143729348;
-
-extern "C" float TESObjectWEAP_GetShotsPerSecond();
-
-float CombatFormulas_GetWeaponDisplayRateOfFire(float scalar)
-{
-    float val = TESObjectWEAP_GetShotsPerSecond();
-    float factor = DAT_143729348;
-    return val * factor;
-}
-}   // namespace f4m_140661e80
 
 // @f4 0x140661ea0
 // CombatFormulas::GetWeaponDisplayAccuracy   combatformulas.cpp:2737

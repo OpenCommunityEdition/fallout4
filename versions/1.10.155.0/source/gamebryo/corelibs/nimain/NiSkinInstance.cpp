@@ -48,24 +48,6 @@ bool NiSkinInstance::RegisterStreamables(NiStream &kStream) {
     return true;
 }
 
-void NiSkinInstance::GetBoneToRootParentTransform(NiTransform &kTransform, unsigned int uiBone) const {
-    NiAVObject *pkBone = m_ppkBones[uiBone];
-    NiAVObject *pkAncestor;
-    if (!m_pkRootParent) {
-        pkAncestor = 0;
-    } else {
-        pkAncestor = pkBone;
-        while (pkAncestor) {
-            if (pkAncestor == m_pkRootParent)
-                goto done;
-            pkAncestor = pkAncestor->GetParent();
-        }
-        pkAncestor = GetLowestCommonAncestor(pkBone, m_pkRootParent->GetParent());
-    }
-done:
-    GetBoneToRPHelper(pkBone, pkAncestor, kTransform);
-}
-
 NiAVObject *NiSkinInstance::GetLowestCommonAncestor(NiAVObject *pkBone, NiAVObject *pkRoot) const {
     while (pkRoot) {
         NiAVObject *pkSearch = pkBone;

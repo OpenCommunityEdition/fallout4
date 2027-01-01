@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiDirectionalLight;
 class __declspec(dllexport) NiParticles;
 class __declspec(dllexport) NiParticlesData;
+class __declspec(dllexport) BSEffectShaderData;
 class __declspec(dllexport) BSParticleShaderCubeEmitter;
 class __declspec(dllexport) BSEffectShaderMaterial;
 class __declspec(dllexport) BSEffectShaderProperty;
@@ -15,6 +16,7 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/shaders/bseffectshaderdata.h"
 #include "bsshader/shaders/bseffectshadermaterial.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shaders/bsparticleshaderemitter.h"

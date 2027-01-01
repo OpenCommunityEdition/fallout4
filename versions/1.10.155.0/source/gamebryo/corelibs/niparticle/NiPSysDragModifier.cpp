@@ -10,7 +10,6 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysdragmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysDragModifier::NiPSysDragModifier(const char *pcName, NiAVObject *pkDragObj, NiPoint3 kDragAxis, float fPercentage, float fRange,
     float fFalloff) : NiPSysModifier(BSFixedString(pcName), 4000) {
@@ -44,18 +43,6 @@ NiObject *Create() {
 NiObject *NiPSysDragModifier::CreateObject() {
     AutoMemContext tempMemContext7(MC_GB_PARTICLES, false, __FILE__, __LINE__);
     return new NiPSysDragModifier;
-}
-
-void NiPSysDragModifier::LoadBinary(NiStream &kStream) {
-    NiPSysModifier::LoadBinary(kStream);
-    kStream.ReadLinkID();
-    m_kDragAxis.LoadBinary(kStream);
-    NiBinaryStream *s = &kStream.Istr();
-    s->Read(&m_fPercentage, 4);
-    NiBinaryStream *s2 = &kStream.Istr();
-    s2->Read(&m_fRange, 4);
-    NiBinaryStream *s3 = &kStream.Istr();
-    s3->Read(&m_fFalloff, 4);
 }
 
 void NiPSysDragModifier::LinkObject(NiStream &kStream) {

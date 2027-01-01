@@ -6,6 +6,7 @@ class __declspec(dllexport) bhkCharRigidBodyController;
 class __declspec(dllexport) hknpCharacterRigidBodyListener;
 class __declspec(dllexport) bhkCharRigidBodyControllerCinfo;
 class __declspec(dllexport) hknpBSCharacterRigidBody;
+class __declspec(dllexport) hknpCharacterRigidBody;
 class __declspec(dllexport) hkContactPoint;
 
 #include <xmmintrin.h>
@@ -13,6 +14,8 @@ class __declspec(dllexport) hkContactPoint;
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcharacterrigidbody.h"
 #include "bshavok/bhkcharproxycontroller.h"
 #include "bshavok/bhkcharrigidbodycontroller.h"
@@ -45,6 +48,7 @@ template bool ArrayEqualFunctor<hknpBody const *, hknpBody const *>::operator()(
 template unsigned int BSTArray<bhkCharRigidBodyManager::HandleBumpedCharacterCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(bhkCharRigidBodyManager::HandleBumpedCharacterCmd const &);
 template unsigned int BSTArray<bhkCharRigidBodyManager::HandleBumpedCharacterCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::AddUninitialized();
 template bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template unsigned int BSTEventSource<bhkNonSupportContactEvent>::QNumSinks() const;
 template hknpCharacterRigidBody::ContactPointInfo * hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::begin();
 template hknpCharacterRigidBody::ContactPointInfo * hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::end();
 template hkBool hkLocalArray<hknpCharacterRigidBody::ContactPointInfo>::wasReallocated() const;

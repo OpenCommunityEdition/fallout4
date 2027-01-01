@@ -4,9 +4,13 @@
 #include "game/ai/actor.h"
 #include "game/ai/bgsprocedurecompanionutils.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
+NiPoint3A MakeRearOffsetVector(const Actor &aWarpToTarget, float aDistanceBehind);
 extern SettingT<INISettingCollection> bUseCompanionWarping;
+extern SettingT<INISettingCollection> fDistanceModForInteriorCompanionWarping;
 
 SettingT<INISettingCollection> bUseCompanionWarping("bUseCompanionWarping:Pathfinding", true);
 SettingT<INISettingCollection> bUsePathDerivedCompanionWarping("bUsePathDerivedCompanionWarping:Pathfinding", true);
@@ -35,12 +39,55 @@ void CompanionWarpUtil::ClearFailCount() {
     FramesToSkip = FramesToWaitAfterWarp;
 }
 
+bool CompanionWarpUtil::UpdateTrackerAndCheckIfReadyToRun() {
+    unsigned short count = FramesToSkip;
+    bool retValue = !count;
+    if (count)
+        FramesToSkip = count - 1;
+    return retValue;
+}
+
+bool CompanionWarpUtil::ProcessPathFailureWarpRequest(const Actor &aWarpSubject, const Actor &aWarpToTarget,
+    float aDistanceBehindTarget, bool aCheckLOS) {
+    ++FailCount;
+    if (FailCount >= FailThreshold && bUseCompanionWarping.uValue.b) {
+        float optimalDistanceBehindTarget = aWarpToTarget.GetInterior() ? fDistanceModForInteriorCompanionWarping.uValue.f * aDistanceBehindTarget : aDistanceBehindTarget;
+        NiPoint3A offsetVector = MakeRearOffsetVector(aWarpToTarget, optimalDistanceBehindTarget);
+        return ProcessWarpRequestInternal(aWarpSubject, aWarpToTarget, offsetVector, aCheckLOS);
+    }
+    return false;
+}
+
 bool CompanionWarpUtil::ProcessPathFailureWarpRequest(const Actor &aWarpSubject, const Actor &aWarpToTarget,
                                                       NiPoint3A &aDistanceBehindTarget, bool aCheckLOS) {
     ++FailCount;
     if (FailCount >= FailThreshold && bUseCompanionWarping.Bool())
         return ProcessWarpRequestInternal(aWarpSubject, aWarpToTarget, aDistanceBehindTarget, aCheckLOS);
     return false;
+}
+
+bool CompanionWarpUtil::CheckTargetCellForFollowerWarping(const Actor &aWarpToSubject, const Actor &aWarpToTarget) {
+    if (aWarpToTarget.QIsPlayer()) {
+        if (!aWarpToSubject.IsInPlayerFollowerWarpRestrictedArea()) {
+            TESWorldSpace *pworldspace = aWarpToTarget.GetWorldSpace();
+            TESObjectCELL *pparentcell = aWarpToTarget.GetParentCell();
+            bool ok = false;
+            if (pworldspace) {
+                if (pworldspace->PlayerFollowersCantWarpHere())
+                    ok = true;
+            }
+            if (!ok) {
+                if (!pparentcell)
+                    return true;
+                if (!pparentcell->PlayerFollowersCantWarpHere())
+                    return true;
+            }
+            FailCount = 0;
+            FramesToSkip = FramesToWaitAfterWarp;
+            return false;
+        }
+    }
+    return true;
 }
 
 bool CompanionWarpUtil::CheckIsOutOfLos(const Actor &aLOSTarget) {

@@ -2,6 +2,15 @@
 #include "bscore/bstpointbase.h"
 #include "shared/los/bgslosutilities.h"
 
+void BGSLOSUtilities::SetBit(unsigned char *apBuffer, unsigned int auiBit, bool abValue) {
+    unsigned int uibyte = auiBit >> 3;
+    auiBit &= 7;
+    if (abValue)
+        apBuffer[uibyte] |= static_cast<unsigned char>(1 << auiBit);
+    else
+        apBuffer[uibyte] &= static_cast<unsigned char>(~(1 << auiBit));
+}
+
 bool BGSLOSUtilities::TestBit(unsigned char *apBuffer, unsigned int auiBit) {
     return (apBuffer[auiBit >> 3] & (1 << (auiBit & 7))) != 0;
 }

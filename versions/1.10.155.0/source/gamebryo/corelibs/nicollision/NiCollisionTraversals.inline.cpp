@@ -52,6 +52,7 @@ template bool ArrayEqualFunctor<BSTSmartPointer<NiCollisionTraversals::IFindInte
 template NiCollisionTraversals::IFindIntersections * BSTSmartPointerIntrusiveRefCount<NiCollisionTraversals::IFindIntersections>::Acquire(NiCollisionTraversals::IFindIntersections *);
 template unsigned int BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::Add(NiPick::Record *const &);
+template struct Emit<NiPick::Record * (NiPick::Results::*)(NiAVObject *), &NiPick::Results::AddNew>;
 template unsigned int BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template NiPick::Record * NiTScrapHeapInterface<NiPick::Record>::Allocate(unsigned int);
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);

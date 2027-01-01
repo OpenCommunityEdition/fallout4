@@ -320,29 +320,6 @@ void HUDMessages::UpdateDisplayObject() throw() {
 }
 }   // namespace f4m_140a3ddc0
 
-// @f4 0x140a42a80
-// BSGFxObject::~BSGFxObject
-namespace f4m_140a42a90 {
-uint64_t BSTArray_dtor_12(uint64_t);
-uint64_t Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
-
-uint32_t BSGFxObject_dtor(uint64_t arg1)
-{
-    BSTArray_dtor_12((arg1 + 0x20));
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    if (!((static_cast<uint8_t>((value2 >> 6)) & 1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-        Value_ObjectInterface_ObjectRelease(value4, arg1, value3);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-        return 0;
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    return 0;
-}
-}   // namespace f4m_140a42a90
-
 // @f4 0x140a438d0
 // HUDMessages::`scalar deleting destructor'
 namespace f4m_140a438e0 {

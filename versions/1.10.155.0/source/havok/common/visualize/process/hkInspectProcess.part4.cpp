@@ -637,39 +637,3 @@ hkObj* target_141a8ea10(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141a8ea10
-
-// @f4 0x141a8ec50
-// hkIArchive::read32u   hkiarchive.inl:37
-namespace f4m_141a8ec60 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkIArchive
-{
-public:
-    uint8_t unknown000[0x18];
-    uint8_t m_byteSwap;
-
-    void readArrayGeneric(void* data, int count, int elementSize);
-};
-
-int hkIArchive_read32u(hkIArchive* archive)
-{
-    int t;
-    archive->readArrayGeneric(&t, 4, 1);
-    return t;
-}
-}   // namespace f4m_141a8ec60
-
-// @f4 0x141a8ec80
-// hkIArchive::read64u   hkiarchive.inl:47
-namespace f4m_141a8ec90 {
-void hkIArchive_readArrayGeneric(void* self, void** out, uint32_t count, uint32_t flags);
-
-void* hkIArchive_read64u(void* self)
-{
-    void* result;
-    hkIArchive_readArrayGeneric(self, &result, 8, 1);
-    return result;
-}
-}   // namespace f4m_141a8ec90

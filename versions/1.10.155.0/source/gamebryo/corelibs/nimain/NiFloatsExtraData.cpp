@@ -5,8 +5,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
-NiFloatsExtraData::NiFloatsExtraData(unsigned int uiSize, const float *pfValue) {
-    m_pfValue = 0;
+NiFloatsExtraData::NiFloatsExtraData(unsigned int uiSize, const float *pfValue) : m_pfValue(0) {
     SetArray(uiSize, pfValue);
 }
 

@@ -3,12 +3,24 @@
 #include "game/ai/actorequipmanager.local.h"
 #include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+
+void ObjectEquipParams::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadData(&uiNumber, 4);
+    apLoadGameBuffer->LoadFormID(pEquipSlot);
+    apLoadGameBuffer->LoadFormID(pSlotBeingReplaced);
+    apLoadGameBuffer->LoadData(&bQueueEquip, 1);
+    apLoadGameBuffer->LoadData(&bForceEquip, 1);
+    apLoadGameBuffer->LoadData(&bPlayEquipSounds, 1);
+    apLoadGameBuffer->LoadData(&bApplyNow, 1);
+    apLoadGameBuffer->LoadData(&bExtraWasDeleted, 1);
+}
 
 void ObjectEquipParams::Revert(BGSLoadFormBuffer *apLoadFormBuffer) {
     uiNumber = 1;

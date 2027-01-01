@@ -1620,16 +1620,3 @@ hkObj* target_141937a00(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141937a00
-
-// @f4 0x141937cc0
-// hkFreeList::garbageCollect   hkfreelist.inl:124
-namespace f4m_141937cd0 {
-void hkFreeList_findGarbage(void*);
-void hkFreeList_freeAllFreeBlocks(void*);
-
-void hkFreeList_garbageCollect(void* apArg1)
-{
-    hkFreeList_findGarbage(apArg1);
-    hkFreeList_freeAllFreeBlocks(apArg1);
-}
-}   // namespace f4m_141937cd0

@@ -41,7 +41,6 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "game/interface/interface3drenderer.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
-#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

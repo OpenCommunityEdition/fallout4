@@ -1356,50 +1356,6 @@ uint32_t Find_4(const BSTArray<CombatAttackData, BSTArrayHeapAllocator>& arArray
 }
 }   // namespace f4m_141169bc0
 
-// @f4 0x141169ca0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_82cba00aff8bdf5128d95207c5bdf7ec>,<lambda_e3f12d5f4680b1f8e58861c5243e54dd> >   bgsequipslot.h:126
-namespace f4m_141169cb0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_141169cb0
-
 // @f4 0x141169d70
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,NiPointer<BGSAttackData>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:1505
 namespace f4m_141169d80 {
@@ -1656,32 +1612,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_14116a860
 
-// @f4 0x14116a920
-// BSTArray<CombatAttackData,BSTArrayHeapAllocator>::~BSTArray<CombatAttackData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_14116a930 {
-struct CombatAttackData;  // CombatAttackData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<CombatAttackData, BSTArrayHeapAllocator>
-struct CombatAttackDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CombatAttackDataArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_14116a930
-
 // @f4 0x14116b320
 // CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee,CombatBehaviorContextBase>,AITimer>::`scalar deleting destructor'
 namespace f4m_14116b330 {
@@ -1716,50 +1646,6 @@ void* ScalarDeletingDestructor(CombatStaticBlackboardMember<CombatBehaviorStatic
     return object;
 }
 }   // namespace f4m_14116b330
-
-// @f4 0x14116b3e0
-// CombatAttackData::`scalar deleting destructor'
-namespace f4m_14116b3f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatAttackData_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14116b3f0
-
-// @f4 0x14116b910
-// BSTArray<CombatAttackData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14116b920 {
-struct CombatAttackData;  // CombatAttackData
-
-// BSTArray<CombatAttackData, BSTArrayHeapAllocator>
-struct CombatAttackDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatAttackDataArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_14116b920
 
 // @f4 0x14116c660
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee,CombatBehaviorContextBase> >::LoadGame   combatblackboard.inl:644

@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSNavmesh;
+struct __declspec(dllexport) BSNavmeshTriangle;
+class __declspec(dllexport) BSNavmeshInfo;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -13,6 +15,8 @@ class __declspec(dllexport) BSNavmesh;
 #include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshedgeextrainfo.h"
+#include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"

@@ -6,7 +6,6 @@
 #include "game/ai/actor.h"
 #include "game/misc/calendar.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
-#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/bgsproceduresandbox.h"
 #include "shared/ai/bgsproceduresandbox.local.h"
 #include "shared/ai/iaiworldlocation.h"
@@ -29,14 +28,6 @@ SandBoxTarget::SandBoxTarget() {
     iCachedScore = 0;
     eProcedure = BGSSandbox::PROCEDURE_NONE;
     iFurnitureIndex = 0xFFFFFFFF;
-}
-
-void SandBoxTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&eProcedure), 4);
-    apLoadGameBuffer->LoadData(&iBaseScore, 4);
-    apLoadGameBuffer->LoadData(&iCachedScore, 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&iFurnitureIndex), 4);
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hTarget);
 }
 
 void SandboxFurnitureInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
@@ -103,18 +94,6 @@ SandBoxRefEvalFilter::SandBoxRefEvalFilter(Actor &arActor, TESQuest *apQuest, BG
 
 Actor &SandBoxRefEvalFilter::GetActor() {
     return rActor;
-}
-
-TESQuest *SandBoxRefEvalFilter::GetQuest() {
-    return pQuest;
-}
-
-BGSProcedureSandboxExecState *SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
-    return pPackData;
-}
-
-float SandBoxRefEvalFilter::GetRadius() {
-    return fRadius;
 }
 
 const IAIWorldLocation *SandBoxRefEvalFilter::GetLocation() const {

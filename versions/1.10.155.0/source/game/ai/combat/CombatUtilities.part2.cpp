@@ -522,33 +522,6 @@ bool CombatUtilities::IsActorUsingUnarmed(Actor* apActor)
 }
 }   // namespace f4m_1410b1da0
 
-// @f4 0x1410b3280
-// CombatUtilities::CheckNavmeshLocation   combatutilities.cpp:2038
-namespace f4m_1410b3290 {
-// src: PC_PDB_2019 0x1410b3290
-class BSPathingLocation {
-public:
-    BSPathingLocation(const BSPathingLocation& arLocation);
-    ~BSPathingLocation();
-
-    char data[48];  // src: reasoned (size only)
-};
-
-// src: PC_PDB_2019 0x1410b3290
-class CombatUtilities {
-public:
-    static bool CheckNavmeshLocation(BSPathingLocation& arLocation, float afRadius, unsigned char aucTraversalFlags);
-    static bool CheckNavmeshLocation(const BSPathingLocation& arLocation, float afRadius, unsigned char aucTraversalFlags);
-};
-
-bool CombatUtilities::CheckNavmeshLocation(const BSPathingLocation& arLocation, float afRadius,
-                                           unsigned char aucTraversalFlags)
-{
-    BSPathingLocation location(arLocation);
-    return CheckNavmeshLocation(location, afRadius, aucTraversalFlags);
-}
-}   // namespace f4m_1410b3290
-
 // @f4 0x1410b4710
 // CombatUtilities::CheckNavmeshLineOfSight   combatutilities.cpp:2234
 namespace f4m_1410b4720 {

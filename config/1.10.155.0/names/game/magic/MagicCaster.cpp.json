@@ -392,8 +392,6 @@
 "?FindTargets@MagicCaster@f4m_140c64a20@@QEAAXAEBVNiPoint3@2@PEAVProjectile@2@PEAVTESObjectREFR@2@MM_N3@Z": "?FindTargets@MagicCaster@@QEAAXAEBVNiPoint3@@PEAVProjectile@@PEAVTESObjectREFR@@MM_N3@Z",
 "?FindTargets@MagicCaster@f4m_140c64a20@@QEAAXPEAVExplosion@2@PEAVProjectile@2@@Z": "?FindTargets@MagicCaster@@QEAAXPEAVExplosion@@PEAVProjectile@@@Z",
 "?GetArea@EffectItem@f4m_140c686b0@@QEBAHXZ": "?GetArea@EffectItem@@QEBAHXZ",
-"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_140c69b30@@QEBA?AVCFilter@2@XZ": "?GetCollisionFilterInfo@bhkNPCollisionObject@@QEBA?AVCFilter@@XZ",
-"?GetCollisionGroup@bhkCharacterController@f4m_140c69b30@@QEBAIXZ": "?GetCollisionGroup@bhkCharacterController@@QEBAIXZ",
 "?GetGhost@Actor@f4m_140c69cd0@@QEBA_NXZ": "?GetGhost@Actor@@QEBA_NXZ",
 "?IsValid@ActorTargetCheck@f4m_140c69cd0@@UEAA_NPEAVActor@2@@Z": "?IsValid@ActorTargetCheck@@UEAA_NPEAVActor@@@Z",
 "?IsValid@BSSoundHandle@f4m_140c698e0@@QEBA_NXZ": "?IsValid@BSSoundHandle@@QEBA_NXZ",

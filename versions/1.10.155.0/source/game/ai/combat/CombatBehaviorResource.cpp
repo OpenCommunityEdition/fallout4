@@ -1,9 +1,13 @@
+#include <intrin.h>
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 void CombatBehaviorResource::ForceReleaseResource(CombatBehaviorThread *apThread) {
     if (pOwner == apThread)
@@ -13,6 +17,11 @@ void CombatBehaviorResource::ForceReleaseResource(CombatBehaviorThread *apThread
 void CombatBehaviorResource::SetOwner(CombatBehaviorThread *apThread) {
     if (!pOwner || !apThread->CheckParent(pOwner))
         pOwner = apThread;
+}
+
+CombatBehaviorAcquireResource::~CombatBehaviorAcquireResource() {
+    CombatBehaviorThread *handle = pChildThread;
+    delete handle;
 }
 
 void CombatBehaviorAcquireResource::Exit() {

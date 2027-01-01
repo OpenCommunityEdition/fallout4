@@ -83,8 +83,12 @@ template BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStat
 template BSTSingletonSDMOpStaticBuffer<CombatThreatMap>::BSTSingletonSDMOpStaticBuffer();
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>::SweptShape();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(NiPointer<CombatThreat> *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template AutoRegisterCombatObject<CombatThreatExplosion>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatThreatLOF>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatThreatMelee>::~AutoRegisterCombatObject();

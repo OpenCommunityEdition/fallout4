@@ -33,6 +33,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 #ifdef BETAVERSION
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkGeometry * hkMemoryAllocator::_bufAlloc<hkGeometry>(int &);
+template hkArray<hkGeometry, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkQsTransformf, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkQsTransformf>::hkArrayBase();
 template hkGeometry const & hkArrayBase<hkGeometry>::operator[](int) const;

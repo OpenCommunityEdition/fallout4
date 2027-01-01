@@ -19,16 +19,6 @@ void cleanupLoadedObjecthkMassProperties_f()
 }
 }   // namespace f4m_141df1050
 
-// @f4 0x141df1050
-// hkMassProperties::hkMassProperties   hkinertiatensorcomputer.h:37
-namespace f4m_141df1060 {
-// Returns its argument unchanged.
-void* hkMassProperties_ctor(void* object)
-{
-    return object;
-}
-}   // namespace f4m_141df1060
-
 // @f4 0x142b06b70
 // `dynamic initializer for 'hkMassPropertiesClass''   hkinertiatensorcomputerreflection.cpp:60
 namespace f4m_142b06b80 {

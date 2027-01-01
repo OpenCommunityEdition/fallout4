@@ -10,6 +10,9 @@ class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) BGSProcedureTreeSequenceExecState;
 class __declspec(dllexport) BGSProcedureTreeStackedExecState;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
+#endif
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"

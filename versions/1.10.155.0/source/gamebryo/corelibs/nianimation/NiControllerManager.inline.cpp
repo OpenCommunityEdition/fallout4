@@ -41,9 +41,13 @@ template NiTObjectSet<NiPointer<NiControllerSequence>>::NiTObjectSet(unsigned in
 template NiTPrimitiveSet<NiControllerSequence *>::NiTPrimitiveSet(unsigned int);
 template NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::NiTSet(unsigned int);
 template NiTSet<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::NiTSet(unsigned int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSFixedString, NiControllerSequence *>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, NiControllerSequence *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiControllerSequence *, BSTDefaultScatterTable<BSFixedString, NiControllerSequence *>>>::~BSTHashMapBase();

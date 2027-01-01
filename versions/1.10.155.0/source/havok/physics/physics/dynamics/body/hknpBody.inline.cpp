@@ -5,10 +5,12 @@ struct __declspec(dllexport) hknpMaterialId;
 class __declspec(dllexport) hkQTransformf;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkTransformf;
+class __declspec(dllexport) hkQuaternionf;
 
 #include <xmmintrin.h>
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/qtransform/hkqtransformf.h"
+#include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkpackedvector3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

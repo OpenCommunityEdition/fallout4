@@ -144,78 +144,6 @@ void TES_1400f9190::TES_CreateTextureImage(const char* apfilename, NiPointer<NiT
 }
 }   // namespace f4m_1400f9190
 
-// @f4 0x1400f9260
-// TES::LoadGridCell   tes.cpp:2067
-namespace f4m_1400f9270 {
-struct ExteriorCell
-{
-    uint8_t formData[0x40];
-    uint8_t cellFlags;
-};
-
-struct CellGrid
-{
-    uint8_t gridData[0x48];
-    int32_t centerX;
-    int32_t centerY;
-};
-
-extern int32_t DAT_1436d9b50;
-void TESObjectCELL_GetDataXandY(const ExteriorCell* cell, int32_t* x, int32_t* y);
-void TES_LoadGridCell(CellGrid* grid, int32_t indexX, int32_t indexY, int32_t cellX, int32_t cellY);
-
-void TES_LoadGridCell_2(CellGrid* grid, const ExteriorCell* cell)
-{
-    if (cell->cellFlags & 1)
-    {
-        return;
-    }
-
-    int32_t cellX;
-    int32_t cellY;
-    TESObjectCELL_GetDataXandY(cell, &cellX, &cellY);
-    const int32_t width = DAT_1436d9b50;
-    const int32_t radius = static_cast<uint32_t>(width) / 2;
-    const int32_t indexX = radius - grid->centerX + cellX;
-    const int32_t indexY = radius - grid->centerY + cellY;
-    if (indexX >= 0 && indexX < width && indexY >= 0 && indexY < width)
-    {
-        int32_t updatedX;
-        int32_t updatedY;
-        TESObjectCELL_GetDataXandY(cell, &updatedX, &updatedY);
-        TES_LoadGridCell(grid, indexX, indexY, updatedX, updatedY);
-    }
-}
-}   // namespace f4m_1400f9270
-
-// @f4 0x1400f9300
-// TES::CancelMasterFileLoads   tes.cpp:2885
-namespace f4m_1400f9310 {
-extern void* DAT_1458d0888;
-extern void* pExteriorCellLoader;
-void BGSDynamicPersistenceManager_Pause(void*);
-void ExteriorCellLoader_CancelAllCellLoads(void*);
-
-void TES_CancelMasterFileLoads()
-{
-    ExteriorCellLoader_CancelAllCellLoads(pExteriorCellLoader);
-    BGSDynamicPersistenceManager_Pause(DAT_1458d0888);
-}
-}   // namespace f4m_1400f9310
-
-// @f4 0x1400f9330
-// TES::ResumeMasterFileLoads   tes.cpp:2892
-namespace f4m_1400f9340 {
-extern void* DAT_1458d0888;
-
-void BGSDynamicPersistenceManager_Resume(void* object);
-
-void TES_ResumeMasterFileLoads()
-{
-    BGSDynamicPersistenceManager_Resume(DAT_1458d0888);
-}
-}   // namespace f4m_1400f9340
-
 // @f4 0x1400f9350
 // TES::LoadAllGrass   tes.cpp:10504
 namespace f4m_1400f9360 {
@@ -452,25 +380,6 @@ extern "C" void TES_SaveWorld(void* self, const char* name)
     }
 }
 }   // namespace f4m_1400f9840
-
-// @f4 0x1400f98f0
-// TES::ShowLandBorders   tes.cpp:6941
-namespace f4m_1400f9900 {
-struct StatefulNode;
-extern void* DAT_1458cf080;
-extern void GridCellArray_ShowLandBorders(void* object);
-
-// src: reasoned name; notifies the associated object when this node changes state.
-void SetNodeStateAndNotify(StatefulNode* node, uint8_t state)
-{
-    uint8_t* fields = reinterpret_cast<uint8_t*>(node);
-    if (fields[0xc1] != state) {
-        fields[0xc1] = state;
-        if (DAT_1458cf080 && !*reinterpret_cast<void**>(fields + 0x58))
-            GridCellArray_ShowLandBorders(*reinterpret_cast<void**>(fields + 0x18));
-    }
-}
-}   // namespace f4m_1400f9900
 
 // @f4 0x1400f9920
 // TES::ShowCellNode   tes.cpp:6957

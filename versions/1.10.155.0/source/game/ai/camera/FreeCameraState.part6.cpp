@@ -3,26 +3,6 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x1412452a0
-// FreeCameraState::~FreeCameraState   freecamerastate.cpp:53
-namespace f4m_1412452b0 {
-// src: RTTI
-class BSInputEventUser
-{
-public:
-    BSInputEventUser() {}
-    virtual ~BSInputEventUser();
-
-    void FreeCameraState_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void BSInputEventUser::FreeCameraState_dtor()
-{
-    this->BSInputEventUser::BSInputEventUser();
-}
-}   // namespace f4m_1412452b0
-
 // @f4 0x1412452c0
 // FreeCameraState::Begin   freecamerastate.cpp:58
 namespace f4m_1412452d0 {
@@ -75,73 +55,6 @@ void Begin(FreeCameraStateView* state)
     BSInputEnableManager_ForceUserEventEnabled(DAT_1458d0780, 3, true);
 }
 }   // namespace f4m_1412452d0
-
-// @f4 0x141245360
-// FreeCameraState::End   freecamerastate.cpp:73
-namespace f4m_141245370 {
-extern unsigned char fMovementAxisDeadzone_G[];
-extern float DAT_14379a5d0;
-extern unsigned char fTriggerDeadzone_G[];
-extern float DAT_143846570;
-extern void* DAT_1458d0780;
-extern float DAT_145adaf40;
-extern float DAT_145adaf44;
-
-void BSInputEnableManager_ClearForcedState(void*);
-void SettingHandlerMap_SettingUpdated(void*);
-
-void FreeCameraState_End()
-{
-    DAT_143846570 = DAT_145adaf40;
-    SettingHandlerMap_SettingUpdated(fTriggerDeadzone_G);
-    DAT_14379a5d0 = DAT_145adaf44;
-    SettingHandlerMap_SettingUpdated(fMovementAxisDeadzone_G);
-    BSInputEnableManager_ClearForcedState(DAT_1458d0780);
-}
-}   // namespace f4m_141245370
-
-// @f4 0x141245550
-// FreeCameraState::GetRotation   freecamerastate.cpp:184
-namespace f4m_141245560 {
-// src: modding community (NiMatrix3)
-struct NiMatrix3
-{
-    float entry[3][3];
-};
-
-void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ
-void NiQuaternion_FromRotation(void* rotation, const NiMatrix3* matrix);      // NiQuaternion::FromRotation
-
-// src: RTTI
-class FreeCameraState
-{
-public:
-    void FreeCameraState_GetRotation(void* rotation);
-
-    uint8_t unk00[0x34];
-    float   yaw;   // 0x34
-    float   pitch; // 0x38
-};
-
-// Virtual slot 12: the camera rotation from its pitch and yaw.
-void FreeCameraState::FreeCameraState_GetRotation(void* rotation)
-{
-    NiMatrix3 matrix;
-    NiMatrix3_FromEulerAnglesZXY(&matrix, pitch, yaw, 0.0f);
-    NiQuaternion_FromRotation(rotation, &matrix);
-}
-}   // namespace f4m_141245560
-
-// @f4 0x141245590
-// FreeCameraState::GetTranslation   freecamerastate.cpp:207
-namespace f4m_1412455a0 {
-// src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[10];
-    dest[1] = src[11];
-    dest[2] = src[12];
-}
-}   // namespace f4m_1412455a0
 
 // @f4 0x1412455b0
 // FreeCameraState::SetRotation   freecamerastate.cpp:195
@@ -324,75 +237,6 @@ void FreeCameraState::HandleEvent(const ThumbstickEvent* event) {
     }
 }
 }   // namespace f4m_141245870
-
-// @f4 0x1412458b0
-// FreeCameraState::SaveGame   freecamerastate.cpp:300
-namespace f4m_1412458c0 {
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* src, uint32_t a, uint32_t b, uint32_t c);
-
-struct Src_1412458c0 {
-    uint8_t unk00[0x28];
-    float f28;
-    float f2c;
-    float f30;
-    uint8_t unk34[8];
-    uint8_t unk3c[0x18];
-    uint16_t u54;
-    uint8_t u56;
-    uint8_t u57;
-};
-
-struct Dst_1412458c0 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void FreeCameraState_SaveGame(Src_1412458c0* src, Dst_1412458c0* dst)
-{
-    uint32_t idx = dst->size + 0xc;
-    float f28 = src->f28;
-    float f2c = src->f2c;
-    float f30 = src->f30;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    uint8_t* p = dst->data + dst->size;
-    *reinterpret_cast<float*>(p) = f28;
-    *reinterpret_cast<float*>(p + 4) = f2c;
-    *reinterpret_cast<float*>(p + 8) = f30;
-    dst->size = idx;
-
-    BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk34, 8, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk3c, 8, 4, 0);
-
-    uint32_t idx2 = dst->size + 2;
-    uint16_t v54 = src->u54;
-    if (idx2 > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx2);
-    }
-    *reinterpret_cast<uint16_t*>(dst->data + dst->size) = v54;
-    dst->size = idx2;
-
-    uint32_t idx3 = idx2 + 1;
-    uint8_t v56 = src->u56;
-    if (idx3 > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx3);
-    }
-    *(dst->data + dst->size) = v56;
-    dst->size = idx3;
-
-    uint32_t idx4 = idx3 + 1;
-    uint8_t v57 = src->u57;
-    if (idx4 > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx4);
-    }
-    *(dst->data + dst->size) = v57;
-    dst->size = idx4;
-}
-}   // namespace f4m_1412458c0
 
 // @f4 0x1412459f0
 // FreeCameraState::LoadGame   freecamerastate.cpp:312

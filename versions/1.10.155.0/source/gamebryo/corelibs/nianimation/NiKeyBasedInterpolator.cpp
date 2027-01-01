@@ -5,18 +5,16 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-NiKeyBasedInterpolator::NiKeyBasedInterpolator() {
-}
+NiKeyBasedInterpolator::NiKeyBasedInterpolator() {}
 
-NiKeyBasedInterpolator::~NiKeyBasedInterpolator() {
-}
+NiKeyBasedInterpolator::~NiKeyBasedInterpolator() {}
 
 NiAnimationKey *NiKeyBasedInterpolator::GetAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize,
-    unsigned short usChannel) const {
-    uiNumKeys = const_cast<NiKeyBasedInterpolator *>(this)->GetKeyCount(usChannel);
-    eType = const_cast<NiKeyBasedInterpolator *>(this)->GetKeyType(usChannel);
-    ucSize = const_cast<NiKeyBasedInterpolator *>(this)->GetKeyStride(usChannel);
-    return const_cast<NiKeyBasedInterpolator *>(this)->GetKeyArray(usChannel);
+                                                unsigned short usChannel) const {
+    uiNumKeys = GetKeyCount(usChannel);
+    eType = GetKeyType(usChannel);
+    ucSize = GetKeyStride(usChannel);
+    return GetKeyArray(usChannel);
 }
 
 void NiKeyBasedInterpolator::CopyMembers(NiKeyBasedInterpolator *pkDest, NiCloningProcess &kCloning) {

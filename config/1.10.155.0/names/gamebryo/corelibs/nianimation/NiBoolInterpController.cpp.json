@@ -5,5 +5,11 @@
 "?NiRTTI_ctor@f4m_142af22f0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiSingleInterpController_ms_RTTI@f4m_142af22f0@@3UTypeInfo@1@A": "?ms_RTTI@NiSingleInterpController@@2VNiRTTI@@B",
 "?init_ms_RTTI@f4m_142af22f0@@YAXXZ": "`dynamic initializer for 'NiBoolInterpController::ms_RTTI''"
+},
+"2": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?NiBoolInterpController_SynchronizePoseInterpolator@f4m_141c55730@@YAXPEA_J0@Z": "?SynchronizePoseInterpolator@NiBoolInterpController@@UEAAXPEAVNiInterpolator@@G@Z",
+"?NiBoolInterpolator_SetPoseValue@f4m_141c55730@@YAX_K0@Z": "?SetPoseValue@NiBoolInterpolator@@QEAAX_N@Z",
+"?NiBoolInterpolator_ms_RTTI@f4m_141c55730@@3PAEA": "?ms_RTTI@NiBoolInterpolator@@2VNiRTTI@@B"
 }
 }

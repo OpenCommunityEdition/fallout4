@@ -24,6 +24,7 @@ template void BSPointerListBase<BSTempEffectDebris *>::AddHead(BSTempEffectDebri
 template void BSListBase<BSTempEffectDebris *>::AddNodeHead(BSListItem<BSTempEffectDebris *> *);
 template void BSPointerListBase<BSTempEffectDebris *>::DeleteItem(BSListItem<BSTempEffectDebris *> *);
 template BSTempEffectDebris *const & BSPointerListBase<BSTempEffectDebris *>::Get(void *) const;
+template BSTempEffectDebris *const & BSPointerListBase<BSTempEffectDebris *>::GetPrev(void *&) const;
 template void * BSListBase<BSTempEffectDebris *>::GetPrevPos(void *) const;
 template unsigned int BSListBase<BSTempEffectDebris *>::GetSize() const;
 template void * BSListBase<BSTempEffectDebris *>::GetTailPos() const;

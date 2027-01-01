@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLOSGenLOSArray.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSLOSGenerator;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpoint3.h"
 #include "bscore/bstpointbase.h"
@@ -8,6 +12,7 @@
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/los/bgslosgenerator.h"
 #include "shared/los/bgslosgenparalleltaskmanager.h"
 #include "shared/los/bgslosgenquadgrid.h"
 #endif

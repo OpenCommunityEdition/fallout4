@@ -51,7 +51,9 @@ template BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCo
 template BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(AddonLoopingSoundEntry *);
 template ConcreteFormFactory<BGSAddonNode, 97>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSAddonNode, 97, 41, 6>::ConcreteObjectFormFactory(char const *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSAddonNodeSoundHandleExtra *, BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSAddonNodeSoundHandleExtra *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra *, BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra *, BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra *, BSTSmartPointer<AddonLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<AddonLoopingSoundEntry *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<AddonLoopingSoundEntry *>::~BSTArrayConstIterator();
 template BSTArrayIterator<AddonLoopingSoundEntry *>::~BSTArrayIterator();

@@ -20,184 +20,6 @@
 #include <float.h>
 #include <cstdint>
 
-// @f4 0x1408ab410
-// CombatCoveredPath::CombatCoveredPath   combatcoveredpath.cpp:100
-namespace f4m_1408ab420 {
-extern long NiRefObject_ms_uiObjects;
-
-class NiRefObject
-{
-public:
-    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual void* DeleteThis(uint32_t flags);
-
-    long refCount;
-};
-
-class CombatObjectBase : public NiRefObject
-{
-public:
-    CombatObjectBase() {}
-};
-
-class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
-class CombatObjectSaveLoadManager;
-
-template <class T, class Manager, class SaveBuffer, class LoadBuffer>
-class CombatObjectT : public CombatObjectBase
-{
-public:
-    CombatObjectT() {}
-};
-
-class CombatObject;
-
-class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>
-{
-public:
-    CombatObject() {}
-};
-
-class CombatPath : public CombatObject
-{
-public:
-    CombatPath() : unk10(0), unk30(0)
-    {
-        unk20[0] = -3.402823466e+38F;
-        unk20[1] = -3.402823466e+38F;
-        unk20[2] = -3.402823466e+38F;
-        unk20[3] = -3.402823466e+38F;
-        unk38 = 0;
-    }
-
-    uint32_t unk10;
-    void* unk18;
-    float unk20[4];
-    void* unk30;
-    uint32_t unk38;
-};
-
-struct PathLinks
-{
-    PathLinks() : unk00(0), unk08(0), unk10(0), unk18(0) {}
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
-struct PathPointer
-{
-    PathPointer() : object(0) {}
-    void* object;
-};
-struct FloatPair
-{
-    FloatPair() : unk00(-3.402823466e+38F), unk04(-3.402823466e+38F) {}
-    float unk00;
-    float unk04;
-};
-// src: RTTI
-class CombatCoveredPath : public CombatPath
-{
-public:
-    CombatCoveredPath();
-    void* unk40;
-    PathLinks unk48;
-    PathPointer unk68;
-    FloatPair unk70;
-};
-CombatCoveredPath::CombatCoveredPath()
-{
-}
-}   // namespace f4m_1408ab420
-
-// @f4 0x1408ab490
-// CombatCoveredPath::CombatCoveredPath   combatcoveredpath.cpp:107
-namespace f4m_1408ab4a0 {
-struct Actor;
-
-struct AITimer
-{
-    uint32_t mTime;
-    uint32_t mLastUpdateTime;
-};
-
-struct CombatCoveredPath
-{
-    void* vftable;
-    __declspec(align(64)) uint32_t eInternalState;
-    void* spCoveredPath;
-    void* spCoverLocation;
-    void* spCoverSearchResult;
-    void* spAimController;
-    void* spSuppressiveFireBehavior;
-    AITimer CoverTimer;
-};
-
-extern unsigned char DAT_142d0e938[];
-void CombatPath_ctor(void*, Actor*, uint64_t);
-
-void* CombatCoveredPath_ctor(CombatCoveredPath* apThis, Actor* apActor, uint64_t aParameters)
-{
-    CombatPath_ctor(apThis, apActor, aParameters);
-    apThis->vftable = DAT_142d0e938;
-    apThis->eInternalState = 0;
-    apThis->spCoveredPath = 0;
-    apThis->spCoverLocation = 0;
-    apThis->spCoverSearchResult = 0;
-    (&apThis->spAimController)[0] = 0;
-    apThis->spSuppressiveFireBehavior = 0;
-    void* result = apThis;
-    apThis->CoverTimer.mTime = 0xff7fffff;
-    apThis->CoverTimer.mLastUpdateTime = 0xff7fffff;
-    return result;
-}
-}   // namespace f4m_1408ab4a0
-
-// @f4 0x1408ab4e0
-// CombatCoveredPath::~CombatCoveredPath   combatcoveredpath.cpp:112
-namespace f4m_1408ab4f0 {
-struct RefCountedObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;
-
-    void Release()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-void CombatCoveredPath_LeaveCoverLocation(void* self);
-void CombatPath_dtor(void* self);
-
-struct CombatCoveredPath {
-    virtual ~CombatCoveredPath();
-    unsigned char baseData[0x40];
-    RefCountedObject* member48;
-    RefCountedObject* member50;
-    RefCountedObject* member58;
-    RefCountedObject* member60;
-    RefCountedObject* member68;
-};
-
-// src: RTTI (vtable ??_7CombatCoveredPath@@6B@; dtor symbol ??1CombatCoveredPath@@UEAA@XZ)
-CombatCoveredPath::~CombatCoveredPath()
-{
-    CombatCoveredPath_LeaveCoverLocation(this);
-    if (member68) member68->Release();
-    if (member60) member60->Release();
-    if (member58) member58->Release();
-    if (member50) member50->Release();
-    if (member48) member48->Release();
-    CombatPath_dtor(this);
-}
-}   // namespace f4m_1408ab4f0
-
 // @f4 0x1408ab580
 // CombatCoveredPath::Update   combatcoveredpath.cpp:119
 namespace f4m_1408ab590 {
@@ -369,121 +191,6 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
     CombatCoveredPath_BeginPath(apThis);
 }
 }   // namespace f4m_1408ab660
-
-// @f4 0x1408ab6d0
-// CombatCoveredPath::SetSpeed   combatcoveredpath.cpp:609
-namespace f4m_1408ab6e0 {
-// src: reasoned name. The listener told about changes (virtual slots 13 and 14).
-class ChangeListener {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void SetValue(float value);    // 0D (reasoned name)
-    virtual void SetState(uint32_t state);  // 0E (reasoned name)
-};
-
-// src: reasoned name. An object with a listener at +0x48.
-struct ListenedObject {
-    char unk00[0x48];
-    ChangeListener* listener;  // 48
-};
-
-void CombatPath_SetSpeed(ListenedObject* object, uint32_t state);  // sets the state
-
-// src: reasoned name. Sets the state and tells the listener, when there is one.
-void CombatCoveredPath_SetSpeed(ListenedObject* object, uint32_t state)
-{
-    CombatPath_SetSpeed(object, state);
-    if (object->listener) {
-        object->listener->SetState(state);
-    }
-}
-}   // namespace f4m_1408ab6e0
-
-// @f4 0x1408ab710
-// CombatCoveredPath::SetSpeed   combatcoveredpath.cpp:618
-namespace f4m_1408ab720 {
-// src: reasoned name. The listener told about changes (virtual slots 13 and 14).
-class ChangeListener {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void SetValue(float value);    // 0D (reasoned name)
-    virtual void SetState(uint32_t state);  // 0E (reasoned name)
-};
-
-// src: reasoned name. An object with a listener at +0x48.
-struct ListenedObject {
-    char unk00[0x48];
-    ChangeListener* listener;  // 48
-};
-
-void CombatPath_SetSpeed_2(ListenedObject* object, float value);  // sets the value
-
-// src: reasoned name. Sets the value and tells the listener, when there is one.
-void CombatCoveredPath_SetSpeed_2(ListenedObject* object, float value)
-{
-    CombatPath_SetSpeed_2(object, value);
-    if (object->listener) {
-        object->listener->SetValue(value);
-    }
-}
-}   // namespace f4m_1408ab720
-
-// @f4 0x1408ab750
-// CombatCoveredPath::SetAccelerationDecelerationMult   combatcoveredpath.cpp:628
-namespace f4m_1408ab760 {
-struct CombatPath;
-
-struct PathFollower
-{
-    struct Dispatch
-    {
-        void (*operations[15])();
-        void (*update)(PathFollower* follower, float elapsed, float movement);
-    };
-
-    const Dispatch* dispatch;
-};
-
-struct CombatPath
-{
-    uint8_t pathState[0x48];
-    PathFollower* follower;
-};
-
-void CombatPath_SetAccelerationDecelerationMult(CombatPath* path, float elapsed, float movement);
-
-void CombatCoveredPath_SetAccelerationDecelerationMult(CombatPath* path, float elapsed, float movement)
-{
-    CombatPath_SetAccelerationDecelerationMult(path, elapsed, movement);
-    PathFollower* follower = path->follower;
-    if (follower)
-        follower->dispatch->update(follower, elapsed, movement);
-}
-}   // namespace f4m_1408ab760
 
 // @f4 0x1408ab7a0
 // CombatCoveredPath::GetPathDestination   combatcoveredpath.cpp:638
@@ -1529,62 +1236,6 @@ extern "C" void CombatCoveredPath_Repath(Cls_1408aced0* self)
 }
 }   // namespace f4m_1408aced0
 
-// @f4 0x1408acf20
-// CombatCoveredPath::RetryPath   combatcoveredpath.cpp:540
-namespace f4m_1408acf30 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x14];
-	unsigned int u14;
-	char pad18[0x10];
-	float f28;
-	float f2c;
-	char pad30[0x10];
-	unsigned int u40;
-};
-
-extern float AITimer_fTimer;
-unsigned char CombatPath_CanRetryPath();
-void CombatPath_SetState(Object*, unsigned int);
-unsigned char CombatPath_StartRetryWaitTimer(Object*);
-void CombatCoveredPath_Repath(Object*);
-
-void CombatCoveredPath_RetryPath(Object* apThis)
-{
-	if (apThis->u40 != 9)
-	{
-	unsigned char r0 = CombatPath_CanRetryPath();
-	if (!(unsigned char)r0)
-	{
-	CombatPath_SetState(apThis, 6);
-	apThis->u40 = 6;
-	return;
-	}
-	}
-	if (apThis->u40 == 7)
-	{
-	unsigned char r2 = CombatPath_StartRetryWaitTimer(apThis);
-	unsigned int v0 = (unsigned char)r2 ? 9 : 6;
-	unsigned int v1;
-	v1 = 6;
-	if ((v0) != 6)
-	{
-	v1 = apThis->u14;
-	}
-	CombatPath_SetState(apThis, v1);
-	apThis->u40 = v0;
-	return;
-	}
-	float v2 = AITimer_fTimer - apThis->f28;
-	if ((v2) >= apThis->f2c)
-	{
-	CombatCoveredPath_Repath(apThis);
-	}
-}
-}   // namespace f4m_1408acf30
-
 // @f4 0x1408acfd0
 // CombatCoveredPath::LeaveCoverLocation   combatcoveredpath.cpp:554
 namespace f4m_1408acfe0 {
@@ -1850,25 +1501,6 @@ bool CombatFilter::CombatCoveredPath_ShouldPeek(Actor* actor) {
 }
 }   // namespace f4m_1408ad0f0
 
-// @f4 0x1408ad570
-// CombatCoveredPath::SetStates   combatcoveredpath.cpp:573
-namespace f4m_1408ad580 {
-struct ValueRecord
-{
-    uint8_t unk00[0x40];
-    uint32_t value;  // 0x40
-};
-
-void CombatPath_SetState(ValueRecord* record, void* source);
-
-// Fills the record from source, then stores value at 0x40.
-void CombatCoveredPath_SetStates(ValueRecord* record, void* source, uint32_t value)
-{
-    CombatPath_SetState(record, source);
-    record->value = value;
-}
-}   // namespace f4m_1408ad580
-
 // @f4 0x1408ad5c0
 // CombatCoveredPathParameters::SaveGame   combatcoveredpath.cpp:775
 namespace f4m_1408ad5d0 {
@@ -1923,22 +1555,6 @@ void CombatCoveredPathParameters::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
   apSaveGameBuffer->Put(uiCoverKey);
 }
 }   // namespace f4m_1408ad5d0
-
-// @f4 0x1408ad690
-// CombatCoveredPathParameters::LoadGame   combatcoveredpath.cpp:785
-namespace f4m_1408ad6a0 {
-// CombatCoveredPathParameters_LoadGame: writes the four 32-bit components of a value to a byte stream,
-// advancing the stream's write position after each component.
-void BGSLoadGameBuffer_LoadDataEndian(void* dest, const void* src, uint32_t size, uint32_t count);
-
-void CombatCoveredPathParameters_LoadGame(const uint32_t* src, void* dest)
-{
-    BGSLoadGameBuffer_LoadDataEndian(dest, &src[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(dest, &src[1], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(dest, &src[2], 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(dest, &src[3], 4, 4);
-}
-}   // namespace f4m_1408ad6a0
 
 // @f4 0x1408ad7a0
 // CombatPathRequestCovered::SaveGame   combatcoveredpath.cpp:820
@@ -2043,35 +1659,6 @@ uint64_t CombatPathRequestCovered_LoadGame(uint64_t arg1, uint64_t arg2, uint64_
 }
 }   // namespace f4m_1408ad870
 
-// @f4 0x1408ad8f0
-// CombatPathingRequestCovered::CombatPathingRequestCovered   combatcoveredpath.cpp:903
-namespace f4m_1408ad900 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x160];
-	volatile unsigned __int64 u168;
-	volatile unsigned __int64 u170;
-	volatile unsigned __int64 u178;
-	volatile unsigned __int64 u180;
-	volatile unsigned int u188;
-};
-extern void* DAT_142d0ea48[];
-void CombatPathingRequest_ctor(Object* apThis);
-
-Object* CombatPathingRequestCovered_ctor(Object* apThis)
-{
-	CombatPathingRequest_ctor(apThis);
-	apThis->pVtable = DAT_142d0ea48;
-	apThis->u168 = 0;
-	apThis->u170 = 0;
-	apThis->u178 = 0;
-	apThis->u180 = 0;
-	apThis->u188 = 0xffffffff;
-	return apThis;
-}
-}   // namespace f4m_1408ad900
-
 // @f4 0x1408ada50
 // CombatPathingRequestCovered::SetupSearch   combatcoveredpath.cpp:913
 namespace f4m_1408ada60 {
@@ -2128,30 +1715,6 @@ bool PackageOwner::CombatPathingRequestCovered_SetupSearch(PackageData* data) {
     return started;
 }
 }   // namespace f4m_1408ada60
-
-// @f4 0x1408adae0
-// CombatPathingRequestCovered::FinishedSearch   combatcoveredpath.cpp:943
-namespace f4m_1408adaf0 {
-void CombatPathingRequest_FinishedSearch();
-
-void CombatPathingRequestCovered_FinishedSearch(void)
-{
-    CombatPathingRequest_FinishedSearch();
-    return;
-}
-}   // namespace f4m_1408adaf0
-
-// @f4 0x1408adaf0
-// CombatPathingRequestCovered::FinishedBuilding   combatcoveredpath.cpp:969
-namespace f4m_1408adb00 {
-void CombatPathingRequest_FinishedBuilding();
-
-void CombatPathingRequestCovered_FinishedBuilding(void)
-{
-    CombatPathingRequest_FinishedBuilding();
-    return;
-}
-}   // namespace f4m_1408adb00
 
 // @f4 0x1408adb00
 // CombatPathingRequestCovered::SetData   combatcoveredpath.cpp:930
@@ -2326,37 +1889,6 @@ uint32_t CombatPathingRequestCovered_GetType(void* owner)
     return DAT_145a5ce40;
 }
 }   // namespace f4m_1408addd0
-
-// @f4 0x1408ade20
-// CombatPathBuilderCovered::CombatPathBuilderCovered   combatcoveredpath.cpp:1045
-namespace f4m_1408ade30 {
-extern char DAT_142d0eb08;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void CombatPathBuilder_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object)
-{
-    CombatPathBuilder_ctor(object);
-    object->vtable = &DAT_142d0eb08;
-    return object;
-}
-}   // namespace f4m_1408ade30
-
-// @f4 0x1408aef70
-// CombatPathBuilderCovered::CreateNavmeshSearch   combatcoveredpath.cpp:1231
-namespace f4m_1408aef80 {
-class CombatPathBuilderCovered;
-
-int CombatPathBuilderCovered_CreateNavmeshSearch(const CombatPathBuilderCovered*)
-{
-    return 0;
-}
-}   // namespace f4m_1408aef80
 
 // @f4 0x1408af1d0
 // CombatCoveredPathDebugData::GetObjectType   combatcoveredpath.cpp:92
@@ -6923,108 +6455,6 @@ CombatPathRequestCovered::~CombatPathRequestCovered() throw()
 }
 }   // namespace f4m_1408b39d0
 
-// @f4 0x1408b3aa0
-// CombatPathingRequestCovered::~CombatPathingRequestCovered
-#pragma push_macro("CombatPathingRequest_1408b3ab0")
-#pragma push_macro("Container_1408b3ab0")
-#pragma push_macro("MemoryManager_1408b3ab0")
-namespace f4m_1408b3ab0 {
-// addr: 0x1408b3ab0
-// src: Fallout CombatPathingRequestCovered destructor (PC_PDB_2019 0x1408b3ab0)
-
-#define MemoryManager_1408b3ab0 MemoryManager
-#define Container_1408b3ab0 Container14249c4f0
-#define CombatPathingRequest_1408b3ab0 CombatPathingRequest
-
-template <class T> struct BSTSmartPointer_1408b3ab0;
-
-class MemoryManager_1408b3ab0
-{
-    template <class T> friend struct BSTSmartPointer_1408b3ab0;
-protected:
-    static void UpdateInitState(char* aManager, unsigned int* aState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager_1408b3ab0 DAT_1438cc980;
-
-struct Container_1408b3ab0
-{
-    long uiRefCount;
-    ~Container_1408b3ab0();
-};
-
-struct CombatCoverSearch_1408b3ab0
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
-    long uiRefCount;
-};
-
-template <class T>
-struct BSTSmartPointer_1408b3ab0
-{
-    T* pPtr;
-    ~BSTSmartPointer_1408b3ab0()
-    {
-        T* p = pPtr;
-        if (p)
-        {
-            uint32_t newCount = _InterlockedDecrement(&p->uiRefCount);
-            if (newCount == 0)
-            {
-                p->~T();
-                if (DAT_1438cce00 != 2)
-                    MemoryManager_1408b3ab0::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
-                DAT_1438cc980.Deallocate(p, false);
-            }
-        }
-    }
-};
-
-template <class T>
-struct NiPointer_1408b3ab0
-{
-    T* pObject;
-    ~NiPointer_1408b3ab0()
-    {
-        T* p = pObject;
-        if (p)
-        {
-            uint32_t newCount = _InterlockedDecrement(&p->uiRefCount);
-            if (newCount == 0)
-                p->DeleteThis();
-        }
-    }
-};
-
-struct __declspec(novtable) CombatPathingRequest_1408b3ab0
-{
-    char pad008[0x160];
-    virtual ~CombatPathingRequest_1408b3ab0();
-};
-
-struct CombatPathingRequestCovered_1408b3ab0 : CombatPathingRequest_1408b3ab0
-{
-    NiPointer_1408b3ab0<CombatCoverSearch_1408b3ab0> spCoverSearch;
-    BSTSmartPointer_1408b3ab0<Container_1408b3ab0> spSolution;
-
-    void CombatPathingRequestCovered_dtor();
-};
-
-void CombatPathingRequestCovered_1408b3ab0::CombatPathingRequestCovered_dtor()
-{
-    spSolution.~BSTSmartPointer_1408b3ab0<Container_1408b3ab0>();
-    spCoverSearch.~NiPointer_1408b3ab0<CombatCoverSearch_1408b3ab0>();
-    CombatPathingRequest_1408b3ab0::~CombatPathingRequest_1408b3ab0();
-}
-}   // namespace f4m_1408b3ab0
-#pragma pop_macro("CombatPathingRequest_1408b3ab0")
-#pragma pop_macro("Container_1408b3ab0")
-#pragma pop_macro("MemoryManager_1408b3ab0")
-
 // @f4 0x1408b3c20
 // NiPointer<CombatCoverLocation>::operator=   nismartpointer.h:155
 namespace f4m_1408b3c30 {
@@ -8214,30 +7644,6 @@ CombatPathT_Path_RequestCovered_DestinationNone* CombatPathT_Path_RequestCovered
 }
 }   // namespace f4m_1408b4a70
 
-// @f4 0x1408b4ae0
-// CombatCoveredPath::`scalar deleting destructor'
-namespace f4m_1408b4af0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatCoveredPath_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatCoveredPath_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatCoveredPath_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408b4af0
-
 // @f4 0x1408b4b40
 // CombatCoveredPathDebugData::`scalar deleting destructor'
 namespace f4m_1408b4b50 {
@@ -8261,54 +7667,6 @@ void* CombatCoveredPathDebugData_scalar_deleting_destructor(void* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_1408b4b50
-
-// @f4 0x1408b4ba0
-// CombatPathBuilderCovered::`scalar deleting destructor'
-namespace f4m_1408b4bb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatPathBuilder_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatPathBuilderCovered_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatPathBuilder_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408b4bb0
-
-// @f4 0x1408b4c00
-// CombatPathingRequestCovered::`scalar deleting destructor'
-namespace f4m_1408b4c10 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatPathingRequestCovered_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatPathingRequestCovered_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatPathingRequestCovered_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1408b4c10
 
 // @f4 0x1408b4c60
 // CombatPathingSearchArea::`scalar deleting destructor'
@@ -14578,35 +13936,6 @@ void Array::BSTArray_SetAllocSize(uint32_t count)
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
 }
 }   // namespace f4m_1408be7f0
-
-// @f4 0x1408be8b0
-// CombatPathingSearchPolicyCovered::SetData   combatcoveredpath.cpp:866
-namespace f4m_1408be8c0 {
-// src: reasoned name. Three 32-bit words (a point or direction).
-struct ThreeWords {
-    uint32_t x;  // 00
-    uint32_t y;  // 04
-    uint32_t z;  // 08
-};
-
-float NiPoint3_GetZAngleFromVector(const void* direction);  // the heading of a direction
-
-// src: reasoned name. An object with a position at +0x18 and a heading at +0x24.
-struct PositionAndHeading {
-    char unk00[0x18];
-    ThreeWords position;  // 18
-    float heading;        // 24
-};
-
-// src: reasoned name. Sets the position and the heading from the direction.
-void CombatPathingSearchPolicyCovered_SetData(PositionAndHeading* object, const ThreeWords* position, const void* direction)
-{
-    object->position.x = position->x;
-    object->position.y = position->y;
-    object->position.z = position->z;
-    object->heading = NiPoint3_GetZAngleFromVector(direction);
-}
-}   // namespace f4m_1408be8c0
 
 // @f4 0x1408be960
 // CombatPathingRequest::SetSearchArea   combatpathingrequest.h:149

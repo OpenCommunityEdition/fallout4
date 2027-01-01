@@ -1491,50 +1491,6 @@ int BSTArray_ForEach(ElementArray* array, Context* context)
 }
 }   // namespace f4m_140704e40
 
-// @f4 0x140704f30
-// BGSEquipSlot::ForEachBaseSlot<<lambda_6de19dfe36d615ea96ce9e7b43abd9c7>,<lambda_650ba21a67142562768d497462101141> >   bgsequipslot.h:126
-namespace f4m_140704f40 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140704f40
-
 // @f4 0x140705000
 // AIProcess::ForEachEquippedItem<<lambda_04b6ef105248d523f93545b1ef5017ad> >   aiprocess.h:1438
 namespace f4m_140705010 {

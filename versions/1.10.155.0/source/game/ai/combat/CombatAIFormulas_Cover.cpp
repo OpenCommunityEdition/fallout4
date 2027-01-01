@@ -1,11 +1,17 @@
 #include "bsmain/setting.h"
 #include "game/ai/actor.h"
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combataiformulas.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatstate.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireChanceBonusLastAttackedTime;
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireChanceBonusMult;
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireChanceMax;
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireChanceMid;
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireChanceMin;
 extern SettingT<GameSettingCollection> fCombatCoverBlindFireTimeMax;
 extern SettingT<GameSettingCollection> fCombatCoverBlindFireTimeMin;
 namespace BSRandom { float Float(float, float); }
@@ -67,6 +73,17 @@ float CombatAIFormulas::CalcCoverAttackStopChance(Actor *apActor) {
         return 0.0f;
     }
     return 0.0f;
+}
+
+float CombatAIFormulas::CalcCoverBlindFireChance(Actor *apActor) {
+    float fdefensiveMultOffset = Interpolate(CalcDefensiveMultOffset(apActor), fCombatCoverBlindFireChanceMin.uValue.f,
+        fCombatCoverBlindFireChanceMid.uValue.f, fCombatCoverBlindFireChanceMax.uValue.f);
+    if (apActor->QCombatController()) {
+        AITimeStamp stamp = apActor->QCombatController()->GetCombatState()->GetLastAttackedTimeStamp();
+        if (stamp.ElapsedTime() < fCombatCoverBlindFireChanceBonusLastAttackedTime.uValue.f)
+            fdefensiveMultOffset *= fCombatCoverBlindFireChanceBonusMult.uValue.f;
+    }
+    return fdefensiveMultOffset;
 }
 
 float CombatAIFormulas::CalcCoverBlindFireTime() {

@@ -6,6 +6,7 @@
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapfunction.h"
@@ -29,6 +30,7 @@
 #include "game/script/eventhandlers/bgsgamescriptinventoryeventhandler.local.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template std::_Tuple_val<BSScrapArray<BSScript::Variable> &>::_Tuple_val(BSScrapArray<BSScript::Variable> &);
 template std::_Tuple_val<std::_Ph<1>>::_Tuple_val(std::_Ph<1> &);
@@ -75,8 +77,13 @@ template std::tuple<TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil,
 template std::tuple<TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::tuple(std::tuple<TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> const &);
 template std::tuple<std::_Ph<1>, TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::tuple(std::tuple<std::_Ph<1>, TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template std::tuple<std::_Ph<1>, TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::tuple(std::tuple<std::_Ph<1>, TESObjectREFR *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> const &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>>::~BSTDefaultScatterTable();
+template BSTEventSink<HolotapeChatterEvent>::~BSTEventSink();
+template BSTEventSink<HolotapePlayEvent>::~BSTEventSink();
+template BSTEventSink<TESEquipEvent>::~BSTEventSink();
 template BSTHashMap<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>>>>::~BSTHashMapBase();
 template BSTScatterTable<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();

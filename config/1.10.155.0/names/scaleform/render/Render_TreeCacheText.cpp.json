@@ -72,9 +72,6 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "6": {
-"?Render_TreeCacheText_GetMesh@f4m_142457820@@YAHXZ": "?GetMesh@TreeCacheText@Render@Scaleform@@UEAAPEAVMeshBase@23@XZ",
-"?Render_TreeCacheText_GetNode@f4m_142457850@@YAPEAXPEAUUnkObject@1@@Z": "?GetNode@TreeCacheText@Render@Scaleform@@QEBAPEAVTreeText@23@XZ",
-"?Render_TreeCacheText_RemoveMesh@f4m_1424579b0@@YAXXZ": "?RemoveMesh@TreeCacheText@Render@Scaleform@@UEAAXXZ",
 "?Render_TreeCacheText_UpdateCache@f4m_1424579c0@@YAXPEAUObject@1@PEAUArg1@1@G@Z": "?UpdateCache@TreeCacheText@Render@Scaleform@@QEAAXPEAVTreeCacheContainer@23@G@Z",
 "?Render_TreeCacheText_forceUpdateImages@f4m_142458340@@YAXPEAVObject@1@@Z": "?forceUpdateImages@TreeCacheText@Render@Scaleform@@MEAAXXZ",
 "DAT_143029ed0": "??_7TreeCacheText@Render@Scaleform@@6B@",

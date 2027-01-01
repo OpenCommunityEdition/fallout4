@@ -255,28 +255,6 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
 }
 }   // namespace f4m_1406335e0
 
-// @f4 0x1406338a0
-// HavokFileStreambufReader::read   havokstream.cpp:714
-namespace f4m_1406338b0 {
-class DispatchInterface1406338b0_13 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
-};
-
-uint64_t HavokFileStreambufReader_read(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1406338b0_13*>(value1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    return callResult1;
-}
-}   // namespace f4m_1406338b0
-
 // @f4 0x1406338d0
 // HavokFileStreambufReader::seek   havokstream.cpp:726
 namespace f4m_1406338e0 {
@@ -396,29 +374,6 @@ Object* HavokFileStreambufWriter_ctor(Object* apThis, unsigned __int64 auiArg1)
 	return apThis;
 }
 }   // namespace f4m_140633990
-
-// @f4 0x140633a90
-// HavokFileStreambufWriter::write   havokstream.cpp:796
-namespace f4m_140633aa0 {
-class DispatchInterface140633aa0_13 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
-};
-
-uint64_t HavokFileStreambufWriter_write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface140633aa0_13*>(value1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    return callResult1;
-}
-}   // namespace f4m_140633aa0
 
 // @f4 0x140633ad0
 // HavokFileStreambufWriter::seek   havokstream.cpp:808
@@ -865,26 +820,6 @@ void HavokError::enableReport(const char* apFile, int aiLine)
 }
 }   // namespace f4m_140635620
 
-// @f4 0x140635790
-// hkError::getMinimumMessageLevel   hkerror.h:55
-namespace f4m_1406357a0 {
-// src: PC_PDB_2019 0x1406357a0
-
-class hkError {
-public:
-    enum Message {
-        MESSAGE_NONE = 0
-    };
-
-    virtual Message getMinimumMessageLevel();
-};
-
-hkError::Message hkError::getMinimumMessageLevel()
-{
-    return MESSAGE_NONE;
-}
-}   // namespace f4m_1406357a0
-
 // @f4 0x1406357c0
 // HavokError::hkGetFileBaseName   havokerror.h:258
 namespace f4m_1406357d0 {
@@ -1322,24 +1257,6 @@ void HavokError_setEnabled(Object* apThis, unsigned int auiArg1, unsigned char a
 	hkMapBase_insert(&apThis->k20, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)auiArg1), 1);
 }
 }   // namespace f4m_140635d40
-
-// @f4 0x140635d70
-// hkError::setMinimumMessageLevel   hkerror.h:52
-namespace f4m_140635d80 {
-// src: PC_PDB_2019 (HavokError), 48 bytes
-class HavokError {
-public:
-    virtual void warningMessage(const char* apWhat, int, const char* apDescription,
-                                const char* apFile, int aiLine);
-};
-
-// Nothing to report through the error handler.
-// src: PC_PDB_2019 0x140635d80
-void HavokError::warningMessage(const char* apWhat, int, const char* apDescription,
-                                const char* apFile, int aiLine)
-{
-}
-}   // namespace f4m_140635d80
 
 // @f4 0x1429d9410
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614

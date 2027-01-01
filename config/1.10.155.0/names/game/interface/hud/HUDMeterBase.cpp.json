@@ -1,21 +1,12 @@
 {
 "2": {
-"??$AcquireOptionalMember@VBSGFxShaderFXTarget@f4m_140a4e9b0@@@BSGFxObject@f4m_140a4e9b0@@QEAA?AV?$unique_ptr@VBSGFxShaderFXTarget@f4m_140a4e9b0@@U?$default_delete@VBSGFxShaderFXTarget@f4m_140a4e9b0@@@std@@@std@@PEBD@Z": "??$AcquireOptionalMember@VBSGFxShaderFXTarget@@@BSGFxObject@@QEAA?AV?$unique_ptr@VBSGFxShaderFXTarget@@U?$default_delete@VBSGFxShaderFXTarget@@@std@@@std@@PEBD@Z",
 "??0BSFixedStringCS@f4m_140a4e550@@QEAA@AEBV01@@Z": "??0BSFixedStringCS@@QEAA@AEBV0@@Z",
 "??0BSFixedStringCS@f4m_140a4e550@@QEAA@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
-"??0BSGFxShaderFXTarget@f4m_140a4e9b0@@QEAA@AEBVValue@GFx@Scaleform@1@@Z": "??0BSGFxShaderFXTarget@@QEAA@AEBVValue@GFx@Scaleform@@@Z",
 "??1BSFixedStringCS@f4m_140a4e550@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
 "??4BSFixedStringCS@f4m_140a4e550@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedStringCS@@QEAAAEAV0@AEBV0@@Z",
-"?Allocate@MemoryManager@f4m_140a4e9b0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@MemoryManager@f4m_140a4e9b0@@1V12@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@MemoryManager@f4m_140a4e9b0@@1IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetChildElement@f4m_140a4e9b0@@YAPEAVGFxValue@1@PEAV21@AEAV21@PEBD@Z": "?GetMember@BSGFxObject@@QEBA?AVValue@GFx@Scaleform@@PEBD@Z",
-"?HasMember@BSGFxObject@f4m_140a4e9b0@@QEBA_NPEBD@Z": "?HasMember@BSGFxObject@@QEBA_NPEBD@Z",
-"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a4e9b0@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "?QString@BSFixedStringCS@f4m_140a4e550@@QEBAPEBDXZ": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
 "?SetLabel@HUDMeterBase@f4m_140a4e550@@IEAAXPEBD_N@Z": "?SetLabel@HUDMeterBase@@IEAAXPEBD_N@Z",
-"?SetText@UIUtils@f4m_140a4e550@@YAXAEAVValue@GFx@Scaleform@2@PEBD_N2@Z": "?SetText@UIUtils@@YAXAEAVValue@GFx@Scaleform@@PEBD_N2@Z",
-"?UpdateInitState@MemoryManager@f4m_140a4e9b0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+"?SetText@UIUtils@f4m_140a4e550@@YAXAEAVValue@GFx@Scaleform@2@PEBD_N2@Z": "?SetText@UIUtils@@YAXAEAVValue@GFx@Scaleform@@PEBD_N2@Z"
 },
 "4": {
 "??0BSGFxShaderFXTarget_FUN_1420f1770@f4m_140a4e2c0@@QEAA@AEBVGFxValue@1@@Z": "??0BSGFxShaderFXTarget@@QEAA@AEBVValue@GFx@Scaleform@@@Z",

@@ -121,5 +121,26 @@
 "NiTNewInterface_Deallocate": "?Deallocate@?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@SAXPEAV?$NiPointer@VNiAVObject@@@@@Z",
 "SetAt_2_destroy_tcmp": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@YAXXZ",
 "atexit_f": "atexit"
+},
+"3": {
+"?NiAVObject_AttachParent@f4m_141b98ae0@@YA_K_K0@Z": "?AttachParent@NiAVObject@@QEAAXPEAVNiNode@@@Z",
+"?NiNode_InsertChildAt@f4m_141b98ae0@@YAX_KI0@Z": "?InsertChildAt@NiNode@@UEAAXIPEAVNiAVObject@@@Z",
+"?NiTArray_InsertAt@f4m_141b98ae0@@YA_K_KI0@Z": "?InsertAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAIIAEBV?$NiPointer@VNiAVObject@@@@@Z",
+"DAT_142e147f0": "??_7?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_145c08ed0": "?tcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@4V3@B",
+"DAT_145c08ed8": "??_B?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@51",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiAVObject_DetachParent": "?DetachParent@NiAVObject@@IEAAXXZ",
+"NiAVObject_GetObjectByName": "?GetObjectByName@NiAVObject@@UEAAPEAV1@AEBVBSFixedString@@@Z",
+"NiAVObject_SetScenegraphChange": "?SetScenegraphChange@NiAVObject@@QEAAXXZ",
+"NiBound_Merge": "?Merge@NiBound@@QEAAXPEBV1@@Z",
+"NiNode_UpdateUpwardPass": "?UpdateUpwardPass@NiNode@@UEAAXAEAVNiUpdateData@@@Z",
+"NiTArray_RemoveAt": "?RemoveAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAA?AV?$NiPointer@VNiAVObject@@@@I@Z",
+"NiTNewInterface_Deallocate": "?Deallocate@?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@SAXPEAV?$NiPointer@VNiAVObject@@@@@Z",
+"SetAt_2_destroy_tcmp": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@YAXXZ",
+"atexit_f": "atexit"
 }
 }

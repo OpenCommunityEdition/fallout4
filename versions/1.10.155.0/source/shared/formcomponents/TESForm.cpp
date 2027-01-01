@@ -2,23 +2,35 @@
 #include <stdlib.h>
 #include <string.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/iomanager.h"
+#include "bsmain/iomanagerdef.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/bgsbipedobjectform.h"
 #include "shared/formcomponents/bgssoundtagcomponent.h"
+#include "shared/formcomponents/formcomponentcollection.h"
+#include "shared/formcomponents/tesattackdamageform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesform.local.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
+#include "shared/formcomponents/teshealthform.h"
+#include "shared/formcomponents/tesvalueform.h"
+#include "shared/formcomponents/tesweightform.h"
 #include "shared/tesforms/objects/bgsmod_bridge.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
@@ -103,6 +115,14 @@ const BGSMod::Property::BridgeI *IFormFactory::GetPropertyBridge() const {
     return 0;
 }
 
+TESForm::~TESForm() {
+    AutoMemContext tempMemContext41(MC_GAME_FORMS, false, __FILE__, __LINE__);
+    RemoveFromDataStructures();
+    iTotalFormCount += -1;
+    if (!iTotalFormCount)
+        ReleaseFormDataStructures();
+}
+
 const char *TESForm::GetFormTypeName(unsigned char acFormID) {
     if (!bFormFactoriesInitialized) {
         memset(&pFormFactoriesA, 0, 1272);
@@ -161,6 +181,15 @@ void TESForm::SetNonOccluder(bool abNonOccluder) {
         iFormFlags &= 0xFFFFFFEF;
 }
 
+void TESForm::SetDelete(bool abDeleted) {
+    unsigned int flags = iFormFlags;
+    bool wasDeleted = (flags >> 5 & 1) != 0;
+    if (wasDeleted != abDeleted) {
+        iFormFlags = abDeleted ? flags | 32 : flags & 0xFFFFFFDF;
+        AddChange(1);
+    }
+}
+
 void TESForm::SetIgnore(bool abIgnore) {
     if (abIgnore)
         iFormFlags |= 0x1000;
@@ -182,6 +211,17 @@ void TESForm::SetResetDestruct(bool abVal) {
         iFormFlags &= 0xFFFFDFFF;
 }
 
+void TESForm::SetDestroyed(bool abVal) {
+    unsigned int mask = 0x800000;
+    if ((iFormFlags & mask ? true : false) != abVal) {
+        if (abVal)
+            iFormFlags |= mask;
+        else
+            iFormFlags &= ~mask;
+        AddChange(1);
+    }
+}
+
 void TESForm::SetDestructible(bool abVal) {
     if (abVal)
         iFormFlags |= 0x1000000;
@@ -196,11 +236,64 @@ void TESForm::SetHasResults(bool abHasResults) {
         iFormFlags &= 0xFFFFDFFF;
 }
 
+void TESForm::SetAltered(bool abAltered) {
+    AutoMemContext tempMemContext45(MC_GAME_SYSTEM, false, __FILE__, __LINE__);
+    if (abAltered)
+        iFormFlags |= 2;
+    else
+        iFormFlags &= ~0x2;
+}
+
+void TESForm::SetHasSpokenFlag(bool abSpoke) {
+    unsigned int f = iFormFlags;
+    if ((static_cast<unsigned char>(f >> 6) & 1) != abSpoke) {
+        if (abSpoke)
+            iFormFlags = f | 64;
+        else
+            iFormFlags = f & 0xFFFFFFBF;
+        AddChange(1);
+    }
+}
+
+void TESForm::SetKnownFlag(bool abKnown) {
+    if ((iFormFlags >> 6 & 1 ? true : false) != abKnown) {
+        if (abKnown)
+            iFormFlags |= 0x40;
+        else
+            iFormFlags &= ~0x40;
+        AddChange(1);
+    }
+}
+
+void TESForm::SetUnlockedFlag(bool abUnlocked) {
+    unsigned int f = iFormFlags;
+    bool current = (f >> 16 & 1) != 0;
+    if (current == abUnlocked)
+        return;
+    if (abUnlocked)
+        f |= 0x10000;
+    else
+        f &= ~0x10000;
+    iFormFlags = f;
+    AddChange(1);
+}
+
 void TESForm::SetTreatAsPowerFlag(bool abPower) {
     if (abPower)
         iFormFlags |= 128;
     else
         iFormFlags &= 0xFFFFFF7F;
+}
+
+void TESForm::SetHavokDeath(bool abDeath) {
+    unsigned int mask = 0x10000;
+    if ((iFormFlags & mask ? true : false) != abDeath) {
+        if (abDeath)
+            iFormFlags |= mask;
+        else
+            iFormFlags &= ~mask;
+        AddChange(1);
+    }
 }
 
 void TESForm::SetRandomAnim(bool abVal) {
@@ -252,11 +345,48 @@ void TESForm::SetPersistentFlag(bool abValue) {
         iFormFlags &= 0xFFFFFBFF;
 }
 
+bool TESForm::GetHiResFirstPerson() const {
+    bool bResult = false;
+    unsigned int type = cFormType;
+    if (type == 43 || type == 105)
+        bResult = (iFormFlags >> 30 & 1) != 0;
+    return bResult;
+}
+
 void TESForm::SetOnLocalMap(bool abVal) {
     if (abVal)
         iFormFlags &= 0xFFFFFDFF;
     else
         iFormFlags |= 512;
+}
+
+void TESForm::SetInPlaceableWater(bool abVal) {
+    unsigned int f = iFormFlags;
+    if ((static_cast<unsigned char>(f >> 6) & 1) != abVal) {
+        if (abVal)
+            iFormFlags = f | 64;
+        else
+            iFormFlags = f & 0xFFFFFFBF;
+        AddChange(1);
+    }
+}
+
+bool TESForm::CanBeOnLocalMap(ENUM_FORM_ID aeID) {
+    switch (aeID) {
+    case ACTI_ID:
+    case TACT_ID:
+    case STAT_ID:
+    case SCOL_ID:
+    case MSTT_ID:
+    case TREE_ID:
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool TESForm::IsCreated() const {
+    return TESDataHandler::QInstance().IsFormIDCreated(GetFormID());
 }
 
 void TESForm::SetNoAIAcquire(bool abNoAcquire) {
@@ -308,6 +438,23 @@ void TESForm::SetInitialized(bool abInit) {
         iFormFlags &= 0xFFFFFFF7;
 }
 
+void TESForm::SetDisabled(bool abDisabled) {
+    unsigned int mask = 2048;
+    if ((iFormFlags & mask ? true : false) != abDisabled) {
+        if (abDisabled)
+            iFormFlags |= mask;
+        else
+            iFormFlags &= ~mask;
+        AddChange(1);
+    }
+}
+
+bool TESForm::IsDefaultForm(unsigned int aiID) {
+    if (aiID >= 1 && aiID <= 2047)
+        return true;
+    return false;
+}
+
 bool TESForm::FindInFileFast(TESFile *a0) {
     return false;
 }
@@ -321,6 +468,19 @@ void TESForm::InitLoadGame(BGSLoadFormBuffer *a0) {}
 void TESForm::FinishLoadGame(BGSLoadFormBuffer *a0) {}
 
 void TESForm::Revert(BGSLoadFormBuffer *a0) {}
+
+BSVMLoadTask::BSVMLoadTask(void *apBuffer, unsigned int auiBufferSize, unsigned __int64 akObjHandle, TESFile *apDestFile,
+    bool abReference) : IOTask(static_cast<IO_TASK_PRIORITY>(abReference != false), true) {
+    pBuffer = apBuffer;
+    pDestFile = apDestFile;
+    uiBufferSize = auiBufferSize;
+    kObjHandle = akObjHandle;
+}
+
+bool BSVMLoadTask::GetDescription(char *apDescription, unsigned int aiSize) const {
+    BSstrcpy(apDescription, aiSize, "VMLoadTask");
+    return true;
+}
 
 void BSVMLoadTask::Finish() {
     pIOManager->AddPostProcessTask(this);
@@ -348,6 +508,41 @@ void TESForm::LoadForm(TESFile *apFile) {
 
 void TESForm::Copy(TESForm *apCopy) {}
 
+void TESForm::CopyAllComponents(TESForm *apCopy) {
+    FormComponentCollection components;
+    FormComponentCollection copyComponents;
+    components.InitFormComponentArray(this);
+    copyComponents.InitFormComponentArray(apCopy);
+    components.CopyAllComponents(&copyComponents);
+}
+
+void TESForm::InitAllComponents() {
+    FormComponentCollection components;
+    components.InitFormComponentArray(this);
+    components.InitAllComponents(this);
+}
+
+bool TESForm::BelongsInGroup(FORM *apGroupFORM, bool, bool) {
+    bool bretval = false;
+    if (apGroupFORM && apGroupFORM->form == formEnumString[2].iFormString && !apGroupFORM->iFormID) {
+        if (apGroupFORM->flags == formEnumString[cFormType].iFormString)
+            bretval = true;
+    }
+    return bretval;
+}
+
+void TESForm::CreateGroupData(FORM *apOutGroupFORM, FORM_GROUP *apParentGroup) {
+    if (apOutGroupFORM && !apParentGroup) {
+        apOutGroupFORM->form = formEnumString[2].iFormString;
+        apOutGroupFORM->iFormID = 0;
+        apOutGroupFORM->flags = formEnumString[cFormType].iFormString;
+        apOutGroupFORM->length = 0;
+        apOutGroupFORM->iVersionControl = 0;
+        apOutGroupFORM->sFormVersion = 0;
+        apOutGroupFORM->sVCVersion = 0;
+    }
+}
+
 bool TESForm::IsParentForm() {
     return false;
 }
@@ -373,6 +568,42 @@ void TESForm::AddCompileIndex(unsigned int &aiID, TESFile *apFile) {
     }
 }
 
+unsigned int TESForm::GetDataSizeAdded() {
+    TESValueForm *pValue = dynamic_cast<TESValueForm *>(this);
+    TESHealthForm *pHealth = dynamic_cast<TESHealthForm *>(this);
+    TESWeightForm *pWeight = dynamic_cast<TESWeightForm *>(this);
+    TESAttackDamageForm *pAttack = dynamic_cast<TESAttackDamageForm *>(this);
+    unsigned int iretsize = 0;
+    if (pValue)
+        iretsize += 4;
+    if (pHealth)
+        iretsize += 4;
+    if (pWeight)
+        iretsize += 4;
+    if (pAttack)
+        iretsize += 2;
+    return iretsize;
+}
+
+ENUM_FORM_ID TESForm::GetFormTypeFromString(const char *apFormTypeString) {
+    unsigned int i = 0;
+    if (apFormTypeString) {
+        unsigned int index = 0;
+        const char **entry = &formEnumString[0].pFormString;
+        while (index < 159 && !i) {
+            if (!BSstricmp(apFormTypeString, *entry))
+                i = index;
+            ++index;
+            entry += 3;
+        }
+    }
+    return static_cast<ENUM_FORM_ID>(i);
+}
+
+void TESForm::GetFormDetailedString(char *apDest, unsigned int auiSize) const {
+    BSsprintf(apDest, auiSize, "%s Form '%s' (%08X)", GetFormTypeString(), "", GetFormID());
+}
+
 const char *TESForm::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
     return TESFullName::GetFullName(this);
 }
@@ -383,6 +614,20 @@ void TESForm::SetInGameFormFlags(unsigned short ausFlags, bool abBool) {
     else
         sInGameFormFlags &= ~ausFlags;
     AddChange(1);
+}
+
+unsigned int TESForm::GetFilledSlots() const {
+    BGSBipedObjectForm *pform = BGSBipedObjectForm::GetFormAsBipedObject(const_cast<TESForm *>(this));
+    if (pform)
+        return pform->QFilledSlots();
+    unsigned int uiretVal = const_cast<TESForm *>(this)->GetFilledSlotsImpl();
+    if (uiretVal == 0xFFFFFFFF)
+        uiretVal = 0;
+    return uiretVal;
+}
+
+unsigned int TESForm::GetFilledSlotsImpl() const {
+    return -1;
 }
 
 float TESForm::GetDesirability(TBO_InstanceData *a0, const TESForm *a1) const {

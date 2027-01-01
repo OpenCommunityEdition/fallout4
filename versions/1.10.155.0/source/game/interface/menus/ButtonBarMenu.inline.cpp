@@ -54,6 +54,7 @@ template void BSTGlobalEvent::UnregisterSink<ButtonBarMenuUpdateEvent>(BSTEventS
 template void BSTGlobalEvent::UnregisterSink<SaveLoadMessageStringEvent>(BSTEventSink<SaveLoadMessageStringEvent> *);
 template std::default_delete<ButtonHintDataVector> && std::forward<std::default_delete<ButtonHintDataVector>>(std::default_delete<ButtonHintDataVector> &);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &);
+template void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &, Scaleform::GFx::Movie &);
 template BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *const *);
@@ -95,9 +96,11 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ButtonBarM
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTValueEventSink<SaveLoadMessageStringEvent>::~BSTValueEventSink();
 template BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>::~EventSource();
+template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::~unique_ptr();
 template std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>::~unique_ptr();
 template BSTValueEventSink<SaveLoadMessageStringEvent>::BSTEventValueData::~BSTEventValueData();
 template BSTOptional<SaveLoadMessageStringData> & BSTOptional<SaveLoadMessageStringData>::operator=(BSTOptional<SaveLoadMessageStringData> const &);
+template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> & std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::operator=(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &&);
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> const &) const;
 template BSTEventSink<ButtonBarMenuUpdateEvent> *const & BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -110,6 +113,7 @@ template ButtonHintDataWithClone & std::unique_ptr<ButtonHintDataWithClone, std:
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTEventSink<ButtonBarMenuUpdateEvent> *>::operator()(BSTEventSink<ButtonBarMenuUpdateEvent> *const &, BSTEventSink<ButtonBarMenuUpdateEvent> *const &) const;
+template void std::default_delete<ButtonHintDataVector>::operator()(ButtonHintDataVector *) const;
 template void std::default_delete<ButtonHintDataWithClone>::operator()(ButtonHintDataWithClone *) const;
 template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ButtonBarMenuUpdateEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -146,6 +150,7 @@ template void BSTEventSource<SaveLoadMessageStringEvent>::RegisterSink(BSTEventS
 template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTEventSource<ButtonBarMenuUpdateEvent>::UnregisterSink(BSTEventSink<ButtonBarMenuUpdateEvent> *);
 template void BSTEventSource<SaveLoadMessageStringEvent>::UnregisterSink(BSTEventSink<SaveLoadMessageStringEvent> *);
+template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::_Delete();
 template void std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>::_Delete();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::begin();
@@ -154,18 +159,13 @@ template BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> BSTArray<BST
 template std::default_delete<ButtonHintDataVector> & std::_Unique_ptr_base<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>, 1>::get_deleter();
 template std::default_delete<ButtonHintDataWithClone> & std::_Unique_ptr_base<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>, 1>::get_deleter();
 template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::release();
+template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::reset(ButtonHintDataVector *);
 
 #ifdef BETAVERSION
-template void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &, Scaleform::GFx::Movie &);
 template ButtonHintDataVector & mustDerefHelper::mustDerefT<ButtonHintDataVector>(ButtonHintDataVector *, char const *);
 template ButtonHintDataWithClone & mustDerefHelper::mustDerefT<ButtonHintDataWithClone>(ButtonHintDataWithClone *, char const *);
 template Scaleform::GFx::Movie & mustDerefHelper::mustDerefT<Scaleform::GFx::Movie>(Scaleform::GFx::Movie *, char const *);
-template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::~unique_ptr();
-template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> & std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::operator=(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &&);
-template void std::default_delete<ButtonHintDataVector>::operator()(ButtonHintDataVector *) const;
-template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::_Delete();
 template ButtonHintBar * std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::get() const;
 template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::get() const;
 template ButtonHintDataWithClone * std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>::get() const;
-template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::reset(ButtonHintDataVector *);
 #endif

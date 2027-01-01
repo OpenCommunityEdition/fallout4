@@ -47,5 +47,16 @@
 "NiAdditionalGeometryData_NiAGDDataStream_SaveBinary": "?SaveBinary@NiAGDDataStream@NiAdditionalGeometryData@@QEAAXAEAVNiStream@@@Z",
 "NiFree_f": "?_NiFree@@YAXPEAX@Z",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?SaveBinary@NiAGDDataBlock@NiAdditionalGeometryData@f4m_141bd8fb0@@QEAAXAEAVNiStream@3@PEAVNiAGDDataStream@23@IG@Z": "?SaveBinary@NiAGDDataBlock@NiAdditionalGeometryData@@QEAAXAEAVNiStream@@PEAVNiAGDDataStream@2@IG@Z",
+"?SaveBinary@NiAGDDataStream@NiAdditionalGeometryData@f4m_141bd8fb0@@QEAAXAEAVNiStream@3@@Z": "?SaveBinary@NiAGDDataStream@NiAdditionalGeometryData@@QEAAXAEAVNiStream@@@Z",
+"?SaveBinary@NiAdditionalGeometryData@f4m_141bd8fb0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiAdditionalGeometryData@@UEAAXAEAVNiStream@@@Z",
+"?SaveBinary@NiObject@f4m_141bd8fb0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
+"NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer": "?FreeBuffer@NiAGDDataBlock@NiAdditionalGeometryData@@QEAAXXZ",
+"NiAdditionalGeometryData_NiAGDDataStream_SaveBinary": "?SaveBinary@NiAGDDataStream@NiAdditionalGeometryData@@QEAAXAEAVNiStream@@@Z",
+"NiFree_f": "?_NiFree@@YAXPEAX@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

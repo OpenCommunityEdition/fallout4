@@ -19,53 +19,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x141053b00
-// CombatMagicItemData::CombatMagicItemData   combatmagiccaster.cpp:354
-namespace f4m_141053b10 {
-class MagicItem {
-public:
-    const void* const* methods;
-    int GetCastingType() const {
-        typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[105]))(this);
-    }
-    int GetDelivery() const {
-        typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
-    }
-};
-class Actor;
-class EffectItem;
-class CombatController;
-class CombatMagicEffectData;
-template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
-class MagicItemTraversalFunctor {
-public:
-    SETTING_VALUE result;
-    MagicItemTraversalFunctor(){memset(&result,0,sizeof(result));}
-    virtual bool Visit(EffectItem*)=0;
-};
-class CombatMagicItemData:public MagicItemTraversalFunctor {
-public:
-    const MagicItem* pMagic;
-    CombatController* pCombatController;
-    NiPointer<Actor> spAttacker,spTarget;
-    EffectItem* pBestEffect;
-    float fBestEffectScore;
-    CombatMagicEffectData* pBestEffectData;
-    float fTotalScore;
-    bool bSelf,bConcentration;
-    CombatMagicItemData(const MagicItem* magic,CombatController* controller);
-    virtual bool Visit(EffectItem*);
-};
-// src: PC_PDB_2019 0x141053b10
-CombatMagicItemData::CombatMagicItemData(const MagicItem* magic,CombatController* controller)
-    :pMagic(magic),pCombatController(controller),pBestEffect(0),fBestEffectScore(-1.0f),pBestEffectData(0),fTotalScore(0) {
-    bConcentration=pMagic->GetCastingType()==2;
-    bSelf=pMagic->GetDelivery()==0;
-}
-}   // namespace f4m_141053b10
-
 // @f4 0x141053d60
 // CombatMagicItemData::operator()   combatmagiccaster.cpp:411
 namespace f4m_141053d70 {
@@ -223,58 +176,6 @@ BSContainer::ForEachResult CombatMagicItemData::operator()(EffectItem *apEffect)
   return BSContainer::kContinue;
 }
 }   // namespace f4m_141053d70
-
-// @f4 0x141053f60
-// CombatMagicItemData::CreateMagicItem   combatmagiccaster.cpp:466
-namespace f4m_141053f70 {
-class CombatInventoryItemMagic;
-class CombatMagicItemData;
-class EffectItem;
-class TESForm;
-namespace CombatInventoryItem {
-enum TYPE {};
-}
-class CombatMagicItemData {
-public:
-    CombatInventoryItemMagic * CreateMagicItem(CombatInventoryItem::TYPE aeType, TESForm * apItem, float afScore) const;
-};
-class EffectItem {
-public:
-    float GetMagnitude() const;
-    int GetDuration() const;
-};
-
-// src: PC_PDB_2019 0x141053f70
-CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryItem::TYPE aeType, TESForm * apItem, float afScore) const
-{
-    uint8_t *self = (uint8_t *)this;
-    uint32_t a1 = (uint32_t)aeType;
-    uint8_t * a2 = (uint8_t *)apItem;
-    int v1;
-    uint8_t *v2;
-    float v3;
-    float v4;
-    float v5;
-
-    v2 = (uint8_t *)(*(uint64_t (**)(uint32_t, uint8_t *, float))(*(int64_t *)(self + 0x40) + 0x18))(a1,a2,afScore);
-    if (self[0x4d] != (uint8_t)0x0) {
-        v4 = 0.0f;
-    }
-    else {
-        v1 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetDuration();
-        v4 = (float)v1;
-    }
-    *(uint64_t *)(v2 + 0x38) = *(uint64_t *)(self + 0x30);
-    v5 = 1.0f;
-    if (v4 > 1.0f) {
-        v5 = v4;
-    }
-    v3 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetMagnitude();
-    *(float *)(v2 + 0x44) = v3 * v5;
-    *(float *)(v2 + 0x40) = v4;
-    return (CombatInventoryItemMagic *)(v2);
-}
-}   // namespace f4m_141053f70
 
 // @f4 0x141054000
 // CombatMagicItemData::CalculateCost   combatmagiccaster.cpp:377
@@ -931,27 +832,6 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
 }
 }   // namespace f4m_141054460
 
-// @f4 0x1410544b0
-// CombatMagicItemSkillChecker::CheckValid   combatmagiccaster.cpp:501
-namespace f4m_1410544c0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned char u20;
-};
-
-void MagicItem_Traverse(unsigned __int64, Object*);
-
-unsigned int CombatMagicItemSkillChecker_CheckValid(Object* apThis)
-{
-	MagicItem_Traverse(apThis->u18, apThis);
-	return apThis->u20;
-}
-}   // namespace f4m_1410544c0
-
 // @f4 0x141054540
 // CombatMagicCaster::~CombatMagicCaster   combatmagiccaster.cpp:120
 namespace f4m_141054550 {
@@ -986,106 +866,6 @@ void DestroyCombatMagicCaster_141054550(CombatMagicCaster* caster)
     CombatObjectBase_dtor(caster);
 }
 }   // namespace f4m_141054550
-
-// @f4 0x141054580
-// CombatMagicCaster::CheckStartCast   combatmagiccaster.cpp:521
-namespace f4m_141054590 {
-void CombatMagicCaster_CheckCost();
-
-void CombatMagicCaster_CheckStartCast(void)
-{
-    CombatMagicCaster_CheckCost();
-    return;
-}
-}   // namespace f4m_141054590
-
-// @f4 0x141054590
-// CombatMagicCaster::CheckStopCast   combatmagiccaster.cpp:121
-namespace f4m_1410545a0 {
-class CombatMagicCaster;
-
-bool CombatMagicCaster_CheckStopCast(const CombatMagicCaster*)
-{
-    return false;
-}
-}   // namespace f4m_1410545a0
-
-// @f4 0x1410545a0
-// CombatMagicCaster::CalcCastMagicChance   combatmagiccaster.cpp:122
-namespace f4m_1410545b0 {
-extern "C" float DAT_142c48d60;
-
-// src: reasoned — getter for a global float
-float CombatMagicCaster_CalcCastMagicChance()
-{
-    return DAT_142c48d60;
-}
-}   // namespace f4m_1410545b0
-
-// @f4 0x1410545b0
-// CombatMagicCaster::CalcMagicHoldTime   combatmagiccaster.cpp:123
-namespace f4m_1410545c0 {
-extern "C" float DAT_142c4b198;
-
-// src: reasoned — getter for a global float
-float CombatMagicCaster_CalcMagicHoldTime()
-{
-    return DAT_142c4b198;
-}
-}   // namespace f4m_1410545c0
-
-// @f4 0x1410545c0
-// CombatMagicCaster::GetMagicTarget   combatmagiccaster.cpp:654
-namespace f4m_1410545d0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-};
-
-void CombatMagicCaster_GetMagicTarget(unsigned __int64, unsigned __int64, unsigned __int64);
-
-unsigned __int64 CombatMagicCaster_GetMagicTarget_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	CombatMagicCaster_GetMagicTarget(auiArg1, auiArg2, apThis->u18);
-	return auiArg1;
-}
-}   // namespace f4m_1410545d0
-
-// @f4 0x1410545f0
-// CombatMagicCaster::NotifyStartCast   combatmagiccaster.cpp:124
-namespace f4m_141054600 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void CombatMagicCaster_NotifyStartCast(CombatMagicCaster* object)
-{
-}
-}   // namespace f4m_141054600
-
-// @f4 0x141054600
-// CombatMagicCaster::NotifyStopCast   combatmagiccaster.cpp:125
-namespace f4m_141054610 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void CombatMagicCaster_NotifyStopCast(CombatMagicCaster* object)
-{
-}
-}   // namespace f4m_141054610
-
-// @f4 0x141054610
-// CombatMagicCaster::SetupAimController   combatmagiccaster.cpp:126
-namespace f4m_141054620 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void CombatMagicCaster_SetupAimController(CombatMagicCaster* object)
-{
-}
-}   // namespace f4m_141054620
 
 // @f4 0x141054620
 // CombatMagicCaster::SaveGame   combatmagiccaster.cpp:769
@@ -1658,80 +1438,6 @@ bool CombatMagicCaster::CombatMagicCaster_CheckAlreadyCast_2(void* context)
 }
 }   // namespace f4m_141054e80
 
-// @f4 0x141054f00
-// CombatMagicCasterOffensive::GetCategory   combatmagiccaster.cpp:128
-namespace f4m_141054f10 {
-class CombatMagicCasterOffensive;
-
-int CombatMagicCasterOffensive_GetCategory(const CombatMagicCasterOffensive*)
-{
-    return 0;
-}
-}   // namespace f4m_141054f10
-
-// @f4 0x141054f10
-// CombatMagicCasterOffensive::CheckStartCast   combatmagiccaster.cpp:793
-namespace f4m_141054f20 {
-// Whether the caster should start casting: the time since the start at +0x28 has reached the wait at +0x2C, and the cost check passes.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-extern float AITimer_fTimer;   // the current time
-
-class CombatController;
-
-// src: RTTI (CombatMagicCasterOffensive; base CombatMagicCaster); the timer fields are named by their offset
-class CombatMagicCasterOffensive
-{
-public:
-    virtual ~CombatMagicCasterOffensive();
-    bool CombatMagicCasterOffensive_CheckStartCast(CombatController* controller);
-    bool CombatMagicCaster_CheckCost(CombatController* controller);   // checks the cost
-
-    unsigned char unknown008[0x20];
-    float unknown028;   // 028
-    float unknown02C;   // 02C
-};
-
-bool CombatMagicCasterOffensive::CombatMagicCasterOffensive_CheckStartCast(CombatController* controller)
-{
-    return AITimer_fTimer - unknown028 >= unknown02C && CombatMagicCaster_CheckCost(controller);
-}
-}   // namespace f4m_141054f20
-
-// @f4 0x141054f50
-// CombatMagicCasterOffensive::CheckStopCast   combatmagiccaster.cpp:801
-namespace f4m_141054f60 {
-// Whether the caster should stop casting: the time since the start at +0x20 has reached the duration at +0x24.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-extern float AITimer_fTimer;   // the current time
-
-class CombatController;
-
-// src: RTTI (CombatMagicCasterOffensive; base CombatMagicCaster); the timer fields are named by their offset
-class CombatMagicCasterOffensive
-{
-public:
-    virtual ~CombatMagicCasterOffensive();
-    bool CombatMagicCasterOffensive_CheckStopCast(CombatController*);
-
-    unsigned char unknown008[0x18];
-    float unknown020;   // 020
-    float unknown024;   // 024
-};
-
-bool CombatMagicCasterOffensive::CombatMagicCasterOffensive_CheckStopCast(CombatController*)
-{
-    return AITimer_fTimer - unknown020 >= unknown024;
-}
-}   // namespace f4m_141054f60
-
 // @f4 0x141055170
 // CombatMagicCasterOffensive::NotifyStartCast   combatmagiccaster.cpp:811
 namespace f4m_141055180 {
@@ -2035,32 +1741,6 @@ uint32_t CombatMagicCasterOffensive_GetObjectType() {
 }
 }   // namespace f4m_141055400
 
-// @f4 0x141055450
-// CombatMagicCasterWard::GetCategory   combatmagiccaster.cpp:130
-namespace f4m_141055460 {
-extern float DAT_143721d70; // the threshold
-
-struct FUN_141055460_Data
-{
-    uint8_t unk00[0x40];
-    float   value; // 0x40
-};
-
-// Reasoned: 3 when the data's value (0x10) is below the threshold, else 2.
-struct FUN_141055460_Owner
-{
-    int32_t CombatMagicCasterWard_GetCategory() const;
-
-    uint8_t             unk00[0x10];
-    FUN_141055460_Data* data; // 0x10
-};
-
-int32_t FUN_141055460_Owner::CombatMagicCasterWard_GetCategory() const
-{
-    return (DAT_143721d70 > data->value) + 2;
-}
-}   // namespace f4m_141055460
-
 // @f4 0x141055470
 // CombatMagicCasterWard::CheckShouldEquip   combatmagiccaster.cpp:901
 namespace f4m_141055480 {
@@ -2258,64 +1938,6 @@ bool CombatMagicCasterWard::CheckShouldEquip(
   return equip;
 }
 }   // namespace f4m_141055480
-
-// @f4 0x141055690
-// CombatMagicCasterWard::CheckStartCast   combatmagiccaster.cpp:932
-namespace f4m_1410556a0 {
-// src: reasoned layout from this function: the caster's spell data (a float at +0x40)
-struct WardCasterData {
-    uint8_t unk00[0x40];
-    float unk40;   // 40
-};
-
-// src: reasoned layout from this function: the target's data (a flag at +0x20)
-struct WardTargetData {
-    uint8_t unk00[0x20];
-    bool unk20;    // 20
-};
-
-// src: reasoned layout from this function: the combat context (the target's data at +0x48)
-struct WardContext {
-    uint8_t unk00[0x48];
-    WardTargetData* target;   // 48
-};
-
-// src: RTTI (.?AVCombatMagicCasterWard@@, a CombatMagicCaster); fields from this function
-struct CombatMagicCasterWardView {
-    uint8_t unk00[0x10];
-    WardCasterData* data;   // 10
-};
-
-extern float DAT_143721cf8;   // the upper threshold
-extern float DAT_143721d10;   // the lower threshold
-bool CombatMagicCaster_CheckCost(CombatMagicCasterWardView* caster, WardContext* context);                 // first base check
-bool CombatMagicCaster_CheckAlreadyCast_2(CombatMagicCasterWardView* caster, WardContext* context);                 // the blocking check
-bool CombatMagicCaster_CheckTargetValid_2(CombatMagicCasterWardView* caster, WardContext* context);                 // second base check
-bool CombatState_CheckTargetEngaged(WardTargetData* target);                                                  // the target test
-bool CombatMagicCasterWard_CheckForHostileTarget(CombatMagicCasterWardView* caster, WardContext* context, uint32_t flags);  // a further check
-bool CombatMagicCasterWard_CheckForIncomingProjectile(CombatMagicCasterWardView* caster, WardContext* context);                 // the last check
-
-// src: RTTI (slot 6 of CombatMagicCasterWard's vtable); the function's name is not known. After the three base
-// checks, answers by the caster's +0x40 value: above the upper threshold the target's flag, above the lower one the
-// target test, otherwise either of the two further checks.
-bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWardView* caster, WardContext* context)
-{
-    if (!CombatMagicCaster_CheckCost(caster, context) || CombatMagicCaster_CheckAlreadyCast_2(caster, context) || !CombatMagicCaster_CheckTargetValid_2(caster, context)) {
-        return false;
-    }
-    float value = caster->data->unk40;
-    if (value > DAT_143721cf8) {
-        return context->target->unk20;
-    }
-    if (value > DAT_143721d10) {
-        return CombatState_CheckTargetEngaged(context->target);
-    }
-    if (CombatMagicCasterWard_CheckForHostileTarget(caster, context, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(caster, context)) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1410556a0
 
 // @f4 0x1410558b0
 // CombatMagicCasterWard::SaveGame   combatmagiccaster.cpp:1118
@@ -2569,17 +2191,6 @@ CasterRestore_141055e30::CasterRestore_141055e30(MagicItem_141055e30* apMagicIte
     pActorValue = apMagicItem->pEffect->pSetting->pPrimaryAV;
 }
 }   // namespace f4m_141055e30
-
-// @f4 0x141055eb0
-// CombatMagicCasterRestore::GetCategory   combatmagiccaster.cpp:132
-namespace f4m_141055ec0 {
-class CombatMagicCasterRestore;
-
-unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_141055ec0
 
 // @f4 0x141056090
 // CombatMagicCasterRestore::CheckStartCast   combatmagiccaster.cpp:1172
@@ -2983,37 +2594,6 @@ void CombatMagicCasterRestore_1410562e0::CombatMagicCasterRestore_NotifyStartCas
 }
 }   // namespace f4m_1410562e0
 
-// @f4 0x141056510
-// CombatMagicCasterRestore::Unequip   combatmagiccaster.cpp:1298
-namespace f4m_141056520 {
-extern "C" float CombatAIFormulas_CalcRestoreRestrictTime(void* self);
-extern "C" void CombatBlackboard_Set(void* self, void* a, void* b);
-extern "C" float AITimer_fTimer;
-extern "C" char MagicRestoreRestrictionTimerKey_f;
-
-struct Cls_141056520 {
-    uint8_t unk00[0x58];
-    void* field58;
-};
-
-struct Cls_141056520_arg {
-    uint8_t unk00[0x38];
-    void* field38;
-};
-
-extern "C" void CombatMagicCasterRestore_Unequip(Cls_141056520* self, Cls_141056520_arg* arg)
-{
-    void* rax = arg->field38;
-    void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
-    void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rdx) + 0xd8);
-    float xmm0 = CombatAIFormulas_CalcRestoreRestrictTime(rcx);
-    float buf[2];
-    buf[0] = AITimer_fTimer;
-    buf[1] = xmm0;
-    CombatBlackboard_Set(self->field58, &MagicRestoreRestrictionTimerKey_f, buf);
-}
-}   // namespace f4m_141056520
-
 // @f4 0x141056570
 // CombatMagicCasterRestore::SaveGame   combatmagiccaster.cpp:1307
 namespace f4m_141056580 {
@@ -3159,67 +2739,6 @@ uint32_t CombatMagicCasterRestore_GetObjectType() {
 }
 }   // namespace f4m_1410566e0
 
-// @f4 0x141056930
-// CombatMagicCasterSummon::GetCategory   combatmagiccaster.cpp:134
-namespace f4m_141056940 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterSummon_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141056940
-
-// @f4 0x141056c00
-// CombatMagicCasterSummon::NotifyStopCast   combatmagiccaster.cpp:1393
-namespace f4m_141056c10 {
-struct Arg1;
-struct Local10;
-
-struct Arg1
-{
-	char pad00[0x58];
-	unsigned __int64 u58;
-};
-
-struct Local10
-{
-	float f0;
-	float f4;
-};
-
-extern float AITimer_fTimer;
-extern char MagicSummonRestrictionTimerKey_f[];
-void CombatBlackboard_Set(unsigned __int64, void*, void*);
-
-void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
-{
-	Local10 kLocal10;
-	unsigned __int64 v0 = apArg1->u58;
-	float v1 = AITimer_fTimer;
-	kLocal10.f0 = v1;
-	kLocal10.f4 = 30.0f;
-	CombatBlackboard_Set(v0, MagicSummonRestrictionTimerKey_f, &kLocal10);
-}
-}   // namespace f4m_141056c10
-
 // @f4 0x141056c40
 // CombatMagicCasterSummon::GetObjectType   combatmagiccaster.cpp:135
 namespace f4m_141056c50 {
@@ -3236,71 +2755,6 @@ uint32_t CombatMagicCasterSummon_GetObjectType() {
     return DAT_145ad80c8;
 }
 }   // namespace f4m_141056c50
-
-// @f4 0x141056ca0
-// CombatMagicCasterStagger::GetCategory   combatmagiccaster.cpp:136
-namespace f4m_141056cb0 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterStagger_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141056cb0
-
-// @f4 0x141056cc0
-// CombatMagicCasterStagger::CheckShouldEquip   combatmagiccaster.cpp:1418
-namespace f4m_141056cd0 {
-struct TimeRange {
-    float start;
-    float duration;
-};
-
-struct TimerKey;
-extern TimerKey MagicStaggerRestrictionTimerKey_f;
-extern float AITimer_fTimer;
-
-struct TimerList {
-    TimeRange* CombatBlackboard_GetValue(TimeRange* out, const TimerKey& key);
-};
-
-struct Timed {
-    bool CombatController_IsFleeing();
-    bool CombatMagicCasterStagger_CheckShouldEquip(void* unused);
-
-    uint8_t unk00[0x58];
-    TimerList* timers;
-};
-
-// Returns whether the timer has expired.
-bool Timed::CombatMagicCasterStagger_CheckShouldEquip(void* unused) {
-    if (!CombatController_IsFleeing()) {
-        TimeRange range;
-        const TimeRange* current = timers->CombatBlackboard_GetValue(&range, MagicStaggerRestrictionTimerKey_f);
-        if (AITimer_fTimer - current->start >= current->duration) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141056cd0
 
 // @f4 0x141056d10
 // CombatMagicCasterStagger::CheckStartCast   combatmagiccaster.cpp:1427
@@ -3555,17 +3009,6 @@ uint32_t CombatMagicCasterStagger_GetObjectType() {
 }
 }   // namespace f4m_141056ec0
 
-// @f4 0x141056ef0
-// CombatMagicCasterDisarm::GetCategory   combatmagiccaster.cpp:138
-namespace f4m_141056f00 {
-class CombatMagicCasterDisarm;
-
-unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
-{
-    return 0x4u;
-}
-}   // namespace f4m_141056f00
-
 // @f4 0x141056f00
 // CombatMagicCasterDisarm::CheckShouldEquip   combatmagiccaster.cpp:1478
 namespace f4m_141056f10 {
@@ -3809,91 +3252,6 @@ uint32_t CombatMagicCasterDisarm_GetObjectType()
 }
 }   // namespace f4m_141057410
 
-// @f4 0x141057460
-// CombatMagicCasterCloak::GetCategory   combatmagiccaster.cpp:140
-namespace f4m_141057470 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterCloak_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141057470
-
-// @f4 0x141057900
-// CombatMagicCasterCloak::CheckStopCast   combatmagiccaster.cpp:1622
-namespace f4m_141057910 {
-extern float DAT_143722118;
-extern float DAT_14372d328;
-
-struct EffectItem
-{
-    float GetMagnitude() const;
-};
-
-struct MagicItemObject
-{
-    char pad[0x38];
-    EffectItem* pEffect;
-};
-
-struct CombatInventory
-{
-    char pad[0x1c4];
-    float fEffectiveDistanceMin;
-};
-
-struct CombatController
-{
-    char pad[0x50];
-    CombatInventory* pCombatInventory;
-};
-
-struct MagicItemHandle
-{
-    MagicItemObject* m_pObject;
-    MagicItemObject* operator->() const { return m_pObject; }
-};
-
-struct CombatMagicCasterCloak
-{
-    virtual bool CheckStopCast(CombatController const* apCombatController);
-    char pad[8];
-    MagicItemHandle spMagicItem;
-};
-
-// src: PC_PDB_2019 0x141057910
-bool CombatMagicCasterCloak::CheckStopCast(CombatController const* apCombatController)
-{
-    float factor = DAT_14372d328;
-    bool bResult = false;
-    EffectItem* pEffect = spMagicItem->pEffect;
-    float magnitude = pEffect->GetMagnitude();
-    float scaled = magnitude * factor;
-    float sum = DAT_143722118 + scaled;
-    if (!(sum >= apCombatController->pCombatInventory->fEffectiveDistanceMin))
-        bResult = true;
-    return bResult;
-}
-}   // namespace f4m_141057910
-
 // @f4 0x141057970
 // CombatMagicCasterCloak::GetObjectType   combatmagiccaster.cpp:141
 namespace f4m_141057980 {
@@ -3910,17 +3268,6 @@ uint32_t CombatMagicCasterCloak_GetObjectType() {
     return DAT_145ad80e0;
 }
 }   // namespace f4m_141057980
-
-// @f4 0x1410579b0
-// CombatMagicCasterLight::GetCategory   combatmagiccaster.cpp:142
-namespace f4m_1410579c0 {
-class CombatMagicCasterLight;
-
-unsigned int CombatMagicCasterLight_GetCategory(const CombatMagicCasterLight*)
-{
-    return 0x4u;
-}
-}   // namespace f4m_1410579c0
 
 // @f4 0x1410579c0
 // CombatMagicCasterLight::CheckShouldEquip   combatmagiccaster.cpp:1645
@@ -4154,42 +3501,6 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
 }
 }   // namespace f4m_1410579d0
 
-// @f4 0x141057ae0
-// CombatMagicCasterLight::CheckStartCast   combatmagiccaster.cpp:1667
-namespace f4m_141057af0 {
-// The object these tests run on (nothing of its layout is read here).
-struct CheckedObject_141057af0
-{
-	bool CombatMagicCaster_CheckCost(void* a_target);
-	bool CombatMagicCaster_CheckAlreadyCast_2(void* a_target);
-
-	bool CombatMagicCasterLight_CheckStartCast(void* a_target);
-};
-
-// True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_2 fails for the target.
-bool CheckedObject_141057af0::CombatMagicCasterLight_CheckStartCast(void* a_target)
-{
-	bool result = false;
-	if (CombatMagicCaster_CheckCost(a_target)) {
-		if (!CombatMagicCaster_CheckAlreadyCast_2(a_target)) {
-			result = true;
-		}
-	}
-	return result;
-}
-}   // namespace f4m_141057af0
-
-// @f4 0x141057b50
-// CombatMagicCasterLight::CheckStopCast   combatmagiccaster.cpp:1680
-namespace f4m_141057b60 {
-uint8_t CombatController_IsSearching(void*);
-
-bool CombatMagicCasterLight_CheckStopCast(void*, void* object)
-{
-    return CombatController_IsSearching(object) == 0;
-}
-}   // namespace f4m_141057b60
-
 // @f4 0x141057b70
 // CombatMagicCasterLight::GetObjectType   combatmagiccaster.cpp:143
 namespace f4m_141057b80 {
@@ -4206,59 +3517,6 @@ uint32_t CombatMagicCasterLight_GetObjectType() {
     return DAT_145ad80e8;
 }
 }   // namespace f4m_141057b80
-
-// @f4 0x141057bd0
-// CombatMagicCasterInvisibility::GetCategory   combatmagiccaster.cpp:144
-namespace f4m_141057be0 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterInvisibility_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141057be0
-
-// @f4 0x141057d20
-// CombatMagicCasterInvisibility::CheckStartCast   combatmagiccaster.cpp:1733
-namespace f4m_141057d30 {
-// The object these tests run on (nothing of its layout is read here).
-struct CheckedObject_141057d30
-{
-	bool CombatMagicCaster_CheckCost(void* a_target);
-	bool CombatMagicCaster_CheckAlreadyCast_2(void* a_target);
-
-	bool CombatMagicCasterInvisibility_CheckStartCast(void* a_target);
-};
-
-// True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_2 fails for the target.
-bool CheckedObject_141057d30::CombatMagicCasterInvisibility_CheckStartCast(void* a_target)
-{
-	bool result = false;
-	if (CombatMagicCaster_CheckCost(a_target)) {
-		if (!CombatMagicCaster_CheckAlreadyCast_2(a_target)) {
-			result = true;
-		}
-	}
-	return result;
-}
-}   // namespace f4m_141057d30
 
 // @f4 0x141057d90
 // CombatMagicCasterInvisibility::GetObjectType   combatmagiccaster.cpp:145
@@ -4277,59 +3535,6 @@ uint32_t CombatMagicCasterInvisibility_GetObjectType() {
 }
 }   // namespace f4m_141057da0
 
-// @f4 0x141057df0
-// CombatMagicCasterChameleon::GetCategory   combatmagiccaster.cpp:146
-namespace f4m_141057e00 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterChameleon_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141057e00
-
-// @f4 0x141057f00
-// CombatMagicCasterChameleon::CheckStartCast   combatmagiccaster.cpp:1774
-namespace f4m_141057f10 {
-// The object these tests run on (nothing of its layout is read here).
-struct CheckedObject_141057f10
-{
-	bool CombatMagicCaster_CheckCost(void* a_target);
-	bool CombatMagicCaster_CheckAlreadyCast_2(void* a_target);
-
-	bool CombatMagicCasterChameleon_CheckStartCast(void* a_target);
-};
-
-// True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_2 fails for the target.
-bool CheckedObject_141057f10::CombatMagicCasterChameleon_CheckStartCast(void* a_target)
-{
-	bool result = false;
-	if (CombatMagicCaster_CheckCost(a_target)) {
-		if (!CombatMagicCaster_CheckAlreadyCast_2(a_target)) {
-			result = true;
-		}
-	}
-	return result;
-}
-}   // namespace f4m_141057f10
-
 // @f4 0x141057f70
 // CombatMagicCasterChameleon::GetObjectType   combatmagiccaster.cpp:147
 namespace f4m_141057f80 {
@@ -4346,34 +3551,6 @@ uint32_t CombatMagicCasterChameleon_GetObjectType() {
     return DAT_145ad80f8;
 }
 }   // namespace f4m_141057f80
-
-// @f4 0x141057fd0
-// CombatMagicCasterBoundItem::GetCategory   combatmagiccaster.cpp:148
-namespace f4m_141057fe0 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterBoundItem_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141057fe0
 
 // @f4 0x141057ff0
 // CombatMagicCasterBoundItem::CheckShouldEquip   combatmagiccaster.cpp:1800
@@ -4720,34 +3897,6 @@ uint32_t CombatMagicCasterBoundItem_GetObjectType() {
 }
 }   // namespace f4m_141058340
 
-// @f4 0x141058390
-// CombatMagicCasterArmor::GetCategory   combatmagiccaster.cpp:150
-namespace f4m_1410583a0 {
-extern float DAT_143721d58;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterArmor_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143721d58 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_1410583a0
-
 // @f4 0x1410583b0
 // CombatMagicCasterArmor::CheckShouldEquip   combatmagiccaster.cpp:1867
 namespace f4m_1410583c0 {
@@ -4936,31 +4085,6 @@ bool CombatMagicCasterArmor::CheckShouldEquip(
   return result;
 }
 }   // namespace f4m_1410583c0
-
-// @f4 0x1410585c0
-// CombatMagicCasterArmor::CheckStartCast   combatmagiccaster.cpp:1897
-namespace f4m_1410585d0 {
-// The object these tests run on (nothing of its layout is read here).
-struct CheckedObject_1410585d0
-{
-	bool CombatMagicCaster_CheckCost(void* a_target);
-	bool CombatMagicCaster_CheckAlreadyCast_2(void* a_target);
-
-	bool CombatMagicCasterArmor_CheckStartCast(void* a_target);
-};
-
-// True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_2 fails for the target.
-bool CheckedObject_1410585d0::CombatMagicCasterArmor_CheckStartCast(void* a_target)
-{
-	bool result = false;
-	if (CombatMagicCaster_CheckCost(a_target)) {
-		if (!CombatMagicCaster_CheckAlreadyCast_2(a_target)) {
-			result = true;
-		}
-	}
-	return result;
-}
-}   // namespace f4m_1410585d0
 
 // @f4 0x1410587c0
 // CombatMagicCasterArmor::GetObjectType   combatmagiccaster.cpp:151
@@ -5209,37 +4333,6 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
 }
 }   // namespace f4m_141058870
 
-// @f4 0x1410589f0
-// CombatMagicCasterTargetEffect::CheckStartCast   combatmagiccaster.cpp:1962
-namespace f4m_141058a00 {
-class CombatMagicCasterTargetEffect
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual bool CombatMagicCasterTargetEffect_CheckStartCast(void* target);       // slot 6
-
-    bool CombatMagicCaster_CheckCost(void* target);
-    bool CombatMagicCaster_CheckAlreadyCast_2(void* target);
-    bool CombatMagicCaster_CheckTargetValid_2(void* target);
-};
-
-bool CombatMagicCasterTargetEffect::CombatMagicCasterTargetEffect_CheckStartCast(void* target)
-{
-    bool result = false;
-    if (CombatMagicCaster_CheckCost(target) && !CombatMagicCaster_CheckAlreadyCast_2(target))
-    {
-        if (CombatMagicCaster_CheckTargetValid_2(target))
-            result = true;
-    }
-    return result;
-}
-}   // namespace f4m_141058a00
-
 // @f4 0x141058a70
 // CombatMagicCasterTargetEffect::GetObjectType   combatmagiccaster.cpp:153
 namespace f4m_141058a80 {
@@ -5392,62 +4485,6 @@ void CombatMagicCasterReanimate_dtor(Object* apArg1)
     CombatObjectBase_dtor(apArg1);
 }
 }   // namespace f4m_141058b80
-
-// @f4 0x141058c30
-// CombatMagicCasterReanimate::GetCategory   combatmagiccaster.cpp:155
-namespace f4m_141058c40 {
-extern float DAT_143721d58;
-
-class EffectSetting {
-public:
-    char precedingFields[0xD0];
-    uint32_t archetype;
-};
-
-struct EffectItem {
-    float magnitude;
-    unsigned int area;
-    unsigned int duration;
-    EffectSetting* baseEffect;
-};
-
-class CombatInventoryItem {
-public:
-    enum CATEGORY { LongRangeMagic = 4, ShortRangeMagic = 5 };
-};
-
-class CombatInventoryItemMagic : public CombatInventoryItem {
-public:
-    char precedingFields[0x38];
-    EffectItem* effect;
-    float range;
-
-    float GetReanimateRange() const {
-        const uint32_t unlimitedRangeArchetype = 0x2f;
-        return effect->baseEffect->archetype == unlimitedRangeArchetype ? FLT_MAX : range;
-    }
-};
-
-class CombatMagicCaster {
-public:
-    virtual ~CombatMagicCaster();
-
-protected:
-    uint32_t refCount;
-    CombatInventoryItemMagic* item;
-};
-
-class CombatMagicCasterReanimate : public CombatMagicCaster {
-public:
-    virtual CombatInventoryItem::CATEGORY GetCategory() const;
-};
-
-// src: PC_PDB_2019 0x141058c40
-CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
-    return item->GetReanimateRange() >= DAT_143721d58 ? CombatInventoryItem::LongRangeMagic
-                                                   : CombatInventoryItem::ShortRangeMagic;
-}
-}   // namespace f4m_141058c40
 
 // @f4 0x141058c80
 // CombatMagicCasterReanimate::GetMagicTarget   combatmagiccaster.cpp:154
@@ -5683,39 +4720,6 @@ bool CombatMagicCasterReanimate::CheckStartCast(const CombatController* apCombat
   return result;
 }
 }   // namespace f4m_141058df0
-
-// @f4 0x141059000
-// CombatMagicCasterReanimate::NotifyStopCast   combatmagiccaster.cpp:2063
-namespace f4m_141059010 {
-struct Arg1;
-struct Local10;
-
-struct Arg1
-{
-	char pad00[0x58];
-	unsigned __int64 u58;
-};
-
-struct Local10
-{
-	float f0;
-	float f4;
-};
-
-extern float AITimer_fTimer;
-extern char MagicReanimateRestrictionTimerKey_f[];
-void CombatBlackboard_Set(unsigned __int64, void*, void*);
-
-void CombatMagicCasterReanimate_NotifyStopCast(void*, Arg1* apArg1)
-{
-	Local10 kLocal10;
-	unsigned __int64 v0 = apArg1->u58;
-	float v1 = AITimer_fTimer;
-	kLocal10.f0 = v1;
-	kLocal10.f4 = 30.0f;
-	CombatBlackboard_Set(v0, MagicReanimateRestrictionTimerKey_f, &kLocal10);
-}
-}   // namespace f4m_141059010
 
 // @f4 0x141059040
 // CombatMagicCasterReanimate::SetupAimController   combatmagiccaster.cpp:2071
@@ -6060,72 +5064,6 @@ bool ActorHandler::CombatMagicCasterReanimate_IsTargetValid(void* a_context, Act
 }
 }   // namespace f4m_1410595a0
 
-// @f4 0x141059620
-// CombatMagicCasterParalyze::GetCategory   combatmagiccaster.cpp:157
-namespace f4m_141059630 {
-extern float DAT_143722298;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* field;
-};
-
-struct NestedObject
-{
-    uint8_t pad0[0x40];
-    float field;
-};
-
-int CombatMagicCasterParalyze_GetCategory(Object* apObject)
-{
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
-    if (DAT_143722298 > pNestedObject->field)
-    {
-        return 5;
-    }
-    return 4;
-}
-}   // namespace f4m_141059630
-
-// @f4 0x1410598c0
-// CombatMagicCasterParalyze::CheckStartCast   combatmagiccaster.cpp:2224
-namespace f4m_1410598d0 {
-extern "C" bool CombatMagicCaster_CheckCost(void* self, void* other);
-extern "C" bool CombatMagicCaster_CheckAlreadyCast_2(void* self, void* other);
-
-// Accepts the pair when the first check passes and the second one rejects.
-// src: reasoned name
-bool Pair_Compare(void* self, void* other)
-{
-    bool result = false;
-    if (CombatMagicCaster_CheckCost(self, other)) {
-        if (!CombatMagicCaster_CheckAlreadyCast_2(self, other))
-            result = true;
-    }
-    return result;
-}
-}   // namespace f4m_1410598d0
-
-// @f4 0x141059930
-// CombatMagicCasterParalyze::NotifyStopCast   combatmagiccaster.cpp:2236
-namespace f4m_141059940 {
-struct Ctx_141059940 { char pad[0x58]; void* target; };
-struct Pair_141059940 { float a; float b; };
-extern float AITimer_fTimer;
-extern float DAT_143722280;
-extern char MagicParalyzeRestrictionTimerKey_f;
-void CombatBlackboard_Set(void* target, void* key, Pair_141059940* p);
-
-void CombatMagicCasterParalyze_NotifyStopCast(void* self, Ctx_141059940* ctx)
-{
-    Pair_141059940 p;
-    p.a = AITimer_fTimer;
-    p.b = DAT_143722280;
-    CombatBlackboard_Set(ctx->target, &MagicParalyzeRestrictionTimerKey_f, &p);
-}
-}   // namespace f4m_141059940
-
 // @f4 0x141059970
 // CombatMagicCasterParalyze::GetObjectType   combatmagiccaster.cpp:158
 namespace f4m_141059980 {
@@ -6335,25 +5273,6 @@ bool CombatMagicCasterScript::CheckShouldEquip(
 }
 }   // namespace f4m_141059a10
 
-// @f4 0x141059bb0
-// CombatMagicCasterScript::CheckStartCast   combatmagiccaster.cpp:2283
-namespace f4m_141059bc0 {
-// The two cast stages of the script.  src: reasoned name
-extern "C" bool CombatMagicCaster_CheckCost(void* pThis, void* pArg);
-extern "C" bool CombatMagicCaster_CheckAlreadyCast_2(void* pThis, void* pArg);
-
-bool CombatMagicCasterScript_CheckStartCast(void* pThis, void* pArg)
-{
-    bool bResult = false;
-    if (CombatMagicCaster_CheckCost(pThis, pArg))
-    {
-        if (!CombatMagicCaster_CheckAlreadyCast_2(pThis, pArg))
-            bResult = true;
-    }
-    return bResult;
-}
-}   // namespace f4m_141059bc0
-
 // @f4 0x141059c20
 // CombatMagicCasterScript::NotifyStopCast   combatmagiccaster.cpp:2295
 namespace f4m_141059c30 {
@@ -6455,233 +5374,6 @@ uint32_t CombatMagicCasterScript_GetObjectType() {
     return DAT_145ad8128;
 }
 }   // namespace f4m_141059c80
-
-// @f4 0x141059d40
-// GetEffectMagnitudeStandard   combatmagiccaster.cpp:211
-namespace f4m_141059d50 {
-// Same code as 0x1401d0fe0 (matched). Original name unknown.
-
-extern void EffectItem_GetMagnitude(void* value);
-
-void GetEffectMagnitudeStandard_f(void*, void* value)
-{
-    EffectItem_GetMagnitude(value);
-}
-}   // namespace f4m_141059d50
-
-// @f4 0x141059d50
-// GetEffectMagnitudeCost   combatmagiccaster.cpp:221
-namespace f4m_141059d60 {
-struct Record_141059d60
-{
-    unsigned char unknown[0x18];
-    float value;
-};
-
-float GetEffectMagnitudeCost_f(void*, const Record_141059d60* self)
-{
-    return self->value;
-}
-}   // namespace f4m_141059d60
-
-// @f4 0x141059d60
-// GetEffectScoreStandard   combatmagiccaster.cpp:232
-namespace f4m_141059d70 {
-uint64_t EffectItem_IsHostile(uint64_t);
-uint64_t EffectSetting_GetResistanceVariable(uint64_t);
-class DispatchInterface141059d70_51 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual float Invoke(uint64_t, uint64_t, uint32_t) = 0;
-};
-
-float GetEffectScoreStandard_f(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4)
-{
-    const uint64_t callResult271 = EffectItem_IsHostile(arg2);
-    if (!(static_cast<uint8_t>(callResult271) == 0)) {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-        if (!(value361 == 0)) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-            const uint64_t callResult471 = EffectSetting_GetResistanceVariable(value431);
-            if (!(callResult471 == 0)) {
-                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
-                const float callResult811 = reinterpret_cast<DispatchInterface141059d70_51*>((value571 + 0x110))->Invoke(value611, arg2, 0);
-                return (callResult811 * arg4);
-            } else {
-                return arg4;
-            }
-        } else {
-            return arg4;
-        }
-    } else {
-        return arg4;
-    }
-}
-}   // namespace f4m_141059d70
-
-// @f4 0x141059df0
-// GetEffectScoreDamageStaminaMagicka   combatmagiccaster.cpp:255
-namespace f4m_141059e00 {
-struct Identified_141059e00
-{
-    uint32_t unk00; 
-    uint32_t unk04; 
-    uint32_t unk08; 
-    uint32_t unk0c; 
-    uint32_t unk10; 
-    uint32_t id;    
-};
-
-struct Target_141059e00;
-
-struct Context_141059e00
-{
-    uint64_t unk00;          
-    uint64_t unk08;          
-    uint64_t unk10;          
-    uint64_t unk18;          
-    uint64_t unk20;          
-    Target_141059e00* unk28; 
-};
-
-struct Request_141059e00
-{
-    uint32_t unk00; 
-    uint32_t id;    
-};
-
-struct Player_141059e00
-{
-    uint64_t unk00;                  
-    Identified_141059e00* unk08;     
-    uint64_t unk10;                  
-    uint64_t unk18;                  
-    uint64_t unk20;                  
-    uint64_t unk28;                  
-    uint64_t unk30;                  
-    uint64_t unk38;                  
-    uint64_t unk40;                  
-    uint64_t unk48;                  
-    uint64_t unk50;                  
-    uint64_t unk58;                  
-    uint64_t unk60;                  
-    uint64_t unk68;                  
-    uint64_t unk70;                  
-    uint64_t unk78;                  
-    uint64_t unk80;                  
-    uint64_t unk88;                  
-    uint64_t unk90;                  
-    uint64_t unk98;                  
-    uint64_t unka0;                  
-    uint64_t unka8;                  
-    uint64_t unkb0;                  
-    uint64_t unkb8;                  
-    uint64_t unkc0;                  
-    uint64_t unkc8;                  
-    uint64_t unkd0;                  
-    uint64_t unkd8;                  
-    uint64_t unke0;                  
-    uint64_t unke8;                  
-    uint64_t unkf0;                  
-    uint64_t unkf8;                  
-    uint64_t unk100;                 
-    uint64_t unk108;                 
-    uint64_t unk110;                 
-    uint64_t unk118;                 
-    uint64_t unk120;                 
-    uint64_t unk128;                 
-    uint64_t unk130;                 
-    uint64_t unk138;                 
-    uint64_t unk140;                 
-    uint64_t unk148;                 
-    uint64_t unk150;                 
-    uint64_t unk158;                 
-    uint64_t unk160;                 
-    uint64_t unk168;                 
-    uint64_t unk170;                 
-    uint64_t unk178;                 
-    uint64_t unk180;                 
-    uint64_t unk188;                 
-    uint64_t unk190;                 
-    uint64_t unk198;                 
-    uint64_t unk1a0;                 
-    uint64_t unk1a8;                 
-    uint64_t unk1b0;                 
-    uint64_t unk1b8;                 
-    uint64_t unk1c0;                 
-    uint64_t unk1c8;                 
-    uint64_t unk1d0;                 
-    uint64_t unk1d8;                 
-    uint64_t unk1e0;                 
-    uint64_t unk1e8;                 
-    uint64_t unk1f0;                 
-    uint64_t unk1f8;                 
-    uint64_t unk200;                 
-    uint64_t unk208;                 
-    uint64_t unk210;                 
-    uint64_t unk218;                 
-    uint64_t unk220;                 
-    uint64_t unk228;                 
-    uint64_t unk230;                 
-    uint64_t unk238;                 
-    Identified_141059e00* unk240;    
-};
-
-extern "C" float GetEffectScoreStandard_f(Context_141059e00* context, void* arg2, Request_141059e00* request);
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-extern "C" float Actor_GetActorValuePercentage(Target_141059e00* target, void* form);
-extern "C" Player_141059e00* BSTSingletonImplicit_QInstance();
-extern "C" bool CombatUtilities_IsActorUsingMelee(Target_141059e00* target);
-
-extern "C" float DAT_142c66a44;
-
-float GetEffectScoreDamageStaminaMagicka_f(Context_141059e00* context, void* arg2, Request_141059e00* request)
-{
-    float value = GetEffectScoreStandard_f(context, arg2, request);
-    if (value > 0.0f)
-    {
-        uint32_t id = request->id;
-        void* form = id ? TESForm_GetFormByNumericID(id) : 0;
-
-        Target_141059e00* target = context->unk28;
-        if (target)
-        {
-            if (!form || Actor_GetActorValuePercentage(target, form) > DAT_142c66a44)
-            {
-                if (BSTSingletonImplicit_QInstance()->unk08->id != request->id &&
-                    BSTSingletonImplicit_QInstance()->unk240->id != request->id)
-                    return value;
-
-                if (CombatUtilities_IsActorUsingMelee(context->unk28))
-                    return value;
-            }
-        }
-        return 0.0f;
-    }
-    return value;
-}
-}   // namespace f4m_141059e00
-
-// @f4 0x141059ea0
-// GetEffectScoreScript   combatmagiccaster.cpp:287
-namespace f4m_141059eb0 {
-struct Data_141059eb0 { unsigned char unknown[0x164]; float value; };
-struct Record_141059eb0 { unsigned char unknown[0x10]; Data_141059eb0* data; };
-
-float GetEffectScoreScript_f(void*, const Record_141059eb0* self)
-{
-    return self->data->value;
-}
-}   // namespace f4m_141059eb0
 
 // @f4 0x141059fa0
 // CheckForHostileCasterFunctor::operator()   combatmagiccaster.cpp:999
@@ -10388,180 +9080,6 @@ void* CombatMagicItemSkillChecker::ScalarDeletingDestructor(unsigned int flags)
 }
 }   // namespace f4m_141076100
 
-// @f4 0x1410765d0
-// CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>::CheckShouldEquip   combatinventoryitem.h:446
-namespace f4m_1410765e0 {
-// CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>::CheckShouldEquip  // src: PDB 1.10.155
-// Returns whether this stagger item should be equipped for the given controller.
-
-struct CombatInventoryItemMagicT; // src: PDB 1.10.155
-struct CombatBlackboard;          // src: PDB 1.10.155
-
-struct CombatController // src: PDB 1.10.155
-{
-    unsigned char pad00[0x58];
-    CombatBlackboard* pCombatBlackboard; // src: PDB 1.10.155
-};
-
-struct AITimer // src: PDB 1.10.155
-{
-    float fStartTime;  // src: PDB 1.10.155
-    float fTargetTime; // src: PDB 1.10.155
-};
-
-extern unsigned char MagicStaggerRestrictionTimerKey_f[]; // MagicStaggerRestrictionTimerKey  // src: PDB 1.10.155
-extern float AITimer_fTimer;           // AITimer::fTimer  // src: PDB 1.10.155
-
-extern bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* apItem, CombatController* apController);
-extern bool CombatController_IsFleeing(CombatController* apController);
-extern AITimer* CombatBlackboard_GetValue(CombatBlackboard* apBlackboard, AITimer* apTimer, const unsigned char* apKey);
-
-bool CombatInventoryItemMagicT_CheckShouldEquip_13(CombatInventoryItemMagicT* apItem, CombatController* apController)
-{
-    if (CombatInventoryItemMagic_CheckShouldEquip(apItem, apController) && !CombatController_IsFleeing(apController))
-    {
-        AITimer timerScratch;
-        AITimer* pTimer = CombatBlackboard_GetValue(apController->pCombatBlackboard, &timerScratch, MagicStaggerRestrictionTimerKey_f);
-        if (AITimer_fTimer - pTimer->fStartTime >= pTimer->fTargetTime)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1410765e0
-
-// @f4 0x141076ac0
-// CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>::CheckShouldEquip   combatinventoryitem.h:446
-namespace f4m_141076ad0 {
-// CombatInventoryItemMagicT_CheckShouldEquip_29: a check on an actor: true when CombatInventoryItemMagic_CheckShouldEquip accepts it, CombatController_IsFleeing does not, and the timer
-// CombatBlackboard_GetValue finds for it (under the key in MagicStaggerRestrictionTimerKey_f) has run its length by the time in AITimer_fTimer. The
-// check, the actor, its timer holder and the timer are private stand-ins in own words.
-
-struct TimerSpan
-{
-    float start;
-    float length;
-};
-
-struct TimerKey;
-struct TimerHolder;
-
-extern float AITimer_fTimer;        // the current time
-extern TimerKey MagicStaggerRestrictionTimerKey_f;     // the timer's key
-
-struct CheckedActor
-{
-    uint8_t unknown000[0x58];
-    TimerHolder* timers;
-};
-
-bool CombatController_IsFleeing(CheckedActor* actor);
-const TimerSpan* CombatBlackboard_GetValue(TimerHolder* holder, TimerSpan* scratch, const TimerKey* key);
-
-struct ActorCheck
-{
-    bool CombatInventoryItemMagicT_CheckShouldEquip_29(CheckedActor* actor);
-    bool CombatInventoryItemMagic_CheckShouldEquip(CheckedActor* actor);
-};
-
-bool ActorCheck::CombatInventoryItemMagicT_CheckShouldEquip_29(CheckedActor* actor)
-{
-    if (CombatInventoryItemMagic_CheckShouldEquip(actor) && !CombatController_IsFleeing(actor))
-    {
-        TimerSpan scratch;
-        const TimerSpan* timer = CombatBlackboard_GetValue(actor->timers, &scratch, &MagicStaggerRestrictionTimerKey_f);
-        if (AITimer_fTimer - timer->start >= timer->length)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_141076ad0
-
-// @f4 0x141076fb0
-// CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>::CheckShouldEquip   combatinventoryitem.h:446
-namespace f4m_141076fc0 {
-struct Condition;
-struct FixedString;
-struct TimerMap;
-
-struct UpdateTimer
-{
-    float lastUpdate;
-    float interval;
-};
-
-struct UpdateContext
-{
-    unsigned char contextState[0x58];
-    TimerMap* timers;
-};
-
-extern FixedString MagicStaggerRestrictionTimerKey_f;
-extern float AITimer_fTimer;
-
-bool CombatInventoryItemMagic_CheckShouldEquip(Condition* condition, UpdateContext* context);
-bool CombatController_IsFleeing(UpdateContext* context);
-UpdateTimer* CombatBlackboard_GetValue(TimerMap* timers, UpdateTimer* result, const FixedString* key);
-
-inline bool TimerElapsed(TimerMap* timers)
-{
-    UpdateTimer result;
-    const UpdateTimer* timer = CombatBlackboard_GetValue(timers, &result, &MagicStaggerRestrictionTimerKey_f);
-    return AITimer_fTimer - timer->lastUpdate >= timer->interval;
-}
-
-bool CombatInventoryItemMagicT_CheckShouldEquip_45(Condition* condition, UpdateContext* context)
-{
-    return CombatInventoryItemMagic_CheckShouldEquip(condition, context) && !CombatController_IsFleeing(context) && TimerElapsed(context->timers);
-}
-}   // namespace f4m_141076fc0
-
-// @f4 0x1410774a0
-// CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CheckShouldEquip   combatinventoryitem.h:446
-namespace f4m_1410774b0 {
-// CombatInventoryItemMagicT_CheckShouldEquip_61: a check on an actor: true when CombatInventoryItemMagic_CheckShouldEquip accepts it, CombatController_IsFleeing does not, and the timer
-// CombatBlackboard_GetValue finds for it (under the key in MagicStaggerRestrictionTimerKey_f) has run its length by the time in AITimer_fTimer. The
-// check, the actor, its timer holder and the timer are private stand-ins in own words.
-
-struct TimerSpan
-{
-    float start;
-    float length;
-};
-
-struct TimerKey;
-struct TimerHolder;
-
-extern float AITimer_fTimer;        // the current time
-extern TimerKey MagicStaggerRestrictionTimerKey_f;     // the timer's key
-
-struct CheckedActor
-{
-    uint8_t unknown000[0x58];
-    TimerHolder* timers;
-};
-
-bool CombatController_IsFleeing(CheckedActor* actor);
-const TimerSpan* CombatBlackboard_GetValue(TimerHolder* holder, TimerSpan* scratch, const TimerKey* key);
-
-struct ActorCheck
-{
-    bool CombatInventoryItemMagicT_CheckShouldEquip_61(CheckedActor* actor);
-    bool CombatInventoryItemMagic_CheckShouldEquip(CheckedActor* actor);
-};
-
-bool ActorCheck::CombatInventoryItemMagicT_CheckShouldEquip_61(CheckedActor* actor)
-{
-    if (CombatInventoryItemMagic_CheckShouldEquip(actor) && !CombatController_IsFleeing(actor))
-    {
-        TimerSpan scratch;
-        const TimerSpan* timer = CombatBlackboard_GetValue(actor->timers, &scratch, &MagicStaggerRestrictionTimerKey_f);
-        if (AITimer_fTimer - timer->start >= timer->length)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1410774b0
-
 // @f4 0x14107ba40
 // BSTDerivedCreator<CombatMagicCasterReanimate,CombatObjectBase>::Create   bstcreatefactory.h:110
 namespace f4m_14107ba50 {
@@ -10861,198 +9379,6 @@ CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff
     return static_cast<CombatInventoryItem::CATEGORY>(4 + !(score >= DAT_143721d58));
 }
 }   // namespace f4m_14107fad0
-
-// @f4 0x141083b50
-// CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>::Unequip   combatinventoryitem.h:448
-namespace f4m_141083b60 {
-// src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
-struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
-};
-
-// src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
-    uint8_t unk00[0xd8];
-    void* source;   // D8
-};
-
-// src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
-    uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
-};
-
-// src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
-    uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
-};
-
-// src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
-    uint8_t unk00[0x58];
-    void* target;   // 58
-};
-
-float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
-void CombatBlackboard_Set(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
-extern float AITimer_fTimer;   // the fixed first value
-extern uint8_t MagicRestoreRestrictionTimerKey_f;   // the key
-
-// src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey_f to
-// the event's target.
-void CombatInventoryItemMagicT_Unequip_11(ComputedFloatOwner* owner, ComputedFloatEvent* event)
-{
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
-    ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set(event->target, &MagicRestoreRestrictionTimerKey_f, &pair);
-}
-}   // namespace f4m_141083b60
-
-// @f4 0x141083c90
-// CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>::Unequip   combatinventoryitem.h:448
-namespace f4m_141083ca0 {
-// src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
-struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
-};
-
-// src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
-    uint8_t unk00[0xd8];
-    void* source;   // D8
-};
-
-// src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
-    uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
-};
-
-// src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
-    uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
-};
-
-// src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
-    uint8_t unk00[0x58];
-    void* target;   // 58
-};
-
-float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
-void CombatBlackboard_Set(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
-extern float AITimer_fTimer;   // the fixed first value
-extern uint8_t MagicRestoreRestrictionTimerKey_f;   // the key
-
-// src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey_f to
-// the event's target.
-void CombatInventoryItemMagicT_Unequip_27(ComputedFloatOwner* owner, ComputedFloatEvent* event)
-{
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
-    ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set(event->target, &MagicRestoreRestrictionTimerKey_f, &pair);
-}
-}   // namespace f4m_141083ca0
-
-// @f4 0x141083dd0
-// CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::Unequip   combatinventoryitem.h:448
-namespace f4m_141083de0 {
-// src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
-struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
-};
-
-// src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
-    uint8_t unk00[0xd8];
-    void* source;   // D8
-};
-
-// src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
-    uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
-};
-
-// src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
-    uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
-};
-
-// src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
-    uint8_t unk00[0x58];
-    void* target;   // 58
-};
-
-float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
-void CombatBlackboard_Set(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
-extern float AITimer_fTimer;   // the fixed first value
-extern uint8_t MagicRestoreRestrictionTimerKey_f;   // the key
-
-// src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey_f to
-// the event's target.
-void CombatInventoryItemMagicT_Unequip_43(ComputedFloatOwner* owner, ComputedFloatEvent* event)
-{
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
-    ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set(event->target, &MagicRestoreRestrictionTimerKey_f, &pair);
-}
-}   // namespace f4m_141083de0
-
-// @f4 0x141083f10
-// CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>::Unequip   combatinventoryitem.h:448
-namespace f4m_141083f20 {
-// src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
-struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
-};
-
-// src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
-    uint8_t unk00[0xd8];
-    void* source;   // D8
-};
-
-// src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
-    uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
-};
-
-// src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
-    uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
-};
-
-// src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
-    uint8_t unk00[0x58];
-    void* target;   // 58
-};
-
-float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
-void CombatBlackboard_Set(void* target, const void* key, ComputedFloatPair* pair);       // takes the keyed pair
-extern float AITimer_fTimer;   // the fixed first value
-extern uint8_t MagicRestoreRestrictionTimerKey_f;   // the key
-
-// src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey_f to
-// the event's target.
-void CombatInventoryItemMagicT_Unequip_59(ComputedFloatOwner* owner, ComputedFloatEvent* event)
-{
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
-    ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set(event->target, &MagicRestoreRestrictionTimerKey_f, &pair);
-}
-}   // namespace f4m_141083f20
 
 // @f4 0x142ab9520
 // `dynamic initializer for 'CombatMagicEffectDataArray''   combatmagiccaster.cpp:297

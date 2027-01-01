@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ShapeSwf.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageShapeCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SwfShapeCharacterDef; } }
@@ -7,7 +8,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceId; } 
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseCharacterDef; } }
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext; } }
 
 #include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_log.h"
@@ -16,6 +17,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseChara
 #include "scaleform/gfx/gfx_shape.h"
 #include "scaleform/gfx/gfx_shapeswf.h"
 #include "scaleform/gfx/gfx_stream.h"
+#include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_file.h"

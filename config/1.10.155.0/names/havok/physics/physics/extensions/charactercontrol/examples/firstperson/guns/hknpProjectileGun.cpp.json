@@ -35,7 +35,6 @@
 "?hknpGunProjectile_addToWorld@f4m_141f8c740@@YAPEAXPEBDPEAX@Z": "?addToWorld@hknpGunProjectile@@QEAAXPEAVhknpWorld@@@Z",
 "?hknpGunProjectile_addToWorld@f4m_141f8d010@@YAXPEAVhkReferencedObject@1@PEAUhkpWorld@1@@Z": "?addToWorld@hknpGunProjectile@@QEAAXPEAVhknpWorld@@@Z",
 "?hknpGunProjectile_destroy@f4m_141f8c6b0@@YAXPEAUOperator_141f8c6b0@1@@Z": "?destroy@hknpGunProjectile@@QEAAXPEAVhknpWorld@@@Z",
-"?hknpGunProjectile_onHit@Obj_141f8d6e0@f4m_141f8d6e0@@QEAAXPEAXPEBX@Z": "?onHit@hknpGunProjectile@@UEAAXPEAVhknpWorld@@PEBUhknpContactImpulseEvent@@@Z",
 "?hknpGunProjectile_setHitListening@Object_141f8c6e0@f4m_141f8c6e0@@QEAAXPEAX_N@Z": "?setHitListening@hknpGunProjectile@@QEAAXPEAVhknpWorld@@_N@Z",
 "?hknpGunProjectile_update@f4m_141f8cf30@@YAXPEAUStepItem@1@PEAUStepContext@1@M@Z": "?update@hknpGunProjectile@@QEAAXPEAVhknpWorld@@M@Z",
 "?hknpProjectileGun_addProjectile@hkObjectList@f4m_141f8d010@@QEAAXPEAUhkpWorld@2@PEAVhkReferencedObject@2@@Z": "?addProjectile@hknpProjectileGun@@IEAAXPEAVhknpWorld@@PEAVhknpGunProjectile@@@Z",

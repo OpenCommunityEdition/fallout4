@@ -293,42 +293,6 @@ uint32_t PlayerControls_ProcessEvent(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140f42980
 
-// @f4 0x140f429a0
-// PlayerControls::ProcessEvent   playercontrols.cpp:2795
-namespace f4m_140f429b0 {
-extern uint64_t pPlayer;
-
-uint32_t PlayerControls_ProcessEvent_2(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = pPlayer;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-        if (!(value3 != 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x68) = static_cast<uint8_t>(0);
-            return 0;
-        }
-        return 0;
-    }
-    return 0;
-}
-}   // namespace f4m_140f429b0
-
-// @f4 0x140f429d0
-// PlayerControls::ProcessEvent   playercontrols.cpp:2807
-namespace f4m_140f429e0 {
-extern "C" void PlayerControls_DoAction(void* self, int a, int b);
-
-extern "C" int PlayerControls_ProcessEvent_3(void* self, uint8_t* flags)
-{
-    if ((flags[4] & 1) != 0 && (flags[0] & 1) == 0) {
-        PlayerControls_DoAction(reinterpret_cast<uint8_t*>(self) - 0x28, 0x37, 2);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x60) = 0;
-    }
-    return 0;
-}
-}   // namespace f4m_140f429e0
-
 // @f4 0x140f42a10
 // PlayerControls::ProcessEvent   playercontrols.cpp:2764
 namespace f4m_140f42a20 {
@@ -453,40 +417,6 @@ void PlayerControls::ClearLerpGraph(LERP_GRAPH aGraph) {
     pts[m_graphCounts[aGraph]].y = 1.0f;
 }
 }   // namespace f4m_140f42bc0
-
-// @f4 0x140f42c40
-// PlayerControls::AddLerpGraphPoint   playercontrols.cpp:808
-namespace f4m_140f42c50 {
-struct CurvePoint140f42c50 {
-    float x;
-    float y;
-};
-
-struct CurveTable140f42c50 {
-    char unk00[0xc0];
-    unsigned int pointCount[3];
-    CurvePoint140f42c50 points[3][10];
-
-    bool AddPoint(int curve, float x, float y);
-};
-
-// src: reasoned name (appends a point and keeps a (1,1) end sentinel)
-bool CurveTable140f42c50::AddPoint(int curve, float x, float y)
-{
-    if ((unsigned int)curve > 2)
-        curve = 0;
-    CurvePoint140f42c50* row = points[curve];
-    if (pointCount[curve] + 1 < 10) {
-        row[pointCount[curve]].x = x;
-        row[pointCount[curve]].y = y;
-        ++pointCount[curve];
-        row[pointCount[curve]].x = 1.0f;
-        row[pointCount[curve]].y = 1.0f;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140f42c50
 
 // @f4 0x140f42cc0
 // PlayerControls::GetLerpGraphValue   playercontrols.cpp:842
@@ -1441,19 +1371,6 @@ EventSource* SpellAttack_QEventSource()
 	return &evtSource_f;
 }
 }   // namespace f4m_140f45d10
-
-// @f4 0x140f45da0
-// SpellAttack::NotifyOfSpellAttack   playercontrols.cpp:211
-namespace f4m_140f45db0 {
-void* SpellAttack_QEventSource();
-void BSTEventSource_Notify(void* apThis, void** apValue);
-
-void SpellAttack_NotifyOfSpellAttack(void* apValue)
-{
-	void* pValue = apValue;
-	BSTEventSource_Notify(SpellAttack_QEventSource(), &pValue);
-}
-}   // namespace f4m_140f45db0
 
 // @f4 0x140f461a0
 // <lambda_165fdcca00383b30d544801a28d244a4>::operator()   playercontrols.cpp:1162
@@ -3553,28 +3470,6 @@ void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 }
 }   // namespace f4m_140f48870
 
-// @f4 0x140f48c90
-// ActivateHandler::DisableInput   playercontrols.cpp:2093
-namespace f4m_140f48ca0 {
-extern "C" void* DAT_1458d0780;
-extern "C" void BSInputEnableManager_AllocateNewLayer(void* a, void* b, const char* name);
-extern "C" void BSInputEnableManager_EnableUserEvent(void* a, uint32_t id, uint32_t flags, uint32_t zero, int mode);
-
-extern "C" void ActivateHandler_DisableInput(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void** slot = reinterpret_cast<void**>(p + 0x28);
-    if (*slot == nullptr) {
-        BSInputEnableManager_AllocateNewLayer(DAT_1458d0780, slot, "Activation Handler Disable");
-        void* obj = *slot;
-        if (obj != nullptr) {
-            uint32_t id = *reinterpret_cast<uint32_t*>(obj);
-            BSInputEnableManager_EnableUserEvent(DAT_1458d0780, id, 0x100, 0, 2);
-        }
-    }
-}
-}   // namespace f4m_140f48ca0
-
 // @f4 0x140f49040
 // ActivateHandler::HandleEvent   playercontrols.cpp:1910
 namespace f4m_140f49050 {
@@ -3762,88 +3657,6 @@ extern "C" void MovementHandler_HandleEvent(TargetContainer* dest, SourceData* s
     src->field24 = 1;
 }
 }   // namespace f4m_140f49d60
-
-// @f4 0x140f4afd0
-// AttackBlockHandler::HandlePowerAttacks   playercontrols.cpp:1373
-namespace f4m_140f4afe0 {
-enum DEFAULT_OBJECT
-{
-};
-
-namespace ActionInput
-{
-    enum ACTIONPRIORITY
-    {
-        ACTIONPRIORITY_2 = 2,
-    };
-}
-
-// src: PC_PDB_2019 (PlayerControls)
-class PlayerControls
-{
-public:
-    bool DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORITY aePriority);
-};
-
-extern PlayerControls* DAT_1459da218;   // PlayerControls::pinstance
-
-// The power attack action for each attack kind (values from the default object list).
-static const DEFAULT_OBJECT ACTION_POWER_ATTACK = static_cast<DEFAULT_OBJECT>(0x18a);
-static const DEFAULT_OBJECT ACTION_POWER_ATTACK_1 = static_cast<DEFAULT_OBJECT>(0x3a);
-static const DEFAULT_OBJECT ACTION_POWER_ATTACK_2 = static_cast<DEFAULT_OBJECT>(0x3b);
-static const DEFAULT_OBJECT ACTION_POWER_ATTACK_3 = static_cast<DEFAULT_OBJECT>(0x3c);
-
-// src: PC_PDB_2019 (AttackBlockHandler, 128 bytes)
-class AttackBlockHandler
-{
-protected:
-    void HandlePowerAttacks(float afHeldSecs);
-
-public:
-    // Which power attack to check for (value names assumed).
-    enum POWER_ATTACK_STATE
-    {
-        POWER_ATTACK_STATE_1 = 1,
-        POWER_ATTACK_STATE_2 = 2,
-        POWER_ATTACK_STATE_3 = 3,
-    };
-
-    char cData00[0x38];                                 // HeldStateHandler base, uiDualAttackStartTime, strDebounceEvent
-    POWER_ATTACK_STATE eCheckForPowerAttack;            // 0x38
-    unsigned int uiNumPowerAttacks;                     // 0x3c
-    SettingT<INISettingCollection>* pInitialDelay;      // 0x40
-    SettingT<INISettingCollection>* pSubsequentDelay;   // 0x48
-};
-
-// Starts another power attack each time the attack button has been held past the next delay.
-// src: PC_PDB_2019 0x140f4afe0
-void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs)
-{
-    float fTime = afHeldSecs;
-    if (uiNumPowerAttacks != 0)
-        fTime -= pInitialDelay->uValue.f;
-    if (uiNumPowerAttacks > 1)
-        fTime -= static_cast<float>(uiNumPowerAttacks - 1) * pSubsequentDelay->uValue.f;
-    if ((uiNumPowerAttacks == 0 && fTime > pInitialDelay->uValue.f) || (uiNumPowerAttacks != 0 && fTime > pSubsequentDelay->uValue.f))
-    {
-        DEFAULT_OBJECT eAction = ACTION_POWER_ATTACK;
-        switch (eCheckForPowerAttack)
-        {
-        case POWER_ATTACK_STATE_1:
-            eAction = ACTION_POWER_ATTACK_1;
-            break;
-        case POWER_ATTACK_STATE_2:
-            eAction = ACTION_POWER_ATTACK_2;
-            break;
-        case POWER_ATTACK_STATE_3:
-            eAction = ACTION_POWER_ATTACK_3;
-            break;
-        }
-        DAT_1459da218->DoAction(eAction, ActionInput::ACTIONPRIORITY_2);
-        ++uiNumPowerAttacks;
-    }
-}
-}   // namespace f4m_140f4afe0
 
 // @f4 0x140f4b380
 // AttackBlockHandler::IsPlayerThrowingWeapon   playercontrols.cpp:1157

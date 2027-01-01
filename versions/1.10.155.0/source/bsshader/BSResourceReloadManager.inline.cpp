@@ -47,6 +47,7 @@ template BSTListIterator<BSResourceReloadManager::MaterialReloadData> & BSTListI
 template BSTListIterator<BSFixedString> & BSTListIterator<BSFixedString>::operator++();
 template void BSTList<BSResourceReloadManager::MaterialReloadData, ::BSTListHeapAllocator>::AddBack(BSTListNode<BSResourceReloadManager::MaterialReloadData> *);
 template void BSTList<BSFixedString, ::BSTListHeapAllocator>::AddBack(BSTListNode<BSFixedString> *);
+template void BSTList<NiAVObject *, ::BSTListHeapAllocator>::AddFront(BSTListNode<NiAVObject *> *);
 template BSTListNode<NiAVObject *> * BSTListHeapAllocator<NiAVObject *>::Allocate();
 template BSTListNode<BSResourceReloadManager::MaterialReloadData> * BSTListHeapAllocator<BSResourceReloadManager::MaterialReloadData>::Allocate();
 template BSTListNode<BSFixedString> * BSTListHeapAllocator<BSFixedString>::Allocate();

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AudioOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSImpactManager;
 class __declspec(dllexport) BGSAcousticSpace;
 class __declspec(dllexport) BGSSoundCategorySnapshot;
 class __declspec(dllexport) BSIMusicType;
@@ -12,6 +13,7 @@ class __declspec(dllexport) BSIMusicType;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bsmusic/bsimusictype.h"
+#include "game/misc/bgsimpactmanager.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
 #include "shared/tesforms/gameplay/bgssoundcategorysnapshot.h"
 #endif

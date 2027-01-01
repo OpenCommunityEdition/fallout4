@@ -332,31 +332,6 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
 }
 }   // namespace f4m_140f04dc0
 
-// @f4 0x140f093c0
-// ProcessLists::SetSystemTimeClock   processlists.cpp:2213
-namespace f4m_140f093d0 {
-typedef uint64_t code_t(...);
-
-
-extern float fSystemTimeClock;
-
-void ProcessLists_SetSystemTimeClock(uint64_t a1,float a2)
-{
-  int i1;
-  
-  fSystemTimeClock = a2;
-  if (100000.0 < a2) {
-    fSystemTimeClock = 0.0;
-  }
-  i1 = _isnan((double)fSystemTimeClock);
-  if ((i1 == 0) && (i1 = _finite((double)fSystemTimeClock), i1 != 0)) {
-    return;
-  }
-  fSystemTimeClock = 0.0;
-  return;
-}
-}   // namespace f4m_140f093d0
-
 // @f4 0x140f11300
 // ProcessLists::ActorAndProcess::ActorAndProcess   processlists.cpp:6589
 namespace f4m_140f11310 {

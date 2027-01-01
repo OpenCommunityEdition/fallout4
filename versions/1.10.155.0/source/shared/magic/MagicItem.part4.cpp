@@ -81,38 +81,6 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
 }
 }   // namespace f4m_140077870
 
-// @f4 0x140077970
-// MagicItem::CanCastUnderwater   magicitem.cpp:1017
-namespace f4m_140077970 {
-// MagicItem_CanCastUnderwater: 40 bytes.
-// Asks the object through vtable slot 107 and reports whether the
-// answer falls outside the 2..4 range. The class is not in the shared
-// headers yet, so only its vtable pointer is modelled.
-
-struct VTablePredicateObject;
-
-struct VTablePredicateObjectVTable
-{
-    int (*entries[108])(VTablePredicateObject*);
-};
-
-struct VTablePredicateObject
-{
-    VTablePredicateObjectVTable* vtable;
-};
-
-bool MagicItem_CanCastUnderwater(VTablePredicateObject* object)
-{
-    bool outside = true;
-    int result = object->vtable->entries[107](object);
-    if (result >= 2 && result <= 4)
-    {
-        outside = false;
-    }
-    return outside;
-}
-}   // namespace f4m_140077970
-
 // @f4 0x1400779a0
 // MagicItem::IsPermanent   magicitem.cpp:1043
 namespace f4m_1400779a0 {
@@ -1029,15 +997,6 @@ uint8_t MagicItem_IsLoaded(void* self) {
 }
 }   // namespace f4m_140078300
 
-// @f4 0x140078320
-// MagicItem::IsLoading   magicitem.cpp:365
-namespace f4m_140078320 {
-bool MagicItem_IsLoading(void* self) {
-    void* p = *(void**)((char*)self + 0xc8);
-    return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
-}
-}   // namespace f4m_140078320
-
 // @f4 0x140078340
 // MagicItem::Unload   magicitem.cpp:373
 namespace f4m_140078340 {
@@ -1944,55 +1903,6 @@ void SelectCandidate(CombatCandidate* self, int32_t aMode, bool aCheck, CombatCa
     }
 }
 }   // namespace f4m_1400793d0
-
-// @f4 0x140079470
-// MagicItem::ShouldAdjustEffects   magicitem.cpp:1070
-namespace f4m_140079470 {
-struct MagicItem;
-
-enum SpellType : uint32_t
-{
-    Ability = 4,
-    Enchantment = 6,
-    Ingredient = 8,
-    Addiction = 10
-};
-
-struct MagicItemDispatch
-{
-    void* formMethods[103];
-    SpellType (*getSpellType)(const MagicItem* item);
-    void* castingTypeMethod;
-    uint32_t (*getDelivery)(const MagicItem* item);
-    void* effectMethods[5];
-    bool (*hasRestrictedCasting)(const MagicItem* item);
-};
-
-struct MagicItem
-{
-    const MagicItemDispatch* dispatch;
-
-    bool MagicItem_ShouldAdjustEffects() const;
-};
-
-bool MagicItem::MagicItem_ShouldAdjustEffects() const
-{
-    if (dispatch->hasRestrictedCasting(this))
-        return false;
-
-    switch (dispatch->getSpellType(this))
-    {
-    case Ability:
-    case Ingredient:
-    case Addiction:
-        return false;
-    case Enchantment:
-        return dispatch->getDelivery(this) != 0;
-    default:
-        return true;
-    }
-}
-}   // namespace f4m_140079470
 
 // @f4 0x140079580
 // <lambda_712382047866121e27d15c9fc906c538>::operator()   bsqueuedresourcecollection.h:216

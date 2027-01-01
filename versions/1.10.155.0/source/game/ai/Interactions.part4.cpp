@@ -108,58 +108,6 @@ void* MountInteraction_ctor_2(MountInteraction* self, void* aHandle, void* aOthe
 }
 }   // namespace f4m_140e93990
 
-// @f4 0x140e93a00
-// MountInteraction::QInteractMethod   interactions.cpp:62
-namespace f4m_140e93a10 {
-class MountInteraction;
-
-int MountInteraction_QInteractMethod(const MountInteraction*)
-{
-    return 0;
-}
-}   // namespace f4m_140e93a10
-
-// @f4 0x140e93a10
-// MountInteraction::CanInteractionTeleport   interactions.cpp:423
-namespace f4m_140e93a20 {
-class MountInteraction;
-
-// src: RTTI (slot 4 of MountInteraction's vtable); the function's name is not known. It returns true.
-bool MountInteraction_CanInteractionTeleport(MountInteraction* object)
-{
-    return true;
-}
-}   // namespace f4m_140e93a20
-
-// @f4 0x140e93a20
-// MountInteraction::QExpectedSitSleepState   interactions.cpp:66
-namespace f4m_140e93a30 {
-class MountInteraction;
-
-unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_140e93a30
-
-// @f4 0x140e93a30
-// MountInteraction::GetTargetActorHandle   interactions.cpp:71
-namespace f4m_140e93a40 {
-struct Self140e93a40 {
-    void* f00;
-    void* f08;
-    int f10;
-    int value;
-};
-
-// src: reasoned — copies the field at 0x14 through an out pointer
-int* MountInteraction_GetTargetActorHandle(Self140e93a40* self, int* out)
-{
-    *out = self->value;
-    return out;
-}
-}   // namespace f4m_140e93a40
-
 // @f4 0x140e93a40
 // MountInteraction::CanBeginInteractionImpl   interactions.cpp:55
 namespace f4m_140e93a50 {
@@ -409,18 +357,6 @@ bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, voi
     return result;
 }
 }   // namespace f4m_140e93a50
-
-// @f4 0x140e93e80
-// MountInteraction::EndInteractionFinalizeImpl   interactions.cpp:158
-namespace f4m_140e93e90 {
-void MountInteraction_EndMountState();
-
-void MountInteraction_EndInteractionFinalizeImpl(void)
-{
-    MountInteraction_EndMountState();
-    return;
-}
-}   // namespace f4m_140e93e90
 
 // @f4 0x140e93e90
 // MountInteraction::SyncImpl   interactions.cpp:165

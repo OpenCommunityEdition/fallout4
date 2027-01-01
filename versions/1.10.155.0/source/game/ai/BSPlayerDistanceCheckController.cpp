@@ -14,6 +14,10 @@ void BSPlayerDistanceCheckController::SetCheckDistance(float afDist, unsigned in
     fCheckDistance[auiThresholdIndex > 1 ? 1 : auiThresholdIndex] = afDist;
 }
 
+void (*BSPlayerDistanceCheckController::GetCallback())(NiAVObject *, unsigned int, bool) {
+    return pfnCallback;
+}
+
 void BSPlayerDistanceCheckController::SetCallback(void (*apfnCallback)(NiAVObject *, unsigned int, bool)) {
     pfnCallback = apfnCallback;
 }

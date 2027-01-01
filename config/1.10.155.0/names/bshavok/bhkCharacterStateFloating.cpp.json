@@ -10,10 +10,5 @@
 "?fBS2HkScaleSC@f4m_141e14af0@@3MA": "fBS2HkScaleSC",
 "?fHk2BSScaleSC@f4m_141e14af0@@3MA": "fHk2BSScaleSC",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"3": {
-"?bhkConvert_init_fBS2HkScaleSC@f4m_142b146d0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
-"?fBS2HkScaleSC_f@f4m_142b146d0@@3MA": "fBS2HkScaleSC",
-"?fHk2BSScaleSC@f4m_142b146d0@@3MA": "fHk2BSScaleSC"
 }
 }

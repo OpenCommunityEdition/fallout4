@@ -40,5 +40,20 @@
 "NiBinaryExtraData_scalar_deleting_destructor": "??_ENiBinaryExtraData@@UEAAPEAXI@Z",
 "NiExtraData_dtor": "??1NiExtraData@@UEAA@XZ",
 "NiFree": "?_NiFree@@YAXPEAX@Z"
+},
+"4": {
+"?NiBinaryExtraData_CopyMembers@f4m_141bcfea0@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?CopyMembers@NiBinaryExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?NiExtraData_CopyMembers@f4m_141bcfea0@@YAXXZ": "?CopyMembers@NiExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?NiMalloc@f4m_141bcfea0@@YA_K_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
+"DAT_142e19808": "??_7NiBinaryExtraData@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiBinaryExtraData_IsEqual": "?IsEqual@NiBinaryExtraData@@UEAA_NPEAVNiObject@@@Z",
+"NiBinaryExtraData_dtor": "??1NiBinaryExtraData@@UEAA@XZ",
+"NiBinaryExtraData_scalar_deleting_destructor": "??_ENiBinaryExtraData@@UEAAPEAXI@Z",
+"NiExtraData_dtor": "??1NiExtraData@@UEAA@XZ",
+"NiFree": "?_NiFree@@YAXPEAX@Z"
 }
 }

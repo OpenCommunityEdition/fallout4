@@ -7,6 +7,7 @@ class __declspec(dllexport) FindMatchingEdgeFunctorKeepSmartPointers;
 struct __declspec(dllexport) IPathSmootherRayCast;
 struct __declspec(dllexport) ITrianglePathSplitter;
 class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) BSPathingLOSMap;
 class __declspec(dllexport) BSPathingLOSGridMap;
 class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
 
@@ -33,6 +34,7 @@ class __declspec(dllexport) BSTAlignedScrapArrayAllocatorBase;
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathinglosgridmap.h"
+#include "bspathfinding/bspathinglosmap.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingnodegenerator.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -92,6 +94,7 @@ template BSTArrayConstIterator<CrossedTriangle>::BSTArrayConstIterator(CrossedTr
 template BSTArrayIterator<CrossedTriangle>::BSTArrayIterator(CrossedTriangle *);
 template BSTSingletonExplicit<BSPathing>::BSTSingletonExplicit();
 template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSNavmesh *);
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingLOSMap *);
 template BSTAlignedScrapArrayAllocator<16>::Allocator::Allocator();
 template BSTAlignedScrapArrayAllocator<16>::AllocatorFunctor::AllocatorFunctor(BSTAlignedScrapArrayAllocatorBase *);
 template BSTArray<IPathingNodeGenerator *, BSScrapArrayAllocator>::~BSTArray();
@@ -174,6 +177,7 @@ template IPathBuilderFactoryBase const * BSTFactoryManager<unsigned int, IPathBu
 template BSNavmeshInfo const *& BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::GetLast();
 template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::GetLast();
 template BSPathingLocation const & BSTArray<BSPathingLocation, BSScrapArrayAllocator>::GetLast() const;
+template struct Emit<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & (BSPathingLOSMap::*)(unsigned int), &BSPathingLOSMap::GetNavMeshByIndex>;
 template struct Emit<const BSTArray<BSPathingStart, BSTArrayHeapAllocator> & (BSPathingRequest::*)() const, &BSPathingRequest::GetOptionalStartArray>;
 template BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IPathBuilderFactoryBase const *, 48, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<unsigned int, IPathBuilderFactoryBase const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template bool BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);

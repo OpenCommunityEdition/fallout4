@@ -7,63 +7,6 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 
-// @f4 0x140837580
-// CompanionWarpUtil::UpdateTrackerAndCheckIfReadyToRun   bgsprocedurecompanionutils.cpp:126
-namespace f4m_140837590 {
-// src: reasoned name. A 16-bit use count at +8.
-struct HalfWordCounter {
-    char unk00[8];
-    uint16_t count;  // 08
-};
-
-// src: reasoned name. Whether the count was already zero; otherwise takes one off it.
-bool CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(HalfWordCounter* counter)
-{
-    uint16_t count = counter->count;
-    bool empty = count == 0;
-    if (count) {
-        counter->count = count - 1;
-    }
-    return empty;
-}
-}   // namespace f4m_140837590
-
-// @f4 0x1408375a0
-// CompanionWarpUtil::ProcessPathFailureWarpRequest   bgsprocedurecompanionutils.cpp:141
-namespace f4m_1408375b0 {
-struct Actor;
-struct MovementContext;
-
-struct MovementProbe
-{
-    uint32_t flags;
-    uint16_t elapsedSamples;
-    uint16_t sampleInterval;
-
-    bool CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate);
-};
-
-extern bool DAT_14374d0a8;
-extern float DAT_14374d120;
-bool TESObjectREFR_GetInterior(Actor* actor);
-void MakeRearOffsetVector_f(__m128* direction, Actor* actor, float timeStep);
-bool CompanionWarpUtil_ProcessWarpRequestInternal(MovementProbe* probe, MovementContext* context, Actor* actor,
-                   const __m128* direction, bool allowUpdate);
-
-bool MovementProbe::CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate)
-{
-    ++elapsedSamples;
-    if (elapsedSamples >= sampleInterval && DAT_14374d0a8)
-    {
-        const float adjustedTime = TESObjectREFR_GetInterior(actor) ? DAT_14374d120 * timeStep : timeStep;
-        __m128 direction;
-        MakeRearOffsetVector_f(&direction, actor, adjustedTime);
-        return CompanionWarpUtil_ProcessWarpRequestInternal(this, context, actor, &direction, allowUpdate);
-    }
-    return false;
-}
-}   // namespace f4m_1408375b0
-
 // @f4 0x1408379f0
 // CompanionWarpUtil::GetDistanceToCurrentGoal   bgsprocedurecompanionutils.cpp:262
 namespace f4m_140837a00 {
@@ -185,52 +128,6 @@ uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t argument1,int64_t argument2,int6
   return static_cast<uint8_t>(1);
 }
 }   // namespace f4m_140837b90
-
-// @f4 0x140837bf0
-// CompanionWarpUtil::CheckTargetCellForFollowerWarping   bgsprocedurecompanionutils.cpp:310
-namespace f4m_140837c00 {
-extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(void* self);
-extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
-extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
-extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
-extern "C" void* TESObjectREFR_pPlayerRefr;
-
-struct Cls_140837c00 {
-    uint8_t unk00[4];
-    uint16_t unk04;
-    uint8_t unk06[2];
-    uint16_t unk08;
-    uint16_t unk0a;
-};
-
-extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls_140837c00* self, void* a2, void* a3)
-{
-    if (a3 == TESObjectREFR_pPlayerRefr) {
-        if (!Actor_IsInPlayerFollowerWarpRestrictedArea(a2)) {
-            void* rax = TESObjectREFR_GetWorldSpace(a3);
-            void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a3) + 0xb8);
-            bool ok = false;
-            if (rax != nullptr) {
-                if (TESWorldSpace_PlayerFollowersCantWarpHere(rax)) {
-                    ok = true;
-                }
-            }
-            if (!ok) {
-                if (rdi == nullptr) {
-                    return true;
-                }
-                if (!TESObjectCELL_PlayerFollowersCantWarpHere(rdi)) {
-                    return true;
-                }
-            }
-            self->unk04 = 0;
-            self->unk08 = self->unk0a;
-            return false;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_140837c00
 
 // @f4 0x1408389b0
 // CompanionWarpUtil::CheckSphereOutOfLos   bgsprocedurecompanionutils.cpp:619

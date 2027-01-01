@@ -23,13 +23,22 @@ class __declspec(dllexport) CombatController;
 class __declspec(dllexport) CombatNavmeshSearchNode;
 
 #include <xmmintrin.h>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhkcollisionquery.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -43,6 +52,9 @@ class __declspec(dllexport) CombatNavmeshSearchNode;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -56,6 +68,7 @@ class __declspec(dllexport) CombatNavmeshSearchNode;
 #include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatcoverutilities.local.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathbuilder.h"
@@ -70,6 +83,7 @@ class __declspec(dllexport) CombatNavmeshSearchNode;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nisystemdesc.h"
+#include "shared/misc/lipsynchanimdb.h"
 #ifdef BETAVERSION
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -132,6 +146,7 @@ template AutoRegisterCombatObject<CombatCoverSearch>::AutoRegisterCombatObject()
 template AutoRegisterCombatObject<CombatCoverSearchDebugData>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatCoverSearchResult>::AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatEnterCoverPathController>::AutoRegisterCombatObject();
+template AutoRegisterCombatObject<CombatMantlePathController>::AutoRegisterCombatObject();
 template AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::AutoRegisterCombatPathingRequestGeneric();
 template AutoRegisterCombatPathingRequestGenericPath<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::AutoRegisterCombatPathingRequestGenericPath();
 template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
@@ -144,6 +159,7 @@ template AutoRegisterCreator<CombatCoverSearch, BSTCreateFactoryManager<unsigned
 template AutoRegisterCreator<CombatCoverSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatCoverSearchResult, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatEnterCoverPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+template AutoRegisterCreator<CombatMantlePathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
@@ -154,6 +170,7 @@ template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearch, CombatObjectBa
 template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterFactory<BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
 template AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSTArray<float, BSTSmallArrayHeapAllocator<24>>::BSTArray();
@@ -188,6 +205,7 @@ template BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>::BSTDerivedCreat
 template BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::BSTDerivedCreator();
 template BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>::BSTDerivedCreator();
+template BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::BSTDerivedCreator();
 template BSTSmallArray<float, 6>::BSTSmallArray();
 template BSTSmallArray<float, 32>::BSTSmallArray();
 template BSTSmallArray<BSTTuple<unsigned char, float>, 64>::BSTSmallArray();
@@ -226,6 +244,7 @@ template AutoRegisterCombatObject<CombatCoverSearch>::~AutoRegisterCombatObject(
 template AutoRegisterCombatObject<CombatCoverSearchDebugData>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatCoverSearchResult>::~AutoRegisterCombatObject();
 template AutoRegisterCombatObject<CombatEnterCoverPathController>::~AutoRegisterCombatObject();
+template AutoRegisterCombatObject<CombatMantlePathController>::~AutoRegisterCombatObject();
 template AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::~AutoRegisterCombatPathingRequestGeneric();
 template AutoRegisterCombatPathingRequestGenericPath<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::~AutoRegisterCombatPathingRequestGenericPath();
 template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
@@ -238,6 +257,7 @@ template AutoRegisterCreator<CombatCoverSearch, BSTCreateFactoryManager<unsigned
 template AutoRegisterCreator<CombatCoverSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatCoverSearchResult, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterCreator<CombatEnterCoverPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+template AutoRegisterCreator<CombatMantlePathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
@@ -248,6 +268,7 @@ template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearch, CombatObjectBa
 template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+template AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
 template AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
 template BSTArray<float, BSTSmallArrayHeapAllocator<24>>::~BSTArray();
@@ -278,6 +299,7 @@ template BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>::~BSTDerivedCrea
 template BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::~BSTDerivedCreator();
 template BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>::~BSTDerivedCreator();
+template BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::~BSTDerivedCreator();
 template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template CombatBlackboardKey<NiPointer<CombatCoverLocation>>::~CombatBlackboardKey();
 template CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>::~CombatBlackboardMember();
@@ -383,6 +405,7 @@ template void BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>::Destroy(Co
 template void BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>::DestroyObject(void *) const;
 template void BSTArray<BSTTuple<unsigned char, float>, BSTSmallArrayHeapAllocator<512>>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<bhkCollisionQueryResultHandle, float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

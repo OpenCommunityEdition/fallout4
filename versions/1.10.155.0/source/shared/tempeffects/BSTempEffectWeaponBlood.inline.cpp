@@ -31,7 +31,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<BST
 template NiPointer<BSTempEffectWeaponBlood>::NiPointer(NiPointer<BSTempEffectWeaponBlood> const &);
 template NiPointer<BSTempEffectWeaponBlood>::NiPointer(BSTempEffectWeaponBlood *);
 template NiPointer<BSTempEffectWeaponBlood>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>>::~BSTDefaultScatterTable();
 template BSTHashMap<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>, BSTDefaultScatterTable<NiAVObject *, NiPointer<BSTempEffectWeaponBlood>>>>::~BSTHashMapBase();

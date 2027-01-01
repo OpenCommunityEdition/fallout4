@@ -23,6 +23,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadStates; } }
 namespace Scaleform { namespace Render { namespace JPEG { struct __declspec(dllexport) TablesHeader; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) CharacterDef; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SpriteDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TextureGlyphData; } }
 

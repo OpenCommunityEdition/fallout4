@@ -6,8 +6,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-extern int NiTCBFloatKeyautoloaderresult;
 extern bool bRegistered;
+extern int NiTCBFloatKeyautoloaderresult;
 
 NiTCBFloatKeyautoloader::NiTCBFloatKeyautoloader() {
     NiTCBFloatKeyautoloaderresult = NiTCBFloatKey::RegisterLoader();
@@ -34,13 +34,13 @@ int NiTCBFloatKey::RegisterLoader() {
 }
 
 void NiTCBFloatKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
-    SetInterpFunction(eContent, eType, Interpolate);
-    SetCurvatureFunction(eContent, eType, 0);
-    SetEqualFunction(eContent, eType, Equal);
-    SetInterpD1Function(eContent, eType, 0);
-    SetFillDerivedValsFunction(eContent, eType, FillDerivedVals);
-    SetInterpD2Function(eContent, eType, 0);
-    SetInsertFunction(eContent, eType, Insert);
+    NiAnimationKey::ms_interps[eType + eContent * 3 * 2] = Interpolate;
+    NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_equals[eType + eContent * 3 * 2] = Equal;
+    NiAnimationKey::ms_interpd1s[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
+    NiAnimationKey::ms_interpd2s[eType + eContent * 3 * 2] = 0;
+    NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
 void NiTCBFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
@@ -48,41 +48,6 @@ void NiTCBFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
         MemoryManager::Instance().Deallocate(rbx);
     }
-}
-
-void NiTCBFloatKey::FillDerivedVals(NiAnimationKey *pkKeys, unsigned int uiNumKeys, unsigned char ucSize) {
-    if (uiNumKeys < 2)
-        return;
-    CalculateDVals(*static_cast<NiTCBFloatKey *>(pkKeys), 2.0f * pkKeys[1].GetTime() - pkKeys[8].GetTime(), pkKeys[8].GetTime(), 1.0f,
-        1.0f);
-    unsigned int uiNumKeysM1 = uiNumKeys - 1;
-    for (unsigned int uiNumKeysM2 = 1; uiNumKeysM2 < uiNumKeysM1; ++uiNumKeysM2)
-        CalculateDVals(static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2],
-            static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2 - 1].m_fValue,
-            static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2 + 1].m_fValue,
-            static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2].GetTime() - static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2 - 1].GetTime(), static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2 + 1].GetTime() - static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM2].GetTime());
-    unsigned int previous = uiNumKeys - 2;
-    CalculateDVals(static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM1], static_cast<NiTCBFloatKey *>(pkKeys)[previous].m_fValue,
-        static_cast<NiTCBFloatKey *>(pkKeys)[uiNumKeysM1].m_fValue * 2.0f - static_cast<NiTCBFloatKey *>(pkKeys)[previous].m_fValue,
-        1.0f, 1.0f);
-}
-
-void NiTCBFloatKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
-    if (!uiNumKeys)
-        return;
-    unsigned __int64 written = uiNumKeys;
-    NiAnimationKey *record = pkKeys;
-    do {
-        NiFloatKey::SaveBinary(stream, record);
-        NiBinaryStream *stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record[2]);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record[3]);
-        stream2 = &stream.Ostr();
-        NiStreamSaveBinary(stream, record[4]);
-        record += 7;
-        --written;
-    } while (written);
 }
 
 void NiTCBFloatKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {

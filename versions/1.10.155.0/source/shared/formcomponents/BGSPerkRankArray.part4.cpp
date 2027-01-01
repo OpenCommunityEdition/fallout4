@@ -180,44 +180,6 @@ void BGSPerkRankArray::Load(TESFile* apFile)
 }
 }   // namespace f4m_140146500
 
-// @f4 0x1401468e0
-// BGSPerkRankArray::ForEachPerk   bgsperkrankarray.cpp:447
-namespace f4m_1401468f0 {
-struct VisitEntry
-{
-    const void* key;
-    void* value;
-};
-
-struct EntryVisitor
-{
-    virtual int Visit(VisitEntry& entry);
-};
-
-struct EntryCollection
-{
-    uintptr_t collectionState;
-    VisitEntry* entries;
-    uint32_t count;
-
-    void BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor);
-};
-
-void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
-{
-    if (entries)
-    {
-        int status = 1;
-        uint32_t index = 0;
-        while (index < count && status == 1)
-        {
-            status = visitor.Visit(entries[index]);
-            ++index;
-        }
-    }
-}
-}   // namespace f4m_1401468f0
-
 // @f4 0x140146a00
 // BGSPerkRankArray::AllocatePerkRankArray   bgsperkrankarray.cpp:149
 namespace f4m_140146a10 {

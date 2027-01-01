@@ -17,6 +17,44 @@ void TESReactionForm::ClearDataComponent() {
     FreeReactionList();
 }
 
+int TESReactionForm::GetLowestReaction(TESForm **retForm, bool (*apfnFilter)(TESForm *, __int64), __int64 aiFilterData) {
+    int retVal = 0x7FFFFFFF;
+    for (BSSimpleList<GROUP_REACTION *> *pList = GetReactionList(); pList; pList = pList->GetNext()) {
+        GROUP_REACTION *fr = pList->GetItem();
+        if (!fr)
+            break;
+        if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData)) {
+            if (fr->iReaction < retVal) {
+                retVal = fr->iReaction;
+                if (retForm)
+                    *retForm = fr->pForm;
+            }
+        }
+    }
+    if (retVal == 0x7FFFFFFF)
+        return 0;
+    return retVal;
+}
+
+int TESReactionForm::GetHighestReaction(TESForm **retForm, bool (*apfnFilter)(TESForm *, __int64), __int64 aiFilterData) {
+    int retVal = -2147483648;
+    for (BSSimpleList<GROUP_REACTION *> *pList = GetReactionList(); pList; pList = pList->GetNext()) {
+        GROUP_REACTION *fr = pList->GetItem();
+        if (!fr)
+            break;
+        if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData)) {
+            if (fr->iReaction > retVal) {
+                retVal = fr->iReaction;
+                if (retForm)
+                    *retForm = fr->pForm;
+            }
+        }
+    }
+    if (retVal != -2147483648)
+        return retVal;
+    return 0;
+}
+
 int TESReactionForm::GetReaction(TESForm *apForm) {
     if (apForm) {
         BSSimpleList<GROUP_REACTION *> *pSimpleList = &m_reactionList;

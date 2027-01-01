@@ -3,29 +3,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1423f4780
-// Scaleform::Render::DICommandContext::DICommandContext   render_drawableimage_queue.h:88
-namespace f4m_1423f4790 {
-struct Cls_1423f4790 {
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" Cls_1423f4790* Render_DICommandContext_ctor(Cls_1423f4790* self, void* obj)
-{
-    uint64_t buf[4] = { 0, 0, 0, 0 };
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*Fn)(void*, void*);
-        Fn fn = reinterpret_cast<Fn>(vtable[2]);
-        fn(obj, buf);
-        self->unk00 = reinterpret_cast<void*>(buf[2]);
-        self->unk08 = reinterpret_cast<void*>(buf[1]);
-    }
-    return self;
-}
-}   // namespace f4m_1423f4790
-
 // @f4 0x1423f47e0
 // Scaleform::Render::DICommandQueue::DICommandQueue   render_drawableimage_queue.cpp:213
 namespace f4m_1423f47f0 {
@@ -1917,37 +1894,6 @@ void* Render_DICommandQueue_allocPage(Object* apArg1)
 }
 }   // namespace f4m_1423f5f70
 
-// @f4 0x1423f6010
-// Scaleform::Render::DIQueuePage::destroyAndGetNext   render_drawableimage_queue.h:217
-namespace f4m_1423f6020 {
-struct Source_1423f6020 {
-    virtual void unk00(uint32_t flags);
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual uint32_t unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-};
-
-struct Owner_1423f6020 {
-    uint8_t unk00[0x10];
-    uint8_t buffer[0x1f0];
-    uint32_t bufferSize;
-};
-
-Source_1423f6020* Render_DIQueuePage_destroyAndGetNext(Owner_1423f6020* owner, Source_1423f6020* source)
-{
-    uint32_t size = source->unk20();
-    uint8_t* end = (uint8_t*)source + size;
-    uint8_t* limit = owner->buffer + owner->bufferSize;
-    uint8_t* result = end >= limit ? 0 : end;
-    source->unk00(0);
-    return (Source_1423f6020*)result;
-}
-}   // namespace f4m_1423f6020
-
 // @f4 0x1423f6070
 // Scaleform::Render::DICommand::executeHWHelper   render_drawableimage_queue.cpp:190
 namespace f4m_1423f6080 {
@@ -1983,37 +1929,6 @@ uint8_t Render_DICommand_executeHWHelper(uint64_t arg1, uint64_t arg2, uint64_t 
     return 1;
 }
 }   // namespace f4m_1423f6080
-
-// @f4 0x1423f6300
-// Scaleform::Render::DIQueuePage::getNext   render_drawableimage_queue.h:206
-namespace f4m_1423f6310 {
-class BufferRecord
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual uint32_t GetSize() const;  // 20
-};
-
-// src: reasoned - the record after a_record in the packed buffer, or null at the end.
-struct RecordBuffer
-{
-	BufferRecord* Render_DIQueuePage_getNext(BufferRecord* a_record) const;
-
-	uint64_t unk000;         // 000
-	uint64_t unk008;         // 008
-	char     data[0x1F0];    // 010
-	uint32_t used;           // 200
-};
-
-BufferRecord* RecordBuffer::Render_DIQueuePage_getNext(BufferRecord* a_record) const
-{
-	char* next = reinterpret_cast<char*>(a_record) + a_record->GetSize();
-	return next >= data + used ? 0 : reinterpret_cast<BufferRecord*>(next);
-}
-}   // namespace f4m_1423f6310
 
 // @f4 0x1423f6350
 // Scaleform::Render::DICommandQueue::isQueueEmpty_NTS   render_drawableimage_queue.cpp:236

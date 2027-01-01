@@ -8,10 +8,15 @@
 #include "game/ai/bgsfootstepmanager.h"
 #include "game/misc/mainstatus.h"
 
+namespace MainStatus { void RegisterForStageEvents(BSTEventSink<MainStatus::StageEvent> *apSink); }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 namespace { void InitCachedFormData(); }
 namespace { extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> ValidFootstepTags; }
 namespace { extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> ValidMidairTags; }
+
+BGSFootstepManager::BGSFootstepManager() {
+    MainStatus::RegisterForStageEvents(this);
+}
 
 BSEventNotifyControl BGSFootstepManager::ProcessEvent(const MainStatus::StageEvent &arEvent,
                                                       BSTEventSource<MainStatus::StageEvent> *apSource) {

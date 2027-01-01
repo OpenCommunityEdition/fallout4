@@ -1328,18 +1328,6 @@ void hkcdTreeQueries_aabbCast_141661650(const void* tree, const Ray_141661650& r
 }
 }   // namespace f4m_141661650
 
-// @f4 0x1416617a0
-// hkcdSimdTree::aabbOverlaps<hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int,hkContainerHeapAllocator> > >   hkcdsimdtree.inl:1185
-namespace f4m_1416617b0 {
-void hkcdSimdTreeUtils_aabbOverlaps_Trampoline();
-
-void hkcdSimdTree_aabbOverlaps(void)
-{
-    hkcdSimdTreeUtils_aabbOverlaps_Trampoline();
-    return;
-}
-}   // namespace f4m_1416617b0
-
 // @f4 0x1416617b0
 // hkcdSimdTree::aabbOverlaps<hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int,hkContainerHeapAllocator> > >   hkcdsimdtree.inl:1177
 namespace f4m_1416617c0 {
@@ -1378,18 +1366,6 @@ void hkcdSimdTree_aabbOverlaps_2(void* arg1, VectorPair_1416617c0* vectors, void
     hkcdSimdTree_aabbOverlaps(arg1, &axes, arg3, arg4);
 }
 }   // namespace f4m_1416617c0
-
-// @f4 0x141661810
-// hkcdSimdTree::aabbOverlaps<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> >   hkcdsimdtree.inl:1185
-namespace f4m_141661820 {
-void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_2();
-
-void hkcdSimdTree_aabbOverlaps_3(void)
-{
-    hkcdSimdTreeUtils_aabbOverlaps_Trampoline_2();
-    return;
-}
-}   // namespace f4m_141661820
 
 // @f4 0x141661820
 // hkcdSimdTree::aabbOverlaps<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> >   hkcdsimdtree.inl:1177

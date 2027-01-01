@@ -8,8 +8,7 @@ NiTextKey::NiTextKey(float fTime, const BSFixedString &kText) {
     m_kText = kText;
 }
 
-NiTextKey::~NiTextKey() {
-}
+NiTextKey::~NiTextKey() {}
 
 void NiTextKey::SetText(const BSFixedString &kText) {
     m_kText = kText;

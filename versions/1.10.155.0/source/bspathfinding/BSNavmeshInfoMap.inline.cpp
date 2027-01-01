@@ -20,6 +20,7 @@ template BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::~BSTList();
 template BSTSingletonExplicit<BSNavmeshInfoMap>::~BSTSingletonExplicit();
 template BSPathingDoor & BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::AddBack(BSTListNode<BSNavmeshInfo const *> *);
+template bool BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::AddBack(BSNavmeshInfo const *const &);
 template BSTListNode<BSNavmeshInfo const *> * BSTListScrapAllocator<BSNavmeshInfo const *>::Allocate();
 template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::Clear();
 template void BSTListNode<BSNavmeshInfo const *>::ConstructT(BSNavmeshInfo const *const &);

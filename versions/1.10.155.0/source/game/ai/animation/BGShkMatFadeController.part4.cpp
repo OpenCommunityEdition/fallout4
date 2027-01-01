@@ -84,31 +84,3 @@ B* BSTDerivedCreator<T, B>::Create() const {
 
 template BShkNonTransformController* BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>::Create() const;
 }   // namespace f4m_140f9a920
-
-// @f4 0x140f9a9a0
-// BGShkMatFadeController::QAVObjectTarget   bgshkmatfadecontroller.cpp:92
-namespace f4m_140f9a9b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_140f9a9b0
-
-// @f4 0x142be7f50
-// `dynamic atexit destructor for 'registerFadeController''
-namespace f4m_142be7f60 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142ce9a90;
-extern void* registerFadeController_f;
-
-void destroy_registerFadeController()
-{
-    registerFadeController_f = &DAT_142ce9a90;
-}
-}   // namespace f4m_142be7f60

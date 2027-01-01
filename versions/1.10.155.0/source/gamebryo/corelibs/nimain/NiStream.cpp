@@ -3,7 +3,6 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
-#include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
@@ -11,7 +10,6 @@
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "gamebryo/corelibs/nimain/nitstringmap.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
-#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "gamebryo/corelibs/nisystem/nimemstream.h"
 #include "gamebryo/corelibs/nisystem/nipath.h"
 #include "gamebryo/corelibs/nisystem/nisearchpath.h"
@@ -20,22 +18,6 @@ BSStreamHeader::BSStreamHeader() : uiVersion(130) {
     pAuthor[0] = 0;
     pProcessScript[0] = 0;
     pExportScript[0] = 0;
-}
-
-void NiStream::_SDMShutdown() {
-    NiTStringPointerMap<NiObject * (*)()> *pTStringPointerMap = ms_pkLoaders;
-    if (!pTStringPointerMap) {
-        NiTPrimitiveArray<void (*)(NiStream &, NiObject *)> *pTPrimitiveArray = ms_pkPostProcessFunctions;
-        if (!pTPrimitiveArray)
-            return;
-        delete pTPrimitiveArray;
-        return;
-    }
-    delete pTStringPointerMap;
-    NiTPrimitiveArray<void (*)(NiStream &, NiObject *)> *pTPrimitiveArray2 = ms_pkPostProcessFunctions;
-    if (!pTPrimitiveArray2)
-        return;
-    delete pTPrimitiveArray2;
 }
 
 bool NiStream::GetSaveAsLittleEndian() {
@@ -106,30 +88,6 @@ bool NiStream::SaveObjectSizeTable(unsigned __int64 auiStartOffset) {
         s->Write(&uiObjectSize, 4);
     }
     return true;
-}
-
-void NiStream::LoadCString(char *&pcString) {
-    NiBinaryStream *reader = &Istr();
-    int iLength;
-    reader->Read(&iLength, 4);
-    if (iLength > 0) {
-        char *buf = static_cast<char *>(_NiMalloc(iLength + 1));
-        pcString = buf;
-        NiBinaryStream *reader2 = &Istr();
-        reader2->Read(buf, iLength);
-        pcString[iLength] = '\0';
-        return;
-    }
-    pcString = 0;
-}
-
-void NiStream::LoadRTTIString(char *pcString) {
-    unsigned int uiLength;
-    NiBinaryStream *pBinaryStream = &Istr();
-    pBinaryStream->Read(&uiLength, 4);
-    NiBinaryStream *pBinaryStream2 = &Istr();
-    pBinaryStream2->Read(pcString, uiLength);
-    pcString[uiLength] = '\0';
 }
 
 unsigned int NiStream::GetVersionFromString(const char *pcVersionString) {

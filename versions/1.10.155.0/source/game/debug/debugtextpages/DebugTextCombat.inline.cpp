@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) CombatManager;
+class __declspec(dllexport) DebugTextManager;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) CombatAcquireObject;
 #endif
@@ -46,6 +47,7 @@ class __declspec(dllexport) CombatAcquireObject;
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/playercharacter.h"
+#include "game/debug/debugtextmanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handletypes.h"
 #include "shared/misc/lipsynchanimdb.h"
@@ -195,6 +197,7 @@ template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArr
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *const & BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const & BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template IBSTCreator<BSGUIOverlay> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template bool BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::Rehash();
 template void NiPointer<CombatAcquireSearchDebugData>::Release(CombatAcquireSearchDebugData *);
 template void NiPointer<CombatProjectileDebugData>::Release(CombatProjectileDebugData *);

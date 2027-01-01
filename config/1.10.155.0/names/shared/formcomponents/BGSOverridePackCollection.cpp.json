@@ -8,8 +8,6 @@
 "3": {
 "??RPackListFilterFunc@?A0x@f4m_1401462d0@@QEAA?AW4ForEachResult@BSContainer@2@PEAVTESForm@2@@Z": "??RPackListFilterFunc@?A0x4d1d96ce@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z",
 "??_R0?AVBGSListForm@f4m_140145cb0@@@8": "??_R0?AVBGSListForm@@@8",
-"??_R0?AVBGSOverridePackCollection@f4m_140145ab0@@@8": "??_R0?AVBGSOverridePackCollection@@@8",
-"??_R0?AVBaseFormComponent@f4m_140145ab0@@@8": "??_R0?AVBaseFormComponent@@@8",
 "??_R0?AVTESForm@f4m_140145cb0@@@8": "??_R0?AVTESForm@@@8",
 "?AddCompileIndex@TESForm@f4m_140145fb0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?AddCompileIndex@TESForm@f4m_1401462d0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
@@ -17,7 +15,6 @@
 "?BGSListForm_ForEachInList_2@Object_1401f8300@f4m_140146270@@QEAAXXZ": "??$ForEachInList@V<lambda_c1e4796af3571f61aa446955bb67021f>@@@BGSListForm@@QEAAXAEBV<lambda_c1e4796af3571f61aa446955bb67021f>@@@Z",
 "?BGSOverridePackCollection_ValidPackListForQuestFilter@f4m_140146090@@YA_NPEAX0@Z": "?ValidPackListForQuestFilter@BGSOverridePackCollection@@SA_NPEAVTESForm@@_J@Z",
 "?BGSOverridePackCollection_ValidateDataForQuest@f4m_140146090@@YAXPEAUFilteredEntries@1@PEAX@Z": "?ValidateDataForQuest@BGSOverridePackCollection@@QEAAXPEAVTESQuest@@@Z",
-"?CopyComponent@BGSOverridePackCollection@f4m_140145ab0@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@BGSOverridePackCollection@@UEAAXPEAVBaseFormComponent@@@Z",
 "?GetFile@TESForm@f4m_140145fb0@@QEBAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?GetFile@TESForm@f4m_1401462d0@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?InitComponent@BGSOverridePackCollection@f4m_140145cb0@@QEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSOverridePackCollection@@UEAAXPEAVTESForm@@@Z",

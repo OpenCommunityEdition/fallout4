@@ -1,14 +1,20 @@
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combataiformulas.h"
+#include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorclosemovement.h"
 #include "game/ai/combat/combatbehaviorclosemovement.local.h"
+#include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviormisc.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combattargetmap.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 
 CombatBehaviorTreeCloseMovement::CombatBehaviorTreeCloseMovement() : CombatBehaviorTree("CloseMovement") {}
@@ -63,6 +69,74 @@ void CombatBehaviorContextCloseMovement::SetTargetLocation(CombatTargetLocation 
     spTargetLocation = apTargetLocation;
 }
 
+void CombatBehaviorContextCloseMovement::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatBehaviorContext<CombatBehaviorContextCloseMovement>::SaveGame(apSaveGameBuffer);
+    CombatObject::Save(apSaveGameBuffer, spAimController);
+    CombatObject::Save(apSaveGameBuffer, spTargetLocation);
+}
+
+void CombatBehaviorContextCloseMovement::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatBehaviorContext<CombatBehaviorContextCloseMovement>::LoadGame(apLoadGameBuffer);
+    CombatObject::Load(apLoadGameBuffer, spAimController);
+    CombatObject::Load(apLoadGameBuffer, spTargetLocation);
+}
+
+void CombatBehaviorAdvance::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer,
+        spTargetLocationSearch);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer,
+        spTargetLocationSearchResult);
+}
+
+void CombatBehaviorAdvance::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
+    CombatObject::Load(apLoadGameBuffer, spAimController);
+    CombatObject::Load(apLoadGameBuffer, spTargetLocationSearch);
+    CombatObject::Load(apLoadGameBuffer, spTargetLocationSearchResult);
+}
+
+void CombatBehaviorSurround::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+}
+
+void CombatBehaviorSurround::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
+}
+
+void CombatBehaviorFallback::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CheckPathTimer.SaveGame(apSaveGameBuffer);
+    WaitTimer.SaveGame(apSaveGameBuffer);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+}
+
+void CombatBehaviorFallbackToRanged::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+    CheckPathTimer.SaveGame(apSaveGameBuffer);
+}
+
+void CombatBehaviorFallbackToRanged::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
+    CheckPathTimer.LoadGame(apLoadGameBuffer);
+}
+
+void CombatBehaviorCircle::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CheckPathTimer.SaveGame(apSaveGameBuffer);
+    CombatPath *pCombatPath = spPath;
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, pCombatPath);
+}
+
+void CombatBehaviorBackoff::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CheckPathTimer.SaveGame(apSaveGameBuffer);
+    CombatPath *pCombatPath = spPath;
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, pCombatPath);
+}
+
 void CombatBehaviorCircleDistant::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
+}
+
+void CombatBehaviorCircleDistant::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
 }

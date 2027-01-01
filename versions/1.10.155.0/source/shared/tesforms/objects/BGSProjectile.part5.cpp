@@ -1465,58 +1465,6 @@ void* BGSProjectile_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1402fb9b0
 
-// @f4 0x1402fbb40
-// TESObjectWEAP::GetNumProjectiles   tesobjectweap.h:585
-namespace f4m_1402fbb50 {
-struct Arg1;
-struct Type1_98;
-struct Object;
-struct Type3_230;
-
-struct Arg1
-{
-	char pad00[0x98];
-	Type1_98* p98;
-};
-
-struct Type1_98
-{
-	char pad00[0x2c];
-	unsigned char u2c;
-};
-
-struct Object
-{
-	char pad00[0x230];
-	Type3_230* p230;
-};
-
-struct Type3_230
-{
-	char pad00[0x2c];
-	unsigned char u2c;
-};
-
-extern unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
-
-unsigned int TESObjectWEAP_GetNumProjectiles(Object* apThis, Arg1* apArg1)
-{
-	if (apArg1)
-	{
-	Type1_98* v0 = apArg1->p98;
-	if (v0)
-	{
-	return v0->u2c;
-	}
-	}
-	if (apThis->p230)
-	{
-	return apThis->p230->u2c;
-	}
-	return TESObjectWEAP_ucDefaultNumProjectiles;
-}
-}   // namespace f4m_1402fbb50
-
 // @f4 0x1429c2310
 // `dynamic initializer for 'DefaultRicochetSound_DO''   bgsprojectile.cpp:712
 namespace f4m_1429c2320 {

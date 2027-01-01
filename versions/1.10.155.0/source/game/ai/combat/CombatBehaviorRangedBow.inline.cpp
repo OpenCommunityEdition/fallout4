@@ -97,3 +97,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Update(
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::UpdateContext(CombatBehaviorThread *, CombatBehaviorContextBase *) const;
 template bool CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Validate(CombatBehaviorTreeNode const *) const;
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Validate(CombatBehaviorTreeNode const *) const;
+
+#ifdef BETAVERSION
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+#endif

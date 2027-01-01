@@ -2,6 +2,8 @@
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorcontroller.h"
+#include "game/ai/combat/combatbehaviorequip.h"
+#include "game/ai/combat/combatbehaviorflowcontrol.h"
 #include "game/ai/combat/combatbehaviorrangedthrow.h"
 #include "game/ai/combat/combatbehaviorrangedthrow.local.h"
 #include "game/ai/combat/combatbehaviorthread.h"
@@ -20,6 +22,23 @@
 extern SettingT<GameSettingCollection> fCombatRangedThrowProjectileFiringArc;
 
 CombatBehaviorTreeThrow::CombatBehaviorTreeThrow() : CombatBehaviorTree("Throw") {}
+
+void CombatBehaviorTreeThrow::Initialize() {
+    CreateTree(
+        AddNode("Throw Context",
+            CreateContext<CombatBehaviorContextThrow>(CreateExpression<CombatBehaviorEquipContext>(&CombatBehaviorEquipContext::QEquippedItem)))[
+            AddNode("Throw Repeat", CreateObject<CombatBehaviorRepeat>())[
+                AddNode("Throw Attack Selector", CreateObject<CombatBehaviorFallbackSelector<NextChildSelector>>())[
+                    AddRandomNode("Throw",
+                        CreateExpression<CombatBehaviorContextThrow>(&CombatBehaviorContextThrow::CalcThrowChance),
+                        CreateObject<CombatBehaviorThrow>()),
+                    AddNode("Throw Idle", CreateObject<CombatBehaviorIdle>(0.5f))
+                ]
+            ]
+        ]);
+}
+
+CombatBehaviorTreeThrow ThrowTree;
 
 void CombatBehaviorContextThrow::FinishThrow() {
     if (spAimController)

@@ -54,16 +54,6 @@ void NiBezPosKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     }
 }
 
-void NiBezPosKey::FillDerivedVals(NiAnimationKey *pkKeys, unsigned int uiNumKeys, unsigned char) {
-    NiAnimationKey *pkBezKeys = pkKeys;
-    for (unsigned int i = 0; i < uiNumKeys - 1; ++i) {
-        NiBezPosKey *pkBez0 = &static_cast<NiBezPosKey *>(pkBezKeys)[i];
-        NiBezPosKey *pkBez1 = &static_cast<NiBezPosKey *>(pkBezKeys)[i + 1];
-        pkBez0->m_A = operator*(3.0f, pkBez1->m_Pos - pkBez0->m_Pos) - (operator*(2.0f, pkBez0->m_OutTan) + pkBez1->m_InTan);
-        pkBez0->m_B = pkBez0->m_OutTan + pkBez1->m_InTan - operator*(2.0f, pkBez1->m_Pos - pkBez0->m_Pos);
-    }
-}
-
 void NiBezPosKey::LoadBinary(NiStream &stream) {
     NiPosKey::LoadBinary(stream);
     m_InTan.LoadBinary(stream);

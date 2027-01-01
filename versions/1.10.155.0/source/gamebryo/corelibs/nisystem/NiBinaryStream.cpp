@@ -1,11 +1,8 @@
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-NiBinaryStream::NiBinaryStream() {
-    m_uiAbsoluteCurrentPos = 0;
-}
+NiBinaryStream::NiBinaryStream() : m_uiAbsoluteCurrentPos(0) {}
 
-NiBinaryStream::~NiBinaryStream() {
-}
+NiBinaryStream::~NiBinaryStream() {}
 
 void NiBinaryStream::GetBufferInfo(NiBinaryStream::BufferInfo &aInfo) {
     aInfo.pvBuffer = 0;
@@ -30,26 +27,6 @@ unsigned __int64 NiBinaryStream::GetLine(char *pBuffer, unsigned __int64 uiMaxBy
     }
     pBuffer[i] = '\0';
     return uiBytesRead;
-}
-
-unsigned __int64 NiBinaryStream::PutS(const char *pBuffer) {
-    char iValue;
-    unsigned __int64 i;
-    __int64 iValue2;
-    iValue2 = 0;
-    iValue = *pBuffer;
-    while (true) {
-        if (!iValue)
-            return iValue2;
-        i = DoWrite(pBuffer, 1);
-        pBuffer = &pBuffer[1];
-        m_uiAbsoluteCurrentPos += i;
-        if (i != 1)
-            break;
-        iValue2 += 1;
-        iValue = *pBuffer;
-    }
-    return iValue2;
 }
 
 unsigned __int64 NiBinaryStream::GetPosition() const {

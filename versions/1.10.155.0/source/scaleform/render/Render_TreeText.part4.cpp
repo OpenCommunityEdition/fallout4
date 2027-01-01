@@ -2,24 +2,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x1423f1740
-// Scaleform::ConstructAlt<Scaleform::Render::TreeText::NodeData,Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeText::NodeData> >   sf_allocator.h:80
-namespace f4m_1423f1750 {
-uint64_t TreeText_NodeData_ctor(uint64_t, uint64_t);
-
-uint64_t Scaleform_ConstructAlt(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    if (!(arg1 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-        outputValue1 = value1;
-        const uint64_t callResult1 = TreeText_NodeData_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-        return callResult1;
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_1423f1750
-
 // @f4 0x1423f1780
 // Scaleform::Render::ContextImpl::Context::CreateEntry<Scaleform::Render::TreeText,Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeText::NodeData> >   render_context.h:755
 namespace f4m_1423f1790 {
@@ -67,47 +49,6 @@ void CreateObject(FactoryOwner* self, CreationArg* arg)
     ContextImpl_Context_createEntryHelper(self, created);
 }
 }   // namespace f4m_1423f1790
-
-// @f4 0x1423f1810
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scalefor   render_context.h:962
-namespace f4m_1423f1820 {
-uint64_t TreeNode_NodeData_ctor_2(uint64_t, uint64_t);
-
-extern unsigned char DAT_142f0f850[];
-
-uint64_t ContextImpl_ContextData_ImplMixin_ctor_2(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    outputValue1 = value1;
-    TreeNode_NodeData_ctor_2(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142f0f850);
-    return arg1;
-}
-}   // namespace f4m_1423f1820
-
-// @f4 0x1423f1840
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scalefor   render_context.h:960
-namespace f4m_1423f1850 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
-// Base constructor of the object.
-void TreeNode_NodeData_ctor_3(ConstructedObject* object);
-
-extern const char DAT_142f0f850;
-
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* ContextImpl_ContextData_ImplMixin_ctor_3(ConstructedObject* object)
-{
-    TreeNode_NodeData_ctor_3(object);
-    object->vtable = &DAT_142f0f850;
-    return object;
-}
-}   // namespace f4m_1423f1850
 
 // @f4 0x1423f19b0
 // Scaleform::Render::TreeText::NodeData::NodeData   render_treetext.cpp:38
@@ -175,23 +116,6 @@ Object* TreeText_NodeData_ctor_3(Object* apThis)
 }
 }   // namespace f4m_1423f1a60
 
-// @f4 0x1423f1a90
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::~ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scalefo
-namespace f4m_1423f1aa0 {
-extern "C" {
-    void Render_StateData_destroyBag_NotEmpty(void* param);
-    void ContextImpl_EntryData_dtor(void* param);
-}
-
-void ContextImpl_ContextData_ImplMixin_dtor(void* param) {
-    void* rcx_ptr = (uint8_t*)param + 0x40;
-    if (*(uint64_t*)rcx_ptr != 0) {
-        Render_StateData_destroyBag_NotEmpty(rcx_ptr);
-    }
-    ContextImpl_EntryData_dtor(param);
-}
-}   // namespace f4m_1423f1aa0
-
 // @f4 0x1423f1ad0
 // Scaleform::Render::TreeText::NodeData::~NodeData   render_treetext.cpp:43
 namespace f4m_1423f1ae0 {
@@ -224,99 +148,6 @@ extern "C" void TreeText_NodeData_dtor(Cls_1423f1ae0* self)
     ContextImpl_EntryData_dtor(self);
 }
 }   // namespace f4m_1423f1ae0
-
-// @f4 0x1423f1b30
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::operator=
-namespace f4m_1423f1b40 {
-void TreeNode_NodeData_op_assign(void* apThis);
-
-void* ContextImpl_ContextData_ImplMixin_op_assign(void* apThis)
-{
-	TreeNode_NodeData_op_assign(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423f1b40
-
-// @f4 0x1423f1c50
-// Scaleform::Render::TreeText::NodeData::operator=
-namespace f4m_1423f1c60 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned char ua0;
-};
-
-struct Object
-{
-	char pad00[0x90];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned char ua0;
-};
-
-void TreeNode_NodeData_op_assign();
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-
-Object* TreeText_NodeData_op_assign(Object* apThis, Arg1* apArg1)
-{
-	TreeNode_NodeData_op_assign();
-	unsigned __int64 v0 = apArg1->u90;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_AddRef(v0);
-	}
-	unsigned __int64 v1 = apThis->u90;
-	if (v1)
-	{
-	Scaleform_RefCountImpl_Release(v1);
-	}
-	apThis->u90 = apArg1->u90;
-	unsigned __int64 v2 = apArg1->u98;
-	if (v2)
-	{
-	Scaleform_RefCountImpl_AddRef(v2);
-	}
-	unsigned __int64 v3 = apThis->u98;
-	if (v3)
-	{
-	Scaleform_RefCountImpl_Release(v3);
-	}
-	apThis->u98 = apArg1->u98;
-	apThis->ua0 = (unsigned char)apArg1->ua0;
-	return apThis;
-}
-}   // namespace f4m_1423f1c60
-
-// @f4 0x1423f1d10
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::`scalar deleting destructor'
-namespace f4m_1423f1d20 {
-extern "C" void Render_StateData_destroyBag_NotEmpty(void* self);
-extern "C" void ContextImpl_EntryData_dtor(void* self);
-extern "C" void op_delete(void* ptr);
-
-struct Cls_1420fb200 {
-    uint8_t unk00[0x40];
-    void* unk40;
-};
-
-extern "C" Cls_1420fb200* ContextImpl_ContextData_ImplMixin_scalar_deleting_destructor(Cls_1420fb200* self, uint32_t flags)
-{
-    if (self->unk40 != nullptr) {
-        Render_StateData_destroyBag_NotEmpty(&self->unk40);
-    }
-    ContextImpl_EntryData_dtor(self);
-    if (flags & 1) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_1423f1d20
 
 // @f4 0x1423f1d60
 // Scaleform::Render::TreeText::NodeData::`scalar deleting destructor'
@@ -379,59 +210,6 @@ extern "C" void Render_TreeText_ClearFilters(void* self)
     Render_TreeText_SetFilters(self, local, 1);
 }
 }   // namespace f4m_1423f1de0
-
-// @f4 0x1423f1e70
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::ConstructCopy   render_context.h:966
-namespace f4m_1423f1e80 {
-extern uint32_t Render_ContextImpl_ConstructCopyCalls;
-
-void* Render_LinearHeap_Alloc(void*, int);
-void TreeText_NodeData_ctor_2(void*, void*);
-
-void ContextImpl_ContextData_ImplMixin_ConstructCopy(void* object, void* object2)
-{
-    Render_ContextImpl_ConstructCopyCalls++;
-    void* result = Render_LinearHeap_Alloc(object2, 176);
-    if (result != 0) {
-        TreeText_NodeData_ctor_2(result, object);
-    }
-}
-}   // namespace f4m_1423f1e80
-
-// @f4 0x1423f1eb0
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::CopyTo   render_context.h:971
-namespace f4m_1423f1ec0 {
-extern uint32_t Render_ContextImpl_CopyCalls;
-
-void TreeText_NodeData_op_assign(void*, void*);
-
-void ContextImpl_ContextData_ImplMixin_CopyTo(void* object, void* object2)
-{
-    TreeText_NodeData_op_assign(object2, object);
-    Render_ContextImpl_CopyCalls++;
-}
-}   // namespace f4m_1423f1ec0
-
-// @f4 0x1423f1ed0
-// Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeText::NodeData,Scaleform::Render::TreeNode::NodeData>::Destroy   render_context.h:976
-namespace f4m_1423f1ee0 {
-class Object;
-
-class Object
-{
-
-public:
-	virtual void V0(unsigned int);
-};
-
-extern unsigned int Render_ContextImpl_DestroyCalls;
-
-void ContextImpl_ContextData_ImplMixin_Destroy(Object* apThis)
-{
-	++Render_ContextImpl_DestroyCalls;
-	apThis->V0(0);
-}
-}   // namespace f4m_1423f1ee0
 
 // @f4 0x1423f1ee0
 // Scaleform::Render::TreeText::GetAAMode   render_treetext.cpp:607
@@ -1000,18 +778,6 @@ uint32_t Render_TreeText_GetVAlignment(Slot38* slot) {
     return 0;
 }
 }   // namespace f4m_1423f2630
-
-// @f4 0x1423f2690
-// Scaleform::Render::TreeText::GetWritableData   render_treetext.h:73
-namespace f4m_1423f26a0 {
-void ContextImpl_Entry_getWritableData();
-
-void Render_TreeText_GetWritableData(void)
-{
-    ContextImpl_Entry_getWritableData();
-    return;
-}
-}   // namespace f4m_1423f26a0
 
 // @f4 0x1423f26a0
 // Scaleform::Render::TreeText::Init   render_treetext.cpp:140

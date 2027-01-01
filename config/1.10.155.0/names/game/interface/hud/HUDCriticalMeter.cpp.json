@@ -6,13 +6,10 @@
 "??_7HUDCriticalMeter@f4m_140a23290@@6B?$BSTEventSink@UApplyColorUpdateEvent@f4m_140a23290@@@1@@": "??_7HUDCriticalMeter@@6B?$BSTEventSink@UApplyColorUpdateEvent@@@@@",
 "??_7HUDCriticalMeter@f4m_140a23290@@6BBSGFxDisplayObject@1@@": "??_7HUDCriticalMeter@@6BBSGFxDisplayObject@@@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSGFxObject_Invoke@BSGFxObject@f4m_140a23750@@QEAA_NPEBDPEAVValue@GFx@Scaleform@2@1I@Z": "?Invoke@BSGFxObject@@QEAA_NPEBDPEAVValue@GFx@Scaleform@@PEBV234@I@Z",
-"?BSGFxObject_InvokeT@BSGFxObject@f4m_140a23750@@QEAAXPEBDII@Z": "??$InvokeT@II@BSGFxObject@@QEAAXPEBDII@Z",
 "?DAT_143806888@f4m_140a23290@@3IA": "?iHUDElementDisplayTimeShort@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?GetChildElement@f4m_140a23290@@YAPEAVGFxValue@1@PEAV21@AEAV21@PEBD@Z": "?GetMember@BSGFxObject@@QEBA?AVValue@GFx@Scaleform@@PEBD@Z",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a23290@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "?SetLabel@HUDMeterBase@f4m_140a23290@@IEAAXPEBD_N@Z": "?SetLabel@HUDMeterBase@@IEAAXPEBD_N@Z",
-"?Value_ObjectInterface_ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a23750@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
 "?nsHUDModes_QCritMeterModesA@f4m_140a23290@@YAAEBUHUDModeInitParams@1@XZ": "?QCritMeterModesA@nsHUDModes@@YAAEBUHUDModeInitParams@@XZ",
 "?pPlayer@f4m_140a23290@@3PEAUCritMeterSource@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 },

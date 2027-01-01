@@ -993,34 +993,6 @@ bool Registry_140f67260::BSTObjectDictionary_getObjectDefinition(const uint64_t*
 }
 }   // namespace f4m_140f67260
 
-// @f4 0x142ab3350
-// `anonymous namespace'::`dynamic initializer for 'ResponseDefinitionRootDirSC''   actoreventsystem.cpp:24
-namespace f4m_142ab3360 {
-struct BSFixedString;
-extern BSFixedString ResponseDefinitionRootDirSC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_ResponseDefinitionRootDirSC();
-int atexit_f(void (*function)());
-
-// Builds the global "Meshes/Responses/" string and schedules its release.  src: STRING "Meshes/Responses/"
-int init_ResponseDefinitionRootDirSC()
-{
-    BSFixedString_ctor_2(&ResponseDefinitionRootDirSC_f, "Meshes/Responses/");
-    return atexit_f(destroy_ResponseDefinitionRootDirSC);
-}
-}   // namespace f4m_142ab3360
-
-// @f4 0x142be72d0
-// `anonymous namespace'::`dynamic atexit destructor for 'ResponseDefinitionRootDirSC''
-namespace f4m_142be72e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ResponseDefinitionRootDirSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_ResponseDefinitionRootDirSC() { BSFixedString_dtor(&ResponseDefinitionRootDirSC_f); }
-}   // namespace f4m_142be72e0
-
 // @f4 0x142be72e0
 // `BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,256,BSTSingletonImplicit> >::QInstance'::`10'::`dynamic atexit destructor for 'instance''
 namespace f4m_142be72f0 {

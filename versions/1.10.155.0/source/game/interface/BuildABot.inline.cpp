@@ -178,9 +178,15 @@ template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple(BGSM
 template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::BSTTuple();
 template AnimationSystemUtils::VisithkbGraphFunctor<BuildABot::ChangeRegistrationForTransformDelta>::VisithkbGraphFunctor(BuildABot::ChangeRegistrationForTransformDelta &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<BSGeometry>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSConnectPoint::ChildOrigin const **, BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> *, BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Page *);

@@ -5,37 +5,6 @@
 #include <atomic>
 #include "BSTArray.h"
 
-// @f4 0x14016a230
-// TESWeightForm::CopyComponent   tesweightform.cpp:70
-namespace f4m_14016a240 {
-// src: RTTI (AlchemyItem virtual slot 6).
-
-class BaseFormComponent {
-public:
-    virtual void Update();
-};
-
-class TESWeightForm : public BaseFormComponent {
-public:
-    float weight;
-};
-
-class AlchemyItem {
-public:
-    void* component;
-    float weight;
-
-    void CopyWeightFromComponent(BaseFormComponent* component);
-};
-
-void AlchemyItem::CopyWeightFromComponent(BaseFormComponent* component) {
-    TESWeightForm* weightForm = dynamic_cast<TESWeightForm*>(component);
-    if (weightForm) {
-        weight = weightForm->weight;
-    }
-}
-}   // namespace f4m_14016a240
-
 // @f4 0x14016a4b0
 // <lambda_72edbe0fe51ea1d282d55aff79e4f913>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14016a4c0 {

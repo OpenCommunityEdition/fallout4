@@ -136,10 +136,18 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSConstructC
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ConstructFormData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ConstructFormData, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFile *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSConstructCellSubBlocksMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSConstructCellSubBlocksMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSConstructCellSubBlocksMap *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSConstructCellSubBlocksMap *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSConstructCellsMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSConstructCellsMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSConstructCellsMap *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSConstructCellsMap *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSConstructFormsMap *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFile *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESFile *, BGSConstructFormsInFileMap *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<OffsetData, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<ConstructFormData>::~BSTArrayConstIterator();

@@ -70,7 +70,9 @@ template NiPointer<BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask>::NiP
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 64, 0>::ObjMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 128, 0>::PtrMultiProdCons();
 template QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64>::QueueWithOverflow();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<NiPointer<BSSubBehaviorGraphSingletonData>, BSTObjectArenaHeapAlloc, 256>::Page::Page(BSTObjectArena<NiPointer<BSSubBehaviorGraphSingletonData>, BSTObjectArenaHeapAlloc, 256>::Page **&);
 template BSTDefaultScatterTable<SubgraphHandle, NiPointer<BSSubBehaviorGraphSingletonData>>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, ::BSTSmartPointerHavokRefCount>>::~BSTDefaultScatterTable();

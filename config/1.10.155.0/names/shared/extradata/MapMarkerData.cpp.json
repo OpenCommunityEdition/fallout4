@@ -15,5 +15,9 @@
 "?MapMarkerData_GetTravelLoc@f4m_1400dea70@@YA_NPEBUFlags@1@@Z": "?GetTravelLoc@MapMarkerData@@QEBA_NXZ",
 "?MapMarkerData_ctor@f4m_1400de7f0@@YAPEAUObject@1@PEAU21@@Z": "??0MapMarkerData@@QEAA@XZ",
 "?MapMarkerData_dtor@f4m_1400de830@@YAXPEAUObject@1@@Z": "??1MapMarkerData@@QEAA@XZ"
+},
+"4": {
+"?MapMarkerData_Compare@f4m_1400de990@@YA_NPEAX0@Z": "?Compare@MapMarkerData@@QEAA_NPEAV1@@Z",
+"?TESFullName_CompareComponent@f4m_1400de990@@YA_NPEAX0@Z": "?CompareComponent@TESFullName@@QEAA_NPEAVBaseFormComponent@@@Z"
 }
 }

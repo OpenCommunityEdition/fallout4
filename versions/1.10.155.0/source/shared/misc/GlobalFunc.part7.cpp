@@ -2455,65 +2455,6 @@ void std_deque_dtor(std::_Container_base12* container)
 }
 }   // namespace f4m_1401d1410
 
-// @f4 0x1401d14f0
-// BSEffectShaderData::~BSEffectShaderData
-namespace f4m_1401d1500 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface1401d1500_49 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface1401d1500_34 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface1401d1500_1f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-struct ObservedLayout1 {
-    uint8_t unknown0[16];
-    uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
-};
-
-void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
-{
-    const uint64_t value131 = typed1->field20;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue221 != 0)) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface1401d1500_1f*>(value131)->Invoke();
-        }
-    }
-    const uint64_t value341 = typed1->field18;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-        if (!(atomicValue431 != 0)) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<DispatchInterface1401d1500_34*>(value341)->Invoke();
-        }
-    }
-    const uint64_t value551 = typed1->field10;
-    if (!(value551 == 0)) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value551)->value));
-        if (!(atomicValue641 != 0)) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<DispatchInterface1401d1500_49*>(value551)->Invoke();
-        }
-    }
-}
-}   // namespace f4m_1401d1500
-
 // @f4 0x1401d1550
 // `anonymous namespace'::EditorMarkerRemover::~EditorMarkerRemover
 namespace f4m_1401d1560 {

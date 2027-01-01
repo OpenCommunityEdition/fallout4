@@ -366,32 +366,6 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
 }
 }   // namespace f4m_140142c10
 
-// @f4 0x140143010
-// BGSOpenCloseForm::HandleAnimEnd   bgsopencloseform.cpp:716
-namespace f4m_140143020 {
-// Callees, named by their image address.
-const char* BSFixedString_QString(const void* field);
-void BGSOpenCloseForm_HandleAnimEndHavok(void* self, void* other);
-void BGSOpenCloseForm_HandleAnimEnd(void* self, bool open);
-
-// Compares the text of a field of `other` against "Open" and "Close"; when either matches, notifies `self`
-// and passes whether the text was "Open".
-void BGSOpenCloseForm_HandleAnimEnd_2(void* self, void* other) {
-    if (self == NULL || other == NULL) {
-        return;
-    }
-
-    const char* text = BSFixedString_QString(static_cast<char*>(other) + 0x10);
-    bool isOpen = strcmp(text, "Open") == 0;
-    if (!isOpen && strcmp(BSFixedString_QString(static_cast<char*>(other) + 0x10), "Close") != 0) {
-        return;
-    }
-
-    BGSOpenCloseForm_HandleAnimEndHavok(self, other);
-    BGSOpenCloseForm_HandleAnimEnd(self, isOpen);
-}
-}   // namespace f4m_140143020
-
 // @f4 0x1401433c0
 // BGSOpenCloseForm::HandleAnimEndHavok   bgsopencloseform.cpp:632
 namespace f4m_1401433d0 {
@@ -603,37 +577,6 @@ bool BGSOpenCloseForm::HandleAnimEndHavok(TESObjectREFR* apAnimRef, NiController
   return bResult;
 }
 }   // namespace f4m_1401433d0
-
-// @f4 0x140143460
-// BGSOpenCloseForm::IsOpenCloseEvent   bgsopencloseform.cpp:151
-namespace f4m_140143470 {
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-private:
-    const char* data;
-};
-
-extern "C" BSFixedString FixedStrings_strOpenString, FixedStrings_strCloseString, sOpenEvent_f, sCloseEvent_f;
-
-class BGSOpenCloseForm
-{
-public:
-    static bool IsOpenCloseEvent(const BSFixedString& event, bool& open);
-};
-
-// src: PC_PDB_2019 0x140143470
-bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString& event, bool& open)
-{
-    bool recognized = false;
-    if (event == FixedStrings_strOpenString || event == FixedStrings_strCloseString || event == sOpenEvent_f || event == sCloseEvent_f) {
-        recognized = true;
-        open = event == FixedStrings_strOpenString || event == sOpenEvent_f;
-    }
-    return recognized;
-}
-}   // namespace f4m_140143470
 
 // @f4 0x1401434b0
 // BGSOpenCloseForm::HasOnlyOpenCloseAnims   bgsopencloseform.cpp:375
@@ -860,66 +803,6 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
     return result;
 }
 }   // namespace f4m_140143720
-
-// @f4 0x1401439a0
-// BGSOpenCloseForm::GetOpenState   bgsopencloseform.cpp:872
-namespace f4m_1401439b0 {
-extern "C" bool BGSOpenCloseForm_IsOpenCloseForm(void* self);
-extern "C" bool GetQueuedState_f(void* self, uint32_t* out);
-extern "C" bool TESObjectREFR_GetAction(void* self, uint32_t a);
-extern "C" void* NiControllerManager_GetNiControllerManager(void* self);
-extern "C" void* NiControllerManager_GetSequenceByName(void* owner, const uint64_t* key);
-extern "C" uint64_t FixedStrings_strOpenString;
-extern "C" uint64_t FixedStrings_strCloseString;
-
-struct Cls_1401439b0 {
-    uint8_t unk00[0xe0];
-    void* unk_e0;
-};
-
-struct Cls_1401439b0_vtbl {
-    uint8_t unk00[0x460];
-    void* (*unk460)(void*);
-};
-
-struct Result_1401439b0 {
-    uint8_t unk00[0x68];
-    uint32_t unk68;
-};
-
-extern "C" uint32_t BGSOpenCloseForm_GetOpenState(Cls_1401439b0* self)
-{
-    uint32_t local = 0;
-    if (self != nullptr) {
-        if (BGSOpenCloseForm_IsOpenCloseForm(self->unk_e0)) {
-            if (!GetQueuedState_f(self, &local)) {
-                uint32_t ebp = 4;
-                bool b = TESObjectREFR_GetAction(self, ebp);
-                uint32_t ebx = b ? 1 : 3;
-
-                Cls_1401439b0_vtbl* vtbl = *reinterpret_cast<Cls_1401439b0_vtbl**>(self);
-                void* r = vtbl->unk460(self);
-                void* rsi = NiControllerManager_GetNiControllerManager(r);
-                if (rsi != nullptr) {
-                    Result_1401439b0* rdi = static_cast<Result_1401439b0*>(NiControllerManager_GetSequenceByName(rsi, &FixedStrings_strOpenString));
-                    Result_1401439b0* rax = static_cast<Result_1401439b0*>(NiControllerManager_GetSequenceByName(rsi, &FixedStrings_strCloseString));
-                    if (rdi != nullptr && rax != nullptr) {
-                        if (rdi->unk68 == 1U) {
-                            return ebp - 2;
-                        }
-                        if (rax->unk68 == 1U) {
-                            ebx = ebp;
-                        }
-                    }
-                }
-                return ebx;
-            }
-            return local;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1401439b0
 
 // @f4 0x140143aa0
 // BGSOpenCloseForm::SnapHavokTo3D   bgsopencloseform.cpp:924
@@ -2354,28 +2237,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_QueuedStateChanges_2() { BSTScatterTableBase_dtor(&DAT_1436d5fd8); }
 }   // namespace f4m_142b574b0
-
-// @f4 0x142b57530
-// `dynamic atexit destructor for 'sCloseEvent''
-namespace f4m_142b57540 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sCloseEvent_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCloseEvent() { BSFixedString_dtor(&sCloseEvent_f); }
-}   // namespace f4m_142b57540
-
-// @f4 0x142b57540
-// `dynamic atexit destructor for 'sOpenEvent''
-namespace f4m_142b57550 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sOpenEvent_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_sOpenEvent() { BSFixedString_dtor(&sOpenEvent_f); }
-}   // namespace f4m_142b57550
 
 // @f4 0x142b57550
 // `dynamic atexit destructor for 'sStartCloseEvent''

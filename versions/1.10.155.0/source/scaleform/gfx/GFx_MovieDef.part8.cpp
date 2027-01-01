@@ -3233,26 +3233,6 @@ LAB_1421f8c96:
 }
 }   // namespace f4m_1421f8bf0
 
-// @f4 0x1421f94f0
-// Scaleform::GFx::CharacterDef::GetBoundsLocal   gfx_characterdef.h:131
-namespace f4m_1421f9500 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-Object* GFx_CharacterDef_GetBoundsLocal(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    apArg2->m8 = 0;
-    return apArg2;
-}
-}   // namespace f4m_1421f9500
-
 // @f4 0x1421f9bc0
 // Scaleform::GFx::MovieDefImpl::GetExportedResourceIdByName   gfx_moviedef.cpp:2415
 namespace f4m_1421f9bd0 {
@@ -4821,26 +4801,6 @@ TimelineDef::Frame const LoadTaskData::GetPlaylist(int frameNumber) const
 }
 }
 }   // namespace f4m_1421fb120
-
-// @f4 0x1421fb2b0
-// Scaleform::GFx::CharacterDef::GetRectBoundsLocal   gfx_characterdef.h:134
-namespace f4m_1421fb2c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-Object* GFx_CharacterDef_GetRectBoundsLocal(void* apArg1, Object* apArg2)
-{
-    apArg2->m0 = 0;
-    apArg2->m8 = 0;
-    return apArg2;
-}
-}   // namespace f4m_1421fb2c0
 
 // @f4 0x1421fb5f0
 // Scaleform::GFx::MovieDataDef::GetResourceName   gfx_moviedef.cpp:1159

@@ -91,19 +91,6 @@ void SpellItem::InitItemImpl()
 }
 }   // namespace f4m_14007d5c0
 
-// @f4 0x14007d680
-// SpellItem::GetMenuDisplayObject   spellitem.cpp:141
-namespace f4m_14007d680 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* SpellItem_GetMenuDisplayObject(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14007d680
-
 // @f4 0x14007d690
 // SpellItem::IgnoreResistance   spellitem.cpp:238
 namespace f4m_14007d690 {
@@ -675,55 +662,6 @@ uint32_t SpellItem_GetNoDualCastModifications(I* self)
     return (bits >> 23) & 1;
 }
 }   // namespace f4m_14007d720
-
-// @f4 0x14007d7b0
-// SpellItem::GetAssociatedSkill   spellitem.cpp:304
-namespace f4m_14007d7b0 {
-extern uint8_t *MagicItem_GetCostliestEffect(const void *spell, uint32_t effectKind,
-                              uint32_t flags);
-
-// src: RTTI SpellItem; reasoned selection of an associated effect object.
-void *GetSpellEffectAssociation(const void *spell) {
-  uint32_t kind = *reinterpret_cast<const uint32_t *>(
-      static_cast<const uint8_t *>(spell) + 0x110);
-  void *association = 0;
-  switch (kind) {
-  case 2:
-  case 3:
-  case 11:
-    break;
-  default: {
-    uint8_t *effect = MagicItem_GetCostliestEffect(spell, 5, 0);
-    if (effect) {
-      uint8_t *definition = *reinterpret_cast<uint8_t **>(effect + 0x10);
-      association = *reinterpret_cast<void **>(definition + 0x80);
-    }
-    break;
-  }
-  }
-  return association;
-}
-}   // namespace f4m_14007d7b0
-
-// @f4 0x14007d830
-// SpellItem::AdjustCost   spellitem.cpp:161
-namespace f4m_14007d830 {
-extern float ActorValueOwner_GetClampedActorValue(void *component, const void *property);
-extern float MagicFormulas_AdjustMagicSpellCost(void *component, float value, int32_t index);
-
-// src: RTTI ScrollItem; reasoned adjustment using an actor property index.
-void ApplyScrollPropertyAdjustment(void *scroll, float *value, void *actor) {
-  typedef const uint8_t *(*Query)(void *);
-  const uint8_t *property = reinterpret_cast<Query>(
-      (*static_cast<void ***>(scroll))[122])(scroll);
-  if (actor && property &&
-      *reinterpret_cast<const uint32_t *>(property + 0x170) == 2) {
-    void *component = static_cast<uint8_t *>(actor) + 0x58;
-    int32_t index = static_cast<int32_t>(ActorValueOwner_GetClampedActorValue(component, property));
-    *value = MagicFormulas_AdjustMagicSpellCost(component, *value, index);
-  }
-}
-}   // namespace f4m_14007d830
 
 // @f4 0x14007d890
 // SpellItem::GetSkillUsageData   spellitem.cpp:171
@@ -1332,50 +1270,6 @@ bool lambda_f4465f32_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14007e0f0
 
-// @f4 0x14007e380
-// BGSEquipSlot::ForEachBaseSlot<<lambda_f6816733214c923dd6d9c8ef9486f28f>,<lambda_aac571ceb26479f25a80ab0f20a59873> >   bgsequipslot.h:126
-namespace f4m_14007e380 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_14007e380
-
 // @f4 0x1429a5c90
 // `dynamic initializer for 'NukaColaSpell_DO''   spellitem.cpp:45
 namespace f4m_1429a5ca0 {
@@ -1422,40 +1316,6 @@ void init_sSpellItemFactory()
 	atexit_f(destroy_sSpellItemFactory);
 }
 }   // namespace f4m_1429a5da0
-
-// @f4 0x142b54220
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b54230 {
-class BSHandleRefObject142b54230 {
-public:
-    virtual ~BSHandleRefObject142b54230();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b54230 {
-    BSHandleRefObject142b54230* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b54230 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b54230()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b54230* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b54230* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b54230
 
 // @f4 0x142b542b0
 // `dynamic atexit destructor for 'NukaColaSpell_DO''

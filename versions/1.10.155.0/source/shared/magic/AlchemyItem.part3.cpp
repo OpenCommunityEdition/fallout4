@@ -120,45 +120,6 @@ void AlchemyItem_dtor(AlchemyItem* self)
 }
 }   // namespace f4m_140069b10
 
-// @f4 0x140069ca0
-// AlchemyItem::InitializeData   alchemyitem.cpp:78
-namespace f4m_140069ca0 {
-extern "C" void MagicItem_InitializeData(void*);
-
-struct S {
-    char unk00[0x1a8];
-    int unk1a8;
-    int unk1ac;
-    uint64_t unk1b0;
-    int unk1b8;
-    char unk1bc[4];
-    uint64_t unk1c0;
-};
-
-void AlchemyItem_InitializeData(S* self)
-{
-    self->unk1a8 = -1;
-    self->unk1ac = 0;
-    self->unk1b0 = 0;
-    self->unk1b8 = 0;
-    self->unk1c0 = 0;
-    MagicItem_InitializeData(self);
-}
-}   // namespace f4m_140069ca0
-
-// @f4 0x140069ce0
-// AlchemyItem::ClearData   alchemyitem.cpp:89
-namespace f4m_140069ce0 {
-void MagicItem_RemoveAllEffects(void* object);
-void TESForm_ClearData(void* object);
-
-void AlchemyItem_ClearData(void* object)
-{
-    MagicItem_RemoveAllEffects(object);
-    TESForm_ClearData(object);
-}
-}   // namespace f4m_140069ce0
-
 // @f4 0x140069d10
 // AlchemyItem::InitItemImpl   alchemyitem.cpp:99
 namespace f4m_140069d10 {
@@ -318,22 +279,6 @@ void* AlchemyItem::AlchemyItem_GetAssociatedSkill() const
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
 }
 }   // namespace f4m_140069df0
-
-// @f4 0x140069e10
-// AlchemyItem::InitFromChunk   alchemyitem.cpp:198
-namespace f4m_140069e10 {
-extern "C" void TESFile_GetChunkDataStructStream(void*, void*);
-
-struct S {
-    char unk00[0x1a8];
-    int field;
-};
-
-void AlchemyItem_InitFromChunk(S* a, void* b)
-{
-    TESFile_GetChunkDataStructStream(b, &a->field);
-}
-}   // namespace f4m_140069e10
 
 // @f4 0x140069e30
 // AlchemyItem::LoadMagicItemChunk   alchemyitem.cpp:123

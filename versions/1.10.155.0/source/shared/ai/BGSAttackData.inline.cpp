@@ -50,8 +50,12 @@ template BSTScatterTableDefaultKVStorage<BSFixedString, NiPointer<BGSAttackData>
 template BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, NiPointer<BGSAttackData> const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData>>::~BSTDefaultScatterTable();
 template BSTHashMap<BSFixedString, NiPointer<BGSAttackData>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiPointer<BGSAttackData>, BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData>>>>::~BSTHashMapBase();

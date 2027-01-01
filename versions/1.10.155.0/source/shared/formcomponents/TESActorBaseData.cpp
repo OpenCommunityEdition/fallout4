@@ -1,7 +1,10 @@
+#include <intrin.h>
+#include "bsmain/setting.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsvoicetype.h"
+#include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesfaction.h"
 
 SettingT<GameSettingCollection> TESActorBaseData::iBaseDisposition("iBaseDisposition", 35);
@@ -31,6 +34,25 @@ TESActorBaseData::TESActorBaseData() {
     iChangeFlags = 0;
 }
 
+void TESActorBaseData::InitializeDataComponent() {
+    actorData.sXPValueOffset = 0;
+    actorData.sLevel = 1;
+    actorData.usCalcLevelMin = 0;
+    actorData.usCalcLevelMax = 0;
+    actorData.iActorBaseFlags = 0;
+    unsigned int uiValue = iBaseDisposition.uValue.b;
+    pVoiceType = 0;
+    pDeathItem = 0;
+    pBaseTemplateForm = 0;
+    ppTemplateFormA = 0;
+    actorData.usBaseDisposition = uiValue;
+    pLegendTemplate = 0;
+    pLegendChance = 0;
+    actorData.sTemplateUseFlags = 0;
+    actorData.sBleedoutOverride = 0;
+    iChangeFlags = 0;
+}
+
 bool TESActorBaseData::QCopiedTemplate() {
     return actorData.sTemplateUseFlags >> 15 != 0;
 }
@@ -51,8 +73,28 @@ void TESActorBaseData::SetTemplateUseFlag(TESActorBaseData::TEMPLATE_USE_FLAG ae
     }
 }
 
+bool TESActorBaseData::GetTemplateUseFlag(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) const {
+    if (aeFlag >= TU_TRAITS)
+        return actorData.sTemplateUseFlags & static_cast<unsigned short>(1 << aeFlag) ? true : false;
+    return true;
+}
+
 TESForm *TESActorBaseData::QBaseTemplateForm() const {
     return pBaseTemplateForm;
+}
+
+TESForm *TESActorBaseData::GetTemplateForm(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) const {
+    TESForm *pretform = 0;
+    bool bretVal = true;
+    if (aeFlag >= TU_TRAITS)
+        bretVal = (actorData.sTemplateUseFlags & static_cast<unsigned short>(1 << aeFlag)) != 0;
+    if (bretVal) {
+        if (ppTemplateFormA)
+            pretform = ppTemplateFormA[aeFlag];
+        if (!pretform)
+            pretform = pBaseTemplateForm;
+    }
+    return pretform;
 }
 
 void TESActorBaseData::SetBaseTemplateForm(TESForm *apTemplate) {
@@ -67,6 +109,68 @@ void TESActorBaseData::SetTemplateUseFlags(unsigned short asVal) {
     actorData.sTemplateUseFlags = asVal;
 }
 
+bool TESActorBaseData::GetUsesTemplate() const {
+    bool btemplated = false;
+    if (actorData.sTemplateUseFlags) {
+        btemplated = pBaseTemplateForm != 0;
+        if (!btemplated) {
+            TESForm **pData = ppTemplateFormA;
+            if (pData) {
+                for (unsigned int i = 0; i < 13 && !btemplated; ++i)
+                    btemplated = pData[i] != 0;
+            }
+        }
+    }
+    return btemplated;
+}
+
+bool TESActorBaseData::IsTemplateLeveled(unsigned int aCheckFlags) const {
+    if (actorData.sTemplateUseFlags) {
+        if (aCheckFlags == 0xFFFFFFFF && pBaseTemplateForm && pBaseTemplateForm->GetFormTypeAsChar() == 46)
+            return true;
+        TESForm **slots = ppTemplateFormA;
+        bool blev = false;
+        if (slots) {
+            unsigned int i = 0;
+            unsigned int bit = 1;
+            for (; i < 13; ++i) {
+                if (blev)
+                    break;
+                blev = (aCheckFlags & bit) > 0 && *slots && (*slots)->GetFormTypeAsChar() == 46;
+                bit = _rotl(bit, 1);
+                ++slots;
+            }
+        }
+        return blev;
+    }
+    return false;
+}
+
+bool TESActorBaseData::IsActorBaseInTemplateHierarchy(TESActorBase *apCheckBase, TESActorBase *apBase) {
+    bool bretval = false;
+    TESForm *child = apBase->pBaseTemplateForm;
+    if (child) {
+        if (child == apCheckBase) {
+            bretval = true;
+        } else if (child->IsActorBase())
+            bretval = IsActorBaseInTemplateHierarchy(apCheckBase, static_cast<TESActorBase *>(child));
+    }
+    if (apBase->ppTemplateFormA) {
+        for (unsigned int i = 0; i < 13; ++i) {
+            if (bretval)
+                break;
+            TESForm *slot = apBase->ppTemplateFormA[i];
+            if (slot) {
+                if (slot == apCheckBase) {
+                    bretval = true;
+                } else if (slot->IsActorBase())
+                    bretval = IsActorBaseInTemplateHierarchy(apCheckBase, static_cast<TESActorBase *>(slot));
+            }
+        }
+    }
+    return bretval;
+}
+
 void TESActorBaseData::AddChangeFlags(int aiChangeFlags) {
     iChangeFlags |= aiChangeFlags;
 }
@@ -76,6 +180,14 @@ void TESActorBaseData::RemoveChangeFlags(int aiChangeFlags) {
 }
 
 namespace {
+
+void SetFactionPCAttack(TESFaction *apfac) {
+    apfac->SetPCAttack(true);
+}
+
+void SetFactionPCMurder(TESFaction *apfac) {
+    apfac->SetPCMurder(true);
+}
 
 void SetFactionPCAnEnemy(TESFaction *apfac) {
     apfac->SetPCAnEnemy(true, true);

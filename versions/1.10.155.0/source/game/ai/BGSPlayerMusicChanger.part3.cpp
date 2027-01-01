@@ -99,62 +99,6 @@ extern "C" void BGSPlayerMusicChanger_SetPlayer(void* self, void* arg)
 }
 }   // namespace f4m_140e900d0
 
-// @f4 0x140e90110
-// BGSPlayerMusicChanger::Revert   bgsplayermusicchanger.cpp:105
-namespace f4m_140e90120 {
-// Description passed with the release request.
-extern char DAT_142c4bb83[];
-
-// Arguments of the release callback.
-struct ReleaseArgs
-{
-    void* object;   // +0x00
-    int reason;     // +0x08
-    void* info;     // +0x10
-};
-
-void BSMusicEvent_ProcessEvent(ReleaseArgs* args);
-
-// Object whose owned pointer is cleared by this function.
-struct Owner
-{
-    char reserved[0x18];
-    void* owned;    // +0x18
-};
-
-void BGSPlayerMusicChanger_Revert(Owner* owner)
-{
-    void* target = owner->owned;
-    if (target) {
-        ReleaseArgs args;
-        args.object = (char*)target + 0x20;
-        args.reason = 2;
-        args.info = DAT_142c4bb83;
-        BSMusicEvent_ProcessEvent(&args);
-        owner->owned = 0;
-    }
-}
-}   // namespace f4m_140e90120
-
-// @f4 0x140e90160
-// BGSPlayerMusicChanger::SaveGame   bgsplayermusicchanger.cpp:116
-namespace f4m_140e90170 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-};
-
-void BGSSaveGameBuffer_SaveFormID(unsigned __int64, unsigned __int64, unsigned int);
-
-void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSSaveGameBuffer_SaveFormID(auiArg1, apThis->u18, 0);
-}
-}   // namespace f4m_140e90170
-
 // @f4 0x140e90180
 // BGSPlayerMusicChanger::LoadGame   bgsplayermusicchanger.cpp:123
 namespace f4m_140e90190 {

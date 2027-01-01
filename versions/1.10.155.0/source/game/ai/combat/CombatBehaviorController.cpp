@@ -9,6 +9,10 @@
 #include "game/ai/combat/combatstate.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 
+CombatBehaviorController::~CombatBehaviorController() {
+    Abort();
+}
+
 void CombatBehaviorController::UpdateThread(CombatBehaviorThread *apThread) {
     if (apThread->StartUpdate()) {
         CombatBehaviorThread *pCurrentThread2 = pCurrentThread;

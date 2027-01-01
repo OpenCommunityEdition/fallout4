@@ -41,5 +41,10 @@
 "?NiTCBPosKeyautoloaderresult@f4m_142af2240@@3IA": "?NiTCBPosKeyautoloaderresult@@3HA",
 "?init_theNiTCBPosKeyautoloader@f4m_142af2240@@YAXXZ": "`dynamic initializer for 'theNiTCBPosKeyautoloader''",
 "__ImageBase": "_sub_140000000"
+},
+"6": {
+"?NiPosKey_SaveBinary@f4m_141c53090@@YAXPEAULoader_141c53090@1@PEAURecord_141c53090@1@@Z": "?SaveBinary@NiPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
+"?NiTCBPosKey_SaveToStream@f4m_141c53090@@YAXPEAULoader_141c53090@1@PEAURecord_141c53090@1@I@Z": "?SaveToStream@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

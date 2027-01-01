@@ -1,5 +1,7 @@
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
@@ -7,6 +9,7 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/animation/bgsanimationsystemutils.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -14,9 +17,11 @@
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/tesforms/character/tesrace.h"
 
+namespace AnimationSystemUtils { bool IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager> &arspGraphManager, const BSTSmallArray<SubgraphHandle, 2> &arSubGraphHandleA, const IO_TASK_PRIORITY &arePriorityC); }
 namespace BGSAnimationSystemUtils { void TransformCharacterWorldSpacePoseToWorldSpace(const hkbContext &, hkQsTransformf *, unsigned int); }
 namespace BGSAnimationSystemUtils { void TransformWorldSpacePoseToCharacterWorldSpace(const hkbContext &, hkQsTransformf *, unsigned int); }
 namespace { extern SettingT<INISettingCollection> bUseContoursToControlSpeedS; }
@@ -72,6 +77,17 @@ bool SubBehaviorLoadingFunctor::QSuccess() const {
 }  // namespace
 
 namespace BGSAnimationSystemUtils {
+
+bool IsAnimationSubGraphLoaded(const Actor &arActorC, const BSTSmallArray<SubgraphHandle, 2> &arSubGraphHandleAC,
+    const IO_TASK_PRIORITY &arePriorityC) {
+    BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
+    bool bloaded = arSubGraphHandleAC.QEmpty();
+    if (!bloaded) {
+        if (arActorC.GetAnimationGraphManager(spgraphManager))
+            bloaded = AnimationSystemUtils::IsAnimationSubGraphLoaded(spgraphManager, arSubGraphHandleAC, arePriorityC);
+    }
+    return bloaded;
+}
 
 bool UseSpeedContoursForMovementCalculations(const Actor &arActorC) {
     return bUseContoursToControlSpeedS.Bool() && arActorC.IsGraphSetGraphDriven();

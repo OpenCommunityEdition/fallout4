@@ -717,56 +717,6 @@ bool CombatBehaviorThread::Update() throw()
 }
 }   // namespace f4m_1410c79f0
 
-// @f4 0x1410c7c30
-// CombatBehaviorThread::Descend   combatbehaviorthread.cpp:154
-namespace f4m_1410c7c40 {
-struct FUN_1410c7c40_Struct {
-    uint8_t unk00[0x138];
-    void* unk138;
-    void* unk140;
-    uint32_t unk148;
-    uint32_t unk14c;
-};
-
-extern "C" void CombatBehaviorThread_Descend(FUN_1410c7c40_Struct* self, uint32_t index)
-{
-    void* p = self->unk138;
-
-    if (p != nullptr)
-    {
-        self->unk140 = p;
-        void** array = *reinterpret_cast<void***>(reinterpret_cast<uintptr_t>(p) + 0x18);
-        self->unk138 = array[index];
-        self->unk14c = 2;
-    }
-}
-}   // namespace f4m_1410c7c40
-
-// @f4 0x1410c7d40
-// CombatBehaviorThread::CheckParent   combatbehaviorthread.cpp:197
-namespace f4m_1410c7d50 {
-struct Node
-{
-    uint8_t unknown000[0x160];
-    Node* unknown160;
-};
-
-bool CombatBehaviorThread_CheckParent(Node* object, Node* target)
-{
-    Node* current = object->unknown160;
-    if (current != 0)
-    {
-        do
-        {
-            if (current == target)
-                break;
-            current = current->unknown160;
-        } while (current != 0);
-    }
-    return current == target;
-}
-}   // namespace f4m_1410c7d50
-
 // @f4 0x1410c7d70
 // CombatBehaviorThread::CheckRelated   combatbehaviorthread.cpp:209
 namespace f4m_1410c7d80 {
@@ -1270,29 +1220,6 @@ bool CombatBehaviorThread_ContainsNode(Container_1410c7ff0* container, void* val
     return index != ~0u;
 }
 }   // namespace f4m_1410c7ff0
-
-// @f4 0x1410c80a0
-// CombatBehaviorThread::Load   combatbehaviorthread.cpp:310
-namespace f4m_1410c80b0 {
-extern "C" int BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
-extern "C" void CombatBehaviorThread_LoadGame(void* self, void* other);
-
-struct Cls_1410c80b0 {
-    uint8_t unk00[0x24];
-    uint32_t count;
-};
-
-extern "C" void CombatBehaviorThread_Load(Cls_1410c80b0* self, void* other)
-{
-    int n = BGSLoadGameBuffer_LoadVariableSizedValue(self);
-    uint32_t old = self->count;
-    CombatBehaviorThread_LoadGame(other, self);
-    uint32_t total = old + static_cast<uint32_t>(n);
-    if (self->count < total) {
-        self->count = total;
-    }
-}
-}   // namespace f4m_1410c80b0
 
 // @f4 0x1410c8180
 // CombatBehaviorThread::SetAborted   combatbehaviorthread.cpp:238

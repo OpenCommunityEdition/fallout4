@@ -1,14 +1,4 @@
 {
-"2": {
-"?NiPoint3_ZERO@f4m_141c7cf80@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
-"?UnitCross@NiPoint3@f4m_141c7cf80@@QEBA?AV12@AEBV12@@Z": "?UnitCross@NiPoint3@@QEBA?AV1@AEBV1@@Z",
-"?VortexDirection@NiPSysVortexFieldModifier@f4m_141c7cf80@@QEAA?AVNiPoint3@2@AEAV32@00@Z": "?VortexDirection@NiPSysVortexFieldModifier@@IEAA?AVNiPoint3@@AEAV2@00@Z",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "?DirectX_g_XMIdentityR3@f4m_141c7be80@@3T__m128@@B": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
 "?DirectX_g_XMIdentityR3@f4m_141c7c510@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",

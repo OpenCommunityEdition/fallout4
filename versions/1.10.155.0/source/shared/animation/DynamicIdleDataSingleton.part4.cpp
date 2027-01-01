@@ -169,28 +169,6 @@ bool DynamicIdleDataSingleton::GetRandomFileName(TESObjectREFR& arActor, BSScrap
 }
 }   // namespace f4m_140037840
 
-// @f4 0x140037a20
-// DynamicIdleDataSingleton::GetDefaultFlavor   dynamicidledatasingleton.cpp:296
-namespace f4m_140037a20 {
-extern char FlavorArchetypeSymbolSC_f;
-extern char DefaultArchetypePathDefaultSC_f;
-extern char DefaultFlavorArchetypeNameSC_f;
-extern uint32_t BSFixedString_QLength(void*);
-
-char* DynamicIdleDataSingleton_GetDefaultFlavor(char* str)
-{
-    size_t len = strlen(str);
-    uint32_t idx = BSFixedString_QLength(&FlavorArchetypeSymbolSC_f);
-    if (idx < len) {
-        size_t pos = BSFixedString_QLength(&FlavorArchetypeSymbolSC_f);
-        if (str[pos] == '\\')
-            return &DefaultArchetypePathDefaultSC_f;
-        return &DefaultFlavorArchetypeNameSC_f;
-    }
-    return &DefaultArchetypePathDefaultSC_f;
-}
-}   // namespace f4m_140037a20
-
 // @f4 0x140037a80
 // `anonymous namespace'::LoadDataFromFile   dynamicidledatasingleton.cpp:53
 namespace f4m_140037a80 {
@@ -1394,17 +1372,6 @@ void BSFixedString_dtor(void *object);
 void destroy_DefaultArchetypeNameSC() { BSFixedString_dtor(&DefaultArchetypeNameSC_f); }
 }   // namespace f4m_142b525f0
 
-// @f4 0x142b525f0
-// `anonymous namespace'::`dynamic atexit destructor for 'DefaultArchetypePathDefaultSC''
-namespace f4m_142b52600 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultArchetypePathDefaultSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_DefaultArchetypePathDefaultSC() { BSFixedString_dtor(&DefaultArchetypePathDefaultSC_f); }
-}   // namespace f4m_142b52600
-
 // @f4 0x142b52600
 // `anonymous namespace'::`dynamic atexit destructor for 'DefaultArchetypePrefixSC''
 namespace f4m_142b52610 {
@@ -1415,28 +1382,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_DefaultArchetypePrefixSC() { BSFixedString_dtor(&DefaultArchetypePrefixSC_f); }
 }   // namespace f4m_142b52610
-
-// @f4 0x142b52610
-// `anonymous namespace'::`dynamic atexit destructor for 'DefaultFlavorArchetypeNameSC''
-namespace f4m_142b52620 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultFlavorArchetypeNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_DefaultFlavorArchetypeNameSC() { BSFixedString_dtor(&DefaultFlavorArchetypeNameSC_f); }
-}   // namespace f4m_142b52620
-
-// @f4 0x142b52620
-// `anonymous namespace'::`dynamic atexit destructor for 'FlavorArchetypeSymbolSC''
-namespace f4m_142b52630 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char FlavorArchetypeSymbolSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_FlavorArchetypeSymbolSC() { BSFixedString_dtor(&FlavorArchetypeSymbolSC_f); }
-}   // namespace f4m_142b52630
 
 // @f4 0x142b52630
 // `anonymous namespace'::`dynamic atexit destructor for 'SubgraphSymbolSC''

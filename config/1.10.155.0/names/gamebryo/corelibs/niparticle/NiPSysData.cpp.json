@@ -47,7 +47,6 @@
 "4": {
 "??0NiObject_NiParticlesData_ctor@f4m_141c640b0@@QEAA@XZ": "??0NiParticlesData@@QEAA@XZ",
 "??_7NiPSysData@f4m_141c640b0@@6B@": "??_7NiPSysData@@6B@",
-"?AddParticle@NiPSysData@f4m_141c646a0@@UEAAGXZ": "?AddParticle@NiPSysData@@UEAAGXZ",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?DAT_1438cc980@f4m_141c640b0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c640b0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
@@ -65,6 +64,13 @@
 "?Unk00@NiObject_NiParticlesData_ctor@f4m_141c640b0@@UEAAXXZ": "??0NiParticlesData@@QEAA@XZ",
 "?etMemContextS@f4m_141c640b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af2ab0@@YAXXZ": "`dynamic initializer for 'NiPSysData::ms_RTTI''",
+"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
+},
+"5": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?NiPSysData_SaveBinary@f4m_141c63f60@@YAX_J0@Z": "?SaveBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
+"?NiParticlesData_SaveBinary@f4m_141c63f60@@YAXXZ": "?SaveBinary@NiParticlesData@@UEAAXAEAVNiStream@@@Z",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
 }
 }

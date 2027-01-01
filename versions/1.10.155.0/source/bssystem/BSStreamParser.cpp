@@ -1,4 +1,3 @@
 #include "bssystem/bsstreamparser.h"
 
-BSStreamParserData::~BSStreamParserData() {
-}
+BSStreamParserData::~BSStreamParserData() {}

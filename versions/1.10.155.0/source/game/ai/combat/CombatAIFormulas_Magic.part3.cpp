@@ -30,39 +30,6 @@ float CombatAIFormulas::CalcCastOffensiveConcentrationMagicCastTime(Actor* apAct
 }
 }   // namespace f4m_14123d9d0
 
-// @f4 0x14123da20
-// CombatAIFormulas::CalcCastOffensiveConcentrationMagicWaitTime   combataiformulas_magic.cpp:88
-namespace f4m_14123da30 {
-extern float DAT_143721f08;
-extern float DAT_143721f20;
-
-float CombatAIFormulas_CalcModifiedOffensiveMult();
-float LerpByFactor(float a, float b, float factor);
-float BSRandom_Float(float a, float b);
-
-struct AnimData_14123da30 {
-    void* vtable;
-};
-
-struct VTable_14123da30 {
-    void* unk00[0x3c0 / 8];
-    float (*getFloat)(AnimData_14123da30* obj);
-};
-
-float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float unused, AnimData_14123da30* anim)
-{
-    float start = CombatAIFormulas_CalcModifiedOffensiveMult();
-    float blended = LerpByFactor(start, DAT_143721f20, DAT_143721f08);
-    float target = BSRandom_Float(DAT_143721f08, blended);
-    VTable_14123da30* vtable = (VTable_14123da30*)anim->vtable;
-    float current = vtable->getFloat(anim);
-    float diff = target - current;
-    if (diff > DAT_143721f08)
-        return diff;
-    return DAT_143721f08;
-}
-}   // namespace f4m_14123da30
-
 // @f4 0x14123da90
 // CombatAIFormulas::CalcRestorePercentage   combataiformulas_magic.cpp:101
 namespace f4m_14123daa0 {

@@ -6,10 +6,13 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/bgsobjectinstanceextra.local.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+namespace { bool CommonCompare(const BGSObjectInstanceExtra &arThis, const BGSObjectInstanceExtra &arCompare, unsigned short ausItemIndex1, unsigned short ausItemIndex2); }
 
 namespace {
 
@@ -30,6 +33,19 @@ unsigned int AttachModAndIndex(BGSMod::Attachment::Mod *apMod, unsigned char auc
 }
 
 }  // namespace
+
+bool BGSObjectInstanceExtra::CompareImpl(const BSExtraData &arCompare) const {
+    if (arCompare.GetExtraType() == GetExtraType())
+        return CommonCompare(*this, static_cast<const BGSObjectInstanceExtra &>(arCompare), usItemIndex,
+            static_cast<const BGSObjectInstanceExtra &>(arCompare).usItemIndex);
+    return true;
+}
+
+bool BGSObjectInstanceExtra::CompareForUI(const BSExtraData *apCompare) const {
+    if (apCompare && apCompare->GetExtraType() == GetExtraType())
+        return CommonCompare(*this, *static_cast<const BGSObjectInstanceExtra *>(apCompare), 0, 0);
+    return true;
+}
 
 void BGSObjectInstanceExtra::CreateBaseInstanceData(const TESBoundObject *apObject,
     BSTSmartPointer<TBO_InstanceData> &arpInstanceData) const {

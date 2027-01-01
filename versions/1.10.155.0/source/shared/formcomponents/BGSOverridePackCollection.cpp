@@ -1,3 +1,4 @@
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsoverridepackcollection.h"
 #include "shared/formcomponents/bgsoverridepackcollection.local.h"
 #include "shared/tesforms/character/tesquest.h"
@@ -18,6 +19,18 @@ void BGSOverridePackCollection::InitializeDataComponent() {
 }
 
 void BGSOverridePackCollection::ClearDataComponent() {}
+
+void BGSOverridePackCollection::CopyComponent(BaseFormComponent *apCopyFC) {
+    BGSOverridePackCollection *pcopy = dynamic_cast<BGSOverridePackCollection *>(apCopyFC);
+    if (pcopy) {
+        pSpectatorOverRidePackList = pcopy->pSpectatorOverRidePackList;
+        pObserveCorpseOverRidePackList = pcopy->pObserveCorpseOverRidePackList;
+        pGuardWarnOverRidePackList = pcopy->pGuardWarnOverRidePackList;
+        pEnterCombatOverRidePackList = pcopy->pEnterCombatOverRidePackList;
+        pFollowerCommandPackList = pcopy->pFollowerCommandPackList;
+        pElevatorOverRidePackList = pcopy->pElevatorOverRidePackList;
+    }
+}
 
 namespace {
 

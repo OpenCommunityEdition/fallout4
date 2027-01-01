@@ -12,55 +12,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x14015b2c0
-// INSTANCE_FILTER::operator=   tesleveledlist.cpp:1389
-namespace f4m_14015b2d0 {
-struct Arg1;
-struct Object;
-
-struct Member8_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	char pad07[0x1];
-	Member8_Arg1 k8;
-};
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	char pad07[0x1];
-	Member8_Object k8;
-};
-
-void BSTArray_CopyTo(void*, void*);
-
-Object* INSTANCE_FILTER_op_assign(Object* apThis, Arg1* apArg1)
-{
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = (unsigned char)apArg1->u4;
-	apThis->u5 = (unsigned char)apArg1->u5;
-	BSTArray_CopyTo(&apArg1->k8, &apThis->k8);
-	apThis->u6 = (unsigned char)apArg1->u6;
-	return apThis;
-}
-}   // namespace f4m_14015b2d0
-
 // @f4 0x14015b310
 // INSTANCE_FILTER::operator==   tesleveledlist.cpp:1401
 namespace f4m_14015b320 {
@@ -349,34 +300,6 @@ void LEVELED_OBJECT::Swap(LEVELED_OBJECT& arObj)
 }
 }   // namespace f4m_14015b560
 
-// @f4 0x14015b600
-// TESLeveledList::TESLeveledList   tesleveledlist.cpp:67
-namespace f4m_14015b610 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned int u28;
-	unsigned char u2c;
-};
-extern void* DAT_142c59d48[];
-
-Object* TESLeveledList_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c59d48;
-	apThis->u18 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 0;
-	apThis->u20 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_14015b610
-
 // @f4 0x14015b680
 // TESLeveledList::ClearDataComponent   tesleveledlist.cpp:105
 namespace f4m_14015b690 {
@@ -463,23 +386,6 @@ void TESLeveledList::ClearDataComponent()
     return BGSTypedFormValuePair::Clear(pKeywordChanceA);
 }
 }   // namespace f4m_14015b690
-
-// @f4 0x14015b790
-// TESLeveledList::GetCalcAllBelow   tesleveledlist.cpp:137
-namespace f4m_14015b7a0 {
-struct Self14015b7a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; short f028; char f02a;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x2b
-bool TESLeveledList_GetCalcAllBelow(Self14015b7a0* self)
-{
-    if (self->value & 1)
-        return true;
-    return false;
-}
-}   // namespace f4m_14015b7a0
 
 // @f4 0x14015b820
 // TESLeveledList::GetSpecialGlobal   tesleveledlist.cpp:1444
@@ -1072,29 +978,6 @@ void TESLeveledList_LoadGame(FormImportTable* table, ImportStream* stream)
     }
 }
 }   // namespace f4m_14015d5a0
-
-// @f4 0x14015d6a0
-// TESLeveledList::Revert   tesleveledlist.cpp:1345
-namespace f4m_14015d6b0 {
-struct FUN_14015d6b0_Item
-{
-    uint8_t  unk00[0x44];
-    uint32_t flags; // 0x44
-};
-
-// Reasoned: handles the item only when its top flag bit is set.
-struct FUN_14015d6b0_Owner
-{
-    void TESLeveledList_RemoveAllScriptAddedLeveledObjects(FUN_14015d6b0_Item* item);
-    void TESLeveledList_Revert(FUN_14015d6b0_Item* item);
-};
-
-void FUN_14015d6b0_Owner::TESLeveledList_Revert(FUN_14015d6b0_Item* item)
-{
-    if (item->flags & 0x80000000)
-        TESLeveledList_RemoveAllScriptAddedLeveledObjects(item);
-}
-}   // namespace f4m_14015d6b0
 
 // @f4 0x14015da80
 // <lambda_41c785e89b0c22645a817f859c160f73>::operator()   tesleveledlist.cpp:430

@@ -76,8 +76,12 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatCoverRe
 template BSTSingletonSDM<CombatCoverMap, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CombatCoverMap, BSTSingletonSDMOpStaticBuffer<CombatCoverMap>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CombatCoverMap>::BSTSingletonSDMOpStaticBuffer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatCoverReservation *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<CombatCoverReservation *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<CombatCoverReservation *>::~BSTArrayConstIterator();

@@ -186,44 +186,6 @@ void TES_GetLandMaterialType(void)
 }
 }   // namespace f4m_1400fa3f0
 
-// @f4 0x1400fa410
-// TES::GetLandFrictionValue   tes.cpp:7356
-namespace f4m_1400fa420 {
-struct ValueProvider;
-struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
-extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
-extern const float DAT_142c56178;
-
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
-{
-    ValueProvider* provider = TES_GetLandTexture(owner);
-    if (provider)
-        return TESLandTexture_GetHavokFrictionValue(provider);
-    return DAT_142c56178;
-}
-}   // namespace f4m_1400fa420
-
-// @f4 0x1400fa440
-// TES::GetLandRestitutionValue   tes.cpp:7370
-namespace f4m_1400fa450 {
-struct ValueProvider;
-struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
-extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
-extern const float DAT_142c56178;
-
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
-{
-    ValueProvider* provider = TES_GetLandTexture(owner);
-    if (provider)
-        return TESLandTexture_GetHavokRestitutionValue(provider);
-    return DAT_142c56178;
-}
-}   // namespace f4m_1400fa450
-
 // @f4 0x1400fa870
 // TES::GetMaterialType   tes.cpp:7431
 namespace f4m_1400fa880 {
@@ -363,23 +325,6 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
     return result;
 }
 }   // namespace f4m_1400fa880
-
-// @f4 0x1400fa9a0
-// TES::GetMaterial   tes.cpp:7454
-namespace f4m_1400fa9b0 {
-int TES_GetMaterialType(void* a);
-int BGSMaterialType_GetMaterialFromID(int value);
-
-int TES_GetMaterial(void* a)
-{
-    int value = TES_GetMaterialType(a);
-    if (value != 0)
-    {
-        return BGSMaterialType_GetMaterialFromID(value);
-    }
-    return 0;
-}
-}   // namespace f4m_1400fa9b0
 
 // @f4 0x1400faa60
 // TES::PreCloneMove   tes.cpp:2234

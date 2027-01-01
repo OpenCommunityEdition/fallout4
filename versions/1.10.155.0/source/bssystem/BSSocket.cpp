@@ -7,12 +7,10 @@ void BSSocket::InitSDM() {
     WSAStartup(514, &wsaData);
 }
 
-BSSocket::BSSocket() {
-    Socket = 0xffffffffffffffff;
-}
+BSSocket::BSSocket() : Socket(0xFFFFFFFFFFFFFFFF) {}
 
 bool BSSocket::QValid() const {
-    return Socket != 0xffffffffffffffff;
+    return Socket != 0xFFFFFFFFFFFFFFFF;
 }
 
 void BSSocket::Disconnect() {

@@ -46,5 +46,31 @@
 "PackageTarget_Copy": "?Copy@PackageTarget@@QEAAXPEAV1@@Z",
 "PackageTarget_ctor": "??0PackageTarget@@QEAA@XZ",
 "PackageTarget_dtor": "??1PackageTarget@@QEAA@XZ"
+},
+"2": {
+"??_R0?AVTESPackageData@f4m_140724250@@@8": "??_R0?AVTESPackageData@@@8",
+"??_R0?AVTESUseWeaponPackageData@f4m_140724250@@@8": "??_R0?AVTESUseWeaponPackageData@@@8",
+"?DAT_142cfc3b8@f4m_140724140@@3PAEA": "??_7TESUseWeaponPackageData@@6B@",
+"?DAT_1438cc980@f4m_140724250@@3UAllocator@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140724250@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@Allocator@f4m_140724250@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_Deallocate@Allocator@f4m_140724250@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@Allocator@f4m_140724250@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?PackageLocation_Copy@Location@f4m_140724250@@QEAAXPEBU12@_N@Z": "?Copy@PackageLocation@@QEAAXPEBV1@_N@Z",
+"?PackageLocation_ctor@Location@f4m_140724250@@QEAAPEAU12@XZ": "??0PackageLocation@@QEAA@XZ",
+"?PackageTarget_Copy@Target@f4m_140724250@@QEAAXPEBU12@@Z": "?Copy@PackageTarget@@QEAAXPEAV1@@Z",
+"?PackageTarget_ctor@Target@f4m_140724250@@QEAAPEAU12@XZ": "??0PackageTarget@@QEAA@XZ",
+"?PackageTarget_dtor@Target@f4m_140724250@@QEAAXXZ": "??1PackageTarget@@QEAA@XZ",
+"?TESUseWeaponPackageData_Copy@TESUseWeaponPackageData@f4m_140724250@@QEAAXPEAVTESPackageData@2@@Z": "?Copy@TESUseWeaponPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z",
+"?TESUseWeaponPackageData_ctor_3@f4m_140724140@@YA_K_K0@Z": "??0TESUseWeaponPackageData@@QEAA@UPACK_USE_WEAPON_DATA_PKW2@@@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"PackageTarget_Copy": "?Copy@PackageTarget@@QEAAXPEAV1@@Z",
+"PackageTarget_ctor": "??0PackageTarget@@QEAA@XZ",
+"PackageTarget_dtor": "??1PackageTarget@@QEAA@XZ"
 }
 }

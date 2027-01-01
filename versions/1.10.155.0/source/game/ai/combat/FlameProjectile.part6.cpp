@@ -7,59 +7,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x140fb6df0
-// FlameProjectile::FlameProjectile   flameprojectile.cpp:52
-namespace f4m_140fb6e00 {
-// addr: 0x140fb6e00
-// src: public symbol name, PC_PDB_2019 0x140fb6e00
-// FlameProjectile::FlameProjectile()
-extern void* DAT_142d55368;
-extern void* DAT_142d55ac0;
-extern void* DAT_142d55ad8;
-extern void* DAT_142d55af0;
-extern void* DAT_142d55b08;
-extern void* DAT_142d55b28;
-extern void* DAT_142d55c00;
-extern void* DAT_142d55c28;
-void Projectile_ctor(void* self);
-
-struct FlameProjectile_140fb6e00
-{
-    void* vtblTESForm;
-    char pad08[0x12];
-    unsigned char formType;
-    char pad1b[5];
-    void* vtblHandleRefObject;
-    char pad28[8];
-    void* vtblActiveGraphSink;
-    void* vtblAnimationGraphSink;
-    void* vtblInventoryListSink;
-    void* vtblAnimationGraphManagerHolder;
-    void* vtblKeywordFormBase;
-    void* vtblActorValueOwner;
-    char pad60[0x210];
-    float fExpirationTimer;
-    float fConeAngle;
-};
-
-FlameProjectile_140fb6e00* FlameProjectile_ctor(FlameProjectile_140fb6e00* self)
-{
-    Projectile_ctor(self);
-    self->vtblTESForm = &DAT_142d55368;
-    self->vtblHandleRefObject = &DAT_142d55ac0;
-    self->vtblActiveGraphSink = &DAT_142d55ad8;
-    self->vtblAnimationGraphSink = &DAT_142d55af0;
-    self->vtblInventoryListSink = &DAT_142d55b08;
-    self->vtblAnimationGraphManagerHolder = &DAT_142d55b28;
-    self->vtblKeywordFormBase = &DAT_142d55c00;
-    self->vtblActorValueOwner = &DAT_142d55c28;
-    self->formType = 0x46;
-    self->fExpirationTimer = 0.0f;
-    self->fConeAngle = 0.0f;
-    return self;
-}
-}   // namespace f4m_140fb6e00
-
 // @f4 0x140fb6e80
 // FlameProjectile::FlameProjectile   flameprojectile.cpp:58
 namespace f4m_140fb6e90 {
@@ -251,77 +198,6 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectileView* projectile)
     return result;
 }
 }   // namespace f4m_140fb80e0
-
-// @f4 0x140fb8170
-// FlameProjectile::SaveGame   flameprojectile.cpp:372
-namespace f4m_140fb8180 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct FlameProjectileSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(FlameProjectileSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
-
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void FlameProjectileWrite(FlameProjectileSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, size);
-    }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
-
-// src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
-struct FlameProjectileSaveView {
-    uint8_t unk000[0x270];
-    float unk270;  // 270
-    float unk274;  // 274
-};
-
-void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer);  // the base projectile's save
-
-// src: RTTI (slot 17 of FlameProjectile's vtable); the function's name is not known. Saves the base projectile, then
-// its two floats at +0x270 and +0x274.
-void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
-{
-    Projectile_SaveGame(projectile, buffer);
-    FlameProjectileWrite(buffer, projectile->unk270);
-    FlameProjectileWrite(buffer, projectile->unk274);
-}
-}   // namespace f4m_140fb8180
-
-// @f4 0x140fb8590
-// FlameProjectile::`scalar deleting destructor'
-namespace f4m_140fb85a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class FlameProjectile;
-
-void Projectile_dtor(FlameProjectile* object);  // FlameProjectile's destructor
-
-// src: RTTI (slot 0 of FlameProjectile's vtable, .?AVFlameProjectile@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its (aligned) memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(FlameProjectile* object, unsigned int flags)
-{
-    Projectile_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, true);
-    }
-    return object;
-}
-}   // namespace f4m_140fb85a0
 
 // @f4 0x142ab4ff0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

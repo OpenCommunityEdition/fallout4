@@ -1,5 +1,8 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/package.h"
 #include "shared/ai/packagelist.h"
 #include "shared/formcomponents/tesaiform.h"
@@ -88,4 +91,13 @@ void TESAIForm::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt, bool
 
 void TESAIForm::DeletePackage(TESPackage *apPack) {
     AIPackList.RemovePackage(apPack);
+}
+
+void TESAIForm::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    bool enabled = static_cast<unsigned int>(apLoadGameBuffer->GetChangeFlags()) >> 3 & 1 ? true : false;
+    if (enabled) {
+        AIDATA data;
+        apLoadGameBuffer->LoadDataEndian(&data, 24, 1);
+        SetAIData(&data);
+    }
 }

@@ -4,6 +4,7 @@
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bstevent.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -13,5 +14,8 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/vats.h"
 #include "shared/misc/lipsynchanimdb.h"
 
+template BSTEventSink<VATSEvents::ModeChange>::~BSTEventSink();
+template BSTEventSink<VATSCommand>::~BSTEventSink();

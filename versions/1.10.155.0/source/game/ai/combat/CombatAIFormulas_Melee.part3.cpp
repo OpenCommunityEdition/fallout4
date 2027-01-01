@@ -232,22 +232,6 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
 }
 }   // namespace f4m_14123e230
 
-// @f4 0x14123e330
-// CombatAIFormulas::CalcSpecialAttackChance   combataiformulas_melee.cpp:173
-namespace f4m_14123e340 {
-char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate(float value, float low, float high);
-extern float DAT_14371d5e8;
-extern float DAT_14371d600;
-
-// src: reasoned name (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
-// DAT_14371d5e8 and DAT_14371d600, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcSpecialAttackChance(void* object)
-{
-    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x6C), DAT_14371d5e8, DAT_14371d600);
-}
-}   // namespace f4m_14123e340
-
 // @f4 0x14123e6b0
 // CombatAIFormulas::CalcBashChanceMult   combataiformulas_melee.cpp:307
 namespace f4m_14123e6c0 {

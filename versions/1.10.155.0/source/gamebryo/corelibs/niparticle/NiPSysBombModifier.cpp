@@ -5,7 +5,6 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysbombmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysBombModifier::NiPSysBombModifier() {
     m_pkBombObj = 0;
@@ -36,20 +35,6 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysBombModifier
-
-void NiPSysBombModifier::LoadBinary(NiStream &kStream) {
-    NiPSysModifier::LoadBinary(kStream);
-    kStream.ReadLinkID();
-    m_kBombAxis.LoadBinary(kStream);
-    NiBinaryStream *s = &kStream.Istr();
-    s->Read(&m_fDecay, 4);
-    NiBinaryStream *s2 = &kStream.Istr();
-    s2->Read(&m_fDeltaV, 4);
-    NiBinaryStream *s3 = &kStream.Istr();
-    s3->Read(&m_eDecayType, 4);
-    NiBinaryStream *s4 = &kStream.Istr();
-    s4->Read(&m_eSymmType, 4);
-}
 
 void NiPSysBombModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);

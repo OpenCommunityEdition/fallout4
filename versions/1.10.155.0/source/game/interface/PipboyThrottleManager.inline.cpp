@@ -18,7 +18,9 @@ template BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatte
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(IPipboyThrottledValue **);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, IPipboyThrottledValue *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<unsigned int, IPipboyThrottledValue *>::~BSTDefaultScatterTable();
 template BSTHashMap<unsigned int, IPipboyThrottledValue *, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, IPipboyThrottledValue *, BSTDefaultScatterTable<unsigned int, IPipboyThrottledValue *>>>::~BSTHashMapBase();

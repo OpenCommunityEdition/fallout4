@@ -1,3 +1,4 @@
+#include <string.h>
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "game/ai/combat/combatcovermap.h"
@@ -33,3 +34,22 @@ void CombatCoverSegment::SetData(float afStart, float afEnd, CombatCoverLocation
 }
 
 CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge &arCoverEdge) : CoverEdge(arCoverEdge) {}
+
+bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment &arSegment1, const CombatCoverSegment &arSegment2,
+    float afWidth, CombatCoverSegment &arIntersectionSegment) const {
+    afWidth *= 0.5f;
+    float fradius = arSegment1.QStart();
+    float fend = afWidth + arSegment2.QStart();
+    if (fradius <= fend)
+        fradius = fend;
+    float fstart = arSegment1.QEnd();
+    float upper = arSegment2.QEnd() - afWidth;
+    if (fstart >= upper)
+        fstart = upper;
+    if (fradius < fstart) {
+        CombatCoverSegment segment(fradius, fstart);
+        memcpy(&arIntersectionSegment, &segment, 16);
+        return true;
+    }
+    return false;
+}

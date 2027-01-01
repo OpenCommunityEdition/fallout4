@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSPlatform { class __declspec(dllexport) BSBethesdaPlatform; }
 namespace BSPlatform { class __declspec(dllexport) BSUserContent; }
+class __declspec(dllexport) BSGameDataSystemUtility;
 namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 
 #include <functional>
@@ -27,6 +28,7 @@ namespace BSPlatform { class __declspec(dllexport) BSSearchParams; }
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bssystemdir.h"
+#include "bssystemutilities/bsgamedatasystemutility.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/mainmenu_modmanager.local.h"
 

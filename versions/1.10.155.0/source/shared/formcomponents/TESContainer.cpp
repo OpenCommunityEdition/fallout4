@@ -1,5 +1,9 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 TESContainer::TESContainer() : pContainerObjectsA(0), uiNumContainerObjects(0) {}
@@ -20,8 +24,70 @@ ContainerObject *TESContainer::GetFirstContainerObject() {
     return 0;
 }
 
+void TESContainer::AddDuplicateObject(ContainerObject *pCObj) {
+    if (pCObj) {
+        AutoMemContext tempMemContext39(MC_GAME_FORMS, false, __FILE__, __LINE__);
+        ContainerObject *pnewobj = new ContainerObject;
+        pnewobj->Copy(pCObj);
+        AddToHead(pnewobj);
+    }
+}
+
+bool TESContainer::HasObject(TESObject *apObj) const {
+    if (apObj) {
+        unsigned int i = uiNumContainerObjects;
+        unsigned int wanted = apObj->GetFormID();
+        bool bresult = false;
+        for (unsigned int index = 0; index < i; ++index) {
+            if (pContainerObjectsA[index]->pObj->GetFormID() == wanted) {
+                bresult = true;
+                index = i;
+            }
+        }
+        return bresult;
+    }
+    return false;
+}
+
+bool TESContainer::HasObject(unsigned int aiFormID) const {
+    bool bresult = false;
+    unsigned int i = 0;
+    if (uiNumContainerObjects) {
+        do {
+            if (pContainerObjectsA[i]->pObj->GetFormID() == aiFormID) {
+                bresult = true;
+                i = uiNumContainerObjects;
+            }
+            ++i;
+        } while (i < uiNumContainerObjects);
+    }
+    return bresult;
+}
+
 bool TESContainer::IsGold(const TESObject *pObj) {
     return pObj != 0 && pObj->GetFormID() == 15;
+}
+
+bool TESContainer::ContainerCanHoldType(ENUM_FORM_ID aType) {
+    switch (aType) {
+    case SCRL_ID:
+    case ARMO_ID:
+    case BOOK_ID:
+    case INGR_ID:
+    case LIGH_ID:
+    case MISC_ID:
+    case WEAP_ID:
+    case AMMO_ID:
+    case KEYM_ID:
+    case ALCH_ID:
+    case NOTE_ID:
+    case SLGM_ID:
+    case LVLI_ID:
+    case COBJ_ID:
+        return true;
+    default:
+        return false;
+    }
 }
 
 void TESContainer::ReplaceObject(TESObject *apObject, TESObject *apReplace) {

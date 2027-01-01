@@ -3,5 +3,10 @@
 "?NiColorA_SaveBinary@f4m_141ba9c70@@YA_K_K0@Z": "?SaveBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
 "?NiColorA_SaveBinary_2@f4m_141ba9d60@@YA_K_K00@Z": "?SaveBinary@NiColorA@@SAXAEAVNiStream@@PEAV1@I@Z",
 "NiColor_LoadBinary": "?LoadBinary@NiColor@@QEAAXAEAVNiStream@@@Z"
+},
+"2": {
+"?NiColorA_LoadBinary@f4m_141ba9bc0@@YAXPEAUValues_141ba9bc0@1@PEAULoader_141ba9bc0@1@@Z": "?LoadBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
+"?NiColor_SaveBinary@f4m_141ba9a10@@YAXPEBIPEAUOwner@1@@Z": "?SaveBinary@NiColor@@QEAAXAEAVNiStream@@@Z",
+"NiColor_LoadBinary": "?LoadBinary@NiColor@@QEAAXAEAVNiStream@@@Z"
 }
 }

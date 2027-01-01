@@ -27,21 +27,10 @@
 "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@f4m_140e8f510@@V12@UBSTSetKeyValuePolicy@2@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@f4m_140e8f510@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@f4m_140e8f510@@V12@UBSTSetKeyValuePolicy@2@@f4m_140e8f510@@@2@$07@f4m_140e8f510@@@f4m_140e8f510@@IEAA_NAEBVBSFixedString@2@0@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@@@@@$07@@@@IEAA_NAEBVBSFixedString@@0@Z",
 "?etMemContextS@f4m_140e8f510@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"3": {
-"??0BGSFootstepManager@f4m_140e8f250@@QEAA@XZ": "??0BGSFootstepManager@@QEAA@XZ",
-"?DAT_142c4df38@f4m_140e8f250@@3DA": "??_7?$BSTEventSink@UStageEvent@MainStatus@@@@6B@",
-"?DAT_142d42ac0@f4m_140e8f250@@3DA": "??_7BGSFootstepManager@@6B@",
-"?DAT_145aa4718@f4m_140e8f250@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSFootstepManager@@U?$BSTSingletonSDMOpStaticBuffer@VBGSFootstepManager@@@@@@@@CAAEAPEAVBGSFootstepManager@@XZ@4PEAV3@EA",
-"?MainStatus_RegisterForStageEvents@f4m_140e8f250@@YAXPEAX@Z": "?RegisterForStageEvents@MainStatus@@YAXPEAV?$BSTEventSink@UStageEvent@MainStatus@@@@@Z"
-},
 "4": {
-"?BGSFootstepManager_dtor@f4m_140e8fdb0@@YAXPEAVBGSFootstepManager@1@@Z": "??1BGSFootstepManager@@UEAA@XZ",
 "?BSFixedString_QLength@f4m_140e8f950@@YA_K_K@Z": "?QLength@BSFixedString@@QEBAIXZ",
 "?BSFixedString_QLength@f4m_140e8f9b0@@YA_K_K@Z": "?QLength@BSFixedString@@QEBAIXZ",
 "?BSFixedString_QLength@f4m_140e8fb10@@YAHPEAUExtraList@1@@Z": "?QLength@BSFixedString@@QEBAIXZ",
-"?BSTArrayBase_dtor@f4m_140e8fce0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
-"?BSTArrayHeapAllocator_dtor@f4m_140e8fce0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"?BSTEventSource_dtor@f4m_140e8fce0@@YAXPEAUObject@1@@Z": "??1?$BSTEventSource@UBGSFootstepEvent@@@@QEAA@XZ",
 "?BSTScatterTableBase_SetAtImpl@f4m_140e8f950@@YA_K_K00@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@@@@@$07@@@@IEAA_NAEBVBSFixedString@@0@Z",
 "?BSTScatterTableBase_SetAtImpl@f4m_140e8f9b0@@YA_K_K00@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@@@@@$07@@@@IEAA_NAEBVBSFixedString@@0@Z",
 "?BSTScatterTableBase_SetAtImpl@f4m_140e8fb10@@YAXPEAEPEAUExtraList@1@1@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@V1@UBSTSetKeyValuePolicy@@@@@@$07@@@@IEAA_NAEBVBSFixedString@@0@Z",
@@ -52,11 +41,7 @@
 "?DAT_143795270@f4m_140e8fb10@@3EA": "?ValidFootstepTags@?A0x8236b0f6@@3V?$BSTSet@VBSFixedString@@UBSTScatterTableDefaultHashPolicy@@@@A+0x8",
 "?DAT_143795270@f4m_142bdfec0@@3DA": "?ValidFootstepTags@?A0x8236b0f6@@3V?$BSTSet@VBSFixedString@@UBSTScatterTableDefaultHashPolicy@@@@A+0x8",
 "?DAT_1437952a0@f4m_142bdfed0@@3DA": "?ValidMidairTags@?A0x8236b0f6@@3V?$BSTSet@VBSFixedString@@UBSTScatterTableDefaultHashPolicy@@@@A+0x8",
-"?DAT_1438cc980@f4m_140e8fdb0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140e8fdb0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140e8fdb0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScalarDeletingDestructor@f4m_140e8fdb0@@YAPEAXPEAVBGSFootstepManager@1@I@Z": "??_EBGSFootstepManager@@UEAAPEAXI@Z",
 "?TESDataHandler_ForEachFormOfType@FormGroups@f4m_140e8fb10@@QEAAXH@Z": "??$ForEachFormOfType@V<lambda_c1bcd173dcbcd77def9afa440c2e39a4>@@@TESDataHandler@@QEAAXW4ENUM_FORM_ID@@AEBV<lambda_c1bcd173dcbcd77def9afa440c2e39a4>@@@Z",
 "?atexit_f@f4m_142aa9220@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142aa9230@@YAXP6AXXZ@Z": "atexit",

@@ -2,7 +2,9 @@
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/iomanager.h"
 #include "bsmain/queuedfiles.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/animation/animationsystemfileloadutils.h"
@@ -78,6 +80,11 @@ PreloadModelsVisitor::PreloadModelsVisitor(BSAutoQueuedResourceCollection<Animat
                                            pQueued(apQueued) {}
 
 }  // namespace
+
+bool MagicItem::IsLoading() {
+    QueuedFile *pQueuedFile = spPreloadedItem.GetPtr();
+    return !spPreloadedItem ? false : pQueuedFile->GetState() != BS_TASK_STATE_COMPLETED;
+}
 
 void MagicItem::Copy(TESForm *apCopy) {
     if (apCopy) {
@@ -209,6 +216,14 @@ float MagicItem::GetRange() const {
     return 0.0f;
 }
 
+bool MagicItem::CanCastUnderwater() const {
+    bool bok = true;
+    MagicSystem::Delivery eValue = const_cast<MagicItem *>(this)->GetDelivery();
+    if (eValue >= MagicSystem::AIMED && eValue <= MagicSystem::TARGET_LOCATION)
+        bok = false;
+    return bok;
+}
+
 bool MagicItem::IgnoreResistance() const {
     return false;
 }
@@ -241,4 +256,19 @@ void MagicItem::LoadChunkDataPostProcess(TESFile *apFile) {}
 
 void MagicItem::Traverse(MagicItemTraversalFunctor &arFunctor) const {
     listOfEffects.ForEach(arFunctor);
+}
+
+bool MagicItem::ShouldAdjustEffects() const {
+    if (IgnoreResistance())
+        return false;
+    switch (GetSpellType()) {
+    case MagicSystem::ABILITY:
+    case MagicSystem::WORTCRAFT:
+    case MagicSystem::ADDICTION:
+        return false;
+    case MagicSystem::ENCHANTMENT:
+        return GetCastingType() != 0;
+    default:
+        return true;
+    }
 }

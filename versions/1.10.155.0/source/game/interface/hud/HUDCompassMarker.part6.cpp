@@ -135,43 +135,6 @@ bool UIUtils_IfDifferentThenUpdate(BSFixedString* string, const BSFixedString* o
 }
 }   // namespace f4m_140a22000
 
-// @f4 0x140a220d0
-// Scaleform::GFx::Value::Value   gfx_player.h:842
-namespace f4m_140a220e0 {
-extern "C" void __fastcall Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
-
-struct _140a220e0_Tail {
-    uint64_t f10;
-    uint64_t f18;
-};
-
-struct _140a220e0_Obj {
-    void* ptr;
-    uint32_t flags;
-    uint32_t pad0c;
-    _140a220e0_Tail tail;
-
-    bool IsOwned() const {
-        return (flags >> 6) & 1;
-    }
-
-    // src: reasoned name
-    _140a220e0_Obj(const _140a220e0_Obj& o);
-};
-
-_140a220e0_Obj::_140a220e0_Obj(const _140a220e0_Obj& o) {
-    ptr = 0;
-    flags = o.flags;
-    tail = o.tail;
-    if (o.IsOwned()) {
-        void* p = o.ptr;
-        uint64_t a3 = tail.f10;
-        ptr = p;
-        Value_ObjectInterface_ObjectAddRef(p, this, a3);
-    }
-}
-}   // namespace f4m_140a220e0
-
 // @f4 0x140a22350
 // HUDCompassDirectionMarker::`scalar deleting destructor'
 namespace f4m_140a22360 {

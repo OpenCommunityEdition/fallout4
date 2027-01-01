@@ -1,8 +1,15 @@
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/animation/animationeventlookupsingleton.h"
 #include "shared/animation/animationeventlookupsingleton.local.h"
 
 extern const char AnimationEventDataRootPathSC[35];
+
+ImportantEventData::ImportantEventData(const ImportantEventData &arCopy) : EventName(arCopy.EventName),
+    ClipGeneratorNameA(arCopy.ClipGeneratorNameA) {
+    bMotionDriven = arCopy.bMotionDriven;
+}
 
 namespace BehaviorDataUtils {
 
@@ -27,3 +34,6 @@ const char *GetDataRelativePathForFiles() {
 }
 
 }  // namespace AnimationEventLookupSingleton
+
+IAnimationEventDataForEachFunctor::~IAnimationEventDataForEachFunctor() {
+}

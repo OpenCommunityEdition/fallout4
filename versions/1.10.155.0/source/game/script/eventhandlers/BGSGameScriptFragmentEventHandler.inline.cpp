@@ -12,6 +12,7 @@ class __declspec(dllexport) GameVM;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
@@ -38,6 +39,7 @@ class __declspec(dllexport) GameVM;
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESObjectREFR)(const TESObjectREFR *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESObjectREFR>;
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESPackage)(const TESPackage *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESPackage>;
@@ -146,6 +148,14 @@ template std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0>::_Cal
 template std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0>::_Callable_obj(std::_Callable_obj<GameScript::SingleObjectRefrHandleArgument, 0> &);
 template std::_Callable_obj<TopicInfoEventArguments, 0>::_Callable_obj(std::_Callable_obj<TopicInfoEventArguments, 0> &&);
 template std::_Callable_obj<TopicInfoEventArguments, 0>::_Callable_obj(std::_Callable_obj<TopicInfoEventArguments, 0> &);
+template BSTEventSink<TESPackageEvent>::~BSTEventSink();
+template BSTEventSink<TESPerkEntryRunEvent>::~BSTEventSink();
+template BSTEventSink<TESQuestStageEvent>::~BSTEventSink();
+template BSTEventSink<TESSceneActionEvent>::~BSTEventSink();
+template BSTEventSink<TESSceneEvent>::~BSTEventSink();
+template BSTEventSink<TESScenePhaseEvent>::~BSTEventSink();
+template BSTEventSink<TESTopicInfoEvent>::~BSTEventSink();
+template BSTEventSink<TerminalMenuItemRunEvent>::~BSTEventSink();
 template BSTSingletonSDM<GameScript::FragmentEventHandler, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<GameScript::FragmentEventHandler, BSTSingletonSDMOpStaticBuffer<GameScript::FragmentEventHandler>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<GameScript::FragmentEventHandler>::~BSTSingletonSDMOpStaticBuffer();

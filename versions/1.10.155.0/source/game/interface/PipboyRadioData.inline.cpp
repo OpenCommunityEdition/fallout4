@@ -11,7 +11,9 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, ::BSTSe
 template BSTScatterTableKernel<BSTScatterTableTraits<float, float, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableKernel();
 template BSTSet<float, ::BSTScatterTableDefaultHashPolicy>::BSTSet();
 template BSTSetBase<BSTSetTraits<float, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::BSTSetBase();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<float, float, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTScatterTable<float, float, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<float, float, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<float>::~BSTScatterTableDefaultHashPolicy();

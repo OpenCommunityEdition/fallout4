@@ -11,6 +11,7 @@ class __declspec(dllexport) hkp1Lin2AngJacobian;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/matrix/hkmatrix6f.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -41,6 +42,7 @@ __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadRecipr
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template hkSimdFloat32 hkp1Lin2AngJacobian::computeDiag<hkpVelocityAccumulator *__restrict>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkpVelocityAccumulator *const __restrict &, hkpVelocityAccumulator *const __restrict &);
 template void hkArrayUtil::construct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);

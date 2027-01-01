@@ -5,6 +5,7 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSQueuedResourceCollectionBase;
 #ifdef BETAVERSION
+namespace BGSMod { namespace Attachment { struct __declspec(dllexport) Instance; } }
 class __declspec(dllexport) BGSKeyword;
 #endif
 
@@ -51,6 +52,13 @@ class __declspec(dllexport) BGSKeyword;
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/formcomponents/bgsmod_container.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSCRC32::CRC<BGSMod::Attachment::Mod const *>(BGSMod::Attachment::Mod const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSMod::Attachment::Mod const *>(BGSMod::Attachment::Mod const *const &, unsigned int, BSIntToType<8>);
@@ -118,6 +126,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mo
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BGSMod::Attachment::Mod const *const &, TESObjectMISC *const &) const;
 template unsigned int BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod *const &);
 template void BGSMod::Attachment::LoadDataT<100>::AddHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> &&);
+template struct Emit<void (TESObjectREFR::*)(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&), &TESObjectREFR::AddModelHandle>;
 template unsigned int BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::AddUninitialized();
 template BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSTypedKeywordValueArray<5> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSTypedKeywordValueArray<5> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

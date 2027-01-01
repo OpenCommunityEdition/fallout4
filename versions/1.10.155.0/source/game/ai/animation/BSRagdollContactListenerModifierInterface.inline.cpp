@@ -103,7 +103,9 @@ template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapA
 template hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>::hkBitFieldStorage();
 template hkRefPtr<BSRagdollContactListenerModifier>::hkRefPtr();
 template hkRefPtr<hknpRagdoll>::hkRefPtr();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTScrapSet<bhkPhysicsSystem *>::Entry::Entry(BSTScrapSet<bhkPhysicsSystem *>::Entry const &);
 template BSTScrapSet<bhkPhysicsSystem *>::Entry::Entry();
 template BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();

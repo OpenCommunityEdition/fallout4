@@ -15,6 +15,7 @@ template Stack<ExpressionOperand, 32>::Stack();
 template Stack<EXPRESSION_OPERATORS, 64>::Stack();
 template int Stack<ExpressionOperand, 32>::empty();
 template int Stack<EXPRESSION_OPERATORS, 64>::empty();
+template int Stack<EXPRESSION_OPERATORS, 64>::full();
 template ExpressionOperand Stack<ExpressionOperand, 32>::pop();
 template EXPRESSION_OPERATORS Stack<EXPRESSION_OPERATORS, 64>::pop();
 template void Stack<ExpressionOperand, 32>::push(ExpressionOperand);

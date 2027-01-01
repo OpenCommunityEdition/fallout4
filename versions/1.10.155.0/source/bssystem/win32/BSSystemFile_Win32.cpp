@@ -3,15 +3,11 @@
 
 BSSystemFile::ErrorCode BSTranslateFileError(unsigned long adwError);
 
-BSSystemFile::BSSystemFile(BSSystemFile &aRhs) {
-    uiFlags = aRhs.uiFlags;
-    hFile = aRhs.hFile;
+BSSystemFile::BSSystemFile(BSSystemFile &aRhs) : uiFlags(aRhs.uiFlags), hFile(aRhs.hFile) {
     aRhs.Invalidate();
 }
 
-BSSystemFile::BSSystemFile(BSSystemFile &&aRhs) {
-    uiFlags = aRhs.uiFlags;
-    hFile = aRhs.hFile;
+BSSystemFile::BSSystemFile(BSSystemFile &&aRhs) : uiFlags(aRhs.uiFlags), hFile(aRhs.hFile) {
     aRhs.Invalidate();
 }
 

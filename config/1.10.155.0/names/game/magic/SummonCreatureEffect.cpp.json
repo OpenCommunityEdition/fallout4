@@ -261,7 +261,6 @@
 "?SummonCreatureEffect_HandleEvent@SummonCreatureEffect@f4m_140c86870@@QEAAXAEBVBSFixedString@2@@Z": "?HandleEvent@SummonCreatureEffect@@UEAAXAEBVBSFixedString@@@Z",
 "?SummonCreatureEffect_Instantiate@f4m_140c85310@@YAPEAUCreated@1@PEAUOwner@1@PEAUSource@1@PEAUSettings@1@@Z": "?Instantiate@SummonCreatureEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?SummonCreatureEffect_Instantiate@f4m_142a98e80@@YAXXZ": "?Instantiate@SummonCreatureEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?SummonCreatureEffect_QSummonedCreature@Object_140c87d50@f4m_140c87d50@@QEAA?AUHandle_140c87d50@2@XZ": "?QSummonedCreature@SummonCreatureEffect@@QEBA?AV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
 "?SummonCreatureEffect_ctor@f4m_140c851c0@@YAPEADPEAD@Z": "??0SummonCreatureEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?SummonCreatureEffect_ctor@f4m_140c85310@@YAPEAUCreated@1@PEAXPEAUOwner@1@PEAUSource@1@PEAUSettings@1@@Z": "??0SummonCreatureEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?SummonCreatureEffect_dtor@f4m_140c85270@@YAXPEAUActiveEffect@1@@Z": "??1SummonCreatureEffect@@UEAA@XZ",

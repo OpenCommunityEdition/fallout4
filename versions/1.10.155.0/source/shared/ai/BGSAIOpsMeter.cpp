@@ -1,8 +1,5 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
-#include "game/ai/playercharacter.h"
-#include "game/ai/processlists.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsaiopsmeter.h"
 
 extern SettingT<INISettingCollection> iPathRequestsAllowedPerFrame;
@@ -26,17 +23,6 @@ void BGSAIOperationsMeter::NewFrame() {
     uiEnumRefsAllowedThisFrame = 0;
     uiEnumRefsDeniedThisFrame = 0;
     uiUpdateDetectionsAllowedThisFrame = 0;
-}
-
-bool BGSAIOperationsMeter::CheckPermissionForPathing() {
-    if (uiPathRequestsAllowedThisFrame >= uiPathRequestsAllowedPerFrame) {
-        if (!pPlayer->IsSleepingorResting()) {
-            ++uiPathRequestsDeniedThisFrame;
-            ++uiPathRequestsDeniedTotal;
-            return false;
-        }
-    }
-    return true;
 }
 
 void BGSAIOperationsMeter::LogPathing() {

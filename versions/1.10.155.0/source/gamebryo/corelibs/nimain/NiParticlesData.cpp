@@ -1,34 +1,15 @@
-#include <intrin.h>
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
-#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
-#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void _NiFree(void * pvMem);
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
-
-NiParticlesData::~NiParticlesData() {
-    _NiFree(pPositions);
-    _NiFree(pColors);
-    _NiFree(m_pfRadii);
-    _NiFree(m_pfSizes);
-    _NiFree(m_pfRotationAngles);
-    NiQuaternion *p30 = m_pkRotations;
-    MemoryManager::Instance().Deallocate(p30);
-    NiPoint3 *p60 = m_pkRotationAxes;
-    MemoryManager::Instance().Deallocate(p60);
-    if (m_pucTextureIndices)
-        _NiFree(m_pucTextureIndices);
-    if (m_pkSubTextureOffsets)
-        _NiFree(m_pkSubTextureOffsets);
-}
 
 void NiParticlesData::ReplaceRadii(float *pfRadii) {
     _NiFree(m_pfRadii);
@@ -49,12 +30,6 @@ void NiParticlesData::ReplaceRotations(NiQuaternion *pkRotations) {
 void NiParticlesData::ReplaceRotationAngles(float *pfRotationAngles) {
     _NiFree(m_pfRotationAngles);
     m_pfRotationAngles = pfRotationAngles;
-}
-
-void NiParticlesData::ReplaceRotationAxes(NiPoint3 *pkRotationAxes) {
-    NiPoint3 *pPoint3 = m_pkRotationAxes;
-    MemoryManager::Instance().Deallocate(pPoint3);
-    m_pkRotationAxes = pkRotationAxes;
 }
 
 void NiParticlesData::ReplaceTextureIndices(unsigned char *pucTextureIndices) {

@@ -2356,51 +2356,6 @@ void* SummonPlacementEffect_QObject(Object* obj)
 }
 }   // namespace f4m_140c87d40
 
-// @f4 0x140c87d40
-// SummonCreatureEffect::QSummonedCreature   summoncreatureeffect.h:57
-namespace f4m_140c87d50 {
-// SummonCreatureEffect_QSummonedCreature: returns the 32-bit handle at +0xB0 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c87d50 {
-    Handle_140c87d50(uint32_t a_value) : value(a_value) {}
-
-    uint32_t value;  // 00
-};
-
-struct Object_140c87d50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint32_t handle;  // B0
-
-    Handle_140c87d50 SummonCreatureEffect_QSummonedCreature();
-};
-
-Handle_140c87d50 Object_140c87d50::SummonCreatureEffect_QSummonedCreature()
-{
-    return Handle_140c87d50(handle);
-}
-}   // namespace f4m_140c87d50
-
 // @f4 0x142a98ce0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a98cf0 {

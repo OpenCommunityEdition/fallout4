@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include <xmmintrin.h>
 #include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/common/base/math/header/hkmathheadermxclasses.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
@@ -12,6 +13,7 @@
 #include "havok/physics/internal/dynamics/solver/integrator/hknpsolverintegrator.h"
 #include "havok/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -43,6 +45,10 @@ template void hkMxRealf<4>::gatherWithOffset<28>(void const **const);
 template void hkMxRealf<4>::gatherWithOffset<32>(void const **const);
 template void hkMxRealf<4>::gatherWithOffset<36>(void const **const);
 template void hkMxVectorf<4>::gatherWithOffset<64>(void const **const);
+template void hknpSolverSumVelocity::getAngularVelocities<hkMxVector<4>>(hknpSolverSumVelocity const *, hkMxVector<4> &);
+template void hknpSolverVelocity::getAngularVelocities<hkMxVector<4>>(hknpSolverVelocity const *, hkMxVector<4> &);
+template void hknpSolverSumVelocity::getLinearVelocities<hkMxVector<4>>(hknpSolverSumVelocity const *, hkMxVector<4> &);
+template void hknpSolverVelocity::getLinearVelocities<hkMxVector<4>>(hknpSolverVelocity const *, hkMxVector<4> &);
 template hkVector4f * hkAddByteOffset<hkVector4f>(hkVector4f *, __int64);
 template hkVector4f const * hkAddByteOffsetConst<hkVector4f>(hkVector4f const *, __int64);
 template void hkMxVectorf<4>::horizontalMin<3>(hkVector4f &) const;

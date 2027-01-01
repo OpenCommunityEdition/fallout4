@@ -1,8 +1,15 @@
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/combat/combatgroup.h"
+#include "game/ai/combat/combatmanager.h"
+#include "game/ai/playercharacter.h"
 #include "game/ai/playercharacter_combat.local.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/character/bgsequipslot.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { float CalculatePickHitFraction(const NiPoint3 &, const NiPoint3 &, bool); }
 
@@ -12,7 +19,36 @@ SettingT<INISettingCollection> bShowGunTarget("bShowGunTarget:General", false);
 SettingT<INISettingCollection> fPlayerBulletAutoAimControllerOffset("fPlayerBulletAutoAimControllerOffset:General", 200.0f);
 SettingT<INISettingCollection> fTeammateAutoAimScreenMult("fTeammateAutoAimScreenMult:Combat", 4.0f);
 
+int PlayerCharacter::GetNumberActorsInCombat() {
+    return pCombatGroup ? pCombatGroup->GetTargetCount() : 0;
+}
+
+void PlayerCharacter::AddActorToPlayerCombatList(Actor *apActor) {
+    bool bcreateCombatGroup = !pCombatGroup;
+    if (bcreateCombatGroup) {
+        CombatGroup *obj = CombatManager::QInstance().CreateCombatGroup();
+        pCombatGroup = obj;
+        obj->AddMember(this);
+    }
+    pCombatGroup->AddTarget(apActor);
+    if (bcreateCombatGroup)
+        NotifyCombatStateChanged(ACTOR_COMBAT_STATE_COMBAT);
+}
+
 PlayerEvaluateCombatFunctor::PlayerEvaluateCombatFunctor() : uiActiveCombatantCount(0), uiTotalCombatantCount(0) {}
+
+void PlayerCharacter::StopPlayerCombat() {
+    CombatGroup *ptr = pCombatGroup;
+    if (ptr) {
+        ptr->RemoveMember(this);
+        pCombatGroup = 0;
+        NotifyCombatStateChanged(ACTOR_COMBAT_STATE_NONE);
+    }
+}
+
+bool PlayerCharacter::CheckValidTarget(TESObjectREFR &) const {
+    return true;
+}
 
 namespace {
 
@@ -69,3 +105,9 @@ const NiPoint3 &ActorTargetFinder::QAimingPos() const {
 }
 
 }  // namespace PlayerMagnetismUtil
+
+void PlayerCharacter::AddLastOneHandItem(const EquippedItem &arEquippedItem) {
+    const BGSEquipSlot *rax = arEquippedItem.QEquipSlot();
+    if (rax->QParentCount() < 2)
+        LastOneHandItemArray.Add(arEquippedItem);
+}

@@ -22,6 +22,7 @@ class __declspec(dllexport) AITimer;
 class __declspec(dllexport) IAITarget;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiColorA;
+class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
 #endif
 
 #include "bsanimation/animationspeedinformation.h"

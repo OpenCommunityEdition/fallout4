@@ -691,5 +691,12 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorTrackTarget>::Valid
 #ifdef BETAVERSION
 template void CombatBlackboardUtilities::DisplayDebugText<TESObjectREFR *>(CombatDebugText const &, TESObjectREFR *const &);
 template void CombatBlackboardUtilities::DisplayDebugText<BSTTuple<TESObjectREFR *, AITimeStamp>>(CombatDebugText const &, BSTTuple<TESObjectREFR *, AITimeStamp> const &);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEnableBlackboardFlag>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFaceAngle>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorForceSuccess>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHide>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorMoveToReference>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPanic>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTrackTarget>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTTuple<TESObjectREFR *, AITimeStamp>>::DisplayDebugText(CombatDebugText const &, void *) const;
 #endif

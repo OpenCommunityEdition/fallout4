@@ -24,7 +24,6 @@
 "?BGSBodyPart_ctor@BGSBodyPart@f4m_14055f160@@QEAAPEAV12@XZ": "??0BGSBodyPart@@QEAA@XZ",
 "?BGSBodyPart_dtor@BGSBodyPart@f4m_14055f160@@QEAAXXZ": "??1BGSBodyPart@@QEAA@XZ",
 "?BGSBodyPart_dtor@f4m_14055f6d0@@YAXPEAUFormData@1@@Z": "??1BGSBodyPart@@QEAA@XZ",
-"?BGSEquipSlot_ForEachBaseSlot@f4m_14055fd70@@YAIPEAUItemList@1@PEAXPEAPEAUKey@1@@Z": "??$ForEachBaseSlot@V<lambda_eadcb05430f10866c3b2afd171a7ba99>@@V<lambda_8b3960bda88e8a022c6c1cdf2c078c50>@@@BGSEquipSlot@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_eadcb05430f10866c3b2afd171a7ba99>@@AEBV<lambda_8b3960bda88e8a022c6c1cdf2c078c50>@@@Z",
 "?BGSEquipSlot_GetBaseSlot@f4m_14055f660@@YAPEBUFilterEntry@1@PEBUFilterSet@1@I@Z": "?GetBaseSlot@BGSEquipSlot@@QEBAPEBV1@I@Z",
 "?BSFixedString_ctor@f4m_14055efe0@@YAX_K@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_op_assign@BSFixedStringCopy@f4m_14055f160@@QEAAXAEBVBSFixedString@2@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",

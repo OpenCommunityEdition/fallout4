@@ -125,15 +125,6 @@ bool CombatThreat::CheckCollision(Actor* apActor, NiPoint3 const& arLocation, fl
 }
 }   // namespace f4m_1410a6460
 
-// @f4 0x1410a6940
-// CombatThreat::LoadGame   combatthreatmap.cpp:353
-namespace f4m_1410a6950 {
-// src: checked FO4 Buffer serialization reference; target member offsets and typed member readers recovered from assembly.
-struct Buffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_2(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};struct Point{float x,y,z;};struct Scalar{unsigned value;void AITimeStamp_LoadGame(Buffer*);};struct Flags{unsigned value;void CombatFlagsT_LoadGame(Buffer*);};
-struct Object{void* unk0;void* unk8;unsigned field10,field14;Point field18,field24;unsigned field30,field34,field38,field3c,field40,field44;Scalar field48,field4c;Flags field50;unsigned field54,field58;Point field5c;void CombatThreat_LoadGame(Buffer*);};
-void Object::CombatThreat_LoadGame(Buffer* b){b->BGSLoadGameBuffer_LoadFormID(&field10);b->BGSLoadGameBuffer_LoadFormID_2(&field14);b->BGSLoadGameBuffer_LoadDataEndian(&field30,4,4);field48.AITimeStamp_LoadGame(b);field4c.AITimeStamp_LoadGame(b);b->BGSLoadGameBuffer_LoadDataEndian(&field34,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field38,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field3c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field40,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field44,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field5c,12,4);b->BGSLoadGameBuffer_LoadFormID_2(&field54);b->BGSLoadGameBuffer_LoadFormID_2(&field58);field50.CombatFlagsT_LoadGame(b);}
-}   // namespace f4m_1410a6950
-
 // @f4 0x1410a73d0
 // CombatThreat::UpdateCachedLinearVelocity   combatthreatmap.cpp:232
 namespace f4m_1410a73e0 {
@@ -272,60 +263,6 @@ void CombatThreat::Initialize(const CombatThreatData& arThreatData)
     UpdateCachedLinearVelocity(arThreatData.pThreat);
 }
 }   // namespace f4m_1410a7480
-
-// @f4 0x1410a75b0
-// CombatThreat::CheckExpired   combatthreatmap.cpp:255
-namespace f4m_1410a75c0 {
-class CombatThreat;
-
-bool CombatThreat_CheckExpired(const CombatThreat*)
-{
-    return true;
-}
-}   // namespace f4m_1410a75c0
-
-// @f4 0x1410a7660
-// CombatThreat::CalculateLocationData   combatthreatmap.cpp:274
-namespace f4m_1410a7670 {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0xc0];
-	unsigned int uc0;
-	unsigned int uc4;
-	unsigned int uc8;
-	char padcc[0x4];
-	unsigned int ud0;
-	unsigned int ud4;
-	unsigned int ud8;
-};
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-};
-
-
-
-void CombatThreat_CalculateLocationData(Object* apThis, Arg1* apArg1)
-{
-	apThis->u18 = apArg1->ud0;
-	apThis->u1c = apArg1->ud4;
-	apThis->u20 = apArg1->ud8;
-	apThis->u24 = apArg1->uc0;
-	apThis->u28 = apArg1->uc4;
-	unsigned int v0 = apArg1->uc8;
-	apThis->u2c = v0;
-}
-}   // namespace f4m_1410a7670
 
 // @f4 0x1410a76a0
 // CombatThreat::CalculateCachedLinearVelocity   combatthreatmap.cpp:282
@@ -2865,35 +2802,6 @@ void CombatThreatMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     fLastThreatAddedTimeStamp.LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_1410a9450
-
-// @f4 0x1410a97c0
-// CombatThreatMap::CalculateExplosionThreatRadius   combatthreatmap.cpp:962
-namespace f4m_1410a97d0 {
-float CombatFormulas_CalcExplosionDamageDistance(float, float, float, float);
-
-extern float DAT_1437234e0;
-extern float DAT_142c4b1f0;
-extern float DAT_1437234f8;
-
-float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t arg1, uint64_t arg2)
-{
-    const float value1 = *reinterpret_cast<const float*>(arg2 + 0x120);
-    const float value2 = DAT_1437234e0;
-    if (!(value1 > value2)) {
-        const float value3 = DAT_142c4b1f0;
-        return value3;
-    }
-    const float value3 = *reinterpret_cast<const float*>(arg2 + 0x128);
-    const float value4 = *reinterpret_cast<const float*>(arg2 + 0x124);
-    const float callResult1 = CombatFormulas_CalcExplosionDamageDistance(value4, value3, value1, value2);
-    const float value6 = DAT_1437234f8;
-    if (callResult1 > value6) {
-        return callResult1;
-    }
-    const float value7 = DAT_142c4b1f0;
-    return value7;
-}
-}   // namespace f4m_1410a97d0
 
 // @f4 0x1410a99d0
 // <lambda_9c04280e47993e33d810220192b6c744>::operator()   combatthreatmap.cpp:756

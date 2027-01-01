@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include <math.h>
 #include <string.h>
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -12,13 +13,18 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bsdevices/bsinputenablemanager.h"
+#include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorpackagedata.h"
 #include "game/ai/actorvaluestorage.h"
+#include "game/ai/custompackages/trespasspackage.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/ai/refrinteraction.h"
@@ -31,18 +37,18 @@
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/package.h"
-#include "shared/ai/packagedatapatrol.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/extradata/extradataobjects.local.h"
 #include "shared/extradata/mapmarkerdata.h"
+#include "shared/extradata/multiboundmarkerdata.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/alchemyitem.h"
-#include "shared/misc/bgsanimationsequencer.h"
 #include "shared/misc/ragdolldata.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
@@ -54,7 +60,6 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
-#include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/tesland.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -63,7 +68,6 @@
 extern BGSDefaultObject WorkshopAcousticSpaceKeyword_DO;
 extern BGSDefaultObject WorkshopStackedItemParentObject;
 extern SettingT<GameSettingCollection> *pLevCreaModMult[4];
-namespace PowerArmor { void LoadGame(Actor &arWearer); }
 extern SettingT<INISettingCollection> uiAnimationVariableCacheSizeS;
 extern SettingT<GameSettingCollection> fLeveledLockMult;
 extern SettingT<GameSettingCollection> iLockLevelMaxImpossible;
@@ -91,6 +95,11 @@ BSContainer::ForEachResult AliasInstanceDataTranslator::operator()(const BGSRefA
 }
 
 }  // namespace
+
+bool ExtraStartingPosition::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraStartingPosition &>(arCompare).pLocation != pLocation || memcmp(&startPosition,
+        &static_cast<const ExtraStartingPosition &>(arCompare).startPosition, 24);
+}
 
 ExtraCulledBone::~ExtraCulledBone() {
 }
@@ -192,6 +201,16 @@ ExtraPackageData::~ExtraPackageData() {
         delete packageData;
 }
 
+bool ExtraCollisionData::CompareImpl(const BSExtraData &arCompare) const {
+    if (!pCollisionData && !static_cast<const ExtraCollisionData &>(arCompare).pCollisionData)
+        return false;
+    if (!pCollisionData || !static_cast<const ExtraCollisionData &>(arCompare).pCollisionData)
+        return true;
+    if (pCollisionData->QLayer() != static_cast<const ExtraCollisionData &>(arCompare).pCollisionData->QLayer())
+        return true;
+    return false;
+}
+
 ExtraGuardedRefData::~ExtraGuardedRefData() {
 }
 
@@ -215,20 +234,40 @@ void ExtraFlags::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     uiFlags &= ~0x2;
 }
 
-ExtraTeleport::~ExtraTeleport() {
-    DoorTeleportData *data = pTeleportData;
-    if (data) {
-        data->~DoorTeleportData();
-        MemoryManager::Instance().Deallocate(data);
+bool ExtraTeleport::CompareImpl(const BSExtraData &arCompare) const {
+    return pTeleportData->Compare(static_cast<const ExtraTeleport &>(arCompare).pTeleportData);
+}
+
+bool ExtraTeleportName::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraTeleportName &>(arCompare).pMessage != pMessage;
+}
+
+bool ExtraMapMarker::CompareImpl(const BSExtraData &arCompare) const {
+    return pMapData->Compare(static_cast<const ExtraMapMarker &>(arCompare).pMapData);
+}
+
+bool ExtraAction::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraAction &>(arCompare).eAction != eAction;
+}
+
+bool ExtraOriginalReference::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraOriginalReference &>(arCompare).hReference != hReference;
+}
+
+void ExtraOwnership::SetOwner(TESForm *apOwner) {
+    if (apOwner && apOwner->IsReference()) {
+        Data.pOwner = 0;
+        Data.uiRefOwnerID = apOwner->GetFormID();
+    } else {
+        Data.pOwner = apOwner;
+        Data.uiRefOwnerID = 0;
     }
 }
 
-ExtraMapMarker::~ExtraMapMarker() {
-    MapMarkerData *data = pMapData;
-    if (data) {
-        data->~MapMarkerData();
-        MemoryManager::Instance().Deallocate(data);
-    }
+bool ExtraOwnership::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraOwnership &>(arCompare).Data.pOwner != Data.pOwner
+        || static_cast<const ExtraOwnership &>(arCompare).Data.uiRefOwnerID != Data.uiRefOwnerID
+        || static_cast<const ExtraOwnership &>(arCompare).Data.bNoCrime != Data.bNoCrime;
 }
 
 namespace {
@@ -236,6 +275,22 @@ namespace {
 OWNERSHIP_SAVE_DATA::OWNERSHIP_SAVE_DATA() : uiOwner(0), uiRefOwnerID(0), bNoCrime(false) {}
 
 }  // namespace
+
+bool ExtraLockList::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraLockList &>(arCompare).pList != pList;
+}
+
+bool ExtraGlobal::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraGlobal &>(arCompare).pGlobal != pGlobal;
+}
+
+bool ExtraRank::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraRank &>(arCompare).iRank != iRank;
+}
+
+bool ExtraCount::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCount &>(arCompare).iCount != iCount;
+}
 
 SettingT<GameSettingCollection> fHealthDataValue1("fHealthDataValue1", 1.1f);
 SettingT<GameSettingCollection> sHealthDataPrefixWeap1("sHealthDataPrefixWeap1", "Fine");
@@ -256,6 +311,57 @@ SettingT<GameSettingCollection> fHealthDataValue6("fHealthDataValue6", 1.6f);
 SettingT<GameSettingCollection> sHealthDataPrefixWeap6("sHealthDataPrefixWeap6", "Ultra Fine");
 SettingT<GameSettingCollection> sHealthDataPrefixArmo6("sHealthDataPrefixArmo6", "Ultra Fine");
 
+bool ExtraHealth::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraHealth &>(arCompare).fHealth != fHealth;
+}
+
+bool ExtraTimeLeft::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraTimeLeft &>(arCompare).fTime != fTime;
+}
+
+bool ExtraCharge::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCharge &>(arCompare).fCharge != fCharge;
+}
+
+bool ExtraSoul::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraSoul &>(arCompare).cSoul != cSoul;
+}
+
+bool ExtraScale::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraScale &>(arCompare).fScale != fScale;
+}
+
+ExtraShouldWear::~ExtraShouldWear() {
+}
+
+bool ExtraFavorite::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraFavorite &>(arCompare).cQuickkeyIndex != cQuickkeyIndex;
+}
+
+bool ExtraSeed::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraSeed &>(arCompare).iSeed != iSeed;
+}
+
+bool ExtraPackageStartLocation::CompareImpl(const BSExtraData &arCompare) const {
+    return memcmp(&worldLoc, &static_cast<const ExtraPackageStartLocation &>(arCompare).worldLoc, 24) != 0;
+}
+
+bool ExtraReferenceHandles::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraReferenceHandles &>(arCompare).hOriginalRef != hOriginalRef
+        || static_cast<const ExtraReferenceHandles &>(arCompare).hContainerRef != hContainerRef;
+}
+
+bool ExtraLocation::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraLocation &>(arCompare).pLocation != pLocation;
+}
+
+ExtraTresPassPackage::~ExtraTresPassPackage() {
+    if (pPack) {
+        pPack->SetIsCreated(true);
+        delete pPack;
+    }
+}
+
 ExtraPersistentCell::~ExtraPersistentCell() {
 }
 
@@ -264,12 +370,18 @@ ExtraRagDollData::ExtraRagDollData() {
     pRagDollData = 0;
 }
 
-ExtraRagDollData::~ExtraRagDollData() {
-    RagDollData *data = pRagDollData;
-    if (data) {
-        data->~RagDollData();
-        MemoryManager::Instance().Deallocate(data);
-    }
+bool ExtraRagDollData::CompareImpl(const BSExtraData &arCompare) const {
+    RagDollData *leftEntry = pRagDollData;
+    if (!leftEntry) {
+        if (static_cast<const ExtraRagDollData &>(arCompare).pRagDollData != leftEntry)
+            return true;
+    } else if (leftEntry->Compare(static_cast<const ExtraRagDollData &>(arCompare).pRagDollData))
+        return true;
+    return false;
+}
+
+bool ExtraEncounterZone::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraEncounterZone &>(arCompare).pZone != pZone;
 }
 
 bool ExtraUsedMarkers::HasUsedMarker() const {
@@ -285,9 +397,22 @@ void ExtraDistantData::UpdateFromLand(TESObjectLAND *apLand, const NiPoint3 &aCo
     }
 }
 
+bool ExtraEnableStateParent::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraEnableStateParent &>(arCompare).hParent != hParent
+        || static_cast<const ExtraEnableStateParent &>(arCompare).cFlags != cFlags;
+}
+
+bool ExtraAttachRef::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraAttachRef &>(arCompare).hAttachRef != hAttachRef;
+}
+
 ExtraRandomTeleportMarker::ExtraRandomTeleportMarker() {
     cEtype = 58;
     pMarker = 0;
+}
+
+bool ExtraRandomTeleportMarker::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraRandomTeleportMarker &>(arCompare).pMarker != pMarker;
 }
 
 bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword *apKeyword) {
@@ -298,18 +423,13 @@ bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword *apKeyword) {
     return false;
 }
 
-bool ExtraLinkedRef::LinkedRef::IsTransient() const {
-    BGSKeyword *pcheck2 = pKeyword;
-    TESForm *a = WorkshopStackedItemParentObject.QForm();
-    TESForm *b = WorkshopAcousticSpaceKeyword_DO.QForm();
-    if ((a && pcheck2 == a) || (b && pcheck2 == b))
-        return true;
-    return false;
-}
-
 ExtraLeveledItemBase::ExtraLeveledItemBase() {
     cEtype = 144;
     pLevItem = 0;
+}
+
+bool ExtraLeveledItemBase::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraLeveledItemBase &>(arCompare).pLevItem != pLevItem;
 }
 
 void ExtraWaterLightRefs::Copy(BSExtraData *apCopy) {
@@ -348,6 +468,10 @@ SettingT<GameSettingCollection> fLeveledActorMultMedium("fLeveledActorMultMedium
 SettingT<GameSettingCollection> fLeveledActorMultHard("fLeveledActorMultHard", 0.75f);
 SettingT<GameSettingCollection> fLeveledActorMultVeryHard("fLeveledActorMultVeryHard", 1.0f);
 
+bool ExtraLevCreaModifier::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraLevCreaModifier &>(arCompare).eModifier != eModifier;
+}
+
 float ExtraLevCreaModifier::GetMultiplier(LEV_CREA_MODIFIER aeModifier) {
     if (static_cast<unsigned int>(aeModifier) <= 3)
         return pLevCreaModMult[aeModifier]->uValue.f;
@@ -361,8 +485,18 @@ float ExtraLevCreaModifier::GetMultiplier() const {
     return 1.0f;
 }
 
+bool ExtraPoison::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraPoison &>(arCompare).pPoison != pPoison || static_cast<const ExtraPoison &>(arCompare).uiCount != uiCount;
+}
+
 AlchemyItem *ExtraPoison::QPoison() {
     return pPoison;
+}
+
+bool ExtraEnchantment::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraEnchantment &>(arCompare).pEnchantment != pEnchantment
+        || static_cast<const ExtraEnchantment &>(arCompare).usCharge != usCharge
+        || static_cast<const ExtraEnchantment &>(arCompare).bRemoveOnUnequip != bRemoveOnUnequip;
 }
 
 void ExtraLastFinishedSequence::ReplaceSequenceName(const char *apSequenceName) {
@@ -372,13 +506,57 @@ void ExtraLastFinishedSequence::ReplaceSequenceName(const char *apSequenceName) 
 ExtraLastFinishedSequence::~ExtraLastFinishedSequence() {
 }
 
+bool ExtraLastFinishedSequence::CompareImpl(const BSExtraData &arCompare) const {
+    return operator!=(static_cast<const ExtraLastFinishedSequence &>(arCompare).LastSequenceName, LastSequenceName);
+}
+
+bool ExtraUniqueID::CompareImpl(const BSExtraData &arCompare) const {
+    bool bretVal = false;
+    if (static_cast<const ExtraUniqueID &>(arCompare).usUniqueID != usUniqueID)
+        return true;
+    if (static_cast<const ExtraUniqueID &>(arCompare).uiBaseID != uiBaseID)
+        bretVal = true;
+    return bretVal;
+}
+
 ExtraSpawnContainer::~ExtraSpawnContainer() {
+}
+
+bool ExtraSpawnContainer::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraSpawnContainer &>(arCompare).hContainer != hContainer;
 }
 
 ExtraAcousticParent::~ExtraAcousticParent() {
 }
 
+bool ExtraAcousticParent::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraAcousticParent &>(arCompare).ParentSpace != ParentSpace;
+}
+
 ExtraEmittanceSource::~ExtraEmittanceSource() {
+}
+
+bool ExtraEmittanceSource::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraEmittanceSource &>(arCompare).pSource != pSource;
+}
+
+bool ExtraMultiBoundRef::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraMultiBoundRef &>(arCompare).pBoundRef != pBoundRef;
+}
+
+ExtraMultiBoundData::~ExtraMultiBoundData() {
+    MultiBoundMarkerData *pMultiBoundMarkerData = pBound;
+    MemoryManager::Instance().Deallocate(pMultiBoundMarkerData);
+}
+
+bool ExtraMultiBoundData::CompareImpl(const BSExtraData &arCompare) const {
+    return pBound->Compare(static_cast<const ExtraMultiBoundData &>(arCompare).pBound);
+}
+
+ExtraMultiBound::~ExtraMultiBound() {
+}
+
+ExtraRoom::~ExtraRoom() {
 }
 
 void ExtraSavedAnimation::DeleteBuffer() {
@@ -399,11 +577,6 @@ int ExtraFriendHits::GetHitCount() {
 ExtraSound::~ExtraSound() {
 }
 
-void ExtraCreatureAwakeSound::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&Data.fVolume), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&Data.eState), 4);
-}
-
 bool ExtraCreatureAwakeSound::CompareImpl(const BSExtraData &arCompare) const {
     const ExtraCreatureAwakeSound *lhs = this;
     const BSExtraData *rhs = &arCompare;
@@ -416,6 +589,13 @@ bool ExtraCreatureAwakeSound::CompareImpl(const BSExtraData &arCompare) const {
 }
 
 ExtraActivateLoopSound::~ExtraActivateLoopSound() {
+}
+
+bool ExtraRadius::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraRadius &>(arCompare).fRadius != fRadius;
+}
+
+ExtraFactionChanges::~ExtraFactionChanges() {
 }
 
 void ExtraFactionChanges::ExpelFromFaction(TESFaction *apFaction) {
@@ -433,12 +613,55 @@ void RADIO_DATA::Copy(RADIO_DATA *apCopy) {
     }
 }
 
+bool ExtraCombatStyle::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraCombatStyle &>(arCompare).pCombatStyle != pCombatStyle;
+}
+
+bool ExtraPrimitive::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraPrimitive &>(arCompare).pPrimitive != pPrimitive;
+}
+
+bool ExtraAmmo::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraAmmo &>(arCompare).uiCount != uiCount;
+}
+
 void ExtraSayToTopicInfo::SetTopic(TESTopic *apTopic) {
     pTopic = apTopic;
 }
 
 void ExtraSayToTopicInfo::SetVoiceDone(bool abDone) {
     bVoiceDone = abDone;
+}
+
+bool ExtraPatrolRefInUseData::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraPatrolRefInUseData &>(arCompare).User != User;
+}
+
+bool ExtraOcclusionPlaneRefData::CompareImpl(const BSExtraData &arCompare) const {
+    if (!pData && !static_cast<const ExtraOcclusionPlaneRefData &>(arCompare).pData)
+        return false;
+    if (!pData || !static_cast<const ExtraOcclusionPlaneRefData &>(arCompare).pData)
+        return true;
+    OcclusionPlaneLinkedRefData *lhs = pData;
+    OcclusionPlaneLinkedRefData *rhs = static_cast<const ExtraOcclusionPlaneRefData &>(arCompare).pData;
+    for (__int64 i = 0; i < 4; ++i) {
+        if (lhs->hLinkedRefs[i] != rhs->hLinkedRefs[i])
+            return true;
+    }
+    return false;
+}
+
+bool ExtraPortalRefData::CompareImpl(const BSExtraData &arCompare) const {
+    bool differ = false;
+    if (!pData && !static_cast<const ExtraPortalRefData &>(arCompare).pData)
+        return differ;
+    if (!pData || !static_cast<const ExtraPortalRefData &>(arCompare).pData)
+        return true;
+    for (int i = 0; i < 2; ++i) {
+        if (pData->hLinkedRefs[i] != static_cast<const ExtraPortalRefData &>(arCompare).pData->hLinkedRefs[i])
+            return true;
+    }
+    return differ;
 }
 
 ExtraFollowerSwimBreadcrumb::ExtraFollowerSwimBreadcrumb() {
@@ -465,12 +688,16 @@ int ExtraAliasInstanceArray::PrioritySortFunc(const BGSRefAliasInstanceData &arA
     return y > uiValue ? 1 : y < uiValue ? -1 : 0;
 }
 
-ExtraAnimationSequencer::~ExtraAnimationSequencer() {
-    BGSAnimationSequencer *data = pSequencer;
-    if (data) {
-        data->~BGSAnimationSequencer();
-        MemoryManager::Instance().Deallocate(data);
-    }
+bool ExtraSceneData::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraSceneData &>(arCompare).pScene != pScene;
+}
+
+bool ExtraHeadTrackingWeight::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraHeadTrackingWeight &>(arCompare).fWeight != fWeight;
+}
+
+bool ExtraFavorCost::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraFavorCost &>(arCompare).fCost != fCost;
 }
 
 SettingT<GameSettingCollection> fAttachedArrowAgeMax("fAttachedArrowAgeMax", 30.0f);
@@ -480,6 +707,27 @@ DataItemTraversalFunctor::DataItemTraversalFunctor(NiAVObject *ap3DRoot) : p3DRo
 BSContainer::ForEachResult DataItemTraversalFunctor::operator()(ExtraAttachedArrows3D::DataItem &arDataItem) {
     arDataItem.FinishLoadGame(p3DRoot);
     return BSContainer::Continue;
+}
+
+bool ExtraAlphaCutoff::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraAlphaCutoff &>(arCompare).ucCutoff != ucCutoff
+        || static_cast<const ExtraAlphaCutoff &>(arCompare).ucOriginalCutoff != ucOriginalCutoff;
+}
+
+bool ExtraHorse::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraHorse &>(arCompare).hHorseRef != hHorseRef;
+}
+
+bool ExtraForcedTarget::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraForcedTarget &>(arCompare).hTarget != hTarget;
+}
+
+bool ExtraForcedLandingMarker::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraForcedLandingMarker &>(arCompare).hLandingMarker != hLandingMarker;
+}
+
+bool ExtraModRank::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraModRank &>(arCompare).uiRank != uiRank;
 }
 
 namespace {
@@ -497,63 +745,28 @@ void ExtraTextDisplayData::SetCustomName(const char *apName) {
     }
 }
 
+bool ExtraTextDisplayData::CompareImpl(const BSExtraData &arCompare) const {
+    return operator!=(static_cast<const ExtraTextDisplayData &>(arCompare).DisplayName, DisplayName);
+}
+
 ExtraPatrolRefData::~ExtraPatrolRefData() {
     Clear();
-}
-
-void ExtraPatrolRefData::Clear() {
-    PatrolRefData *pPatrolRefData = pPatrolData;
-    if (pPatrolRefData) {
-        pPatrolRefData->~PatrolRefData();
-        MemoryManager::Instance().Deallocate(pPatrolRefData);
-    }
-    pPatrolData = 0;
-}
-
-void ExtraRefrPath::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    ExtraRefrPath::PATH_TYPE itype;
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&StartPos), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&StartTangent), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&StartEuler), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&GoalPos), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&GoalTangent), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&GoalEuler), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&fSpeed), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&fMaxRotSpeed), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&fCurrentParameter), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&itype), 4);
-    eType = itype;
 }
 
 void ExtraInteraction::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     RefrInteraction::LoadGame(apLoadGameBuffer);
 }
 
-void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    Actor *pwearer = (*apLoadGameBuffer).GetActor();
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hArmorFurniture);
-    apLoadGameBuffer->LoadData(reinterpret_cast<bool *>(&cState), 1);
-    if (apLoadGameBuffer->GetVersion() >= 16 && apLoadGameBuffer->GetVersion() < 61) {
-        unsigned char legacyMode;
-        apLoadGameBuffer->LoadData(reinterpret_cast<bool *>(&legacyMode), 1);
-    }
-    bAllowExit = true;
-    if (pwearer && cState == 2)
-        PowerArmor::LoadGame(*pwearer);
-}
-
 void ExtraPowerArmor::FinishLoadGame(Actor &) {
 }
 
-void ExtraGroupConstraint::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(&iConstraintType, 4);
-    apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hEntityB);
-    apLoadGameBuffer->LoadStringA(AttachNodeNameA);
-    apLoadGameBuffer->LoadStringA(AttachNodeNameB);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&ConstraintOffsetA), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&ConstraintOffsetB), 12);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&uiOriginalCollisionGroupB), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&fDynamicMassScaleB), 4);
+bool ExtraWaterCurrentZoneData::CompareImpl(const BSExtraData &arCompare) const {
+    return kAngularVelocity.x != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kAngularVelocity.x
+        || kAngularVelocity.y != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kAngularVelocity.y
+        || kAngularVelocity.z != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kAngularVelocity.z
+        || kLinearVelocity.x != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kLinearVelocity.x
+        || kLinearVelocity.y != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kLinearVelocity.y
+        || kLinearVelocity.z != static_cast<const ExtraWaterCurrentZoneData &>(arCompare).kLinearVelocity.z;
 }
 
 void ExtraGroupConstraint::FinishLoadGame(TESObjectREFR *apRef) {
@@ -569,6 +782,21 @@ ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence() {
 }
 
 ExtraMagicCaster::~ExtraMagicCaster() {
+}
+
+ExtraBendableSplineParams::ParamData_Untilv13::ParamData_Untilv13() {
+    fSlack = 0.0f;
+    fThickness = 10.0f;
+    HalfExtents = NiPoint3::ZERO;
+}
+
+bool ExtraBendableSplineParams::CompareImpl(const BSExtraData &arCompare) const {
+    return Data.fSlack != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.fSlack
+        || Data.fThickness != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.fThickness
+        || Data.HalfExtents.x != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.HalfExtents.x
+        || Data.HalfExtents.y != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.HalfExtents.y
+        || Data.HalfExtents.z != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.HalfExtents.z
+        || Data.bEndDetached != static_cast<const ExtraBendableSplineParams &>(arCompare).Data.bEndDetached;
 }
 
 bool ExtraBendableSplineParams::IsDefault() const {
@@ -618,17 +846,48 @@ void ExtraKeywords::Copy(const ExtraKeywords &arToCopy) {
     arToCopy.Overrides.CopyTo<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator>(Overrides);
 }
 
+bool ExtraMaterialSwap::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraMaterialSwap &>(arCompare).pSwap != pSwap;
+}
+
+bool ExtraInputEnableLayer::CompareImpl(const BSExtraData &arCompare) const {
+    BSInputEnableLayer *lhsForm = pLayer.GetPtr();
+    if (lhsForm) {
+        BSInputEnableLayer *rhsForm = static_cast<const ExtraInputEnableLayer &>(arCompare).pLayer.GetPtr();
+        if (rhsForm) {
+            if (lhsForm->QLayerID() == rhsForm->QLayerID())
+                return false;
+        }
+    }
+    return true;
+}
+
 void ExtraDirectAtTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hTarget);
 }
 
-void ExtraRadioReceiver::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&Data.fFrequency), 4);
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&Data.fVolume), 4);
-    apLoadGameBuffer->LoadData(&Data.bActive, 1);
-    unsigned int iformID = 0;
-    apLoadGameBuffer->LoadFormID(iformID);
-    Data.pOutputOverride = dynamic_cast<BGSSoundOutput *>(TESForm::GetFormByNumericID(iformID));
+bool ExtraProjectedDecalData::CompareImpl(const BSExtraData &arCompare) const {
+    return memcmp(&Data, &static_cast<const ExtraProjectedDecalData &>(arCompare).Data, 8) != 0;
+}
+
+bool ExtraRangedDistOverride::CompareImpl(const BSExtraData &arCompare) const {
+    return fMaxDistance != static_cast<const ExtraRangedDistOverride &>(arCompare).fMaxDistance
+        || fMinDistance != static_cast<const ExtraRangedDistOverride &>(arCompare).fMinDistance;
+}
+
+bool ExtraSoundOutputOverride::CompareImpl(const BSExtraData &arCompare) const {
+    return pOutputModel != static_cast<const ExtraSoundOutputOverride &>(arCompare).pOutputModel;
+}
+
+bool ExtraRadioReceiver::CompareImpl(const BSExtraData &arCompare) const {
+    return !(Data == static_cast<const ExtraRadioReceiver &>(arCompare).Data);
+}
+
+bool ExtraRadioRepeater::CompareImpl(const BSExtraData &arCompare) const {
+    return TransmitterToRepeat != static_cast<const ExtraRadioRepeater &>(arCompare).TransmitterToRepeat
+        || InnerRadius != static_cast<const ExtraRadioRepeater &>(arCompare).InnerRadius
+        || OuterRadius != static_cast<const ExtraRadioRepeater &>(arCompare).OuterRadius
+        || UnlimitedRange != static_cast<const ExtraRadioRepeater &>(arCompare).UnlimitedRange;
 }
 
 ExtraRefWeaponSounds::~ExtraRefWeaponSounds() {
@@ -640,6 +899,10 @@ void ExtraActorValueStorage::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 
 void ExtraActorValueStorage::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     kStorage.LoadGame(apLoadGameBuffer);
+}
+
+bool ExtraActorValueStorage::CompareImpl(const BSExtraData &arCompare) const {
+    return kStorage.Compare(static_cast<const ExtraActorValueStorage &>(arCompare).kStorage);
 }
 
 void ExtraActorValueStorage::Revert() {
@@ -675,6 +938,13 @@ void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedUnrecoverableSubgraphs(co
 void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraphHandles(const BSTObjectArena<SubgraphHandle,
     BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphHandleAC) {
     arSavedActiveButReleasedSubgraphHandleAC.CopyTo<BSTSmallArrayHeapAllocator<8>>(SavedActiveButReleasedSubgraphHandleA);
+}
+
+bool ExtraInteriorLODWorldspace::CompareImpl(const BSExtraData &arCompare) const {
+    return static_cast<const ExtraInteriorLODWorldspace &>(arCompare).pWorldSpace != pWorldSpace
+        || static_cast<const ExtraInteriorLODWorldspace &>(arCompare).kOffset.x != kOffset.x
+        || static_cast<const ExtraInteriorLODWorldspace &>(arCompare).kOffset.y != kOffset.y
+        || static_cast<const ExtraInteriorLODWorldspace &>(arCompare).kOffset.z != kOffset.z;
 }
 
 unsigned int ExtraAnimGraphPreload::GetGraphVariableCacheSize() const {

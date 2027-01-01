@@ -64,27 +64,6 @@ void NiGeometryData::IndexQSort(unsigned short *pusIndex, int l, int r, const Ni
     }
 }
 
-int NiGeometryData::ChoosePivot(unsigned short *pusIndex, int l, int r, const NiPoint3 *apVertices, const NiPoint3 *apNormals,
-    const NiColorA *apColors, const NiPoint2 *apTextures) const {
-    unsigned __int64 middlePosition = l + r >> 1;
-    unsigned short middle = pusIndex[middlePosition];
-    unsigned short left = pusIndex[l];
-    if (VertexCompare(left, middle, apVertices, apNormals, apColors, apTextures) < 0) {
-        unsigned short right = pusIndex[r];
-        if (VertexCompare(middle, right, apVertices, apNormals, apColors, apTextures) < 0)
-            return middle;
-        if (VertexCompare(left, right, apVertices, apNormals, apColors, apTextures) < 0)
-            return right;
-        return left;
-    }
-    unsigned short right2 = pusIndex[r];
-    if (VertexCompare(left, right2, apVertices, apNormals, apColors, apTextures) < 0)
-        return left;
-    if (VertexCompare(middle, right2, apVertices, apNormals, apColors, apTextures) < 0)
-        return right2;
-    return middle;
-}
-
 bool NiGeometryData::RegisterStreamables(NiStream &kStream) {
     if (!NiObject::RegisterStreamables(kStream))
         return false;

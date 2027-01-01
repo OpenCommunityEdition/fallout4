@@ -40,5 +40,19 @@
 "DAT_1430a3338": "??_7BSDynamicLines@@6B@",
 "IRendererResourceManager_pInstance": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "NiFree_f": "?_NiFree@@YAXPEAX@Z"
+},
+"3": {
+"?BSGeometry_SetRendererData@f4m_142976910@@YAEPEAE_K@Z": "?SetRendererData@BSGeometry@@QEAAXPEAX@Z",
+"?CopyMembers@BSDynamicLines@f4m_142976910@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSDynamicLines@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?CopyMembers@BSGeometry@f4m_142976910@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSGeometry@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?IRendererResourceManager_pInstance@f4m_142976910@@3PEA_JEA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
+"?NiFree@f4m_142976910@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
+"?NiMalloc@f4m_142976910@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
+"BSDynamicLines_dtor": "??1BSDynamicLines@@UEAA@XZ",
+"BSGeometry_SetRendererData": "?SetRendererData@BSGeometry@@QEAAXPEAX@Z",
+"BSLines_dtor": "??1BSLines@@UEAA@XZ",
+"DAT_1430a3338": "??_7BSDynamicLines@@6B@",
+"IRendererResourceManager_pInstance": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
+"NiFree_f": "?_NiFree@@YAXPEAX@Z"
 }
 }

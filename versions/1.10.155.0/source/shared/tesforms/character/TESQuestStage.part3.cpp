@@ -1147,81 +1147,6 @@ int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_1405fa4c0
 
-// @f4 0x1405fa510
-// `anonymous namespace'::StageItemFinishedCallback::operator()   tesqueststage.cpp:45
-namespace f4m_1405fa520 {
-// Finishes one quest stage item; called with the stage data the callback carries.
-void TESObjectREFR_Events_SendQuestStageItemDone(uint32_t unk1, uint16_t unk2, uint8_t unk3);
-
-// src: RTTI .?AVStageItemFinishedCallback@@; slot 1 of its vtable runs the callback. Its real name is not known yet.
-class StageItemFinishedCallback {
-public:
-    virtual void StageItemFinishedCallback_op_call();  // vtable slot 1
-
-    uint64_t unk08;
-    uint32_t unk10;  // 10
-    uint16_t unk14;  // 14
-    uint8_t unk16;   // 16
-};
-
-// Passes the stored stage data on.
-void StageItemFinishedCallback::StageItemFinishedCallback_op_call()
-{
-    TESObjectREFR_Events_SendQuestStageItemDone(unk10, unk14, unk16);
-}
-}   // namespace f4m_1405fa520
-
-// @f4 0x1405fa530
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::`scalar deleting destructor'
-namespace f4m_1405fa540 {
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const DAT_142cbbd30[];
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ConcreteEventCallbackFactoryOfStageItemFinishedCallback; REASONED destroys the object and conditionally releases its storage.
-void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142cbbd30;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
-    REFREventCallbacks_IEventCallbackFactory_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1405fa540
-
-// @f4 0x1405fa5a0
-// `anonymous namespace'::StageItemFinishedCallback::`scalar deleting destructor'
-namespace f4m_1405fa5b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* StageItemFinishedCallback_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    REFREventCallbacks_IEventCallback_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405fa5b0
-
 // @f4 0x1405fa600
 // TESQuestStageItem::`scalar deleting destructor'
 namespace f4m_1405fa610 {
@@ -1362,18 +1287,6 @@ void ConcreteEventCallbackFactory<StageItemFinishedCallback>::Create(
 
 } // namespace REFREventCallbacks
 }   // namespace f4m_1405fa750
-
-// @f4 0x1405fa820
-// `anonymous namespace'::StageItemFinishedCallback::GetType   tesqueststage.cpp:69
-namespace f4m_1405fa830 {
-extern void* DAT_1459db198;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459db198.
-void* StageItemFinishedCallback_GetType()
-{
-    return &DAT_1459db198;
-}
-}   // namespace f4m_1405fa830
 
 // @f4 0x1405fa830
 // `anonymous namespace'::StageItemFinishedCallback::Load   tesqueststage.cpp:72

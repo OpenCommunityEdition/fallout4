@@ -52,7 +52,9 @@ template BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::BSTSetKeyValu
 template ConcreteFormFactory<IngredientItem, 33>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(char const *);
 template BSTSetBase<BSTSetTraits<unsigned __int64, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachShimFunctor<ItemPairSaver>::SetForEachShimFunctor(ItemPairSaver &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> const *);
+#endif
 template BSTScatterTable<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<unsigned __int64>::~BSTScatterTableDefaultHashPolicy();

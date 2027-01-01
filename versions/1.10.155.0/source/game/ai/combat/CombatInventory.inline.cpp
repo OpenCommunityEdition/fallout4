@@ -128,7 +128,9 @@ template TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *>::Fi
 template NiPointer<CombatInventoryItem>::NiPointer(NiPointer<CombatInventoryItem> const &);
 template NiPointer<CombatInventoryItem>::NiPointer(CombatInventoryItem *);
 template NiPointer<CombatInventoryItem>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSObjectInstance, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSObjectInstance, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>::~BSTArray();
 template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::~BSTArray();

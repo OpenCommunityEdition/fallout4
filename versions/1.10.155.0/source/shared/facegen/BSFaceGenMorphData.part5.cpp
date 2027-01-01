@@ -383,42 +383,6 @@ void Owner_140683ec0::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
 }
 }   // namespace f4m_140683ec0
 
-// @f4 0x140683f60
-// BSFaceGenMorphDataHead::GetMorphByIndex   bsfacegenmorphdata.cpp:221
-namespace f4m_140683f70 {
-void* FffTriFileDataS_GetDiffMorph(void* arrays, void* context, uint32_t index);
-void* FffTriFileDataS_GetStatMorph(void* arrays, void* context, uint32_t index);
-
-struct LookupOwner {
-    uint64_t reserved0;
-    uint64_t reserved8;
-    void* records;
-    uint8_t mapping[0x6c];
-
-    // src: reasoned name -- scans the byte-key mapping and resolves a record from one of the two arrays.
-    void* FindRecord(void* context, uint8_t key);
-};
-
-void* LookupOwner::FindRecord(void* context, uint8_t key)
-{
-    void* found = nullptr;
-    for (uint32_t i = 0; i < 0x6c; i += 2) {
-        if (found)
-            break;
-        if (mapping[i] == key) {
-            uint32_t slot = mapping[i + 1];
-            void* match = nullptr;
-            if (slot < 0xb0)
-                match = FffTriFileDataS_GetDiffMorph(records, context, slot);
-            else if (slot < 0xff)
-                match = FffTriFileDataS_GetStatMorph(records, context, slot - 0xb0);
-            found = match;
-        }
-    }
-    return found;
-}
-}   // namespace f4m_140683f70
-
 // @f4 0x140684000
 // BSFaceGenMorphDataHead::GetDynamicMorph   bsfacegenmorphdata.cpp:243
 namespace f4m_140684010 {
@@ -508,80 +472,6 @@ extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void BSFaceGenMorphDataHair_dtor(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace f4m_140684110
-
-// @f4 0x1406841e0
-// BSFaceGenBaseMorphExtraData::AllocateBaseVerts   bsfacegenmorphdata.cpp:595
-#pragma push_macro("MemoryManager_1406841f0")
-namespace f4m_1406841f0 {
-// addr: 0x1406841f0
-// src: Fallout BSFaceGenBaseMorphExtraData::AllocateBaseVerts (PC_PDB_2019 0x1406841f0)
-
-#define MemoryManager_1406841f0 MemoryManager
-class MemoryManager_1406841f0
-{
-protected:
-    static void UpdateInitState(char* a, unsigned int* b);
-public:
-    void* Allocate(unsigned __int64 size, unsigned int align, bool aligned);
-    static MemoryManager_1406841f0* GetSingleton_1406841f0();
-};
-
-extern unsigned int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-inline MemoryManager_1406841f0* MemoryManager_1406841f0::GetSingleton_1406841f0()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return (MemoryManager_1406841f0*)&DAT_1438cc980;
-}
-
-struct NiPoint3_1406841f0
-{
-    float x, y, z;
-    static void* operator new[](unsigned __int64 size)
-    {
-        return MemoryManager_1406841f0::GetSingleton_1406841f0()->Allocate(size, 0, false);
-    }
-};
-
-struct BSFaceGenBaseMorphExtraData_1406841f0
-{
-    char pad[24];
-    NiPoint3_1406841f0* pBaseVerts;
-    unsigned int iVertsCount;
-    unsigned int iVertsModelCount;
-};
-
-void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(BSFaceGenBaseMorphExtraData_1406841f0* self)
-{
-    if (self->iVertsCount)
-        self->pBaseVerts = new NiPoint3_1406841f0[self->iVertsCount];
-    else
-        self->pBaseVerts = 0;
-}
-}   // namespace f4m_1406841f0
-#pragma pop_macro("MemoryManager_1406841f0")
-
-// @f4 0x140684270
-// BSFaceGenBaseMorphExtraData::FreeBaseVerts   bsfacegenmorphdata.cpp:617
-namespace f4m_140684280 {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(void* self)
-{
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-    if (ptr != nullptr) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, ptr, 0);
-    }
-}
-}   // namespace f4m_140684280
 
 // @f4 0x140684430
 // BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData   bsfacegenmorphdata.cpp:557
@@ -747,21 +637,6 @@ void BSFaceGenBaseMorphExtraData_dtor(Object* apThis)
 }
 }   // namespace f4m_140684540
 
-// @f4 0x1406845a0
-// BSFaceGenBaseMorphExtraData::AccessBaseVerts   bsfacegenmorphdata.cpp:635
-namespace f4m_1406845b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* BSFaceGenBaseMorphExtraData_AccessBaseVerts(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1406845b0
-
 // @f4 0x1406845b0
 // BSFaceGenBaseMorphExtraData::ResetAllBaseVertices   bsfacegenmorphdata.cpp:673
 namespace f4m_1406845c0 {
@@ -816,30 +691,6 @@ extern "C" void BSFaceGenBaseMorphExtraData_InitSDM()
     BSFixedString_dtor(buffer);
 }
 }   // namespace f4m_140684650
-
-// @f4 0x140684680
-// BSFaceGenBaseMorphExtraData::KillSDM   bsfacegenmorphdata.cpp:664
-namespace f4m_140684690 {
-// The engine's fixed string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const char* pString);
-    ~BSFixedString();
-    void* m_pData;   // +0x00
-};
-
-// The global fixed string.  src: data in the executable
-extern "C" BSFixedString BSFaceGenBaseMorphExtraData_sTag;
-
-// Swaps the two fixed strings.  src: traced callee
-extern "C" void BSFixedString_op_assign(BSFixedString* pFirst, BSFixedString* pSecond);
-
-// Swaps the global string with an empty one.  src: reasoned name
-void BSFaceGenBaseMorphExtraData_KillSDM()
-{
-    BSFixedString_op_assign(&BSFaceGenBaseMorphExtraData_sTag, &BSFixedString(NULL));
-}
-}   // namespace f4m_140684690
 
 // @f4 0x1406848d0
 // BSTSmallArray<unsigned char,4>::~BSTSmallArray<unsigned char,4>

@@ -8,6 +8,7 @@ struct __declspec(dllexport) PathFollowerActionPrepareData;
 class __declspec(dllexport) PathIdleData;
 struct __declspec(dllexport) MovementTweenerAgentOutputData;
 class __declspec(dllexport) BSPathingRequest;
+class __declspec(dllexport) BSPathingNode;
 class __declspec(dllexport) IMovementQueryActorAvoidance;
 class __declspec(dllexport) MovementAgentPathFollowerStandard;
 class __declspec(dllexport) BSPathingSolution;
@@ -20,6 +21,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bspathinggoal.h"
+#include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"

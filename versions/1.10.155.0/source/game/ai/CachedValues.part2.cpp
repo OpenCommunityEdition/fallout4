@@ -7,43 +7,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140e91ca0
-// CachedValueData::SaveGame   cachedvalues.cpp:81
-namespace f4m_140e91cb0 {
-// CachedValueData::SaveGame  // src: PDB 1.10.155
-struct CachedValueData {
-  float fValue;
-  bool bDirty;
-};
-
-// BGSSaveFormBuffer  // src: PDB 1.10.155
-struct BGSSaveFormBuffer {
-  void* vftable;
-  char* pBuffer;
-  unsigned int iBufferSize;
-  unsigned int iBufferPosition;
-};
-
-// BGSSaveGameBuffer::ExpandBuffer  // src: PDB 1.10.155
-void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* apBuffer, unsigned int auiRequiredSize);
-
-// CachedValueData::SaveGame  // src: PDB 1.10.155
-void CachedValueData_SaveGame(CachedValueData* apThis, BGSSaveFormBuffer* apSaveGameBuffer) {
-  float fValue = apThis->fValue;
-  unsigned int newPosition = apSaveGameBuffer->iBufferPosition + 4;
-  if (newPosition > apSaveGameBuffer->iBufferSize)
-    BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
-  *(float*)(apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition) = fValue;
-  apSaveGameBuffer->iBufferPosition = newPosition;
-  bool bDirty = apThis->bDirty;
-  unsigned int finalPosition = newPosition + 1;
-  if (finalPosition > apSaveGameBuffer->iBufferSize)
-    BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, finalPosition);
-  apSaveGameBuffer->pBuffer[apSaveGameBuffer->iBufferPosition] = (char)bDirty;
-  apSaveGameBuffer->iBufferPosition = finalPosition;
-}
-}   // namespace f4m_140e91cb0
-
 // @f4 0x140e91e40
 // CachedValues::~CachedValues   cachedvalues.cpp:51
 namespace f4m_140e91e50 {
@@ -222,13 +185,6 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& buffer) const
     SaveCachedActorValues_f(&buffer, &permanentActorValueCache, ActorValue_FromPermanentCacheIndex);
 }
 }   // namespace f4m_140e91ff0
-
-// @f4 0x140e92210
-// CachedValues::LoadGame   cachedvalues.cpp:172
-namespace f4m_140e92220 {
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_f(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct Object{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(Buffer*);};
-void Object::CachedValues_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_f(&p30,true);b->LoadCachedActorValues_f(&p48,false);}
-}   // namespace f4m_140e92220
 
 // @f4 0x140e92370
 // CachedValues::SetActorValueDirty   cachedvalues.cpp:263

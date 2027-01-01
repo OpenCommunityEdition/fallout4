@@ -14,53 +14,6 @@
 #include <cstring>
 #include <new>
 
-// @f4 0x140fa2020
-// ArrowProjectile::ArrowProjectile   arrowprojectile.cpp:54
-namespace f4m_140fa2030 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x12];
-	unsigned char u1a;
-	char pad1b[0x5];
-	void** pVtable20;
-	char pad28[0x8];
-	void** pVtable30;
-	void** pVtable38;
-	void** pVtable40;
-	void** pVtable48;
-	void** pVtable50;
-	void** pVtable58;
-	char pad60[0x260];
-	unsigned __int64 u2c0;
-};
-extern void* DAT_142d51fb8[];
-void MissileProjectile_ctor(Object* apThis);
-extern void* DAT_142d52718[];
-extern void* DAT_142d52730[];
-extern void* DAT_142d52748[];
-extern void* DAT_142d52760[];
-extern void* DAT_142d52778[];
-extern void* DAT_142d52850[];
-extern void* DAT_142d52878[];
-
-Object* ArrowProjectile_ctor(Object* apThis)
-{
-	MissileProjectile_ctor(apThis);
-	apThis->pVtable = DAT_142d51fb8;
-	apThis->u2c0 = 0;
-	apThis->pVtable20 = DAT_142d52718;
-	apThis->u1a = 0x43;
-	apThis->pVtable30 = DAT_142d52730;
-	apThis->pVtable38 = DAT_142d52748;
-	apThis->pVtable40 = DAT_142d52760;
-	apThis->pVtable48 = DAT_142d52778;
-	apThis->pVtable50 = DAT_142d52850;
-	apThis->pVtable58 = DAT_142d52878;
-	return apThis;
-}
-}   // namespace f4m_140fa2030
-
 // @f4 0x140fa20b0
 // ArrowProjectile::ArrowProjectile   arrowprojectile.cpp:61
 namespace f4m_140fa20c0 {
@@ -205,80 +158,6 @@ void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
 }
 }   // namespace f4m_140fa2290
 
-// @f4 0x140fa22f0
-// ArrowProjectile::GetGravity   arrowprojectile.cpp:202
-namespace f4m_140fa2300 {
-// The gravity to fly under: the base gravity, scaled towards the unit gravity by the power (full power keeps
-// the base gravity, none gives the unit value).
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-extern float DAT_143728958;   // the unit gravity the arrow's power scales from
-
-// Private stand-ins until include/ has the types; power after CommonLibF4 Projectiles.h.
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    virtual ~Projectile();
-    float Projectile_GetGravity();   // the projectile's own gravity
-
-    unsigned char unknown008[0x210];
-    float power;
-};
-
-// src: RTTI (ArrowProjectile)
-class ArrowProjectile : public Projectile
-{
-public:
-    float ArrowProjectile_GetGravity();
-};
-
-float ArrowProjectile::ArrowProjectile_GetGravity()
-{
-    float gravity = Projectile_GetGravity();
-    float unit = DAT_143728958;
-    return unit - (unit - gravity) * power;
-}
-}   // namespace f4m_140fa2300
-
-// @f4 0x140fa2350
-// ArrowProjectile::GetWeaponSpeedMult   arrowprojectile.cpp:226
-namespace f4m_140fa2360 {
-struct Source_140fa2360
-{
-    char pad[0xc8];
-    float ratio;          // 0xc8
-};
-
-struct Weapon_140fa2360
-{
-    char pad[0x260];
-    float value;          // 0x260
-};
-
-float CombatFormulas_GetArrowWeaponSpeedMult(float value, void* arg);
-
-class ArrowProjectile
-{
-public:
-    float ArrowProjectile_GetWeaponSpeedMult();
-
-    char pad[0x238];
-    Weapon_140fa2360* weapon;   // 0x238
-    Source_140fa2360* source;   // 0x240
-};
-
-float ArrowProjectile::ArrowProjectile_GetWeaponSpeedMult()
-{
-    Weapon_140fa2360* w = weapon;
-    if (w) {
-        float value = source ? source->ratio : w->value;
-        return CombatFormulas_GetArrowWeaponSpeedMult(value, w);
-    }
-    return 1.0f;
-}
-}   // namespace f4m_140fa2360
-
 // @f4 0x140fa23b0
 // ArrowProjectile::ShouldBeLimited   arrowprojectile.cpp:94
 namespace f4m_140fa23c0 {
@@ -404,61 +283,6 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
 }
 }   // namespace f4m_140fa2460
 #pragma pop_macro("V8")
-
-// @f4 0x140fa24d0
-// ArrowProjectile::SaveGame   arrowprojectile.cpp:274
-namespace f4m_140fa24e0 {
-extern "C" void MissileProjectile_SaveGame(void* self);
-extern "C" bool TESForm_IsCreated(void* self);
-extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, void* a, uint32_t b);
-
-extern "C" void ArrowProjectile_SaveGame(void* self, void* arg)
-{
-    MissileProjectile_SaveGame(self);
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);
-    if (p != nullptr) {
-        if (TESForm_IsCreated(p)) {
-            p = nullptr;
-        }
-    }
-    BGSSaveGameBuffer_SaveFormID(arg, p, 0);
-}
-}   // namespace f4m_140fa24e0
-
-// @f4 0x140fa2520
-// ArrowProjectile::LoadGame   arrowprojectile.cpp:289
-namespace f4m_140fa2530 {
-class AlchemyItem : public TESForm
-{
-};
-
-struct RecordReader;
-struct AlchemyRecord;
-
-struct AlchemyReference
-{
-    AlchemyItem* item;
-};
-
-void MissileProjectile_LoadGame(AlchemyRecord* record, RecordReader* reader);
-void BGSLoadGameBuffer_LoadFormID(RecordReader* reader, uint32_t* formId);
-TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-bool TESForm_IsCreated(AlchemyItem* item);
-
-void ArrowProjectile_LoadGame(AlchemyRecord* record, RecordReader* reader)
-{
-    MissileProjectile_LoadGame(record, reader);
-    uint32_t formId = 0;
-    BGSLoadGameBuffer_LoadFormID(reader, &formId);
-
-    AlchemyReference& reference = *reinterpret_cast<AlchemyReference*>(
-        reinterpret_cast<unsigned char*>(record) + 0x2c0);
-    AlchemyItem* resolved = dynamic_cast<AlchemyItem*>(TESForm_GetFormByNumericID(formId));
-    reference.item = resolved;
-    if (resolved && TESForm_IsCreated(resolved))
-        reference.item = 0;
-}
-}   // namespace f4m_140fa2530
 
 // @f4 0x140fa25b0
 // ArrowProjectile::Handle3DLoaded   arrowprojectile.cpp:98
@@ -737,33 +561,6 @@ bool lambda_787385b6_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140fa2ba0
-
-// @f4 0x140fa2cb0
-// ArrowProjectile::`scalar deleting destructor'
-namespace f4m_140fa2cc0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ArrowProjectile;
-
-void ArrowProjectile_dtor(ArrowProjectile* object);  // ArrowProjectile's destructor
-
-// src: RTTI (slot 0 of ArrowProjectile's vtable, .?AVArrowProjectile@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its (aligned) memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ArrowProjectile* object, unsigned int flags)
-{
-    ArrowProjectile_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, true);
-    }
-    return object;
-}
-}   // namespace f4m_140fa2cc0
 
 // @f4 0x142ab45a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

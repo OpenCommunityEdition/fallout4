@@ -56,7 +56,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshInfo const *, unsi
 template BSTSingletonExplicit<BSPrecomputedNavmeshInfoPathMap>::BSTSingletonExplicit();
 template BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSContainer::ForEachKeyFunctor<BSNavmeshInfo const *, unsigned int, BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor>::ForEachKeyFunctor(BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor &);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSNavmeshInfo const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshInfo const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator> *>::~BSTArrayConstIterator();

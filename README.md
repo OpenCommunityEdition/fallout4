@@ -23,8 +23,8 @@
 
 | Build | Date | Description | Program&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Profile | Code matched | Functions |
 |---|---|---|---|---|---|--:|
-| [`1.10.155.0`](versions/1.10.155.0/source) | Oct&nbsp;20&nbsp;2019<br>15:04:46 | Release build | <img src="docs/icons/windows.svg" width="14" height="14" alt="Windows">&nbsp;fallout4 | <img src="https://img.shields.io/badge/final-2471a3" height="16" alt="final"> | `██████████████████░░` **93.4%** | 376,914 / 418,816 |
-| [`1.10.155.0`](versions/1.10.155.0/source) | Oct&nbsp;20&nbsp;2019<br>14:47:50 | Test build | <img src="docs/icons/windows.svg" width="14" height="14" alt="Windows">&nbsp;fallout4 | <img src="https://img.shields.io/badge/beta-c0392b" height="16" alt="beta"> | `████████░░░░░░░░░░░░` **44.6%** | 340,050 / 616,793 |
+| [`1.10.155.0`](versions/1.10.155.0/source) | Oct&nbsp;20&nbsp;2019<br>15:04:46 | Release build | <img src="docs/icons/windows.svg" width="14" height="14" alt="Windows">&nbsp;fallout4 | <img src="https://img.shields.io/badge/final-2471a3" height="16" alt="final"> | `██████████████████░░` **93.4%** | 381,900 / 418,816 |
+| [`1.10.155.0`](versions/1.10.155.0/source) | Oct&nbsp;20&nbsp;2019<br>14:47:50 | Test build | <img src="docs/icons/windows.svg" width="14" height="14" alt="Windows">&nbsp;fallout4 | <img src="https://img.shields.io/badge/beta-c0392b" height="16" alt="beta"> | `██████████░░░░░░░░░░` **51.2%** | 401,236 / 616,793 |
 <!-- /progress -->
 
 How to read a version, `1.10.155.0`: it is the one that the programs carry. The release that followed is `1.10.163.0`. The two programs are of the same

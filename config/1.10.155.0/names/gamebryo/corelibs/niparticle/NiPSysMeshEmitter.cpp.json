@@ -156,5 +156,35 @@
 "SetAt_2_destroy_tcmp": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VBSTriShape@@@@V?$NiTNewInterface@V?$NiPointer@VBSTriShape@@@@@@@@QEAAXIAEBV?$NiPointer@VBSTriShape@@@@@Z@YAXXZ",
 "SetAt_2_destroy_tcmp_2": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@V?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@@@QEAAXIAEBV?$NiPointer@VNiGeometry@@@@@Z@YAXXZ",
 "atexit_f": "atexit"
+},
+"8": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?NiPSysEmitter_LoadBinary@f4m_141c58a50@@YAXPEAUNiPSysMeshEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysEmitter@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysMeshEmitter_LoadBinary@f4m_141c58a50@@YAXPEAUNiPSysMeshEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysMeshEmitter@@UEAAXAEAVNiStream@@@Z",
+"?NiPoint3_LoadBinary@f4m_141c58a50@@YAXPEAVNiPoint3@@PEAUNiStream@1@@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"?NiStream_ReadMultipleLinkIDs@f4m_141c58a50@@YAXPEAUNiStream@1@@Z": "?ReadMultipleLinkIDs@NiStream@@QEAAIXZ",
+"BSRandom_Float0To1": "?Float0To1@BSRandom@@YAMXZ",
+"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
+"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"DAT_142e25d98": "??_7?$NiTArray@V?$NiPointer@VNiGeometry@@@@V?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_145c0bd78": "?tcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VBSTriShape@@@@V?$NiTNewInterface@V?$NiPointer@VBSTriShape@@@@@@@@QEAAXIAEBV?$NiPointer@VBSTriShape@@@@@Z@4V3@B",
+"DAT_145c0bd80": "??_B?1??SetAt@?$NiTArray@V?$NiPointer@VBSTriShape@@@@V?$NiTNewInterface@V?$NiPointer@VBSTriShape@@@@@@@@QEAAXIAEBV?$NiPointer@VBSTriShape@@@@@Z@51",
+"DAT_145c0bd88": "?tcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@V?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@@@QEAAXIAEBV?$NiPointer@VNiGeometry@@@@@Z@4V3@B",
+"DAT_145c0bd90": "??_B?1??SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@V?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@@@QEAAXIAEBV?$NiPointer@VNiGeometry@@@@@Z@51",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiTNewInterface_Deallocate": "?Deallocate@?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@SAXPEAV?$NiPointer@VNiGeometry@@@@@Z",
+"SetAt_2_destroy_tcmp": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VBSTriShape@@@@V?$NiTNewInterface@V?$NiPointer@VBSTriShape@@@@@@@@QEAAXIAEBV?$NiPointer@VBSTriShape@@@@@Z@YAXXZ",
+"SetAt_2_destroy_tcmp_2": "??__Ftcmp@?1??SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@V?$NiTNewInterface@V?$NiPointer@VNiGeometry@@@@@@@@QEAAXIAEBV?$NiPointer@VNiGeometry@@@@@Z@YAXXZ",
+"atexit_f": "atexit"
+},
+"9": {
+"?NiPSysEmitter_IsEqual@f4m_141c58cc0@@YA_NPEAUNiPSysMeshEmitter@1@0@Z": "?IsEqual@NiPSysEmitter@@UEAA_NPEAVNiObject@@@Z",
+"?NiPSysMeshEmitter_IsEqual@f4m_141c58cc0@@YA_NPEAUNiPSysMeshEmitter@1@0@Z": "?IsEqual@NiPSysMeshEmitter@@UEAA_NPEAVNiObject@@@Z",
+"DAT_142c5d278": "__real@bf000000",
+"DAT_142d055b0": "__real@3f758559",
+"DAT_142d055b4": "__real@3f800a31",
+"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
+"ISQRT_FACTOR_f": "ISQRT_FACTOR"
 }
 }

@@ -1249,10 +1249,3 @@ int hkSignal2_MemberSlot_matchMethod(void* a, void* b, int c)
     return 0;
 }
 }   // namespace f4m_141f8d6b0
-
-// @f4 0x141f8d6d0
-// hknpGunProjectile::onHit   hknpprojectilegun.h:87
-namespace f4m_141f8d6e0 {
-struct Obj_141f8d6e0 { char pad[16]; unsigned char f; void hknpGunProjectile_onHit(void*, const void*); };
-void Obj_141f8d6e0::hknpGunProjectile_onHit(void*, const void*) { f |= 2; }
-}   // namespace f4m_141f8d6e0

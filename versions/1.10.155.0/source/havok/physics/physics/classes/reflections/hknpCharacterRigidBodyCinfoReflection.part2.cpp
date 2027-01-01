@@ -45,25 +45,6 @@ void* getVtablehknpCharacterRigidBodyCinfo_f()
 }
 }   // namespace f4m_1419c8230
 
-// @f4 0x1419c8240
-// hknpCharacterRigidBodyCinfo::hknpCharacterRigidBodyCinfo   hknpcharacterrigidbodycinfo.h:31
-namespace f4m_1419c8250 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd1b40[];
-
-Object* hknpCharacterRigidBodyCinfo_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd1b40;
-    return apArg1;
-}
-}   // namespace f4m_1419c8250
-
 // @f4 0x142ae5e60
 // `dynamic initializer for 'hknpCharacterRigidBodyCinfoClass''   hknpcharacterrigidbodycinforeflection.cpp:262
 namespace f4m_142ae5e70 {

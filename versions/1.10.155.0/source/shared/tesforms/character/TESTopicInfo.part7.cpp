@@ -4882,23 +4882,6 @@ uint64_t TESTopicInfo_CloneResponseList(uint64_t arg1, uint64_t arg2, uint64_t a
 }
 }   // namespace f4m_140623100
 
-// @f4 0x140623120
-// TESTopicInfo::CheckCondition   testopicinfo.cpp:1574
-namespace f4m_140623130 {
-// Reasoned: TESTopicInfo_CheckCondition with a scratch output it does not use.
-struct FUN_140623130_Object
-{
-    void* TESTopicInfo_CheckCondition(uint32_t* scratch, void* a, void* b);
-    void* TESTopicInfo_CheckCondition_2(void* a, void* b);
-};
-
-void* FUN_140623130_Object::TESTopicInfo_CheckCondition_2(void* a, void* b)
-{
-    uint32_t scratch;
-    return TESTopicInfo_CheckCondition(&scratch, a, b);
-}
-}   // namespace f4m_140623130
-
 // @f4 0x140623140
 // TESTopicInfo::CheckCondition   testopicinfo.cpp:1581
 namespace f4m_140623150 {
@@ -5540,43 +5523,6 @@ void TESTopicInfo_Revert(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140623d00
 
-// @f4 0x140623d50
-// TESTopicInfo::GetPlayerAddressDataForName   testopicinfo.cpp:2277
-namespace f4m_140623d60 {
-uint64_t FindPlayerAddressData();
-uint64_t Actor_GetSex(uint64_t);
-uint64_t BSFixedStringCS_op_shift_left(uint64_t, uint64_t);
-uint64_t BSFixedString_op_shift_left(uint64_t, uint64_t);
-
-extern uint64_t pPlayer;
-extern uint64_t DAT_143717a40;
-extern uint64_t DAT_143717a58;
-extern uint64_t DAT_143717a10;
-extern uint64_t DAT_143717a28;
-
-uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    const uint64_t callResult1 = FindPlayerAddressData();
-    if (!(static_cast<uint8_t>(callResult1) != 0)) {
-        const uint64_t value2 = pPlayer;
-        const uint64_t callResult2 = Actor_GetSex(value2);
-        if (!(static_cast<uint32_t>(callResult2) != 0)) {
-            const uint64_t value4 = DAT_143717a10;
-            const uint64_t callResult3 = BSFixedStringCS_op_shift_left(arg2, value4);
-            const uint64_t value6 = DAT_143717a28;
-            const uint64_t callResult4 = BSFixedString_op_shift_left(arg3, value6);
-            return 0;
-        }
-        const uint64_t value4 = DAT_143717a40;
-        const uint64_t callResult3 = BSFixedStringCS_op_shift_left(arg2, value4);
-        const uint64_t value6 = DAT_143717a58;
-        const uint64_t callResult4 = BSFixedString_op_shift_left(arg3, value6);
-        return 0;
-    }
-    return 1;
-}
-}   // namespace f4m_140623d60
-
 // @f4 0x140623de0
 // TESTopicInfo::GetResponseList   testopicinfo.cpp:1772
 namespace f4m_140623df0 {
@@ -5937,44 +5883,6 @@ void PAFinder::PAFinder_dtor()
 }
 }   // namespace f4m_1406293d0
 
-// @f4 0x1406296b0
-// `anonymous namespace'::TopicResultCallBack::operator()   testopicinfo.cpp:1800
-namespace f4m_1406296c0 {
-void TESObjectREFR_AdvanceDialogueMenu();
-
-void TopicResultCallBack_op_call(void)
-{
-    TESObjectREFR_AdvanceDialogueMenu();
-    return;
-}
-}   // namespace f4m_1406296c0
-
-// @f4 0x140629a70
-// REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::`scalar deleting destructor'
-namespace f4m_140629a80 {
-void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const DAT_142cbe128[];
-void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI ConcreteEventCallbackFactoryOfTopicResultCallBack; REASONED destroys the object and conditionally releases its storage.
-void* DeleteConcreteEventCallbackFactoryOfTopicResultCallBack(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142cbe128;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
-    REFREventCallbacks_IEventCallbackFactory_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140629a80
-
 // @f4 0x140629b50
 // TESResponse::`scalar deleting destructor'
 namespace f4m_140629b60 {
@@ -5997,31 +5905,6 @@ void* TESResponse_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_140629b60
-
-// @f4 0x140629c10
-// `anonymous namespace'::TopicResultCallBack::`scalar deleting destructor'
-namespace f4m_140629c20 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TopicResultCallBack_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    REFREventCallbacks_IEventCallback_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140629c20
 
 // @f4 0x14062a360
 // REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::Create   tesobjectrefr_events.h:100
@@ -6132,18 +6015,6 @@ Result1* ConcreteFormFactory_Create()
 }
 }   // namespace f4m_14062a400
 
-// @f4 0x14062b850
-// `anonymous namespace'::TopicResultCallBack::GetType   testopicinfo.cpp:1811
-namespace f4m_14062b860 {
-extern void* DAT_1459db518;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459db518.
-void* TopicResultCallBack_GetType()
-{
-    return &DAT_1459db518;
-}
-}   // namespace f4m_14062b860
-
 // @f4 0x14062f5d0
 // `anonymous namespace'::PAFinder::VisitStringsImpl   testopicinfo.cpp:2184
 namespace f4m_14062f5e0 {
@@ -6180,38 +6051,6 @@ int Finder_14062f5e0::PAFinder_VisitStringsImpl(const uint64_t* key, void* a, vo
     return 1;
 }
 }   // namespace f4m_14062f5e0
-
-// @f4 0x1429d8850
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429d8860 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429d8860
-
-// @f4 0x1429d8880
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429d8890 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429d8890
 
 // @f4 0x1429d8890
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
@@ -6433,42 +6272,6 @@ void init_sTopicInfoFactory()
     atexit_f(destroy_sTopicInfoFactory);
 }
 }   // namespace f4m_1429d8eb0
-
-// @f4 0x142b6fc90
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b6fca0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142b6fca0
 
 // @f4 0x142b6fd20
 // `dynamic atexit destructor for '`anonymous namespace'::TopicResultCallBack::sCallbackTypeC''

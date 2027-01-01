@@ -159,5 +159,48 @@
 "DAT_146722c00": "?SceneLights@BSImagespaceShaderLensFlare@@0V?$BSTArray@V?$NiPointer@VBSLight@@@@VBSTArrayHeapAllocator@@@@A+0x10",
 "DAT_146722c18": "?spLensFlareSprite@?A0x349c0172@@3V?$NiPointer@VBSTriShape@@@@A",
 "ImageSpaceEffect_SetTexture": "?SetTexture@ImageSpaceEffect@@QEAAXHPEAVImageSpaceTexture@@W4TextureFilterMode@BSGraphics@@@Z"
+},
+"4": {
+"?BSFixedString_QString@f4m_142818510@@YAPEBDPEAX@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?BSImagespaceShaderLensFlareVisibility_SetupGeometry@f4m_14281a490@@YAXPEAVBSImagespaceShaderLensFlareVisibility@1@@Z": "?SetupGeometry@BSImagespaceShaderLensFlareVisibility@@UEAAXPEAVBSRenderPass@@@Z",
+"?BSLensFlareSpriteRenderData_StartTextureLoad@f4m_142818510@@YAXPEAUObject_142818510@1@@Z": "?StartTextureLoad@BSLensFlareSpriteRenderData@@UEAAXXZ",
+"?BSTextureDB_Request@f4m_142818510@@YAXPEBDPEAX_N1II222@Z": "?Request@BSTextureDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@3@_N2II222@Z",
+"?DAT_142c556f0@f4m_142c09090@@3PAEA": "??_7?$SettingT@VINIPrefSettingCollection@@@@6B@",
+"?DestroyINIPrefSetting_bLensFlare_ImageSpace@f4m_142c09090@@YAXXZ": "`dynamic atexit destructor for 'bLensFlare''",
+"?InitINIPrefSetting_bLensFlare_ImageSpace@f4m_142b4b6b0@@YAHXZ": "`dynamic initializer for 'bLensFlare''",
+"?RestoreGeometry@BSImagespaceShaderLensFlareVisibility@f4m_14281a4a0@@UEAAXPEAVBSRenderPass@2@@Z": "?RestoreGeometry@BSImagespaceShaderLensFlareVisibility@@UEAAXPEAVBSRenderPass@@@Z",
+"?SettingT_InitCollection@f4m_142b4b6b0@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",
+"?SettingT_InitCollection@f4m_142c09090@@YAXXZ": "?InitCollection@?$SettingT@VINIPrefSettingCollection@@@@KAXXZ",
+"?SettingT_pCollection@f4m_142b4b6b0@@3PEAXEA": "?pCollection@?$SettingT@VINIPrefSettingCollection@@@@1PEAVINIPrefSettingCollection@@EA",
+"?SettingT_pCollection@f4m_142c09090@@3PEAVINIPrefSettingCollection@1@EA": "?pCollection@?$SettingT@VINIPrefSettingCollection@@@@1PEAVINIPrefSettingCollection@@EA",
+"?Setting_dtor@f4m_142c09090@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
+"?atexit_f@f4m_142b4b6b0@@YAHP6AXXZ@Z": "atexit",
+"?bLensFlare_f@f4m_142b4b6b0@@3PAEA": "?bLensFlare@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+"?bLensFlare_f@f4m_142c09090@@3PEAXEA": "?bLensFlare@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+"?destroy_bLensFlare@f4m_142b4b6b0@@YAXXZ": "`dynamic atexit destructor for 'bLensFlare''",
+"?etMemContextS@f4m_142b4b6b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"BSGraphics_gRenderTargetManager": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
+"BSGraphics_pCurContext": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",
+"BSGraphics_pDefaultContext": "?pDefaultContext@BSGraphics@@3PEAVContext@1@EA",
+"BSImagespaceShaderLensFlare_SceneLights": "?SceneLights@BSImagespaceShaderLensFlare@@0V?$BSTArray@V?$NiPointer@VBSLight@@@@VBSTArrayHeapAllocator@@@@A",
+"BSImagespaceShaderLensFlare_SetupStaticParameters": "?SetupStaticParameters@BSImagespaceShaderLensFlare@@AEAAXXZ",
+"BSImagespaceShaderLensFlare_pSolarLensFlare_DO": "?pSolarLensFlare_DO@BSImagespaceShaderLensFlare@@0PEAVBSLensFlareRenderData@@EA",
+"BSLensFlareRenderData_ClearTextures": "?ClearTextures@BSLensFlareRenderData@@QEAAXXZ",
+"BSTArrayHeapAllocator_Deallocate": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+"DAT_1438c7a10": "?bLensFlareAdditive@?A0x349c0172@@3_NA",
+"DAT_146722c00": "?SceneLights@BSImagespaceShaderLensFlare@@0V?$BSTArray@V?$NiPointer@VBSLight@@@@VBSTArrayHeapAllocator@@@@A+0x10",
+"DAT_146722c18": "?spLensFlareSprite@?A0x349c0172@@3V?$NiPointer@VBSTriShape@@@@A",
+"ImageSpaceEffect_SetTexture": "?SetTexture@ImageSpaceEffect@@QEAAXHPEAVImageSpaceTexture@@W4TextureFilterMode@BSGraphics@@@Z"
+},
+"6": {
+"??__FfLensFlareFalloffRange@f4m_142c090d0@@YAXXZ": "`dynamic atexit destructor for 'fLensFlareFalloffRange''",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fLensFlareFalloffRange@f4m_142c090d0@@3V?$SettingT@VINISettingCollection@@@@A": "?fLensFlareFalloffRange@@3V?$SettingT@VINISettingCollection@@@@A"
+},
+"7": {
+"??__EfLensFlareFalloffRange@f4m_142b4b710@@YAXXZ": "`dynamic initializer for 'fLensFlareFalloffRange''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fLensFlareFalloffRange@f4m_142b4b710@@3V?$SettingT@VINISettingCollection@@@@A": "?fLensFlareFalloffRange@@3V?$SettingT@VINISettingCollection@@@@A"
 }
 }

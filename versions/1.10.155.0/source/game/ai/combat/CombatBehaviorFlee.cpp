@@ -28,6 +28,7 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fCombatFleePanicChance;

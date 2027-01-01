@@ -7,28 +7,6 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x140161f70
-// TESProduceForm::TESProduceForm   tesproduceform.cpp:72
-namespace f4m_140161f80 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-};
-extern void* DAT_142c5a198[];
-
-Object* TESProduceForm_ctor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c5a198;
-	apThis->u10 = 0;
-	apThis->u8 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_140161f80
-
 // @f4 0x140161fd0
 // TESProduceForm::CopyComponent   tesproduceform.cpp:112
 namespace f4m_140161fe0 {

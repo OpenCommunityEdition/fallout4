@@ -1,3 +1,4 @@
+#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
@@ -5,6 +6,8 @@
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/animation/simpleanimationgraphmanagerholder.h"
 #include "shared/animation/simpleanimationgraphmanagerholder.local.h"
@@ -23,4 +26,25 @@ IAnimationGraphManagerHolder &SimpleAnimationGraphManagerLoadingTask::GetGraphMa
 
 bool SimpleAnimationGraphManagerHolder::HasAnimationLoadingTask() const {
     return spLoadingTask != 0;
+}
+
+bool SimpleAnimationGraphManagerHolder::IsAnimationLoadingComplete() const {
+    SimpleAnimationGraphManagerLoadingTask *record = spLoadingTask;
+    if (!record || record->QCompleted())
+        return true;
+    return false;
+}
+
+void SimpleAnimationGraphManagerHolder::ClearAnimationLoadingTask() {
+    ClearLoadingTask();
+}
+
+bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr) {
+    spAnimationGraphManager = arspAnimGraphMgr.GetPtr();
+    if (!spAnimationGraphManager.GetPtr())
+        ClearLoadingTask();
+    return true;
+}
+
+void SimpleAnimationGraphManagerHolder::BackgroundTaskFinishedLoading() {
 }

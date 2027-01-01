@@ -146,6 +146,7 @@ template int hkArrayBase<hkGeometryUtils::Node>::getCapacity() const;
 template int hkArrayBase<hkGeometryUtils::Node::Triangle>::getCapacity() const;
 template int hkArrayBase<weldVerticesVirtualNs::VertexRef>::getCapacity() const;
 template int hkArrayBase<triInfo>::getCapacity() const;
+template struct Emit<unsigned int & (hk1AxisSweep::AabbInt::*)(), &hk1AxisSweep::AabbInt::getKey>;
 template int hkArrayBase<hkGeometryUtils::Node::Edge>::getSize() const;
 template int hkArrayBase<hkGeometryUtils::Node::Triangle>::getSize() const;
 template int hkArrayBase<triInfo>::getSize() const;

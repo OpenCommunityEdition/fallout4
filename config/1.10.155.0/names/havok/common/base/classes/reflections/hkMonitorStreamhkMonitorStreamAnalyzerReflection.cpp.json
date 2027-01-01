@@ -53,7 +53,6 @@
 "?init_hkMonitorStreamFrameInfoClass_Members@f4m_142aea370@@YAXXZ": "`dynamic initializer for 'hkMonitorStreamFrameInfoClass_Members''",
 "?init_hkMonitorStreamStringMapClass@f4m_142aea380@@YAXXZ": "`dynamic initializer for 'hkMonitorStreamStringMapClass''",
 "?init_hkMonitorStreamStringMapStringMapClass@f4m_142aea3e0@@YAXXZ": "`dynamic initializer for 'hkMonitorStreamStringMapStringMapClass''",
-"?target_141aa95e0@f4m_141aa95e0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkMonitorStreamColorTable@@UEAAPEAXI@Z",
 "?target_141aa9640@f4m_141aa9640@@YAPEAXPEAXI@Z": "??_GhkMonitorStreamStringMap@@QEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkMonitorStreamColorTable_dtor": "??1hkMonitorStreamColorTable@@UEAA@XZ",

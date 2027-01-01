@@ -147,46 +147,6 @@ void TESModel::ClearDataComponent()
 }
 }   // namespace f4m_14015fe50
 
-// @f4 0x14015ff60
-// TESModel::CopyComponent   tesmodel.cpp:542
-namespace f4m_14015ff70 {
-// Base of every form component.  src: RTTI
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void CopyComponent(BaseFormComponent* other);  // slot 6
-};
-
-// Form component naming a model file.  src: RTTI
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();            // slot 7
-    virtual void SetModel(const char* model);  // slot 8
-};
-
-// Model component of a weapon/armor addon.  src: RTTI
-class TESModelRDT : public TESModel
-{
-public:
-    void TESModel_CopyComponent(BaseFormComponent* other);
-};
-
-// CopyComponent: takes the model path from another model component.
-void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* other)
-{
-    TESModel* model = dynamic_cast<TESModel*>(other);
-    if (model)
-        SetModel(model->GetModel());
-}
-}   // namespace f4m_14015ff70
-
 // @f4 0x14015ffc0
 // TESModel::LoadFlags   tesmodel.cpp:345
 namespace f4m_14015ffd0 {
@@ -201,49 +161,6 @@ uint32_t TESModel_LoadFlags(uint64_t arg1, uint64_t arg2)
     return static_cast<uint32_t>(value2);
 }
 }   // namespace f4m_14015ffd0
-
-// @f4 0x140160000
-// TESModel::SetModel   tesmodel.cpp:122
-namespace f4m_140160010 {
-struct FixedString
-{
-    const char* text;
-};
-
-struct ModelMaterialSwap
-{
-    void* vtable;
-    FixedString modelPath;
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-
-FixedString* BSFixedString_op_shift_left(FixedString* string, const char* text);
-
-struct AllocationContextScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-void TESModel_SetModel(ModelMaterialSwap* model, const char* path)
-{
-    AllocationContextScope scope;
-    scope.Enter(0x62);
-    BSFixedString_op_shift_left(&model->modelPath, path);
-    scope.Leave();
-}
-}   // namespace f4m_140160010
 
 // @f4 0x140160050
 // TESModel::GetDistantModelName   tesmodel.cpp:133

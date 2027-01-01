@@ -43,5 +43,9 @@
 "?NiPSysModifier_ms_RTTI@f4m_142af37f0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af37f0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af37f0@@YAXXZ": "`dynamic initializer for 'NiPSysGrowFadeModifier::ms_RTTI''"
+},
+"5": {
+"?NiPSysGrowFadeModifier_LoadBinary@f4m_141c73a10@@YAXPEAUNiPSysGrowFadeModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysGrowFadeModifier@@UEAAXAEAVNiStream@@@Z",
+"?NiPSysModifier_LoadBinary@f4m_141c73a10@@YAXPEAUNiPSysGrowFadeModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z"
 }
 }

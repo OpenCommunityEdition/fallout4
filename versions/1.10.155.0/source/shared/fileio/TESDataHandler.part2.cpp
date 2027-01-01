@@ -4222,51 +4222,6 @@ void TESDataHandler::AddDownloadedContentToFileList()
 }
 }   // namespace f4m_1401189d0
 
-// @f4 0x140119e00
-// TESDataHandler::CreateFormOfType   tesdatahandler.cpp:6884
-namespace f4m_140119e10 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct ScopedMemoryContext_140119e10
-{
-    uint32_t saved;
-    ScopedMemoryContext_140119e10(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
-    ~ScopedMemoryContext_140119e10() throw() { etMemContextS = saved; }
-};
-
-class TESForm;
-
-class IFormFactory
-{
-public:
-    virtual void Slot0();
-    virtual TESForm* CreateForm();
-    static IFormFactory* GetFormFactory(unsigned char aType) throw();
-};
-
-enum ENUM_FORM_ID
-{
-    ENUM_FORM_ID_NONE = 0
-};
-
-class TESDataHandler
-{
-public:
-    static TESForm* CreateFormOfType(ENUM_FORM_ID aType);
-};
-
-// src: PC_PDB_2019 0x140119e10
-TESForm* TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType)
-{
-    ScopedMemoryContext_140119e10 scope(0x62);
-    TESForm* result = 0;
-    IFormFactory* factory = IFormFactory::GetFormFactory((unsigned char)aType);
-    if (factory)
-        result = factory->CreateForm();
-    return result;
-}
-}   // namespace f4m_140119e10
-
 // @f4 0x140119fd0
 // TESDataHandler::CreateBarterContainer   tesdatahandler.cpp:11170
 namespace f4m_140119fe0 {

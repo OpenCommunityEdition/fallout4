@@ -1814,54 +1814,6 @@ bool lambda_515b1ebe_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_140562e40
 
-// @f4 0x140563190
-// BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice   bgsentrypointfunction.h:473
-namespace f4m_1405631a0 {
-// BGSLocalizedString::BGSLocalizedString  // src: PDB 1.10.155
-void BGSLocalizedString_ctor(void* string);
-// BGSLocalizedString::SetString  // src: PDB 1.10.155
-void BGSLocalizedString_SetString(void* string, const char* value);
-
-// `vftable' of BGSEntryPointFunctionDataActivateChoice  // src: PDB 1.10.155
-extern const unsigned char DAT_142cb4498[];
-
-struct BGSPerk;    // src: PDB 1.10.155
-struct SpellItem;  // src: PDB 1.10.155
-
-// BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    const void* StringData;
-};
-
-// BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData  // src: PDB 1.10.155
-struct BGSEntryPointFunctionDataActivateChoice
-{
-    const void* vftable;                        // 0x00
-    BGSPerk* pParent;                           // 0x08
-    unsigned short ID;                          // 0x10
-    BGSLocalizedString ActivateChoiceLabel;     // 0x18
-    SpellItem* pSpell;                          // 0x20
-    unsigned short usFlags;                     // 0x28
-};
-
-// BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice  // src: PDB 1.10.155
-BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice_ctor(
-    BGSEntryPointFunctionDataActivateChoice* self,
-    BGSPerk* apParent,
-    unsigned short ausID)
-{
-    self->pParent = apParent;
-    self->ID = ausID;
-    self->vftable = DAT_142cb4498;
-    BGSLocalizedString_ctor(&self->ActivateChoiceLabel);
-    self->pSpell = nullptr;
-    self->usFlags = 0;
-    BGSLocalizedString_SetString(&self->ActivateChoiceLabel, nullptr);
-    return self;
-}
-}   // namespace f4m_1405631a0
-
 // @f4 0x1405633f0
 // `anonymous namespace'::ApplyOnAddAnimationGraphVisitor::operator()   bgsentrypointfunction.cpp:844
 namespace f4m_140563400 {

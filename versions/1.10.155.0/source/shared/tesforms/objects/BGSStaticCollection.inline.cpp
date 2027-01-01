@@ -109,7 +109,9 @@ template BSTSmartPointer<QueuedBGSStaticCollection, ::BSTSmartPointerGamebryoRef
 template ConcreteFormFactory<BGSStaticCollection, 37>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObjectFormFactory(char const *);
 template hkLocalArray<hknpBodyCinfo>::hkLocalArray(int);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiPointer<NiNode> *, BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>::Page **&);

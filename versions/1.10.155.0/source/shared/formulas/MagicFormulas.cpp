@@ -1,9 +1,15 @@
+#include <float.h>
+#include <math.h>
 #include "bsmain/setting.h"
 #include "shared/ai/actorvalueowner.h"
 #include "shared/formulas/magicformulas.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 
+extern SettingT<GameSettingCollection> fMagicExplosionAgilityMult;
+extern SettingT<GameSettingCollection> fMagicExplosionPowerBase;
+extern SettingT<GameSettingCollection> fMagicExplosionPowerMult;
+extern SettingT<GameSettingCollection> fWortcraftStrCostDenom;
 extern SettingT<GameSettingCollection> fMagicEnchantmentChargeMult;
 extern SettingT<GameSettingCollection> fMagicEnchantmentChargeBase;
 extern SettingT<GameSettingCollection> fMagickaReturnMult;
@@ -196,6 +202,19 @@ float MagicFormulas::GetEnchantmentCharge(float afSpellCost) {
     return fMagicEnchantmentChargeMult.Float() * afSpellCost + fMagicEnchantmentChargeBase.Float();
 }
 
+float MagicFormulas::CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility, int) {
+    float fblastPower = 1.0f;
+    if (aiArea > 0) {
+        float fdistanceRatio = aiArea;
+        float ratio = afDistance / fdistanceRatio;
+        fblastPower -= ratio * ratio;
+    }
+    float fValue = fMagicExplosionPowerMult.uValue.f * fblastPower * aiCost;
+    fValue += fMagicExplosionPowerBase.uValue.f;
+    fValue -= aiAgility * fMagicExplosionAgilityMult.uValue.f;
+    return fValue;
+}
+
 float MagicFormulas::CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka) {
     if (aiStuntedMagicka > 0)
         return 0.0f;
@@ -214,6 +233,13 @@ int MagicFormulas::CalcWortcraftDuration(float afEffectStrength) {
     return static_cast<int>(afEffectStrength);
 }
 
+int MagicFormulas::CalcWortcraftMagnitude(float afEffectStrength, int aiEffectCost) {
+    float fcostDenom = fWortcraftStrCostDenom.uValue.f;
+    float scale = fcostDenom > 0.0f ? fcostDenom : 1.0f;
+    float divisor = aiEffectCost / scale;
+    return static_cast<int>(afEffectStrength / (divisor != 0.0f ? divisor : 1.0f));
+}
+
 float MagicFormulas::CalcConstantEffectEnchantmentDrain(float afSpellCost) {
     return fMagicEnchantmentDrainMult.Float() * afSpellCost + fMagicEnchantmentDrainBase.Float();
 }
@@ -227,6 +253,18 @@ float MagicFormulas::CalcConstantEffectMagnitude(float afValue, float afValue2, 
 float MagicFormulas::CalcDiseaseTransferChance(int aiResistance) {
     return static_cast<float>(100 - (aiResistance < 100 ? aiResistance :
         100)) * fMagicDiseaseTransferMult.Float() + fMagicDiseaseTransferBase.Float();
+}
+
+float MagicFormulas::CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold,
+    float afTaperWeight, float afTaperCurve) {
+    if (!(afMeasuredValue >= 0.0f))
+        afMeasuredValue = 0.0f;
+    if (!(afMeasuredValue >= afTaperThreshold)) {
+        if (afMeasuredValue > 0.0f && !(afTaperCurve >= 0.0f))
+            return afEffectMagnitude > 0.0f ? FLT_MAX : -FLT_MAX;
+        afEffectMagnitude *= powf(afMeasuredValue / afTaperThreshold, afTaperCurve) * afTaperWeight;
+    }
+    return afEffectMagnitude;
 }
 
 SettingT<GameSettingCollection> fMagicAccumulatingModifierEffectHoldDuration("fMagicAccumulatingModifierEffectHoldDuration", 0.5f);

@@ -276,6 +276,7 @@ template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorSt
 template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard> *);
 template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(CombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard> *);
 template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard> *);
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const>, unsigned int, OpGreaterThan>::CombatBehaviorBinaryExpression(CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const> const &, unsigned int const &);
 template CombatBehaviorContext<CombatBehaviorContextSearch>::CombatBehaviorContext();
 template CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const>, unsigned int, OpGreaterThan>>::CombatBehaviorExpression(CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, unsigned int (CombatBehaviorContextSearch::*)() const>, unsigned int, OpGreaterThan> const &);
@@ -500,6 +501,7 @@ template CombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathin
 template CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>::~CombatPathingRequestGeneric();
 template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextSearch, CombatBehaviorContextBase>>::~CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextSearch, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc1<CombatGroup, bool (CombatGroup::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>> CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatGroup, bool (CombatGroup::*)(Actor *) const, CombatBehaviorTree::CombatBehaviorTarget>>::operator!();
 template CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, bool (CombatBehaviorContextSearch::*)()>, OpNot>> CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, bool (CombatBehaviorContextSearch::*)()>>::operator!();
@@ -976,4 +978,8 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>::Vali
 #ifdef BETAVERSION
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::AddStartNode(BSFastNavmeshTriLocation const &, float);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>::AddStartNode(BSFastNavmeshTriLocation const &, float);
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 #endif

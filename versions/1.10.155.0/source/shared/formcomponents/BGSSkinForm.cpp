@@ -1,3 +1,4 @@
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsskinform.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
@@ -8,6 +9,12 @@ void BGSSkinForm::InitializeDataComponent() {
 }
 
 void BGSSkinForm::ClearDataComponent() {}
+
+void BGSSkinForm::CopyComponent(BaseFormComponent *apCopyFC) {
+    BGSSkinForm *pcopy = dynamic_cast<BGSSkinForm *>(apCopyFC);
+    if (pcopy)
+        SetFormSkin(pcopy->pFormSkin);
+}
 
 const char *BGSSkinForm::GetFormSkinEditorID() {
     if (pFormSkin)

@@ -225,7 +225,6 @@
 "?NiColorA_WHITE@f4m_14029fe50@@3IA": "?WHITE@NiColorA@@2V1@B",
 "?NiPoint2_ZERO@f4m_14029fe50@@3TNiPoint2@1@A": "?ZERO@NiPoint2@@2V1@B",
 "?NiPoint3_ZERO@f4m_14029fe50@@3MA": "?ZERO@NiPoint3@@2V1@B",
-"?NiTransform_op_times@f4m_1402a06e0@@YAPEAUV4a_1402a06e0@1@PEAUM4_1402a06e0@1@PEAU21@1@Z": "??DNiTransform@@QEBA?AVNiPoint3A@@AEBV1@@Z",
 "?ProcessForwardableRequest@f4m_14029c1f0@@YAXPEAX0@Z": "?Update@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
 "?ProcessSegmentFaceCut@BSDismember@f4m_14029e7d0@@YA_NPEAVDismembermentData@12@_N11AEA_N@Z": "?ProcessSegmentFaceCut@BSDismember@@YA_NPEAVDismembermentData@1@_N11AEA_N@Z",
 "?QuickSort_f@f4m_14029ef10@@YAXPEAUSortList@1@PEAX@Z": "??$QuickSort@USortedBoneData@BSDismember@@V<lambda_d340c0ac30dc938d4568bad2024053b0>@@VBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@USortedBoneData@BSDismember@@VBSScrapArrayAllocator@@@@AEBV<lambda_d340c0ac30dc938d4568bad2024053b0>@@@Z",

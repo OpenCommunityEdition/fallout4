@@ -86,15 +86,6 @@
 "?setBodyLinearVelocity@hknpBSWorld@f4m_14063e170@@QEAAXUhknpBodyId@2@AEBVhkVector4f@@@Z": "?setBodyLinearVelocity@hknpBSWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@@Z"
 },
 "3": {
-"?DAT_143727f08@f4m_14063bd50@@3MA": "?fPhysicsDamage1Mass@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f20@f4m_14063bd50@@3MA": "?fPhysicsDamage2Mass@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f38@f4m_14063bd50@@3MA": "?fPhysicsDamage3Mass@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f50@f4m_14063bd50@@3MA": "?fPhysicsDamage1Damage@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f68@f4m_14063bd50@@3MA": "?fPhysicsDamage2Damage@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f80@f4m_14063bd50@@3MA": "?fPhysicsDamage3Damage@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727f98@f4m_14063bd50@@3MA": "?fPhysicsDamageSpeedBase@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727fb0@f4m_14063bd50@@3MA": "?fPhysicsDamageSpeedMult@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?DAT_143727fc8@f4m_14063bd50@@3MA": "?fPhysicsDamageSpeedMin@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372bee0@f4m_14063bb20@@3MB": "?fGameplayImpulseScale@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372bef8@f4m_14063bb20@@3MB": "?fGameplayImpulseMultTrap@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372bf10@f4m_14063bb20@@3MB": "?fGameplayImpulseMultBiped@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
@@ -103,7 +94,6 @@
 "?DAT_14372bf58@f4m_14063bb20@@3MB": "?fGameplayImpulseMinMass@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_14372bf70@f4m_14063bb20@@3MB": "?fGameplayImpulseMultDebrisLarge@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?ScaleGameplayImpulseForce@TESHavokUtilities@f4m_14063bb20@@SAMMIM_N@Z": "?ScaleGameplayImpulseForce@TESHavokUtilities@@YAMMVCFilter@@M_N@Z",
-"?TESHavokUtilities_GetDamageForImpact@f4m_14063bd50@@YAMMM@Z": "?GetDamageForImpact@TESHavokUtilities@@YAMMM@Z",
 "__ImageBase": "_sub_140000000"
 },
 "4": {

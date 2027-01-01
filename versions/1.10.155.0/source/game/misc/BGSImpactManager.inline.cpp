@@ -25,9 +25,11 @@ class __declspec(dllexport) BGSFootstep;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "game/misc/bgsimpactmanager.local.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/tesforms/gameplay/bgsfootstep.h"
@@ -108,6 +110,7 @@ template void BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::Destr
 template void BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem> BSTList<BGSImpactManager::CollisionSoundHistoryItem, ::BSTListHeapAllocator>::End();
 template bool BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template struct Emit<const NiPoint3A & (HitData::*)() const, &HitData::QHitLocation>;
 template void BSTList<BGSImpactManager::CollisionSoundHistoryItem, ::BSTListHeapAllocator>::Remove(BSTListNode<BGSImpactManager::CollisionSoundHistoryItem> *);
 template BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem> BSTList<BGSImpactManager::CollisionSoundHistoryItem, ::BSTListHeapAllocator>::RemoveAt(BSTListIterator<BGSImpactManager::CollisionSoundHistoryItem>);
 template bool BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::SetSize(unsigned int);

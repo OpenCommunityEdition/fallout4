@@ -1,3 +1,4 @@
+#include "bsanimation/bsanimationstream.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/animation/animationstreamsaveloadgame.h"
@@ -72,6 +73,13 @@ bool AnimationStreamLoadGame::ReadImpl(hkQsTransformf &arString) {
     apLoadGameBuffer->LoadDataEndian(&arString, 16, 4);
     apLoadGameBuffer->LoadDataEndian(&arString.m_scale, 16, 4);
     ReadImpl(arString.m_rotation);
+    return true;
+}
+
+bool AnimationStreamLoadGame::ReadImpl(SubgraphIdentifier &arIdentifier) {
+    unsigned __int64 ulidentifier;
+    ReadImpl(ulidentifier);
+    arIdentifier = SubgraphIdentifier(ulidentifier);
     return true;
 }
 

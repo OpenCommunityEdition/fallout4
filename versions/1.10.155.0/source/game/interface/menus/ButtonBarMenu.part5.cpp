@@ -965,109 +965,6 @@ void BSGFxObject_make_unique_ptr_3(Object** slot, char* source, void* argument)
 }
 }   // namespace f4m_140b06cd0
 
-// @f4 0x140b07630
-// std::unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >::~unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >   memory:1398
-namespace f4m_140b07640 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void ButtonHintDataVector_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void std_unique_ptr_dtor(void* apArg1)
-{
-    void* arg1 = *(void**)apArg1;
-    if (arg1 != 0)
-    {
-        ButtonHintDataVector_dtor(arg1);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, arg1, 0);
-    }
-}
-}   // namespace f4m_140b07640
-
-// @f4 0x140b07710
-// ButtonHintDataVector::~ButtonHintDataVector
-namespace f4m_140b07720 {
-uint64_t BSTArray_Clear(uint64_t, uint8_t);
-uint64_t BSTArrayBase_dtor(uint64_t);
-uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
-uint64_t BSTArray_dtor_3(uint64_t);
-uint64_t Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
-
-void ButtonHintDataVector_dtor(uint64_t arg1)
-{
-    BSTArray_Clear((arg1 + 0x58), 1);
-    BSTArrayBase_dtor(arg1 + 0x68);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x58);
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
-    if (!((static_cast<uint8_t>((value471 >> 6)) & 1) == 0)) {
-        const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        Value_ObjectInterface_ObjectRelease(value631, arg1 + 0x38, value591);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = 0;
-    BSTArray_dtor_3(arg1 + 0x20);
-    const uint32_t value921 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    if (!((static_cast<uint8_t>((value921 >> 6)) & 1) == 0)) {
-        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(arg1);
-        Value_ObjectInterface_ObjectRelease(value1061, arg1, value1021);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-}
-}   // namespace f4m_140b07720
-
-// @f4 0x140b07860
-// std::unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >::operator=   memory:1381
-namespace f4m_140b07870 {
-void std_unique_ptr_reset(char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_unique_ptr_op_assign(char* arg0, char* arg1)
-{
-    if (arg0 != arg1) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>(arg1) = 0;
-        std_unique_ptr_reset(arg0, value1);
-    }
-    return arg0;
-}
-}   // namespace f4m_140b07870
-
-// @f4 0x140b07ac0
-// std::default_delete<ButtonHintDataVector>::operator()   memory:1149
-namespace f4m_140b07ad0 {
-struct OwnedObject;
-
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-void ButtonHintDataVector_dtor(OwnedObject*);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Runs the finaliser and hands the block to the default allocator.
-void std_default_delete_op_call(void* unused, void* object)
-{
-    if (object == nullptr)
-        return;
-
-    ButtonHintDataVector_dtor((OwnedObject*)object);
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-}
-}   // namespace f4m_140b07ad0
-
 // @f4 0x140b07e50
 // ButtonBarMenu::`scalar deleting destructor'
 namespace f4m_140b07e60 {
@@ -1109,30 +1006,6 @@ void *ObjectStub::ButtonBarMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140b07e60
 
-// @f4 0x140b07e90
-// ButtonHintDataVector::`scalar deleting destructor'
-namespace f4m_140b07ea0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void ButtonHintDataVector_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ButtonHintDataVector_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ButtonHintDataVector_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140b07ea0
-
 // @f4 0x140b09000
 // Scaleform::GFx::Value::SetUndefined   gfx_player.h:944
 namespace f4m_140b09010 {
@@ -1160,62 +1033,6 @@ extern "C" void GFx_Value_SetUndefined(FUN_140b09010_Struct* self)
     }
 }
 }   // namespace f4m_140b09010
-
-// @f4 0x140b09380
-// std::unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >::_Delete   memory:1442
-namespace f4m_140b09390 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void ButtonHintDataVector_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void std_unique_ptr_Delete(void* apArg1)
-{
-    void* arg1 = *(void**)apArg1;
-    if (arg1 != 0)
-    {
-        ButtonHintDataVector_dtor(arg1);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, arg1, 0);
-    }
-}
-}   // namespace f4m_140b09390
-
-// @f4 0x140b09500
-// std::unique_ptr<ButtonHintDataVector,std::default_delete<ButtonHintDataVector> >::reset   memory:1432
-namespace f4m_140b09510 {
-extern "C" void ButtonHintDataVector_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct FUN_140b09510_Struct
-{
-    void* unk00;
-};
-
-extern "C" void std_unique_ptr_reset(FUN_140b09510_Struct* self, void* param_rdx)
-{
-    void* rbx = self->unk00;
-    if (param_rdx == rbx) {
-        return;
-    }
-    if (rbx != nullptr) {
-        ButtonHintDataVector_dtor(rbx);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, rbx, false);
-    }
-    self->unk00 = param_rdx;
-}
-}   // namespace f4m_140b09510
 
 // @f4 0x142a82b30
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

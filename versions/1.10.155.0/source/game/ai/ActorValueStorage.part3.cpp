@@ -1,18 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x140e25830
-// Modifiers::operator==   actorvaluestorage.cpp:57
-namespace f4m_140e25840 {
-bool Modifiers_op_equals(const float* first, const float* second)
-{
-    bool equal = true;
-    for (uint32_t index = 0; index < 3 && equal; ++index)
-        equal = (first[index] == second[index]);
-    return equal;
-}
-}   // namespace f4m_140e25840
-
 // @f4 0x140e25890
 // Modifiers::GetAllZero   actorvaluestorage.cpp:79
 namespace f4m_140e258a0 {

@@ -48,7 +48,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundCategory *, float, 
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSSoundCategorySnapshot, 152, 121, 8>::ConcreteObjectFormFactory(char const *);
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSoundCategory *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSSoundCategory *, float, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTDefaultScatterTable<BGSSoundCategory *, float>::~BSTDefaultScatterTable();
 template BSTHashMap<BGSSoundCategory *, float, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSSoundCategory *, float, BSTDefaultScatterTable<BGSSoundCategory *, float>>>::~BSTHashMapBase();

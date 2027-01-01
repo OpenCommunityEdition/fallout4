@@ -41,7 +41,6 @@
 "??1AutoScrapBuffer@MemoryManager@f4m_140140ab0@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BGSIdleCollection_GetIdlesForActor@f4m_140140990@@YAIPEAUBGSIdleCollection_140140990@1@PEAXPEAVTESObjectREFR@1@PEAUScrapArray_140140990@1@@Z": "?GetIdlesForActor@BGSIdleCollection@@QEAAIPEAVActor@@PEAVTESObjectREFR@@PEAV?$BSScrapArray@PEAVTESIdleForm@@@@@Z",
-"?BGSIdleCollection_SetPickType@f4m_140140530@@YAXPEAUStateFlags@1@H@Z": "?SetPickType@BGSIdleCollection@@QEAAXW4PICK_TYPE@1@@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_1429aaba0@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_1429aaba0@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?CanUseIdle@Actor@f4m_1401408a0@@QEBA_NPEAVTESIdleForm@2@@Z": "?CanUseIdle@Actor@@QEBA_NPEAVTESIdleForm@@@Z",

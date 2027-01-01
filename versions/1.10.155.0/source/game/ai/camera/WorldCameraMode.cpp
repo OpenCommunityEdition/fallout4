@@ -1,8 +1,15 @@
+#include "bsmain/bsportalgraph.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/camera/worldcameramode.h"
 #include "game/ai/camera/worldcameramode.local.h"
+#include "game/ai/playercharacter.h"
+#include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/fileio/tes.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesworldspace.h"
 
@@ -37,6 +44,52 @@ CullCellNodeFunctor::CullCellNodeFunctor(bool abCull) {
 
 }  // namespace
 
+TESWorldSpace *WorldCameraMode::DetermineMapWorld() {
+    TESWorldSpace *pworld = pPlayer->QCachedWorldSpace();
+    if (!pworld)
+        pworld = tes->GetWorldSpace();
+    while (pworld && pworld->GetParentWorldSimple())
+        pworld = pworld->GetParentWorldSimple();
+    if (!pworld)
+        pworld = static_cast<TESWorldSpace *>(TESForm::GetFormByEditorID(sWorldDefaultWorldSpace_G.uValue.str));
+    if (pworld && !pworld->GetTerrainManager(false)->QHasLOD())
+        pworld = static_cast<TESWorldSpace *>(TESForm::GetFormByEditorID(sWorldDefaultWorldSpace_G.uValue.str));
+    return pworld;
+}
+
 TESWorldSpace *WorldCameraMode::GetDefaultWorld() {
     return static_cast<TESWorldSpace *>(TESForm::GetFormByEditorID(sWorldDefaultWorldSpace_G.String()));
+}
+
+void WorldCameraMode::ReturnAllToNormal() {
+    UndoCameraMoveTransition();
+    if (bInMapMode) {
+        if (bSwitchLODImmediately)
+            ReturnWorldToNormal();
+        if (!bUndidCameraMoveTransition)
+            UndoCameraMoveTransition();
+        BGSTerrainManager::LockUpdates(false);
+        BSPortalGraphEntry *obj = appMain->GetCameraPortalGraphEntry();
+        obj->SetEnableAccumulation(true);
+        bInMapMode = false;
+    }
+}
+
+void WorldCameraMode::UndoImmediateTransition() {
+    if (!bInMapMode)
+        return;
+    if (bSwitchLODImmediately)
+        ReturnWorldToNormal();
+    if (!bUndidCameraMoveTransition)
+        UndoCameraMoveTransition();
+    Main *pMain = appMain;
+    BGSTerrainManager::LockUpdates(false);
+    BSPortalGraphEntry *obj = pMain->GetCameraPortalGraphEntry();
+    obj->SetEnableAccumulation(true);
+    bInMapMode = false;
+}
+
+void WorldCameraMode::SetCloudsVisible(bool abVisible) {
+    if (spCloudLayer)
+        spCloudLayer->SetAppCulled(!abVisible);
 }

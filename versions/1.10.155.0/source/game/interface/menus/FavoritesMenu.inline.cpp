@@ -84,8 +84,12 @@ template BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager, BSTSingletonSDMOpSta
 template BSTSingletonSDMOpStaticBuffer<FavoritesManager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<int, 12>::BSTSmallArray(unsigned int, unsigned int);
 template TMenuFactory<FavoritesMenu, g_pFavoritesMenuNameA>::TMenuFactory(void (*)());
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSConstructibleObject const *, BGSConstructibleObject const *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<int, BSTSmallArrayHeapAllocator<48>>::~BSTArray();
 template BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<int>::~BSTArrayConstIterator();

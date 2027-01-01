@@ -1,9 +1,6 @@
 {
 "2": {
 "??_7BaseFormComponent@f4m_140139150@@6B@": "??_7BaseFormComponent@@6B@",
-"??_R0?AVBGSBlockBashData@f4m_140138f10@@@8": "??_R0?AVBGSBlockBashData@@@8",
-"??_R0?AVBaseFormComponent@f4m_140138f10@@@8": "??_R0?AVBaseFormComponent@@@8",
-"?BGSBlockBashData_CopyComponent@BGSBlockBashData@f4m_140138f10@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@BGSBlockBashData@@UEAAXPEAVBaseFormComponent@@@Z",
 "?BGSBlockBashData_GetBlockBashDataForForm@f4m_140138f60@@YAPEAUSub_140138f60@1@PEAUForm_140138f60@1@PEAUProvider_140138f60@1@@Z": "?GetBlockBashDataForForm@BGSBlockBashData@@SAPEBV1@PEAVTESForm@@PEBVTBO_InstanceData@@@Z",
 "?BGSBlockBashData_ModBlockBashImpactData@DataOwner@f4m_140138fc0@@QEAAXPEAPEAVTESForm@2@PEAVSourceForm@2@@Z": "?ModBlockBashImpactData@BGSBlockBashData@@SAXAEAVTBO_InstanceData@@AEBVMod@Property@BGSMod@@PEBVTESBoundObject@@E@Z",
 "?BGSBlockBashData_ModBlockBashMaterial@AttachmentOwner@f4m_140139080@@QEAAXAEBUFormReference@2@PEAVTESForm@2@@Z": "?ModBlockBashMaterial@BGSBlockBashData@@SAXAEAVTBO_InstanceData@@AEBVMod@Property@BGSMod@@PEBVTESBoundObject@@E@Z",

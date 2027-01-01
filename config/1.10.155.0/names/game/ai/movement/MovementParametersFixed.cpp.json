@@ -3,9 +3,7 @@
 "?MovementParametersFixed_Read@MovementParametersFixed@f4m_1409c3f60@@QEAAXAEAVStream@2@@Z": "?Read@MovementParametersFixed@@UEAAXAEAVBSPathingStreamRead@@@Z"
 },
 "3": {
-"??0MovementParametersFixed@f4m_1409c3c50@@QEAA@XZ": "??0MovementParametersFixed@@QEAA@XZ",
 "?BSCRC32_GenerateCRC@f4m_1409c3e90@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
-"?DAT_142d10ad8@f4m_1409c3c50@@3PADA": "??_7MovementParametersFixed@@6B@",
 "?DAT_145a5e400@f4m_1409c3e90@@3HA": "?icrc@?1??GetClassType@MovementParametersFixed@@SAIXZ@4IA",
 "?MovementParametersFixed_GetMaxSpeed@f4m_1409c3d20@@YAMPEAUHolder@1@@Z": "?GetMaxSpeed@MovementParametersFixed@@UEBAMXZ",
 "?MovementParametersFixed_GetType@f4m_1409c3e90@@YAHXZ": "?GetType@MovementParametersFixed@@UEBAIXZ",

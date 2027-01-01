@@ -13,6 +13,7 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkconvert.h"
@@ -48,6 +49,7 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template bool BGSObjectInstance::operator==<MagicItem>(MagicItem *) const;
 template void BSSwap<int>(int &, int &);
@@ -63,6 +65,7 @@ template AutoRegisterCreator<BGSProcedureUseMagic, BSTCreateFactoryManager<BSFix
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::~BGSProcedureTyped();
 template BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>::~BSTDerivedCreator();
+template BSTEventSink<TESSpellCastEvent>::~BSTEventSink();
 template IProcedure * BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>::Create() const;
 template void BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>::Destroy(IProcedure const *) const;
 template bool BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::GetParamRequired(unsigned int) const;

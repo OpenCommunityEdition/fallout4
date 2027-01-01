@@ -37,6 +37,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; 
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_meshkey.h"
+#include "scaleform/render/render_pathdatapacker.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_scale9grid.h"
 #include "scaleform/render/render_shapedatadefs.h"
@@ -67,6 +68,8 @@ template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::VertexOutput::Fill, 16
 template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::ShapeMeshProvider::TmpPathInfoType, 32, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);
 template Scaleform::AtomicPtr<Scaleform::Render::MeshKeyManager>::AtomicPtr();
 template Scaleform::AtomicValueBase<Scaleform::Render::MeshKeyManager *>::AtomicValueBase();
+template Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::PathDataDecoder(Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> const &);
+template Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::PathDataEncoder(Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> &);
 template Scaleform::Ptr<Scaleform::Render::DashArray>::Ptr(Scaleform::Ptr<Scaleform::Render::DashArray> const &);
 template Scaleform::Ptr<Scaleform::Render::DashArray>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::MorphShapeData>::Ptr(Scaleform::Render::MorphShapeData *);
@@ -166,6 +169,9 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Shape
 template void Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned char const &);
 template void Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned int const &);
 template void Scaleform::ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Render::ShapeMeshProvider::DrawLayerType const &);
+template char Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadChar(unsigned int) const;
+template float Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadFloat(unsigned int) const;
+template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ReadUInt30(unsigned int, unsigned int *) const;
 template void Scaleform::ArrayDataBase<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Scaleform::AllocatorLH_POD<Scaleform::Render::ShapeMeshProvider::DrawLayerType, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
@@ -185,4 +191,6 @@ template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<floa
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetRectToParl(float, float, float, float, float const *);
 template void Scaleform::Render::Matrix2x4<float>::Transform(float *, float *) const;
 template unsigned char Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::ValueAt(unsigned __int64) const;
+template void Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteChar(char);
+template void Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteFloat(float);
 template float Scaleform::Render::Matrix2x4<float>::_abs(float);

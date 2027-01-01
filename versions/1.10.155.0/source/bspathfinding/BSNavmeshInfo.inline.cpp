@@ -9,6 +9,7 @@
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bspathingdoor.h"
+#include "bspathfinding/bspathingnumericidvisitor.h"
 #include "bspathfinding/bspathingnumericidvisitorhelper.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
@@ -35,6 +36,8 @@ template BSTSmallArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefC
 template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::operator[](unsigned int);
 template void BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSPathingDoor * BSTCreateFactoryManager<unsigned int, BSPathingDoor, 64>::Create(unsigned int const &);
+template struct Emit<void (*)(BSPathingNumericIDVisitor &, unsigned int &), &BSPathingNumericIDVisitorHelper::ArrayTrait<unsigned int>::FixupNumericID>;
+template void BSPathingNumericIDVisitorHelper::ArrayTrait<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::FixupNumericID(BSPathingNumericIDVisitor &, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingDoor> const *>>>::GetAt(unsigned int const &, IBSTCreator<BSPathingDoor> const *&) const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAtImpl(unsigned int const &, IBSTCreator<BSPathingDoor> const *&) const;

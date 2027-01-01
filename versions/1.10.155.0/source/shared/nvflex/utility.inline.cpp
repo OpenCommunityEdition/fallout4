@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for utility.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace NVFlex { struct __declspec(dllexport) Triangle; }
+struct __declspec(dllexport) hkGeometry;
 struct __declspec(dllexport) hkStridedVertices;
 struct __declspec(dllexport) hknpShapeCollectorWithInplaceTriangle;
-struct __declspec(dllexport) hkGeometry;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkQuaternionf;

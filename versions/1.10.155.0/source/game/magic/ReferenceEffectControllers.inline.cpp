@@ -3,6 +3,9 @@
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) OwnedController;
+#ifdef BETAVERSION
+class __declspec(dllexport) ReferenceEffect;
+#endif
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"

@@ -21,6 +21,7 @@
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h"
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
+#include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
 #include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h"
@@ -34,7 +35,6 @@
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #ifdef BETAVERSION
-#include "havok/geometry/internal/datastructures/simdtree/hkcdsimdtree.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #endif
 
@@ -57,6 +57,7 @@ template void hkArrayUtil::construct<short>(short *, int, hkTrait::TraitBool<1>)
 template void hkArrayUtil::construct<int>(int *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticTree::Codec3Axis4>(hkcdStaticTree::Codec3Axis4 *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticTree::Codec3Axis5>(hkcdStaticTree::Codec3Axis5 *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkcdSimdTree::Node>(hkcdSimdTree::Node *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticMeshTreeBase::Primitive>(hkcdStaticMeshTreeBase::Primitive *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticMeshTreeBase::Connectivity::SectionHeader>(hkcdStaticMeshTreeBase::Connectivity::SectionHeader *, int, hkTrait::TraitBool<0>);
@@ -64,6 +65,7 @@ template void hkArrayUtil::construct<hkcdStaticTree::Tree<hkcdStaticTree::Dynami
 template void hkArrayUtil::construct<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hknpCompressedMeshShapeTreeDataRun>(hknpCompressedMeshShapeTreeDataRun *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkPointerMap<int, int, hkContainerHeapAllocator>>(hkPointerMap<int, int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<unsigned __int64>(unsigned __int64 *, int, hkTrait::TraitBool<1>);
 
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree **, int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *const &, hkTrait::TraitBool<1>);
@@ -94,4 +96,7 @@ template unsigned int hkcdSimdTree::Node::getChildData<1>() const;
 template unsigned int hkcdSimdTree::Node::getChildData<2>() const;
 template unsigned int hkcdSimdTree::Node::getChildData<3>() const;
 template unsigned int hkcdSimdTree::Node::getChildData<0>() const;
+template hkSimdFloat32 const hkSimdFloat32::getConstant<4>();
+template hkSimdFloat32 const hkSimdFloat32::getConstant<6>();
+template hkSimdFloat32 const hkSimdFloat32::getConstant<10>();
 #endif

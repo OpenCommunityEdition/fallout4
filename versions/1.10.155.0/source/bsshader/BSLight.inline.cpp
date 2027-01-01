@@ -18,7 +18,6 @@ class __declspec(dllexport) NiLight;
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadermanager.h"
-#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"

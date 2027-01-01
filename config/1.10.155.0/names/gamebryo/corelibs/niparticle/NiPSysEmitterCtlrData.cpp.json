@@ -22,12 +22,10 @@
 "?DAT_145c0ab50@f4m_141c6fac0@@3PAP6APEAVNiBoolKey@1@AEAVNiStream@1@I@ZA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0xf0",
 "?DAT_145c0b7b0@f4m_141c6fac0@@3PAP6AXPEAVNiBoolKey@1@IE@ZA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA+0xf0",
 "?DAT_145c0b7fe@f4m_141c6fac0@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x1e",
-"?DAT_145c0b7fe@f4m_141c70200@@3EA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x1e",
 "?LoadBinary@NiPSysEmitterCtlrData@f4m_141c6fac0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiPSysEmitterCtlrData@@UEAAXAEAVNiStream@@@Z",
 "?MemoryManager_Deallocate@Allocator@f4m_141c700b0@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@Allocator@f4m_141c700b0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiAnimationKey_ms_deletes@f4m_141c700b0@@3PAP6AXPEAX@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA",
-"?NiAnimationKey_ms_deletes@f4m_141c70200@@3EA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA",
 "?NiAnimationKey_ms_equals@f4m_141c6fd80@@3PAP6A_NPEAUNiAnimationKey@1@0@ZA": "?ms_equals@NiAnimationKey@@1PAP6A_NAEBV1@0@ZA",
 "?NiAnimationKey_ms_fillderived@f4m_141c6fac0@@3PAP6AXPEAVNiFloatKey@1@IE@ZA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA",
 "?NiAnimationKey_ms_keysizes@f4m_141c6fac0@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA",
@@ -45,9 +43,12 @@
 "?NiPSysEmitterCtlrData_scalar_deleting_destructor@Object@f4m_141c700b0@@QEAAPEAU12@I@Z": "??_ENiPSysEmitterCtlrData@@UEAAPEAXI@Z",
 "?NiRTTI_ctor@f4m_142af3290@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiRefObject_ms_uiObjects@f4m_141c700b0@@3JA": "?ms_uiObjects@NiRefObject@@0IA",
-"?ReplaceBirthRateKeys@NiPSysEmitterCtlrData@f4m_141c70170@@QEAAXPEAVNiFloatKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceBirthRateKeys@NiPSysEmitterCtlrData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
-"?ReplaceEmitterActiveKeys@NiPSysEmitterCtlrData@f4m_141c70200@@QEAAXPEAVNiBoolKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceEmitterActiveKeys@NiPSysEmitterCtlrData@@QEAAXPEAVNiBoolKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?init_ms_RTTI@f4m_142af3290@@YAXXZ": "`dynamic initializer for 'NiPSysEmitterCtlrData::ms_RTTI''",
+"__ImageBase": "_sub_140000000"
+},
+"4": {
+"?NiAnimationKey_GuaranteeKeyAtStartAndEnd@f4m_141c6ffb0@@YAXHIPEAXPEAIMM@Z": "?GuaranteeKeyAtStartAndEnd@NiAnimationKey@@SAXW4KeyContent@1@W4KeyType@1@AEAPEAV1@AEAIMM@Z",
+"?NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd@f4m_141c6ffb0@@YAXPEAUOwner@1@MM@Z": "?GuaranteeKeysAtStartAndEnd@NiPSysEmitterCtlrData@@QEAAXMM@Z",
 "__ImageBase": "_sub_140000000"
 }
 }

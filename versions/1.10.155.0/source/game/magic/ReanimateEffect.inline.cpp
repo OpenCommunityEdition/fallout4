@@ -9,6 +9,7 @@ class __declspec(dllexport) Actor;
 #include "bscore/bscoremath.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -18,5 +19,14 @@ class __declspec(dllexport) Actor;
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
+#include "game/magic/commandeffect.h"
 #include "shared/misc/lipsynchanimdb.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CommandEffect::*)() const, &CommandEffect::QCommandedActor>;

@@ -68,7 +68,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatBehavio
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, CombatBehaviorThread *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<unsigned int, CombatBehaviorThread *>::BSTScrapHashMap();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, CombatBehaviorResource *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<CombatBehaviorThread *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTDefaultScatterTable<BSFixedString, CombatBehaviorResource *>::~BSTDefaultScatterTable();

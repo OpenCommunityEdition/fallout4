@@ -126,5 +126,29 @@
 "NiGeometryData_IndexSort": "?IndexSort@NiGeometryData@@QEBAXAEAPEAG0E@Z",
 "NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
 "memset_f": "memset"
+},
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?ChoosePivot@NiGeometryData@f4m_141bb0040@@IEBAHPEAGHHPEBVNiPoint3@@1PEBVNiColorA@2@PEBVNiPoint2@2@@Z": "?ChoosePivot@NiGeometryData@@IEBAHPEAGHHPEBVNiPoint3@@1PEBVNiColorA@@PEBVNiPoint2@@@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?VertexCompare@NiGeometryData@f4m_141bb0040@@QEBAHGGPEBVNiPoint3@@0PEBVNiColorA@2@PEBVNiPoint2@2@@Z": "?VertexCompare@NiGeometryData@@QEBAHGGPEBVNiPoint3@@0PEBVNiColorA@@PEBVNiPoint2@@@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiColorA_BLACK": "?BLACK@NiColorA@@2V1@B",
+"NiGeometryData_AllocateColors": "?AllocateColors@NiGeometryData@@SA?AV?$TPtrAllocation@VNiColorA@@@1@II_N@Z",
+"NiGeometryData_AllocateNormals": "?AllocateNormals@NiGeometryData@@SA?AV?$TPtrAllocation@VNiPoint3@@@1@II_N@Z",
+"NiGeometryData_AllocateTextures": "?AllocateTextures@NiGeometryData@@SA?AV?$TPtrAllocation@VNiPoint2@@@1@II_N@Z",
+"NiGeometryData_AllocateTextures_2": "?AllocateTextures@NiGeometryData@@QEBA?AV?$TPtrAllocation@VNiPoint2@@@1@I@Z",
+"NiGeometryData_AllocateVertices": "?AllocateVertices@NiGeometryData@@QEBA?AV?$TPtrAllocation@VNiPoint3@@@1@I@Z",
+"NiGeometryData_ClearNormals": "?ClearNormals@NiGeometryData@@QEAAXXZ",
+"NiGeometryData_CreateNormals": "?CreateNormals@NiGeometryData@@QEAAX_N@Z",
+"NiGeometryData_CreateVertices": "?CreateVertices@NiGeometryData@@QEAAX_N@Z",
+"NiGeometryData_IndexQSort": "?IndexQSort@NiGeometryData@@IEBAXPEAGHHPEBVNiPoint3@@1PEBVNiColorA@@PEBVNiPoint2@@@Z",
+"NiGeometryData_IndexSort": "?IndexSort@NiGeometryData@@QEBAXAEAPEAG0E@Z",
+"NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
+"memset_f": "memset"
 }
 }

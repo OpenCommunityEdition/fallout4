@@ -10,6 +10,9 @@ class __declspec(dllexport) BGSPerk;
 class __declspec(dllexport) BGSAbilityPerkEntry;
 class __declspec(dllexport) BGSQuestPerkEntry;
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSEntryPoint;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -41,6 +44,7 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #ifdef BETAVERSION
 #include "shared/fileio/tesfile.h"
+#include "shared/tesforms/character/bgsentrypoint.h"
 #endif
 
 template void ClearArray<BGSPerkEntry, BSTArrayHeapAllocator>(BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator> &, bool);

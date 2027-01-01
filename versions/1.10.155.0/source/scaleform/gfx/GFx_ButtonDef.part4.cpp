@@ -87,41 +87,6 @@ GFx_ButtonDef_ctor::GFx_ButtonDef_ctor()
 }
 }   // namespace f4m_14231e250
 
-// @f4 0x14231e340
-// Scaleform::GFx::ButtonRecord::ButtonRecord   gfx_buttondef.h:86
-namespace f4m_14231e350 {
-struct UVTransformBlock {
-    float row0[4];
-    float row1[4];
-    uint8_t member20[0x20];
-    void* data;
-    uint32_t flags;
-    uint32_t unknown4c;
-    uint32_t unknown50;
-    bool dirty;
-};
-
-void Render_Cxform_ctor(void* member);
-
-// src: reasoned name (initializes the two identity rows, the embedded member and the default flags)
-UVTransformBlock* UVTransformBlock_Init(UVTransformBlock* block)
-{
-    block->row0[0] = 1.0f;
-    block->row0[1] = 0.0f;
-    block->row0[2] = 0.0f;
-    block->row0[3] = 0.0f;
-    block->row1[0] = 0.0f;
-    block->row1[1] = 1.0f;
-    block->row1[2] = 0.0f;
-    block->row1[3] = 0.0f;
-    Render_Cxform_ctor(block->member20);
-    block->data = 0;
-    block->flags = 0x40000;
-    block->dirty = false;
-    return block;
-}
-}   // namespace f4m_14231e350
-
 // @f4 0x14231e5c0
 // Scaleform::GFx::ButtonDef::~ButtonDef   gfx_buttondef.cpp:134
 namespace f4m_14231e5d0 {
@@ -238,61 +203,6 @@ void GFxObjectOwner14231e740::AddObject(GFxRefCounted14231e740* object)
     objects.PushBack(ref);
 }
 }   // namespace f4m_14231e740
-
-// @f4 0x14231e9a0
-// Scaleform::GFx::ButtonDef::GetBoundsLocal   gfx_buttondef.h:142
-namespace f4m_14231e9b0 {
-struct Object
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-};
-
-Object* GFx_ButtonDef_GetBoundsLocal(void* context, Object* object)
-{
-    object->unknown000 = 0;
-    object->unknown008 = 0;
-    return object;
-}
-}   // namespace f4m_14231e9b0
-
-// @f4 0x14231f5c0
-// Scaleform::ArrayData<Scaleform::GFx::ButtonRecord,Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord,258>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_14231f5d0 {
-struct DisplayResource;
-
-struct DisplayEntry
-{
-    float transform[2][4];
-    void* resourceState[4];
-    DisplayResource* resource;
-    uint32_t depthAndFlags;
-    uint32_t characterId;
-    uint32_t clipDepth;
-    bool active;
-    uintptr_t renderState;
-};
-
-struct DisplayEntryArray
-{
-    DisplayEntry* entries;
-    size_t count;
-    size_t capacity;
-
-    void Scaleform_ArrayData_Resize(size_t newCount);
-};
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct_2(DisplayEntryArray* array, const void* heapAddress, size_t newCount);
-void Scaleform_ConstructorMov_ConstructArray(DisplayEntry* first, size_t count);
-
-void DisplayEntryArray::Scaleform_ArrayData_Resize(size_t newCount)
-{
-    const size_t oldCount = count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(this, this, newCount);
-    if (newCount > oldCount)
-        Scaleform_ConstructorMov_ConstructArray(entries + oldCount, newCount - oldCount);
-}
-}   // namespace f4m_14231f5d0
 
 // @f4 0x14231f7a0
 // Scaleform::GFx::SkipButtonSoundDef   gfx_buttondef.cpp:142

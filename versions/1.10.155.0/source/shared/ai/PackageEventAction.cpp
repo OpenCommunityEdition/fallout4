@@ -2,8 +2,6 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgstopicsubtypeunion.h"
 #include "shared/tesforms/character/tesidleform.h"
-#include "shared/tesforms/character/testopicinfo.h"
-#include "shared/tesforms/world/tesobjectrefr.h"
 
 PackageEventAction::PackageEventAction() {
     pIdle = 0;
@@ -13,11 +11,6 @@ PackageEventAction::PackageEventAction() {
 PackageEventAction::~PackageEventAction() {
     pIdle = 0;
     TopicSubtypeUnion.SetTopic(0);
-}
-
-TESTopicInfo *PackageEventAction::GetTopicInfo(TESObjectREFR *apSpeaker) const {
-    void *stack_buffer_r9;
-    return TopicSubtypeUnion.GetTopicInfo(apSpeaker, 0, *reinterpret_cast<bool *>(&stack_buffer_r9));
 }
 
 void PackageEventAction::SetIdle(TESIdleForm *apIdle) {

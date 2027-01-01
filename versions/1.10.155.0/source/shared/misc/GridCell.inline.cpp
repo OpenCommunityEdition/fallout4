@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GridCell.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) GridArray;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSLocation;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -17,6 +20,9 @@ class __declspec(dllexport) GridArray;
 #include "shared/misc/gridarray.h"
 #include "shared/misc/gridcell.h"
 #include "shared/tesforms/world/tesobjectcell.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/world/bgslocation.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

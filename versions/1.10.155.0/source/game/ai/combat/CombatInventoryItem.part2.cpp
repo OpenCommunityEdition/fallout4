@@ -6,48 +6,6 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 
-// @f4 0x14104e2e0
-// CombatInventoryItemMelee::Clone   combatinventoryitem.cpp:85
-namespace f4m_14104e2f0 {
-// MemoryManager singleton and its init-state flags.
-extern uint8_t DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* memoryManager, int32_t* flags);
-void* MemoryManager_Allocate(void* memoryManager, uint64_t size, uint32_t alignment, bool flag);
-void CombatInventoryItem_ctor(void* dest, const void* src);
-
-// The engine's allocation path behind the item's operator new.
-inline void* operator new(size_t size) {
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-inline void operator delete(void*) {}
-
-// src: RTTI.
-struct __declspec(novtable) CombatInventoryItem {
-    virtual void Unk00() {}
-
-    uint8_t unk08[0x30];
-
-    CombatInventoryItem() {}
-    CombatInventoryItem(const CombatInventoryItem& other) {
-        CombatInventoryItem_ctor(this, &other);
-    }
-};
-
-struct CombatInventoryItemMelee : CombatInventoryItem {
-    uint32_t unk38;
-
-    virtual void Unk00() {}
-};
-
-CombatInventoryItemMelee* CombatInventoryItemMelee_Clone(CombatInventoryItemMelee* other) {
-    return new CombatInventoryItemMelee(*other);
-}
-}   // namespace f4m_14104e2f0
-
 // @f4 0x14104e650
 // CombatInventoryItemRanged::CombatInventoryItemRanged   combatinventoryitem.cpp:379
 namespace f4m_14104e660 {

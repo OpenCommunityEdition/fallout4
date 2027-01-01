@@ -17839,28 +17839,6 @@ bool GFx_AS3_IsSprite(uint32_t value)
 }
 }   // namespace f4m_142252b50
 
-// @f4 0x142252b50
-// Scaleform::Render::DrawableImage::IsTransparent   render_drawableimage.h:169
-namespace f4m_142252b60 {
-struct Record_142252b60
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned char value;
-};
-unsigned char Render_DrawableImage_IsTransparent(const Record_142252b60* record)
-{
-    return record->value;
-}
-}   // namespace f4m_142252b60
-
 // @f4 0x142252b80
 // Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie::MakeInstance   as3_obj_display_avm1movie.h:106
 namespace f4m_142252b90 {

@@ -29,6 +29,7 @@ class __declspec(dllexport) hkbEventPayload;
 class __declspec(dllexport) hkbStringEventPayload;
 class __declspec(dllexport) hkbCharacterSetup;
 class __declspec(dllexport) hkbRagdollInterface;
+class __declspec(dllexport) BSFlattenedBoneRef;
 #endif
 
 #include "bsanimation/bsanimationdbdata.h"

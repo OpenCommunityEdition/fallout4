@@ -1,5 +1,12 @@
+#include "game/ai/actor.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/ai/actorvalueowner.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/bgsmenudisplayobject.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formulas/magicformulas.h"
+#include "shared/magic/effectitem.h"
+#include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
@@ -24,6 +31,18 @@ void SpellItem::CopyMagicItemData(MagicItem *apCopy) {
         data = static_cast<SpellItem *>(apCopy)->data;
 }
 
+TESBoundObject *SpellItem::GetMenuDisplayObject() const {
+    return pMenuDispObject;
+}
+
+void SpellItem::AdjustCost(float &arfCost, Actor *apActor) const {
+    const ActorValueInfo *pinfo = const_cast<SpellItem *>(this)->GetAssociatedSkill();
+    if (apActor && pinfo && pinfo->QType() == ActorValue::SKILL) {
+        int index = static_cast<int>(apActor->GetClampedActorValue(*pinfo));
+        arfCost = MagicFormulas::AdjustMagicSpellCost(apActor, arfCost, index);
+    }
+}
+
 void SpellItem::SetCastingType(MagicSystem::CastingType aeCastingType) {
     data.SetCastingType(aeCastingType);
     MagicItem::SetCastingType(aeCastingType);
@@ -41,6 +60,25 @@ bool SpellItem::QSpellUsageIncreasesSkill() const {
     if ((data.QSpellType() - 2 & ~0x9) == 0 && data.QSpellType() != MagicSystem::ADDICTION)
         bResult = false;
     return bResult;
+}
+
+const ActorValueInfo *SpellItem::GetAssociatedSkill() const {
+    MagicSystem::SpellType kind = data.QSpellType();
+    const ActorValueInfo *association = 0;
+    switch (kind) {
+    case MagicSystem::POWER:
+    case MagicSystem::LESSER_POWER:
+    case MagicSystem::VOICE_POWER:
+        break;
+    default:
+        EffectItem *peffect = const_cast<SpellItem *>(this)->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false);
+        if (peffect) {
+            EffectSetting *definition = peffect->QEffectSetting();
+            association = definition->QAssociatedSkill();
+        }
+        break;
+    }
+    return association;
 }
 
 float SpellItem::GetRange() const {

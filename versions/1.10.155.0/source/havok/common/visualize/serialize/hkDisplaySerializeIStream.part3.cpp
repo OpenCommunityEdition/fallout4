@@ -302,16 +302,3 @@ void* hkResource_getContents(Target_141a95a60* self)
     return vtbl->invoke(self, a, global);
 }
 }   // namespace f4m_141a95a60
-
-// @f4 0x141a95ce0
-// hkIArchive::read8   hkiarchive.inl:12
-namespace f4m_141a95cf0 {
-void hkIArchive_readArrayGeneric(void*, void*, int, int);
-
-int hkIArchive_read8(void* apArg1)
-{
-    unsigned char tmp;
-    hkIArchive_readArrayGeneric(apArg1, &tmp, 1, 1);
-    return tmp;
-}
-}   // namespace f4m_141a95cf0

@@ -44,63 +44,6 @@ uint64_t PlayerRegionState_dtor(uint64_t arg1)
 }
 }   // namespace f4m_140f01a00
 
-// @f4 0x140f01c10
-// PlayerRegionState::GetRegionSoundsCopy   playerregionstate.cpp:343
-namespace f4m_140f01c20 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void BSReadWriteLock_LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void BSReadWriteLock_UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->BSReadWriteLock_UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class TableVisitor;
-
-// A BSTArray of 16-byte entries.
-class TableEntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
-    // so it is declared as not throwing.
-    void BSTArray_CopyTo(TableVisitor& visitor) throw();
-};
-
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x18 behind a reader/writer lock
-// at +0x68 (the same shape as the locked entry list of the 0x140510000 block, other offsets).
-class LockedEntryTable {
-public:
-    void PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor);
-
-    char unk00[0x18];
-    TableEntryArray entries;  // 18
-    char unk30[0x38];
-    BSReadWriteLock lock;     // 68
-};
-
-// Visits every entry while holding the read lock.
-void LockedEntryTable::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor)
-{
-    BSAutoReadLock locker(&lock);
-    entries.BSTArray_CopyTo(visitor);
-}
-}   // namespace f4m_140f01c20
-
 // @f4 0x140f027c0
 // BSTArray<TESRegion *,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::RegionSetIntersectTester>   bstarray.h:676
 namespace f4m_140f027d0 {
@@ -199,33 +142,6 @@ BSContainer::ForEachResult BSTArray_ForEach(RegionArray* array, RegionSetInterse
     return BSContainer::kContinue;
 }
 }   // namespace f4m_140f027d0
-
-// @f4 0x140f02a30
-// PlayerRegionState::`scalar deleting destructor'
-namespace f4m_140f02a40 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PlayerRegionState;
-
-void PlayerRegionState_dtor(PlayerRegionState* object);  // PlayerRegionState's destructor
-
-// src: RTTI (slot 0 of PlayerRegionState's vtable, .?AVPlayerRegionState@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PlayerRegionState* object, unsigned int flags)
-{
-    PlayerRegionState_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140f02a40
 
 // @f4 0x142aacf50
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

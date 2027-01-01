@@ -5,7 +5,6 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyscollider.h"
 #include "gamebryo/corelibs/niparticle/nipsysplanarcollider.h"
-#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 void NiPSysPlanarCollider::CopyMembers(NiPSysPlanarCollider *pkDest, NiCloningProcess &kCloning) {
     NiPSysCollider::CopyMembers(pkDest, kCloning);
@@ -22,17 +21,6 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysPlanarCollider
-
-void NiPSysPlanarCollider::LoadBinary(NiStream &kStream) {
-    NiPSysCollider::LoadBinary(kStream);
-    kStream.ReadLinkID();
-    NiBinaryStream *s = &kStream.Istr();
-    s->Read(&m_fWidth, 4);
-    NiBinaryStream *s2 = &kStream.Istr();
-    s2->Read(&m_fHeight, 4);
-    m_kXAxis.LoadBinary(kStream);
-    m_kYAxis.LoadBinary(kStream);
-}
 
 void NiPSysPlanarCollider::LinkObject(NiStream &kStream) {
     NiPSysCollider::LinkObject(kStream);

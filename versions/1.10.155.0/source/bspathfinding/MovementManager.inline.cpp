@@ -24,6 +24,8 @@ template BSTSmartPointer<MovementArbitrationMaxWeightPoint, ::BSTSmartPointerInt
 template BSTSmartPointer<MovementArbitrationVectorAdd, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementArbitrationVectorAdd *);
 template BSTSmartPointer<MovementMessageBlocked, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageBlocked *);
 template MovementArbitrationAverage<float>::MovementArbitrationAverage();
+template MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::MovementArbitrationMaxWeight();
+template MovementArbitrationMaxWeight<NiPoint3>::MovementArbitrationMaxWeight();
 template MovementArbitrationScheme<float>::MovementArbitrationScheme();
 template MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::MovementArbitrationScheme();
 template MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme();
@@ -37,6 +39,8 @@ template BSTSmartPointer<MovementArbitrationMaxWeightPoint, ::BSTSmartPointerInt
 template BSTSmartPointer<MovementArbitrationVectorAdd, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<MovementMessageBlocked, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template MovementArbitrationAverage<float>::~MovementArbitrationAverage();
+template MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::~MovementArbitrationMaxWeight();
+template MovementArbitrationMaxWeight<NiPoint3>::~MovementArbitrationMaxWeight();
 template MovementArbitrationScheme<float>::~MovementArbitrationScheme();
 template MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::~MovementArbitrationScheme();
 template MovementArbitrationScheme<NiPoint3>::~MovementArbitrationScheme();
@@ -46,6 +50,10 @@ template MovementArbitrationMaxWeightPoint * BSTSmartPointerIntrusiveRefCount<Mo
 template MovementArbitrationVectorAdd * BSTSmartPointerIntrusiveRefCount<MovementArbitrationVectorAdd>::Acquire(MovementArbitrationVectorAdd *);
 template MovementMessageBlocked * BSTSmartPointerIntrusiveRefCount<MovementMessageBlocked>::Acquire(MovementMessageBlocked *);
 template NullMovementSelectIdleResult * BSTSmartPointerIntrusiveRefCount<NullMovementSelectIdleResult>::Acquire(NullMovementSelectIdleResult *);
+template bool MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::Arbitrate(WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>> &, BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool MovementArbitrationMaxWeight<NiPoint3>::Arbitrate(WeightedModifierVisitor<NiPoint3> &, NiPoint3 &);
+template bool MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>>::DoArbitrate(WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>> &, BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool MovementArbitrationMaxWeight<NiPoint3>::DoArbitrate(WeightedModifierVisitor<NiPoint3> &, NiPoint3 &);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationAverageFloat>::Release(MovementArbitrationAverageFloat *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationMaxWeightParameters>::Release(MovementArbitrationMaxWeightParameters *);
 template void BSTSmartPointerIntrusiveRefCount<MovementArbitrationMaxWeightPoint>::Release(MovementArbitrationMaxWeightPoint *);

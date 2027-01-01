@@ -6,6 +6,7 @@ class __declspec(dllexport) hkStopwatch;
 class __declspec(dllexport) hkRemoteObjectProcess;
 class __declspec(dllexport) hkSocket;
 
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -33,6 +34,8 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+float (*phkMath_fabs)(const float) = &hkMath::fabs;
 template void hkArrayUtil::construct<hkVisualDebuggerClient>(hkVisualDebuggerClient *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkVisualDebuggerTrackedObject>(hkVisualDebuggerTrackedObject *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkProcess *>(hkProcess **, int, hkProcess *const *, hkTrait::TraitBool<1>);

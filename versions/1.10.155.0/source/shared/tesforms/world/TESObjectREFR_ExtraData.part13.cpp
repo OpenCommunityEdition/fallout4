@@ -7856,28 +7856,6 @@ DoorTeleportData* GetLinkedTeleportData(DoorTeleportData* apTel)
 }
 }   // namespace f4m_140486730
 
-// @f4 0x140486960
-// TESObjectREFR::IsSkyMarker   tesobjectrefr.h:665
-namespace f4m_140486970 {
-struct Object_140486970
-{
-    char pad00[0x10];
-    uint32_t flags;                 // 0x10
-
-    bool TESObjectREFR_IsMarker();
-    bool TESObjectREFR_IsSkyMarker();
-
-    inline bool HasFlag() const { return (flags >> 13) & 1; }
-};
-
-bool Object_140486970::TESObjectREFR_IsSkyMarker()
-{
-    if (TESObjectREFR_IsMarker() && HasFlag())
-        return true;
-    return false;
-}
-}   // namespace f4m_140486970
-
 // @f4 0x140486cd0
 // BSSimpleList<TESObjectREFR *>::RemoveHead   bssimplelist.inl:190
 namespace f4m_140486ce0 {

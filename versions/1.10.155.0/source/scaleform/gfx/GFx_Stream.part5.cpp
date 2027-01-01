@@ -1939,21 +1939,6 @@ uint32_t GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
 }
 }   // namespace f4m_1422fb5b0
 
-// @f4 0x1422fb5d0
-// Scaleform::GFx::StreamContext::ReadSInt   gfx_streamcontext.h:235
-namespace f4m_1422fb5e0 {
-uint32_t GFx_StreamContext_ReadUInt();
-
-uint32_t GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
-{
-    uint32_t mask = GFx_StreamContext_ReadUInt();
-    uint8_t index = (uint8_t)(bit - 1);
-    if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
-    return mask;
-}
-}   // namespace f4m_1422fb5e0
-
 // @f4 0x1422fb8f0
 // Scaleform::GFx::Stream::ReadStringWithLength   gfx_stream.cpp:364
 namespace f4m_1422fb900 {

@@ -2782,139 +2782,6 @@ unsigned int BSAudioManager_OutstandingIOTasks()
 }
 }   // namespace f4m_141acd610
 
-// @f4 0x141acd8a0
-// BSAudioManager::BSAudioManager   bsaudiomanager.cpp:1161
-namespace f4m_141acd8b0 {
-struct MemoryManager {
-  void MemoryManager_UpdateInitState(int *);
-  void *MemoryManager_Allocate(size_t, unsigned, bool);
-};
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-struct AudioAllocation {
-  static void *operator new(size_t size) throw() {
-    if (DAT_1438cce00 != 2)
-      DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-    return DAT_1438cc980.MemoryManager_Allocate(size, 0, false);
-  }
-};
-struct MessagePool : AudioAllocation {
-  void *free;
-  MessagePool *FreeSoundInfoStack_ctor(unsigned);
-};
-extern MessagePool *DAT_145b0d200;
-struct SoundMessageList : AudioAllocation {
-  void *head;
-  void *tail;
-  SoundMessageList() : head(0), tail(0) {}
-};
-struct SoundMessageStack : AudioAllocation {
-  void *head;
-  void *tail;
-  unsigned count;
-  bool active;
-  SoundMessageStack() : head(0), tail(0), count(0), active(false) {}
-};
-extern unsigned DAT_143841bb0, DAT_143841bb4, DAT_143841bb8, DAT_143841bbc;
-extern unsigned DAT_143841bc0, DAT_143841bc4, DAT_143841bc8;
-struct SoundMap {
-  unsigned long long storage;
-  unsigned flags, capacity, freeCount, freeIndex;
-  void *sentinel;
-  void *allocator;
-  void *entries;
-  SoundMap(void *end)
-      : capacity(0), freeCount(0), freeIndex(0), sentinel(end), entries(0) {}
-};
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-struct SyncFamilies {
-  BSTArrayHeapAllocator storage;
-  BSTArrayBase count;
-  SyncFamilies() {
-    BSTArrayHeapAllocator_ctor(&storage);
-    BSTArrayBase_ctor(&count);
-  }
-};
-struct BSFixedString {
-  const char *text;
-  void BSFixedString_ctor();
-};
-extern void BSAudioCallbacks_DoNothingPostProcessFunc();
-struct BSAudioCallbacks {
-  void *byID;
-  void *byName;
-  void (*postProcess)();
-  BSAudioCallbacks() : byID(0), byName(0), postProcess(BSAudioCallbacks_DoNothingPostProcessFunc) {}
-};
-struct BSAudioInit {
-  BSAudioCallbacks callbacks;
-  BSFixedString systemName, missingAssetSoundFile;
-  void *io;
-  unsigned initialCacheSize, maxAudioCacheSize, maxSizeForCachedSound,
-      audioHWThread, streamingThreshold;
-  float defaultMasterVolume;
-  bool runDisabled, enableAudioCache, enableAsyncLoads;
-  BSAudioInit() {
-    systemName.BSFixedString_ctor();
-    missingAssetSoundFile.BSFixedString_ctor();
-    io = 0;
-    initialCacheSize = 0;
-    maxAudioCacheSize = 0;
-    maxSizeForCachedSound = 0;
-    audioHWThread = 0;
-    streamingThreshold = ~0u;
-    defaultMasterVolume = 1;
-    runDisabled = false;
-    enableAudioCache = false;
-    enableAsyncLoads = false;
-  }
-};
-class BSAudioManager {
-  int messageListIndex, messageProcessingListIndex;
-  SoundMessageList *messages[2];
-  SoundMessageStack *freeMessages;
-  SoundMessageStack *garbageMessages;
-  SoundMap soundMap, soundStateMap, movingRefrMap, outputOverrideMap,
-      opmFrequencyOverrideMap, multisoundMap, locationOverrideMap;
-  SyncFamilies syncManager;
-  void *cachedSoundList;
-  unsigned currentCacheSize, audioThreadID;
-  void *updateThread;
-  unsigned audioThreadSleepTime, audioHWThread;
-  BSAudioInit initSettings;
-  unsigned audioCacheSize, maxAudioCacheSize, maxSizeForCachedSound, stateFlags;
-  float masterVolume;
-  unsigned char asyncPriorityThreshold;
-  float invSpeedInUnitsPerMS;
-  BSAudioCallbacks audioCallbacks;
-
-public:
-  BSAudioManager();
-};
-
-// src: BSAudioManager member layout and audio initialization caller
-BSAudioManager::BSAudioManager()
-    : messageListIndex(0), messageProcessingListIndex(1),
-      soundMap(&DAT_143841bb0), soundStateMap(&DAT_143841bb4),
-      movingRefrMap(&DAT_143841bb8), outputOverrideMap(&DAT_143841bbc),
-      opmFrequencyOverrideMap(&DAT_143841bc0), multisoundMap(&DAT_143841bc4),
-      locationOverrideMap(&DAT_143841bc8), cachedSoundList(0),
-      currentCacheSize(0), audioThreadID(0), updateThread(0),
-      audioThreadSleepTime(1), audioHWThread(0), audioCacheSize(0),
-      maxAudioCacheSize(0), maxSizeForCachedSound(0), stateFlags(0),
-      masterVolume(0), asyncPriorityThreshold(64),
-      invSpeedInUnitsPerMS(1.0f / 24.0f) {
-  void *buffer = AudioAllocation::operator new(sizeof(MessagePool));
-  DAT_145b0d200 =
-      buffer ? static_cast<MessagePool *>(buffer)->FreeSoundInfoStack_ctor(256) : 0;
-  for (unsigned i = 0; i < 2; ++i)
-    messages[i] = new SoundMessageList;
-  freeMessages = new SoundMessageStack;
-  garbageMessages = new SoundMessageStack;
-}
-}   // namespace f4m_141acd8b0
-
 // @f4 0x141ad0a30
 // BSAudioManager::DropOrDeferMessage   bsaudiomanager.cpp:2506
 namespace f4m_141ad0a40 {
@@ -9307,41 +9174,6 @@ Object* BSAudioInit_op_assign(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_141adf8b0
 
-// @f4 0x141adf930
-// BSSoundMessage::operator=   bssoundmessage.h:79
-namespace f4m_141adf940 {
-struct Flags_141adf940 {
-    uint32_t low31 : 31;
-    uint32_t high : 1;
-};
-
-struct Node_141adf940 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t field10;
-    uint64_t field18;
-    uint64_t sub20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t field38;
-    Flags_141adf940 field3c;
-};
-
-void BSSoundMessage_SetSPData(Node_141adf940* self, uint64_t* sub);
-
-Node_141adf940* BSSoundMessage_op_assign(Node_141adf940* self, Node_141adf940* other)
-{
-    self->field3c.low31 = other->field3c.low31;
-    self->field3c.high = other->field3c.high;
-    self->field38 = other->field38;
-    self->field10 = other->field10;
-    self->field18 = other->field18;
-    BSSoundMessage_SetSPData(self, &other->sub20);
-    memcpy_s(self, 12, other, 12);
-    return self;
-}
-}   // namespace f4m_141adf940
-
 // @f4 0x141ae0090
 // BSTScrapSet<BSGameSound *>::SetForEachConstShimFunctor<<lambda_971cc72a4f050b4f99a64069be6395d3> >::operator()   bstscrapset.h:125
 namespace f4m_141ae00a0 {
@@ -10331,65 +10163,6 @@ bool BSTScatterTableBase_GetAtImpl_14(HashTable* table, const uint32_t* key, voi
 }
 }   // namespace f4m_141ae4130
 
-// @f4 0x141ae4300
-// `anonymous namespace'::AudioLoadTask::GetDescription   bsaudiomanager.cpp:226
-namespace f4m_141ae4310 {
-struct Object_141ae4310
-{
-    uint64_t unk00;                   
-    uint64_t unk08;                   
-    uint64_t unk10;                   
-    uint64_t unk18;                   
-    uint64_t unk20;                   
-    uint64_t unk28;                   
-    uint64_t unk30;                   
-    uint64_t unk38;                   
-    uint64_t unk40;                   
-    uint64_t unk48;                   
-    uint64_t unk50;                   
-    uint64_t unk58;                   
-    uint64_t unk60;                   
-};
-
-struct Object2_141ae4310
-{
-    void* unk00;                      
-};
-
-extern Object2_141ae4310 DAT_1458d4170;
-extern uint32_t DAT_1458d4178;
-extern char DAT_142c4bb83[];
-extern uint64_t QEmptyString_2_destroy_empty;
-extern char DAT_142c52d90[];
-extern char DAT_142e09200[];
-
-void BSFixedString_ctor_2(void* object, const char* text);
-void atexit_f(void* arg);
-const char* BSFixedString_QString(void* str);
-int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
-
-bool AudioLoadTask_GetDescription(Object_141ae4310* task, char* buffer, uint32_t size)
-{
-    const char* name;
-    if (task->unk60 != 0)
-    {
-        if ((DAT_1458d4178 & 1) == 0)
-        {
-            DAT_1458d4178 |= 1;
-            BSFixedString_ctor_2(&DAT_1458d4170, DAT_142c4bb83);
-            atexit_f(&QEmptyString_2_destroy_empty);
-        }
-        name = BSFixedString_QString(&DAT_1458d4170);
-    }
-    else
-    {
-        name = DAT_142c52d90;
-    }
-    FormatTextBuffer(buffer, size, DAT_142e09200, name);
-    return false;
-}
-}   // namespace f4m_141ae4310
-
 // @f4 0x141ae4620
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,`anonymous namespace'::SndCallbackEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAlloc   bstscattertable.h:236
 namespace f4m_141ae4630 {
@@ -10650,36 +10423,6 @@ void* BSGameSound_GetSize(const Owner_141ae4b20* owner)
 }
 }   // namespace f4m_141ae4b20
 
-// @f4 0x141ae4b40
-// BSGameSound::GetSoundHash   bsgamesound.h:422
-namespace f4m_141ae4b50 {
-// src: reasoned layout: a 64-bit id stored as two 32-bit halves
-struct Object_141ae4b50 {
-    char unk00[0x48];
-    unsigned int low;   // 48
-    unsigned int unk4c; // 4c
-    unsigned int high;  // 50
-};
-
-// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
-unsigned long long BSGameSound_GetSoundHash(const Object_141ae4b50* object)
-{
-    return ((unsigned long long)object->high << 32) | object->low;
-}
-}   // namespace f4m_141ae4b50
-
-// @f4 0x141ae4bb0
-// BSSoundMessage::GetVector3   bssoundmessage.h:73
-namespace f4m_141ae4bc0 {
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4And8To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
-    return dest;
-}
-}   // namespace f4m_141ae4bc0
-
 // @f4 0x141ae4c10
 // BSGameSound::HasQueuedMessages   bsgamesound.h:136
 namespace f4m_141ae4c20 {
@@ -10796,28 +10539,6 @@ bool Object_141ae55c0::BSGameSound_MatchesSoundHash(uint64_t id) const
     return id == (((uint64_t)idHigh << 32) | idLow);
 }
 }   // namespace f4m_141ae55c0
-
-// @f4 0x141ae5c50
-// BSGameSound::QDebugIdentifier   bsgamesound.h:144
-namespace f4m_141ae5c60 {
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void QEmptyString_2_destroy_empty_2();
-
-void* BSGameSound_QDebugIdentifier()
-{
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 = DAT_1458d4178 | 1;
-        BSFixedString_ctor_2(DAT_1458d4170, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty_2);
-    }
-    return DAT_1458d4170;
-}
-}   // namespace f4m_141ae5c60
 
 // @f4 0x141ae6a80
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,`anonymous namespace'::SndCallbackEntry,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocat   bstscattertable.h:916
@@ -12786,67 +12507,6 @@ void BSTScatterTableBase_SetAtImpl_26(HashMap_141aea7f0* map, const uint32_t* ke
 }
 }   // namespace f4m_141aea7f0
 
-// @f4 0x141aeabb0
-// BSSoundMessage::SetSPData   bssoundmessage.h:66
-namespace f4m_141aeabc0 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141aeabc0_6e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t NiObjectGarbage_Add(uint64_t);
-class DispatchInterface141aeabc0_44 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t BSSoundMessage_SetSPData(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (!(value151 == 0)) {
-        outputValue1 = value151;
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
-        NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint64_t value491 = outputValue1;
-        if (!(value491 == 0)) {
-            const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
-            if (!(atomicValue591 != 0)) {
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
-                reinterpret_cast<DispatchInterface141aeabc0_44*>(value491)->Invoke();
-            }
-        }
-    }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value711 == value751) {
-        return value751;
-    } else {
-        if (!(value751 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value751;
-        if (value711 == 0) {
-            return value751;
-        } else {
-            const uint32_t atomicValue1011 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
-            if (atomicValue1011 != 0) {
-                return value751;
-            } else {
-                const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface141aeabc0_6e*>(value711)->Invoke();
-                return callResult1101;
-            }
-        }
-    }
-}
-}   // namespace f4m_141aeabc0
-
 // @f4 0x141aeae00
 // BSTScatterTableDefaultKVStorage<unsigned int,BSTSmartPointer<`anonymous namespace'::CategoryChangeCrossfade,BSTSmartPointerIntrusiveRefCount> >::SetValue   bstscattertable.h:1617
 namespace f4m_141aeae10 {
@@ -13155,26 +12815,3 @@ bool ShouldCache_f(Unk141aeb330Obj* obj, unsigned int limit)
 	return false;
 }
 }   // namespace f4m_141aeb330
-
-// @f4 0x142aeb3f0
-// `anonymous namespace'::`dynamic initializer for 'NullMessageC''   bsaudiomanager.cpp:737
-namespace f4m_142aeb400 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float NullMessageC_f;
-extern float DAT_145c08da8;
-extern float DAT_145b0d2a4;
-extern float DAT_145b0d2a8;
-void destroy_NullMessageC();
-void atexit_f(void*);
-
-void init_NullMessageC()
-{
-	float v0 = DAT_145c08da4;
-	NullMessageC_f = NiPoint3_ZERO;
-	float v1 = DAT_145c08da8;
-	DAT_145b0d2a4 = v0;
-	DAT_145b0d2a8 = v1;
-	atexit_f(destroy_NullMessageC);
-}
-}   // namespace f4m_142aeb400

@@ -983,15 +983,6 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 }
 }   // namespace f4m_1409c97f0
 
-// @f4 0x1409c98b0
-// `anonymous namespace'::FindReferenceCountedPerk   perks.cpp:156
-namespace f4m_1409c98c0 {
-bool FindReferenceCountedPerk_f(void** slot, void* value)
-{
-    return *slot == value;
-}
-}   // namespace f4m_1409c98c0
-
 // @f4 0x1409c9b60
 // `anonymous namespace'::CheckAllocArray<PerkRankData *>   perks.cpp:63
 namespace f4m_1409c9b70 {

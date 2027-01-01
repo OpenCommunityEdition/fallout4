@@ -1,9 +1,19 @@
+#include "bscore/bstarray.h"
+#include "bsmain/iomanager.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenmanager.local.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/facegen/bsfacegenutils.h"
 #include "shared/tesforms/character/tesnpc.h"
+
+extern IOManager *pIOManager;
 
 SettingT<INISettingCollection> BSFaceGenManager::bUseFaceGenPreprocessedHeads("bUseFaceGenPreprocessedHeads:General", true);
 SettingT<INISettingCollection> BSFaceGenManager::bDisableCustomFaceGeneration("bDisableCustomFaceGeneration:General", false);
@@ -25,9 +35,53 @@ ApplyCharGenMorphFunctor::ApplyCharGenMorphFunctor(BSFaceGenNiNode *apHeadNode, 
 
 }  // namespace
 
+const NiPoint3 &BSFaceGenManager::GetCameraPosition() const {
+    return *(pWorldCamera ? &pWorldCamera->GetWorldLocation() : &NiPoint3::ZERO);
+}
+
+void BSFaceGenManager::QueueCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObject *ap3D, bool abUpdateBodyTint, bool abInitialize,
+    BSFaceGenPendingHeadData *apPendingHeadData, const BSTSmartPointer<BSFaceGenUtils::FaceGenData> &aspFaceGenData) {
+    QueueCustomizationTexturesForNPC(apNPC, ap3D, abUpdateBodyTint, abInitialize, apPendingHeadData, 0, 0, 0, aspFaceGenData);
+}
+
+void BSFaceGenManager::QueueCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObject *ap3D, bool abUpdateBodyTint, bool abInitialize,
+    void (*apOnQueued)(void *), void (*apOnFinish)(void *), void *apData,
+    const BSTSmartPointer<BSFaceGenUtils::FaceGenData> &aspFaceGenData) {
+    QueueCustomizationTexturesForNPC(apNPC, ap3D, abUpdateBodyTint, abInitialize, 0, apOnQueued, apOnFinish, apData, aspFaceGenData);
+}
+
+void BSFaceGenManager::QueueCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObject *ap3D, bool abUpdateBodyTint, bool abInitialize,
+    const BSTSmartPointer<BSFaceGenUtils::FaceGenData> &aspFaceGenData) {
+    QueueCustomizationTexturesForNPC(apNPC, ap3D, abUpdateBodyTint, abInitialize, 0, 0, 0, 0, aspFaceGenData);
+}
+
 void BSFaceGenManager::SignalFinishUpdateCustomization(const BSFaceGenManager::PendingCustomizationData &arData) {
     if (arData.spPendingHeadData)
         arData.spPendingHeadData->SetCustomizationPending(false);
     if (arData.pOnFinish)
         arData.pOnFinish(arData.pOnFinishData);
+}
+
+unsigned int BSFaceGenManager::GetNextPreloadingIndex(unsigned int aCurrent) {
+    if (uiCurrentPresetPreloading == 4294967294)
+        return uiPresetPreloadingPivot;
+    if (uiPresetPreloadingPivot && aCurrent > uiPresetPreloadingPivot && aCurrent)
+        return aCurrent - 1;
+    uiPresetPreloadingPivot = 0;
+    if (aCurrent < CachedNPCsA.QSize() - 1)
+        return aCurrent + 1;
+    return 0xFFFFFFFF;
+}
+
+void BSFaceGenPendingHeadData::DoOnChildrenFinished() {
+    if (GetTaskPending())
+        pIOManager->AddTask(this);
+}
+
+void BSFaceGenPendingHeadData::DoOnTaskFinished() {
+    pIOManager->AddPostProcessTask(this);
+}
+
+bool BSFaceGenPendingHeadData::TryCompleteTask() {
+    return UpdateLoadState();
 }

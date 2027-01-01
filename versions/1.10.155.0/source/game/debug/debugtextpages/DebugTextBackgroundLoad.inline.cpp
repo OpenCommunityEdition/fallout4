@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) IOManager;
+class __declspec(dllexport) TESObjectCELL;
 #endif
 
 #ifdef BETAVERSION
@@ -19,5 +20,6 @@ class __declspec(dllexport) IOManager;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #endif
 

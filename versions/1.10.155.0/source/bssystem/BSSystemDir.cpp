@@ -2,9 +2,9 @@
 #include "bssystem/bssystemfile.h"
 
 BSSystemDir::BSSystemDir(const char *apcPath) {
-    BSSystemFile::ErrorCode eValue = DoOpen(apcPath);
+    BSSystemFile::ErrorCode eDoOpen = DoOpen(apcPath);
     uiEntryPos = 0;
-    eLastError = eValue;
+    eLastError = eDoOpen;
 }
 
 BSSystemDir::~BSSystemDir() {

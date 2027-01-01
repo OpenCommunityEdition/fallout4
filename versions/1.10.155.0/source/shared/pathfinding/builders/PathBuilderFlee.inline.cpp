@@ -3,6 +3,7 @@
 struct __declspec(dllexport) BSNavmeshEdgeHandle;
 struct __declspec(dllexport) BSNavmeshEdgeLocation;
 struct __declspec(dllexport) BSNavmeshTriHandle;
+class __declspec(dllexport) BSPathingNode;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
@@ -11,6 +12,7 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"

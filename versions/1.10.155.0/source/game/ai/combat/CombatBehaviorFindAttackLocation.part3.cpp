@@ -11,44 +11,6 @@
 #include <emmintrin.h>
 #include <cstdint>
 
-// @f4 0x1411081e0
-// CombatPathingGoalPolicyFindAttackLocation::GetHeuristic   combatbehaviorfindattacklocation.cpp:308
-namespace f4m_1411081f0 {
-struct Cls_1411081f0 {
-    uint8_t unk00[0x18];
-    float unk18;
-    float unk1c;
-    float unk20;
-    uint8_t unk24[0xc];
-    float unk30;
-    float unk34;
-};
-
-struct Cls_1411081f0_b {
-    uint8_t unk00[0x10];
-    float unk10;
-    float unk14;
-    float unk18;
-};
-
-extern "C" float CombatPathingGoalPolicyFindAttackLocation_GetHeuristic(const Cls_1411081f0* self, const Cls_1411081f0_b* other)
-{
-    float dx = other->unk10 - self->unk18;
-    float dy = other->unk14 - self->unk1c;
-    float dz = other->unk18 - self->unk20;
-    float distSq = dy * dy + dx * dx + dz * dz;
-    float inner = self->unk30;
-    if (distSq < inner * inner) {
-        return inner - sqrtf(distSq);
-    }
-    float outer = self->unk34;
-    if (distSq > outer * outer) {
-        return sqrtf(distSq) - outer;
-    }
-    return 0.0f;
-}
-}   // namespace f4m_1411081f0
-
 // @f4 0x141109610
 // CombatBehaviorFindHoldPositionAttackLocation::Enter   combatbehaviorfindattacklocation.cpp:594
 namespace f4m_141109620 {

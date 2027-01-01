@@ -2,11 +2,20 @@
 #include "bscore/bsreadwritelock.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementagent.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/itweenernodefollowersetup.h"
 #include "game/ai/movement/movementtweeneragentnodefollower.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+const BSFixedString ITweenerNodeFollowerSetup::TypeString("ITweenerNodeFollowerSetup");
+
+namespace {
+
+AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower> autoRegisterMovementTweenerAgentNodeFollower(MovementTweenerAgentNodeFollower::QClassAgentType(), MovementTweenerAgentNodeFollower::QClassAgentSaveType());
+
+}  // namespace
 
 void MovementTweenerAgentNodeFollower::RegisterWithController(IMovementControllerRegisterInterface &arRegisterInterface) {
     pRegisterInterface = &arRegisterInterface;

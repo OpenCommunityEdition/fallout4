@@ -1,7 +1,6 @@
 {
 "2": {
 "?BGSBipedObjectForm_CopyComponent@f4m_140138a40@@YAX_K0@Z": "?CopyComponent@BGSBipedObjectForm@@UEAAXPEAVBaseFormComponent@@@Z",
-"?BGSBipedObjectForm_FillsBipedSlot@BitSet@f4m_140138aa0@@QEBA_NH@Z": "?FillsBipedSlot@BGSBipedObjectForm@@UEBA_NW4BIPED_OBJECT@@@Z",
 "?BGSBipedObjectForm_GetFormAsBipedObject@f4m_140138b20@@YAPEAXPEAX@Z": "?GetFormAsBipedObject@BGSBipedObjectForm@@SAPEBV1@PEBVTESForm@@@Z",
 "?BSPointerHandleManager_HandleManagerLock@f4m_1429aa7f0@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_1429aa7f0@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",

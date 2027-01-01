@@ -35,5 +35,14 @@
 "NiParticleMeshes_ctor_2": "??0NiParticleMeshes@@IEAA@XZ",
 "NiParticles_ctor": "??0NiParticles@@QEAA@PEAVNiParticlesData@@@Z",
 "NiParticles_ctor_2": "??0NiParticles@@IEAA@XZ"
+},
+"2": {
+"?NiParticleMeshes_UpdateDownwardPass@f4m_141bd42f0@@YAXPEAX0@Z": "?UpdateDownwardPass@NiParticleMeshes@@UEAAXAEAVNiUpdateData@@I@Z",
+"BSGeometry_UpdateDownwardPass": "?UpdateDownwardPass@BSGeometry@@UEAAXAEAVNiUpdateData@@I@Z",
+"DAT_142e1a618": "??_7NiParticleMeshes@@6B@",
+"NiParticleMeshes_ctor": "??0NiParticleMeshes@@QEAA@PEAVNiParticleMeshesData@@@Z",
+"NiParticleMeshes_ctor_2": "??0NiParticleMeshes@@IEAA@XZ",
+"NiParticles_ctor": "??0NiParticles@@QEAA@PEAVNiParticlesData@@@Z",
+"NiParticles_ctor_2": "??0NiParticles@@IEAA@XZ"
 }
 }

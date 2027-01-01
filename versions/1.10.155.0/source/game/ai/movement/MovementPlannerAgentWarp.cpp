@@ -1,11 +1,16 @@
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementplannerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/movement/movementplanneragentwarp.h"
 
+const BSFixedString IMovementSetWarp::TypeString("IMovementSetWarp");
+
 namespace {
 
+AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp> autoRegisterMovementPathManagerAgentFailSafeWarp(MovementPlannerAgentWarp::QClassAgentType(), MovementPlannerAgentWarp::QClassAgentSaveType());
 SettingT<INISettingCollection> bWarpOnConsecutiveFailuresSC("bWarpOnConsecutiveFailures:Pathfinding", true);
 SettingT<INISettingCollection> iWarpMaxPathFailureCountSC("iWarpMaxPathFailureCount:Pathfinding", 3);
 SettingT<INISettingCollection> fWarpRequestActorRadiusSC("fWarpRequestActorRadius:Pathfinding", 5.0f);
@@ -52,3 +57,7 @@ void MovementPlannerAgentWarp::Kill() {
 }
 
 void MovementPlannerAgentWarp::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
+
+void MovementPlannerAgentWarp::OnCommandModeTravel() {
+    uiPathFailureCount = 0;
+}

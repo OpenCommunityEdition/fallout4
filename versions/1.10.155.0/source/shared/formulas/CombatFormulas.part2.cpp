@@ -9,27 +9,6 @@
 #include <emmintrin.h>
 #include "Setting.h"
 
-// @f4 0x1406601e0
-// CombatFormulas::CalcExplosionStagger   combatformulas.cpp:1837
-namespace f4m_1406601f0 {
-uint64_t CombatFormulas_CalcStagger(uint32_t, uint64_t, uint32_t, uint64_t);
-
-extern float DAT_143729198;
-
-uint64_t CombatFormulas_CalcExplosionStagger(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x140);
-    if (!(value1 == 0)) {
-        const float value2 = DAT_143729198;
-        if (!(!(arg3 > value2))) {
-            return CombatFormulas_CalcStagger(0, arg1, value1, arg4);
-        }
-        return static_cast<uint64_t>(0);
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_1406601f0
-
 // @f4 0x140660210
 // CombatFormulas::CalcStagger   combatformulas.cpp:1850
 namespace f4m_140660220 {
@@ -403,30 +382,6 @@ float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSA
 }
 }   // namespace f4m_140660370
 
-// @f4 0x1406604b0
-// CombatFormulas::CalcBlockActionPointsDrain   combatformulas.cpp:2296
-namespace f4m_1406604c0 {
-extern "C" float DAT_143728d30;
-extern "C" float DAT_143728d18;
-extern "C" float DAT_143728d48;
-
-struct FUN_1406604c0_Struct {
-    uint8_t unk00[0x94];
-    float unk94;
-    uint8_t unk98[0x08];
-    float unka0;
-    uint8_t unka4[0x08];
-    int32_t unkac;
-};
-
-extern "C" float CombatFormulas_CalcBlockActionPointsDrain(FUN_1406604c0_Struct* self)
-{
-    float a = self->unka0 * self->unk94;
-    float b = (float)self->unkac * DAT_143728d30 + DAT_143728d48;
-    return a * DAT_143728d18 + b;
-}
-}   // namespace f4m_1406604c0
-
 // @f4 0x1406604f0
 // CombatFormulas::CheckKnockdown   combatformulas.cpp:1882
 namespace f4m_140660500 {
@@ -619,27 +574,6 @@ float EvaluateOptionalObjectInterface(void *object) {
   return 0.0f;
 }
 }   // namespace f4m_140660980
-
-// @f4 0x140660c70
-// CombatFormulas::GetScreenSplatterCount   combatformulas.cpp:1157
-namespace f4m_140660c80 {
-extern float DAT_143728298;
-extern float DAT_143728250;
-extern float DAT_143728280;
-extern float DAT_143728268;
-
-float BSRandom_Float(float lo, float hi);
-
-int CombatFormulas_GetScreenSplatterCount(float level)
-{
-    float range = DAT_143728298;
-    float offset = DAT_143728250;
-    float base = DAT_143728280 * level + DAT_143728268;
-    float rnd = BSRandom_Float(-range, range);
-    int value = (int)((base + offset) + rnd);
-    return value < 0 ? 0 : value;
-}
-}   // namespace f4m_140660c80
 
 // @f4 0x140662200
 // `anonymous namespace'::GetResistanceFactors   combatformulas.cpp:1611
@@ -1277,53 +1211,6 @@ int GetCount_2(int64_t *arg1,uint64_t arg2)
   return value5;
 }
 }   // namespace f4m_140663270
-
-// @f4 0x1406633f0
-// TESObjectWEAP::GetFireTime   tesobjectweap.h:545
-namespace f4m_140663400 {
-// The default value.  src: reasoned name
-extern "C" float TESObjectWEAP_fDefaultFireSeconds;
-
-// The value holder.  src: reasoned name
-struct Holder
-{
-    char pad000[8];
-    float m_f8;   // 0x08
-};
-
-// The optional source.  src: reasoned name
-struct Some
-{
-    char pad000[0x98];
-    Holder* m_p98;   // 0x98
-    char pad0a0[0x28];
-    float m_fC8;     // 0xc8
-};
-
-// The owner.  src: reasoned name
-struct Self
-{
-    char pad000[0x230];
-    Holder* m_p230;   // 0x230
-    char pad238[0x28];
-    float m_f260;     // 0x260
-};
-
-// Picks the value and divides it by the matching scale.
-// src: reasoned name
-float TESObjectWEAP_GetFireTime(Self* self, Some* a2)
-{
-    float v = TESObjectWEAP_fDefaultFireSeconds;
-
-    if (a2 != NULL && a2->m_p98 != NULL)
-        v = a2->m_p98->m_f8;
-    else if (self->m_p230 != NULL)
-        v = self->m_p230->m_f8;
-
-    float d = (a2 != NULL) ? a2->m_fC8 : self->m_f260;
-    return v / d;
-}
-}   // namespace f4m_140663400
 
 // @f4 0x140663550
 // NiMax   nimath.inl:142

@@ -16,5 +16,15 @@
 "BGSSaveGameBuffer_SaveDataEndian": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
 "BGSSaveGameBuffer_SaveFormID": "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ"
+},
+"3": {
+"?BGSAIWorldLocationInteriorCell_Allocate@f4m_140007540@@YAPEAXPEAX@Z": "?Allocate@BGSAIWorldLocationInteriorCell@@SAPEAV1@PEAVTESObjectCELL@@@Z",
+"?BGSAIWorldLocationInteriorCell_LocFactory@f4m_140007540@@3PEAVProvider@1@EA": "?LocFactory@BGSAIWorldLocationInteriorCell@@1PEBU?$IBSTCreator@VIAIWorldLocation@@@@EB",
+"?TESObjectCELL_DetermineCOCPlacement@f4m_140007540@@YAXPEAXPEAVNiPoint3@@1@Z": "?DetermineCOCPlacement@TESObjectCELL@@QEAAXAEAVNiPoint3@@0@Z",
+"BGSAIWorldLocation_dtor": "??1BGSAIWorldLocation@@UEAA@XZ",
+"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"BGSSaveGameBuffer_SaveDataEndian": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+"BGSSaveGameBuffer_SaveFormID": "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ"
 }
 }

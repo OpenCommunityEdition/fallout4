@@ -12,45 +12,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140f5fa70
-// DetectionManager::Create   detectionmanager.cpp:51
-namespace f4m_140f5fa80 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-struct MemoryScope {
-    explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS) { etMemContextS = value; }
-    ~MemoryScope() throw() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct Object_140f5fa80;
-Object_140f5fa80* DetectionManager_ctor(void* memory) throw();
-extern Object_140f5fa80* pDetectionManager;
-
-void DetectionManager_Create()
-{
-    Object_140f5fa80* object;
-    {
-        MemoryScope scope(0x56);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        void* memory = ((MemoryManager*)&DAT_1438cc980)->Allocate(0x50, 0, false);
-        object = memory ? DetectionManager_ctor(memory) : 0;
-    }
-    pDetectionManager = object;
-}
-}   // namespace f4m_140f5fa80
-
 // @f4 0x140f5fb10
 // DetectionManager::Destroy   detectionmanager.cpp:59
 namespace f4m_140f5fb20 {

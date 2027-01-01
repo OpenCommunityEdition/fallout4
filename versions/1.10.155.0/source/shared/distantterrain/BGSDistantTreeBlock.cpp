@@ -49,21 +49,6 @@ void BGSDistantTreeBlock::CullTrees(bool abCull) {
     }
 }
 
-void BGSDistantTreeBlock::CompressInstance(const BGSDistantTreeBlock::StoredInstanceData &aSourceInstance,
-    BGSDistantTreeBlock::InstanceData &aDestInstance) {
-    unsigned short r0 = BSUtilities::ConvertFloatToHalf(aSourceInstance.Pos.x);
-    aDestInstance.x = r0;
-    unsigned short r1 = BSUtilities::ConvertFloatToHalf(aSourceInstance.Pos.y);
-    aDestInstance.y = r1;
-    unsigned short r2 = BSUtilities::ConvertFloatToHalf(aSourceInstance.Pos.z);
-    aDestInstance.z = r2;
-    unsigned short r3 = BSUtilities::ConvertFloatToHalf(aSourceInstance.fScale);
-    aDestInstance.fScale = r3;
-    aDestInstance.fRotZ = BSUtilities::ConvertFloatToHalf(aSourceInstance.fRotZ);
-    aDestInstance.id = aSourceInstance.id;
-    aDestInstance.bHidden = aSourceInstance.bHidden;
-}
-
 void BGSDistantTreeBlock::ExpandInstance(const BGSDistantTreeBlock::InstanceData &aSourceInstance,
     BGSDistantTreeBlock::StoredInstanceData &aDestInstance) {
     aDestInstance.Pos.x = BSUtilities::ConvertHalfToFloat(aSourceInstance.x);

@@ -158,12 +158,24 @@ template NiPointer<BSNavmeshObstacleData>::NiPointer();
 template NiPointer<BSNavmeshReferenceObstacleArray>::NiPointer(NiPointer<BSNavmeshReferenceObstacleArray> const &);
 template NiPointer<BSNavmeshReferenceObstacleArray>::NiPointer(BSNavmeshReferenceObstacleArray *);
 template NiPointer<BSNavmeshReferenceObstacleArray>::NiPointer();
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, ::BSTSetKeyValuePolicy> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<bhkNPCollisionObject const *, NiPointer<BSNavmeshObstacleData>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, ObstacleTaskData *, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
+#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, ::BSTScatterTableDefaultKVStorage> const *);
+#endif
 template BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<bhkNPCollisionObject const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::~BSTArray();

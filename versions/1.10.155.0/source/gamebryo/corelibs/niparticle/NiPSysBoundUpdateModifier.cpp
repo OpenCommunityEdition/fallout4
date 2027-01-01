@@ -44,20 +44,6 @@ NiObject *NiPSysBoundUpdateModifier::CreateObject() {
     return new NiPSysBoundUpdateModifier;
 }
 
-void NiPSysBoundUpdateModifier::LoadBinary(NiStream &kStream) {
-    NiPSysModifier::LoadBinary(kStream);
-    if (kStream.GetFileVersion() <= 167837796) {
-        short skip;
-        NiBinaryStream *s = &kStream.Istr();
-        s->Read(&skip, 2);
-        SetUpdateSkip(skip);
-    } else {
-        NiBinaryStream *s2 = &kStream.Istr();
-        s2->Read(&m_sUpdateSkip, 2);
-        SetUpdateSkip(m_sUpdateSkip);
-    }
-}
-
 void NiPSysBoundUpdateModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
 }
@@ -70,12 +56,4 @@ void NiPSysBoundUpdateModifier::SaveBinary(NiStream &kStream) {
     NiPSysModifier::SaveBinary(kStream);
     NiBinaryStream *pBinaryStream = &kStream.Ostr();
     pBinaryStream->Write(&m_sUpdateSkip, 2);
-}
-
-bool NiPSysBoundUpdateModifier::IsEqual(NiObject *pkObject) {
-    if (!NiPSysModifier::IsEqual(pkObject))
-        return false;
-    if (static_cast<unsigned short>(static_cast<NiPSysBoundUpdateModifier *>(pkObject)->m_sUpdateSkip) != static_cast<unsigned short>(m_sUpdateSkip))
-        return false;
-    return true;
 }

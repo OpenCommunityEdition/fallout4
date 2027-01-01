@@ -1,12 +1,39 @@
+#include <float.h>
 #include <math.h>
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "game/ai/detection/detectiondefs.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/actorvalueowner.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/formulas/aiformulas.h"
 #include "shared/formulas/aiformulas.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
 
+extern SettingT<GameSettingCollection> fFollowSlowdownZoneWidth;
+extern SettingT<GameSettingCollection> fFollowStopZoneMinMult;
+extern SettingT<GameSettingCollection> fSneakDistanceAttenuationExponent;
+extern SettingT<GameSettingCollection> fSneakVisualBaseValue;
+extern SettingT<GameSettingCollection> fSneakSoundBaseValue;
+extern SettingT<GameSettingCollection> fSneakDetectionSizeLarge;
+extern SettingT<GameSettingCollection> fSneakDetectionSizeNormal;
+extern SettingT<GameSettingCollection> fSneakDetectionSizeSmall;
+extern SettingT<GameSettingCollection> fSneakDetectionSizeVeryLarge;
+extern SettingT<GameSettingCollection> fSneakExteriorDistanceMult;
+extern SettingT<GameSettingCollection> fSneakFlyingDistanceMult;
+extern SettingT<GameSettingCollection> fSneakLargeActorDistanceMult;
+extern SettingT<GameSettingCollection> fSneakMaxDistance;
+extern SettingT<GameSettingCollection> fSneakTargetObservedDistanceMult;
+extern SettingT<GameSettingCollection> iSoundLevelLoud;
+extern SettingT<GameSettingCollection> iSoundLevelNormal;
+extern SettingT<GameSettingCollection> iSoundLevelQuiet;
+extern SettingT<GameSettingCollection> iSoundLevelSilent;
+extern SettingT<GameSettingCollection> iSoundLevelVeryLoud;
+extern SettingT<GameSettingCollection> fWaterKnockdownSizeLarge;
+extern SettingT<GameSettingCollection> fWaterKnockdownSizeNormal;
+extern SettingT<GameSettingCollection> fWaterKnockdownSizeSmall;
+extern SettingT<GameSettingCollection> fWaterKnockdownSizeVeryLarge;
 extern SettingT<GameSettingCollection> fBleedoutRate;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMin;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMax;
@@ -578,6 +605,114 @@ float AiFormulas::RandomHour(float afMin, float afMax) {
 
 SettingT<GameSettingCollection> fPlayerDetectionSneakBase("fPlayerDetectionSneakBase", 0.0f);
 SettingT<GameSettingCollection> fPlayerDetectionSneakMult("fPlayerDetectionSneakMult", 1.0f);
+
+int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult) {
+    int isoundLevel = 0;
+    switch (aeSoundLevel) {
+    case SOUND_LEVEL_LOUD:
+        isoundLevel = iSoundLevelLoud.Int();
+        break;
+    case SOUND_LEVEL_NORMAL:
+        isoundLevel = iSoundLevelNormal.Int();
+        break;
+    case SOUND_LEVEL_SILENT:
+        isoundLevel = iSoundLevelSilent.Int();
+        break;
+    case SOUND_LEVEL_VERY_LOUD:
+        isoundLevel = iSoundLevelVeryLoud.Int();
+        break;
+    case SOUND_LEVEL_QUIET:
+        isoundLevel = iSoundLevelQuiet.Int();
+        break;
+    }
+    return static_cast<int>(isoundLevel * afSoundLevelMult);
+}
+
+float AiFormulas::GetWaterKnockdownMult(RACE_SIZE aeSize) {
+    float fMult = 1.0f;
+    switch (aeSize) {
+    case RACE_SIZE_SMALL:
+        fMult = fWaterKnockdownSizeSmall.uValue.f;
+        break;
+    case RACE_SIZE_MEDIUM:
+        fMult = fWaterKnockdownSizeNormal.uValue.f;
+        break;
+    case RACE_SIZE_LARGE:
+        fMult = fWaterKnockdownSizeLarge.uValue.f;
+        break;
+    case RACE_SIZE_EXTRA_LARGE:
+        fMult = fWaterKnockdownSizeVeryLarge.uValue.f;
+        break;
+    }
+    return fMult;
+}
+
+float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, bool abFlying, bool abTargetObserved) {
+    float fdistance = fSneakMaxDistance.uValue.f;
+    if (abExterior)
+        fdistance *= fSneakExteriorDistanceMult.uValue.f;
+    fdistance *= abTargetObserved ? fSneakTargetObservedDistanceMult.uValue.f : 1.0f;
+    fdistance *= abFlying ? fSneakFlyingDistanceMult.uValue.f : 1.0f;
+    float fvalue;
+    switch (aeTargetSize) {
+    case RACE_SIZE_SMALL:
+        fvalue = fSneakDetectionSizeSmall.uValue.f;
+        break;
+    case RACE_SIZE_MEDIUM:
+        fvalue = fSneakDetectionSizeNormal.uValue.f;
+        break;
+    case RACE_SIZE_LARGE:
+        fvalue = fSneakDetectionSizeLarge.uValue.f;
+        break;
+    case RACE_SIZE_EXTRA_LARGE:
+        fvalue = fSneakDetectionSizeVeryLarge.uValue.f;
+        break;
+    default:
+        return fdistance;
+    }
+    if (fvalue > 1.0f)
+        fdistance *= fSneakLargeActorDistanceMult.uValue.f * fvalue;
+    return fdistance;
+}
+
+float AiFormulas::CalculateDetectionRange(const DetectionFormulaData &arDetectionData, float afDesiredDetectionLevel) {
+    float fresult = fSneakVisualBaseValue.uValue.f;
+    float fdesiredOffset = arDetectionData.fVisualDetectionLevel;
+    if (fdesiredOffset > fresult) {
+        float fbaseOffset = arDetectionData.fTargetStealth;
+        float adjusted = afDesiredDetectionLevel - fresult + fbaseOffset;
+        if (adjusted > 0.0f) {
+            float maxValue = arDetectionData.fVisualDetectionDistance;
+            float fValue = maxValue - powf(adjusted / (fdesiredOffset - fresult + fbaseOffset),
+                1.0f / fSneakDistanceAttenuationExponent.uValue.f) * (maxValue - arDetectionData.fTargetDistance);
+            if (fValue < maxValue)
+                return fValue;
+            return maxValue;
+        }
+        return arDetectionData.fVisualDetectionDistance;
+    }
+    return -FLT_MAX;
+}
+
+float AiFormulas::CalculateSoundDetectionRange(const DetectionFormulaData &arDetectionData, float afDesiredDetectionLevel) {
+    float fresult = arDetectionData.fSoundDetectionLevel;
+    float fdesiredOffset = fSneakSoundBaseValue.uValue.f;
+    if (fresult > fdesiredOffset) {
+        float fbaseOffset = afDesiredDetectionLevel - fdesiredOffset;
+        if (fbaseOffset > 0.0f) {
+            float range = fresult - fdesiredOffset;
+            float exponent = 1.0f / fSneakDistanceAttenuationExponent.uValue.f;
+            float base = arDetectionData.fSoundDetectionDistance;
+            float fValue = base - powf(fbaseOffset / range, exponent) * (base - arDetectionData.fTargetDistance);
+            if (fValue < base)
+                return fValue;
+            return base;
+        }
+        return arDetectionData.fSoundDetectionDistance;
+    }
+    return -FLT_MAX;
+}
+
 SettingT<GameSettingCollection> fPickPocketActorSkillBase("fPickPocketActorSkillBase", 50.0f);
 SettingT<GameSettingCollection> fPickPocketActorSkillMult("fPickPocketActorSkillMult", 5.0f);
 SettingT<GameSettingCollection> fPickPocketTargetSkillBase("fPickPocketTargetSkillBase", 0.0f);
@@ -617,6 +752,15 @@ SettingT<GameSettingCollection> fVoiceRateBase("fVoiceRateBase", 5.0f);
 
 float AiFormulas::AVDeriveVoiceRate(const ActorValueOwner *apActor, const ActorValueInfo &arInfo) {
     return fVoiceRateBase.Float();
+}
+
+float AiFormulas::GetFollowRadiusStop(float afbasePackRadius) {
+    float half = fFollowStopZoneMinMult.uValue.f;
+    float diff = afbasePackRadius - fFollowSlowdownZoneWidth.uValue.f;
+    float product = half * afbasePackRadius;
+    if (product > diff)
+        return product;
+    return diff;
 }
 
 float AiFormulas::GetFollowRadiusWalk(float afbasePackRadius) {

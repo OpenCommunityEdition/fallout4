@@ -90,6 +90,11 @@ AutoRegisterCombatObject<DiveBombPathController> registerDiveBombPathController;
 
 }  // namespace
 
+void DiveBombPathController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    CombatPathController::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(hTarget, 0);
+}
+
 void DiveBombPathController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatPathController::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadFormID(hTarget);
@@ -171,6 +176,12 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CheckTargetTimer.LoadGame(apLoadGameBuffer);
 }
 
+void CombatBehaviorLand::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObject::Save(apSaveGameBuffer, spPath);
+    CombatObject::Save(apSaveGameBuffer, spDisableActionController);
+    apSaveGameBuffer->SaveData(&fDistance, sizeof(fDistance), 0);
+}
+
 void CombatBehaviorLand::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject *pLoad = CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer,
         BGSLoadGameBuffer>::Load(apLoadGameBuffer);
@@ -179,6 +190,22 @@ void CombatBehaviorLand::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
         BGSLoadGameBuffer>::Load(apLoadGameBuffer);
     spDisableActionController = static_cast<CombatDisableActionController *>(pLoad2);
     apLoadGameBuffer->LoadDataEndian(&fDistance, 4, 4);
+}
+
+void CombatBehaviorFlyingAttack::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    CombatObject::Save(apSaveGameBuffer, spPath);
+    CombatObject::Save(apSaveGameBuffer, spTargetSelector);
+    CombatObject::Save(apSaveGameBuffer, spDisableActionController);
+    CheckTargetTimer.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&TargetLocation, sizeof(TargetLocation), 0);
+}
+
+void CombatBehaviorFlyingAttack::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    CombatObject::Load(apLoadGameBuffer, spPath);
+    CombatObject::Load(apLoadGameBuffer, spTargetSelector);
+    CombatObject::Load(apLoadGameBuffer, spDisableActionController);
+    CheckTargetTimer.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&TargetLocation, sizeof(TargetLocation));
 }
 
 void CombatBehaviorOrbitDistant::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {

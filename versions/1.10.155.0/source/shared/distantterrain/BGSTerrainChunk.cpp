@@ -1,5 +1,4 @@
 #include "bscore/bscoretypes.h"
-#include "bscore/memorymanager.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsninode.h"
@@ -80,15 +79,6 @@ BSContainer::ForEachResult SetMapModeFunctor::operator()(const BSResource::ID &a
 
 }}  // namespace BGSBtrDB
 
-void BGSTerrainChunk::OnLoadFinished() {
-    bDoneLoading = true;
-    BGSTerrainNode *pTerrainNode = pNode;
-    int iValue = pTerrainNode->GetY();
-    int iValue2 = pTerrainNode->GetX();
-    BGSTerrainManager *inner = pTerrainNode->QManager();
-    inner->SetNeedsImmediateUpdate(iValue2, iValue);
-}
-
 void BGSTerrainChunk::Hide() {
     BSGeometry *pGeometry = spLandMesh;
     if (pGeometry)
@@ -126,17 +116,6 @@ const BGSBtrDB::DBTraits::ArgsType &BGSBtrDB::DBTraits::ArgsType::operator=(cons
     Diffuse = aRhs.Diffuse;
     Normal = aRhs.Normal;
     return *this;
-}
-
-void BGSBtrDB::DBTraits::Destroy(BGSTerrainChunk *&arpChunk) {
-    BGSTerrainChunk *ptr = arpChunk;
-    if (ptr) {
-        ptr->~BGSTerrainChunk();
-        MemoryManager::Instance().Deallocate(ptr);
-        arpChunk = 0;
-        return;
-    }
-    arpChunk = 0;
 }
 
 bool BGSBtrDB::DBTraits::IsReleasable(const BSResource::ID &, BGSTerrainChunk *const &) {

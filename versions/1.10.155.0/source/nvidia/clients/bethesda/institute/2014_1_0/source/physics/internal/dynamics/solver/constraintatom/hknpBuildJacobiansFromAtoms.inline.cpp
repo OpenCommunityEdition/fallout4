@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpBuildJacobiansFromAtoms.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkp2AngJacobian;
 class __declspec(dllexport) hkpVelocityAccumulator;
+class __declspec(dllexport) hkp1Lin2AngJacobian;
+class __declspec(dllexport) hkp2Lin2AngJacobian;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
 struct __declspec(dllexport) hkpDeformableAngConstraintAtom;
 struct __declspec(dllexport) hkpDeformableLinConstraintAtom;
@@ -56,6 +59,7 @@ class __declspec(dllexport) hkpStableAngularSchema3d;
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dbilateralschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dfrictionschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dpulleyschema.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
 #include "havok/physics/constraintsolver/jacobian/hkpstableschemas.h"
 #include "havok/physics/physics/dynamics/constraint/bridge/hknpbridgeconstraintatom.h"
 #include "havok/source/common/base/math/symmetricmatrix/hksymmetricmatrix3.h"
@@ -71,6 +75,7 @@ __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 __m128 (*phkMath_quadFloor)(const __m128 &) = &hkMath::quadFloor;
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath__max2_int)(int, int) = &hkMath::_max2<int>;
+template hkSimdFloat32 hkp1Lin2AngJacobian::computeDiag<hkpVelocityAccumulator const *>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkpVelocityAccumulator const *const &, hkpVelocityAccumulator const *const &);
 template hkpConstraintRuntime * hkAddByteOffset<hkpConstraintRuntime>(hkpConstraintRuntime *, __int64);
 template hkpConstraintRuntime * hkAddByteOffsetCpuPtr<hkpConstraintRuntime *>(hkpConstraintRuntime *, __int64);
 template void * hkAddByteOffsetCpuPtr<void *>(void *, __int64);

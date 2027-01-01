@@ -39,6 +39,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/render/render_font.h"
 #include "scaleform/render/render_fontcachehandle.h"
 #include "scaleform/render/render_glyphparam.h"
+#include "scaleform/render/render_pathdatapacker.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -400,6 +401,9 @@ template bool Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayPagedLH_POD<unsi
 template bool Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261>>::ValidBounds() const;
 template unsigned char Scaleform::ArrayPagedBase<unsigned char, 12, 256, Scaleform::AllocatorPagedLH_POD<unsigned char, 261>>::ValueAt(unsigned __int64) const;
 template unsigned char Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorLH_POD<unsigned char, 261>>::ValueAt(unsigned __int64) const;
+template unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteEndPath();
+template unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteHLine(int);
+template unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::WriteVLine(int);
 template unsigned int Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261>>::getGlyphPos(unsigned int) const;
 template unsigned int Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261>>::getGlyphPos(unsigned int) const;
 template void Scaleform::HashSetBase<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeAltHashF, Scaleform::AllocatorLH<unsigned short, 261>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>, Scaleform::HashNode<unsigned short, unsigned short, Scaleform::IdentityHash<unsigned short>>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);

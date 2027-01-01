@@ -16,47 +16,6 @@
 #include <type_traits>
 #include "Setting.h"
 
-// @f4 0x14104d8a0
-// CombatInventoryItemSlot::GetSlotCount   combatinventoryitem.cpp:138
-namespace f4m_14104d8b0 {
-struct FUN_14104d8b0_Object;
-uint32_t BGSEquipSlot_GetBaseSlotCount(FUN_14104d8b0_Object* object);
-
-// Reasoned: BGSEquipSlot_GetBaseSlotCount of the held object, or 0.
-struct FUN_14104d8b0_Ref
-{
-    FUN_14104d8b0_Object* object;
-    uint32_t CombatInventoryItemSlot_GetSlotCount() const;
-};
-
-uint32_t FUN_14104d8b0_Ref::CombatInventoryItemSlot_GetSlotCount() const
-{
-    return object ? BGSEquipSlot_GetBaseSlotCount(object) : 0;
-}
-}   // namespace f4m_14104d8b0
-
-// @f4 0x14104d8c0
-// CombatInventoryItemSlot::GetSlotIndex   combatinventoryitem.cpp:146
-namespace f4m_14104d8d0 {
-struct FUN_14104d8d0_Object;
-uint32_t BGSEquipSlot_GetBaseSlotIndex(FUN_14104d8d0_Object* object, FUN_14104d8d0_Object* other);
-
-// Reasoned: BGSEquipSlot_GetBaseSlotIndex of the held object and another, unless they are the same (or there is none).
-struct FUN_14104d8d0_Ref
-{
-    FUN_14104d8d0_Object* object;
-    uint32_t CombatInventoryItemSlot_GetSlotIndex(FUN_14104d8d0_Object* other) const;
-};
-
-uint32_t FUN_14104d8d0_Ref::CombatInventoryItemSlot_GetSlotIndex(FUN_14104d8d0_Object* other) const
-{
-    FUN_14104d8d0_Object* o = object;
-    if (o && o != other)
-        return BGSEquipSlot_GetBaseSlotIndex(o, other);
-    return 0;
-}
-}   // namespace f4m_14104d8d0
-
 // @f4 0x14104d8e0
 // CombatInventoryItemSlot::SaveGame   combatinventoryitem.cpp:153
 namespace f4m_14104d8f0 {
@@ -118,42 +77,6 @@ void __fastcall CombatInventoryItemSlot::SaveGame(BGSSaveFormBuffer* apSaveGameB
   apSaveGameBuffer->iBufferPosition = uiRequiredSlotsEnd;
 }
 }   // namespace f4m_14104d8f0
-
-// @f4 0x14104d970
-// CombatInventoryItemSlot::LoadGame   combatinventoryitem.cpp:162
-namespace f4m_14104d980 {
-class BGSEquipSlot : public TESForm
-{
-};
-
-class BGSLoadFormBuffer;
-
-void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
-
-
-struct EquipSlotData
-{
-    BGSEquipSlot* slot;  // 00
-    uint16_t unk08;      // 08
-    uint16_t unk0A;      // 0A
-
-    void CombatInventoryItemSlot_LoadGame(BGSLoadFormBuffer* buffer);
-};
-
-// Reads the equip slot form id and the two 16-bit values from the save buffer.
-void EquipSlotData::CombatInventoryItemSlot_LoadGame(BGSLoadFormBuffer* buffer)
-{
-    {
-        uint32_t formID = 0;
-        BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-        slot = dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formID));
-    }
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &unk08, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &unk0A, 2, 2);
-}
-}   // namespace f4m_14104d980
 
 // @f4 0x14104da70
 // CombatInventoryItem::CombatInventoryItem   combatinventoryitem.cpp:183
@@ -301,45 +224,6 @@ uint32_t CombatInventoryItem_Initialize(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14104db20
 
-// @f4 0x14104dba0
-// CombatInventoryItem::GetMinRange   combatinventoryitem.cpp:68
-namespace f4m_14104dbb0 {
-float CombatInventoryItem_GetMinRange()
-{
-    return 0.0f;
-}
-}   // namespace f4m_14104dbb0
-
-// @f4 0x14104dbb0
-// CombatInventoryItem::GetMaxRange   combatinventoryitem.cpp:69
-namespace f4m_14104dbc0 {
-float CombatInventoryItem_GetMaxRange()
-{
-    return 0.0f;
-}
-}   // namespace f4m_14104dbc0
-
-// @f4 0x14104dbc0
-// CombatInventoryItem::GetOptimalRange   combatinventoryitem.cpp:70
-namespace f4m_14104dbd0 {
-float CombatInventoryItem_GetOptimalRange()
-{
-    return 0.0f;
-}
-}   // namespace f4m_14104dbd0
-
-// @f4 0x14104dbd0
-// CombatInventoryItem::GetEquipRange   combatinventoryitem.cpp:71
-namespace f4m_14104dbe0 {
-extern "C" float DAT_142c48d68;
-
-// src: reasoned — getter for a global float
-float CombatInventoryItem_GetEquipRange()
-{
-    return DAT_142c48d68;
-}
-}   // namespace f4m_14104dbe0
-
 // @f4 0x14104dbe0
 // CombatInventoryItem::GetMinEquipTime   combatinventoryitem.cpp:205
 namespace f4m_14104dbf0 {
@@ -364,80 +248,6 @@ float CombatInventoryItem_GetMinEquipTime(void* rcx) {
     return target->val;
 }
 }   // namespace f4m_14104dbf0
-
-// @f4 0x14104dc10
-// CombatInventoryItem::CheckBusy   combatinventoryitem.cpp:74
-namespace f4m_14104dc20 {
-class CombatInventoryItem;
-
-bool CombatInventoryItem_CheckBusy(const CombatInventoryItem*)
-{
-    return false;
-}
-}   // namespace f4m_14104dc20
-
-// @f4 0x14104dc20
-// CombatInventoryItem::CheckShouldEquip   combatinventoryitem.cpp:75
-namespace f4m_14104dc30 {
-uint8_t CombatController_IsFleeing(void*);
-
-bool CombatInventoryItem_CheckShouldEquip(void*, void* object)
-{
-    return CombatController_IsFleeing(object) == 0;
-}
-}   // namespace f4m_14104dc30
-
-// @f4 0x14104dc40
-// CombatInventoryItem::GetResource   combatinventoryitem.cpp:76
-namespace f4m_14104dc50 {
-class CombatInventoryItem;
-
-bool CombatInventoryItem_GetResource(const CombatInventoryItem*)
-{
-    return false;
-}
-}   // namespace f4m_14104dc50
-
-// @f4 0x14104dc50
-// CombatInventoryItem::Equip   combatinventoryitem.cpp:77
-namespace f4m_14104dc60 {
-class CombatInventoryItem;
-
-// src: RTTI (slot 14 of CombatInventoryItem's vtable, shared with 12 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void CombatInventoryItem_Equip(CombatInventoryItem* object)
-{
-}
-}   // namespace f4m_14104dc60
-
-// @f4 0x14104dc60
-// CombatInventoryItem::Unequip   combatinventoryitem.cpp:78
-namespace f4m_14104dc70 {
-class CombatInventoryItem;
-
-// src: RTTI (slot 15 of CombatInventoryItem's vtable, shared with 12 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void CombatInventoryItem_Unequip(CombatInventoryItem* object)
-{
-}
-}   // namespace f4m_14104dc70
-
-// @f4 0x14104dc70
-// CombatInventoryItem::IsValid   combatinventoryitem.cpp:79
-namespace f4m_14104dc80 {
-// CombatInventoryItem_IsValid: whether the pointer at +0x10 is set.
-// src: reasoned (name unknown)
-struct Object_14104dc80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
-
-    bool CombatInventoryItem_IsValid();
-};
-
-bool Object_14104dc80::CombatInventoryItem_IsValid()
-{
-    return value != 0;
-}
-}   // namespace f4m_14104dc80
 
 // @f4 0x14104dc80
 // CombatInventoryItem::SaveGame   combatinventoryitem.cpp:236
@@ -688,93 +498,6 @@ void CombatInventoryItem::CombatInventoryItem_GetDescription(char* buffer, uint3
 }
 }   // namespace f4m_14104dd80
 
-// @f4 0x14104ddb0
-// CombatInventoryItem::GetType   combatinventoryitem.cpp:72
-namespace f4m_14104ddc0 {
-class CombatInventoryItem;
-
-int CombatInventoryItem_GetType(const CombatInventoryItem*)
-{
-    return 0;
-}
-}   // namespace f4m_14104ddc0
-
-// @f4 0x14104ddc0
-// CombatInventoryItem::GetEquipType   combatinventoryitem.cpp:73
-namespace f4m_14104ddd0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x24];
-	unsigned int u24;
-};
-
-
-
-unsigned int CombatInventoryItem_GetEquipType(Object* apThis)
-{
-
-	return ((int)apThis->u24 >> 4) & 0xf;
-}
-}   // namespace f4m_14104ddd0
-
-// @f4 0x14104ddd0
-// CombatInventoryItemComposite::IsValid   combatinventoryitem.cpp:80
-namespace f4m_14104dde0 {
-// Whether a composite item is valid: both of its items are set.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
-class CombatInventoryItem : public NiRefObject
-{
-public:
-    void* unknown010;   // 010
-};
-
-// src: RTTI (CombatInventoryItemComposite)
-class CombatInventoryItemComposite : public CombatInventoryItem
-{
-public:
-    bool CombatInventoryItemComposite_IsValid() const;
-
-    unsigned char unknown018[0x20];
-    void* unknown038;   // 038
-};
-
-bool CombatInventoryItemComposite::CombatInventoryItemComposite_IsValid() const
-{
-    return unknown010 && unknown038;
-}
-}   // namespace f4m_14104dde0
-
-// @f4 0x14104ddf0
-// CombatInventoryItemComposite::SaveGame   combatinventoryitem.cpp:276
-namespace f4m_14104de00 {
-// src: RTTI
-class CombatInventoryItemComposite
-{
-public:
-    void CombatInventoryItemComposite_SaveGame(void* target);
-    void CombatInventoryItem_SaveGame(void* target);
-
-    uint8_t unk00[0x38];
-    void*   item; // 0x38
-};
-
-void BGSSaveGameBuffer_SaveFormID(void* target, void* item, int flags);
-
-// Virtual slot 3: updates the composite, then hands its item to the target.
-void CombatInventoryItemComposite::CombatInventoryItemComposite_SaveGame(void* target)
-{
-    CombatInventoryItem_SaveGame(target);
-    BGSSaveGameBuffer_SaveFormID(target, item, 0);
-}
-}   // namespace f4m_14104de00
-
 // @f4 0x14104de30
 // CombatInventoryItemComposite::LoadGame   combatinventoryitem.cpp:285
 namespace f4m_14104de40 {
@@ -908,67 +631,6 @@ CombatInventoryItemMelee::CombatInventoryItemMelee(void* a, float f1, float f2) 
 {
 }
 }   // namespace f4m_14104df70
-
-// @f4 0x14104dff0
-// CombatInventoryItemMelee::GetMaxRange   combatinventoryitem.cpp:81
-namespace f4m_14104e000 {
-struct Self14104e000 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x38
-float CombatInventoryItemMelee_GetMaxRange(Self14104e000* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104e000
-
-// @f4 0x14104e000
-// CombatInventoryItemMelee::GetOptimalRange   combatinventoryitem.cpp:82
-namespace f4m_14104e010 {
-// The optimal range of the item: the value at +0x38 scaled by a global factor.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-extern float DAT_143722af0;   // a scale factor
-
-// src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
-class CombatInventoryItem : public NiRefObject
-{
-public:
-    void* unknown010;   // 010
-};
-
-// src: RTTI (CombatInventoryItemMelee)
-class CombatInventoryItemMelee : public CombatInventoryItem
-{
-public:
-    float CombatInventoryItemMelee_GetOptimalRange();
-
-    unsigned char unknown018[0x20];
-    float unknown038;   // 038
-};
-
-float CombatInventoryItemMelee::CombatInventoryItemMelee_GetOptimalRange()
-{
-    return DAT_143722af0 * unknown038;
-}
-}   // namespace f4m_14104e010
-
-// @f4 0x14104e020
-// CombatInventoryItemMelee::GetEquipRange   combatinventoryitem.cpp:306
-namespace f4m_14104e030 {
-extern "C" float DAT_1437229d0;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
-};
-
-float CombatInventoryItemMelee_GetEquipRange(Obj* self) { return DAT_1437229d0 + self->m_f; }
-}   // namespace f4m_14104e030
 
 // @f4 0x14104e040
 // CombatInventoryItemMelee::CalculateScore   combatinventoryitem.cpp:324
@@ -1561,17 +1223,6 @@ uint32_t CombatInventoryItemMelee_GetObjectType() {
 }
 }   // namespace f4m_14104e530
 
-// @f4 0x14104e560
-// CombatInventoryItemMelee::GetType   combatinventoryitem.cpp:83
-namespace f4m_14104e570 {
-class CombatInventoryItemMelee;
-
-unsigned int CombatInventoryItemMelee_GetType(const CombatInventoryItemMelee*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_14104e570
-
 // @f4 0x14104e570
 // CombatInventoryItemMelee::GetEquipType   combatinventoryitem.cpp:314
 namespace f4m_14104e580 {
@@ -1641,178 +1292,6 @@ int CombatInventoryItemMelee_GetEquipType(Object* apArg1, int apArg2)
     return 0;
 }
 }   // namespace f4m_14104e580
-
-// @f4 0x14104e600
-// CombatInventoryItemMelee::GetCategory   combatinventoryitem.cpp:84
-namespace f4m_14104e610 {
-// src: RTTI (CombatInventoryItemMelee, virtual slot 20; BGSObjectInstance copy). Returns 5 when the item's object
-// instance passes CombatUtilities_IsSecondaryItem, otherwise 0. Real name unknown.
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long refCount;   // 08
-};
-
-template <class T>
-struct BSTSmartPointer
-{
-    ~BSTSmartPointer() throw()
-    {
-        T* object = ptr;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
-            delete object;
-    }
-
-    T* ptr;
-};
-
-struct BGSObjectInstance;
-BGSObjectInstance* BGSObjectInstance_ctor_2(BGSObjectInstance* instance, const BGSObjectInstance& source) throw();   // copy
-bool CombatUtilities_IsSecondaryItem(const BGSObjectInstance& instance) throw();
-
-// src: RTTI/modding community (BGSObjectInstance: object + instance data)
-struct BGSObjectInstance
-{
-    BGSObjectInstance(const BGSObjectInstance& rhs) { BGSObjectInstance_ctor_2(this, rhs); }
-
-    void* object;                                  // 00
-    BSTSmartPointer<TBO_InstanceData> instanceData; // 08
-};
-
-// src: RTTI (CombatInventoryItemMelee)
-class CombatInventoryItemMelee
-{
-public:
-    virtual ~CombatInventoryItemMelee();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual uint32_t CombatInventoryItemMelee_GetCategory();
-
-    void* unk08;                 // 08
-    BGSObjectInstance item;      // 10
-};
-
-uint32_t CombatInventoryItemMelee::CombatInventoryItemMelee_GetCategory()
-{
-    BGSObjectInstance instance(item);
-    return CombatUtilities_IsSecondaryItem(instance) ? 5 : 0;
-}
-}   // namespace f4m_14104e610
-
-// @f4 0x14104e790
-// CombatInventoryItemRanged::QAmmo   combatinventoryitem.cpp:395
-namespace f4m_14104e7a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* CombatInventoryItemRanged_QAmmo(UnkObject* self) {
-    return self->unk38;
-}
-}   // namespace f4m_14104e7a0
-
-// @f4 0x14104e7a0
-// CombatInventoryItemRanged::GetMinRange   combatinventoryitem.cpp:87
-namespace f4m_14104e7b0 {
-struct Self14104e7b0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x40
-float CombatInventoryItemRanged_GetMinRange(Self14104e7b0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104e7b0
-
-// @f4 0x14104e7b0
-// CombatInventoryItemRanged::GetMaxRange   combatinventoryitem.cpp:88
-namespace f4m_14104e7c0 {
-struct Self14104e7c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x44
-float CombatInventoryItemRanged_GetMaxRange(Self14104e7c0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104e7c0
-
-// @f4 0x14104e7c0
-// CombatInventoryItemRanged::GetOptimalRange   combatinventoryitem.cpp:89
-namespace f4m_14104e7d0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    float unk48;
-};
-
-float CombatInventoryItemRanged_GetOptimalRange(C* self)
-{
-    return self->unk48;
-}
-}   // namespace f4m_14104e7d0
-
-// @f4 0x14104e7d0
-// CombatInventoryItemRanged::GetEquipRange   combatinventoryitem.cpp:90
-namespace f4m_14104e7e0 {
-// The object whose float at 0x44 is read.
-struct FloatHolder
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    float value;
-};
-
-float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104e7e0
 
 // @f4 0x14104e7e0
 // CombatInventoryItemRanged::CalculateScore   combatinventoryitem.cpp:413
@@ -2119,40 +1598,6 @@ void CombatInventoryItemRanged_SaveGame(Obj* self, GrowBuffer* buffer)
 }
 }   // namespace f4m_14104ec60
 
-// @f4 0x14104ecd0
-// CombatInventoryItemRanged::LoadGame   combatinventoryitem.cpp:469
-namespace f4m_14104ece0 {
-struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
-struct Member48_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x40];
-	Member40_Object k40;
-	Member48_Object k48;
-};
-
-void CombatInventoryItemComposite_LoadGame();
-void CombatRange_LoadGame(void*, unsigned __int64);
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-
-void CombatInventoryItemRanged_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	CombatInventoryItemComposite_LoadGame();
-	CombatRange_LoadGame(&apThis->k40, auiArg1);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k48, 4, 4);
-}
-}   // namespace f4m_14104ece0
-
 // @f4 0x14104ed20
 // CombatInventoryItemRanged::GetObjectType   combatinventoryitem.cpp:94
 namespace f4m_14104ed30 {
@@ -2169,34 +1614,6 @@ uint32_t CombatInventoryItemRanged_GetObjectType() {
     return DAT_145ad7808;
 }
 }   // namespace f4m_14104ed30
-
-// @f4 0x14104ed60
-// CombatInventoryItemRanged::GetType   combatinventoryitem.cpp:91
-namespace f4m_14104ed70 {
-class CombatInventoryItemRanged;
-
-unsigned int CombatInventoryItemRanged_GetType(const CombatInventoryItemRanged*)
-{
-    return 0x2u;
-}
-}   // namespace f4m_14104ed70
-
-// @f4 0x14104ed70
-// CombatInventoryItemRanged::GetEquipType   combatinventoryitem.cpp:404
-namespace f4m_14104ed80 {
-extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* arg1, int32_t arg2)
-{
-    if (arg2 == 0)
-    {
-        return 2;
-    }
-    if (arg2 == 1)
-    {
-        return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_14104ed80
 
 // @f4 0x14104ed90
 // CombatInventoryItemRanged::GetCategory   combatinventoryitem.cpp:92
@@ -2239,39 +1656,6 @@ unsigned int CombatInventoryItemRanged_GetCategory(CombatInventoryItemRanged* a_
     return category;
 }
 }   // namespace f4m_14104eda0
-
-// @f4 0x14104ede0
-// CombatInventoryItemThrown::CombatInventoryItemThrown   combatinventoryitem.cpp:487
-namespace f4m_14104edf0 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-};
-
-extern void* DAT_142d5c348[];
-void CombatInventoryItemRanged_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-Object* CombatInventoryItemThrown_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	CombatInventoryItemRanged_ctor(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
-	apThis->pVtable = DAT_142d5c348;
-	return apThis;
-}
-}   // namespace f4m_14104edf0
-
-// @f4 0x14104ee20
-// CombatInventoryItemThrown::GetEquipRange   combatinventoryitem.cpp:95
-namespace f4m_14104ee30 {
-extern "C" float DAT_143722a00;
-struct Obj {
-    char m_pad_0[0x44];
-    float m_f;
-};
-
-float CombatInventoryItemThrown_GetEquipRange(Obj* self) { return DAT_143722a00 + self->m_f; }
-}   // namespace f4m_14104ee30
 
 // @f4 0x14104ee40
 // CombatInventoryItemThrown::Clone   combatinventoryitem.cpp:96
@@ -2365,27 +1749,6 @@ Object* CombatInventoryItemGrenade_ctor(Object* apThis, unsigned __int64 auiArg1
 }
 }   // namespace f4m_14104f000
 
-// @f4 0x14104f030
-// CombatInventoryItemGrenade::GetEquipRange   combatinventoryitem.cpp:98
-namespace f4m_14104f040 {
-// Returns the global base value plus the object's +0x44 offset.
-// src: reasoned name unknown; kept as the placeholder.
-
-extern float DAT_1437229e8;
-
-struct Object14104f040 {
-    uint8_t unk00[0x44];
-    float offset;
-
-    float CombatInventoryItemGrenade_GetEquipRange();
-};
-
-float Object14104f040::CombatInventoryItemGrenade_GetEquipRange()
-{
-    return DAT_1437229e8 + offset;
-}
-}   // namespace f4m_14104f040
-
 // @f4 0x14104f050
 // CombatInventoryItemGrenade::Clone   combatinventoryitem.cpp:100
 namespace f4m_14104f060 {
@@ -2457,17 +1820,6 @@ uint32_t CombatInventoryItemGrenade_GetObjectType() {
 }
 }   // namespace f4m_14104f110
 
-// @f4 0x14104f140
-// CombatInventoryItemGrenade::GetCategory   combatinventoryitem.cpp:99
-namespace f4m_14104f150 {
-class CombatInventoryItemGrenade;
-
-unsigned int CombatInventoryItemGrenade_GetCategory(const CombatInventoryItemGrenade*)
-{
-    return 0x5u;
-}
-}   // namespace f4m_14104f150
-
 // @f4 0x14104f150
 // CombatInventoryItemShield::CombatInventoryItemShield   combatinventoryitem.cpp:521
 namespace f4m_14104f160 {
@@ -2511,50 +1863,6 @@ void* CombatInventoryItemShield_ctor(Object* apArg1, void* apArg2, float apArg3,
     return apArg1;
 }
 }   // namespace f4m_14104f160
-
-// @f4 0x14104f1e0
-// CombatInventoryItemShield::GetMaxRange   combatinventoryitem.cpp:102
-namespace f4m_14104f1f0 {
-struct Self14104f1f0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x38
-float CombatInventoryItemShield_GetMaxRange(Self14104f1f0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104f1f0
-
-// @f4 0x14104f1f0
-// CombatInventoryItemShield::GetOptimalRange   combatinventoryitem.cpp:103
-namespace f4m_14104f200 {
-struct ScaledFloatOwner {
-    uint8_t unk00[0x38];
-    float value;   // 38
-};
-
-extern float DAT_143722af0;   // the scale
-
-// src: the function's name is not known. Returns the +0x38 value times DAT_143722af0.
-float CombatInventoryItemShield_GetOptimalRange(ScaledFloatOwner* owner)
-{
-    return DAT_143722af0 * owner->value;
-}
-}   // namespace f4m_14104f200
-
-// @f4 0x14104f210
-// CombatInventoryItemShield::GetEquipRange   combatinventoryitem.cpp:527
-namespace f4m_14104f220 {
-extern "C" float DAT_143722a18;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
-};
-
-float CombatInventoryItemShield_GetEquipRange(Obj* self) { return DAT_143722a18 + self->m_f; }
-}   // namespace f4m_14104f220
 
 // @f4 0x14104f230
 // CombatInventoryItemShield::CalculateScore   combatinventoryitem.cpp:535
@@ -3018,28 +2326,6 @@ uint32_t CombatInventoryItemShield_GetObjectType() {
 }
 }   // namespace f4m_14104f640
 
-// @f4 0x14104f670
-// CombatInventoryItemShield::GetType   combatinventoryitem.cpp:104
-namespace f4m_14104f680 {
-class CombatInventoryItemShield;
-
-unsigned int CombatInventoryItemShield_GetType(const CombatInventoryItemShield*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_14104f680
-
-// @f4 0x14104f680
-// CombatInventoryItemShield::GetCategory   combatinventoryitem.cpp:105
-namespace f4m_14104f690 {
-class CombatInventoryItemShield;
-
-unsigned int CombatInventoryItemShield_GetCategory(const CombatInventoryItemShield*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_14104f690
-
 // @f4 0x14104f690
 // CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock   combatinventoryitem.cpp:585
 namespace f4m_14104f6a0 {
@@ -3111,21 +2397,6 @@ void* CombatInventoryItemOneHandedBlock_ctor(Object* apArg1, void* apArg2, float
 }
 }   // namespace f4m_14104f6a0
 
-// @f4 0x14104f750
-// CombatInventoryItemOneHandedBlock::CalculateScore   combatinventoryitem.cpp:109
-namespace f4m_14104f760 {
-struct Self14104f760 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x20
-float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14104f760
-
 // @f4 0x14104f760
 // CombatInventoryItemOneHandedBlock::Clone   combatinventoryitem.cpp:110
 namespace f4m_14104f770 {
@@ -3185,17 +2456,6 @@ uint32_t CombatInventoryItemOneHandedBlock_GetObjectType() {
 }
 }   // namespace f4m_14104f970
 
-// @f4 0x14104f9a0
-// CombatInventoryItemOneHandedBlock::GetCategory   combatinventoryitem.cpp:108
-namespace f4m_14104f9b0 {
-class CombatInventoryItemOneHandedBlock;
-
-unsigned int CombatInventoryItemOneHandedBlock_GetCategory(const CombatInventoryItemOneHandedBlock*)
-{
-    return 0x6u;
-}
-}   // namespace f4m_14104f9b0
-
 // @f4 0x14104f9b0
 // CombatInventoryItemTorch::CombatInventoryItemTorch   combatinventoryitem.cpp:622
 namespace f4m_14104f9c0 {
@@ -3246,63 +2506,6 @@ uint64_t CombatInventoryItemTorch_ctor(uint64_t arg1, uint64_t arg2, float arg3,
     return arg1;
 }
 }   // namespace f4m_14104f9c0
-
-// @f4 0x14104fa60
-// CombatInventoryItemTorch::GetMaxRange   combatinventoryitem.cpp:112
-namespace f4m_14104fa70 {
-// CombatInventoryItemTorch; src: RTTI. include/ does not define it yet.
-struct CombatInventoryItemTorch {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    float unk38;
-};
-
-float CombatInventoryItemTorch_GetMaxRange(CombatInventoryItemTorch* self)
-{
-    return self->unk38;
-}
-}   // namespace f4m_14104fa70
-
-// @f4 0x14104fa70
-// CombatInventoryItemTorch::GetOptimalRange   combatinventoryitem.cpp:113
-namespace f4m_14104fa80 {
-struct ScaledFloatOwner {
-    uint8_t unk00[0x38];
-    float value;   // 38
-};
-
-extern float DAT_143722af0;   // the scale
-
-// src: the function's name is not known. Returns the +0x38 value times DAT_143722af0.
-float CombatInventoryItemTorch_GetOptimalRange(ScaledFloatOwner* owner)
-{
-    return DAT_143722af0 * owner->value;
-}
-}   // namespace f4m_14104fa80
-
-// @f4 0x14104fa90
-// CombatInventoryItemTorch::GetEquipRange   combatinventoryitem.cpp:628
-namespace f4m_14104faa0 {
-extern "C" float DAT_143722a30;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
-};
-
-float CombatInventoryItemTorch_GetEquipRange(Obj* self) { return DAT_143722a30 + self->m_f; }
-}   // namespace f4m_14104faa0
 
 // @f4 0x14104fab0
 // CombatInventoryItemTorch::CalculateScore   combatinventoryitem.cpp:636
@@ -3646,166 +2849,6 @@ uint32_t CombatInventoryItemTorch_GetObjectType() {
 }
 }   // namespace f4m_14104ff70
 
-// @f4 0x14104ffa0
-// CombatInventoryItemTorch::GetType   combatinventoryitem.cpp:114
-namespace f4m_14104ffb0 {
-class CombatInventoryItemTorch;
-
-unsigned int CombatInventoryItemTorch_GetType(const CombatInventoryItemTorch*)
-{
-    return 0x9u;
-}
-}   // namespace f4m_14104ffb0
-
-// @f4 0x14104ffb0
-// CombatInventoryItemTorch::GetEquipType   combatinventoryitem.cpp:115
-namespace f4m_14104ffc0 {
-class CombatInventoryItemTorch;
-
-unsigned int CombatInventoryItemTorch_GetEquipType(const CombatInventoryItemTorch*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_14104ffc0
-
-// @f4 0x14104ffc0
-// CombatInventoryItemTorch::GetCategory   combatinventoryitem.cpp:116
-namespace f4m_14104ffd0 {
-class CombatInventoryItemTorch;
-
-unsigned int CombatInventoryItemTorch_GetCategory(const CombatInventoryItemTorch*)
-{
-    return 0x3u;
-}
-}   // namespace f4m_14104ffd0
-
-// @f4 0x141050080
-// CombatInventoryItemMagic::CheckShouldEquip   combatinventoryitem.cpp:120
-namespace f4m_141050090 {
-class CombatInventoryItemMagic;
-
-bool CombatInventoryItemMagic_CheckShouldEquip(const CombatInventoryItemMagic*)
-{
-    return true;
-}
-}   // namespace f4m_141050090
-
-// @f4 0x1410501b0
-// CombatInventoryItemMagic::GetMinRange   combatinventoryitem.cpp:121
-namespace f4m_1410501c0 {
-struct Self1410501c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; int f048;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x4c
-float CombatInventoryItemMagic_GetMinRange(Self1410501c0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_1410501c0
-
-// @f4 0x1410501c0
-// CombatInventoryItemMagic::GetMaxRange   combatinventoryitem.cpp:122
-namespace f4m_1410501d0 {
-struct Self1410501d0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x50
-float CombatInventoryItemMagic_GetMaxRange(Self1410501d0* self)
-{
-    return self->value;
-}
-}   // namespace f4m_1410501d0
-
-// @f4 0x1410501d0
-// CombatInventoryItemMagic::GetOptimalRange   combatinventoryitem.cpp:123
-namespace f4m_1410501e0 {
-// The optimal range of the item: the value at +0x4C plus a global share of the span up to the value at +0x50.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-extern float DAT_143722af0;   // a share of the span
-
-// src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
-class CombatInventoryItem : public NiRefObject
-{
-};
-
-// src: RTTI (CombatInventoryItemMagic); the range fields are named by their offset
-class CombatInventoryItemMagic : public CombatInventoryItem
-{
-public:
-    float CombatInventoryItemMagic_GetOptimalRange();
-
-    unsigned char unknown010[0x3C];
-    float unknown04C;   // 04C
-    float unknown050;   // 050
-};
-
-float CombatInventoryItemMagic::CombatInventoryItemMagic_GetOptimalRange()
-{
-    return (unknown050 - unknown04C) * DAT_143722af0 + unknown04C;
-}
-}   // namespace f4m_1410501e0
-
-// @f4 0x1410501f0
-// CombatInventoryItemMagic::GetEquipRange   combatinventoryitem.cpp:124
-namespace f4m_141050200 {
-// The equip range of the item: the value at +0x50 when it is positive, otherwise the largest float.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
-class CombatInventoryItem : public NiRefObject
-{
-};
-
-// src: RTTI (CombatInventoryItemMagic); the range fields are named by their offset
-class CombatInventoryItemMagic : public CombatInventoryItem
-{
-public:
-    float CombatInventoryItemMagic_GetEquipRange();
-
-    unsigned char unknown010[0x3C];
-    float unknown04C;   // 04C
-    float unknown050;   // 050
-};
-
-float CombatInventoryItemMagic::CombatInventoryItemMagic_GetEquipRange()
-{
-    return unknown050 > 0.0f ? unknown050 : FLT_MAX;
-}
-}   // namespace f4m_141050200
-
-// @f4 0x141050210
-// CombatInventoryItemMagic::CalculateScore   combatinventoryitem.cpp:748
-namespace f4m_141050220 {
-extern "C" void CombatInventoryItemMagic_CalculateScore(void* self, void* a, uint32_t b, float c);
-
-struct Cls_141050220 {
-    void* vtable;
-    uint8_t unk08[0x1c];
-    int32_t unk24;
-};
-
-extern "C" void CombatInventoryItemMagic_CalculateScore_2(Cls_141050220* self, void* a)
-{
-    uint32_t edi = static_cast<uint32_t>((self->unk24 >> 4) & 0xf);
-    float xmm6 = reinterpret_cast<float(__fastcall*)(Cls_141050220*)>(
-        reinterpret_cast<void**>(self->vtable)[6])(self);
-    void* rax = reinterpret_cast<void*(__fastcall*)(Cls_141050220*)>(
-        reinterpret_cast<void**>(self->vtable)[0x16])(self);
-    CombatInventoryItemMagic_CalculateScore(a, rax, edi, xmm6);
-}
-}   // namespace f4m_141050220
-
 // @f4 0x141050280
 // CombatInventoryItemMagic::CalculateScore   combatinventoryitem.cpp:759
 namespace f4m_141050290 {
@@ -4001,118 +3044,6 @@ float CombatInventoryItemMagic_141050290::CombatInventoryItemMagic_CalculateScor
     return CombatInventoryItemMagic_CalculateScore(apCombatController, apMagic, aeType, CombatUtilities_CalculateItemMaxRange(spattacker.pActor, kInstance, 0));
 }
 }   // namespace f4m_141050290
-
-// @f4 0x141050390
-// CombatInventoryItemMagic::CalculateScore   combatinventoryitem.cpp:771
-namespace f4m_1410503a0 {
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (TESCombatStyle, reduced to the general-data score multipliers it reads)
-class TESCombatStyle : public TESForm
-{
-public:
-    float fOffensiveMult;         // 20
-    float fDefensiveMult;         // 24
-    float fGroupOffensiveMult;    // 28
-    float fMeleeScoreMult;        // 2c
-    float fMagicScoreMult;        // 30
-    float fRangedScoreMult;       // 34
-    float fShoutScoreMult;        // 38
-    float fUnarmedScoreMult;      // 3c
-    float fStaffScoreMult;        // 40
-};
-
-// src: PC_PDB_2019 (CombatController, reduced)
-class CombatController
-{
-public:
-    char cEventSource[0x80];                  // 00 CombatEventSource base and the fields up to the combat style
-    TESCombatStyle* pCurrentCombatStyle;      // 80
-};
-
-class MagicItem;
-
-// src: PC_PDB_2019 (CombatInventoryItem::TYPE)
-class CombatInventoryItem
-{
-public:
-    enum TYPE
-    {
-        kMagic = 4,
-        kStaff = 6
-    };
-};
-
-// src: RTTI (CombatMagicItemData)
-class CombatMagicItemData
-{
-public:
-    CombatMagicItemData(const MagicItem* apMagic, CombatController* apCombatController) throw();
-    bool GatherData() throw();
-
-    void* pVTable;                         // 00
-    void* pEffect;                         // 08
-    const MagicItem* pMagic;               // 10
-    CombatController* pCombatController;   // 18
-    NiPointer<TESObjectREFR> spCaster;     // 20
-    NiPointer<TESObjectREFR> spTarget;     // 28
-    void* pData30;                         // 30
-    float fRange;                          // 38
-    void* pData40;                         // 40
-    float fScore;                          // 48
-};
-
-// src: reasoned name (the minimum range past which the score is doubled)
-extern float DAT_14371ea70;
-// src: reasoned name (the long-range multiplier)
-extern float DAT_143722bf8;
-
-// src: PC_PDB_2019 (CombatInventoryItemMagic)
-class CombatInventoryItemMagic
-{
-public:
-    static float CalculateScore(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType, float afMaxRange) throw();
-};
-
-// src: PC_PDB_2019 0x1410503a0
-float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType, float afMaxRange)
-{
-    float fScore = -1.0f;
-    if (apMagic)
-    {
-        CombatMagicItemData data(apMagic, apCombatController);
-        if (data.GatherData())
-        {
-            fScore = 1.0f;
-            switch (aeType)
-            {
-            case CombatInventoryItem::kMagic:
-                fScore = apCombatController->pCurrentCombatStyle->fMagicScoreMult;
-                break;
-            case CombatInventoryItem::kStaff:
-                fScore = apCombatController->pCurrentCombatStyle->fStaffScoreMult;
-                break;
-            }
-            if (afMaxRange > DAT_14371ea70)
-                fScore *= DAT_143722bf8;
-            fScore *= data.fScore;
-        }
-    }
-    return fScore;
-}
-}   // namespace f4m_1410503a0
 
 // @f4 0x141050490
 // CombatInventoryItemMagic::CalculateScoreMult   combatinventoryitem.cpp:796
@@ -4422,28 +3353,6 @@ bool CombatInventoryItemMagic_141050540::CombatInventoryItemMagic_CheckBusy(Comb
 }
 }   // namespace f4m_141050540
 
-// @f4 0x141050630
-// CombatInventoryItemMagic::IsValid   combatinventoryitem.cpp:125
-namespace f4m_141050640 {
-// Reasoned: whether both objects (0x10, 0x38) are set.
-struct FUN_141050640_Object
-{
-    bool CombatInventoryItemMagic_IsValid() const;
-
-    uint8_t unk00[0x10];
-    void*   first;  // 0x10
-    uint8_t unk18[0x20];
-    void*   second; // 0x38
-};
-
-bool FUN_141050640_Object::CombatInventoryItemMagic_IsValid() const
-{
-    if (first && second)
-        return true;
-    return false;
-}
-}   // namespace f4m_141050640
-
 // @f4 0x141050650
 // CombatInventoryItemMagic::SaveGame   combatinventoryitem.cpp:828
 namespace f4m_141050660 {
@@ -4658,36 +3567,6 @@ void CombatInventoryItemMagic_LoadGame(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141050760
 
-// @f4 0x141050860
-// CombatInventoryItemMagic::GetType   combatinventoryitem.cpp:119
-namespace f4m_141050870 {
-class CombatInventoryItemMagic;
-
-unsigned int CombatInventoryItemMagic_GetType(const CombatInventoryItemMagic*)
-{
-    return 0x4u;
-}
-}   // namespace f4m_141050870
-
-// @f4 0x141050870
-// CombatInventoryItemMagic::GetEquipType   combatinventoryitem.cpp:713
-namespace f4m_141050880 {
-uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x38);
-    if (!((value2 & 1) == 0)) {
-        if (!(static_cast<uint32_t>(arg2) == 0)) {
-            return 0;
-        }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x24);
-        return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
-    }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x24);
-    return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
-}
-}   // namespace f4m_141050880
-
 // @f4 0x1410508a0
 // CombatInventoryItemStaff::GetMagic   combatinventoryitem.cpp:865
 namespace f4m_1410508b0 {
@@ -4725,57 +3604,6 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t arg1)
     return result;
 }
 }   // namespace f4m_1410508b0
-
-// @f4 0x141050900
-// CombatInventoryItemStaff::GetType   combatinventoryitem.cpp:126
-namespace f4m_141050910 {
-class CombatInventoryItemStaff;
-enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
-
-// src: RTTI and the item type shared by each caster specialization.
-CombatInventoryItemType GetType(const CombatInventoryItemStaff*)
-{
-    return CombatInventoryItemType::kStaff;
-}
-}   // namespace f4m_141050910
-
-// @f4 0x141050910
-// CombatInventoryItemPotion::CheckBusy   combatinventoryitem.cpp:128
-namespace f4m_141050920 {
-class CombatInventoryItemPotion;
-
-// src: RTTI (slot 11 of CombatInventoryItemPotion's vtable, shared with 16 other vtables); the function's name is not known. It returns false.
-bool CombatInventoryItemPotion_CheckBusy(CombatInventoryItemPotion* object)
-{
-    return false;
-}
-}   // namespace f4m_141050920
-
-// @f4 0x141050920
-// CombatInventoryItemPotion::GetType   combatinventoryitem.cpp:127
-namespace f4m_141050930 {
-class CombatInventoryItemPotion;
-enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
-
-// src: RTTI and the item type shared by each caster specialization.
-CombatInventoryItemType GetType(const CombatInventoryItemPotion*)
-{
-    return CombatInventoryItemType::kPotion;
-}
-}   // namespace f4m_141050930
-
-// @f4 0x141050930
-// CombatInventoryItemScroll::GetType   combatinventoryitem.cpp:129
-namespace f4m_141050940 {
-class CombatInventoryItemScroll;
-enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
-
-// src: RTTI and the item type shared by each caster specialization.
-CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
-{
-    return CombatInventoryItemType::kScroll;
-}
-}   // namespace f4m_141050940
 
 // @f4 0x141050ae0
 // <lambda_3a27307fc92ef677ecfe6bbd941578e2>::operator()   bsqueuedresourcecollection.h:216
@@ -4818,62 +3646,6 @@ bool lambda_1954d151_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_141050cc0
-
-// @f4 0x141050f50
-// BGSEquipSlot::ForEachBaseSlot<<lambda_35195831b7d6d66580a6bbf93b9a2175>,<lambda_6ea6e817582520c7fc9c75f5ab151de1> >   bgsequipslot.h:126
-namespace f4m_141050f60 {
-struct SearchTreeNode;
-
-// A pointer walk over a node array.
-struct SearchTreeNodeIter {
-    SearchTreeNode** ptr;
-    SearchTreeNodeIter(SearchTreeNode** p) : ptr(p) {}
-    bool operator!=(const SearchTreeNodeIter& other) const { return ptr != other.ptr; }
-    void operator++() { ++ptr; }
-    SearchTreeNode* operator*() const { return *ptr; }
-};
-
-struct SearchTreeNodeArray {
-    SearchTreeNode** data;
-    uint32_t capacity;
-    uint32_t pad;
-    uint32_t size;
-    SearchTreeNodeIter begin() const { return SearchTreeNodeIter(size == 0 ? 0 : data); }
-    SearchTreeNodeIter end() const { return SearchTreeNodeIter(size == 0 ? 0 : data + size); }
-};
-
-struct SearchTreeKey {
-    void* value;
-};
-
-struct SearchTreeNode {
-    char header[0x20];
-    SearchTreeNodeArray children;
-    uint32_t flags;
-    void* value;
-
-    bool IsSearchable() const { return !((flags >> 1) & 1); }
-};
-
-// src: reasoned name (walks the tree; returns 0 once a leaf holding the key's value is found, 1 to keep searching)
-int SearchTreeNode_FindValue(SearchTreeNode* node, void* context, SearchTreeKey** key)
-{
-    if (node->children.size != 0) {
-        if (node->IsSearchable()) {
-            int result = 1;
-            for (SearchTreeNode* child : node->children) {
-                result = SearchTreeNode_FindValue(child, context, key);
-                if (result != 1) {
-                    break;
-                }
-            }
-            return result;
-        }
-        return 1;
-    }
-    return node->value != (*key)->value;
-}
-}   // namespace f4m_141050f60
 
 // @f4 0x1410524c0
 // CombatInventoryItemMagic::~CombatInventoryItemMagic
@@ -4949,15 +3721,3 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_scalar_deleting_destructor(Co
     return item;
 }
 }   // namespace f4m_141053120
-
-// @f4 0x142ab9200
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ab9210 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ab9210

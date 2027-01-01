@@ -1,10 +1,12 @@
 #include <intrin.h>
 #include <string.h>
+#include "bsmain/bspointerhandle.h"
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmember.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 BGSStoryEvent::BGSStoryEvent() {
     uiID = 0xFFFFFFFF;
@@ -44,6 +46,12 @@ unsigned int BGSStoryEvent::AssignNextID() {
     if (uiID == -1)
         uiID = BSAtomicIncrement(uiNextID);
     return uiID;
+}
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSStoryEvent::QRef(unsigned int auiMemberIndex) const {
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > kPointerHandle;
+    kPointerHandle.SetViaFormIDAndConvertLater(MemberArray[auiMemberIndex]);
+    return kPointerHandle;
 }
 
 TESForm *BGSStoryEvent::QForm(unsigned int auiMemberIndex) const {

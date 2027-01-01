@@ -23,6 +23,13 @@ class __declspec(dllexport) hkColor;
 #include "havok/source/common/base/monitor/hkmonitorstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::StoreCast<char const *>(char const *);
@@ -31,7 +38,9 @@ template hkMonitorStreamAnalyzer::Node ** hkMemoryAllocator::_bufAlloc<hkMonitor
 template hkMonitorStreamAnalyzer_TimerCollector * hkMemoryAllocator::_bufAlloc<hkMonitorStreamAnalyzer_TimerCollector>(int &);
 template void hkMemoryAllocator::_bufFree<hkMonitorStreamAnalyzer::Node *>(void *, int);
 template void hkArrayUtil::construct<hkMonitorStreamAnalyzer::Node *>(hkMonitorStreamAnalyzer::Node **, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkMonitorStreamAnalyzer::Node>(hkMonitorStreamAnalyzer::Node *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMonitorStream::TimerCommand>(hkMonitorStream::TimerCommand *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkMonitorStreamAnalyzer_TimerCollector>(hkMonitorStreamAnalyzer_TimerCollector *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkMonitorStreamFrameInfo>(hkMonitorStreamFrameInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>(hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkMonitorStreamAnalyzer::Node *>(hkMonitorStreamAnalyzer::Node **, int, hkMonitorStreamAnalyzer::Node *const *, hkTrait::TraitBool<1>);
@@ -65,6 +74,7 @@ template hkArray<hkMonitorStreamAnalyzer::Node, hkContainerDebugAllocator>::hkAr
 template hkArray<hkMonitorStreamStringMap::StringMap, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkMonitorStreamStringMap::StringMap, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkMonitorStream::TimerCommand, hkContainerHeapAllocator>::hkArray(hkMonitorStream::TimerCommand *, int, int);
+template hkArray<hkMonitorStreamAnalyzer_TimerCollector, hkContainerTempAllocator>::hkArray(int);
 template hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<double>::hkArrayBase();
@@ -222,4 +232,5 @@ template hkResult hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAlloca
 template void hkArray<char, hkContainerDebugAllocator>::setSize(int);
 template void hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkMonitorStream::TimerCommand, hkContainerHeapAllocator>::setSize(int);
+template struct Emit<float (hkMonitorStreamAnalyzer::Node::*)() const, &hkMonitorStreamAnalyzer::Node::valuesSum>;
 template hkBool hkLocalArray<hkMonitorStreamAnalyzer::Node *>::wasReallocated() const;

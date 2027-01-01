@@ -49,4 +49,5 @@ template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5
 template ViewCaster & BSTSingletonSDM<ViewCaster, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ViewCaster & BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstance();
 template ViewCaster *& BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstancePtr();
+template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (MenuTopicManager::*)() const, &MenuTopicManager::QSpeaker>;
 template void NiTFlags<unsigned int, BGSScene>::SetBit(bool, unsigned int);

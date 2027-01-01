@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NavMeshSearchLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingLOSMap;
 class __declspec(dllexport) BSPathingLOSGridMap;
 class __declspec(dllexport) PathingRequestLOS;
 
@@ -37,13 +38,16 @@ template void Reverse<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(BSTArray<B
 template bool AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::Search<BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator> &, BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &, bool);
 template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingLOSMap *);
 template BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<BSPathingLOSGridMap, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template NiPoint3 const & BSTArray<NiPoint3, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPathingLOSGridMap * BSTSmartPointer<BSPathingLOSGridMap, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSPathingLOSMap * BSTSmartPointer<BSPathingLOSMap, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequestLOS * BSTSmartPointer<PathingRequestLOS, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSPathingLOSMap * BSTSmartPointerIntrusiveRefCount<BSPathingLOSMap>::Acquire(BSPathingLOSMap *);
 template PathingRequestLOS * BSTSmartPointerIntrusiveRefCount<PathingRequestLOS>::Acquire(PathingRequestLOS *);
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Add(BSFastNavmeshEdgeHandle const &);
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::AddUninitialized();
@@ -52,6 +56,7 @@ template void BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Destruct
 template struct Emit<const BSTArray<NiPoint3, BSTArrayHeapAllocator> & (PathingRequestLOS::*)() const, &PathingRequestLOS::GetIgnoreLocations>;
 template struct Emit<const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & (PathingRequestLOS::*)() const, &PathingRequestLOS::GetLOSGridMap>;
 template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::QAllocSize() const;
+template void BSTSmartPointerIntrusiveRefCount<BSPathingLOSMap>::Release(BSPathingLOSMap *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestLOS>::Release(PathingRequestLOS *);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);

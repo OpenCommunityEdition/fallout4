@@ -71,7 +71,6 @@
 "?DAT_1436cb140@f4m_140053010@@3DA": "??_R0?AVTESForm@@@8",
 "?DAT_1436ce300@f4m_140053010@@3DA": "??_R0?AVBGSModelMaterialSwap@@@8",
 "?GetChunkData@TESFile@f4m_140052d90@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?HasSelectedRuntimeMaskBit@f4m_140054080@@YA_NPEBURuntimeBitMaskOwner@1@I@Z": "?GetFlag@BSShaderProperty@@QEBA_NI@Z",
 "?IRendererResourceManager_pInstance@f4m_140053080@@3PEAUMaterialSwapManager@1@EA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?LoadModelMaterialSwapChunk@BGSModelMaterialSwap@f4m_140052d90@@SAXPEAV12@PEAVTESFile@2@@Z": "?LoadModelMaterialSwapChunk@BGSModelMaterialSwap@@SAXPEAV1@PEAVTESFile@@@Z",
 "?SwapMaterials@BGSModelMaterialSwap@f4m_140053080@@SAXPEAVNiAVObject@2@PEBV12@PEBVBGSMaterialSwap@2@PEBVTBO_InstanceData@2@PEAVQueuedHandles@BSTextureDB@2@@Z": "?SwapMaterials@BGSModelMaterialSwap@@SAXPEAVNiAVObject@@PEBV1@PEBVBGSMaterialSwap@@PEBVTBO_InstanceData@@PEAVQueuedHandles@BSTextureDB@@@Z",

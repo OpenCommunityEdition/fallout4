@@ -74,5 +74,20 @@
 "NiMatrix3_SaveBinary": "?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_IsOk": "?IsOk@NiPoint3@@QEBA_NXZ",
 "lambda_a1d1594f_op_call": "<lambda_a1d1594fd524d13b01d270561df59a18>::operator()"
+},
+"5": {
+"?NI_HALF_PI_f@f4m_141b907b0@@3MB": "NI_HALF_PI",
+"?NiFastATan2@f4m_141b907b0@@YAMMM@Z": "?NiFastATan2@@YAMMM@Z",
+"?ToEulerAnglesXZY@NiMatrix3@f4m_141b907b0@@QEBA_NAEAM00@Z": "?ToEulerAnglesXZY@NiMatrix3@@QEBA_NAEAM00@Z",
+"DirectX_g_XMIdentityR0": "?g_XMIdentityR0@DirectX@@3UXMVECTORF32@1@B",
+"DirectX_g_XMIdentityR1": "?g_XMIdentityR1@DirectX@@3UXMVECTORF32@1@B",
+"DirectX_g_XMIdentityR2": "?g_XMIdentityR2@DirectX@@3UXMVECTORF32@1@B"
+},
+"6": {
+"?NI_HALF_PI@f4m_141b90bc0@@3MB": "NI_HALF_PI",
+"?SlowToEulerAngleXYZ@NiMatrix3@f4m_141b90bc0@@QEBA_NAEAVNiPoint3@@@Z": "?SlowToEulerAngleXYZ@NiMatrix3@@QEBA_NAEAVNiPoint3@@@Z",
+"NiMatrix3_SaveBinary": "?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z",
+"NiPoint3_IsOk": "?IsOk@NiPoint3@@QEBA_NXZ",
+"lambda_a1d1594f_op_call": "<lambda_a1d1594fd524d13b01d270561df59a18>::operator()"
 }
 }
